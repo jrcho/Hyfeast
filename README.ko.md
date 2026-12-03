@@ -8,7 +8,7 @@ Hyfeast는 셸, 보, 솔리드 요소를 지원하며, 빠른 병렬 해석, 3D 
 - 도움말: [온라인 문서](https://jrcho.github.io/Hyfeast/index.html)  
 - 오프라인 도움말: `Bin\help\index.html`  
 - 질문: [Discussions](https://github.com/jrcho/Hyfeast/discussions)  
-- 버그 신고: [Issues](https://github.com/jrcho/Hyfeast/issues)  
+- 버그 신고: [Issues](https://github.com/jrcho/Hyfeast/issues) (첨부할 자료는 도움말의 hfStudio > 2.9 Crash Recovery and Bug Reports)  
 - English version: [README.md](./README.md)
 
 ## 시스템 요구사항
@@ -26,10 +26,12 @@ Hyfeast는 압축을 풀면 바로 쓸 수 있습니다. `install.bat`을 한 �
 
 ### 2. 설치 (권장)
 
-배포 폴더의 `install.bat`을 더블 클릭합니다. 관리자 권한은 필요 없고, 파일을 다른 곳으로 복사하지도 않습니다.
+배포 폴더의 `install.bat`을 더블클릭하면 Hyfeast 바로가기와 명령이 현재 사용자에게 등록됩니다.
 
 - 시작 메뉴에 배포 폴더 이름(예: `Hyfeast-v1.0.0`)으로 폴더가 생기고 hfStudio, hf2DStudio, Hyfeast Command Prompt, Hyfeast Help, Examples, Uninstall이 등록됩니다.
 - 바탕화면 바로가기는 설치 중에 만들지 묻습니다.
+- Notepad++ 플러그인을 사용하려면 x64 Notepad++를 닫고 `Bin\tools\notepad++\install-notepadpp.bat`을 따로 실행합니다. 보호된 설치 폴더에 복사할 때 Windows가 관리자 승인을 요청할 수 있습니다. Notepad++를 다시 열고 `.inp` 파일에서 **언어(Language) → Hyfeast**를 선택하면 현재 문서의 강조와 접기를 켜거나 끌 수 있습니다. `*Step`이나 `*Section, Type=Beam` 옆의 표시를 누르면 하위 명령까지 함께 접히고, 하위 명령 옆의 표시를 누르면 해당 데이터만 접힙니다. 전체 접기는 `Alt+0`, 전체 펼치기는 `Alt+Shift+0`입니다.
+- **VS Code 확장(HYFEAST Input)** — Windows에 Visual Studio Code를 설치한 뒤 `Bin\tools\vscode\install-vscode.bat`을 더블클릭합니다. VS Code에서 `.inp` 파일을 열면 명령어가 색으로 구분되고, 줄 번호 옆의 화살표로 `*Step` 같은 명령 블록을 접거나 펼칠 수 있습니다. 오른쪽 아래에 다른 언어가 표시되면 언어 이름을 눌러 **HYFEAST Input**을 선택합니다.
 - `hfAnalyzer`, `hfSectAnalyzer`, `hfStudio`, `hf2DStudio` 명령이 등록되어, 설치 후 **새로 연** 명령 프롬프트나 PowerShell 창이면 어느 폴더에서나 바로 실행됩니다.
 
 ```
@@ -48,6 +50,8 @@ D:\Work\proj> D:\Apps\Hyfeast-v1.0.0\HyfeastCmd.bat --no-shell
 D:\Work\proj> hfAnalyzer frame.inp
 ```
 
+**예제 초기화** — `Examples\deleteAll.bat`을 더블클릭하면 실행 결과와 임시 파일이 삭제되고, 배포된 입력 파일과 `Result` 폴더의 기준 결과는 보존됩니다.
+
 ### 4. 여러 버전을 함께 쓸 때
 
 - 버전마다 `install.bat`을 실행하면 시작 메뉴에는 버전별 폴더가 따로 생깁니다.
@@ -56,6 +60,8 @@ D:\Work\proj> hfAnalyzer frame.inp
 - 어느 프로그램이 실행되는지는 `where hfAnalyzer`로 확인합니다.
 
 ### 5. 제거
+
+Notepad++ 플러그인을 제거하려면 편집기를 닫고 `Bin\tools\notepad++\uninstall-notepadpp.bat`을 실행합니다. 포터블 설치는 `-NotepadDir "D:\Apps\Notepad++"`로 지정합니다. VS Code 확장은 `Bin\tools\vscode\uninstall-vscode.bat`으로 제거합니다.
 
 시작 메뉴의 **Uninstall** 또는 배포 폴더의 `uninstall.bat`을 실행하면 바로가기와 명령이 제거되고, hfStudio·hf2DStudio 설정(`Bin`의 `*.ini`)이 초기화되며, 배포 폴더와 `Bin`에 생긴 작업 폴더 `.hyfeast`(자동 저장 백업 등)도 지워집니다. 명령은 이 버전을 가리키고 있을 때만 제거됩니다. DigitalTwin 활성화는 모든 버전이 함께 쓰므로 유지됩니다. 설정을 초기화하려면 실행 전에 hfStudio와 hf2DStudio를 닫습니다. 그다음 배포 폴더를 지우면 됩니다.
 

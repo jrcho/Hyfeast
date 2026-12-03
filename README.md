@@ -8,7 +8,7 @@ Hyfeast supports shell, beam, and solid elements, fast parallelized solving, 3D 
 - Help: [Online documentation](https://jrcho.github.io/Hyfeast/index.html)  
 - Offline help: `Bin\help\index.html`  
 - Questions: [Discussions](https://github.com/jrcho/Hyfeast/discussions)  
-- Bug reports: [Issues](https://github.com/jrcho/Hyfeast/issues)  
+- Bug reports: [Issues](https://github.com/jrcho/Hyfeast/issues) (what to attach: Help, hfStudio > 2.9 Crash Recovery and Bug Reports)  
 - Korean version: [README.ko.md](./README.ko.md)
 
 ## System Requirements
@@ -26,10 +26,12 @@ Hyfeast runs straight from the extracted folder. Running `install.bat` once adds
 
 ### 2. Install (recommended)
 
-Double-click `install.bat` in the distribution folder. No administrator rights are needed, and no files are copied elsewhere.
+Double-click `install.bat` in the distribution folder to register Hyfeast shortcuts and commands for the current user.
 
 - A Start menu folder named after the distribution folder (e.g., `Hyfeast-v1.0.0`) gets hfStudio, hf2DStudio, Hyfeast Command Prompt, Hyfeast Help, Examples and Uninstall.
 - The installer asks whether to create desktop shortcuts.
+- To use the Notepad++ plugin, close x64 Notepad++ and run `Bin\tools\notepad++\install-notepadpp.bat` separately. Windows may request elevation to copy it into a protected installation folder. Restart Notepad++ and open an `.inp` file. Choose **Language → Hyfeast** to turn highlighting and folding on or off for that document. Click beside a `*Step` or `*Section, Type=Beam` to fold the entire group, or beside a child command to fold just its data. `Alt+0` folds all groups and `Alt+Shift+0` unfolds them.
+- **VS Code extension (HYFEAST Input)** — Install Visual Studio Code for Windows, then double-click `Bin\tools\vscode\install-vscode.bat`. Open an `.inp` file in VS Code to see syntax highlighting. Click the arrow beside a line number to fold or expand a command block such as `*Step`. If the status bar shows another language in the lower-right corner, click its name and select **HYFEAST Input**.
 - The commands `hfAnalyzer`, `hfSectAnalyzer`, `hfStudio` and `hf2DStudio` are registered. In any command prompt or PowerShell window opened **after** installing, they run from any folder.
 
 ```
@@ -48,6 +50,8 @@ D:\Work\proj> D:\Apps\Hyfeast-v1.0.0\HyfeastCmd.bat --no-shell
 D:\Work\proj> hfAnalyzer frame.inp
 ```
 
+**Reset the examples** — Double-click `Examples\deleteAll.bat` to clear run outputs and temporary files while keeping the supplied inputs and the baseline results in each `Result` folder.
+
 ### 4. Several versions
 
 - Running `install.bat` for each version gives each its own Start menu folder.
@@ -56,6 +60,8 @@ D:\Work\proj> hfAnalyzer frame.inp
 - `where hfAnalyzer` shows which program will run.
 
 ### 5. Uninstall
+
+To remove the Notepad++ plugin, close the editor and run `Bin\tools\notepad++\uninstall-notepadpp.bat`. For a portable installation, pass `-NotepadDir "D:\Apps\Notepad++"`. To remove the VS Code extension, run `Bin\tools\vscode\uninstall-vscode.bat`.
 
 Run **Uninstall** from the Start menu or `uninstall.bat` in the distribution folder to remove the shortcuts and commands and to reset the hfStudio and hf2DStudio settings (`*.ini` in `Bin`). The `.hyfeast` work folders (autosave backups and similar) in the distribution folder and in `Bin` are also deleted. The commands are removed only if they point to this version. The DigitalTwin activation is shared by all versions and is kept. Close hfStudio and hf2DStudio first so that the settings can be reset. Then delete the distribution folder.
 
