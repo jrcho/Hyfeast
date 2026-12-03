@@ -5,7 +5,7 @@
 Hyfeast supports shell, beam, and solid elements, fast parallelized solving, 3D visualization, and batch-mode analysis. It is designed for researchers, engineers, and developers working in structural mechanics and design automation.
 
 - Download: [Latest release](https://github.com/jrcho/Hyfeast/releases/latest)  
-- Help: [Online documentation](https://jrcho.github.io/Hyfeast/index.html)  
+- Help: [Online documentation](https://jrcho.github.io/Hyfeast/en/index.html)  
 - Offline help: `Bin\help\index.html`  
 - Questions: [Discussions](https://github.com/jrcho/Hyfeast/discussions)  
 - Bug reports: [Issues](https://github.com/jrcho/Hyfeast/issues) (what to attach: Help, hfStudio > 2.9 Crash Recovery and Bug Reports)  
