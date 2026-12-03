@@ -1,0 +1,841 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-04 요소 일반 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-04.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-05 트러스" href="TM-05.html" />
+    <link rel="prev" title="TM-03 해석법 Analysis Procedure" href="TM-03.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-04.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-04.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-04 Element Fundamentals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">4.1 요소 라이브러리</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">4.2 좌표계와 자유도</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">4.2.1 좌표계</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">4.2.2 절점 자유도</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">4.3 요소 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6">4.3.1 가상일의 원리</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">4.3.2 보간과 요소 행렬</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">4.3.3 일반화 변형률과 일반화 응력</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">4.3.4 전체 계의 조립</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">4.4 기하비선형 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tl-ul">4.4.1 TL과 UL 정식화</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cr">4.4.2 CR 정식화</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">4.4.3 하중강성과 고유치 좌굴</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">4.5 수치적분</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">4.6 질량행렬</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">4.7 요소 하중</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">4.8 센서</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">4.9 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-04 요소 일반</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-04">
+<h1>TM-04 요소 일반<a class="headerlink" href="#tm-04" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-04 요소 일반.docx | LastWriteTimeUtc: 2026-11-29T03:00:53.123475Z -->
+<p>유한요소는 구조가 차지하는 영역의 일부를 맡아 그 안의 변위장을 절점 자유도로 보간하는 계산 단위이다. 요소는 절점변위로부터 절점 내력, 접선강성, 질량행렬, 등가 절점하중을 계산하고, TM-03의 해석 절차는 이 값들을 전체 계에 조립하여 평형식을 푼다. TM-05부터 TM-12까지의 요소는 같은 좌표계 규약과 같은 가상일 식에서 출발하며 같은 기호를 쓴다.</p>
+<section id="id1">
+<span id="41"></span><h2>4.1 요소 라이브러리<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Hyfeast의 요소는 내부 가상일을 이루는 일의 짝(work-conjugate pair)에 따라 <strong class="tm-ref">Figure 4.1</strong>과 <strong class="tm-ref">Table 4.1</strong>의 다섯 부류로 나뉜다. 연속체 요소는 재료점의 응력과 변형률을 직접 적분한다. 구조 요소는 단면이나 두께 방향의 거동을 운동학적 가정으로 줄여, 요소축이나 기준면에서 정의한 변형률과 그에 대응하는 응력 또는 단면력으로 정식화한다. 이산 요소는 절점 사이의 힘과 상대변위를, 경계면 요소는 마주 보는 두 면 사이의 표면력과 상대변위를 구성관계로 잇는다. 매립 요소는 자신의 절점 자유도를 갖지 않고 부모요소(host element)의 절점 자유도에 내력과 강성을 더한다.</p>
+<p><img alt="" src="media/TM-04/image001.png" /></p>
+<p class="caption-below"><strong>Figure 4.1</strong> Element families</p>
+<p class="caption-above"><strong>Table 4.1</strong> Element library</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Family</th>
+<th>Element type</th>
+<th>Description</th>
+<th>Nodal degrees of freedom</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structural</td>
+<td>T3D2</td>
+<td>2-node truss</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-05</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>B2D2H, B2D2MH</td>
+<td>2-node plane beam (Bernoulli, Timoshenko)</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},\theta_{z}&#92;)</span></td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>B3D2H, B3D2MH</td>
+<td>2-node space beam (Bernoulli, Timoshenko)</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>Cable</td>
+<td>2-node elastic catenary cable</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-07</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>S3F, S4F</td>
+<td>3- and 4-node flat shell</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\alpha,\beta&#92;)</span></td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>S3, S4</td>
+<td>3- and 4-node general shell</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\alpha,\beta&#92;)</span></td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>CS6, CS8</td>
+<td>6- and 8-node continuum shell</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>CPS3, CPS4</td>
+<td>Plane stress triangle and quadrilateral</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>CPE3, CPE4</td>
+<td>Plane strain triangle and quadrilateral</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>CAX3, CAX4</td>
+<td>Axisymmetric triangle and quadrilateral</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>C3D4, C3D6, C3D8, C3D8I</td>
+<td>Tetrahedron, wedge, hexahedron, hexahedron with incompatible modes</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>Spring</td>
+<td>2-node spring and damper</td>
+<td>Any of <span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>EarthSpring</td>
+<td>1-node spring and damper to the ground</td>
+<td>Any of <span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>PointMass</td>
+<td>1-node mass</td>
+<td>Any of <span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>MovingSpring</td>
+<td>Spring and damper moving along a line or a surface</td>
+<td>Two translations normal to the path</td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>I2D4, IAX4</td>
+<td>2+2-node plane and axisymmetric interface</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-11</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>I3D6, I3D8</td>
+<td>3+3- and 4+4-node interface</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-11</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>EmbeddedLine</td>
+<td>Rebar or tendon on a spline embedded in host elements</td>
+<td>Degrees of freedom of the host elements</td>
+<td>TM-12</td>
+</tr>
+<tr>
+<td colspan="5"><span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\beta&#92;)</span>: rotations about the two axes normal to the nodal director. Three global rotations are used at a node where the directors of the connected shells differ, or where a beam, a load or a constraint acts on a rotation (TM-08).</td>
+</tr>
+</tbody>
+</table>
+<p>요소 이름은 부류, 공간 차원 또는 응력 조건, 절점 수의 순서로 구성한다. 맨 앞의 T, B, S, C, I는 각각 트러스, 보, 쉘, 연속체, 경계면을 뜻하고 CS는 연속체 쉘이다. 2D와 3D는 요소가 놓이는 공간의 차원이고 PS, PE, AX는 평면응력, 평면변형, 축대칭 조건이며, 이어지는 숫자는 절점 수이다. 끝의 H와 MH는 Hermite 보간과 전단변형을 고려한 수정 Hermite 보간, F는 평판(flat) 쉘, I는 비적합 모드(incompatible mode)를 나타낸다.</p>
+<p>음향 유체 요소, PMDL 요소, 침투 요소처럼 변위가 아닌 자유도를 쓰거나 무한 영역을 나타내는 요소는 TM-26, TM-27, TM-29에 있다.</p>
+</section>
+<section id="id2">
+<span id="42"></span><h2>4.2 좌표계와 자유도<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="421"></span><h3>4.2.1 좌표계<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>요소 정식화에는 <strong class="tm-ref">Figure 4.2</strong>의 세 좌표계를 사용한다. 전체좌표계(Global Coordinate System, GCS)는 모델 전체에 공통인 오른손 직교좌표계이며, 절점좌표와 절점 자유도, 조립한 전체 계의 식은 GCS 성분으로 쓴다. 요소좌표계(Element Coordinate System, ECS)는 요소의 형상에서 정하는 오른손 직교좌표계이며, 구조 요소의 변형률과 단면력, 이산 요소와 경계면 요소의 상대변위는 이 좌표계의 성분으로 쓴다. 자연좌표계(natural coordinate system)는 요소의 모양과 크기에 무관한 기준 영역에서 정의하는 무차원 좌표 <span class="math notranslate nohighlight">\(\mathbf{r} = (r,s,t)\)</span>이며, 형상함수와 수치적분의 적분점은 이 좌표로 나타낸다.</p>
+<p><img alt="" src="media/TM-04/image002.png" /></p>
+<p class="caption-below"><strong>Figure 4.2</strong> Natural, global and element coordinate systems</p>
+<p>ECS의 세 단위 기저벡터를 GCS 성분의 행벡터 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{2}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{3}\)</span>로 쓰면, 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}\)</span>의 GCS 성분을 ECS 성분으로 바꾸는 회전행렬은 다음과 같다. ECS 성분에는 모자 기호를 붙인다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{v}} = \mathbf{Rv},\quad\quad\mathbf{R} = \begin{bmatrix} \mathbf{g}_{1} \\ \mathbf{g}_{2} \\ \mathbf{g}_{3} \end{bmatrix},\quad\quad\mathbf{R}^{T}\mathbf{R} = \mathbf{I}_{3}
+
+\]</div><span class="equation-number">(4.1)</span></div>
+<p>2계 텐서의 성분은 <span class="math notranslate nohighlight">\(\widehat{\mathbf{A}} = \mathbf{RA}\mathbf{R}^{T}\)</span>로 변환한다. ECS를 정하는 방법은 요소마다 다르다. 트러스와 보는 두 절점을 잇는 요소축을 첫 축으로 하고, 쉘은 기준면의 법선을, 경계면 요소는 경계면의 법선을 한 축으로 한다. 스프링은 입력으로 지정한 방향을 쓰며, 연속체 요소는 GCS에서 직접 정식화한다.</p>
+<p>자연좌표의 기준 영역은 사각형과 육면체에서 각 좌표가 <span class="math notranslate nohighlight">\(- 1\)</span>부터 <span class="math notranslate nohighlight">\(1\)</span>까지인 정사각형과 정육면체이고, 삼각형과 사면체에서 <span class="math notranslate nohighlight">\(r,s,t \geq 0\)</span>, <span class="math notranslate nohighlight">\(r + s + t \leq 1\)</span>인 영역이다. 트러스는 <span class="math notranslate nohighlight">\(0 \leq r \leq 1\)</span>을 쓴다(TM-05). 절점좌표 <span class="math notranslate nohighlight">\(\mathbf{x}_{I}\)</span>를 형상함수 <span class="math notranslate nohighlight">\(N_{I}\)</span>로 보간하면 기준 영역의 점이 요소 안의 점에 대응한다. 반복된 절점 첨자 <span class="math notranslate nohighlight">\(I\)</span>에는 요소의 모든 절점에 대한 합산을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(\mathbf{r}) = N_{I}(\mathbf{r})\mathbf{x}_{I}
+
+\]</div><span class="equation-number">(4.2)</span></div>
+<p>이 사상의 Jacobian 행렬 <span class="math notranslate nohighlight">\(\mathbf{J}\)</span>로 형상함수의 공간 미분을 계산한다(TM-09).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \frac{\partial\mathbf{x}}{\partial\mathbf{r}} = \mathbf{x}_{I}\left( \frac{\partial N_{I}}{\partial\mathbf{r}} \right)^{T},\quad\quad\frac{\partial N_{I}}{\partial\mathbf{x}} = \mathbf{J}^{- T}\frac{\partial N_{I}}{\partial\mathbf{r}}
+
+\]</div><span class="equation-number">(4.3)</span></div>
+</section>
+<section id="id4">
+<span id="422"></span><h3>4.2.2 절점 자유도<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>절점 자유도는 GCS 방향의 병진변위와 GCS 축에 대한 회전이다. 절점 <span class="math notranslate nohighlight">\(I\)</span>의 병진과 회전을 다음과 같이 쓰고, 요소의 절점 자유도를 절점 순서대로 모은 벡터를 <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>, 그에 대응하는 절점력 벡터를 <span class="math notranslate nohighlight">\(\mathbf{f}\)</span>라 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{I} = \begin{bmatrix} u_{Ix} &amp; u_{Iy} &amp; u_{Iz} \end{bmatrix}^{T},\quad\quad\mathbf{\theta}_{I} = \begin{bmatrix} \theta_{Ix} &amp; \theta_{Iy} &amp; \theta_{Iz} \end{bmatrix}^{T},\quad\quad\mathbf{d} = \begin{bmatrix} \mathbf{u}_{1}^{T} &amp; \mathbf{\theta}_{1}^{T} &amp; \mathbf{u}_{2}^{T} &amp; \mathbf{\theta}_{2}^{T} &amp; \cdots \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(4.4)</span></div>
+<p>요소는 <strong class="tm-ref">Table 4.1</strong>의 자유도에만 강성과 질량을 주며, 절점에는 연결된 요소들이 쓰는 자유도가 활성화된다. 일반 쉘 요소는 절점 디렉터에 수직한 두 축에 대한 회전 <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\beta\)</span>만 자유도로 쓰고, GCS의 세 회전이 필요한 절점에서는 요소의 식을 그 자유도로 변환하여 조립한다(TM-08).</p>
+<p>ECS에서 정식화하는 요소는 GCS 성분의 <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>를 요소 변환행렬 <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>로 ECS 성분 <span class="math notranslate nohighlight">\(\widehat{\mathbf{d}}\)</span>로 바꾼다. 가상일은 좌표계에 무관한 스칼라이므로 <span class="math notranslate nohighlight">\(\delta{\widehat{\mathbf{d}}}^{T}\widehat{\mathbf{f}} = \delta\mathbf{d}^{T}\mathbf{f}\)</span>이고, 절점력과 요소 행렬은 다음과 같이 변환된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{d}} = \mathbf{Td},\quad\quad\mathbf{f} = \mathbf{T}^{T}\widehat{\mathbf{f}},\quad\quad\mathbf{K} = \mathbf{T}^{T}\widehat{\mathbf{K}}\mathbf{T},\quad\quad\mathbf{M} = \mathbf{T}^{T}\widehat{\mathbf{M}}\mathbf{T}
+
+\]</div><span class="equation-number">(4.5)</span></div>
+<p>두 좌표계의 자유도가 회전만으로 이어지면 <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>는 각 절점의 병진과 회전에 식 (4.1)의 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>을 놓은 블록 대각행렬이다. 보의 단면 내 오프셋이나 스프링과 질량 요소의 강체팔(rigid arm)처럼 절점과 요소의 기준점이 떨어져 있으면, 절점에서 기준점까지의 벡터 <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>에 대한 미소 회전의 강체 운동학이 <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>에 더해진다(TM-06, TM-10).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c} = \mathbf{u}_{I} + \mathbf{\theta}_{I} \times \mathbf{a}
+
+\]</div><span class="equation-number">(4.6)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(\mathbf{u}_{c}\)</span>는 기준점의 변위이다. 이때 <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>는 직교행렬이 아니지만 식 (4.5)는 그대로 성립한다. 식 (4.5)의 강성 변환은 <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>가 절점변위에 무관한 기하선형의 경우이다.</p>
+</section>
+</section>
+<section id="id5">
+<span id="43"></span><h2>4.3 요소 정식화<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<span id="431"></span><h3>4.3.1 가상일의 원리<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>요소의 식은 운동량 평형의 약형인 가상일의 원리에서 유도한다. 변위가 지정된 경계에서 0인 임의의 가상변위 <span class="math notranslate nohighlight">\(\delta\mathbf{u}\)</span>에 대해 내부 가상일, 외부 가상일, 관성 가상일은 다음을 만족한다(Bathe, 2014; Belytschko et al., 2014).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W^{int} - \delta W^{ext} + \delta W^{kin} = 0
+
+\]</div><span class="equation-number">(4.7)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \delta W^{int} = \int_{\Omega}^{}{\delta\mathbf{\varepsilon}^{T}\mathbf{\sigma}d\Omega,} \\ \delta W^{ext} = \int_{\Omega}^{}{\rho\delta\mathbf{u}^{T}\mathbf{b}d\Omega + \int_{\Gamma}^{}{\delta\mathbf{u}^{T}\overline{\mathbf{t}}d\Gamma,}} \\ \delta W^{kin} = \int_{\Omega}^{}{\rho\delta\mathbf{u}^{T}\ddot{\mathbf{u}}d\Omega} \end{array}
+
+\]</div><span class="equation-number">(4.8)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(\Omega\)</span>는 요소의 영역, <span class="math notranslate nohighlight">\(\Gamma\)</span>는 표면력이 주어진 경계, <span class="math notranslate nohighlight">\(\rho\)</span>는 밀도, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>는 단위질량당 체력, <span class="math notranslate nohighlight">\(\overline{\mathbf{t}}\)</span>는 단위면적당 표면력이다. <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>과 <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span>는 변형률과 응력의 독립 성분을 모은 열벡터이다. 전단 성분에는 공학 전단변형률 <span class="math notranslate nohighlight">\(\gamma_{ij} = 2\varepsilon_{ij}\)</span>를 넣어 <span class="math notranslate nohighlight">\(\delta\mathbf{\varepsilon}^{T}\mathbf{\sigma}\)</span>가 단위체적당 가상일이 되게 한다. 식 (4.8)은 변위와 회전이 작아 평형을 초기 형상에서 쓰는 기하선형의 식이다.</p>
+</section>
+<section id="id7">
+<span id="432"></span><h3>4.3.2 보간과 요소 행렬<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>요소 안의 변위와 가상변위를 절점값으로 보간하고 변형률의 정의에 따라 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}(\mathbf{r},t) = N_{I}(\mathbf{r})\mathbf{u}_{I}(t) = \mathbf{N}(\mathbf{r})\mathbf{d}(t),\quad\quad\mathbf{\varepsilon} = \mathbf{Bd},\quad\quad\delta\mathbf{u} = \mathbf{N}\delta\mathbf{d},\quad\quad\delta\mathbf{\varepsilon} = \mathbf{B}\delta\mathbf{d}
+
+\]</div><span class="equation-number">(4.9)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{N}\)</span>은 형상함수를 자유도 순서에 맞게 배열한 행렬이고 <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>는 변형률–변위 행렬이다. 병진변위만 보간하는 요소의 형상함수는 자기 절점에서 1, 다른 절점에서 0이며 요소 안의 모든 점에서 합이 1이다. 좌표도 식 (4.2)처럼 같은 형상함수로 보간하는 등매개(isoparametric) 요소는 이 성질로 강체운동과 일정 변형률 상태를 정확히 나타낸다(TM-09). 회전 자유도를 갖는 보는 처짐에 Hermite 다항식을 사용하므로 <span class="math notranslate nohighlight">\(\mathbf{N}\)</span>에 절점 회전에 곱하는 항이 들어간다(TM-06).</p>
+<p>식 (4.9)를 식 (4.8)에 대입하면 가상일의 세 항은 <span class="math notranslate nohighlight">\(\delta\mathbf{d}^{T}\mathbf{f}^{int}\)</span>, <span class="math notranslate nohighlight">\(\delta\mathbf{d}^{T}\mathbf{f}^{ext}\)</span>, <span class="math notranslate nohighlight">\(\delta\mathbf{d}^{T}\mathbf{M}\ddot{\mathbf{d}}\)</span>가 되며, 절점 내력, 절점 외력, 질량행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{int} = \int_{\Omega}^{}{\mathbf{B}^{T}\mathbf{\sigma}d\Omega,}\quad\quad\mathbf{f}^{ext} = \int_{\Omega}^{}{\rho\mathbf{N}^{T}\mathbf{b}d\Omega + \int_{\Gamma}^{}{\mathbf{N}^{T}\overline{\mathbf{t}}d\Gamma,}}\quad\quad\mathbf{M} = \int_{\Omega}^{}{\rho\mathbf{N}^{T}\mathbf{N}d\Omega}
+
+\]</div><span class="equation-number">(4.10)</span></div>
+<p>절점 내력을 절점변위로 미분하면 접선강성을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \frac{\partial\mathbf{f}^{int}}{\partial\mathbf{d}} = \int_{\Omega}^{}{\mathbf{B}^{T}\mathbf{CB}d\Omega,}\quad\quad\mathbf{C} = \frac{\partial\mathbf{\sigma}}{\partial\mathbf{\varepsilon}}
+
+\]</div><span class="equation-number">(4.11)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{C}\)</span>는 현재 재료 상태에서 평가한 재료 접선(material tangent)이다. 선형탄성 재료에서는 탄성행렬과 같고 <span class="math notranslate nohighlight">\(\mathbf{f}^{int} = \mathbf{Kd}\)</span>이다. 응력과 재료 접선은 구성관계가 적분점의 변형률과 재료 이력으로부터 계산하며(TM-13), 요소는 변형률을 넘기고 응력과 접선을 받아 적분한다.</p>
+<p>온도, 크리프, 건조수축에 의한 비역학적 변형률 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{nm}\)</span>이 있으면 구성관계에는 역학적 변형률 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{nm}\)</span>을 넘긴다. 따라서 이 변형률의 효과는 절점 내력을 통해 평형식에 들어간다. 미리 지정한 응력 <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{0}\)</span>는 식 (4.10)의 절점 내력과 같은 적분으로 절점력으로 바꾸어 외력에 더한다(TM-03).</p>
+</section>
+<section id="id8">
+<span id="433"></span><h3>4.3.3 일반화 변형률과 일반화 응력<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>구조 요소, 이산 요소, 경계면 요소는 식 (4.8)의 변형률과 응력 자리에 <strong class="tm-ref">Table 4.2</strong>의 일반화 변형률 <span class="math notranslate nohighlight">\(\mathbf{e}\)</span>와 일반화 응력 <span class="math notranslate nohighlight">\(\mathbf{s}\)</span>를 쓴다. 두 벡터는 <span class="math notranslate nohighlight">\(\delta\mathbf{e}^{T}\mathbf{s}\)</span>가 요소축의 단위길이당 또는 기준면의 단위면적당 가상일이 되는 일의 짝이며, 적분 영역은 그에 맞추어 요소축이나 기준면이 된다. 요소축 <span class="math notranslate nohighlight">\(L\)</span>에서 정의하는 요소의 식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \delta W^{int} = \int_{L}^{}{\delta\mathbf{e}^{T}\mathbf{s}dx,}\quad\quad\mathbf{e} = \mathbf{Bd}, \\ \mathbf{f}^{int} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{s}dx,}\quad\quad\mathbf{K} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{k}^{s}\mathbf{B}dx,}\quad\quad\mathbf{k}^{s} = \frac{\partial\mathbf{s}}{\partial\mathbf{e}} \end{array}
+
+\]</div><span class="equation-number">(4.12)</span></div>
+<p>보의 단면력과 평판 쉘의 단면력은 단면이나 두께 안의 응력을 적분한 합력이다. 접선강성 <span class="math notranslate nohighlight">\(\mathbf{k}^{s}\)</span>는 탄성 단면에서 단면상수로 직접 주어지고, 재료비선형 단면에서는 단면이나 두께 방향의 재료점에서 구한 재료 접선을 적분하여 얻는다(TM-06, TM-08). Cable 요소는 변위를 보간하지 않고 자중을 받는 탄성현수선의 정해로 절점 내력과 접선강성을 구한다(TM-07).</p>
+<p class="caption-above"><strong>Table 4.2</strong> Work-conjugate quantities of the element families</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element</th>
+<th>Generalized strain</th>
+<th>Generalized stress</th>
+<th>Integration domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truss</td>
+<td>Axial strain</td>
+<td>Axial stress</td>
+<td>Element axis with the section area</td>
+</tr>
+<tr>
+<td>Beam</td>
+<td>Axial strain, two curvatures, rate of twist and, in the Timoshenko beam, two transverse shear strains</td>
+<td>Axial force, two bending moments, torque and two shear forces</td>
+<td>Element axis</td>
+</tr>
+<tr>
+<td>Flat shell</td>
+<td>Membrane strains, curvatures and transverse shear strains</td>
+<td>Membrane forces, bending moments and transverse shear forces</td>
+<td>Reference surface</td>
+</tr>
+<tr>
+<td>General shell</td>
+<td>Strain in the local shell axes</td>
+<td>Stress with zero normal stress through the thickness</td>
+<td>Reference surface and thickness</td>
+</tr>
+<tr>
+<td>Continuum shell</td>
+<td>Three-dimensional strain</td>
+<td>Three-dimensional stress</td>
+<td>Volume</td>
+</tr>
+<tr>
+<td>Plane stress, plane strain</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{11},\varepsilon_{22},\gamma_{12}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{11},\sigma_{22},\sigma_{12}&#92;)</span></td>
+<td>Area with the thickness</td>
+</tr>
+<tr>
+<td>Axisymmetric</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{11},\varepsilon_{22},\gamma_{12},\varepsilon_{33}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{11},\sigma_{22},\sigma_{12},\sigma_{33}&#92;)</span></td>
+<td>Area with the circumference <span class="math notranslate nohighlight">&#92;(2\pi x&#92;)</span></td>
+</tr>
+<tr>
+<td>Solid</td>
+<td>Six strain components</td>
+<td>Six stress components</td>
+<td>Volume</td>
+</tr>
+<tr>
+<td>Spring</td>
+<td>Relative displacements and rotations in the ECS</td>
+<td>Forces and moments</td>
+<td>Single point</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Relative displacement across the interface</td>
+<td>Traction</td>
+<td>Interface surface</td>
+</tr>
+<tr>
+<td>Embedded line</td>
+<td>Axial strain of the host element along the line</td>
+<td>Axial stress</td>
+<td>Line axis with the section area</td>
+</tr>
+<tr>
+<td colspan="4"><span class="math notranslate nohighlight">&#92;(x&#92;)</span>: distance from the axis of symmetry. The subscript 3 of the axisymmetric element denotes the circumferential direction (TM-09).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<span id="434"></span><h3>4.3.4 전체 계의 조립<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>전체 절점변위 벡터 <span class="math notranslate nohighlight">\(\mathbf{U}\)</span>에서 요소 <span class="math notranslate nohighlight">\(e\)</span>의 자유도를 골라내는 0과 1의 행렬을 <span class="math notranslate nohighlight">\(\mathbf{L}_{e}\)</span>라 하면 요소의 벡터와 행렬은 다음과 같이 전체 계에 더해진다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d}_{e} = \mathbf{L}_{e}\mathbf{U},\quad\quad\mathbf{f} = \sum_{e}^{}{\mathbf{L}_{e}^{T}\mathbf{f}_{e}^{int},}\quad\quad\mathbf{K} = \sum_{e}^{}{\mathbf{L}_{e}^{T}\mathbf{K}_{e}\mathbf{L}_{e},}\quad\quad\mathbf{M} = \sum_{e}^{}{\mathbf{L}_{e}^{T}\mathbf{M}_{e}\mathbf{L}_{e}}
+
+\]</div><span class="equation-number">(4.13)</span></div>
+<p>외력 <span class="math notranslate nohighlight">\(\mathbf{p}\)</span>는 절점에 직접 가한 하중에 요소의 등가 절점하중 <span class="math notranslate nohighlight">\(\mathbf{f}_{e}^{ext}\)</span>를 같은 방식으로 더한 것이다. TM-03의 불평형력 <span class="math notranslate nohighlight">\(\mathbf{r} = \mathbf{p} - \mathbf{f}\)</span>와 접선강성은 이렇게 조립한 벡터와 행렬이며, <span class="math notranslate nohighlight">\(\mathbf{U}\)</span>는 TM-03에서 <span class="math notranslate nohighlight">\(\mathbf{u}\)</span>로 쓴 벡터이다. 스프링 요소의 댐퍼처럼 속도에 비례하는 요소의 감쇠행렬도 같은 방식으로 조립하여 TM-03의 국부 감쇠 성분이 된다(TM-10). 구속조건은 조립한 식에 적용한다(TM-23).</p>
+</section>
+</section>
+<section id="id10">
+<span id="44"></span><h2>4.4 기하비선형 정식화<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>기하비선형 정식화는 변형 후의 형상에서 평형을 쓰고 변형률에 변위의 비선형 항을 유지하는 정식화이다. 변위가 커지면 내력의 방향과 작용 위치가 형상과 함께 변하므로 식 (4.10)의 <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>가 절점변위의 함수가 된다. 적분의 기준으로 삼는 형상과 그에 맞는 일의 짝에 따라 <strong class="tm-ref">Figure 4.3</strong>과 같이 Total Lagrangian(TL), Updated Lagrangian(UL), Corotational(CR) 정식화로 나뉜다.</p>
+<p><img alt="" src="media/TM-04/image003.png" /></p>
+<p class="caption-below"><strong>Figure 4.3</strong> Reference configurations of the TL, UL and CR formulations</p>
+<section id="tl-ul">
+<span id="441-tl-ul"></span><h3>4.4.1 TL과 UL 정식화<a class="headerlink" href="#tl-ul" title="Link to this heading"></a></h3>
+<p>물질점의 초기 위치를 <span class="math notranslate nohighlight">\(\mathbf{X}\)</span>, 현재 위치를 <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{X} + \mathbf{u}\)</span>라 하면 변형구배와 Green–Lagrange 변형률은 다음과 같다(TM-02).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \frac{\partial\mathbf{x}}{\partial\mathbf{X}},\quad\quad\mathbf{E} = \frac{1}{2}\left( \mathbf{F}^{T}\mathbf{F} - \mathbf{I} \right),\quad\quad J = \det\mathbf{F}
+
+\]</div><span class="equation-number">(4.14)</span></div>
+<p>TL 정식화는 초기 형상 <span class="math notranslate nohighlight">\(\Omega_{0}\)</span>에서 Green–Lagrange 변형률과 PK2(제2 Piola–Kirchhoff) 응력 <span class="math notranslate nohighlight">\(\mathbf{S}\)</span>를 일의 짝으로 쓴다. UL 정식화는 현재 형상 <span class="math notranslate nohighlight">\(\Omega\)</span>에서 Cauchy 응력 <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span>와 가상변위의 공간 기울기의 대칭 부분 <span class="math notranslate nohighlight">\(\delta\mathbf{e}\)</span>를 쓴다. 두 쌍은 같은 내부 가상일을 준다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W^{int} = \int_{\Omega_{0}}^{}{\delta\mathbf{E}:\mathbf{S}d\Omega_{0}} = \int_{\Omega}^{}{\delta\mathbf{e}:\mathbf{\sigma}d\Omega,}\quad\quad\mathbf{\sigma} = \frac{1}{J}\mathbf{FS}\mathbf{F}^{T},\quad\quad\delta\mathbf{e} = sym\left( \frac{\partial\delta\mathbf{u}}{\partial\mathbf{x}} \right)
+
+\]</div><span class="equation-number">(4.15)</span></div>
+<p>Green–Lagrange 변형률과 PK2 응력의 성분을 열벡터로 배열하고 변형률의 변분을 <span class="math notranslate nohighlight">\(\delta\mathbf{E} = \overline{\mathbf{B}}\delta\mathbf{d}\)</span>로 쓰면, <span class="math notranslate nohighlight">\(\overline{\mathbf{B}}\)</span>는 절점변위의 함수이고 TL의 절점 내력은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{int} = \int_{\Omega_{0}}^{}{{\overline{\mathbf{B}}}^{T}\mathbf{S}d\Omega_{0}}
+
+\]</div><span class="equation-number">(4.16)</span></div>
+<p>절점 내력을 절점변위로 미분하면 응력의 변화에서 재료강성이, <span class="math notranslate nohighlight">\(\overline{\mathbf{B}}\)</span>의 변화에서 기하강성이 생긴다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \mathbf{K} = \frac{\partial\mathbf{f}^{int}}{\partial\mathbf{d}} = \mathbf{K}^{mat} + \mathbf{K}^{geom}, \\ \mathbf{K}^{mat} = \int_{\Omega_{0}}^{}{{\overline{\mathbf{B}}}^{T}\mathbf{C}\overline{\mathbf{B}}d\Omega_{0},} \\ \mathbf{K}^{geom} = \int_{\Omega_{0}}^{}{\sum_{k}^{}{S_{k}\frac{\partial^{2}E_{k}}{\partial\mathbf{d}\partial\mathbf{d}^{T}}d\Omega_{0}}} \end{array}
+
+\]</div><span class="equation-number">(4.17)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(\mathbf{C} = \partial\mathbf{S}/\partial\mathbf{E}\)</span>는 이 일의 짝에 대한 재료 접선이고 <span class="math notranslate nohighlight">\(S_{k}\)</span>, <span class="math notranslate nohighlight">\(E_{k}\)</span>는 열벡터의 성분이다. 기하강성은 현재 응력에 비례하며 재료 접선에는 무관하다. 같은 재료법칙을 두 척도 사이에서 일관되게 변환하면 TL과 UL은 같은 절점 내력과 접선강성을 준다. TL은 초기 형상에 대한 형상함수의 미분을 계속 쓰고, UL은 현재 좌표에 대한 미분과 현재 체적으로 다시 계산한다(TM-05, TM-09).</p>
+<p>질량 보존 <span class="math notranslate nohighlight">\(\rho d\Omega = \rho_{0}d\Omega_{0}\)</span>에 따라 질량행렬은 초기 밀도 <span class="math notranslate nohighlight">\(\rho_{0}\)</span>와 초기 형상으로 계산하고 변형에 따라 갱신하지 않는다.</p>
+</section>
+<section id="cr">
+<span id="442-cr"></span><h3>4.4.2 CR 정식화<a class="headerlink" href="#cr" title="Link to this heading"></a></h3>
+<p>CR 정식화는 요소와 함께 이동하고 회전하는 국부좌표계에서 강체운동을 제거한 뒤, 남은 국부 변형에 기하선형 요소의 식을 쓰는 정식화이다. 회전은 크지만 국부 변형률이 작은 트러스와 보에 쓴다. 강체운동을 제거한 국부 변형 자유도를 <span class="math notranslate nohighlight">\(\mathbf{d}_{l}(\mathbf{d})\)</span>, 그에 대응하는 국부 절점력을 <span class="math notranslate nohighlight">\(\mathbf{f}_{l}\)</span>이라 하면 절점 내력과 접선강성은 다음과 같다(Crisfield, 1991).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta\mathbf{d}_{l} = \mathbf{T}(\mathbf{d})\delta\mathbf{d},\quad\quad\mathbf{f}^{int} = \mathbf{T}^{T}\mathbf{f}_{l},\quad\quad\mathbf{K} = \mathbf{T}^{T}\mathbf{K}_{l}\mathbf{T} + \sum_{m}^{}{f_{lm}\frac{\partial^{2}d_{lm}}{\partial\mathbf{d}\partial\mathbf{d}^{T}},}\quad\quad\mathbf{K}_{l} = \frac{\partial\mathbf{f}_{l}}{\partial\mathbf{d}_{l}}
+
+\]</div><span class="equation-number">(4.18)</span></div>
+<p><span class="math notranslate nohighlight">\(f_{lm}\)</span>과 <span class="math notranslate nohighlight">\(d_{lm}\)</span>은 <span class="math notranslate nohighlight">\(\mathbf{f}_{l}\)</span>과 <span class="math notranslate nohighlight">\(\mathbf{d}_{l}\)</span>의 성분이다. 첫 항은 국부 접선강성을 변환한 재료강성이다. 둘째 항은 국부 절점력을 고정하고 변환행렬만 변할 때 생기는 기하강성이며, 변환행렬이 일정한 식 (4.5)에는 없는 항이다. 트러스의 국부 변형은 길이 변화 하나이고(TM-05), 평면 보에서는 축신장과 양 끝의 상대회전이다(TM-06).</p>
+<p>요소별 기하비선형 정식화와 일의 짝은 <strong class="tm-ref">Table 4.3</strong>과 같다.</p>
+<p class="caption-above"><strong>Table 4.3</strong> Geometrically nonlinear formulations of the elements</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element</th>
+<th>Formulation</th>
+<th>Work-conjugate measures</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truss</td>
+<td>TL, UL, CR</td>
+<td>Green–Lagrange strain and PK2 stress in the TL, Cauchy stress in the UL, and engineering strain along the corotated axis in the CR formulation</td>
+<td>TM-05</td>
+</tr>
+<tr>
+<td>Beam</td>
+<td>CR</td>
+<td>Section deformations of the geometrically linear beam in the corotated frame</td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Exact catenary</td>
+<td>Engineering strain on the unstressed length</td>
+<td>TM-07</td>
+</tr>
+<tr>
+<td>General shell, continuum shell</td>
+<td>TL</td>
+<td>Green–Lagrange strain and PK2 stress</td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>TL, UL</td>
+<td>Green–Lagrange strain and PK2 stress in the TL, and Cauchy stress in the UL formulation</td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td colspan="4">The flat shell is formulated for geometrically linear analysis (TM-08). The deformation of the spring is linear in the nodal displacements in a fixed ECS, so that its internal force gives no geometric stiffness (TM-10).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id11">
+<span id="443"></span><h3>4.4.3 하중강성과 고유치 좌굴<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>압력처럼 방향이나 작용면이 변형을 따르는 하중은 외력도 절점변위의 함수이므로, 접선강성에 외력을 미분한 하중강성이 더해진다(TM-03).</p>
+<p>고유치 좌굴해석은 기준상태의 응력으로 평가한 요소 기하강성을 조립하여 사용한다(TM-03). 기준상태를 기하선형 해석으로 구한 경우에는 식 (4.17)의 기하강성을 초기 형상에서 평가하고 응력에 선행 해석의 값을 넣는다. 요소별 기하강성은 TM-05, TM-06, TM-08, TM-09, TM-10, TM-12의 고유치 좌굴 절에 있다.</p>
+</section>
+</section>
+<section id="id12">
+<span id="45"></span><h2>4.5 수치적분<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>요소의 벡터와 행렬은 기준 영역의 적분점에서 피적분함수를 평가한 가중합으로 적분한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{fd\Omega} = \int_{\Omega_{r}}^{}{f(\mathbf{r})\det\mathbf{J}d\Omega_{r}} \approx \sum_{i = 1}^{n}{w_{i}f(\mathbf{r}_{i})\det\mathbf{J}(\mathbf{r}_{i})}
+
+\]</div><span class="equation-number">(4.19)</span></div>
+<p><span class="math notranslate nohighlight">\(\Omega_{r}\)</span>은 기준 영역이고 <span class="math notranslate nohighlight">\(\mathbf{r}_{i}\)</span>와 <span class="math notranslate nohighlight">\(w_{i}\)</span>는 적분점의 자연좌표와 가중치이다. 선과 면에서의 적분에는 <span class="math notranslate nohighlight">\(\det\mathbf{J}\)</span> 대신 접선벡터의 길이 <span class="math notranslate nohighlight">\(\|\partial\mathbf{x}/\partial r\|\)</span> 또는 면적 요소 <span class="math notranslate nohighlight">\(\|\partial\mathbf{x}/\partial r \times \partial\mathbf{x}/\partial s\|\)</span>를 쓴다(TM-09). 적분점은 응력과 재료 이력을 저장하는 재료점이기도 하므로, 적분 규칙은 요소의 결과가 정의되는 위치를 정한다.</p>
+<p>Gauss–Legendre 적분은 <span class="math notranslate nohighlight">\(n\)</span>개의 점으로 <span class="math notranslate nohighlight">\(2n - 1\)</span>차 다항식까지 정확히 적분한다. Gauss–Lobatto 적분은 구간의 양 끝을 적분점에 포함하며 <span class="math notranslate nohighlight">\(2n - 3\)</span>차까지 정확하다. 보의 강성 적분에는 Gauss–Lobatto 적분을 써서 부재 양단의 단면력을 직접 얻고(TM-06), 쉘의 두께 방향에는 Gauss–Lobatto, Gauss–Legendre, Newton–Cotes 적분 가운데 하나를 쓴다(TM-08). 요소별 적분 규칙은 <strong class="tm-ref">Table 4.4</strong>와 같다.</p>
+<p class="caption-above"><strong>Table 4.4</strong> Integration rules of the elements</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element</th>
+<th>Stiffness and internal force</th>
+<th>Mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPS3, CPE3, CAX3</td>
+<td>Triangle rule, 1 point</td>
+<td>Triangle rule, 3 points</td>
+</tr>
+<tr>
+<td>CPS4, CPE4, CAX4</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span></td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>C3D4</td>
+<td>Tetrahedron rule, 1 point</td>
+<td>Tetrahedron rule, 4 points</td>
+</tr>
+<tr>
+<td>C3D6</td>
+<td>Triangle rule, 1 point, by Gauss–Legendre, 2 points</td>
+<td>Triangle rule, 3 points, by Gauss–Legendre, 2 points</td>
+</tr>
+<tr>
+<td>C3D8, C3D8I</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2 \times 2&#92;)</span></td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>S3F</td>
+<td>Triangle rule, 3 points</td>
+<td>Triangle rule, 3 points</td>
+</tr>
+<tr>
+<td>S4F</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span></td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>S3, CS6</td>
+<td>Triangle rule, 3 points, by the thickness rule</td>
+<td>Triangle rule, 3 points, by Gauss–Legendre, 3 points</td>
+</tr>
+<tr>
+<td>S4, CS8</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span>, by the thickness rule</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>T3D2, beam</td>
+<td>Gauss–Lobatto, 4 points</td>
+<td>Gauss–Legendre, 4 points</td>
+</tr>
+<tr>
+<td>I2D4, IAX4</td>
+<td>Gauss–Legendre, 2 points</td>
+<td>No mass</td>
+</tr>
+<tr>
+<td>I3D6</td>
+<td>Triangle rule, 3 points</td>
+<td>No mass</td>
+</tr>
+<tr>
+<td>I3D8</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span></td>
+<td>No mass</td>
+</tr>
+<tr>
+<td>EmbeddedLine</td>
+<td>Gauss–Legendre, 3 points on each segment cut by a host element</td>
+<td>No mass</td>
+</tr>
+<tr>
+<td colspan="3">The second rule of the C3D6 element acts along its axis, that of the S3 and CS6 elements through the thickness. Thickness rule: Gauss–Lobatto with 3 points, Gauss–Legendre with 2 points or Newton–Cotes with 3 points; 4, 3 and 5 points for a nonlinear material and for an elastic material with long-term concrete behaviour. The thickness rule, its number of points and the number of points of the embedded line can be changed in the input.</td>
+</tr>
+</tbody>
+</table>
+<p>변위 보간만으로 만든 저차 요소는 완전 적분에서 잠김(locking)을 보인다. 전단잠김은 휨 변형에서 실제로는 없는 전단변형률이, 체적잠김은 비압축에 가까운 재료에서 실제로는 없는 체적변형률이 생겨 강성을 과대평가하는 현상이다. 적분점 수를 줄이는 감차적분은 잠김을 줄이지만 변형 에너지가 0인 변형 모드를 만들 수 있다. <strong class="tm-ref">Table 4.5</strong>의 방법은 적분 규칙을 유지하고 변형률의 보간을 수정한다(Hughes, 2000).</p>
+<p class="caption-above"><strong>Table 4.5</strong> Element techniques against locking</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Technique</th>
+<th>Modification</th>
+<th>Element</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modified Hermitian interpolation</td>
+<td>The shear deformation is included in the interpolation of the deflection and the rotation</td>
+<td>B2D2MH, B3D2MH</td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Assumed strain (MITC)</td>
+<td>The transverse shear strain is interpolated from its values at tying points</td>
+<td>S3F, S4F, S3, S4, CS6, CS8</td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Enhanced assumed strain</td>
+<td>The strain is enriched by element-internal parameters that are condensed in the element</td>
+<td>C3D8I, CS6, CS8</td>
+<td>TM-08, TM-09</td>
+</tr>
+<tr>
+<td>B-bar</td>
+<td>The volumetric strain is replaced by its average over the element</td>
+<td>Low-order continuum elements</td>
+<td>TM-09</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id13">
+<span id="46"></span><h2>4.6 질량행렬<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<p>일관질량행렬(consistent mass matrix)은 식 (4.10)의 <span class="math notranslate nohighlight">\(\mathbf{M}\)</span>처럼 변위와 같은 형상함수로 관성 가상일을 적분한 행렬이다. 집중질량행렬(lumped mass matrix)은 요소의 질량을 절점에 나누어 준 대각행렬이다. 절점 <span class="math notranslate nohighlight">\(I\)</span>의 병진 질량을 <span class="math notranslate nohighlight">\(m_{I}\)</span>라 하면 절점 질량의 합은 요소의 전체 질량과 같다(Cook et al., 2002).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sum_{I}^{}m_{I} = \int_{\Omega}^{}{\rho d\Omega}
+
+\]</div><span class="equation-number">(4.20)</span></div>
+<p>병진 자유도만 갖는 요소의 질량행렬은 각 절점 쌍의 부분행렬이 <span class="math notranslate nohighlight">\(3 \times 3\)</span> 단위행렬의 스칼라배이므로 좌표계의 회전에 대해 불변이다(TM-05, TM-09). 회전 자유도를 갖는 보와 쉘의 일관질량행렬에는 단면의 회전관성이 들어간다(TM-06, TM-08). PointMass 요소는 절점에 질량과 회전관성을 직접 준다(TM-10). 경계면 요소는 질량을 갖지 않는다(TM-11).</p>
+</section>
+<section id="id14">
+<span id="47"></span><h2>4.7 요소 하중<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<p>요소에 분포하는 하중은 식 (4.10)의 <span class="math notranslate nohighlight">\(\mathbf{f}^{ext}\)</span>에 따라 등가 절점하중(equivalent nodal load)으로 바꾼다. 가상변위와 같은 형상함수로 적분하므로 등가 절점하중은 분포하중과 같은 가상일을 한다. 자중은 체력에 중력가속도 벡터 <span class="math notranslate nohighlight">\(\mathbf{b} = \mathbf{g}\)</span>를 넣은 것이며 질량행렬과 같은 밀도와 형상함수를 쓴다. 변이나 면에 작용하는 표면력과 압력은 그 변이나 면에서 적분하고, 보의 요소축에 작용하는 집중하중과 분포하중은 요소축에서 적분한다(TM-06). 하중의 종류와 정의는 TM-24에 있다.</p>
+<p>ECS에서 정의한 하중은 식 (4.1)로 성분을 바꾼 뒤 적분하거나, ECS에서 적분한 절점력을 식 (4.5)로 변환한다. 변형을 따르는 하중은 현재 형상에서 적분한다.</p>
+</section>
+<section id="id15">
+<span id="48"></span><h2>4.8 센서<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<p>센서는 요소 안의 임의 위치 <span class="math notranslate nohighlight">\(\mathbf{x}_{s}\)</span>에서 지정한 방향 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>의 변위, 속도, 가속도나 변형률을 절점값으로부터 평가하는 기능이다. 먼저 그 위치가 속한 요소와 자연좌표 <span class="math notranslate nohighlight">\(\mathbf{r}_{s}\)</span>를 찾고(hit testing), 그 좌표에서 형상함수로 값을 보간한다. 자연좌표는 식 (4.2)의 사상을 Newton 법으로 역산하여 구하며, <span class="math notranslate nohighlight">\(k\)</span>는 반복 횟수이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(\mathbf{r}_{s}) = \mathbf{x}_{s},\quad\quad\mathbf{r}^{k + 1} = \mathbf{r}^{k} - \mathbf{J}^{- 1}(\mathbf{r}^{k})\left\lbrack \mathbf{x}(\mathbf{r}^{k}) - \mathbf{x}_{s} \right\rbrack
+
+\]</div><span class="equation-number">(4.21)</span></div>
+<p>방향 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>의 변위와 수직 변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} u_{n} = \mathbf{n}^{T}\mathbf{N}(\mathbf{r}_{s})\mathbf{d},\quad\quad\varepsilon_{n} = \mathbf{n}_{\varepsilon}^{T}\mathbf{\varepsilon} = \mathbf{n}_{\varepsilon}^{T}\mathbf{B}(\mathbf{r}_{s})\mathbf{d}, \\ \mathbf{n}_{\varepsilon} = \begin{bmatrix} n_{x}^{2} &amp; n_{y}^{2} &amp; n_{z}^{2} &amp; n_{x}n_{y} &amp; n_{y}n_{z} &amp; n_{z}n_{x} \end{bmatrix}^{T} \end{array}
+
+\]</div><span class="equation-number">(4.22)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{n}_{\varepsilon}\)</span>은 3차원 변형률 벡터의 성분 순서 <span class="math notranslate nohighlight">\((\varepsilon_{xx},\varepsilon_{yy},\varepsilon_{zz},\gamma_{xy},\gamma_{yz},\gamma_{zx})\)</span>에 맞춘 것이다. 속도와 가속도는 <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> 대신 <span class="math notranslate nohighlight">\(\dot{\mathbf{d}}\)</span>, <span class="math notranslate nohighlight">\(\ddot{\mathbf{d}}\)</span>를 쓴다. 구조 요소에서는 위치와 방향을 ECS로 옮긴 뒤 단면이나 두께 안의 위치를 반영한다(TM-06, TM-08). EmbeddedLine 요소가 부모요소의 변형률을 선의 방향으로 투영하는 식도 식 (4.22)와 같다(TM-12).</p>
+</section>
+<section id="id16">
+<span id="49"></span><h2>4.9 참고 문헌<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>K. J. Bathe (2014), Finite Element Procedures, 2nd ed., K. J. Bathe, Watertown, MA.</p></li>
+<li><p>T. Belytschko, W. K. Liu, B. Moran, K. I. Elkhodary (2014), Nonlinear Finite Elements for Continua and Structures, 2nd ed., Wiley.</p></li>
+<li><p>R. D. Cook, D. S. Malkus, M. E. Plesha, R. J. Witt (2002), Concepts and Applications of Finite Element Analysis, 4th ed., Wiley.</p></li>
+<li><p>M. A. Crisfield (1991), Non-linear Finite Element Analysis of Solids and Structures, Volume 1: Essentials, Wiley.</p></li>
+<li><p>T. J. R. Hughes (2000), The Finite Element Method: Linear Static and Dynamic Finite Element Analysis, Dover.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-03.html" class="btn btn-neutral float-left" title="TM-03 해석법 Analysis Procedure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-05.html" class="btn btn-neutral float-right" title="TM-05 트러스" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1669 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-17 Mohr–Coulomb Material Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-17.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-18 Drucker–Prager Material Model" href="TM-18.html" />
+    <link rel="prev" title="TM-16 Tresca Material Model" href="TM-16.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-17.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-17.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-17 Mohr–Coulomb Material Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#material-model">17.1 Material Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hardening-functions">17.2 Hardening Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#numerical-integration">17.3 Numerical Integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#one-vector-return-mapping">17.3.1 One-vector return mapping</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#two-vector-return-mapping-for-left-corner">17.3.2 Two-vector return mapping for left corner</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#two-vector-return-mapping-for-right-corner">17.3.3 Two-vector return mapping for right corner</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#multi-vector-return-mapping-for-apex">17.3.4 Multi-vector return mapping for apex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selection-of-return-mapping">17.3.5 Selection of return mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#algorithm-summary">17.3.6 Algorithm summary</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">17.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-17 Mohr–Coulomb Material Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-17-mohrcoulomb-material-model">
+<h1>TM-17 Mohr–Coulomb Material Model<a class="headerlink" href="#tm-17-mohrcoulomb-material-model" title="Link to this heading"></a></h1>
+<!-- Source: TM-17.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T09:41:19.365967Z -->
+<section id="material-model">
+<span id="171-material-model"></span><h2>17.1 Material Model<a class="headerlink" href="#material-model" title="Link to this heading"></a></h2>
+<p>The Mohr–Coulomb model is widely used for brittle materials such as soil and concrete. Integration uses spectral return mapping, with nested iteration for shell and plane stress conditions.</p>
+<p>The Mohr–Coulomb yield condition is written in principal stresses. For <span class="math notranslate nohighlight">\(\sigma_{1} \geqq \sigma_{2} \geqq \sigma_{3}\)</span>, it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\mathbf{\sigma},\kappa) = (\sigma_{1} - \sigma_{3}) + (\sigma_{1} + \sigma_{3})\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}
+
+\]</div><span class="equation-number">(17.1)</span></div>
+<p>Its multisurface representation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1}\left( \mathbf{\sigma},\kappa \right) = \left( \sigma_{1} - \sigma_{3} \right) + \left( \sigma_{1} + \sigma_{3} \right)\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{2}\left( \mathbf{\sigma},\kappa \right) = \left( \sigma_{2} - \sigma_{3} \right) + \left( \sigma_{2} + \sigma_{3} \right)\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{3}\left( \mathbf{\sigma},\kappa \right) = \left( \sigma_{2} - \sigma_{1} \right) + \left( \sigma_{2} + \sigma_{1} \right)\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{4}\left( \mathbf{\sigma},\kappa \right) = \left( \sigma_{3} - \sigma_{1} \right) + \left( \sigma_{3} + \sigma_{1} \right)\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{5}(\mathbf{\sigma},\kappa) = (\sigma_{3} - \sigma_{2}) + (\sigma_{3} + \sigma_{2})\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{6}(\mathbf{\sigma},\kappa) = (\sigma_{1} - \sigma_{2}) + (\sigma_{1} + \sigma_{2})\sin{\varphi(\kappa)} - 2c(\kappa)\cos{\varphi(\kappa)}&#92;)</span></td>
+<td class="equation-number">(17.2)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> is stress, <span class="math notranslate nohighlight">\(\kappa\)</span> the internal variable, <span class="math notranslate nohighlight">\(c(\kappa)\)</span> cohesion, and <span class="math notranslate nohighlight">\(\varphi(\kappa)\)</span> the angle of internal friction. <strong class="tm-ref">Figure 17.1</strong> shows the yield surface in principal stress space. Either associated or nonassociated flow can be used.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \sum_{i = 1}^{6}{{\dot{\lambda}}_{i}\frac{\partial G_{i}}{\partial\mathbf{\sigma}}}
+
+\]</div><span class="equation-number">(17.3)</span></div>
+<p><img alt="" src="../../Theory/media/TM-17/image001.png" /></p>
+<p class="caption-below"><strong>Figure 17.1</strong> Mohr-Coulomb yield criterion</p>
+<p>The plastic multipliers <span class="math notranslate nohighlight">\(\lambda_{i}\)</span> correspond to the yield functions in Eq. (17.2). The plastic potential <span class="math notranslate nohighlight">\(G_{i}\)</span> has the form of <span class="math notranslate nohighlight">\(F_{i}\)</span> with the angle <span class="math notranslate nohighlight">\(\varphi(\kappa)\)</span> replaced by the dilatancy angle <span class="math notranslate nohighlight">\(\psi(\kappa)\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G(\mathbf{\sigma},\kappa) = (\sigma_{1} - \sigma_{3}) + \left( \sigma_{1} + \sigma_{3} \right)\sin{\psi(\kappa)} - 2c(\kappa)\cos{\psi(\kappa)}
+
+\]</div><span class="equation-number">(17.4)</span></div>
+<p>For associated flow, <span class="math notranslate nohighlight">\(\varphi(\kappa) = \psi(\kappa)\)</span>.</p>
+<p>Isotropic hardening can generally be defined through strain hardening, work hardening, or associative isotropic hardening. The Mohr–Coulomb model has different strengths <span class="math notranslate nohighlight">\(\sigma_{Y}\)</span> in uniaxial tension and compression, so the present formulation omits work hardening. Associative hardening is also undefined here if <span class="math notranslate nohighlight">\(\varphi\)</span> depends on the internal variable. Strain hardening allows <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\varphi(\kappa)\)</span>, and <span class="math notranslate nohighlight">\(\psi(\kappa)\)</span>. Associative isotropic hardening is considered only for <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\varphi(\kappa) = const.\)</span>, and <span class="math notranslate nohighlight">\(\psi(\kappa) = const.\)</span>.</p>
+<p>The Mohr–Coulomb governing equations fall into four cases when the nondifferentiable corners and apex are included.</p>
+<p>(1) Main plane(<span class="math notranslate nohighlight">\(\sigma_{1}\rangle\sigma_{2}\rangle\sigma_{3}\)</span> )</p>
+<p>On the main plane <span class="math notranslate nohighlight">\(F_{1} = 0\)</span>, and only <span class="math notranslate nohighlight">\({\overset{˙}{\lambda}}_{1}\)</span> is nonzero. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = {\dot{\lambda}}_{1}\begin{bmatrix} \alpha(\kappa) \\ 0 \\ \beta(\kappa) \end{bmatrix}
+
+\]</div><span class="equation-number">(17.5)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span> and <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = 1 + \sin{\psi(\kappa)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta(\kappa) = - 1 + \sin{\psi(\kappa)}&#92;)</span></td>
+<td class="equation-number">(17.6)</td>
+</tr>
+</table>
+</div><p>The hardening rule follows as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2}{\sqrt{3}}{\dot{\lambda}}_{1}\sqrt{1 + \sin^{2}{\psi(\kappa)}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.7a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = 2\cos\varphi(\kappa){\dot{\lambda}}_{1}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.7b)</td>
+</tr>
+</table>
+</div><p>(2) Left corner(<span class="math notranslate nohighlight">\(\sigma_{1} = \sigma_{2}\rangle\sigma_{3}\)</span> )</p>
+<p>At the left corner <span class="math notranslate nohighlight">\(F_{1} = 0\)</span> and <span class="math notranslate nohighlight">\(F_{2} = 0\)</span>, with nonzero <span class="math notranslate nohighlight">\({\overset{˙}{\lambda}}_{1}\)</span> and <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{2}}\)</span>. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \begin{bmatrix} \alpha(\kappa) &amp; 0 \\ 0 &amp; \alpha(\kappa) \\ \beta(\kappa) &amp; \beta(\kappa) \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{2} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.8)</span></div>
+<p>The hardening rule follows as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2}{\sqrt{3}}\sqrt{({\dot{\lambda}}_{1}^{2} + {\dot{\lambda}}_{1}{\dot{\lambda}}_{2} + {\dot{\lambda}}_{2}^{2})(1 + \sin^{2}\psi) - 2{\dot{\lambda}}_{1}{\dot{\lambda}}_{2}\sin\psi}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.9a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = 2\cos\varphi({\dot{\lambda}}_{1} + {\dot{\lambda}}_{2})&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.10b)</td>
+</tr>
+</table>
+</div><p>(3) Right corner (<span class="math notranslate nohighlight">\(\sigma_{1}\rangle\sigma_{2} = \sigma_{3}\)</span> )</p>
+<p>At the right corner <span class="math notranslate nohighlight">\(F_{1} = 0\)</span> and <span class="math notranslate nohighlight">\(F_{6} = 0\)</span>, with nonzero <span class="math notranslate nohighlight">\({\overset{˙}{\lambda}}_{1}\)</span> and <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{6}}\)</span>. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \begin{bmatrix} \alpha(\kappa) &amp; \alpha(\kappa) \\ 0 &amp; \beta(\kappa) \\ \beta(\kappa) &amp; 0 \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{6} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.11)</span></div>
+<p>The hardening rule follows as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2}{\sqrt{3}}\sqrt{({\dot{\lambda}}_{1}^{2} + {\dot{\lambda}}_{1}{\dot{\lambda}}_{6} + {\dot{\lambda}}_{6}^{2})(1 + \sin^{2}\psi) + 2{\dot{\lambda}}_{1}{\dot{\lambda}}_{6}\sin\psi}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.12a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = 2\cos\varphi({\dot{\lambda}}_{1} + {\dot{\lambda}}_{6})&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.12b)</td>
+</tr>
+</table>
+</div><p>(4) Apex (<span class="math notranslate nohighlight">\(\sigma_{1} = \sigma_{2} = \sigma_{3}\)</span> )</p>
+<p>At the apex, separate the volumetric and deviatoric parts of the elastic relation as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p = K\mathbf{\varepsilon}_{v}^{e}&#92;)</span></td>
+<td class="equation-number">(17.13a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} = 2G\begin{Bmatrix} e_{1}^{e} \\ e_{2}^{e} \\ e_{3}^{e} \end{Bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(17.13b)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{v}\)</span> is volumetric strain (<span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{v} = \varepsilon_{1} + \varepsilon_{2} + \varepsilon_{3}\)</span>), <span class="math notranslate nohighlight">\(e_{i}\)</span> is deviatoric strain (<span class="math notranslate nohighlight">\(e_{i} = \varepsilon_{i} - 1/3\mathbf{\varepsilon}_{v}\)</span>), and superscript <span class="math notranslate nohighlight">\(e\)</span> denotes elastic strain.</p>
+<p>At the apex <span class="math notranslate nohighlight">\(F_{i} = 0\)</span> <span class="math notranslate nohighlight">\(i = 1,2,...,6\)</span>, and all plastic multipliers can be nonzero. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \begin{bmatrix} \alpha(\kappa) &amp; 0 &amp; \beta(\kappa) &amp; \beta(\kappa) &amp; 0 &amp; \alpha(\kappa) \\ 0 &amp; \alpha(\kappa) &amp; \alpha(\kappa) &amp; 0 &amp; \beta(\kappa) &amp; \beta(\kappa) \\ \beta(\kappa) &amp; \beta(\kappa) &amp; 0 &amp; \alpha(\kappa) &amp; \alpha(\kappa) &amp; 0 \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{2} \\ {\dot{\lambda}}_{3} \\ {\dot{\lambda}}_{4} \\ {\dot{\lambda}}_{5} \\ {\dot{\lambda}}_{6} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.14)</span></div>
+<p>This expression gives the following relation directly.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\varepsilon}}_{v}^{p} = {\dot{\varepsilon}}_{1}^{p} + {\dot{\varepsilon}}_{2}^{p} + {\dot{\varepsilon}}_{3}^{p} = 2\sin\psi\sum_{i = 1}^{6}{\dot{\lambda}}_{i}
+
+\]</div><span class="equation-number">(17.15)</span></div>
+<p>At the apex <span class="math notranslate nohighlight">\(\sigma_{1} = \sigma_{2} = \sigma_{3} = p\)</span> (<span class="math notranslate nohighlight">\(p = (\sigma_{1} + \sigma_{2} + \sigma_{3})/3\)</span>), so the yield function <span class="math notranslate nohighlight">\(F_{i}\)</span> reduces to the following function of <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(\kappa\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(p,\kappa) = 2p\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa)
+
+\]</div><span class="equation-number">(17.16)</span></div>
+<p>For strain hardening, use</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \sqrt{\frac{2}{3}}\sqrt{({\dot{\varepsilon}}_{1}^{p})^{2} + ({\dot{\varepsilon}}_{2}^{p})^{2} + ({\dot{\varepsilon}}_{3}^{p})^{2}}  = \sqrt{\frac{2}{3}}\sqrt{({\dot{e}}_{1}^{p} + \frac{1}{3}{\dot{\varepsilon}}_{v}^{p})^{2} + ({\dot{e}}_{2}^{p} + \frac{1}{3}{\dot{\varepsilon}}_{v}^{p})^{2} + ({\dot{e}}_{3}^{p} + \frac{1}{3}{\dot{\varepsilon}}_{v}^{p})^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.17)</td>
+</tr>
+</table>
+</div><p>For associative isotropic hardening,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = 2\cos\varphi\sum_{i = 1}^{6}{\dot{\lambda}}_{i}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.18)</td>
+</tr>
+</table>
+</div><p>Combining with Eq. (17.15) and eliminating the plastic multipliers in favor of volumetric plastic strain gives the following associative isotropic hardening rule for <span class="math notranslate nohighlight">\(\sin\psi \neq 0\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{\cos\varphi}{\sin\psi}{\dot{\varepsilon}}_{v}^{p}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.19)</td>
+</tr>
+</table>
+</div></section>
+<section id="hardening-functions">
+<span id="172-hardening-functions"></span><h2>17.2 Hardening Functions<a class="headerlink" href="#hardening-functions" title="Link to this heading"></a></h2>
+<p>For brittle materials such as soil and concrete, the Mohr–Coulomb model requires <span class="math notranslate nohighlight">\(\kappa - c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\kappa - \varphi(\kappa)\)</span>, and <span class="math notranslate nohighlight">\(\kappa - \psi(\kappa)\)</span>. Unlike von Mises or Tresca plasticity, <span class="math notranslate nohighlight">\(\kappa\)</span> no longer coincides with uniaxial plastic strain. The following example determines cohesion from uniaxial compression for constant friction and dilatancy angles (<span class="math notranslate nohighlight">\(\varphi(\kappa) = \varphi_{0}\)</span>, <span class="math notranslate nohighlight">\(\psi(\kappa) = \psi_{0}\)</span>).</p>
+<p>The principal stress and plastic strain in uniaxial compression are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ \mathbf{\sigma} \end{Bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.20)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\sigma_{3}\langle 0\)</span> holds and the state is on the left corner. Assuming <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}: = \overset{˙}{\lambda_{1}} = \overset{˙}{\lambda_{2}}\)</span> gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = 2\dot{\lambda}\sqrt{(1 + \sin^{2}\psi_{0}) - \frac{2}{3}{sin\psi}_{0}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.21a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = 4\dot{\lambda}{cos\varphi}_{0}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.22b)</td>
+</tr>
+</table>
+</div><p>Therefore,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix} = \dot{\lambda}\begin{bmatrix} 1 + {sin\psi}_{0} \\ 1 + {sin\psi}_{0} \\ 2( - 1 + {sin\psi}_{0}) \end{bmatrix}
+
+\]</div><span class="equation-number">(17.23)</span></div>
+<p>The relation to uniaxial compressive plastic strain <span class="math notranslate nohighlight">\({\varepsilon_{3}}^{p}\)</span> is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{\sqrt{(1 + \sin^{2}\psi_{0}) - \frac{2}{3}{sin\psi}_{0}}}{- 1 + {sin\psi}_{0}}{\dot{\varepsilon}}_{3}^{p}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.24a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2{cos\varphi}_{0}}{- 1 + {sin\psi}_{0}}{\dot{\varepsilon}}_{3}^{p}&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.25a)</td>
+</tr>
+</table>
+</div><p>In three dimensions, order the principal stresses as <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{\max}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{mid}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{\min}\)</span>. The three-dimensional Mohr circles of <strong class="tm-ref">Figure 14.13</strong> give the Mohr–Coulomb criterion as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\sigma_{1},\sigma_{2},\sigma_{3}) = (\mathbf{\sigma}_{\max} - \mathbf{\sigma}_{\min}) + (\mathbf{\sigma}_{\max} + \mathbf{\sigma}_{\min})\sin\varphi - 2c\cos\varphi
+
+\]</div><span class="equation-number">(17.26)</span></div>
+<p><img alt="" src="../../Theory/media/TM-17/image002.png" /></p>
+<p class="caption-below"><strong>Figure 17.2</strong> Failure envelope of the Mohr-Coulomb yield criterion</p>
+<p><strong class="tm-ref">Figure 17.3</strong> identifies special points of the failure envelope. A and B correspond to plane stress. At A, different inner circles fit within the outer circle through A. For a uniaxial compressive strength <span class="math notranslate nohighlight">\(f_{c}\)</span>, varying <span class="math notranslate nohighlight">\(a\)</span> under the principal stress condition <span class="math notranslate nohighlight">\(f_{c} \geqq a \geqq 0\)</span> gives these inner circles, with limits <span class="math notranslate nohighlight">\(f_{c} = a\rangle 0\)</span> and <span class="math notranslate nohighlight">\(f_{c}\rangle a = 0\)</span>. Thus compression at <span class="math notranslate nohighlight">\(f_{c}\)</span> satisfies yield for the transverse in-plane stresses represented by the admissible inner circles. B has the analogous interpretation for uniaxial tensile strength <span class="math notranslate nohighlight">\(f_{t}\)</span>. At C the outer and inner circles have zero radius, representing hydrostatic pressure <span class="math notranslate nohighlight">\(c\, cot\varphi\)</span>. The values are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{t} = \frac{2c\cos\varphi}{1 + \sin\varphi}&#92;)</span></td>
+<td class="equation-number">(17.27)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = \frac{2c\cos\varphi}{1 - \sin\varphi}&#92;)</span></td>
+<td class="equation-number">(17.28)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p_{f} = c\cot\varphi&#92;)</span></td>
+<td class="equation-number">(17.29)</td>
+</tr>
+</table>
+</div><p><img alt="" src="../../Theory/media/TM-17/image003.png" /></p>
+<p class="caption-below"><strong>Figure 17.3</strong> Singular points of the Mohr-Coulomb yield criterion</p>
+<p>In two-dimensional stress the yield curve consists of straight segments (<strong class="tm-ref">Figure 14.22</strong>). The uniaxial strengths are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{t} = f_{bt} = \frac{2c\cos\varphi}{1 + \sin\varphi}&#92;)</span> <span class="math notranslate nohighlight">&#92;(f_{c} = f_{bc} = \frac{2c\cos\varphi}{1 - \sin\varphi}&#92;)</span></td>
+<td class="equation-number">(17.30)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(f_{t}\)</span> and <span class="math notranslate nohighlight">\(f_{c}\)</span> are the uniaxial tensile and compressive strengths, and <span class="math notranslate nohighlight">\(f_{bt}\)</span> and <span class="math notranslate nohighlight">\(f_{bc}\)</span> the biaxial tensile and compressive strengths. In terms of the uniaxial strengths, the cohesion and friction angle are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi = \sin^{- 1}\left( \frac{f_{c} - f_{t}}{f_{c} + f_{t}} \right),c = \frac{1}{2}\sqrt{f_{c}f_{t}}
+
+\]</div><span class="equation-number">(17.31)</span></div>
+<p>The internal friction angle <span class="math notranslate nohighlight">\(\varphi\)</span> increases with soil compaction. Values cited here are 0° for pure clay, 30–40° for loose sand, 40–45° for dense sand, and 37° for concrete. A common model holds the friction angle constant and applies hardening to cohesion <span class="math notranslate nohighlight">\(c\)</span>. Cohesion can then be obtained from uniaxial tests as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+c = f_{c}\frac{(1 - \sin\varphi)}{2\cos\varphi}
+
+\]</div><span class="equation-number">(17.32)</span></div>
+<p>The internal variable <span class="math notranslate nohighlight">\(\kappa\)</span> must be converted from uniaxial plastic strain.</p>
+<p><img alt="" src="../../Theory/media/TM-17/image004.png" /></p>
+<p class="caption-below"><strong>Figure 17.4</strong> Mohr-Coulomb yield criterion under biaxial stress</p>
+</section>
+<section id="numerical-integration">
+<span id="173-numerical-integration"></span><h2>17.3 Numerical Integration<a class="headerlink" href="#numerical-integration" title="Link to this heading"></a></h2>
+<p>Integrate Mohr–Coulomb plasticity in principal stress space. First attempt a one-vector return to the main plane. Depending on the admissibility checks, use a two-vector corner return or a return to the apex. Finally transform back to the original stress space.</p>
+<section id="one-vector-return-mapping">
+<span id="1731-one-vector-return-mapping"></span><h3>17.3.1 One-vector return mapping<a class="headerlink" href="#one-vector-return-mapping" title="Link to this heading"></a></h3>
+<p>For a one-vector return to the main plane, backward Euler integration gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}(\begin{Bmatrix} \varepsilon_{1} \\ \varepsilon_{2} \\ \varepsilon_{3} \end{Bmatrix} - \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix})&#92;)</span></td>
+<td class="equation-number">(17.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}_{0} + \Delta\lambda_{1}\begin{Bmatrix} 1 + \sin\psi(\kappa) \\ 0 \\  - 1 + \sin\psi(\kappa) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.34)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\Delta\lambda_{1}\sqrt{1 + \sin^{2}\psi(\kappa)}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.35a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + 2\cos\varphi\Delta\lambda&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.35b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = (\sigma_{1} - \sigma_{3}) + (\sigma_{1} + \sigma_{3})\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa) = 0&#92;)</span></td>
+<td class="equation-number">(17.36)</td>
+</tr>
+</table>
+</div><p>Here subscript n+1 is omitted and n is replaced by 0. Combining elasticity and the flow rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} \sigma_{1}^{tr} \\ \sigma_{2}^{tr} \\ \sigma_{3}^{tr} \end{Bmatrix} - \Delta\lambda_{1}\begin{Bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \\ (2K - \frac{4}{3}G)\sin\psi(\kappa) \\  - 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.37)</span></div>
+<p>Substituting into the yield condition gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = (\sigma_{1}^{tr} - \sigma_{3}^{tr}) + (\sigma_{1}^{tr} + \sigma_{3}^{tr})\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa) - A(\kappa)\Delta\lambda_{1} = 0&#92;)</span></td>
+<td class="equation-number">(17.38)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(A(\kappa) = 4G + (4K + \frac{4}{3}G)\sin\psi(\kappa)\sin\varphi(\kappa)&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.39)</td>
+</tr>
+</table>
+</div><p>Equations (17.35a) and (17.38) must hold simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>.</p>
+<section id="non-constant-dilatant-angle">
+<span id="1-non-constant-dilatant-angle"></span><h4>(1) Non-constant dilatant angle<a class="headerlink" href="#non-constant-dilatant-angle" title="Link to this heading"></a></h4>
+<p>For strain hardening with the dilatancy angle depending on the internal variable (<span class="math notranslate nohighlight">\(\psi(\kappa)\)</span>), solve Eqs. (17.35a) and (17.38) by Newton iteration in <span class="math notranslate nohighlight">\(\kappa\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \end{Bmatrix} = - \begin{Bmatrix} R \\ F \end{Bmatrix}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \kappa \\ \Delta\lambda_{1} \end{Bmatrix} = \begin{Bmatrix} \kappa \\ \Delta\lambda_{1} \end{Bmatrix} + \begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.40)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = \kappa - \kappa_{0} - \frac{2}{\sqrt{3}}\Delta\lambda\sqrt{1 + \sin^{2}\psi(\kappa)} = 0&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.41)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix} = \begin{bmatrix} \frac{\partial R}{\partial\kappa} &amp; \frac{\partial R}{\partial\Delta\lambda_{1}} \\ \frac{\partial F_{1}}{\partial\kappa} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.42)</td>
+</tr>
+</table>
+</div><p>The components of <span class="math notranslate nohighlight">\(J\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{11} = \frac{\partial R}{\partial\kappa} = 1 - \frac{2}{\sqrt{3}}\Delta\lambda_{1}\frac{\sin\psi\cos\psi\frac{d\psi}{d\kappa}}{\sqrt{1 + \sin^{2}\psi(\kappa)}}&#92;)</span></td>
+<td class="equation-number">(17.43a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{12} = \frac{\partial R}{\partial(\Delta\lambda_{1})} = - \frac{2}{\sqrt{3}}\sqrt{1 + \sin^{2}\psi(\kappa)}&#92;)</span></td>
+<td class="equation-number">(17.43b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{21} = \frac{\partial F_{1}}{\partial\kappa} = (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1}&#92;)</span></td>
+<td class="equation-number">(17.43c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{22} = \frac{\partial F_{1}}{\partial(\Delta\lambda_{1})} = - A&#92;)</span></td>
+<td class="equation-number">(17.43d)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>with</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dA}{d\kappa} = (4K + \frac{4}{3}G)\left\lbrack \cos\psi\sin\varphi\frac{d\psi}{d\kappa} + \sin\psi\cos\varphi\frac{d\varphi}{d\kappa} \right\rbrack&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.44)</td>
+</tr>
+</table>
+</div><p>Differentiate the discrete equations with <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as the independent variable to obtain the consistent tangent. For a one-vector return on the main plane, Eq. (17.37) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} - \begin{bmatrix} \Delta\lambda_{1}(2K + \frac{2}{3}G)\cos\psi\frac{d\psi}{d\kappa} &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\ \Delta\lambda_{1}(2K - \frac{4}{3}G)\cos\psi\frac{d\psi}{d\kappa} &amp; (2K - \frac{4}{3}G)\sin\psi \\ \Delta\lambda_{1}(2K + \frac{2}{3}G)\cos\psi\frac{d\psi}{d\kappa} &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \end{bmatrix}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.45)</span></div>
+<p>At the converged state <span class="math notranslate nohighlight">\(dR = {dF}_{1} = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dR \\ dF_{1} \end{Bmatrix} = \begin{bmatrix} \frac{\partial R}{\partial\varepsilon_{1}} &amp; \frac{\partial R}{\partial\varepsilon_{2}} &amp; \frac{\partial R}{\partial\varepsilon_{3}} \\ \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} + \mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \end{Bmatrix} = 0
+
+\]</div><span class="equation-number">(17.46)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \end{Bmatrix} = - \mathbf{J}^{- 1}\begin{bmatrix} \frac{\partial R}{\partial\varepsilon_{1}} &amp; \frac{\partial R}{\partial\varepsilon_{2}} &amp; \frac{\partial R}{\partial\varepsilon_{3}} \\ \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.47)</span></div>
+<p>The yield-function terms depending on <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> may be written as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{1}^{tr} - \sigma_{3}^{tr} = 2G\varepsilon_{1}^{e,tr} - 2G\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.48a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{1}^{tr} + \sigma_{3}^{tr} = (2K + \frac{2}{3}G)\varepsilon_{1}^{e,tr} + (2K - \frac{4}{3}G)\varepsilon_{2}^{e,tr} + (2K + \frac{2}{3}G)\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.48b)</td>
+</tr>
+</table>
+</div><p>Using <span class="math notranslate nohighlight">\(d\varepsilon_{i} = d{\varepsilon_{i}}^{e,tr}\ where\ i = 1,2,3\)</span> and <span class="math notranslate nohighlight">\(\partial R/\partial\varepsilon_{i} = 0\)</span> from the hardening function in Eq. (17.41) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \frac{\partial R}{\partial\varepsilon_{1}} &amp; \frac{\partial R}{\partial\varepsilon_{2}} &amp; \frac{\partial R}{\partial\varepsilon_{3}} \\ \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \end{bmatrix}
+
+\]</div><span class="equation-number">(17.49)</span></div>
+<p>Substituting Eqs. (17.70) and (17.72) into Eq. (17.68) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.50)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \mathbf{H}_{\psi}\mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}
+
+\]</div><span class="equation-number">(17.51)</span></div>
+<p>with</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\psi} = \begin{bmatrix} \Delta\lambda_{1}(2K + \frac{2}{3}G)\cos\psi\frac{d\psi}{d\kappa} &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\ \Delta\lambda_{1}(2K - \frac{4}{3}G)\cos\psi\frac{d\psi}{d\kappa} &amp; (2K - \frac{4}{3}G)\sin\psi \\ \Delta\lambda_{1}(2K + \frac{2}{3}G)\cos\psi\frac{d\psi}{d\kappa} &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \end{bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(17.52a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\varphi} = \begin{bmatrix} 0 &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi \\ 0 &amp; (2K - \frac{4}{3}G)\sin\varphi \\ 0 &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.52b)</td>
+</tr>
+</table>
+</div><p>Even with associated flow (<span class="math notranslate nohighlight">\(\varphi = \psi\)</span>), which gives <span class="math notranslate nohighlight">\(H_{\psi} = H_{\varphi}\)</span>, <span class="math notranslate nohighlight">\(J\)</span> may be nonsymmetric. The consistent tangent is then nonsymmetric.</p>
+</section>
+<section id="constant-dilatant-angle">
+<span id="2-constant-dilatant-angle"></span><h4>(2) Constant dilatant angle<a class="headerlink" href="#constant-dilatant-angle" title="Link to this heading"></a></h4>
+<p>For strain hardening with constant dilatancy angle (<span class="math notranslate nohighlight">\(\psi(\kappa) = const\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> determines <span class="math notranslate nohighlight">\(\kappa\)</span>. For associative isotropic hardening, <span class="math notranslate nohighlight">\(d\varphi/d\kappa = d\psi/d\kappa = 0\)</span> likewise permits calculation of <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>. Newton iteration therefore requires only <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> as an unknown.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda_{1}) = - F&#92;)</span></td>
+<td class="equation-number">(17.53)</td>
+</tr>
+<tr>
+<td></td>
+<td>with <span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = \Delta\lambda_{1} + d(\Delta\lambda_{1})&#92;)</span>,</td>
+<td class="equation-number">(17.54)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\Delta\lambda\sqrt{1 + \sin^{2}\psi}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.55a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + 2\cos\varphi\Delta\lambda_{1}&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.55b)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J: = \frac{dF}{d(\Delta\lambda)} = \left\lbrack (\sigma_{1}^{t} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \Delta\lambda_{1}\frac{dA}{d\kappa} \right\rbrack\frac{d\kappa}{d(\Delta\lambda_{1})} - A&#92;)</span></td>
+<td class="equation-number">(17.56)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>with</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dA}{d\kappa} = (4K + \frac{4}{3}G)\sin\psi\cos\varphi\frac{d\varphi}{d\kappa}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.57)</td>
+</tr>
+</table>
+</div><p>Differentiating Eq. (17.55a) gives <span class="math notranslate nohighlight">\(d\kappa/d(\Delta\lambda)\)</span> as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\lambda_{1})} = \frac{1 + \sin^{2}\psi}{\frac{\sqrt{3}}{2}\sqrt{1 + \sin^{2}\psi}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.58a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\lambda_{1})} = 2\cos\varphi&#92;)</span> (associative isotropic hardening),</td>
+<td class="equation-number">(17.58b)</td>
+</tr>
+</table>
+</div><p>Equation (17.58b) for associative isotropic hardening uses <span class="math notranslate nohighlight">\(d\varphi/d\kappa = 0\)</span>. Substituting this relation simplifies Eqs. (17.56) and (17.57).</p>
+<p>Differentiate the discrete equations with <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as the independent variable. Since <span class="math notranslate nohighlight">\(\psi\)</span> is constant, Eq. (17.37) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} - \begin{Bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi \\ (2K - \frac{4}{3}G)\sin\psi \\  - 2G + (2K + \frac{2}{3}G)\sin\psi \end{Bmatrix}d(\Delta\lambda_{1})
+
+\]</div><span class="equation-number">(17.59)</span></div>
+<p>At the converged yield state <span class="math notranslate nohighlight">\(dF = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = \begin{bmatrix} \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} + Jd(\Delta\lambda_{1}) = 0
+
+\]</div><span class="equation-number">(17.60)</span></div>
+<p>Thus <span class="math notranslate nohighlight">\(d(\Delta\lambda_{1})\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda_{1}) = - \frac{1}{J}\begin{bmatrix} \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.61)</span></div>
+<p>Using Eq. (17.48a) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix} = \left\lbrack \begin{matrix} 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi &amp; - 2G +  \end{matrix}(2K + \frac{2}{3}G)\sin\varphi \right\rbrack
+
+\]</div><span class="equation-number">(17.62)</span></div>
+<p>Substituting Eqs. (17.62) and (17.61) into Eq. (17.59) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.63)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \frac{1}{J}\mathbf{H}_{\psi}\mathbf{H}_{\varphi}^{T}
+
+\]</div><span class="equation-number">(17.64)</span></div>
+<p>with</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\psi} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi \\ (2K - \frac{4}{3}G)\sin\psi \\  - 2G + (2K + \frac{2}{3}G)\sin\psi \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\varphi} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\varphi \\ (2K - \frac{4}{3}G)\sin\varphi \\  - 2G + (2K + \frac{2}{3}G)\sin\varphi \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.65)</td>
+</tr>
+</table>
+</div><p>With associated flow (<span class="math notranslate nohighlight">\(\varphi = \psi\)</span>), <span class="math notranslate nohighlight">\(H_{\psi} = H_{\varphi}\)</span>, and the tangent is symmetric regardless of the hardening rule in this case. Thus for <span class="math notranslate nohighlight">\(\varphi = \psi = const.\)</span> and <span class="math notranslate nohighlight">\(c = c(\kappa)\)</span> with return to the main plane, the tangent is symmetric.</p>
+</section>
+</section>
+<section id="two-vector-return-mapping-for-left-corner">
+<span id="1732-two-vector-return-mapping-for-left-corner"></span><h3>17.3.2 Two-vector return mapping for left corner<a class="headerlink" href="#two-vector-return-mapping-for-left-corner" title="Link to this heading"></a></h3>
+<p>At a corner, two flow vectors participate in the return. For the left corner, the discrete flow and hardening rules are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}_{0} + \begin{bmatrix} \alpha(\kappa) &amp; 0 \\ 0 &amp; \alpha(\kappa) \\ \beta(\kappa) &amp; \beta(\kappa) \end{bmatrix}\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.66)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi(\kappa)) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi(\kappa)}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.67a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + 2\cos\varphi(\Delta\lambda_{1} + \Delta\lambda_{2})&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.67b)</td>
+</tr>
+</table>
+</div><p>Combining elasticity and the flow rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} \sigma_{1}^{tr} \\ \sigma_{2}^{tr} \\ \sigma_{3}^{tr} \end{Bmatrix} - \Delta\lambda_{1}\begin{Bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \\ (2K - \frac{4}{3}G)\sin\psi(\kappa) \\  - 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \end{Bmatrix} - \Delta\lambda_{2}\begin{Bmatrix} (2K - \frac{4}{3}G)\sin\psi(\kappa) \\ 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \\  - 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.68)</span></div>
+<p>Substituting into the yield condition gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = (\sigma_{1}^{tr} - \sigma_{3}^{tr}) + (\sigma_{1}^{tr} + \sigma_{3}^{tr})\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa) - A(\kappa)\Delta\lambda_{1} - B(\kappa)\Delta\lambda_{2} = 0&#92;)</span></td>
+<td class="equation-number">(17.69a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{2} = (\sigma_{2}^{tr} - \sigma_{3}^{tr}) + (\sigma_{2}^{tr} + \sigma_{3}^{tr})\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa) - B(\kappa)\Delta\lambda_{1} - A(\kappa)\Delta\lambda_{2} = 0&#92;)</span></td>
+<td class="equation-number">(17.69b)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(A(\kappa) = 4G + (4K + \frac{4}{3}G)\sin\psi(\kappa)\sin\varphi(\kappa)&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(B(\kappa) = 2G(1 - \sin\psi(\kappa) - \sin\varphi(\kappa)) + (4K - \frac{2}{3}G)\sin\psi(\kappa)\sin\varphi(\kappa)&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.70)</td>
+</tr>
+</table>
+</div><p>Equations (17.81a) and (17.84) must hold simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span>.</p>
+<section id="id1">
+<span id="1-non-constant-dilatant-angle_1"></span><h4>(1) Non-constant dilatant angle<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>For strain hardening with dilatancy depending on the internal variable (<span class="math notranslate nohighlight">\(\psi(\kappa)\)</span>), apply Newton’s method to Eqs. (17.67a) and (17.69a) with unknowns <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix} = - \begin{Bmatrix} R \\ F_{1} \\ F_{2} \end{Bmatrix}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \kappa \\ \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix} = \begin{Bmatrix} \kappa \\ \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix} + \begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.71)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = \kappa - \kappa_{0} - \frac{2}{\sqrt{3}}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi(\kappa)) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi(\kappa)} = 0&#92;)</span></td>
+<td class="equation-number">(17.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} &amp; J_{13} \\ J_{21} &amp; J_{22} &amp; J_{23} \\ J_{31} &amp; J_{32} &amp; J_{33} \end{bmatrix} = \begin{bmatrix} \frac{\partial R}{\partial\kappa} &amp; \frac{\partial R}{\partial\Delta\lambda_{1}} &amp; \frac{\partial R}{\partial\Delta\lambda_{2}} \\ \frac{\partial F_{1}}{\partial\kappa} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{2}} \\ \frac{\partial F_{2}}{\partial\kappa} &amp; \frac{\partial F_{2}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{2}}{\partial\Delta\lambda_{2}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.73)</td>
+</tr>
+</table>
+</div><p>The components of <span class="math notranslate nohighlight">\(J\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{11} = \frac{\partial R}{\partial\kappa} = 1 - \frac{2}{\sqrt{3}}\frac{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})\sin\psi\cos\psi - \Delta\lambda_{1}\Delta\lambda_{2}\cos\psi}{\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi}}\frac{d\psi}{d\kappa}&#92;)</span></td>
+<td class="equation-number">(17.74a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{12} = \frac{\partial R}{\partial(\Delta\lambda_{1})} = - \frac{1}{\sqrt{3}}\frac{(2\Delta\lambda_{1} + \Delta\lambda_{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{2}\sin\psi}{\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi}}&#92;)</span></td>
+<td class="equation-number">(17.74b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{13} = \frac{\partial R}{\partial(\Delta\lambda_{2})} = - \frac{1}{\sqrt{3}}\frac{(\Delta\lambda_{1} + 2\Delta\lambda_{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\sin\psi}{\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi}}&#92;)</span></td>
+<td class="equation-number">(17.74c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{21} = \frac{\partial F_{1}}{\partial\kappa} = (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1} - \frac{dB}{d\kappa}\Delta\lambda_{2}&#92;)</span></td>
+<td class="equation-number">(17.74d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{22} = \frac{\partial F_{1}}{\partial(\Delta\lambda_{1})} = - A&#92;)</span></td>
+<td class="equation-number">(17.74e)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{23} = \frac{\partial F_{1}}{\partial(\Delta\lambda_{2})} = - B&#92;)</span></td>
+<td class="equation-number">(17.74f)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{31} = \frac{\partial F_{2}}{\partial\kappa} = (\sigma_{2}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dB}{d\kappa}\Delta\lambda_{1} - \frac{dA}{d\kappa}\Delta\lambda_{2}&#92;)</span></td>
+<td class="equation-number">(17.74g)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{32} = \frac{\partial F_{2}}{\partial(\Delta\lambda_{1})} = - B&#92;)</span></td>
+<td class="equation-number">(17.74h)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{33} = \frac{\partial F_{1}}{\partial(\Delta\lambda_{2})} = - A&#92;)</span></td>
+<td class="equation-number">(17.74i)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dA}{d\kappa} = (4K + \frac{4}{3}G)(\cos\psi\sin\varphi\frac{d\psi}{d\kappa} + \sin\psi\cos\varphi\frac{d\varphi}{d\kappa})&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dB}{d\kappa} = - 2G(\cos\psi\frac{d\psi}{d\kappa} + \cos\varphi\frac{d\varphi}{d\kappa}) + (4K - \frac{2}{3}G)(\cos\psi\sin\varphi\frac{d\psi}{d\kappa} + \sin\psi\cos\varphi\frac{d\varphi}{d\kappa})&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.75)</td>
+</tr>
+</table>
+</div><p>For <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2 = 0}\)</span>, the denominators in Eqs. (17.74a)–(17.74c) vanish. This can occur on the first iteration. Impose <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2}\)</span> and use <span class="math notranslate nohighlight">\(\Delta\lambda_{1} \rightarrow 0\)</span> to obtain the following values.</p>
+<p><span class="math notranslate nohighlight">\(J_{11} = 1\)</span>, <span class="math notranslate nohighlight">\(J_{12} = J_{13} = - \sqrt{(1 + \sin^{2}\psi) - \frac{2}{3}\sin\psi}\)</span> (<span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2} = 0\)</span> )</p>
+<p>Differentiate the discrete equations with <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as the independent variable. Equation (17.68) gives the following differential relation for the consistent tangent.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} - \mathbf{H}_{\psi}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.76)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{\psi} = \begin{bmatrix} \lbrack(2K + \frac{2}{3}G)\Delta\lambda_{1} + (2K - \frac{4}{3}G)\Delta\lambda_{2}\rbrack\cos\psi\frac{d\psi}{d\kappa} &amp; 2G + (2K + \frac{2}{3}G)\sin\psi &amp; (2K - \frac{4}{3}G)\sin\psi \\ \lbrack(2K - \frac{4}{3}G)\Delta\lambda_{1} + (2K + \frac{2}{3}G)\Delta\lambda_{2}\rbrack\cos\psi\frac{d\psi}{d\kappa} &amp; (2K - \frac{4}{3}G)\sin\psi &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\ \lbrack(2K + \frac{2}{3}G)(\Delta\lambda_{1} + \Delta\lambda_{2})\cos\psi\frac{d\psi}{d\kappa} &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \end{bmatrix}
+
+\]</div><span class="equation-number">(17.77)</span></div>
+<p>At convergence <span class="math notranslate nohighlight">\(dR = {dF}_{1} = {dF}_{2} = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dR \\ dF_{1} \\ dF_{2} \end{Bmatrix} = \mathbf{H}_{\varphi}^{T}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} + \mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(17.78)</span></div>
+<p>with</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{\varphi} = \begin{bmatrix} \frac{\partial R}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{1}} \\ \frac{\partial R}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{2}} \\ \frac{\partial R}{\partial\varepsilon_{3}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{3}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{3}} \end{bmatrix}
+
+\]</div><span class="equation-number">(17.79)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix} = - \mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.80)</span></div>
+<p>Using Eq. (17.48a), express the yield-function terms depending on <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{2}^{tr} - \sigma_{3}^{tr} = 2G\varepsilon_{2}^{e,tr} - 2G\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.81a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{2}^{tr} + \sigma_{3}^{tr} = (2K - \frac{4}{3}G)\varepsilon_{1}^{e,tr} + (2K + \frac{2}{3}G)\varepsilon_{2}^{e,tr} + (2K + \frac{2}{3}G)\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.81b)</td>
+</tr>
+</table>
+</div><p>Using <span class="math notranslate nohighlight">\(d\varepsilon_{i} = d{\varepsilon_{i}}^{e,tr}\ where\ i = 1,2,3\)</span> and <span class="math notranslate nohighlight">\(\partial R/\partial\varepsilon_{i} = 0\)</span> from the hardening function in Eq. (17.72) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{\varphi} = \begin{bmatrix} 0 &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi \\ 0 &amp; (2K - \frac{4}{3}G)\sin\varphi &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi \\ 0 &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \end{bmatrix}
+
+\]</div><span class="equation-number">(17.82)</span></div>
+<p>Substituting Eq. (17.80) into Eq. (17.76) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.83)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \mathbf{H}_{\psi}\mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}
+
+\]</div><span class="equation-number">(17.84)</span></div>
+<p>The consistent tangent in this expression is nonsymmetric.</p>
+</section>
+<section id="id2">
+<span id="2-constant-dilatant-angle_1"></span><h4>(2) Constant dilatant angle<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>For strain hardening with constant dilatancy angle (<span class="math notranslate nohighlight">\(\psi(\kappa) = const\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span> determine <span class="math notranslate nohighlight">\(\kappa\)</span>. For associative isotropic hardening, <span class="math notranslate nohighlight">\(d\varphi/d\kappa = d\psi/d\kappa = 0\)</span> likewise gives <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span>. Newton iteration therefore needs only <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span> as unknowns.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} d\Delta\lambda_{1} \\ d\Delta\lambda_{2} \end{Bmatrix} = - \begin{Bmatrix} F_{1} \\ F_{2} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.85)</span></div>
+<p>with</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix} = \begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix} + \begin{Bmatrix} d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.86)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.87a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + 2\cos\varphi(\Delta\lambda_{1} + \Delta\lambda_{2})&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.87b)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix} = \begin{bmatrix} \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{2}} \\ \frac{\partial F_{2}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{2}}{\partial\Delta\lambda_{2}} \end{bmatrix}
+
+\]</div><span class="equation-number">(17.88)</span></div>
+<p>The components of <span class="math notranslate nohighlight">\(J\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{1}}{\partial(\Delta\lambda_{1})} = \left\lbrack (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1} - \frac{dB}{d\kappa}\Delta\lambda_{2} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{1}} - A&#92;)</span></td>
+<td class="equation-number">(17.89a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{1}}{\partial(\Delta\lambda_{2})} = \left\lbrack (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1} - \frac{dB}{d\kappa}\Delta\lambda_{2} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{2}} - B&#92;)</span></td>
+<td class="equation-number">(17.89b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{2}}{\partial(\Delta\lambda_{1})} = \left\lbrack (\sigma_{2}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dB}{d\kappa}\Delta\lambda_{1} - \frac{dA}{d\kappa}\Delta\lambda_{2} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{1}} - B&#92;)</span></td>
+<td class="equation-number">(17.89c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{2}}{\partial(\Delta\lambda_{2})} = \left\lbrack (\sigma_{2}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dB}{d\kappa}\Delta\lambda_{1} - \frac{dA}{d\kappa}\Delta\lambda_{2} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{2}} - A&#92;)</span></td>
+<td class="equation-number">(17.89d)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dA}{d\kappa} = (4K + \frac{4}{3}G)\sin\psi\cos\varphi\frac{d\varphi}{d\kappa}&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dB}{d\kappa} = - 2G\cos\varphi\frac{d\varphi}{d\kappa} + (4K - \frac{2}{3}G)\sin\psi\cos\varphi\frac{d\varphi}{d\kappa}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.90)</td>
+</tr>
+</table>
+</div><p>Obtain the derivative of <span class="math notranslate nohighlight">\(\kappa\)</span> from the hardening law.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{2})} \end{bmatrix} = \frac{1}{\Delta}\begin{bmatrix} (2\Delta\lambda_{1} + \Delta\lambda_{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{2}\sin\psi \\ (\Delta\lambda_{1} + 2\Delta\lambda_{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\sin\psi \end{bmatrix}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.91a)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(\Delta = \sqrt{3}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2})(1 + \sin^{2}\psi) - 2\Delta\lambda_{1}\Delta\lambda_{2}\sin\psi}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} = \frac{\partial\kappa}{\partial(\Delta\lambda_{2})} = 2\cos\varphi&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.91b)</td>
+</tr>
+</table>
+</div><p>Equation (17.91b) for associative isotropic hardening accounts for <span class="math notranslate nohighlight">\(d\varphi/d\kappa = 0\)</span>. Substitution simplifies Eqs. (17.89a) and (17.90).</p>
+<p>At <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2} = 0\)</span> the denominator in Eq. (17.91a) vanishes. This can occur at the first iteration. Impose <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2}\)</span> and use the following values.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{2})} \end{bmatrix} = \begin{bmatrix} \sqrt{(1 + \sin^{2}\psi) - \frac{2}{3}\sin\psi} \\ \sqrt{(1 + \sin^{2}\psi) - \frac{2}{3}\sin\psi} \end{bmatrix}&#92;)</span> (strain hardening with <span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = \Delta\lambda_{2} = 0&#92;)</span> )</td>
+<td class="equation-number">(17.91c)</td>
+</tr>
+</table>
+</div><p>Differentiate the discrete equations with <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as the independent variable to obtain the consistent tangent. Since <span class="math notranslate nohighlight">\(\psi\)</span> is constant, Eq. (17.37) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} - \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi &amp; (2K - \frac{4}{3}G)\sin\psi \\ (2K - \frac{4}{3}G)\sin\psi &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\  - 2G + (2K + \frac{2}{3}G)\sin\psi &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \end{bmatrix}\begin{Bmatrix} d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.92)</span></div>
+<p>At the converged yield state <span class="math notranslate nohighlight">\({dF}_{1} = {dF}_{2} = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dF_{1} \\ dF_{2} \end{Bmatrix} = \begin{bmatrix} \frac{\partial F_{1}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{3}} \\ \frac{\partial F_{2}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} + \mathbf{J}\begin{Bmatrix} d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(17.93)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix} = - \mathbf{J}^{- 1}\begin{bmatrix} \frac{\partial F_{1}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{3}} \\ \frac{\partial F_{2}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.94)</span></div>
+<p>Using Eq. (17.75), express the yield-function terms depending on <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{2}^{tr} - \sigma_{3}^{tr} = 2G\varepsilon_{2}^{e,tr} - 2G\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.95a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{2}^{tr} + \sigma_{3}^{tr} = (2K - \frac{4}{3}G)\varepsilon_{1}^{e,tr} + (2K + \frac{2}{3}G)\varepsilon_{2}^{e,tr} + (2K + \frac{2}{3}G)\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.95b)</td>
+</tr>
+</table>
+</div><p>Since <span class="math notranslate nohighlight">\(d\varepsilon_{i} = d{\varepsilon_{i}}^{e,tr}\ where\ i = 1,2,3\)</span>, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \frac{\partial F_{1}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{3}} \\ \frac{\partial F_{2}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{2}}{\partial\varepsilon_{3}} \end{bmatrix} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \\ (2K - \frac{4}{3}G)\sin\varphi &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \end{bmatrix}
+
+\]</div><span class="equation-number">(17.96)</span></div>
+<p>Substituting Eqs. (17.94) and (17.96) into Eq. (17.92) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.97)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \mathbf{H}_{\psi}\mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}
+
+\]</div><span class="equation-number">(17.98)</span></div>
+<p>with</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\psi} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi &amp; (2K - \frac{4}{3}G)\sin\psi \\ (2K - \frac{4}{3}G)\sin\psi &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\  - 2G + (2K + \frac{2}{3}G)\sin\psi &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \end{bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(17.99a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\varphi} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi \\ (2K - \frac{4}{3}G)\sin\varphi &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi \\  - 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.99b)</td>
+</tr>
+</table>
+</div><p>Associated flow (<span class="math notranslate nohighlight">\(\varphi = \psi\)</span>) gives <span class="math notranslate nohighlight">\(H_{\psi} = H_{\varphi}\)</span>. Symmetry of <span class="math notranslate nohighlight">\(J\)</span> additionally requires <span class="math notranslate nohighlight">\(d\varphi/d\kappa = 0\)</span>. Thus both associated flow and associated hardening are needed for a symmetric tangent.</p>
+</section>
+</section>
+<section id="two-vector-return-mapping-for-right-corner">
+<span id="1733-two-vector-return-mapping-for-right-corner"></span><h3>17.3.3 Two-vector return mapping for right corner<a class="headerlink" href="#two-vector-return-mapping-for-right-corner" title="Link to this heading"></a></h3>
+<p>The right corner follows the left-corner derivation. The discrete flow and hardening rules are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}_{0} + \begin{bmatrix} \alpha(\kappa) &amp; \alpha(\kappa) \\ 0 &amp; \beta(\kappa) \\ \beta(\kappa) &amp; 0 \end{bmatrix}\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.100)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi(\kappa)) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi(\kappa)}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.101a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + 2\cos\varphi(\Delta\lambda_{1} + \Delta\lambda_{6})&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.102b)</td>
+</tr>
+</table>
+</div><p>Combining elasticity and the flow rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} \sigma_{1}^{tr} \\ \sigma_{2}^{tr} \\ \sigma_{3}^{tr} \end{Bmatrix} - \Delta\lambda_{1}\begin{Bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \\ (2K - \frac{4}{3}G)\sin\psi(\kappa) \\  - 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \end{Bmatrix} - \Delta\lambda_{6}\begin{Bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \\  - 2G + (2K + \frac{2}{3}G)\sin\psi(\kappa) \\ (2K - \frac{4}{3}G)\sin\psi(\kappa) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.103)</span></div>
+<p>Substituting into the yield condition gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = (\sigma_{1}^{tr} - \sigma_{3}^{tr}) + (\sigma_{1}^{tr} + \sigma_{3}^{tr})\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa) - A(\kappa)\Delta\lambda_{1} - B(\kappa)\Delta\lambda_{6} = 0&#92;)</span></td>
+<td class="equation-number">(17.104a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{6} = (\sigma_{1}^{tr} - \sigma_{2}^{tr}) + (\sigma_{1}^{tr} + \sigma_{2}^{tr})\sin\varphi(\kappa) - 2c(\kappa)\cos\varphi(\kappa) - B(\kappa)\Delta\lambda_{1} - A(\kappa)\Delta\lambda_{6} = 0&#92;)</span></td>
+<td class="equation-number">(17.104b)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(A(\kappa) = 4G + (4K + \frac{4}{3}G)\sin\psi(\kappa)\sin\varphi(\kappa)&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(B(\kappa) = 2G(1 + \sin\psi(\kappa) + \sin\varphi(\kappa)) + (4K - \frac{2}{3}G)\sin\psi(\kappa)\sin\varphi(\kappa)&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.105)</td>
+</tr>
+</table>
+</div><p>Equations (17.101a) and (17.104a) must hold simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span>.</p>
+<section id="id3">
+<span id="1-non-constant-dilatant-angle_2"></span><h4>(1) Non-constant dilatant angle<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>For strain hardening with dilatancy depending on the internal variable (<span class="math notranslate nohighlight">\(\psi(\kappa)\)</span>), solve Eqs. (17.101a) and (17.104a) by Newton iteration in <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{6}) \end{Bmatrix} = - \begin{Bmatrix} R \\ F_{1} \\ F_{6} \end{Bmatrix}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \kappa \\ \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix} = \begin{Bmatrix} \kappa \\ \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix} + \begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{6}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.106)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = \kappa - \kappa_{0} - \frac{2}{\sqrt{3}}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi(\kappa)) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi(\kappa)} = 0&#92;)</span></td>
+<td class="equation-number">(17.107)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} &amp; J_{13} \\ J_{21} &amp; J_{22} &amp; J_{23} \\ J_{31} &amp; J_{32} &amp; J_{33} \end{bmatrix} = \begin{bmatrix} \frac{\partial R}{\partial\kappa} &amp; \frac{\partial R}{\partial\Delta\lambda_{1}} &amp; \frac{\partial R}{\partial\Delta\lambda_{6}} \\ \frac{\partial F_{1}}{\partial\kappa} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{6}} \\ \frac{\partial F_{6}}{\partial\kappa} &amp; \frac{\partial F_{6}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{6}}{\partial\Delta\lambda_{6}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.108)</td>
+</tr>
+</table>
+</div><p>The components of <span class="math notranslate nohighlight">\(J\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{11} = \frac{\partial R}{\partial\kappa} = 1 - \frac{2}{\sqrt{3}}\frac{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})\sin\psi\cos\psi + \Delta\lambda_{1}\Delta\lambda_{6}\cos\psi}{\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi}}\frac{d\psi}{d\kappa}&#92;)</span></td>
+<td class="equation-number">(17.109a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{12} = \frac{\partial R}{\partial(\Delta\lambda_{1})} = - \frac{1}{\sqrt{3}}\frac{(2\Delta\lambda_{1} + \Delta\lambda_{6})(1 + \sin^{2}\psi) + 2\Delta\lambda_{6}\sin\psi}{\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi}}&#92;)</span></td>
+<td class="equation-number">(17.109b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{13} = \frac{\partial R}{\partial(\Delta\lambda_{6})} = - \frac{1}{\sqrt{3}}\frac{(\Delta\lambda_{1} + 2\Delta\lambda_{6})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\sin\psi}{\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi}}&#92;)</span></td>
+<td class="equation-number">(17.109c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{21} = \frac{\partial F_{1}}{\partial\kappa} = (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1} - \frac{dB}{d\kappa}\Delta\lambda_{6}&#92;)</span></td>
+<td class="equation-number">(17.109d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{22} = \frac{\partial F_{1}}{\partial(\Delta\lambda_{1})} = - A&#92;)</span></td>
+<td class="equation-number">(17.109e)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{23} = \frac{\partial F_{1}}{\partial(\Delta\lambda_{6})} = - B&#92;)</span></td>
+<td class="equation-number">(17.109f)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{31} = \frac{\partial F_{6}}{\partial\kappa} = (\sigma_{1}^{tr} + \sigma_{2}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dB}{d\kappa}\Delta\lambda_{1} - \frac{dA}{d\kappa}\Delta\lambda_{6}&#92;)</span></td>
+<td class="equation-number">(17.109g)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{32} = \frac{\partial F_{6}}{\partial(\Delta\lambda_{1})} = - B&#92;)</span></td>
+<td class="equation-number">(17.109h)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{33} = \frac{\partial F_{6}}{\partial(\Delta\lambda_{6})} = - A&#92;)</span></td>
+<td class="equation-number">(17.109i)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dA}{d\kappa} = (4K + \frac{4}{3}G)(\cos\psi\sin\varphi\frac{d\psi}{d\kappa} + \sin\psi\cos\varphi\frac{d\varphi}{d\kappa})&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dB}{d\kappa} = 2G(\cos\psi\frac{d\psi}{d\kappa} + \cos\varphi\frac{d\varphi}{d\kappa}) + (4K - \frac{2}{3}G)(\cos\psi\sin\varphi\frac{d\psi}{d\kappa} + \sin\psi\cos\varphi\frac{d\varphi}{d\kappa})&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.110a)</td>
+</tr>
+</table>
+</div><p>For <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{6} = 0\)</span>, the denominators in Eqs. (17.109a)–(17.109c) vanish. This can occur at the first iteration. Impose <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{6}\)</span> and use <span class="math notranslate nohighlight">\(\Delta\lambda_{1} \rightarrow 0\)</span> to obtain the following values.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{11} = 1&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J_{12} = J_{13} = - \sqrt{(1 + \sin^{2}\psi) + \frac{2}{3}\sin\psi}&#92;)</span> (<span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = \Delta\lambda_{6} = 0&#92;)</span> )</td>
+<td class="equation-number">(17.110b)</td>
+</tr>
+</table>
+</div><p>Differentiate the discrete equations with <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as the independent variable. Equation (17.103) gives the following differential relation for the consistent tangent.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} - \mathbf{H}_{\psi}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{6}) \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.111)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{\psi} = \begin{bmatrix} (2K + \frac{2}{3}G)(\Delta\lambda_{1} + \Delta\lambda_{6})\cos\psi\frac{d\psi}{d\kappa} &amp; 2G + (2K + \frac{2}{3}G)\sin\psi &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\ \lbrack(2K - \frac{4}{3}G)\Delta\lambda_{1} + (2K + \frac{2}{3}G)\Delta\lambda_{6}\rbrack\cos\psi\frac{d\psi}{d\kappa} &amp; (2K - \frac{4}{3}G)\sin\psi &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \\ \lbrack(2K + \frac{2}{3}G)\Delta\lambda_{1} + (2K - \frac{4}{3}G)\Delta\lambda_{6}\rbrack\cos\psi\frac{d\psi}{d\kappa} &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi &amp; (2K - \frac{4}{3}G)\sin\psi \end{bmatrix}
+
+\]</div><span class="equation-number">(17.112)</span></div>
+<p>At convergence <span class="math notranslate nohighlight">\(dR = {dF}_{1} = {dF}_{6} = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dR \\ dF_{1} \\ dF_{6} \end{Bmatrix} = \mathbf{H}_{\varphi}^{T}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} + \mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{6}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(17.113)</span></div>
+<p>with</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{\varphi} = \begin{bmatrix} \frac{\partial R}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{1}} &amp; \frac{\partial F_{6}}{\partial\varepsilon_{1}} \\ \frac{\partial R}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{2}} &amp; \frac{\partial F_{6}}{\partial\varepsilon_{2}} \\ \frac{\partial R}{\partial\varepsilon_{3}} &amp; \frac{\partial F_{1}}{\partial\varepsilon_{3}} &amp; \frac{\partial F_{6}}{\partial\varepsilon_{3}} \end{bmatrix}
+
+\]</div><span class="equation-number">(17.114)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\kappa \\ d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{2}) \end{Bmatrix} = - \mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.115)</span></div>
+<p>Using Eq. (17.48a), express the yield-function terms depending on <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{1}^{tr} - \sigma_{2}^{tr} = 2G\varepsilon_{1}^{e,tr} - 2G\varepsilon_{2}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.116a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{1}^{tr} + \sigma_{2}^{tr} = (2K + \frac{2}{3}G)\varepsilon_{1}^{e,tr} + (2K + \frac{2}{3}G)\varepsilon_{2}^{e,tr} + (2K - \frac{4}{3}G)\varepsilon_{3}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(17.116b)</td>
+</tr>
+</table>
+</div><p>Using <span class="math notranslate nohighlight">\(d\varepsilon_{i} = d{\varepsilon_{i}}^{e,tr}\ where\ i = 1,2,3\)</span> and <span class="math notranslate nohighlight">\(\partial R/\partial\varepsilon_{i} = 0\)</span> from the hardening function in Eq. (17.107) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{\varphi} = \begin{bmatrix} 0 &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi \\ 0 &amp; (2K - \frac{4}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \\ 0 &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi \end{bmatrix}
+
+\]</div><span class="equation-number">(17.117)</span></div>
+<p>Substituting Eq. (17.115) into Eq. (17.111) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.118)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \mathbf{H}_{\psi}\mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}
+
+\]</div><span class="equation-number">(17.119)</span></div>
+<p>The consistent tangent in this expression is nonsymmetric.</p>
+</section>
+<section id="id4">
+<span id="2-constant-dilatant-angle_2"></span><h4>(2) Constant dilatant angle<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>For strain hardening with constant dilatancy angle (<span class="math notranslate nohighlight">\(\psi(\kappa) = const\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span> determine <span class="math notranslate nohighlight">\(\kappa\)</span>. For associative isotropic hardening, <span class="math notranslate nohighlight">\(d\varphi/d\kappa = d\psi/d\kappa = 0\)</span> likewise gives <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span>. Newton iteration therefore needs only <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span> as unknowns.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} d\Delta\lambda_{1} \\ d\Delta\lambda_{6} \end{Bmatrix} = - \begin{Bmatrix} F_{1} \\ F_{6} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.120)</span></div>
+<p>with</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix} = \begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix} + \begin{Bmatrix} d(\Delta\lambda_{1}) \\ d(\Delta\lambda_{6}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.121)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.122a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + 2\cos\varphi(\Delta\lambda_{1} + \Delta\lambda_{6})&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.122b)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix} = \begin{bmatrix} \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{6}} \\ \frac{\partial F_{6}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{6}}{\partial\Delta\lambda_{6}} \end{bmatrix}
+
+\]</div><span class="equation-number">(17.123)</span></div>
+<p>The components of <span class="math notranslate nohighlight">\(J\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{1}}{\partial(\Delta\lambda_{1})} = \left\lbrack (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1} - \frac{dB}{d\kappa}\Delta\lambda_{6} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{1}} - A&#92;)</span></td>
+<td class="equation-number">(17.124a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{1}}{\partial(\Delta\lambda_{6})} = \left\lbrack (\sigma_{1}^{tr} + \sigma_{3}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dA}{d\kappa}\Delta\lambda_{1} - \frac{dB}{d\kappa}\Delta\lambda_{6} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{6}} - B&#92;)</span></td>
+<td class="equation-number">(17.124b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{6}}{\partial(\Delta\lambda_{1})} = \left\lbrack (\sigma_{1}^{tr} + \sigma_{2}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dB}{d\kappa}\Delta\lambda_{1} - \frac{dA}{d\kappa}\Delta\lambda_{6} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{1}} - B&#92;)</span></td>
+<td class="equation-number">(17.124c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{6}}{\partial(\Delta\lambda_{6})} = \left\lbrack (\sigma_{1}^{tr} + \sigma_{2}^{tr})\cos\varphi\frac{d\varphi}{d\kappa} - 2\frac{dc}{d\kappa}\cos\varphi + 2c\sin\varphi\frac{d\varphi}{d\kappa} - \frac{dB}{d\kappa}\Delta\lambda_{1} - \frac{dA}{d\kappa}\Delta\lambda_{6} \right\rbrack\frac{\partial\kappa}{\partial\Delta\lambda_{6}} - A&#92;)</span></td>
+<td class="equation-number">(17.124d)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td>where,</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dA}{d\kappa} = (4K + \frac{4}{3}G)\sin\psi\cos\varphi\frac{d\varphi}{d\kappa}&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dB}{d\kappa} = 2G\cos\varphi\frac{d\varphi}{d\kappa} + (4K - \frac{2}{3}G)\sin\psi\cos\varphi\frac{d\varphi}{d\kappa}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(17.125)</td>
+</tr>
+</table>
+</div><p>Obtain the derivative of <span class="math notranslate nohighlight">\(\kappa\)</span> from the hardening law. For strain hardening,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{6})} \end{bmatrix} = \frac{1}{\Delta}\begin{bmatrix} (2\Delta\lambda_{1} + \Delta\lambda_{6})(1 + \sin^{2}\psi) + 2\Delta\lambda_{6}\sin\psi \\ (\Delta\lambda_{1} + 2\Delta\lambda_{6})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\sin\psi \end{bmatrix}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.126a)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(\Delta = \sqrt{3}\sqrt{(\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2})(1 + \sin^{2}\psi) + 2\Delta\lambda_{1}\Delta\lambda_{6}\sin\psi}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} = \frac{\partial\kappa}{\partial(\Delta\lambda_{6})} = 2\cos\varphi&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(17.127b)</td>
+</tr>
+</table>
+</div><p>Equation (17.91b) for associative isotropic hardening accounts for <span class="math notranslate nohighlight">\(d\varphi/d\kappa = 0\)</span>. Substitution simplifies Eqs. (17.89a) and (17.90).</p>
+<p>At <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{6} = 0\)</span> the denominator in Eq. (17.126a) vanishes. This can occur at the first iteration. Impose <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{6}\)</span> and use the following values.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{6})} \end{bmatrix} = \begin{bmatrix} \sqrt{(1 + \sin^{2}\psi) + \frac{2}{3}\sin\psi} \\ \sqrt{(1 + \sin^{2}\psi) + \frac{2}{3}\sin\psi} \end{bmatrix}&#92;)</span> (strain hardening with <span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = \Delta\lambda_{6} = 0&#92;)</span> )</td>
+<td class="equation-number">(17.127c)</td>
+</tr>
+</table>
+</div><p>The right-corner derivation follows that for the left corner. The resulting expressions are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \mathbf{H}_{\psi}\mathbf{J}^{- 1}\mathbf{H}_{\varphi}^{T}
+
+\]</div><span class="equation-number">(17.128)</span></div>
+<p>with</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\psi} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\psi &amp; 2G + (2K + \frac{2}{3}G)\sin\psi \\ (2K - \frac{4}{3}G)\sin\psi &amp; - 2G + (2K + \frac{2}{3}G)\sin\psi \\  - 2G + (2K + \frac{2}{3}G)\sin\psi &amp; (2K - \frac{4}{3}G)\sin\psi \end{bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(17.129a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{H}_{\varphi} = \begin{bmatrix} 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; 2G + (2K + \frac{2}{3}G)\sin\varphi \\ (2K - \frac{4}{3}G)\sin\varphi &amp; - 2G + (2K + \frac{2}{3}G)\sin\varphi \\  - 2G + (2K + \frac{2}{3}G)\sin\varphi &amp; (2K - \frac{4}{3}G)\sin\varphi \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(17.130b)</td>
+</tr>
+</table>
+</div><p>Associated flow (<span class="math notranslate nohighlight">\(\varphi = \psi\)</span>) gives <span class="math notranslate nohighlight">\(H_{\psi} = H_{\varphi}\)</span>. Symmetry of <span class="math notranslate nohighlight">\(J\)</span> additionally requires <span class="math notranslate nohighlight">\(d\varphi/d\kappa = 0\)</span>. Thus both associated flow and associated hardening are needed for a symmetric tangent.</p>
+</section>
+</section>
+<section id="multi-vector-return-mapping-for-apex">
+<span id="1734-multi-vector-return-mapping-for-apex"></span><h3>17.3.4 Multi-vector return mapping for apex<a class="headerlink" href="#multi-vector-return-mapping-for-apex" title="Link to this heading"></a></h3>
+<p>Return to the apex enforces <span class="math notranslate nohighlight">\(\sigma_{1} = \sigma_{2} = \sigma_{3} = p\)</span>. Instead of solving for the six plastic multipliers <span class="math notranslate nohighlight">\(\Delta\lambda_{i}\)</span>, <span class="math notranslate nohighlight">\(i = 1,...,6\)</span>, formulate the equation in the volumetric plastic strain increment. This is used for strain hardening. For associative isotropic hardening (IsotropicHardening in the input), use the sum <span class="math notranslate nohighlight">\(\Delta\Lambda = \sum_{i = 1}^{6}{\Delta\lambda_{i}}\)</span> of active plastic multipliers so zero dilatancy can be handled, as explained after Eq. (17.139b). Splitting the elastic relation gives these discrete volumetric and deviatoric equations.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p = p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p}&#92;)</span></td>
+<td class="equation-number">(17.131a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} = \begin{Bmatrix} s_{1}^{tr} \\ s_{2}^{tr} \\ s_{3}^{tr} \end{Bmatrix} - 2G\begin{Bmatrix} \Delta e_{1}^{p} \\ \Delta e_{2}^{p} \\ \Delta e_{3}^{p} \end{Bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(17.131b)</td>
+</tr>
+</table>
+</div><p>In Eq. (17.131b), <span class="math notranslate nohighlight">\(s_{1} = s_{2} = s_{3} = 0\)</span>, so the deviatoric plastic strain increment is known.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \Delta e_{1}^{p} \\ \Delta e_{2}^{p} \\ \Delta e_{3}^{p} \end{Bmatrix} = \frac{1}{2G}\begin{Bmatrix} s_{1}^{tr} \\ s_{2}^{tr} \\ s_{3}^{tr} \end{Bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(17.132)</td>
+</tr>
+</table>
+</div><p>The discrete strain-hardening equation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \sqrt{\frac{2}{3}}\sqrt{(\Delta e_{1}^{p} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2} + (\Delta e_{2}^{p} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2} + (\Delta e_{3}^{p} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.133)</td>
+</tr>
+</table>
+</div><p>Applying Eq. (17.132) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \sqrt{\frac{2}{3}}\sqrt{(\frac{1}{2G}s_{1}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2} + (\frac{1}{2G}s_{2}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2} + (\frac{1}{2G}s_{3}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.134)</td>
+</tr>
+</table>
+</div><p>For associative isotropic hardening with <span class="math notranslate nohighlight">\(\sin\psi \neq 0\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{\cos\varphi}{\sin\psi}\Delta\mathbf{\varepsilon}_{v}^{p}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.135)</td>
+</tr>
+</table>
+</div><p>Imposing <span class="math notranslate nohighlight">\(\sigma_{1} = \sigma_{2} = \sigma_{3} = p\)</span> gives the following yield condition.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F = (p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p})\sin\varphi(\kappa) - c(\kappa)\cos\varphi(\kappa) = 0
+
+\]</div><span class="equation-number">(17.136)</span></div>
+<p>Solve Eqs. (17.133) and (17.136), or Eqs. (17.134) and (17.136), simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span> and <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span>. Since Eqs. (17.133) and (17.134) give <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span>, solve Eq. (17.136) by Newton iteration in <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\mathbf{\varepsilon}_{v}^{p}) = - F&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{v}^{p} = \Delta\mathbf{\varepsilon}_{v}^{p} + d(\Delta\mathbf{\varepsilon}_{v}^{p})&#92;)</span></td>
+<td class="equation-number">(17.137)</td>
+</tr>
+</table>
+</div><p>The Jacobian is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J: = \frac{dF}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \left\lbrack (p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p})\cos\varphi\frac{d\varphi}{d\kappa} - \frac{dc}{d\kappa}\cos\varphi + c\sin\varphi\frac{d\varphi}{d\kappa} \right\rbrack\frac{d\kappa}{d\Delta\mathbf{\varepsilon}_{v}^{p}} - K\sin\varphi
+
+\]</div><span class="equation-number">(17.138)</span></div>
+<p>From Eqs. (17.133) and (17.134), <span class="math notranslate nohighlight">\(d\kappa/d(\Delta{\mathbf{\varepsilon}_{v}}^{p})\)</span> is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{1}{3}\sqrt{\frac{2}{3}}\frac{\frac{1}{2G}(s_{1}^{tr} + s_{2}^{tr} + s_{3}^{tr}) + \Delta\mathbf{\varepsilon}_{v}^{p}}{\sqrt{(\frac{1}{2G}s_{1}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2} + (\frac{1}{2G}s_{2}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2} + (\frac{1}{2G}s_{3}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(17.139a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{\cos\varphi}{\sin\psi}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(17.139b)</td>
+</tr>
+</table>
+</div><p>For associative isotropic hardening <span class="math notranslate nohighlight">\(d\varphi/d\kappa = d\psi/d\kappa = 0\)</span> holds. Equation (17.139b) incorporates this relation; substitute it in Eq. (17.138).</p>
+<p>For an associative isotropic apex return, use <span class="math notranslate nohighlight">\(\Delta\Lambda\)</span> in place of <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p}\)</span> because Eq. (17.135) divides by <span class="math notranslate nohighlight">\(\sin\psi\)</span> and is undefined at zero dilatancy. In terms of <span class="math notranslate nohighlight">\(\Delta\Lambda\)</span>, one obtains <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p} = 2\sin\psi\,\Delta\Lambda\)</span> and <span class="math notranslate nohighlight">\(\Delta\kappa = 2\cos\varphi\,\Delta\Lambda\)</span>. Substitute into Eq. (17.136) and iterate in <span class="math notranslate nohighlight">\(\Delta\Lambda\)</span>. With constant friction and dilatancy angles, the Jacobian is <span class="math notranslate nohighlight">\(J_{\Lambda} = dF/d\Delta\Lambda = - 2K\sin\psi\sin\varphi - 2c^{'}(\cos\varphi)^{2}\)</span>, where <span class="math notranslate nohighlight">\(c^{'} = dc/d\kappa\)</span>. Thus cohesion hardening permits determination of the hardening increment even at <span class="math notranslate nohighlight">\(\psi = 0\)</span>. If <span class="math notranslate nohighlight">\(\psi = 0\)</span> and <span class="math notranslate nohighlight">\(c^{'} = 0\)</span>, then <span class="math notranslate nohighlight">\(J_{\Lambda} = 0\)</span> and the return cannot proceed. Stop the calculation.</p>
+<p>At the apex, <span class="math notranslate nohighlight">\(\sigma = s + p1\)</span> implies <span class="math notranslate nohighlight">\(s = 0\)</span>, permitting representation as <span class="math notranslate nohighlight">\(d\sigma = dp1\)</span>. Differentiating Eq. (17.131a) with respect to volumetric strain or trial volumetric elastic strain gives the following relation (see <span class="math notranslate nohighlight">\(d\mathbf{\varepsilon}_{v} = d{\mathbf{\varepsilon}_{v}}^{e,tr}\)</span>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp = Kd\mathbf{\varepsilon}_{v} - Kd(\Delta\mathbf{\varepsilon}_{v}^{p})
+
+\]</div><span class="equation-number">(17.140)</span></div>
+<p>Differentiate the yield function with volumetric strain as the variable and impose <span class="math notranslate nohighlight">\(dF = 0\)</span> to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = (K\sin\varphi)d\mathbf{\varepsilon}_{v} + Jd(\Delta\mathbf{\varepsilon}_{v}^{p}) = 0
+
+\]</div><span class="equation-number">(17.141)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\mathbf{\varepsilon}_{v}^{p}) = - \frac{K\sin\varphi}{J}d\mathbf{\varepsilon}_{v}
+
+\]</div><span class="equation-number">(17.142)</span></div>
+<p>Substituting Eq. (17.142) into Eq. (17.140) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp = (K + \frac{K^{2}\sin\varphi}{J})d\mathbf{\varepsilon}_{v}
+
+\]</div><span class="equation-number">(17.143)</span></div>
+<p>Substituting the relation <span class="math notranslate nohighlight">\(d\mathbf{\varepsilon}_{v} = d\varepsilon_{1} + d\varepsilon_{2} + d\varepsilon_{3}\)</span> from <span class="math notranslate nohighlight">\(d\sigma_{i} = dp\)</span> and <span class="math notranslate nohighlight">\(i = 1,2,3\)</span> into Eq. (17.143) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} = (K + \frac{K^{2}\sin\varphi}{J})\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(17.144)</span></div>
+<p>For associative isotropic hardening using <span class="math notranslate nohighlight">\(\Delta\Lambda\)</span> as the unknown, if <span class="math notranslate nohighlight">\(J_{\Lambda} \neq 0\)</span>, replace the coefficient <span class="math notranslate nohighlight">\(K + K^{2}\sin\varphi/J\)</span> in parentheses in the consistent tangent <span class="math notranslate nohighlight">\({\widehat{\mathbf{C}}}^{ep}\)</span> of Eq. (17.144) by <span class="math notranslate nohighlight">\(K + 2K^{2}\sin\psi\sin\varphi/J_{\Lambda}\)</span>.</p>
+<p>Equations (17.141)–(17.144) vary volumetric strain at fixed trial deviatoric strain. With strain hardening, Eq. (17.133) also depends on the deviatoric plastic strain <span class="math notranslate nohighlight">\(\Delta\mathbf{e}^{p}\)</span> in Eq. (17.132). Under mixed loading with changing deviatoric strain and <span class="math notranslate nohighlight">\(\Delta\kappa &gt; 0\)</span>, add <span class="math notranslate nohighlight">\((KF_{\kappa}/J)\,\lbrack 2/(3\Delta\kappa)\rbrack\,\Delta\mathbf{e}^{p}:d\mathbf{e}\)</span> to the right of Eq. (17.143). Here <span class="math notranslate nohighlight">\(J\)</span> is the Jacobian <span class="math notranslate nohighlight">\(\partial F/\partial(\Delta\varepsilon_{v}^{p})\)</span> in Eq. (17.138), <span class="math notranslate nohighlight">\(F_{\kappa} = (p\cos\varphi + c\sin\varphi)\varphi^{'} - c^{'}\cos\varphi\)</span> is the partial derivative of the yield function with respect to <span class="math notranslate nohighlight">\(\kappa\)</span>, and a prime denotes differentiation with respect to <span class="math notranslate nohighlight">\(\kappa\)</span>. The quantity <span class="math notranslate nohighlight">\(d\mathbf{e}\)</span> is the deviatoric part of the total strain variation. All three principal stresses still change equally, but pressure derivatives with respect to the individual principal strains may differ, giving a nonsymmetric tangent.</p>
+</section>
+<section id="selection-of-return-mapping">
+<span id="1735-selection-of-return-mapping"></span><h3>17.3.5 Selection of return mapping<a class="headerlink" href="#selection-of-return-mapping" title="Link to this heading"></a></h3>
+<p>First return to the main plane and test the following condition.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{1} \geq \sigma_{2} \geq \sigma_{3}
+
+\]</div><span class="equation-number">(17.145)</span></div>
+<p>If the condition fails, perform a corner return. Use the right corner when the following condition holds and the left corner otherwise.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(1 - \sin\psi)\sigma_{1}^{tr} - 2\sigma_{2}^{tr} + (1 + \sin\psi)\sigma_{3}^{tr} &gt; 0
+
+\]</div><span class="equation-number">(17.146)</span></div>
+<p>After the corner return, stop if Eq. (17.145) holds. Otherwise return to the apex. <strong class="tm-ref">Figure 17.5</strong> summarizes the procedure.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Return mapping to the main plane.</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\sigma_{1} \geq \sigma_{2} \geq \sigma_{3}&#92;)</span>, return.</li>
+<li>If <span class="math notranslate nohighlight">&#92;((1 - \sin\psi)\sigma_{1}^{tr} - 2\sigma_{2}^{tr} + (1 + \sin\psi)\sigma_{3}^{tr} &gt; 0&#92;)</span>, return mapping to the right corner; otherwise, return mapping to the left corner.</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\sigma_{1} \geq \sigma_{2} \geq \sigma_{3}&#92;)</span>, return.</li>
+<li>Return mapping to the apex.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 17.5</strong> Selection of return mapping</p>
+</section>
+<section id="algorithm-summary">
+<span id="1736-algorithm-summary"></span><h3>17.3.6 Algorithm summary<a class="headerlink" href="#algorithm-summary" title="Link to this heading"></a></h3>
+<p>(1) Tolerances</p>
+<ul class="simple">
+<li><p>Elastic admissibility check</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F \leq \varepsilon S_{ref}
+
+\]</div><span class="equation-number">(17.147)</span></div>
+<ul class="simple">
+<li><p>Convergence check for main-plane and apex returns</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+|F| \leq \varepsilon S_{ref}
+
+\]</div><span class="equation-number">(17.148)</span></div>
+<ul class="simple">
+<li><p>Corner return convergence. Use <span class="math notranslate nohighlight">\(j = 2\)</span> at the left corner and <span class="math notranslate nohighlight">\(j = 6\)</span> at the right. Equation (17.149) applies to associative isotropic hardening and Eq. (17.150) to strain hardening.</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\max(|F_{1}|,|F_{j}|) \leq \varepsilon S_{ref}&#92;)</span></td>
+<td class="equation-number">(17.149)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(|R_{1}| &lt; \varepsilon\max(\kappa_{0},0.001)\quad and\quad\max(|F_{1}|,|F_{j}|) \leq \varepsilon S_{ref}&#92;)</span></td>
+<td class="equation-number">(17.150)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\kappa_{0}\)</span> is the hardening variable at the start of the increment, and <span class="math notranslate nohighlight">\(\varepsilon = 10^{- 10}\)</span> is used. The reference stress <span class="math notranslate nohighlight">\(S_{ref}\)</span> is the initial cohesion <span class="math notranslate nohighlight">\(c(\kappa_{0})\)</span> for the increment. At zero cohesion use the largest absolute trial principal stress <span class="math notranslate nohighlight">\(\max(|\sigma_{1}^{tr}|,|\sigma_{3}^{tr}|)\)</span>. For a main-plane return with strain hardening, enforce the hardening residual <span class="math notranslate nohighlight">\(|R_{1}| &lt; \varepsilon\max(\kappa_{0},0.001)\)</span> as well as Eq. (17.148). For axisymmetry, plane strain, and plane stress, replace Eq. (17.147) with the elastic test <span class="math notranslate nohighlight">\(F &lt; \varepsilon\max(c(\kappa_{0}),1)\)</span>. The lower bound of 1 is expressed in the stress units of the input.</p>
+</section>
+</section>
+<section id="references">
+<span id="174-references"></span><h2>17.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-16.html" class="btn btn-neutral float-left" title="TM-16 Tresca Material Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-18.html" class="btn btn-neutral float-right" title="TM-18 Drucker–Prager Material Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

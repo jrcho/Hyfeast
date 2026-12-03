@@ -1,0 +1,703 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-A.1 Appendix 1. Viscoelasticity Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-A.1.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-A.2 Geometry" href="TM-A.2.html" />
+    <link rel="prev" title="TM-31 Numerical Solvers" href="TM-31.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-A.1.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-A.1.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-A.1 Viscoelasticity</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">1.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mathematical-background">1.2 Mathematical Background</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#rheological-models">1.2.1 Rheological models</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#numerical-integration">1.2.2 Numerical integration</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#multiaxial-viscoelastic-formulation">1.3 Multiaxial viscoelastic formulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#strain-decomposition-and-stress-recovery">1.3.1 Strain decomposition and stress recovery</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#general-isotropic-multiaxial-creep">1.3.2 General isotropic multiaxial creep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compressive-principal-stress-path">1.3.3 Compressive principal stress path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#kelvin-chain-approximation-and-internal-variables">1.3.4 Kelvin chain approximation and internal variables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#relation-to-ugeneric-longterm-concrete">1.3.5 Relation to UGeneric + LongTerm, Concrete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scope-and-limitations">1.3.6 Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">1.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-A.1 Appendix 1. Viscoelasticity Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-a-1-appendix-1-viscoelasticity-model">
+<span id="tm-a1-appendix-1-viscoelasticity-model"></span><h1>TM-A.1 Appendix 1. Viscoelasticity Model<a class="headerlink" href="#tm-a-1-appendix-1-viscoelasticity-model" title="Link to this heading"></a></h1>
+<!-- Source: TM-A.1.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T06:01:21.502708Z -->
+<section id="overview">
+<span id="11-overview"></span><h2>1.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Concrete exhibits both plasticity and viscoelasticity and is widely used in reinforced concrete structures. This appendix describes UConcrete, a uniaxial concrete material model for layered beam elements. Its plastic response specializes the concrete damage plasticity model referenced in Chapter 18. UConcrete also accounts for time-dependent effects such as creep and drying shrinkage.</p>
+</section>
+<section id="mathematical-background">
+<span id="12-mathematical-background"></span><h2>1.2 Mathematical Background<a class="headerlink" href="#mathematical-background" title="Link to this heading"></a></h2>
+<section id="rheological-models">
+<span id="121-rheological-models"></span><h3>1.2.1 Rheological models<a class="headerlink" href="#rheological-models" title="Link to this heading"></a></h3>
+<p>Rheological representations of viscoelastic or viscoplastic materials use springs, dashpots and friction elements for elasticity, viscosity and plasticity, respectively. Their properties are</p>
+<ul class="simple">
+<li><p>Spring: deforms immediately under applied load. Load and deformation are linearly related (<span class="math notranslate nohighlight">\(\sigma = E\varepsilon\)</span>).</p></li>
+<li><p>Dashpot: transmits an applied load without an instantaneous deformation jump. Deformation develops over time, with load proportional to deformation rate (<span class="math notranslate nohighlight">\(\sigma(t) = \eta\overset{˙}{\varepsilon}(t)\)</span>).</p></li>
+<li><p>Friction element: deforms only when the applied load exceeds a threshold.</p></li>
+</ul>
+<p>The following solutions illustrate Kelvin–Voigt and Maxwell viscoelastic materials.</p>
+<section id="kelvin-and-maxwell-models">
+<span id="1-kelvin-and-maxwell-models"></span><h4>(1) Kelvin and Maxwell models<a class="headerlink" href="#kelvin-and-maxwell-models" title="Link to this heading"></a></h4>
+<p>The Kelvin–Voigt (Kelvin) model represents creep deformation developing under sustained stress. It consists of a spring and dashpot in parallel (<strong class="tm-ref">Figure A.1.1</strong>). Its differential equation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = E\varepsilon(t) + \eta\dot{\varepsilon}(t)\ \ \ \ or\ \ \ \ \varepsilon(t) + \lambda\dot{\varepsilon}(t) = \frac{1}{E}\sigma(t)
+
+\]</div><span class="equation-number">(1.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda = \eta/E\)</span> is the retardation time. For <span class="math notranslate nohighlight">\(\sigma_{0}\)</span> applied at <span class="math notranslate nohighlight">\(t = 0\)</span> and then held constant (<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>), solve</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon(t) + \lambda\dot{\varepsilon}(t) = \frac{1}{E}\sigma_{0}&#92;)</span> with <span class="math notranslate nohighlight">&#92;(\varepsilon(t = 0) = 0&#92;)</span></td>
+<td class="equation-number">(1.2)</td>
+</tr>
+</table>
+</div><p>Using the solution in the remark below gives the strain under constant stress:</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image001.png" /></p>
+<p class="caption-below"><strong>Figure A.1.1</strong> Creep deformation behavior of a Kelvin–Voigt material under constant stress</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \frac{\sigma_{0}}{E}(1 - e^{- t/\lambda}) = \varepsilon_{\infty}(1 - e^{- t/\lambda})
+
+\]</div><span class="equation-number">(1.3)</span></div>
+<p>Under sustained stress, the Kelvin dashpot initially transmits the load without an instantaneous strain jump. Strain subsequently grows exponentially toward the strain of the spring alone. The model thus describes delayed creep. If strain is held constant, <span class="math notranslate nohighlight">\(\overset{˙}{\varepsilon}(t) = 0\)</span> at <span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0}\)</span> and stress remains constant (<span class="math notranslate nohighlight">\(\sigma(t) = E\varepsilon_{0}\)</span>). The simple Kelvin model therefore does not represent stress relaxation under constant strain.</p>
+<p>Remark.</p>
+<div class="theory-table"><table>
+<tr>
+<td>1. The solution of <span class="math notranslate nohighlight">&#92;(y(t) + a\overset{˙}{y}(t) = b&#92;)</span> with <span class="math notranslate nohighlight">&#92;(y(t = 0) = y_{0}&#92;)</span> is<br><span class="math notranslate nohighlight">&#92;(y(t) = y_{0}e^{- t/a} + b(1 - e^{- t/a})&#92;)</span></td>
+</tr>
+</table>
+</div><p>The Maxwell model connects a spring and dashpot in series (<strong class="tm-ref">Figure A.1.2</strong>). Its governing equation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\varepsilon}(t) = \frac{\sigma(t)}{\eta} + \frac{\dot{\sigma}(t)}{E}\ \ \ \ or\ \ \ \ \frac{\sigma(t)}{\widehat{\lambda}} + \dot{\sigma}(t) = E\dot{\varepsilon}(t)
+
+\]</div><span class="equation-number">(1.4)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\widehat{\lambda} = \eta/E\)</span> is the relaxation time. Applying <span class="math notranslate nohighlight">\(\sigma_{0}\)</span> at <span class="math notranslate nohighlight">\(t = 0\)</span> produces initial strain <span class="math notranslate nohighlight">\(\varepsilon_{0} = \sigma_{0}/E\)</span>. If that strain is held constant (<span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0} = \sigma_{0}/E\)</span>), solve</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\sigma(t)}{\widehat{\lambda}} + \dot{\sigma}(t) = 0\ \ with\ \sigma(t = 0) = \sigma_{0}
+
+\]</div><span class="equation-number">(1.5)</span></div>
+<p>The solution in the remark gives the stress under constant strain:</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image002.png" /></p>
+<p class="caption-below"><strong>Figure A.1.2</strong> Stress relaxation behavior of a Maxwell material under constant strain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma_{0}e^{- t/\widehat{\lambda}}
+
+\]</div><span class="equation-number">(1.6)</span></div>
+<p>Only the spring deforms instantaneously. With the initial strain held constant, stress dissipates toward zero. The series connection gives the following strains of the individual components.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{E}(t) = \sigma(t)/E = (\sigma_{0}/E)e^{- t/\widehat{\lambda}} = \varepsilon_{0}e^{- t/\widehat{\lambda}}&#92;)</span></td>
+<td class="equation-number">(1.7)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{D}(t) = \varepsilon(t) - \varepsilon_{E}(t) = \varepsilon_{0}(1 - e^{- t/\widehat{\lambda}})&#92;)</span></td>
+<td class="equation-number">(1.8)</td>
+</tr>
+</table>
+</div><p>The Maxwell model thus represents stress relaxation.</p>
+<p>If initial stress <span class="math notranslate nohighlight">\(\sigma_{0}\)</span> is applied and maintained (<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon(t = 0) = \varepsilon_{0}\)</span>), viscous deformation increases linearly. The Maxwell model therefore represents linear creep under sustained load.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon_{E}(t) + \varepsilon_{D}(t) = \frac{\sigma_{0}}{E} + \frac{\sigma_{0}}{\eta}t
+
+\]</div><span class="equation-number">(1.9)</span></div>
+<p><img alt="" src="../../Theory/media/TM-A.1/image003.png" /></p>
+<p class="caption-below"><strong>Figure A.1.3</strong> Creep deformation behavior of a Maxwell material under constant stress</p>
+</section>
+<section id="generalized-kelvin-and-maxwell-models">
+<span id="2-generalized-kelvin-and-maxwell-models"></span><h4>(2) Generalized Kelvin and Maxwell models<a class="headerlink" href="#generalized-kelvin-and-maxwell-models" title="Link to this heading"></a></h4>
+<p>Viscoelastic models separate total strain into instantaneous elastic and creep strains. Generalized spring–dashpot arrangements such as those in <strong class="tm-ref">Figure A.1.4</strong> can fit creep test curves of various shapes. Both model families describe creep and relaxation and can be transformed into one another. The generalized Kelvin model directly gives a closed-form strain under sustained stress, while the generalized Maxwell model directly gives a closed-form stress under sustained strain.</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image004.png" /></p>
+<p class="caption-below"><strong>Figure A.1.4</strong> Generalized viscoelasticity model</p>
+</section>
+<section id="analytical-solution-of-the-generalized-kelvin-model">
+<span id="3-analytical-solution-of-the-generalized-kelvin-model"></span><h4>(3) Analytical solution of the generalized Kelvin model<a class="headerlink" href="#analytical-solution-of-the-generalized-kelvin-model" title="Link to this heading"></a></h4>
+<p>For the simple Kelvin chain with only <span class="math notranslate nohighlight">\(E_{0}\)</span>, <span class="math notranslate nohighlight">\(E_{1}\)</span> and <span class="math notranslate nohighlight">\(\eta_{1}\)</span> (<strong class="tm-ref">Figure A.1.5</strong>), the following equations hold.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = E_{0}\varepsilon^{e}(t) = E_{1}\varepsilon^{c} + \eta{\dot{\varepsilon}}^{c}\ and\ \ \varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t)
+
+\]</div><span class="equation-number">(1.10)</span></div>
+<p>The second equation decomposes total strain into instantaneous elastic and creep strains. Combining the equations gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lbrack\frac{1}{E_{0}} + \frac{1}{E_{1}}\rbrack\sigma(t) + \frac{\lambda_{1}}{E_{0}}\dot{\sigma}(t) = \varepsilon(t) + \lambda_{1}\dot{\varepsilon}(t)
+
+\]</div><span class="equation-number">(1.11)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\lambda_{1} = \eta_{1}/E_{1}\)</span>. If stress <span class="math notranslate nohighlight">\(\sigma_{0}\)</span> is applied at <span class="math notranslate nohighlight">\(t = 0\)</span> and held constant (<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>), the solution is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t) = \frac{\sigma_{0}}{E_{0}} + \frac{\sigma_{0}}{E_{1}}\lbrack 1 - e^{- t/\lambda_{1}}\rbrack
+
+\]</div><span class="equation-number">(1.12)</span></div>
+<p>Conversely, for constant initial strain <span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0}\)</span> the solution is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma_{\infty} - (\sigma_{\infty} - \sigma_{0})e^{- t/\lambda^{*}}
+
+\]</div><span class="equation-number">(1.13)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{0} = E_{0}\varepsilon_{0}&#92;)</span> ,</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{\infty} = \frac{E_{0}E_{1}}{E_{0} + E_{1}}\varepsilon_{0}&#92;)</span> ,</td>
+<td><span class="math notranslate nohighlight">&#92;(\lambda^{*} = \frac{\eta_{1}}{E_{0} + E_{1}}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(1.14)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\sigma_{\infty}\)</span> is the stress for the series springs with the dashpot disregarded. The Kelvin chain thus represents both creep and relaxation.</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image005.png" /></p>
+<p class="caption-below"><strong>Figure A.1.5</strong> Behavior of a simple Kelvin chain under constant stress and strain</p>
+<p>For the generalized Kelvin model of <strong class="tm-ref">Figure A.1.4</strong>, the analytical strain under sustained stress is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t) = \frac{\sigma_{0}}{E_{0}} + \sum_{\alpha = 1}^{n}{\frac{\sigma_{0}}{E_{\alpha}}\lbrack 1 - e^{- t/\lambda_{\alpha}}\rbrack}
+
+\]</div><span class="equation-number">(1.15)</span></div>
+<p>The constant-strain stress history does not follow directly from the closed form in equation (11). The initial stress is <span class="math notranslate nohighlight">\(\sigma_{0} = E_{0}\varepsilon_{0}\)</span>. The final stress <span class="math notranslate nohighlight">\(\sigma_{\infty}\)</span> is the series-spring solution with the dashpots disregarded, and the relaxation curve connects the two.</p>
+</section>
+<section id="analytical-solution-of-the-generalized-maxwell-model">
+<span id="4-analytical-solution-of-the-generalized-maxwell-model"></span><h4>(4) Analytical solution of the generalized Maxwell model<a class="headerlink" href="#analytical-solution-of-the-generalized-maxwell-model" title="Link to this heading"></a></h4>
+<p>For the simple Maxwell chain with only <span class="math notranslate nohighlight">\(E_{\infty}\)</span>, <span class="math notranslate nohighlight">\(E_{1}\)</span> and <span class="math notranslate nohighlight">\(\eta_{1}\)</span> (<strong class="tm-ref">Figure A.1.6</strong>), the following equations hold.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\varepsilon}(t) = \frac{{\dot{\sigma}}^{\infty}(t)}{E_{\infty}} = \frac{{\dot{\sigma}}^{r}(t)}{E_{1}} + \frac{\sigma^{r}(t)}{\eta_{1}}\ and\ \ \sigma(t) = \sigma^{\infty}(t) + \sigma^{r}(t)
+
+\]</div><span class="equation-number">(1.16)</span></div>
+<p>Under constant strain (<span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0}\)</span>), the solution is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma^{\infty}(t) + \sigma^{r}(t) = E_{\infty}\varepsilon_{0} + E_{1}\varepsilon_{0}e^{- t/{\widehat{\lambda}}_{1}}
+
+\]</div><span class="equation-number">(1.17)</span></div>
+<p>Under constant stress (<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>), it becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon_{\infty} + (\varepsilon_{0} - \varepsilon_{\infty})e^{- t/{\widehat{\lambda}}^{*}}
+
+\]</div><span class="equation-number">(1.18)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{0} = \frac{\sigma_{0}}{E_{\infty} + E_{1}},&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{\infty} = \frac{\sigma_{0}}{E_{\infty}},&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\lambda}}^{*} = \frac{E_{\infty} + E_{1}}{E_{\infty}E_{1}}\eta_{1}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(1.19)</td>
+</tr>
+</table>
+</div><p>The Maxwell chain therefore represents both creep and relaxation.</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image006.png" /></p>
+<p class="caption-below"><strong>Figure A.1.6</strong> Behavior of a simple Maxwell chain under constant stress and strain</p>
+<p>The generalized Maxwell model in <strong class="tm-ref">Figure A.1.4</strong> gives the following analytical solution for constant strain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma^{\infty}(t) + \sigma^{r}(t) = E_{\infty}\varepsilon_{0} + \varepsilon_{0}\sum_{\alpha = 1}^{n}{E_{\alpha}e^{- t/{\widehat{\lambda}}_{\alpha}}}
+
+\]</div><span class="equation-number">(1.20)</span></div>
+<p>The constant-stress strain history is not obtained directly from this expression. The initial strain follows from the parallel springs and the final strain is <span class="math notranslate nohighlight">\(\varepsilon_{\infty} = \sigma_{0}/E_{\infty}\)</span>.</p>
+</section>
+<section id="creep-and-relaxation-functions">
+<span id="5-creep-and-relaxation-functions"></span><h4>(5) Creep and relaxation functions<a class="headerlink" href="#creep-and-relaxation-functions" title="Link to this heading"></a></h4>
+<p>Viscoelasticity can be represented by creep or relaxation functions. A stress increment <span class="math notranslate nohighlight">\(\Delta\sigma\)</span> applied at time <span class="math notranslate nohighlight">\(\tau\)</span> contributes the following strain change at time t.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon(t) = J(t,\tau)\Delta\sigma
+
+\]</div><span class="equation-number">(1.21)</span></div>
+<p>The creep function <span class="math notranslate nohighlight">\(J(t,\tau)\)</span> is the strain at t due to unit stress applied at <span class="math notranslate nohighlight">\(\tau\)</span>. For stresses applied at several times, superpose their contributions.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = J\left( t,\tau_{1} \right)\Delta\sigma_{1} + J\left( t,\tau_{2} \right)\Delta\sigma_{2} + \ldots + J\left( t,\tau_{n} \right)\Delta\sigma_{n} = \sum_{i = 1}^{n}{J\left( t,\tau_{i} \right)\Delta\sigma_{i}}
+
+\]</div><span class="equation-number">(1.22)</span></div>
+<p>Continuous loading gives the integral form</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \int_{0}^{t}{J(t,\tau)d\sigma(\tau)}
+
+\]</div><span class="equation-number">(1.23)</span></div>
+<p>Likewise, the relaxation function <span class="math notranslate nohighlight">\(E(t,\tau)\)</span> is the stress at t due to unit strain imposed at time <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \int_{0}^{t}{E(t,\tau)d\varepsilon(\tau)}
+
+\]</div><span class="equation-number">(1.24)</span></div>
+<p>Measure the creep function in a constant-stress test by recording strain, and the relaxation function in a constant-strain test by recording stress.</p>
+<p>Evaluating the integrals in (1.23) and (1.24) requires the entire stress or strain history, hence the description of viscoelastic materials as materials with memory. For example, after loading at <span class="math notranslate nohighlight">\(t_{1},\ t_{2},\ldots,t_{n}\)</span> the creep strain at <span class="math notranslate nohighlight">\(t_{n}\)</span> is</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon(t_{n}) = \sum_{i = 1}^{n}{J\left( t_{n},t_{i} \right)\Delta\sigma_{i}}\)</span></p>
+<p>At the next instant <span class="math notranslate nohighlight">\(t_{n + 1}\)</span>,</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon\left( t_{n + 1} \right) = \sum_{i = 1}^{n}{J\left( t_{n + 1},t_{i} \right)\Delta\sigma_{i}} + J\left( t_{n + 1},t_{n + 1} \right)\Delta\sigma_{n + 1}\)</span></p>
+<p>so taking the difference between the two expressions gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon\left( t_{n + 1} \right) = \varepsilon\left( t_{n} \right) + \sum_{i = 1}^{n}{\left\lbrack J\left( t_{n + 1},t_{i} \right) - J\left( t_{n},t_{i} \right) \right\rbrack\Delta\sigma_{i}} + J\left( t_{n + 1},t_{n + 1} \right)\Delta\sigma_{n + 1}
+
+\]</div><span class="equation-number">(1.25)</span></div>
+<p>The middle term on the right shows that calculating <span class="math notranslate nohighlight">\(\varepsilon\left( t_{n + 1} \right)\)</span> needs the earlier stress history <span class="math notranslate nohighlight">\(\Delta\sigma_{i}\)</span> as well as the previous response <span class="math notranslate nohighlight">\(\varepsilon\left( t_{n} \right)\)</span> and subsequent effects. Numerical integration can avoid storing the full history by assuming a series based on the analytical generalized Kelvin or Maxwell solutions. For example, a Dirichlet (Prony) series for creep is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J(t,\tau) = \frac{1}{E_{0}(\tau)} + \sum_{\alpha = 1}^{n}{\frac{1}{E_{\alpha}(\tau)}\lbrack 1 - e^{- (t - \tau)/\lambda_{\alpha}}\rbrack}
+
+\]</div><span class="equation-number">(1.26)</span></div>
+<p>This expression follows from the generalized Kelvin model under constant load. Representing the creep function by a Dirichlet series thus has the physical interpretation of a Kelvin model. Dependence such as <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span> on age at loading <span class="math notranslate nohighlight">\(\tau\)</span> accounts for aging. Fit the material constants <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span> and <span class="math notranslate nohighlight">\(n\)</span> to creep tests. For relaxation, use the constant-strain Maxwell solution in the form</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E(t,\tau) = E_{0}(\tau) + \sum_{\alpha = 1}^{n}{E_{\alpha}(\tau)e^{- (t - \tau)/{\widehat{\lambda}}_{\alpha}}}
+
+\]</div><span class="equation-number">(1.27)</span></div>
+<p>For the Maxwell model fit <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\lambda}}_{\alpha}\)</span> and <span class="math notranslate nohighlight">\(n\)</span> to relaxation tests.</p>
+</section>
+</section>
+<section id="numerical-integration">
+<span id="122-numerical-integration"></span><h3>1.2.2 Numerical integration<a class="headerlink" href="#numerical-integration" title="Link to this heading"></a></h3>
+<section id="numerical-integration-of-the-creep-function">
+<span id="1-numerical-integration-of-the-creep-function"></span><h4>(1) Numerical integration of the creep function<a class="headerlink" href="#numerical-integration-of-the-creep-function" title="Link to this heading"></a></h4>
+<p>The constitutive law expressed through the creep function is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon(t) = \int_{0}^{t}{J(t,\tau)d\sigma(\tau)} = \int_{0}^{t}{J(t,\tau)\frac{d\sigma}{d\tau}d\tau}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \ \ \ \ \ \ \ \  = \int_{0}^{t}{(\frac{1}{E_{0}(\tau)} + C(t,\tau))\frac{d\sigma}{d\tau}d\tau} = \varepsilon^{e}(t) + \varepsilon^{c}(t)&#92;)</span></td>
+<td class="equation-number">(1.28)</td>
+</tr>
+</table>
+</div><p>Here total strain <span class="math notranslate nohighlight">\(\varepsilon\)</span> is the sum of elastic strain <span class="math notranslate nohighlight">\(\varepsilon^{e}(t)\)</span> and creep strain <span class="math notranslate nohighlight">\(\varepsilon^{c}(t)\)</span>. The creep function is <span class="math notranslate nohighlight">\(J(t,\tau)\)</span> and the specific creep function is <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>.</p>
+<p>Discretizing time gives the following viscoelastic strains at <span class="math notranslate nohighlight">\(t = t_{n}\)</span> and <span class="math notranslate nohighlight">\(t = t_{n + 1}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n} = \int_{0}^{t_{n}}{J\left( t_{n},\tau \right)\dot{\sigma}d\tau},\ \ \varepsilon_{n + 1} = \int_{0}^{t_{n + 1}}{J(t_{n + 1},\tau)\dot{\sigma}d\tau}
+
+\]</div><span class="equation-number">(1.29)</span></div>
+<p>The strain at <span class="math notranslate nohighlight">\(t_{n + 1}\)</span> can therefore be written as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n + 1} = \varepsilon_{n} + \int_{0}^{t_{n}}{\left\lbrack J(t_{n + 1},\tau) - J(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau} + \int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},\tau)\dot{\sigma}d\tau}
+
+\]</div><span class="equation-number">(1.30)</span></div>
+<p>Using the generalized midpoint rule (<span class="math notranslate nohighlight">\(t_{n + \theta} = (1 - \theta)t_{n} + \theta\, t_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\theta \in \lbrack 0,1\rbrack\)</span>), write the last term of (1.30) as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},\tau)\dot{\sigma}d\tau} = \frac{\sigma_{n + 1} - \sigma_{n}}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},t_{n + \theta})d\tau} \equiv \frac{\sigma_{n + 1} - \sigma_{n}}{{\widetilde{E}}_{n + \theta}}
+
+\]</div><span class="equation-number">(1.31)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Delta t = t_{n + 1} - t_{n}\)</span>. Thus (1.30) gives the following discrete viscoelastic constitutive equation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n + 1} = \varepsilon_{n} + {\widetilde{\varepsilon}}_{n + 1}^{c} + \frac{\sigma_{n + 1} - \sigma_{n}}{{\widetilde{E}}_{n + \theta}}
+
+\]</div><span class="equation-number">(1.32)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{1}{{\widetilde{E}}_{n + \theta}} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J\left( t_{n + 1},\tau \right)d\tau}&#92;)</span></td>
+<td class="equation-number">(1.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{c} = \int_{0}^{t_{n}}{\left\lbrack J(t_{n + 1},\tau) - J(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau}&#92;)</span></td>
+<td class="equation-number">(1.34)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\({\widetilde{E}}_{n + \theta}\)</span> is the effective elastic modulus and <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c}\)</span> the effective incremental creep strain.</p>
+<p>For a Kelvin chain representation of creep function <span class="math notranslate nohighlight">\(J(t,\tau)\)</span>, the effective elastic modulus is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{{\widetilde{E}}_{n + \theta}} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},\tau)d\tau} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{\sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- (t_{n + 1} - \tau)/\lambda_{\alpha}} \right\rbrack}d\tau}
+
+\]</div><span class="equation-number">(1.35)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda_{0} = 0\)</span>. Evaluate the integral in (1.35) by the generalized midpoint rule for all terms, or use <span class="math notranslate nohighlight">\(E_{\alpha}(t_{n + \theta})\)</span> for <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span> and integrate the remaining terms analytically.</p>
+<p>for full generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{{\widetilde{E}}_{n + \theta}} = \sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(t_{n + \theta})}\left\lbrack 1 - e^{- (t_{n + 1} - t_{n + \theta})/\lambda_{\alpha}} \right\rbrack}
+
+\]</div><span class="equation-number">(1.36)</span></div>
+<p>for partial generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{{\widetilde{E}}_{n + \theta}} = \sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(t_{n + \theta})}\left\lbrack 1 - \frac{\lambda_{\alpha}}{\Delta t}(1 - e^{- \Delta t/\lambda_{\alpha}}) \right\rbrack}
+
+\]</div><span class="equation-number">(1.37)</span></div>
+<p>For the Kelvin chain the effective creep strain <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c}\)</span> is</p>
+<p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c} = \int_{0}^{t_{n}}{\left\lbrack J(t_{n + 1},\tau) - J(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau} = \int_{0}^{t_{n}}{\sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(\tau)}(1 - e^{- \Delta t/\lambda_{\alpha}})e^{- (t_{n} - \tau)/\lambda_{\alpha}}}\dot{\sigma}d\tau}\)</span></p>
+<p>Hence</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{c} = \sum_{\alpha = 0}^{n}{(1 - e^{- \Delta t/\lambda_{\alpha}})}{\widetilde{\varepsilon}}_{n + 1}^{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(where,\ \ \ {\widetilde{\varepsilon}}_{n + 1}^{\alpha} = \int_{0}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- (t_{n} - \tau)/\lambda_{\alpha}}\dot{\sigma}d\tau}&#92;)</span></td>
+<td class="equation-number">(1.38)</td>
+</tr>
+</table>
+</div><p>The quantities <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha}\)</span> (<span class="math notranslate nohighlight">\(\alpha = 1,...,m\)</span>) can be obtained recursively:</p>
+<p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha} = \int_{0}^{t_{n - 1}}{\frac{1}{E_{\alpha}(\tau)}e^{- (t_{n} - \tau)/\lambda_{\alpha}}\dot{\sigma}d\tau} + \int_{t_{n - 1}}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- (t_{n} - \tau)/\lambda_{\alpha}}\dot{\sigma}d\tau}\)</span></p>
+<p>The resulting recurrence depends on the integration method as follows.</p>
+<p>for full generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon}}_{n + 1}^{\alpha} = e^{- \Delta t/\lambda_{\alpha}}{\widetilde{\varepsilon}}_{n}^{\alpha} + \frac{\Delta\sigma}{E_{\alpha}(t_{n - 1 + \theta})}e^{- (t_{n} - t_{n - 1 + \theta})/\lambda_{\alpha}}
+
+\]</div><span class="equation-number">(1.39)</span></div>
+<p>for partial generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon}}_{n + 1}^{\alpha} = e^{- \Delta t/\lambda_{\alpha}}{\widetilde{\varepsilon}}_{n}^{\alpha} + \frac{\lambda_{\alpha}\Delta\sigma}{E_{\alpha}(t_{n - 1 + \theta})\Delta t}(1 - e^{- \Delta t/\lambda_{\alpha}})
+
+\]</div><span class="equation-number">(1.40)</span></div>
+<p>To compute <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha}\)</span> at step <span class="math notranslate nohighlight">\(t_{n + 1}\)</span>, use the expression for the preceding step <span class="math notranslate nohighlight">\(t_{n}\)</span> (<span class="math notranslate nohighlight">\(\Delta t = t_{n} - t_{n - 1}\)</span>, <span class="math notranslate nohighlight">\(\Delta\sigma = \sigma_{n} - \sigma_{n - 1}\)</span>). The quantities <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha}\)</span> (<span class="math notranslate nohighlight">\(\alpha = 1,...,n\)</span>) are material state variables initialized to zero (<span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{1}^{\alpha} = 0\)</span>).</p>
+</section>
+<section id="coupling-with-the-mechanical-material-model">
+<span id="2-coupling-with-the-mechanical-material-model"></span><h4>(2) Coupling with the mechanical material model<a class="headerlink" href="#coupling-with-the-mechanical-material-model" title="Link to this heading"></a></h4>
+<p>With the generalized midpoint rule above, creep and elastic strains do not decouple. Computing creep strain <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{c}\)</span> at step <span class="math notranslate nohighlight">\(t_{n + 1}\)</span> requires the still-unknown <span class="math notranslate nohighlight">\(\sigma_{n + 1}\)</span>. This is straightforward for an elastic model but harder to extend to inelastic materials. Backward Euler avoids this difficulty and allows reuse of existing inelastic material algorithms.</p>
+<p>With backward Euler (<span class="math notranslate nohighlight">\(\theta = 1\)</span>), the effective elastic modulus <span class="math notranslate nohighlight">\({\widetilde{E}}_{n + \theta}\)</span> and effective incremental creep strain <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c}\)</span> of (1.33) and (1.34) become the elastic modulus <span class="math notranslate nohighlight">\(E_{0}(t_{n + 1})\)</span> and creep increment <span class="math notranslate nohighlight">\(\Delta\varepsilon_{n + 1}^{c} = \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c}\)</span> at step <span class="math notranslate nohighlight">\(n + 1\)</span>. The derivation is</p>
+<p><span class="math notranslate nohighlight">\(\frac{1}{{\widetilde{E}}_{n + \theta}} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J\left( t_{n + 1},\tau \right)d\tau} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{\frac{1}{E_{0}(\tau)}d\tau} + \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{C\left( t_{n + 1},\tau \right)d\tau} \approx \frac{1}{E_{0}(t_{n + 1})}\)</span></p>
+<p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c} = \int_{0}^{t_{n}}{\left\lbrack J\left( t_{n + 1},\tau \right) - J\left( t_{n},\tau \right) \right\rbrack\dot{\sigma}d\tau} = \int_{0}^{t_{n}}{\left\lbrack C\left( t_{n + 1},\tau \right) - C\left( t_{n},\tau \right) \right\rbrack\dot{\sigma}d\tau} = \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c} - \int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)\dot{\sigma}d\tau} \approx \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c}\)</span></p>
+<p>The last step uses backward Euler and <span class="math notranslate nohighlight">\(C(t_{n + 1},t_{n + 1}) = 0\)</span>. Equation (1.32) thus becomes</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{n + 1} = \varepsilon_{n} + \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c} + \frac{\sigma_{n + 1} - \sigma_{n}}{E_{0}(t_{n + 1})}\)</span></p>
+<p>Equivalently,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{n + 1} = \sigma_{n} + E_{0}\left( t_{n + 1} \right)\left( \varepsilon_{n + 1} - \varepsilon_{n} - \Delta\varepsilon_{n + 1}^{c} \right)
+
+\]</div><span class="equation-number">(1.41)</span></div>
+<p>The quantity can be calculated from the incremental creep strain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon_{n + 1}^{c} = \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c} = \int_{0}^{t_{n}}{\left\lbrack C(t_{n + 1},\tau) - C(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau}
+
+\]</div><span class="equation-number">(1.42)</span></div>
+<p>Equation (1.41) differs from the usual elastic relationship <span class="math notranslate nohighlight">\(\sigma_{n + 1} = E_{0}\varepsilon_{n + 1}\)</span> because aging changes the modulus. <strong class="tm-ref">Figure A.1.7</strong> illustrates (1.41) under changing stress.</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image007.png" /></p>
+<p class="caption-below"><strong>Figure A.1.7</strong> Aging effect of elastic materials</p>
+<p>The elastic strain <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span> in (1.41) accumulates elastic strain increments at their respective ages. Introducing an elastic strain based on the current stress, satisfying a relation of the form <span class="math notranslate nohighlight">\(\sigma = E\varepsilon^{e}\)</span>, recasts (1.41) as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = E_{0}(t_{n + 1})\varepsilon_{n + 1}^{me}&#92;)</span></td>
+<td class="equation-number">(1.43)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{me} = \varepsilon_{n + 1}^{e} - \varepsilon_{n + 1}^{a} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{a}&#92;)</span></td>
+<td class="equation-number">(1.44)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{e} - \frac{\sigma_{n}}{E_{0}(t_{n + 1})} = \varepsilon_{n}^{a} + \frac{\sigma_{n}}{E_{0}(t_{n})} - \frac{\sigma_{n}}{E_{0}(t_{n + 1})}&#92;)</span></td>
+<td class="equation-number">(1.45)</td>
+</tr>
+</table>
+</div><p>Mechanical elastic strain <span class="math notranslate nohighlight">\(\varepsilon^{me}\)</span> satisfies <span class="math notranslate nohighlight">\(\sigma = E\varepsilon^{e}\)</span>, unlike accumulated elastic strain <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span>. The aging strain <span class="math notranslate nohighlight">\(\varepsilon^{a}\)</span> introduced by this definition represents permanent deformation associated with the age-dependent change of elastic modulus.</p>
+<p><strong class="tm-ref">Figure A.1.8</strong> illustrates the rheological model including plasticity. With backward Euler, mechanical elastic strain and aging strain give the following decomposition of total strain.</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image008.png" /></p>
+<p class="caption-below"><strong>Figure A.1.8</strong> Rheology of elasto-plastic material with viscosity</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n + 1} = \varepsilon_{n + 1}^{me} + \varepsilon_{n + 1}^{p} + \varepsilon_{n + 1}^{c} + \varepsilon_{n + 1}^{a}
+
+\]</div><span class="equation-number">(1.46)</span></div>
+<p>Compute creep strain <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{c}\)</span> from the stress history through step <span class="math notranslate nohighlight">\(t_{n}\)</span> using (1.42), and <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{a}\)</span> from (1.45). The quantity <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{me}\)</span> must always satisfy <span class="math notranslate nohighlight">\(\sigma_{n + 1} = E_{n + 1}\varepsilon_{n + 1}^{me}\)</span>. <strong class="tm-ref">Figure A.1.9</strong> illustrates aging in a nonlinear material.</p>
+<p><img alt="" src="../../Theory/media/TM-A.1/image009.png" /></p>
+<p class="caption-below"><strong>Figure A.1.9</strong> Aging effect of nonlinear materials</p>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Delta t&#92;)</span></p>
+<ol class="tm-steps">
+<li>1. Preprocessing<ol class="tm-steps"><li>1.1 Compute <span class="math notranslate nohighlight">&#92;(E_{0}(t_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{a} + \sigma_{n}/E_{n} - \sigma_{n}/E_{n + 1}&#92;)</span></li><li>1.2 Compute <span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{m} = \varepsilon_{n + 1} - {\widetilde{\varepsilon}}_{n + 1}^{nm} = \varepsilon_{n + 1} - (\varepsilon_{n + 1}^{a} + {\widetilde{\varepsilon}}_{n + 1}^{c})&#92;)</span></li></ol></li>
+<li>2. Mechanical update<ol class="tm-steps"><li>Compute <span class="math notranslate nohighlight">&#92;(\sigma_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(C_{n + 1}&#92;)</span> for given <span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{m}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(E(t_{n + \theta})&#92;)</span></li></ol></li>
+<li>3. Compute <span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}^{\alpha}&#92;)</span> for next increment (only for converged state)</li>
+<li>4. Postprocessing (only for printing ... not necessary)<div class="math notranslate nohighlight">&#92;[\varepsilon_{n + 1}^{c} = {\widetilde{\varepsilon}}_{n + 1}^{c} + \varepsilon_{n}^{c} + \int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)\dot{\sigma}d\tau}&#92;]</div><div class="math notranslate nohighlight">&#92;[\varepsilon_{n + 1}^{e} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{p}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure A.1.10</strong> Viscoelastic material update procedure using existing mechanical model</p>
+</section>
+</section>
+</section>
+<section id="multiaxial-viscoelastic-formulation">
+<span id="13-multiaxial-viscoelastic-formulation"></span><h2>1.3 Multiaxial viscoelastic formulation<a class="headerlink" href="#multiaxial-viscoelastic-formulation" title="Link to this heading"></a></h2>
+<p>The preceding Kelvin and Maxwell models and integration rules focused on uniaxial stress paths. Solid, shell, plane-strain and axisymmetric elements require a tensor description of the same time-dependent response.</p>
+<section id="strain-decomposition-and-stress-recovery">
+<span id="131-strain-decomposition-and-stress-recovery"></span><h3>1.3.1 Strain decomposition and stress recovery<a class="headerlink" href="#strain-decomposition-and-stress-recovery" title="Link to this heading"></a></h3>
+<p>Separate total strain into mechanical strain and long-term nonmechanical components. Subtract creep, shrinkage and thermal strain as initial strains in stress recovery. The aging term corrects the instantaneous elastic strain relation for the age-dependent modulus.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{ij} = \varepsilon_{ij}^{m} + \varepsilon_{ij}^{cr} + \varepsilon_{ij}^{sh} + \varepsilon_{ij}^{ag} + \varepsilon_{ij}^{th}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\sigma_{ij}(t) = D_{ijkl}\left( E(t),\nu \right)\left( \varepsilon_{kl} - \varepsilon_{kl}^{cr} - \varepsilon_{kl}^{sh} - \varepsilon_{kl}^{ag} - \varepsilon_{kl}^{th} \right)\)</span></p>
+<p>At the current age, set the modulus as follows.</p>
+<p><span class="math notranslate nohighlight">\(E(t) = a_{E}(t)E_{28}\)</span></p>
+<p>Here <span class="math notranslate nohighlight">\(\nu\)</span> is the Poisson ratio specified on the IsoElasticity data line. Use the isotropic compliance <span class="math notranslate nohighlight">\({\bar{\mathbf{S}}}_{\nu}\)</span> normalized by <span class="math notranslate nohighlight">\(E = 1\)</span>, with no separate creep Poisson ratio input.</p>
+</section>
+<section id="general-isotropic-multiaxial-creep">
+<span id="132-general-isotropic-multiaxial-creep"></span><h3>1.3.2 General isotropic multiaxial creep<a class="headerlink" href="#general-isotropic-multiaxial-creep" title="Link to this heading"></a></h3>
+<p>The general isotropic linear viscoelastic formulation splits stress and strain into deviatoric and volumetric components. Deviatoric stress drives distortional creep and mean or hydrostatic stress drives volumetric creep.</p>
+<p><span class="math notranslate nohighlight">\(\sigma_{ij} = s_{ij} + \sigma_{m}\delta_{ij},\quad\quad\sigma_{m} = \frac{1}{3}\sigma_{kk}\)</span></p>
+<p><span class="math notranslate nohighlight">\(e_{ij}^{cr}(t) = \int_{0}^{t}J_{dev}(t,\tau)\frac{\partial s_{ij}}{\partial\tau}d\tau\)</span></p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{kk}^{cr}(t) = \int_{0}^{t}J_{vol}(t,\tau)\frac{\partial\sigma_{kk}}{\partial\tau}d\tau\)</span></p>
+<p>Independent <span class="math notranslate nohighlight">\(J_{dev}\)</span> and <span class="math notranslate nohighlight">\(J_{vol}\)</span> permit different time dependence for deviatoric and volumetric creep. A common practical model assumes their ratio is constant over time and uses one specific creep function <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> and a constant creep Poisson ratio <span class="math notranslate nohighlight">\(\nu_{c}\)</span>.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{ij}^{cr}(t) = \int_{0}^{t}C(t,\tau)\left\lbrack \left( 1 + \nu_{c} \right)\frac{\partial\sigma_{ij}}{\partial\tau} - \nu_{c}\frac{\partial\sigma_{kk}}{\partial\tau}\delta_{ij} \right\rbrack d\tau\)</span></p>
+<p>The IsoElasticity + LongTerm, Concrete implementation uses this common model and takes <span class="math notranslate nohighlight">\(\nu\)</span> from IsoElasticity in place of a separate input <span class="math notranslate nohighlight">\(\nu_{c}\)</span>. Uniaxial compressive creep then reduces to the axial component <span class="math notranslate nohighlight">\(C\sigma\)</span> and transverse component <span class="math notranslate nohighlight">\(- \nu C\sigma\)</span>.</p>
+</section>
+<section id="compressive-principal-stress-path">
+<span id="133-compressive-principal-stress-path"></span><h3>1.3.3 Compressive principal stress path<a class="headerlink" href="#compressive-principal-stress-path" title="Link to this heading"></a></h3>
+<p>For long-term concrete creep, tensile stress histories, including those just before cracking, do not directly enter the creep history. Convert the stress vector to a symmetric tensor, retain the compressive principal components and transform the tensor back to the material-axis stress vector ordering.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\sigma}^{c} = \sum_{i}^{}\min\left( \sigma_{i},0 \right)\mathbf{n}_{i} \otimes \mathbf{n}_{i}\)</span></p>
+<p>The creep-driving increment is</p>
+<p><span class="math notranslate nohighlight">\(\Delta\mathbf{\sigma}_{n}^{c} = \mathbf{\sigma}_{n + 1}^{c} - \mathbf{\sigma}_{n}^{c}\)</span></p>
+<p>This definition distinguishes tension from compression at zero stress in each principal direction. If the principal axes are inclined to the element axes, the reconstructed compressive tensor may contain shear components. Isotropic compliance also induces transverse creep scaled by <span class="math notranslate nohighlight">\(- \nu\)</span> in a tensile principal direction orthogonal to a compressive one.</p>
+<p>During a compression-to-tension increment, <span class="math notranslate nohighlight">\(\Delta\mathbf{\sigma}_{n}^{c}\)</span> unloads the existing compression and partially reverses the chain history. Once the path is tensile, further tensile stress does not enter the creep history directly and the existing chain state decays naturally.</p>
+<p><span class="math notranslate nohighlight">\(\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right)\)</span></p>
+</section>
+<section id="kelvin-chain-approximation-and-internal-variables">
+<span id="134-kelvin-chain-approximation-and-internal-variables"></span><h3>1.3.4 Kelvin chain approximation and internal variables<a class="headerlink" href="#kelvin-chain-approximation-and-internal-variables" title="Link to this heading"></a></h3>
+<p>The ConcreteTime function supplies <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> as a function of loading age <span class="math notranslate nohighlight">\(\tau\)</span> and current time <span class="math notranslate nohighlight">\(t\)</span>. To avoid storing the entire stress history, fit <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> with a Kelvin chain whose retardation times are logarithmically spaced.</p>
+<p><span class="math notranslate nohighlight">\(\lambda_{\alpha} = \lambda_{1}10^{\alpha - 1},\quad\quad\alpha = 1,\ldots,m\)</span></p>
+<p><span class="math notranslate nohighlight">\(C(\tau + s,\tau) \approx \sum_{\alpha = 1}^{m}c_{\alpha}(\tau)\left\lbrack 1 - exp\left( - \frac{s}{\lambda_{\alpha}} \right) \right\rbrack\)</span></p>
+<p>Store an internal variable <span class="math notranslate nohighlight">\(\mathbf{q}_{n}^{\alpha}\)</span> for each Kelvin chain term. During interval <span class="math notranslate nohighlight">\(\Delta t_{n} = t_{n + 1} - t_{n}\)</span> the existing chain history produces a creep strain increment, and the new compressive stress-path increment enters the next chain state.</p>
+<p><span class="math notranslate nohighlight">\(\Delta\mathbf{\varepsilon}_{n}^{cr} = \sum_{\alpha = 1}^{m}\left\lbrack 1 - exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack\mathbf{q}_{n}^{\alpha}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{q}_{n + 1}^{\alpha} = \mathbf{q}_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) + c_{\alpha}\left( t_{n + 1} \right){\bar{\mathbf{S}}}_{\nu}\Delta\mathbf{\sigma}_{n}^{c}\)</span></p>
+<p>Here <span class="math notranslate nohighlight">\({\bar{\mathbf{S}}}_{\nu}\)</span> is isotropic compliance normalized by <span class="math notranslate nohighlight">\(E = 1\)</span>. Store the increment <span class="math notranslate nohighlight">\(\Delta\mathbf{\sigma}_{n}^{c}\)</span> derived from the compressive principal stress path.</p>
+</section>
+<section id="relation-to-ugeneric-longterm-concrete">
+<span id="135-relation-to-ugeneric-longterm-concrete"></span><h3>1.3.5 Relation to UGeneric + LongTerm, Concrete<a class="headerlink" href="#relation-to-ugeneric-longterm-concrete" title="Link to this heading"></a></h3>
+<p>UGeneric + LongTerm, Concrete is a uniaxial concrete material. Its creep-driving stress uses only the uniaxial compression path.</p>
+<p><span class="math notranslate nohighlight">\(\Delta\sigma_{n}^{c} = min\left( \sigma_{n + 1},0 \right) - min\left( \sigma_{n},0 \right)\)</span></p>
+<p>IsoElasticity + LongTerm, Concrete applies the same compression-only principle in principal stress space. The uniaxial model stores scalar compressive stress history. The multiaxial model stores the history of the tensor reconstructed from compressive principal stresses.</p>
+</section>
+<section id="scope-and-limitations">
+<span id="136-scope-and-limitations"></span><h3>1.3.6 Scope and limitations<a class="headerlink" href="#scope-and-limitations" title="Link to this heading"></a></h3>
+<p>This formulation applies to isotropic linear aging viscoelasticity and compression-dominated concrete creep. If cracking, damage or uneven drying produces significant anisotropy, a single <span class="math notranslate nohighlight">\(\nu\)</span> and normalized isotropic compliance may be insufficient. Tensile stresses do not contribute directly to creep history. Assess conservatism separately for tensile regions after prestressing, tensile paths just before cracking or problems dominated by tensile creep.</p>
+</section>
+</section>
+<section id="references">
+<span id="14-references"></span><h2>1.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Ministry of Construction and Transportation (1999), Structural Concrete Design Standard (in Korean).</p></li>
+<li><p>Ministry of Construction and Transportation (2000), Highway Bridge Design Standard, Korean Society of Civil Engineers (in Korean).</p></li>
+<li><p>Ministry of Construction and Transportation (2000), Highway Bridge Design Standard and Commentary, Korean Society of Civil Engineers (in Korean).</p></li>
+<li><p>AASHTO (2004), AASHTO LRFD Bridge Design Specifications, 3rd ed., American Association of State Highway and Transportation Officials.</p></li>
+<li><p>A. Aili, M. Vandamme, J.-M. Torrenti, B. Masson (2015), Theoretical and practical differences between creep and relaxation Poisson’s ratios in linear viscoelasticity, Mechanics of Time-Dependent Materials, 19(4), 537–555.</p></li>
+<li><p>American Concrete Institute (1997), Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures, ACI 209R-92 (Reapproved 1997).</p></li>
+<li><p>Z. P. Bažant (ed.) (1988), Mathematical Modeling of Creep and Shrinkage of Concrete, Wiley, Chichester.</p></li>
+<li><p>Comité Euro-International du Béton (1993), CEB-FIP Model Code 1990, Thomas Telford.</p></li>
+<li><p>K. S. Gopalakrishnan, A. M. Neville, A. Ghali (1969), Creep Poisson’s ratio of concrete under multiaxial compression, ACI Journal, 66(12), 1008–1020.</p></li>
+<li><p>TNO, DIANA User’s Manual, TNO DIANA.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-31.html" class="btn btn-neutral float-left" title="TM-31 Numerical Solvers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-A.2.html" class="btn btn-neutral float-right" title="TM-A.2 Geometry" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

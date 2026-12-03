@@ -1,0 +1,566 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.7 비적합 메시의 유체–구조물 연결 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.7-Nonconformal-FSI-Tank.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.8 FSSI 모델의 과구속 제약 처리" href="C.8-FSSI-Over-Constraint.html" />
+    <link rel="prev" title="C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용" href="C.6-Infinite-Reservoir-Dam.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.7-Nonconformal-FSI-Tank.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.7-Nonconformal-FSI-Tank.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.7 Nonconformal FSI Tank</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 고유진동수</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 지진 응답</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4 논문과 달라진 점</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">6 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.7 비적합 메시의 유체–구조물 연결</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-7">
+<span id="c7"></span><h1>C.7 비적합 메시의 유체–구조물 연결<a class="headerlink" href="#c-7" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 직사각형 액체 저장 수조의 유체–구조물 상호작용계에서 유체와 수조의 메시가 일치하지 않을 때 쓰는 두 연결 방식을 일치 메시 기준 모델과 비교한다. Cho et al.(2023)의 고유진동수(Table 2~5)와 지진 응답(Table 6, 7)을 현재 hfAnalyzer로 다시 계산한다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 모델<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>수조 안의 물은 <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span> 방향으로 <span class="math notranslate nohighlight">\(19.6\times58.8\times11.2\,\mathrm{m}\)</span>이며 8절점 음향요소 AC3D8로 나눈다. 두께 <span class="math notranslate nohighlight">\(1.2\,\mathrm{m}\)</span>의 수조는 4절점 셸 S4F로 나누며 중앙면 기준 치수는 <span class="math notranslate nohighlight">\(20.8\times60\times14.3\,\mathrm{m}\)</span>이다. 물은 밀도 <span class="math notranslate nohighlight">\(1000\,\mathrm{kg/m^3}\)</span>, 체적탄성계수 <span class="math notranslate nohighlight">\(2.1904\,\mathrm{GPa}\)</span>이고, 수조는 탄성계수 <span class="math notranslate nohighlight">\(20.776\,\mathrm{GPa}\)</span>, 포아송비 0.17, 밀도 <span class="math notranslate nohighlight">\(2300\,\mathrm{kg/m^3}\)</span>이다. 수면 출렁임은 무시하고 수면의 동압력을 0으로 둔다. 수조 바닥은 고정한다.</p>
+<p>물의 바깥면은 셸 중앙면에서 두께의 절반만큼 안쪽에 있다. 두 메시는 <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=AcousticSolidLink</span></code>의 <code class="docutils literal notranslate"><span class="pre">acousticSurface,</span> <span class="pre">solidSurface,</span> <span class="pre">density,</span> <span class="pre">radius,</span> <span class="pre">formulation</span></code> 형식으로 연결한다. 물의 옆면과 바닥면을 묶은 면을 수조 셸 면 전체에 잇는다.</p>
+<p class="caption-above"><strong>Table C.7.5</strong> 비정합 유체–구조 접면의 정식화와 결합 방법</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>연결</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">formulation</span></code></p></th>
+<th class="head"><p>방법</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code></p></td>
+<td><p>유체 쪽 요소면을 따라 두 메시의 형상함수 곱을 높은 차수로 적분한다. 추가 자유도가 없다.</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code></p></td>
+<td><p>유체 경계 절점마다 법선 방향 변위 자유도를 만들고, 법선 방향으로 만나는 수조 면의 점에 구속한다.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code>의 적분 차수는 <code class="docutils literal notranslate"><span class="pre">*Environment,</span> <span class="pre">TYPE=Control</span></code>의 <code class="docutils literal notranslate"><span class="pre">NonsmoothIntegrationLevel</span></code>(기본 3, 정밀도 9)이다.</p>
+<p>모델 이름의 S는 수조, F는 물, 숫자는 대략의 요소 크기 [m], R은 기준 모델이다. 기준 모델 SR-FR은 수조를 약 <span class="math notranslate nohighlight">\(1\,\mathrm{m}\)</span> 요소로 나누되 모서리 한 칸을 <span class="math notranslate nohighlight">\(0.6\,\mathrm{m}\)</span>로 두어, 물의 경계 절점이 수조 메시의 절점과 법선 방향으로 일치한다. 이렇게 일치하는 메시에서는 두 면의 형상함수가 같아 <code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code>이 기존의 일치 메시 연결 요소와 같은 행렬을 만든다. 나머지 모델은 수조와 물을 균등 분할하여 경계에서 메시가 어긋난다.</p>
+<p class="caption-above"><strong>Table C.7.1</strong> Models</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p>수조 요소 크기</p></th>
+<th class="head"><p>수조 요소 수 (<span class="math notranslate nohighlight">\(x\times y\times z\)</span>)</p></th>
+<th class="head"><p>물 요소 크기</p></th>
+<th class="head"><p>물 요소 수 (<span class="math notranslate nohighlight">\(x\times y\times z\)</span>)</p></th>
+<th class="head"><p>메시</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR-FR</p></td>
+<td><p>1 m</p></td>
+<td><p>3,716 (22×62×14)</p></td>
+<td><p>1 m</p></td>
+<td><p>13,200 (20×60×11)</p></td>
+<td><p>일치</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F1-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>1 m</p></td>
+<td><p>13,200 (20×60×11)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F2-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>2 m</p></td>
+<td><p>1,800 (10×30×6)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F3-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>3 m</p></td>
+<td><p>560 (7×20×4)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F4-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>4 m</p></td>
+<td><p>225 (5×15×3)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F2-I/C</p></td>
+<td><p>2 m</p></td>
+<td><p>860 (10×30×7)</p></td>
+<td><p>2 m</p></td>
+<td><p>1,800 (10×30×6)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-even"><td><p>S2-F3-I/C</p></td>
+<td><p>2 m</p></td>
+<td><p>860 (10×30×7)</p></td>
+<td><p>3 m</p></td>
+<td><p>560 (7×20×4)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F4-I/C</p></td>
+<td><p>2 m</p></td>
+<td><p>860 (10×30×7)</p></td>
+<td><p>4 m</p></td>
+<td><p>225 (5×15×3)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-even"><td><p>S3-F3-I/C</p></td>
+<td><p>3 m</p></td>
+<td><p>410 (7×20×5)</p></td>
+<td><p>3 m</p></td>
+<td><p>560 (7×20×4)</p></td>
+<td><p>비적합</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3-F4-I/C</p></td>
+<td><p>3 m</p></td>
+<td><p>410 (7×20×5)</p></td>
+<td><p>4 m</p></td>
+<td><p>225 (5×15×3)</p></td>
+<td><p>비적합</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id7">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.7.1.png"><img alt="../_images/C.7.1.png" class="study-figure labelled-figure" src="media/C.7.1.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.7.1</strong> Tank Shell (Gray) and Water (Blue) Meshes of (a) SR-FR and (b) S3-F4</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 고유진동수<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>고유치 해석은 감쇠를 제외한 질량·강성 행렬로 저차 모드를 구한다. 아래 표의 진동수는 현재 코드의 결과이며, 논문 Table 2~5의 값과 모든 모델에서 소수점 아래 표기 자리까지 같다. 오차는 기준 모델(SR, FR, SR-FR)에 대한 1차 진동수 <span class="math notranslate nohighlight">\(f_1\)</span>의 상대오차이다.</p>
+<p class="caption-above"><strong>Table C.7.2</strong> Natural Frequencies of the Tank and the Water Alone (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_3\)</span></p></th>
+<th class="head"><p>오차 (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR</p></td>
+<td><p>3.404</p></td>
+<td><p>3.436</p></td>
+<td><p>4.814</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1</p></td>
+<td><p>3.404</p></td>
+<td><p>3.436</p></td>
+<td><p>4.815</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-even"><td><p>S2</p></td>
+<td><p>3.416</p></td>
+<td><p>3.447</p></td>
+<td><p>4.846</p></td>
+<td><p>0.35</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3</p></td>
+<td><p>3.426</p></td>
+<td><p>3.457</p></td>
+<td><p>4.877</p></td>
+<td><p>0.65</p></td>
+</tr>
+<tr class="row-even"><td><p>FR</p></td>
+<td><p>33.06</p></td>
+<td><p>35.38</p></td>
+<td><p>41.56</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>F1</p></td>
+<td><p>33.06</p></td>
+<td><p>35.38</p></td>
+<td><p>41.56</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-even"><td><p>F2</p></td>
+<td><p>33.13</p></td>
+<td><p>35.44</p></td>
+<td><p>41.63</p></td>
+<td><p>0.21</p></td>
+</tr>
+<tr class="row-odd"><td><p>F3</p></td>
+<td><p>33.25</p></td>
+<td><p>35.56</p></td>
+<td><p>41.76</p></td>
+<td><p>0.57</p></td>
+</tr>
+<tr class="row-even"><td><p>F4</p></td>
+<td><p>33.41</p></td>
+<td><p>35.71</p></td>
+<td><p>41.94</p></td>
+<td><p>1.06</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.7.3</strong> Natural Frequencies of the Coupled System (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p>I <span class="math notranslate nohighlight">\(f_1\)</span></p></th>
+<th class="head"><p>I <span class="math notranslate nohighlight">\(f_2\)</span></p></th>
+<th class="head"><p>I <span class="math notranslate nohighlight">\(f_3\)</span></p></th>
+<th class="head"><p>I 오차 (%)</p></th>
+<th class="head"><p>C <span class="math notranslate nohighlight">\(f_1\)</span></p></th>
+<th class="head"><p>C <span class="math notranslate nohighlight">\(f_2\)</span></p></th>
+<th class="head"><p>C <span class="math notranslate nohighlight">\(f_3\)</span></p></th>
+<th class="head"><p>C 오차 (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR-FR</p></td>
+<td><p>2.791</p></td>
+<td><p>2.871</p></td>
+<td><p>3.979</p></td>
+<td><p>-</p></td>
+<td><p>2.791</p></td>
+<td><p>2.871</p></td>
+<td><p>3.979</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F1</p></td>
+<td><p>2.791</p></td>
+<td><p>2.870</p></td>
+<td><p>3.980</p></td>
+<td><p>0.00</p></td>
+<td><p>2.790</p></td>
+<td><p>2.869</p></td>
+<td><p>3.980</p></td>
+<td><p>-0.04</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F2</p></td>
+<td><p>2.812</p></td>
+<td><p>2.891</p></td>
+<td><p>4.009</p></td>
+<td><p>0.75</p></td>
+<td><p>2.808</p></td>
+<td><p>2.888</p></td>
+<td><p>4.010</p></td>
+<td><p>0.61</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F3</p></td>
+<td><p>2.840</p></td>
+<td><p>2.920</p></td>
+<td><p>4.050</p></td>
+<td><p>1.76</p></td>
+<td><p>2.830</p></td>
+<td><p>2.911</p></td>
+<td><p>4.050</p></td>
+<td><p>1.40</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F4</p></td>
+<td><p>2.878</p></td>
+<td><p>2.957</p></td>
+<td><p>4.104</p></td>
+<td><p>3.12</p></td>
+<td><p>2.857</p></td>
+<td><p>2.940</p></td>
+<td><p>4.100</p></td>
+<td><p>2.36</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F2</p></td>
+<td><p>2.820</p></td>
+<td><p>2.900</p></td>
+<td><p>4.035</p></td>
+<td><p>1.04</p></td>
+<td><p>2.819</p></td>
+<td><p>2.899</p></td>
+<td><p>4.037</p></td>
+<td><p>1.00</p></td>
+</tr>
+<tr class="row-even"><td><p>S2-F3</p></td>
+<td><p>2.849</p></td>
+<td><p>2.929</p></td>
+<td><p>4.076</p></td>
+<td><p>2.08</p></td>
+<td><p>2.839</p></td>
+<td><p>2.921</p></td>
+<td><p>4.077</p></td>
+<td><p>1.72</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F4</p></td>
+<td><p>2.886</p></td>
+<td><p>2.965</p></td>
+<td><p>4.130</p></td>
+<td><p>3.40</p></td>
+<td><p>2.869</p></td>
+<td><p>2.951</p></td>
+<td><p>4.129</p></td>
+<td><p>2.79</p></td>
+</tr>
+<tr class="row-even"><td><p>S3-F3</p></td>
+<td><p>2.854</p></td>
+<td><p>2.935</p></td>
+<td><p>4.102</p></td>
+<td><p>2.26</p></td>
+<td><p>2.850</p></td>
+<td><p>2.931</p></td>
+<td><p>4.104</p></td>
+<td><p>2.11</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3-F4</p></td>
+<td><p>2.891</p></td>
+<td><p>2.972</p></td>
+<td><p>4.156</p></td>
+<td><p>3.58</p></td>
+<td><p>2.872</p></td>
+<td><p>2.955</p></td>
+<td><p>4.153</p></td>
+<td><p>2.90</p></td>
+</tr>
+</tbody>
+</table>
+<p>요소 크기가 기준 모델과 비슷한 S1-F1은 메시가 어긋나도 두 방식 모두 기준 모델과 거의 같다. 메시가 거칠어지면 오차가 커지지만 가장 거친 S3-F4도 3.58 %(I), 2.90 %(C)이다. 대부분의 모델에서 C가 I보다 조금 더 정확하나 차이는 작다. 오차를 2 % 안팎으로 둔다면 S2-F3(셸 860개, 유체 560개)을 쓸 수 있으며, 이는 기준 모델(셸 3,716개, 유체 13,200개)보다 훨씬 작다.</p>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 지진 응답<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>1940년 El Centro 지진의 남북 성분(Caltech 보정 기록, 최대 <span class="math notranslate nohighlight">\(3.08\,\mathrm{m/s^2}\)</span>)을 <span class="math notranslate nohighlight">\(x\)</span> 방향 <code class="docutils literal notranslate"><span class="pre">SeismicRelative</span></code> 하중으로 준다. 시간 간격은 기록 간격과 같은 <span class="math notranslate nohighlight">\(0.02\,\mathrm{s}\)</span>, 해석시간은 <span class="math notranslate nohighlight">\(53.4\,\mathrm{s}\)</span>이며 기본 Newmark 평균가속도법을 쓴다. 수조에는 <span class="math notranslate nohighlight">\(3.436\,\mathrm{Hz}\)</span>와 <span class="math notranslate nohighlight">\(7.297\,\mathrm{Hz}\)</span>에서 감쇠비가 5 %인 Rayleigh 감쇠를 주고 물에는 감쇠를 주지 않는다. 수조 상단 변위는 <span class="math notranslate nohighlight">\(x\)</span>가 큰 벽의 중앙(<span class="math notranslate nohighlight">\(y=0\)</span>) 상단 절점, 유체 하단 동압력은 같은 벽에 접한 물의 바닥 모서리 절점에서 읽는다. 최대값은 양의 최대값이다.</p>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.7.2.png"><img alt="../_images/C.7.2.png" class="study-figure labelled-figure" src="media/C.7.2.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.7.2</strong> Top Displacement of the Tank and Bottom Dynamic Pressure of the Water: SR-FR and S1-F1-I/C</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.7.3.png"><img alt="../_images/C.7.3.png" class="study-figure labelled-figure" src="media/C.7.3.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.7.3</strong> Top Displacement of the Tank and Bottom Dynamic Pressure of the Water: SR-FR and S2-F3-I/C</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.7.4</strong> Peak Values and Their Times</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p>변위 시각 (s)</p></th>
+<th class="head"><p>최대 변위 (mm)</p></th>
+<th class="head"><p>오차 (%)</p></th>
+<th class="head"><p>동압력 시각 (s)</p></th>
+<th class="head"><p>최대 동압력 (Pa)</p></th>
+<th class="head"><p>오차 (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR-FR</p></td>
+<td><p>2.70</p></td>
+<td><p>46.125</p></td>
+<td><p>-</p></td>
+<td><p>4.50</p></td>
+<td><p>29,957</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F1-I</p></td>
+<td><p>2.70</p></td>
+<td><p>46.147</p></td>
+<td><p>0.05</p></td>
+<td><p>4.50</p></td>
+<td><p>29,946</p></td>
+<td><p>-0.04</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F1-C</p></td>
+<td><p>2.70</p></td>
+<td><p>46.245</p></td>
+<td><p>0.26</p></td>
+<td><p>4.50</p></td>
+<td><p>29,825</p></td>
+<td><p>-0.44</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F3-I</p></td>
+<td><p>2.68</p></td>
+<td><p>46.236</p></td>
+<td><p>0.24</p></td>
+<td><p>4.50</p></td>
+<td><p>29,013</p></td>
+<td><p>-3.15</p></td>
+</tr>
+<tr class="row-even"><td><p>S2-F3-C</p></td>
+<td><p>2.68</p></td>
+<td><p>46.476</p></td>
+<td><p>0.76</p></td>
+<td><p>4.50</p></td>
+<td><p>27,983</p></td>
+<td><p>-6.59</p></td>
+</tr>
+</tbody>
+</table>
+<p>최대값과 시각은 논문 Table 6, 7과 같다. 논문 계산 당시 저장한 다섯 모델의 이력과 현재 이력의 차이는 전체 시간에서 각 이력 최대값의 <span class="math notranslate nohighlight">\(4\times10^{-6}\)</span> 이하로, CSV 출력 자릿수 안의 차이이다. S1-F1은 두 방식 모두 최대 변위와 동압력의 오차가 0.5 % 미만이다. S2-F3은 동압력 오차가 3.15 %(I), 6.59 %(C)로 커지지만, 설계에 쓰는 상단 변위의 오차는 1 % 미만으로 1차 진동수 오차보다 작다.</p>
+</section>
+<section id="id4">
+<span id="_4"></span><h2>4 논문과 달라진 점<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>계산 결과는 달라지지 않았다. 입력은 다음 두 가지를 정리했다.</p>
+<ul class="simple">
+<li><p>논문의 기준 모델은 일치 메시용 연결 요소로 계산했다. 이 사례의 입력은 같은 메시에 <code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code>을 쓰며, 위에서 설명한 대로 같은 행렬이 되어 진동수와 이력이 논문과 같다.</p></li>
+<li><p>논문 본문은 수조의 탄성계수를 <span class="math notranslate nohighlight">\(2.0776\times10^{6}\,\mathrm{N/m^2}\)</span>로 적었으나 계산에 쓴 값은 <span class="math notranslate nohighlight">\(2.0776\times10^{10}\,\mathrm{Pa}\)</span>이다. 이 값으로 논문의 진동수가 재현된다.</p></li>
+</ul>
+</section>
+<section id="id5">
+<span id="_5"></span><h2>5 입력 파일과 실행<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">Examples/C.7</span> <span class="pre">Nonconformal</span> <span class="pre">FSI</span> <span class="pre">Rectangular</span> <span class="pre">Tank</span></code>에 있다. <code class="docutils literal notranslate"><span class="pre">rect-tank-fsi.inp</span></code>와 지반가속도 <code class="docutils literal notranslate"><span class="pre">BaseMotionX.inp</span></code>를 작업 폴더로 복사한 뒤 모델 이름을 매개변수로 주어 실행한다. 각 실행은 수조 단독, 물 단독, 연성계의 고유치 해석과 지진 응답 해석을 차례로 수행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer rect-tank-fsi.inp -n 8                 # SR-FR
+hfAnalyzer rect-tank-fsi.inp -p <span class="s2">"S2-F3-C"</span> -n 8
+</pre></div>
+</div>
+<p>고유진동수는 콘솔의 <code class="docutils literal notranslate"><span class="pre">Modal</span> <span class="pre">properties</span></code> 표에, 이력은 <code class="docutils literal notranslate"><span class="pre">rect-tank-fsi-&lt;모델&gt;.csv</span></code>에 출력된다. <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>은 19개 모델을 차례로 실행한다. <code class="docutils literal notranslate"><span class="pre">Result/rect-tank-fsi-results.xlsx</span></code>에는 위 표의 고유진동수와 그림의 이력이 있다.</p>
+</section>
+<section id="id6">
+<span id="_6"></span><h2>6 참고문헌<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Lee, J.H., Cho, K., Yoon, H. (2023), Acoustic Interface Element on Nonconformal Finite Element Mesh for Fluid-Structure Interaction Problem, <em>EESK Journal of Earthquake Engineering</em>, 27(4), 163-170. <a class="reference external" href="https://doi.org/10.5000/EESK.2023.27.4.163">https://doi.org/10.5000/EESK.2023.27.4.163</a></p></li>
+<li><p>Lee, J.H., Cho, J.-R. (2022), Simplified Analysis of Rectangular Liquid Storage Tanks Considering Fluid-Structure Interaction, <em>EESK Journal of Earthquake Engineering</em>, 26(5), 203-209.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.6-Infinite-Reservoir-Dam.html" class="btn btn-neutral float-left" title="C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.8-FSSI-Over-Constraint.html" class="btn btn-neutral float-right" title="C.8 FSSI 모델의 과구속 제약 처리" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

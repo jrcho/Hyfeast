@@ -1,0 +1,495 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.4 Static Flexure Test of the Yu Group 1 RC Beam &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.4-RC-Beam-Yu-Group-1.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges" href="C.5-Concrete-Girder-Railway-Bridge.html" />
+    <link rel="prev" title="C.3 Experimental Comparison of the Earij U2 RC Beam" href="C.3-RC-Beam-Earij-U2.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.4-RC-Beam-Yu-Group-1.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.4-RC-Beam-Yu-Group-1.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.4 Yu Group 1 RC Beam</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#specimen-and-models">1 Specimen and models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#materials">2 Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loaddeflection-comparison">3 Load–deflection comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#post-cracking-stiffness-of-the-solid-model">4 Post-cracking stiffness of the solid model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#elastic-check-and-run-records">5 Elastic check and run records</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extraction-of-the-experimental-curve">6 Extraction of the experimental curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#full-numerical-data">7 Full numerical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-running">8 Input files and running</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reference">9 Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.4 Static Flexure Test of the Yu Group 1 RC Beam</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-4-static-flexure-test-of-the-yu-group-1-rc-beam">
+<span id="c4-static-flexure-test-of-the-yu-group-1-rc-beam"></span><h1>C.4 Static Flexure Test of the Yu Group 1 RC Beam<a class="headerlink" href="#c-4-static-flexure-test-of-the-yu-group-1-rc-beam" title="Link to this heading"></a></h1>
+<p><strong>Experimental comparison.</strong> The four-point bending test of the intact beam E30-C40-H6-M0 of Yu et al. (2023) is compared with a beam model and a CDP solid model. Material parameters come from the cylinder and coupon tests of the paper and from assumptions for the values the paper does not give; they were not adjusted to the load–deflection curve of the beam test. Impact-damaged beams are outside this case.</p>
+<section id="specimen-and-models">
+<h2>1 Specimen and models<a class="headerlink" href="#specimen-and-models" title="Link to this heading"></a></h2>
+<p>The beam is 4,000 mm long, spans 3,300 mm, and is 400 mm wide and 600 mm deep. The loading points are 300 mm apart and 1,500 mm from the supports. Three D32 bars at the bottom and two D32 bars at the top are placed 70 mm from the concrete faces, with closed D10 stirrups at 100 mm. Load is the total load, the sum of the two loading-point loads; deflection is the midspan value.</p>
+<p class="caption-above"><strong>Table C.4.5</strong> Finite element representations of the Yu beam specimen</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Representation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Beam</p></td>
+<td><p>Full span between the supports, 36 B2D2H elements, 24-layer section with reinforcement Point cells, <code class="docutils literal notranslate"><span class="pre">UGeneric</span></code> concrete</p></td>
+</tr>
+<tr class="row-odd"><td><p>Solid</p></td>
+<td><p>Quarter model using length and width symmetry, C3D8 40×12×4 (50 mm), <code class="docutils literal notranslate"><span class="pre">ConcreteDamage</span></code>, perfectly bonded embedded bars and stirrups</p></td>
+</tr>
+</tbody>
+</table>
+<p>B2D2H is a Bernoulli beam without shear deformation. In the solid model, the surface nodes of the support and loading plates, assumed 100 mm wide, are connected by <code class="docutils literal notranslate"><span class="pre">BeamLink</span></code> to reference nodes with free rotation, and a vertical displacement of 16 mm is applied to the loading reference node. The middle bottom bar on the width symmetry plane and the midspan stirrup use half their areas. Self weight is not included.</p>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.4.1.png"><img alt="../_images/C.4.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.4.1.png" style="width: 64.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.1</strong> Specimen, Section, Solid Quarter Model and Beam Model</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="materials">
+<h2>2 Materials<a class="headerlink" href="#materials" title="Link to this heading"></a></h2>
+<p>Concrete uses <span class="math notranslate nohighlight">\(f'_c=41.7\)</span> MPa and <span class="math notranslate nohighlight">\(E_c=18{,}934\)</span> MPa from Table 1, with an assumed Poisson’s ratio of 0.2. Compression follows the Thorenfeldt curve, as in the section analysis of the paper.</p>
+<div class="math notranslate nohighlight">
+\[
+\sigma_c=f'_c\,\frac{n\,(\varepsilon/\varepsilon_0)}{n-1+(\varepsilon/\varepsilon_0)^{nk}},\qquad
+n=0.8+\frac{f'_c}{17},\qquad
+\varepsilon_0=\frac{f'_c}{E_c}\frac{n}{n-1}
+\]</div>
+<p><span class="math notranslate nohighlight">\(k\)</span> is 1 for <span class="math notranslate nohighlight">\(\varepsilon\le\varepsilon_0\)</span> and <span class="math notranslate nohighlight">\(0.67+f'_c/62\)</span> beyond. Here <span class="math notranslate nohighlight">\(n=3.253\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_0=0.00318\)</span>; the strength is held constant beyond a strain of 0.01. The beam model takes the envelope on the total strain axis and the solid model takes a table on the plastic strain axis <span class="math notranslate nohighlight">\(\kappa_c=\varepsilon-\sigma_c/E_c\)</span>. No compression damage is specified.</p>
+<p>The paper does not report the tensile strength. Both models assume <span class="math notranslate nohighlight">\(f_t=0.33\sqrt{f'_c}=2.131\)</span> MPa and differ in the law after cracking.</p>
+<p class="caption-above"><strong>Table C.4.6</strong> Post-cracking concrete tension laws by beam model</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Tension law after cracking</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Beam</p></td>
+<td><p>Straight line to zero at 6 times the cracking strain <span class="math notranslate nohighlight">\(\varepsilon_{cr}=f_t/E_c\)</span>, as in the section analysis of the paper</p></td>
+</tr>
+<tr class="row-odd"><td><p>Solid</p></td>
+<td><p>Tension-stiffening curve <span class="math notranslate nohighlight">\(\sigma_t=f_t(\varepsilon_{cr}/\varepsilon)^{0.4}\)</span>, held constant beyond a strain of 0.11</p></td>
+</tr>
+</tbody>
+</table>
+<p>The tension input of the solid model is <code class="docutils literal notranslate"><span class="pre">Strain</span></code>, with abscissa <span class="math notranslate nohighlight">\(\kappa_t=\varepsilon-\sigma_t/E_c\)</span>. No tension damage is specified. The CDP shape parameters are <span class="math notranslate nohighlight">\(a=0.12\)</span>, <span class="math notranslate nohighlight">\(K_c=2/3\)</span>, <span class="math notranslate nohighlight">\(a_p=0.2\)</span> and eccentricity 0.1; the viscosity is <span class="math notranslate nohighlight">\(10^{-5}\)</span> for a step time of 1.</p>
+<p>Reinforcement is assumed bilinear through the yield and fracture points of Table 2: (0.00217, 430 MPa) and (0.188, 603 MPa) for D32, and (0.00255, 460 MPa) and (0.137, 570 MPa) for D10.</p>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.4.2.png"><img alt="../_images/C.4.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.4.2.png" style="width: 70.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.2</strong> Uniaxial Laws of the Beam and Solid Models</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="loaddeflection-comparison">
+<h2>3 Load–deflection comparison<a class="headerlink" href="#loaddeflection-comparison" title="Link to this heading"></a></h2>
+<p>Peak errors use the 735 kN of Table 3 of the paper; curve errors use the experimental curve extracted from Fig. 5. Secant stiffness is the total load of 500 kN divided by the midspan deflection at which it is first reached. NRMSE is the RMSE over midspan deflections of 0.25–14.55 mm divided by 735 kN.</p>
+<p class="caption-above"><strong>Table C.4.1</strong> Peak Load, Secant Stiffness and Curve Error</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>Peak total load</p></th>
+<th class="head text-right"><p>Peak error</p></th>
+<th class="head text-right"><p>Secant stiffness at 500 kN</p></th>
+<th class="head text-right"><p>Curve NRMSE</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Experiment</p></td>
+<td class="text-right"><p>735 kN</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>109.3 kN/mm</p></td>
+<td class="text-right"><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>Section analysis of the paper</p></td>
+<td class="text-right"><p>692.2 kN</p></td>
+<td class="text-right"><p>−5.82%</p></td>
+<td class="text-right"><p>115.0 kN/mm</p></td>
+<td class="text-right"><p>3.60%</p></td>
+</tr>
+<tr class="row-even"><td><p>beam</p></td>
+<td class="text-right"><p>696.0 kN</p></td>
+<td class="text-right"><p>−5.30%</p></td>
+<td class="text-right"><p>108.4 kN/mm</p></td>
+<td class="text-right"><p>4.45%</p></td>
+</tr>
+<tr class="row-odd"><td><p>solid3d-50</p></td>
+<td class="text-right"><p>726.4 kN</p></td>
+<td class="text-right"><p>−1.18%</p></td>
+<td class="text-right"><p>84.4 kN/mm</p></td>
+<td class="text-right"><p>9.19%</p></td>
+</tr>
+</tbody>
+</table>
+<p>The beam model is close to the experiment in post-cracking stiffness and yield point, and gives lower loads after yielding. The solid model is close to the experiment up to about 300 kN and has the closest peak load, but its stiffness in between is lower: at 500 kN its deflection is 5.92 mm against 4.57 mm in the experiment. The curve bends, as the bottom bars yield, at a deflection of about 6.2 mm in the beam model and about 10.4 mm in the solid model.</p>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.4.3.png"><img alt="../_images/C.4.3.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.4.3.png" style="width: 49em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.3</strong> Experiment, Published Analysis, Beam and Solid Results</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.4.2</strong> Total Load at Selected Midspan Deflections (kN)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Midspan deflection (mm)</p></th>
+<th class="head text-right"><p>Experiment</p></th>
+<th class="head text-right"><p>Section analysis of the paper</p></th>
+<th class="head text-right"><p>beam</p></th>
+<th class="head text-right"><p>solid3d-50</p></th>
+<th class="head text-right"><p>solid3d-50-linear</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td class="text-right"><p>139.1</p></td>
+<td class="text-right"><p>161.9</p></td>
+<td class="text-right"><p>185.9</p></td>
+<td class="text-right"><p>175.3</p></td>
+<td class="text-right"><p>157.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td class="text-right"><p>242.6</p></td>
+<td class="text-right"><p>251.8</p></td>
+<td class="text-right"><p>266.3</p></td>
+<td class="text-right"><p>258.1</p></td>
+<td class="text-right"><p>200.6</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td class="text-right"><p>344.1</p></td>
+<td class="text-right"><p>353.2</p></td>
+<td class="text-right"><p>350.6</p></td>
+<td class="text-right"><p>326.0</p></td>
+<td class="text-right"><p>255.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td class="text-right"><p>444.3</p></td>
+<td class="text-right"><p>461.0</p></td>
+<td class="text-right"><p>441.8</p></td>
+<td class="text-right"><p>388.7</p></td>
+<td class="text-right"><p>318.9</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td class="text-right"><p>543.1</p></td>
+<td class="text-right"><p>572.6</p></td>
+<td class="text-right"><p>537.2</p></td>
+<td class="text-right"><p>448.2</p></td>
+<td class="text-right"><p>361.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td class="text-right"><p>633.0</p></td>
+<td class="text-right"><p>665.2</p></td>
+<td class="text-right"><p>635.1</p></td>
+<td class="text-right"><p>504.1</p></td>
+<td class="text-right"><p>403.9</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td class="text-right"><p>698.7</p></td>
+<td class="text-right"><p>677.4</p></td>
+<td class="text-right"><p>655.6</p></td>
+<td class="text-right"><p>555.7</p></td>
+<td class="text-right"><p>448.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td class="text-right"><p>698.7</p></td>
+<td class="text-right"><p>682.6</p></td>
+<td class="text-right"><p>663.8</p></td>
+<td class="text-right"><p>605.3</p></td>
+<td class="text-right"><p>493.2</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td class="text-right"><p>714.8</p></td>
+<td class="text-right"><p>689.6</p></td>
+<td class="text-right"><p>674.9</p></td>
+<td class="text-right"><p>700.7</p></td>
+<td class="text-right"><p>574.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td class="text-right"><p>721.8</p></td>
+<td class="text-right"><p>692.2</p></td>
+<td class="text-right"><p>683.4</p></td>
+<td class="text-right"><p>721.5</p></td>
+<td class="text-right"><p>652.0</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td class="text-right"><p>730.8</p></td>
+<td class="text-right"><p>689.6</p></td>
+<td class="text-right"><p>689.7</p></td>
+<td class="text-right"><p>725.5</p></td>
+<td class="text-right"><p>689.3</p></td>
+</tr>
+</tbody>
+</table>
+<p>The experimental curve could not be extracted between deflections of 2.08 and 3.01 mm, where other curves hide it, so the experimental values at 2 mm and 3 mm are on the straight line between the points on either side. Within the first 1 mm all three analyses give higher loads than the experiment.</p>
+</section>
+<section id="post-cracking-stiffness-of-the-solid-model">
+<h2>4 Post-cracking stiffness of the solid model<a class="headerlink" href="#post-cracking-stiffness-of-the-solid-model" title="Link to this heading"></a></h2>
+<p>The stiffness loss of the solid model occurs in the shear span. Flexural cracks continue in the diagonal-tension direction, and a horizontal band of compressive plastic strain appears in the element layer just above the bottom bars. Cracked elements deform plastically while they transfer shear between the bars and the web; the isotropic CDP has no separate parameter that retains shear transfer across cracks. At the largest load the stirrup stress is at most 368 MPa, below yield, and the bottom bars have yielded at 444 MPa.</p>
+<figure class="align-center" id="id4">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.4.4.png"><img alt="../_images/C.4.4.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.4.4.png" style="width: 56.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.4</strong> Solid Model: Plastic Strains at the Largest Load</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>This behavior is sensitive to the tension law after cracking. <code class="docutils literal notranslate"><span class="pre">solid3d-50-linear</span></code> applies the straight-line law of the beam model to the solid model. The tensile strength drops to 1% at a strain of 0.00068, the strain in the horizontal band becomes about four times larger, the stirrups yield, and the secant stiffness at 500 kN falls to 61.3 kN/mm.</p>
+<p class="caption-above"><strong>Table C.4.3</strong> Sensitivity of the Solid Model to the Tension Law</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head text-right"><p>Peak total load</p></th>
+<th class="head text-right"><p>Peak error</p></th>
+<th class="head text-right"><p>Secant stiffness at 500 kN</p></th>
+<th class="head text-right"><p>Curve NRMSE</p></th>
+<th class="head text-right"><p>Largest stirrup stress</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>solid3d-50</p></td>
+<td class="text-right"><p>726.4 kN</p></td>
+<td class="text-right"><p>−1.18%</p></td>
+<td class="text-right"><p>84.4 kN/mm</p></td>
+<td class="text-right"><p>9.19%</p></td>
+<td class="text-right"><p>368 MPa</p></td>
+</tr>
+<tr class="row-odd"><td><p>solid3d-50-linear</p></td>
+<td class="text-right"><p>692.6 kN</p></td>
+<td class="text-right"><p>−5.77%</p></td>
+<td class="text-right"><p>61.3 kN/mm</p></td>
+<td class="text-right"><p>19.50%</p></td>
+<td class="text-right"><p>471 MPa</p></td>
+</tr>
+</tbody>
+</table>
+<p>A tension law that suits a section analysis overestimates the shear-span deformation when it is carried over to the solid model unchanged. The <code class="docutils literal notranslate"><span class="pre">Strain</span></code> input of the solid model does not account for element size, so these results are for the 50 mm mesh.</p>
+<figure class="align-center" id="id5">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.4.5.png"><img alt="../_images/C.4.5.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.4.5.png" style="width: 56.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.5</strong> Solid Model with the Linear Tension Law: Plastic Strains at the Largest Load</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="elastic-check-and-run-records">
+<h2>5 Elastic check and run records<a class="headerlink" href="#elastic-check-and-run-records" title="Link to this heading"></a></h2>
+<p>The first-increment stiffness of the beam model is 240.24 kN/mm, equal to the Bernoulli beam value of 240.25 kN/mm for the uncracked section with transformed reinforcement. The first-increment stiffness of the solid model is 223.1 kN/mm, between that value and the beam-theory value of 215.6 kN/mm with shear deformation added for the same section.</p>
+<p class="caption-above"><strong>Table C.4.4</strong> Completion Records</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head text-right"><p>Final midspan deflection (mm)</p></th>
+<th class="head text-right"><p>Increments / cutbacks</p></th>
+<th class="head text-right"><p>Largest reaction imbalance</p></th>
+<th class="head text-right"><p>Analysis time</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>beam</p></td>
+<td class="text-right"><p>16.46</p></td>
+<td class="text-right"><p>207 / 0</p></td>
+<td class="text-right"><p>0.112%</p></td>
+<td class="text-right"><p>under 1 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>solid3d-50</p></td>
+<td class="text-right"><p>16.58</p></td>
+<td class="text-right"><p>239 / 5</p></td>
+<td class="text-right"><p>0.000%</p></td>
+<td class="text-right"><p>about 2 min 30 s</p></td>
+</tr>
+<tr class="row-even"><td><p>solid3d-50-linear</p></td>
+<td class="text-right"><p>16.77</p></td>
+<td class="text-right"><p>471 / 13</p></td>
+<td class="text-right"><p>0.000%</p></td>
+<td class="text-right"><p>about 6 min</p></td>
+</tr>
+</tbody>
+</table>
+<p>All three inputs complete the prescribed loading displacement. The experiment ends at a deflection of 14.68 mm, so analysis results beyond it are not compared. The beam model uses a force tolerance of <span class="math notranslate nohighlight">\(10^{-6}\)</span> and Newton iteration without line search. Analysis times are records of the executable and computing environment at the time.</p>
+</section>
+<section id="extraction-of-the-experimental-curve">
+<h2>6 Extraction of the experimental curve<a class="headerlink" href="#extraction-of-the-experimental-curve" title="Link to this heading"></a></h2>
+<p>Fig. 5 of the paper is a raster image. In the Group 1 panel the blue solid line (E30-C40-H6-M0) and the thick black line (section analysis of the paper) were separated by color, and the center of each line was read in every pixel column. From the axis ticks, one pixel is 0.021 mm and 1.29 kN. The extracted experimental curve peaks at 734.7 kN, matching the 735 kN of Table 3.</p>
+<p>The flexural stiffness of 147 kN/mm in Table 5 and the displacement ductility of 2.93 in Table 6 of the paper are not compared, because the yield point used to obtain them is not given.</p>
+<figure class="align-center" id="id6">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.4.6.png"><img alt="../_images/C.4.6.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.4.6.png" style="width: 40em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.6</strong> Digitized Curves over the Group 1 Panel of Fig. 5</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="full-numerical-data">
+<h2>7 Full numerical data<a class="headerlink" href="#full-numerical-data" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="media/C.4-validation-summary.csv">Analysis summary</a>, <a class="reference external" href="media/C.4-validation-points.csv">loads at selected deflections</a></p></li>
+</ul>
+<p>Full histories of time, midspan deflection, total load and support reaction are in <code class="docutils literal notranslate"><span class="pre">beam-curve.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">solid3d-50-curve.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">solid3d-50-linear-curve.csv</span></code> in <code class="docutils literal notranslate"><span class="pre">Result/</span></code> of the case folder. HDB files and logs are not stored; these CSVs were computed with the executable of SHA-256 <code class="docutils literal notranslate"><span class="pre">a0285d3906cd3086a0bcf072bbb1f769437ea2808e5a4d4c5686388b836d93f9</span></code>.</p>
+</section>
+<section id="input-files-and-running">
+<h2>8 Input files and running<a class="headerlink" href="#input-files-and-running" title="Link to this heading"></a></h2>
+<p>Inputs are in <code class="docutils literal notranslate"><span class="pre">Examples/C.4</span> <span class="pre">Yu</span> <span class="pre">Group</span> <span class="pre">1</span> <span class="pre">RC</span> <span class="pre">Beam/</span></code>.</p>
+<ol class="arabic">
+<li><p>Copy this folder to a working folder.</p></li>
+<li><p>Run an input in a window set up with <code class="docutils literal notranslate"><span class="pre">HyfeastCmd.bat</span></code>. <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code> runs the 3 inputs in turn, each in a folder named after the input.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer beam.inp -n 4
+</pre></div>
+</div>
+</li>
+<li><p>Compare the generated CSV with the file of the same name in <code class="docutils literal notranslate"><span class="pre">Result/</span></code>. With the same executable the two files are equal. With a different executable the number of increments can differ and rows no longer line up, so compare the peak total load with the tables above.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>fc.exe Result\beam.csv beam.csv
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The total load of the beam model is the sum of <code class="docutils literal notranslate"><span class="pre">FN.Y&#64;16</span></code> and <code class="docutils literal notranslate"><span class="pre">FN.Y&#64;22</span></code>; the total load of the quarter solid model is four times <code class="docutils literal notranslate"><span class="pre">FN.Y&#64;300002</span></code>. <code class="docutils literal notranslate"><span class="pre">Result/</span></code> holds the analyzer output and the curve and summary CSVs.</p>
+</section>
+<section id="reference">
+<h2>9 Reference<a class="headerlink" href="#reference" title="Link to this heading"></a></h2>
+<p>Yu, Y., Lee, S., Ahn, H., and Cho, J.-Y. (2023). “Residual Performance of Reinforced Concrete Beams Damaged by Low-Velocity Impact Loading.” <em>Journal of Structural Engineering</em>, 149(3), 04022267. https://doi.org/10.1061/JSENDH.STENG-11697</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.3-RC-Beam-Earij-U2.html" class="btn btn-neutral float-left" title="C.3 Experimental Comparison of the Earij U2 RC Beam" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.5-Concrete-Girder-Railway-Bridge.html" class="btn btn-neutral float-right" title="C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

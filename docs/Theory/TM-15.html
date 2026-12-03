@@ -1,0 +1,1861 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-15 von Mises 재료 모델 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-15.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-16 Tresca 재료" href="TM-16.html" />
+    <link rel="prev" title="TM-14 소성 일반" href="TM-14.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-15.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-15.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-15 von Mises Material Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">15.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calibration">15.2 경화 함수와 calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">15.3 3차원 응력조건</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">15.3.1 지배방정식과 해</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">15.3.2 수치적분</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">15.4 평면변형과 축대칭조건</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">15.5 평면응력과 쉘 조건</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id7">15.5.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">15.5.2 수치적분</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">15.6 일축응력조건 및 관련 고려 사항</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id12">15.6.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13">15.6.2 수치적분</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">15.7 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-15 von Mises 재료 모델</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-15-von-mises">
+<h1>TM-15 von Mises 재료 모델<a class="headerlink" href="#tm-15-von-mises" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-15 von Mises.docx | LastWriteTimeUtc: 2026-12-03T10:00:35.916316Z -->
+<section id="id1">
+<span id="151"></span><h2>15.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>금속의 소성모델로 흔히 사용되는 재료모델은 von Mises 재료 모델(또는 J2 소성모델)이다. 이 모델은 간단한 형태이기 때문에 소성이론의 기본이 된다. 여기에서는 Simo와 Hughes(1998)에 제시된 정식화를 통해 nonlinear isotropic/kinematic hardening을 고려하도록 정식화를 수행하였다. von Mises 소성모델에서의 항복조건은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F\left( \mathbf{\sigma},\mathbf{\kappa} \right) = \left| \left| \mathbf{\xi} \right| \right| - \sqrt{\frac{2}{3}}S(\kappa) \leq 0,\ \ where,\ \mathbf{\xi} = \mathbf{s} - \mathbf{\beta},\mathbf{s} = \text{dev}\left( \mathbf{\sigma} \right),\text{tr}(\mathbf{\beta}) = 0
+
+\]</div><span class="equation-number">(15.1)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span>는 응력, <span class="math notranslate nohighlight">\(\mathbf{s}\)</span>는 비체적 응력(deviatoric stress), <span class="math notranslate nohighlight">\(\mathbf{\beta}\)</span>는 비체적 공간(deviatoric space)에서 정의된 back stress, <span class="math notranslate nohighlight">\(\mathbf{\xi}\)</span>는 reduced stress이다. <span class="math notranslate nohighlight">\(\kappa\)</span>는 등가소성변형률로 정의할 수 있는 경화변수(hardening variable)이다. <span class="math notranslate nohighlight">\(\mathbf{\kappa}\)</span>를 내부변수의 집합이라고 정의할 경우 <span class="math notranslate nohighlight">\(\mathbf{\kappa} = (\kappa,\mathbf{\beta})\)</span> 이다. <span class="math notranslate nohighlight">\(S(\kappa)\)</span>는 등방경화함수(isotropic hardening function)으로, 이동경화(kinematic hardening)을 대표하는 <span class="math notranslate nohighlight">\(\mathbf{\beta}\)</span>가 존재하지 않을 경우 일축응력과 동일하다. <strong class="tm-ref">Figure 15.1</strong>은 주응력공간에서 von Mises 항복함수를 나타낸 것이다.</p>
+<p>흐름법칙(Flow rule)로는 다음과 같이 연관흐름법칙(associated flow rule)을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{p} = {\dot{\mathbf{e}}}^{p} = \dot{\lambda}\frac{\partial F}{\partial\mathbf{\sigma}} = \dot{\lambda}\mathbf{n}\text{    where,  }\mathbf{n} = \frac{\mathbf{\xi}}{||\mathbf{\xi}||}
+
+\]</div><span class="equation-number">(15.2)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{p}\)</span>는 소성변형률이고, <span class="math notranslate nohighlight">\(e^{p}\)</span>는 비체적 소성변형률(deviatoric plastic strain)이다.</p>
+<p>내부변수 <span class="math notranslate nohighlight">\(\kappa\)</span>에 대한 진전방정식(evolution equation)은 변형경화(strain hardening) 또는 일경화가정(work hardening hypothesis)로부터 유도가능한데 von Mises 소성모델에서는 둘 다 다음과 같이 동일한 결과가 도출된다.</p>
+<p><img alt="" src="media/TM-15/image001.png" /></p>
+<p class="caption-below"><strong>Figure 15.1</strong> von Mises yield criterion</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \sqrt{\frac{2}{3}}\dot{\lambda}
+
+\]</div><span class="equation-number">(15.3)</span></div>
+<p>Back stress <span class="math notranslate nohighlight">\(\mathbf{\beta}\)</span>에 대한 진전방정식(evolution equation)은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\beta}} = \frac{2}{3}H^{'}(\kappa){\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\frac{2}{3}H^{'}(\kappa)\mathbf{n}
+
+\]</div><span class="equation-number">(15.4)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(H'(\kappa)\)</span>는 일축응력상태의 이동경화함수(kinematic hardening function) <span class="math notranslate nohighlight">\(H(\kappa)\)</span>의 미분값으로 정의되는 이동경화계수(kinematic hardening modulus)이다.</p>
+</section>
+<section id="calibration">
+<span id="152-calibration"></span><h2>15.2 경화 함수와 calibration<a class="headerlink" href="#calibration" title="Link to this heading"></a></h2>
+<p>von Mises 모델은 금속재료에 적용하며, 등방경화함수 <span class="math notranslate nohighlight">\(S(\kappa)\)</span>와 이동경화함수 <span class="math notranslate nohighlight">\(H(\kappa)\)</span>를 일축 인장 실험 결과로부터 조정(calibration)한다. 일축 인장 상태에서 경화변수 <span class="math notranslate nohighlight">\(\kappa\)</span>는 축방향 소성변형률 <span class="math notranslate nohighlight">\(\varepsilon^{p}\)</span>와 같고, 축방향 응력은 <span class="math notranslate nohighlight">\(\sigma = S(\kappa) + H(\kappa)\)</span>이다. 따라서 응력-소성변형률 곡선의 기울기는 <span class="math notranslate nohighlight">\(S'(\kappa) + H'(\kappa)\)</span>이다.</p>
+<p>경화함수를 매개변수로 정할 때는 다음 두 모델 중 하나를 사용한다.</p>
+<p>Linear mixed hardening model</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(S(\kappa) = \mathit{\sigma}_{Y} + \theta\bar{H}\kappa&#92;)</span><span class="math notranslate nohighlight">&#92;(H^{&#x27;}(\kappa) = (1 - \theta)\bar{H},0 \leq \theta \leq 1&#92;)</span></td>
+<td class="equation-number">(15.5)</td>
+</tr>
+</table>
+</div><p>Saturation isotropic hardening and linear kinematic hardening model</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(S(\kappa) = \mathit{\sigma}_{Y} + \theta\bar{H}\kappa + ({\bar{K}}_{\infty} - {\bar{K}}_{0})\lbrack 1 - \exp( - \delta\kappa)\rbrack&#92;)</span><span class="math notranslate nohighlight">&#92;(H^{&#x27;}(\kappa) = (1 - \theta)\bar{H},0 \leq \theta \leq 1&#92;)</span></td>
+<td class="equation-number">(15.6)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\overline{H}\)</span>는 상수이며, <span class="math notranslate nohighlight">\(\theta = 0\)</span>이면 kinematic hardening만을, <span class="math notranslate nohighlight">\(\theta = 1\)</span>이면 isotropic hardening만을 적용하는 것이다. <span class="math notranslate nohighlight">\(0 \leqq \theta \leqq 1\)</span> 의 조건을 만족해야 한다. Linear mixed hardening model에서 <span class="math notranslate nohighlight">\(dS/d\kappa = \theta\overline{H}\)</span> 가 isotropic hardening modulus가 되고, <span class="math notranslate nohighlight">\((1 - \theta)\overline{H}\)</span> 이 kinematic hardening modulus가 된다.</p>
+<p><span class="math notranslate nohighlight">\({\overline{K}}_{0} = {\overline{K}}_{\infty}\)</span> 또는 <span class="math notranslate nohighlight">\(\delta = 0\)</span> 조건을 만족할 경우 linear mixed hardening에 해당한다. Linear mixed hardening에서 <span class="math notranslate nohighlight">\(\overline{H}\)</span> 는 음의 값을 가질 수 있으나, Saturation isotropic hardening and linear kinematic hardening model에서는 <span class="math notranslate nohighlight">\(\overline{H}\  \geqq 0\)</span>, <span class="math notranslate nohighlight">\({\overline{K}}_{\infty}\  \geqq {\overline{K}}_{0} &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\delta \geqq 0\)</span> 조건을 만족해야 한다.</p>
+<p><img alt="" src="media/TM-15/image002.png" /></p>
+<p class="caption-below"><strong>Figure 15.2</strong> Linear hardening</p>
+<p>일축 인장 실험 곡선이 있으면 <span class="math notranslate nohighlight">\(S(\kappa)\)</span>와 <span class="math notranslate nohighlight">\(H(\kappa)\)</span>를 함수로 직접 정한다. 등방경화와 이동경화가 함께 있으면 실험 곡선의 접선 기울기 <span class="math notranslate nohighlight">\(E_{T}\)</span>가 <span class="math notranslate nohighlight">\(E_{T} = E(S' + H')/(E + S' + H')\)</span>를 만족하도록 두 함수의 기울기를 나누어야 한다(<strong class="tm-ref">Figure 15.3</strong>).</p>
+<p><img alt="" src="media/TM-15/image003.png" /></p>
+<p class="caption-below"><strong>Figure 15.3</strong> Nonlinear hardening</p>
+</section>
+<section id="id2">
+<span id="153-3"></span><h2>15.3 3차원 응력조건<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="1531"></span><h3>15.3.1 지배방정식과 해<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 15.4</strong>은 15.1절의 지배방정식을 정리한 것이다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Elastoplastic strain decomposition<br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{p}&#92;)</span></li>
+<li>Elastic stress-strain relationship<br><span class="math notranslate nohighlight">&#92;(\mathbf{s} = 2G(\mathbf{e} - \mathbf{e}^{p});{}\mathbf{s} = \text{dev}(\mathbf{\sigma}),\mathbf{e} = \text{dev}(\mathbf{\varepsilon})&#92;)</span></li>
+<li>Yield condition<br><span class="math notranslate nohighlight">&#92;(F(\mathbf{\sigma},\mathbf{\kappa}) = ||\mathbf{\xi}|| - \sqrt{\frac{2}{3}}S(\kappa) \leq 0; ⥂ \mathbf{\xi} = \mathbf{s} - \mathbf{\beta},\mathbf{s} = \text{dev}(\mathbf{\sigma}),\text{tr}(\mathbf{\beta}) = 0&#92;)</span></li>
+<li>Flow rule<br><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{p} = {\dot{\mathbf{e}}}^{p} = \dot{\lambda}\frac{\partial F}{\partial\mathbf{\sigma}} = \dot{\lambda}\mathbf{n}\text{where},\mathbf{n} = \frac{\mathbf{\xi}}{||\mathbf{\xi}||}&#92;)</span></li>
+<li>Isotropic hardening and kinematic hardening<br><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \sqrt{\frac{2}{3}}\dot{\lambda}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\mathbf{\beta}} = \dot{\lambda}\frac{2}{3}H^{&#x27;}(\kappa)\mathbf{n}&#92;)</span></li>
+<li>Loading/unloading condition<br><span class="math notranslate nohighlight">&#92;(\dot{\lambda} \geq 0,F(\mathbf{\sigma},\mathbf{\kappa}) \leq 0,\dot{\lambda}F(\mathbf{\sigma},\mathbf{\kappa}) = 0&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\lambda}\dot{F}(\mathbf{\sigma},\mathbf{\kappa}) = 0(\text{if  }F(\mathbf{\sigma},\mathbf{\kappa}) = 0)&#92;)</span></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.4</strong> Governing equations of von Mises plasticity</p>
+<p>탄소성 이론으로부터 계산되는 접선강성행렬(보통 continumn tangnent)은 consistent tangent와 서로 다르다. 탄소성 이론에서는 Kuhn-Tucker 방정식으로부터 plastic parameter <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span>와 elastoplastic modulus를 유도한다. Kuhn-Tucker 방정식으로부터 plastic parameter를 유도할 수 있다</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{F}(\mathbf{\sigma},\kappa,\mathbf{\beta}) = \frac{\partial F}{\partial\mathbf{\sigma}}:\dot{\mathbf{\sigma}} + \frac{\partial F}{\partial\kappa}\dot{\kappa} + \frac{\partial F}{\partial\mathbf{\beta}}:\dot{\mathbf{\beta}} = 0
+
+\]</div><span class="equation-number">(15.7)</span></div>
+<p>위에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\sigma}} = \mathbf{n}&#92;)</span></td>
+<td class="equation-number">(15.8)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\beta}} = - \mathbf{n}&#92;)</span></td>
+<td class="equation-number">(15.9)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\kappa} = - \sqrt{\frac{2}{3}}S&#x27;(\kappa)&#92;)</span></td>
+<td class="equation-number">(15.10)</td>
+</tr>
+</table>
+</div><p>따라서 다음과 같이 정리할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \sqrt{\frac{2}{3}}\dot{\lambda}&#92;)</span></td>
+<td class="equation-number">(15.11)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{F}(\mathbf{\sigma},\kappa,\mathbf{\beta}) = \mathbf{n}:\mathbf{C}:(\dot{\mathbf{\varepsilon}} - {\dot{\mathbf{\varepsilon}}}^{p}) - \sqrt{\frac{2}{3}}S&#x27;(\kappa)\dot{\kappa} - \mathbf{n}:\dot{\mathbf{\beta}}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \mathbf{n}:\mathbf{C}:\dot{\mathbf{\varepsilon}} - \dot{\lambda}\mathbf{n}:\mathbf{C}:\mathbf{n} - \frac{2}{3}S&#x27;(\kappa)\dot{\lambda} - \frac{2}{3}H^{&#x27;}(\kappa)\dot{\lambda}\mathbf{n}:\mathbf{n} = 0&#92;)</span></td>
+<td class="equation-number">(15.12)</td>
+</tr>
+</table>
+</div><p>따라서 소성계수 <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\lambda} = \frac{\mathbf{n}:\mathbf{C}:\dot{\mathbf{\varepsilon}}}{\mathbf{n}:\mathbf{C}:\mathbf{n} + \frac{2}{3}S'(\kappa) + \frac{2}{3}H^{'}(\kappa)\mathbf{n}:\mathbf{n}}
+
+\]</div><span class="equation-number">(15.13)</span></div>
+<p>탄성계수의 정의 등 다음의 관계식</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(15.14)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}:\mathbf{C}:\dot{\mathbf{\varepsilon}} = 2G\mathbf{n}:\dot{\mathbf{\varepsilon}}&#92;)</span></td>
+<td class="equation-number">(15.15)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}:\mathbf{n} = 2G\mathbf{n}&#92;)</span></td>
+<td class="equation-number">(15.16)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}:\mathbf{C}:\mathbf{n} = 2G&#92;)</span></td>
+<td class="equation-number">(15.17)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}:\mathbf{n} = 1&#92;)</span></td>
+<td class="equation-number">(15.18)</td>
+</tr>
+</table>
+</div><p>을 이용하면 다음과 같이 정리가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\lambda} = \frac{\mathbf{n}:\dot{\mathbf{\varepsilon}}}{1 + \frac{S'(\kappa) + H^{'}(\kappa)}{3G}}
+
+\]</div><span class="equation-number">(15.19)</span></div>
+<p>따라서 탄소성 계수는 다음과 같이 유도할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\sigma}} = \mathbf{C}:(\dot{\mathbf{\varepsilon}} - {\dot{\mathbf{\varepsilon}}}^{p}) = \mathbf{C}:\lbrack\dot{\mathbf{\varepsilon}} - \frac{\mathbf{n}:\dot{\mathbf{\varepsilon}}}{1 + \frac{S'(\kappa) + H^{'}(\kappa)}{3G}}\mathbf{n}\rbrack = \lbrack\mathbf{C} - \frac{\mathbf{C}:\mathbf{n} \otimes \mathbf{n}}{1 + \frac{S'(\kappa) + H^{'}(\kappa)}{3G}}\rbrack:\dot{\mathbf{\varepsilon}}
+
+\]</div><span class="equation-number">(15.20)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}^{ep} = (K - \frac{2G}{3})\mathbf{1} \otimes \mathbf{1} - \frac{4G^{2}}{2G + \frac{2}{3}(S'(\kappa) + H^{'}(\kappa))}\mathbf{n} \otimes \mathbf{n} + 2G\mathbf{I}
+
+\]</div><span class="equation-number">(15.21)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(15.22)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}_{n + 1}^{ep} = (\frac{4G^{2}}{J_{n + 1}} + \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} + (K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{1} \otimes \mathbf{1} + (2G - \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{I}
+
+\]</div><span class="equation-number">(15.23)</span></div>
+</section>
+<section id="id4">
+<span id="1532"></span><h3>15.3.2 수치적분<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>3차원 응력 조건이 부과된 경우 von Mises 모델은 소위 radial return mapping을 통해 수치 적분을 수행하게 된다. 여기에서 소개되는 알고리즘은 비선형 isotropic/kinmetic hardening을 고려한 경우이다.</p>
+<p>역방향 오일러법(Backward Euler method)을 이용하면 다음과 같이 이산화할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s}_{n + 1} = 2G(\mathbf{e}_{n + 1} - \mathbf{e}_{n + 1}^{p}) = 2G(\mathbf{e}_{n + 1} - \mathbf{e}_{n}^{p} - \Delta\lambda\mathbf{n}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(15.24)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n + 1}^{p} = \mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{e}_{n}^{p} + \Delta\lambda\mathbf{n}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(15.25)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \sqrt{\frac{2}{3}}\Delta\lambda&#92;)</span></td>
+<td class="equation-number">(15.26)</td>
+</tr>
+</table>
+</div><div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\beta}_{n + 1} = \mathbf{\beta}_{n} + \sqrt{\frac{2}{3}}(H(\kappa_{n + 1}) - H(\kappa_{n}))\mathbf{n}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(15.27)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = ||\mathbf{\xi}_{n + 1}|| - \sqrt{\frac{2}{3}}S(\kappa_{n + 1}) \leq 0,\Delta\lambda \geq 0,\Delta\lambda F_{n + 1} = 0&#92;)</span></td>
+<td class="equation-number">(15.28)</td>
+</tr>
+</table>
+</div><p>식 (15.27)는 다음의 이산화과정을 거쳐 유도한 식이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+H'(\kappa) \rightarrow \frac{H(\kappa_{n + 1}) - H(\kappa_{n})}{\kappa_{n + 1} - \kappa_{n}} = \sqrt{\frac{3}{2}}\frac{H(\kappa_{n + 1}) - H(\kappa_{n})}{\Delta\lambda}
+
+\]</div><span class="equation-number">(15.29)</span></div>
+<p>Plastic flow가 없다고 가정한 trial state를 정의한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s}_{n + 1}^{tr} = 2G(\mathbf{e}_{n + 1} - \mathbf{e}_{n}^{p})&#92;)</span></td>
+<td class="equation-number">(15.30)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\xi}_{n + 1}^{tr} = \mathbf{s}_{n + 1}^{tr} - \mathbf{\beta}_{n}&#92;)</span></td>
+<td class="equation-number">(15.31)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1}^{tr} = \kappa_{n}&#92;)</span></td>
+<td class="equation-number">(15.32)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;((\mathbf{e}_{n + 1}^{p})^{tr} = \mathbf{e}_{n}^{p}&#92;)</span></td>
+<td class="equation-number">(15.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1}^{tr} = ||\mathbf{\xi}_{n + 1}^{tr}|| - \sqrt{\frac{2}{3}}S(\kappa_{n})&#92;)</span></td>
+<td class="equation-number">(15.34)</td>
+</tr>
+</table>
+</div><p>만약, <span class="math notranslate nohighlight">\({F_{n + 1}}^{tr} \leqq 0\)</span> 이면, Kuhn-Tucker 조건에 의해 <span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span> 이고, 위에서 정의한 항은 모두 <span class="math notranslate nohighlight">\((*)_{n + 1} = (*{)_{n + 1}}^{tr}\)</span>이다. <span class="math notranslate nohighlight">\({F_{n + 1}}^{tr}\rangle 0\)</span> 이면 <span class="math notranslate nohighlight">\(\Delta\lambda\rangle 0\)</span> 이고, 다음의 회귀매핑을 수행해야 한다.</p>
+<p>Reduced stress는 다음과 같이 정리할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\xi}_{n + 1} = \mathbf{s}_{n + 1} - \mathbf{\beta}_{n + 1} = 2G(\mathbf{e}_{n + 1} - \mathbf{e}_{n}^{p} - \Delta\lambda\mathbf{n}_{n + 1}) - \mathbf{\beta}_{n} + \sqrt{\frac{2}{3}}(H(\kappa_{n + 1}) - H(\kappa_{n}))\mathbf{n}_{n + 1}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \mathbf{\xi}_{n + 1}^{tr} - \lbrack 2G\Delta\lambda + \sqrt{\frac{2}{3}}(H(\kappa_{n + 1}) - H(\kappa_{n}))\rbrack\mathbf{n}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(15.35)</td>
+</tr>
+</table>
+</div><p>위식은 다시 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lbrack||\mathbf{\xi}_{n + 1}|| + 2\mu\Delta\lambda + \sqrt{\frac{2}{3}}(H(\kappa_{n + 1}) - H(\kappa_{n}))\rbrack\mathbf{n}_{n + 1} = \mathbf{\xi}_{n + 1}^{tr}
+
+\]</div><span class="equation-number">(15.36)</span></div>
+<p>식 (15.36)을 만족하기 위해서는 다음과 같은 두식을 만족해야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(||\mathbf{\xi}_{n + 1}|| + 2G\Delta\lambda + \sqrt{\frac{2}{3}}(H(\kappa_{n + 1}) - H(\kappa_{n})) = ||\mathbf{\xi}_{n + 1}^{tr}||&#92;)</span>,</td>
+<td class="equation-number">(15.37)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}_{n + 1} = \mathbf{n}_{n + 1}^{tr} = \frac{\mathbf{\xi}_{n + 1}^{tr}}{||\mathbf{\xi}_{n + 1}^{tr}||}&#92;)</span></td>
+<td class="equation-number">(15.38)</td>
+</tr>
+</table>
+</div><p>따라서 <span class="math notranslate nohighlight">\(F_{n + 1}\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{n + 1} = ||\mathbf{\xi}_{n + 1}|| - \sqrt{\frac{2}{3}}K(\kappa_{n + 1}) = ||\mathbf{\xi}_{n + 1}^{tr}|| - 2G\Delta\lambda - \sqrt{\frac{2}{3}}(H(\kappa_{n + 1}) - H(\kappa_{n})) - \sqrt{\frac{2}{3}}S(\kappa_{n + 1}) = 0
+
+\]</div><span class="equation-number">(15.39)</span></div>
+<p><span class="math notranslate nohighlight">\(F_{n + 1} = 0\)</span> 를 만족하는 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>는 Newton 법을 적용해 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{n + 1}^{k}d(\Delta\lambda) = - F_{n + 1}^{k}&#92;)</span> with <span class="math notranslate nohighlight">&#92;(\Delta\lambda^{k + 1} = \Delta\lambda^{k} + d(\Delta\lambda)&#92;)</span></td>
+<td class="equation-number">(15.40)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\({F_{n + 1}}^{k} = F_{n + 1}(\Delta\lambda^{k})\)</span> 를 의미하고, 자코비언은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{n + 1}^{k} = dF_{n + 1}^{k}/d\Delta\lambda = - 2G - \sqrt{\frac{2}{3}}(H'(\kappa_{n + 1}^{k}) + S'(\kappa_{n + 1}^{k}))\frac{d\kappa_{n + 1}^{k}}{d(\Delta\lambda)}
+
+\]</div><span class="equation-number">(15.41)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(d\kappa/d(\Delta\lambda) = \sqrt{2/3}\)</span> 이므로 다시 쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{n + 1}^{k} = - 2G - \frac{2}{3}(H'(\kappa_{n + 1}^{k}) + S'(\kappa_{n + 1}^{k}))
+
+\]</div><span class="equation-number">(15.42)</span></div>
+<p>반복계산단계에서 <span class="math notranslate nohighlight">\({\kappa_{n + 1}}^{k}\)</span>는 다음을 통해 갱신한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa_{n + 1}^{k + 1} = \kappa_{n} + \sqrt{\frac{2}{3}}\Delta\lambda^{k + 1}
+
+\]</div><span class="equation-number">(15.43)</span></div>
+<p>Newton 법에의한 반복계산이 끝난 후 나머지 값은 식 (15.24) ~ (15.28)로부터 계산하고, 응력은 다음식으로부터 계산한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma}_{n + 1} = K\text{tr}(\mathbf{\varepsilon}_{n + 1})\mathbf{1} + \mathbf{s}_{n + 1}
+
+\]</div><span class="equation-number">(15.44)</span></div>
+<p>Newton 법을 수반하는 Implicit method를 사용할 경우 우수한 수렴성을 얻기 위해서는 앞서의 고전적인 방법에서 유도한 탄소성계수(continumn elastoplastic tangent modulus) <span class="math notranslate nohighlight">\(\mathbf{C}^{ep}\)</span> 대신 현재 사용하는 있는 응력 적분 방법(여기서는 backward Euler method사용)과 일치하는 접선탄성계수인 일관탄소성계수(consistent tangent modulus 또는 algorithmic tangent modulus)를 사용해야 한다. 이를 계산하기 위해 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{n + 1}\)</span> 를 변수로 취급하여 이산화된 지배방정식의 미분방정식으로부터 유도할 수 있다. 응력에 대한 미분식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma}_{n + 1} = \mathbf{C}:(d\mathbf{\varepsilon}_{n + 1} - d\mathbf{\varepsilon}_{n + 1}^{p}) = \mathbf{C}:d\mathbf{\varepsilon}_{n + 1} - 2G(d\Delta\lambda)\mathbf{n}_{n + 1} - 2G\Delta\lambda d\mathbf{n}_{n + 1}
+
+\]</div><span class="equation-number">(15.45)</span></div>
+<p>식 (15.45)에서 <span class="math notranslate nohighlight">\(n_{n + 1}\)</span>의 미분값은 다음과 같이 계산된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{\xi}_{n + 1}^{tr}}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{\partial\mathbf{s}_{n + 1}^{tr}}{\partial\mathbf{\varepsilon}_{n + 1}} = 2G\frac{\partial\mathbf{e}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(15.46a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(||\mathbf{\xi}_{n + 1}^{tr}||)}{\partial\mathbf{\xi}_{n + 1}^{tr}} = \frac{\mathbf{\xi}_{n + 1}^{tr}}{||\mathbf{\xi}_{n + 1}^{tr}||} = \mathbf{n}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(15.46b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{n}_{n + 1}}{\partial\mathbf{\xi}_{n + 1}^{tr}} = \frac{\partial}{\partial\mathbf{\xi}_{n + 1}^{tr}}(\frac{\mathbf{\xi}_{n + 1}^{tr}}{||\mathbf{\xi}_{n + 1}^{tr}||}) = \frac{\mathbf{I}}{||\mathbf{\xi}_{n + 1}^{tr}||} - \frac{\mathbf{\xi}_{n + 1}^{tr}}{||\mathbf{\xi}_{n + 1}^{tr}||^{2}} \otimes \frac{\partial(||\mathbf{\xi}_{n + 1}^{tr}||)}{\partial\mathbf{\xi}_{n + 1}^{tr}} = \frac{1}{||\mathbf{\xi}_{n + 1}^{tr}||}(\mathbf{I} - \mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(15.46c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{n}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{\partial\mathbf{n}_{n + 1}}{\partial\mathbf{\xi}_{n + 1}^{tr}}:\frac{\partial\mathbf{\xi}_{n + 1}^{tr}}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{2G}{||\mathbf{\xi}_{n + 1}^{tr}||}(\mathbf{I} - \mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1}):(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span><span class="math notranslate nohighlight">&#92;(= \frac{2G}{||\mathbf{\xi}_{n + 1}^{tr}||}(\mathbf{I} - \mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(15.46d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{n}_{n + 1} = \frac{\partial\mathbf{n}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}:d\mathbf{\varepsilon}_{n + 1} = \frac{2G}{||\mathbf{\xi}_{n + 1}^{tr}||}(\mathbf{I} - \mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(15.46e)</td>
+</tr>
+</table>
+</div><p>식 (15.45)에서 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>의 미분항은 식 (15.39)에서 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{n + 1}\)</span> 를 변수로 미분할 경우 유도가능하다. <span class="math notranslate nohighlight">\({dF}_{n + 1} = 0\)</span>을 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF_{n + 1} = \frac{\partial F_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}:d\mathbf{\varepsilon}_{n + 1} + \frac{\partial F_{n + 1}}{\partial(\Delta\lambda)}d(\Delta\lambda) = 0
+
+\]</div><span class="equation-number">(15.47)</span></div>
+<p>위에서 각 항은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{\partial||\mathbf{\xi}_{n + 1}^{tr}||}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{\partial(||\mathbf{\xi}_{n + 1}^{tr}||)}{\partial\mathbf{\xi}_{n + 1}^{tr}}:\frac{\partial\mathbf{\xi}_{n + 1}^{tr}}{\partial\mathbf{\varepsilon}_{n + 1}} = 2G\mathbf{n}_{n + 1}:(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) = 2G\mathbf{n}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(15.48a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F_{n + 1}}{\partial(\Delta\lambda)} = J_{n + 1} = - 2G - \frac{2}{3}(H&#x27;(\kappa_{n + 1}) + S&#x27;(\kappa_{n + 1}))&#92;)</span></td>
+<td class="equation-number">(15.48b)</td>
+</tr>
+</table>
+</div><p>따라서 식 (15.47)와 식 (15.48a)로부터 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>의 미분항은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda) = - \frac{2G}{J_{n + 1}}\mathbf{n}_{n + 1}:d\mathbf{\varepsilon}_{n + 1}
+
+\]</div><span class="equation-number">(15.49)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(J_{n + 1}\)</span>은 국부 Newton법이 수렴되었을 때의 자코비언이다</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{n + 1} = - 2G - \frac{2}{3}(H'(\kappa_{n + 1}) + S'(\kappa_{n + 1}))
+
+\]</div><span class="equation-number">(15.50)</span></div>
+<p>식 (15.46e)와 (15.49)을 식 (15.45)에 대입하여 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma}_{n + 1} = \mathbf{C}:d\mathbf{\varepsilon}_{n + 1} + \frac{4G^{2}}{J_{n + 1}}\mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1}:d\mathbf{\varepsilon}_{n + 1} - \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||}(\mathbf{I} - \mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon}_{n + 1}
+
+\]</div><span class="equation-number">(15.51)</span></div>
+<p>따라서 일관탄소성계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}_{n + 1}^{ep} = \mathbf{C} + \frac{4G^{2}}{J_{n + 1}}\mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} - \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||}(\mathbf{I} - \mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(15.52)</span></div>
+<p>탄성계수텐서식</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(15.53)</span></div>
+<p>을 도입해 다시 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}_{n + 1}^{ep} = (\frac{4G^{2}}{J_{n + 1}} + \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} + (K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{1} \otimes \mathbf{1} + (2G - \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{I}
+
+\]</div><span class="equation-number">(15.54)</span></div>
+<p><strong class="tm-ref">Figure 15.5</strong>은 이상의 결과를 요약한 알고리즘을 나타낸 것이다. 그림에 표시된 수식에서는 아래첨자 <span class="math notranslate nohighlight">\(n + 1\)</span>을 생략하였다.</p>
+<div class="tm-algorithm">
+<p>Given strain field : <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}&#92;)</span><br>Internal state variables : <span class="math notranslate nohighlight">&#92;((\mathbf{\varepsilon}^{p},\kappa,\beta)&#92;)</span><br>Parameter : <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{tol} = 1E - 8&#92;)</span></p>
+<ol>
+<li>Compute elastic trial stress<div class="math notranslate nohighlight">&#92;[\mathbf{s}^{tr} = 2G \cdot \text{dev}(\mathbf{e} - \mathbf{e}^{p}),\quad \mathbf{\xi}^{tr} = \mathbf{s}^{tr} - \mathbf{\beta},\quad F^{tr} = \left\| \mathbf{\xi}^{tr} \right\| - \sqrt{\frac{2}{3}}S(\kappa)&#92;]</div></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F^{tr} &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span> then, elastic step : set <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span> &amp; EXIT</li>
+<li>Radial return mapping<div>3.1 Set <span class="math notranslate nohighlight">&#92;(\Delta\lambda = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\kappa_{0} = \kappa&#92;)</span></div><div>3.2 Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><div class="math notranslate nohighlight">&#92;[\begin{aligned} F &amp;= ||\mathbf{\xi}^{tr}|| - 2G\Delta\lambda - \sqrt{\frac{2}{3}}(H(\kappa) - H(\kappa_{0})) - \sqrt{\frac{2}{3}}S(\kappa) \\ J &amp;= - 2G - \frac{2}{3}(H'(\kappa) + S'(\kappa)) \end{aligned}&#92;]</div></div><div>3.3 If <span class="math notranslate nohighlight">&#92;(||F|| &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, break</div><div>3.4 Solve <span class="math notranslate nohighlight">&#92;(d(\Delta\lambda)&#92;)</span> using <span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span></div><div>3.5 <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \sqrt{\frac{2}{3}}\Delta\lambda&#92;)</span></div></li>
+<li>Update<div class="math notranslate nohighlight">&#92;[\mathbf{n} = \frac{\mathbf{\xi}^{tr}}{||\mathbf{\xi}^{tr}||},\quad \mathbf{\varepsilon}^{p} = \mathbf{e}^{p} = \mathbf{e}_{0}^{p} + \Delta\lambda\mathbf{n},\quad \mathbf{\beta} = \sqrt{\frac{2}{3}}H(\kappa)\mathbf{n}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{s} = \mathbf{s}^{tr} - 2G\Delta\lambda\mathbf{n},\quad \mathbf{\sigma} = Ktr(\mathbf{\varepsilon})\mathbf{1} + \mathbf{s}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{C}_{n + 1}^{ep} = (\frac{4G^{2}}{J_{n + 1}} + \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} + (K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{1} \otimes \mathbf{1} + (2G - \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{I}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.5</strong> Radial return mapping algorithm for a von Mises material</p>
+<p><strong class="tm-ref">Figure 15.5</strong>에 제시된 알고리즘은 텐서표기법(tensor notation)으로 표현되어 있다. 컴퓨터에서 구현하기 위해서는 matrix notation으로 변환해야 한다. 행렬표기법(Matrix notation)에서 응력 등의 값은 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\mathit{\sigma}_{11}\ \ \mathit{\sigma}_{22}\ \ \mathit{\sigma}_{33}\ \ \mathit{\sigma}_{12}\ \ \mathit{\sigma}_{23}\ \ \mathit{\sigma}_{31}\rbrack^{T}&#92;)</span></td>
+<td class="equation-number">(15.55a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon = \lbrack\mathit{\varepsilon}_{11}\ \ \mathit{\varepsilon}_{22}\ \ \mathit{\varepsilon}_{33}\ \ 2\mathit{\varepsilon}_{12}\ \ 2\mathit{\varepsilon}_{23}\ \ 2\mathit{\varepsilon}_{31}\rbrack^{T}&#92;)</span></td>
+<td class="equation-number">(15.55b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\beta} = \begin{bmatrix} \mathit{\beta}_{11} &amp; \mathit{\beta}_{22} &amp; \mathit{\beta}_{33} &amp; \mathit{\beta}_{12} &amp; \mathit{\beta}_{23} &amp; \mathit{\beta}_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.55c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{bmatrix} \mathit{s}_{11} &amp; \mathit{s}_{22} &amp; \mathit{s}_{33} &amp; \mathit{s}_{12} &amp; \mathit{s}_{23} &amp; \mathit{s}_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.55d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\xi} = \mathbf{s} - \mathbf{\beta} = \begin{bmatrix} \mathit{\xi}_{11} &amp; \mathit{\xi}_{22} &amp; \mathit{\xi}_{33} &amp; \mathit{\xi}_{12} &amp; \mathit{\xi}_{23} &amp; \mathit{\xi}_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.55e)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\| \mathbf{\xi} \right\| = \sqrt{\mathit{\xi}_{11}^{2} + \mathit{\xi}_{22}^{2} + \mathit{\xi}_{33}^{2} + 2\mathit{\xi}_{12}^{2} + 2\mathit{\xi}_{23}^{2} + 2\mathit{\xi}_{31}^{2}}&#92;)</span></td>
+<td class="equation-number">(15.55f)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \mathbf{\xi}/\left\| \mathbf{\xi} \right\| = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.55g)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e} = \begin{bmatrix} e_{11} &amp; e_{22} &amp; e_{33} &amp; 2e_{12} &amp; 2e_{23} &amp; 2e_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.55h)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{e}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; \mathit{\varepsilon}_{33}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} &amp; 2\mathit{\varepsilon}_{23}^{p} &amp; 2\mathit{\varepsilon}_{31}^{p} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.55i)</td>
+</tr>
+</table>
+</div><p>한편 2차 단위텐서 <span class="math notranslate nohighlight">\(1\)</span>과 4차 단위텐서 <span class="math notranslate nohighlight">\(I\)</span>는 다음과 같이 벡터 및 행렬로 표현된다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1} = \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.56a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I} = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.56b)</td>
+</tr>
+</table>
+</div><p>행렬곱에 대한 연산은 다음과 같이 변환된다. Matrix notation을 도입할 때는 위에서 제시한 것과 같이 변형률의 전단항을 표현할 때 2를 곱하기 때문에 응력과 변형률이 연계된 식은 <strong class="tm-ref">Figure 15.6</strong>와 같다.</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Tensor notation</th>
+<th>Matrix notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s}_{n + 1}^{tr} = 2G(\mathbf{e}_{n + 1} - \mathbf{e}_{n}^{p})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s}_{n + 1}^{tr} = 2G\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} \end{bmatrix}(\mathbf{e}_{n + 1} - \mathbf{e}_{n}^{p})&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n + 1}^{p} = \mathbf{e}_{n}^{p} + \Delta\lambda\mathbf{n}_{n + 1}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n + 1}^{p} = \mathbf{e}_{n}^{p} + \Delta\lambda\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 \end{bmatrix}\mathbf{n}_{n + 1}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{1}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1}\mathbf{1}^{T} = \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} \otimes \mathbf{n}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}\mathbf{n}^{T} = \begin{bmatrix} n_{11}n_{11} &amp; n_{11}n_{22} &amp; n_{11}n_{33} &amp; n_{11}n_{12} &amp; n_{11}n_{23} &amp; n_{11}n_{31} \\ n_{22}n_{11} &amp; n_{22}n_{22} &amp; n_{22}n_{33} &amp; n_{22}n_{12} &amp; n_{22}n_{23} &amp; n_{22}n_{31} \\ n_{33}n_{11} &amp; n_{33}n_{22} &amp; n_{33}n_{33} &amp; n_{33}n_{12} &amp; n_{33}n_{23} &amp; n_{33}n_{31} \\ n_{12}n_{11} &amp; n_{12}n_{22} &amp; n_{12}n_{33} &amp; n_{12}n_{12} &amp; n_{12}n_{23} &amp; n_{12}n_{31} \\ n_{23}n_{11} &amp; n_{23}n_{22} &amp; n_{23}n_{33} &amp; n_{23}n_{12} &amp; n_{23}n_{23} &amp; n_{23}n_{31} \\ n_{31}n_{11} &amp; n_{31}n_{22} &amp; n_{31}n_{33} &amp; n_{31}n_{12} &amp; n_{31}n_{23} &amp; n_{31}n_{31} \end{bmatrix}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-below"><strong>Figure 15.6</strong> Principal matrix operations</p>
+</section>
+</section>
+<section id="id5">
+<span id="154"></span><h2>15.4 평면변형과 축대칭조건<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>평면변형(plane strain)과 축대칭조건(axisymmetric)은 변형률에 구속조건이 부과된 형태이므로 이전절의 3차원 응력조건에서 유도된 식의 차원을 줄여 그대로 사용할 수 있다. 여기에서는 효율적인 구현을 위해 필요없는 내부 변수의 정의를 최소화할 수 있도록 두 조건에 대한 식들을 기술하였다.</p>
+<ul class="simple">
+<li><p>응력, 변형률</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(\sigma = \lbrack\mathit{\sigma}_{11}\ \ \mathit{\sigma}_{22}\ \ \mathit{\sigma}_{12}\ \ \mathit{\sigma}_{33}\rbrack^{T}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span></p>
+<ul class="simple">
+<li><p>내부 변수</p></li>
+</ul>
+<p>Plastic strain : <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{p} = \lbrack{\mathit{\varepsilon}_{11}}^{p}\ \ {\mathit{\varepsilon}_{22}}^{p}\ \ 2{\mathit{\varepsilon}_{12}}^{p}\ \ {\mathit{\varepsilon}_{33}}^{p}\rbrack^{T}\)</span></p>
+<p>Equivalent plastic strain : <span class="math notranslate nohighlight">\(\alpha\)</span></p>
+<p>Back stress : <span class="math notranslate nohighlight">\(\beta = \lbrack\mathit{\beta}_{11}\ \ \mathit{\beta}_{22}\ \ \mathit{\beta}_{12}\ \ \mathit{\beta}_{33}\rbrack^{T}\)</span>, satisfying <span class="math notranslate nohighlight">\(\mathit{\beta}_{11} + \mathit{\beta}_{22} + \mathit{\beta}_{33} = 0\)</span></p>
+<p>(defined at deviatoric stress space )</p>
+<p>평면변형의 경우 <span class="math notranslate nohighlight">\(\mathit{\varepsilon}_{33} = 0\)</span> 인 구속조건이 부과된다.</p>
+<ul class="simple">
+<li><p>계산시 필요한 물리량</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{s} = \begin{bmatrix} s_{11} &amp; s_{22} &amp; s_{12} &amp; s_{33} \end{bmatrix}^{T},\quad s_{ij} = \sigma_{ij} - \sigma_{m}\delta_{ij},\quad \sigma_{m} = \frac{1}{3}(\sigma_{11} + \sigma_{22} + \sigma_{33})
+
+\]</div><span class="equation-number">(15.57a)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{e} = \begin{bmatrix} e_{11} &amp; e_{22} &amp; 2e_{12} &amp; e_{33} \end{bmatrix}^{T},\quad e_{ij} = \varepsilon_{ij} - \varepsilon_{m}\delta_{ij},\quad \varepsilon_{m} = \frac{1}{3}(\varepsilon_{11} + \varepsilon_{22} + \varepsilon_{33})
+
+\]</div><span class="equation-number">(15.57b)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{e}^{p} = \begin{bmatrix} e_{11}^{p} &amp; e_{22}^{p} &amp; 2e_{12}^{p} &amp; e_{33}^{p} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(15.57c)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\xi} = \mathbf{s} - \boldsymbol{\beta} = \begin{bmatrix} \xi_{11} &amp; \xi_{22} &amp; \xi_{12} &amp; \xi_{33} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(15.57d)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{n} = \frac{\boldsymbol{\xi}}{\|\boldsymbol{\xi}\|} = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \end{bmatrix}^{T},\quad \|\boldsymbol{\xi}\| = \sqrt{\xi_{11}^{2} + \xi_{22}^{2} + \xi_{33}^{2} + 2\xi_{12}^{2}}
+
+\]</div><span class="equation-number">(15.57e)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{s}_{n + 1}^{tr} = 2G\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}(\mathbf{e}_{n + 1} - \mathbf{e}_{n}^{p})
+
+\]</div><span class="equation-number">(15.57f)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{e}_{n + 1}^{p} = \mathbf{e}_{n}^{p} + \Delta\lambda\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\mathbf{n}_{n + 1}
+
+\]</div><span class="equation-number">(15.57g)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{1} = \begin{bmatrix} 1 &amp; 1 &amp; 0 &amp; 1 \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(15.57h)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{I} = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(15.57i)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{1}\mathbf{1}^{T} = \begin{bmatrix} 1 &amp; 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(15.57j)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}_{n + 1}^{ep} = (\frac{4G^{2}}{J_{n + 1}} + \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{n}_{n + 1} \otimes \mathbf{n}_{n + 1} + (K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{1} \otimes \mathbf{1} + (2G - \frac{4G^{2}\Delta\lambda}{||\mathbf{\xi}_{n + 1}^{tr}||})\mathbf{I}
+
+\]</div><span class="equation-number">(15.57k)</span></div>
+<p>따라서 평면변형조건의 경우 <span class="math notranslate nohighlight">\(\mathit{\varepsilon}_{33} = 0\)</span>으로 입력조건에서 <span class="math notranslate nohighlight">\(\mathit{\varepsilon}_{33}\)</span>이 주어지지 않지만, 필요한 내부변수는 축대칭조건과 동일하게 된다.</p>
+</section>
+<section id="id6">
+<span id="155"></span><h2>15.5 평면응력과 쉘 조건<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<span id="1551"></span><h3>15.5.1 개요<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>평면응력 및 쉘조건에서는 응력에 대한 구속조건으로 인해 3차원 응력조건에서 사용된 radial return mapping을 사용할 수 없다. 그 이유는 <span class="math notranslate nohighlight">\(\mathit{\sigma}_{33} = 0\)</span>이므로 <span class="math notranslate nohighlight">\({{\overset{˙}{\varepsilon}}_{33}}^{p} = \overset{˙}{\lambda}(\partial F/\partial\mathit{\sigma}_{33})\)</span> 를 정의할 수 없기 때문이다. 즉, stress deviator에 직교하는 plastic strain의 정의가 불가능하므로 radial return mapping이 성립하지 않는다. 여기에서는 Simo and Hughes(1998)에 제시된 알고리즘을 사용하며, 이를 위해서는 행렬표현식을 도입하여 항복함수를 quadratic form으로 정리하는 정식화과정이 필요하다.</p>
+<p>먼저 쉘조건은 <span class="math notranslate nohighlight">\(\mathit{\sigma}_{33} = 0\)</span> 을 만족하는 조건이다. 대응하는 <span class="math notranslate nohighlight">\({\mathit{\varepsilon}_{33}}^{e}\)</span>와 <span class="math notranslate nohighlight">\({\mathit{\varepsilon}_{33}}^{p}\)</span>는 다음과 같이 0이 아닌 값을 가질 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{33}^{e} = - \frac{v}{E}(\mathit{\sigma}_{11} + \mathit{\sigma}_{22}) = - \frac{v}{1 - v}(\mathit{\varepsilon}_{11}^{e} + \mathit{\varepsilon}_{22}^{e})&#92;)</span></td>
+<td class="equation-number">(15.58)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{33}^{p} = - (\mathit{\varepsilon}_{11}^{p} + \mathit{\varepsilon}_{22}^{p})&#92;)</span></td>
+<td class="equation-number">(15.59)</td>
+</tr>
+</table>
+</div><p>일반적으로 <span class="math notranslate nohighlight">\({\mathit{\varepsilon}_{33}}^{p}\)</span>는 회귀매핑 계산을 통해 계산되는 값이나 von Mises 재료에서는 소성체적팽창(plastic volume change)가 없기 때문에 식 (15.59)를 적용할 수 있다. 따라서 von Mises 재료는 회귀매핑과정에서 <span class="math notranslate nohighlight">\(\mathit{\sigma}_{33}\)</span>, <span class="math notranslate nohighlight">\({\mathit{\varepsilon}_{33}}^{e}\)</span>, <span class="math notranslate nohighlight">\({\mathit{\varepsilon}_{33}}^{p}\)</span> 를 완전히 배제 가능하다. 평면응력조건은 추가적으로 <span class="math notranslate nohighlight">\(\mathit{\sigma}_{23} = \mathit{\sigma}_{31} = 0\)</span> 이고, 대응하는 탄성 및 소성변형률이 0이다.</p>
+<p>평면응력조건에서는 행렬표현식으로 이론을 전개한다. 응력, back stress, reduced stress, 변형률 등 사용되는 물리량을 나열하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{22} &amp; \mathit{\sigma}_{12} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.60a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{22} &amp; {\widetilde{\beta}}_{12} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.60b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.60c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \mathit{\varepsilon}_{11} &amp; \mathit{\varepsilon}_{22} &amp; 2\mathit{\varepsilon}_{12} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.60d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(15.60e)</td>
+</tr>
+</table>
+</div><p>위에서 back stress <span class="math notranslate nohighlight">\(\widetilde{\beta}\)</span> 와 reduced stress <span class="math notranslate nohighlight">\(\eta\)</span>는 3차원응력조건과 달리 평면응력조건을 만족하도록 정의한다. 텐서폼으로 표현할 경우 응력, back stress, reduced stress는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{12} &amp; 0 \\ \mathit{\sigma}_{12} &amp; \mathit{\sigma}_{22} &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.61a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{12} &amp; 0 \\ {\widetilde{\beta}}_{12} &amp; {\widetilde{\beta}}_{22} &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.61b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \mathbf{\sigma} - \mathbf{\beta} = \begin{bmatrix} \eta_{11} &amp; \eta_{12} &amp; 0 \\ \eta_{12} &amp; \eta_{22} &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} = \begin{bmatrix} \mathit{\sigma}_{11} - {\widetilde{\beta}}_{11} &amp; \mathit{\sigma}_{12} - {\widetilde{\beta}}_{12} &amp; 0 \\ \mathit{\sigma}_{12} - {\widetilde{\beta}}_{12} &amp; \mathit{\sigma}_{22} - {\widetilde{\beta}}_{22} &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.61c)</td>
+</tr>
+</table>
+</div><p>3차원응력조건에서 정의하는 <span class="math notranslate nohighlight">\(\mathbf{\beta}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\xi}\)</span>는 deviatoric stress space에서 정의되므로 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\beta} = dev(\widetilde{\mathbf{\beta}}) = \begin{bmatrix} \frac{1}{3}(2{\widetilde{\beta}}_{11} - {\widetilde{\beta}}_{22}) &amp; {\widetilde{\beta}}_{12} &amp; 0 \\ {\widetilde{\beta}}_{12} &amp; \frac{1}{3}( - {\widetilde{\beta}}_{11} + 2{\widetilde{\beta}}_{22}) &amp; 0 \\ 0 &amp; 0 &amp; - \frac{1}{3}({\widetilde{\beta}}_{11} + {\widetilde{\beta}}_{22}) \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.62a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\xi} = dev(\mathbf{\eta}) = \begin{bmatrix} \frac{1}{3}(2\eta_{11} - \eta_{22}) &amp; \eta_{12} &amp; 0 \\ {\widetilde{\beta}}_{12} &amp; \frac{1}{3}( - \eta_{11} + 2\eta_{22}) &amp; 0 \\ 0 &amp; 0 &amp; - \frac{1}{3}(\eta_{11} + \eta_{22}) \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.62b)</td>
+</tr>
+</table>
+</div><p>식 (15.1)의 항복조건에서 첫 번째 항은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+||\mathbf{\xi}||^{2} = \frac{2}{3}\eta_{11}^{2} + \frac{2}{3}\eta_{22}^{2} - \frac{2}{3}\eta_{11}\eta_{22} + 2\eta_{12}^{2} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} \end{bmatrix}\begin{bmatrix} \frac{2}{3} &amp; - \frac{1}{3} &amp; 0 \\  - \frac{1}{3} &amp; \frac{2}{3} &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}\begin{bmatrix} \eta_{11} \\ \eta_{22} \\ \eta_{12} \end{bmatrix}
+
+\]</div><span class="equation-number">(15.63)</span></div>
+<p>위 식은 텐서표현식이 아닌 행렬표현식의 벡터폼으로 <span class="math notranslate nohighlight">\(\eta\)</span>를 적용할 때 quadratic form으로 정리가능함을 나타낸 것이다. 따라서 항복조건은 다음과 같이 행렬표현식으로 정리가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\mathbf{\sigma},\kappa,\widetilde{\mathbf{\beta}}) = \frac{1}{2}\mathbf{\eta}^{T}\mathbf{P\eta} - \frac{1}{3}S^{2}(\kappa)
+
+\]</div><span class="equation-number">(15.64)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{P} = \begin{bmatrix} \frac{2}{3} &amp; - \frac{1}{3} &amp; 0 \\  - \frac{1}{3} &amp; \frac{2}{3} &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(15.65)</span></div>
+<p>흐름법칙(flow rule)은 다음과 같이 표현가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{p}: = \dot{\lambda}\frac{\partial F}{\partial\mathbf{\sigma}} = \dot{\lambda}\mathbf{P\eta}
+
+\]</div><span class="equation-number">(15.66)</span></div>
+<p>등방경화(isotropic hardening)를 나타내는 변수 <span class="math notranslate nohighlight">\(\kappa\)</span>는 다음의 변형경화(strain hardening)가정을 통해 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \sqrt{\frac{2}{3}}||{\dot{\mathbf{\varepsilon}}}^{p}||
+
+\]</div><span class="equation-number">(15.67)</span></div>
+<p>위식을 전개할 때 <span class="math notranslate nohighlight">\({\mathit{\varepsilon}_{33}}^{p} = - {\mathit{\varepsilon}_{11}}^{p} - {\mathit{\varepsilon}_{22}}^{p}\)</span> 임에 주의해서 풀면 다음 관계식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \dot{\lambda}\sqrt{\frac{2}{3}\mathbf{\eta}^{T}\mathbf{P\eta}}
+
+\]</div><span class="equation-number">(15.68)</span></div>
+<p>이동경화(kinematic hardening)는 다음식으로부터 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\beta}} = \frac{2}{3}H'(\kappa){\dot{\mathbf{\varepsilon}}}^{p}
+
+\]</div><span class="equation-number">(15.69)</span></div>
+<p>위식에서 <span class="math notranslate nohighlight">\(\beta = dev(\widetilde{\beta)}\)</span> 임을 감안하여 행렬표현식으로 표현하고, 식 (15.66)를 도입하면 다음과 같이 나열하여 쓸 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \frac{2}{3}{\dot{\widetilde{\beta}}}_{11} - \frac{1}{3}{\dot{\widetilde{\beta}}}_{22} \\  - \frac{1}{3}{\dot{\widetilde{\beta}}}_{11} + \frac{2}{3}{\dot{\widetilde{\beta}}}_{22} \\ 2{\dot{\widetilde{\beta}}}_{12} \end{Bmatrix} = \frac{2}{3}H'(\kappa)\begin{Bmatrix} {\dot{\varepsilon}}_{11}^{p} \\ {\dot{\varepsilon}}_{22}^{p} \\ 2{\dot{\varepsilon}}_{12}^{p} \end{Bmatrix} = \frac{2}{3}H'(\kappa)\dot{\lambda}\mathbf{P\eta} = \dot{\lambda}\frac{2}{3}H'(\kappa)\begin{Bmatrix} \frac{2}{3}\eta_{11} - \frac{1}{3}\eta_{22} \\  - \frac{1}{3}\eta_{11} + \frac{2}{3}\eta_{22} \\ 2\eta_{12} \end{Bmatrix}
+
+\]</div><span class="equation-number">(15.70)</span></div>
+<p>결국 양변의 등호가 만족하기 위해서는 평면응력공간에서 만족하는 다음과 같은 수식이 도출된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\widetilde{\mathbf{\beta}}} = \dot{\lambda}\frac{2}{3}H^{'}(\kappa)\mathbf{\eta}
+
+\]</div><span class="equation-number">(15.71)</span></div>
+<p>한편 탄성방정식에 대한 지배방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \mathit{\sigma}_{11} \\ \mathit{\sigma}_{22} \\ \mathit{\sigma}_{12} \end{Bmatrix} = \mathbf{C}\begin{Bmatrix} \mathit{\varepsilon}_{11}^{e} \\ \mathit{\varepsilon}_{22}^{e} \\ 2\mathit{\varepsilon}_{12}^{e} \end{Bmatrix} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 \\ \nu &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}\begin{Bmatrix} \mathit{\varepsilon}_{11}^{e} \\ \mathit{\varepsilon}_{22}^{e} \\ 2\mathit{\varepsilon}_{12}^{e} \end{Bmatrix}
+
+\]</div><span class="equation-number">(15.72)</span></div>
+<p><strong class="tm-ref">Figure 15.7</strong>은 평면응력조건의 지배방정식을 정리한 것이다. 쉘 조건 역시 동일한 방식으로 유도가능하며 <strong class="tm-ref">Figure 15.8</strong>는 지배방정식을 정리한 것이다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Elastoplastic strain decomposition<br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{p}&#92;)</span><br>where, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \mathit{\varepsilon}_{11} &amp; \mathit{\varepsilon}_{22} &amp; 2\mathit{\varepsilon}_{12} \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{e} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{e} &amp; \mathit{\varepsilon}_{22}^{e} &amp; 2\mathit{\varepsilon}_{12}^{e} \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} \end{bmatrix}^{T}&#92;)</span></li>
+<li>Elastic stress-strain relationship<br><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}\mathbf{\varepsilon}^{e} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span><br>where, <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{22} &amp; \mathit{\sigma}_{12} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 \\ \nu &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}&#92;)</span></li>
+<li>Yield condition<br><span class="math notranslate nohighlight">&#92;(F(\mathbf{\sigma},\kappa,\widetilde{\mathbf{\beta}}) = \frac{1}{2}\mathbf{\eta}^{T}\mathbf{P\eta} - \frac{1}{3}S^{2}(\kappa)&#92;)</span><br>where <span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{22} &amp; {\widetilde{\beta}}_{12} \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \mathbf{\sigma} - \widetilde{\mathbf{\beta}} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{P} = \begin{bmatrix} \frac{2}{3} &amp; - \frac{1}{3} &amp; 0 \\  - \frac{1}{3} &amp; \frac{2}{3} &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}&#92;)</span></li>
+<li>Flow rule<br><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\mathbf{P\eta}&#92;)</span></li>
+<li>Isotropic hardening and kinematic hardening<br><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \dot{\lambda}\sqrt{\frac{2}{3}\mathbf{\eta}^{T}\mathbf{P\eta}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\widetilde{\mathbf{\beta}}} = \dot{\lambda}\frac{2}{3}H^{&#x27;}(\kappa)\mathbf{\eta}&#92;)</span></li>
+<li>Loading/unloading condition<br><span class="math notranslate nohighlight">&#92;(\dot{\lambda} \geq 0,F(\mathbf{\sigma},\mathbf{\kappa}) \leq 0,\dot{\lambda}F(\mathbf{\sigma},\mathbf{\kappa}) = 0&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\lambda}\dot{F}(\mathbf{\sigma},\mathbf{\kappa}) = 0(\text{if  }F(\mathbf{\sigma},\mathbf{\kappa}) = 0)&#92;)</span></li>
+</ol>
+<p>Remark.<br><span class="math notranslate nohighlight">&#92;(\mathit{\sigma}_{33} = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{33}^{e} = - \frac{v}{E}(\mathit{\sigma}_{11} + \mathit{\sigma}_{22}) = - \frac{v}{1 - v}(\mathit{\varepsilon}_{11}^{e} + \mathit{\varepsilon}_{22}^{e})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{33}^{p} = - (\mathit{\varepsilon}_{11}^{p} + \mathit{\varepsilon}_{22}^{p})&#92;)</span>,<br><span class="math notranslate nohighlight">&#92;(\mathit{\sigma}_{23} = \mathit{\sigma}_{31} = \mathit{\varepsilon}_{23}^{e} = \mathit{\varepsilon}_{31}^{e} = \mathit{\varepsilon}_{23}^{p} = \mathit{\varepsilon}_{31}^{e} = 0&#92;)</span></p>
+</div>
+<p class="caption-below"><strong>Figure 15.7</strong> Rate-independent plane-stress von Mises plasticity in quadratic form</p>
+<div class="tm-algorithm">
+<ol>
+<li>Elastoplastic strain decomposition<br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{p}&#92;)</span><br>where, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \mathit{\varepsilon}_{11} &amp; \mathit{\varepsilon}_{22} &amp; 2\mathit{\varepsilon}_{12} &amp; 2\mathit{\varepsilon}_{23} &amp; 2\mathit{\varepsilon}_{31} \end{bmatrix}^{T}&#92;)</span>,<br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{e} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{e} &amp; \mathit{\varepsilon}_{22}^{e} &amp; 2\mathit{\varepsilon}_{12}^{e} &amp; 2\mathit{\varepsilon}_{23}^{e} &amp; 2\mathit{\varepsilon}_{31}^{e} \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} &amp; 2\mathit{\varepsilon}_{23}^{p} &amp; 2\mathit{\varepsilon}_{31}^{p} \end{bmatrix}^{T}&#92;)</span></li>
+<li>Elastic stress-strain relationship<br><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}\mathbf{\varepsilon}^{e} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span><br>where, <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{22} &amp; \mathit{\sigma}_{12} &amp; \mathit{\sigma}_{23} &amp; \mathit{\sigma}_{31} \end{bmatrix}^{T}&#92;)</span> ,<br><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 &amp; 0 &amp; 0 \\ \nu &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}&#92;)</span></li>
+<li>Yield condition<br><span class="math notranslate nohighlight">&#92;(F(\mathbf{\sigma},\mathbf{\kappa}) = \sqrt{\mathbf{\eta}^{T}\mathbf{P\eta}} - \sqrt{\frac{2}{3}}S(\kappa)&#92;)</span><br>where <span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{22} &amp; {\widetilde{\beta}}_{12} &amp; {\widetilde{\beta}}_{23} &amp; {\widetilde{\beta}}_{31} \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \mathbf{\sigma} - \widetilde{\mathbf{\beta}} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} &amp; \eta_{23} &amp; \eta_{31} \end{bmatrix}^{T}&#92;)</span>,<br><span class="math notranslate nohighlight">&#92;(\mathbf{P} = \begin{bmatrix} \frac{2}{3} &amp; - \frac{1}{3} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{1}{3} &amp; \frac{2}{3} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 \end{bmatrix}&#92;)</span></li>
+<li>Flow rule<br><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{p} = \dot{\gamma}\mathbf{P\eta}&#92;)</span></li>
+<li>Isotropic hardening and kinematic hardening<br><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \dot{\gamma}\sqrt{\frac{2}{3}\mathbf{\eta}^{T}\mathbf{P\eta}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\widetilde{\mathbf{\beta}}} = \dot{\gamma}\frac{2}{3}H^{&#x27;}(\kappa)\mathbf{\eta}&#92;)</span></li>
+<li>Loading/unloading condition<br><span class="math notranslate nohighlight">&#92;(\dot{\lambda} \geq 0,F(\mathbf{\sigma},\mathbf{\kappa}) \leq 0,\dot{\lambda}F(\mathbf{\sigma},\mathbf{\kappa}) = 0&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\lambda}\dot{F}(\mathbf{\sigma},\mathbf{\kappa}) = 0(\text{if  }F(\mathbf{\sigma},\mathbf{\kappa}) = 0)&#92;)</span></li>
+</ol>
+<p>Remark.<br><span class="math notranslate nohighlight">&#92;(\mathit{\sigma}_{33} = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{33}^{e} = - \frac{v}{E}(\mathit{\sigma}_{11} + \mathit{\sigma}_{22}) = - \frac{v}{1 - v}(\mathit{\varepsilon}_{11}^{e} + \mathit{\varepsilon}_{22}^{e})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{33}^{p} = - (\mathit{\varepsilon}_{11}^{p} + \mathit{\varepsilon}_{22}^{p})&#92;)</span></p>
+</div>
+<p class="caption-below"><strong>Figure 15.8</strong> Rate-independent shell-stress von Mises plasticity in quadratic form</p>
+<p>Continuum Solution</p>
+<p>Continuumn tangent modulus</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{F} = (\frac{\partial f}{\partial\mathbf{\sigma}})^{T}\dot{\mathbf{\sigma}} + \frac{\partial f}{\partial\alpha}\dot{\alpha} + (\frac{\partial f}{\partial\mathbf{\beta}})^{T}\dot{\mathbf{\beta}} = 0
+
+\]</div><span class="equation-number">(15.73)</span></div>
+<p><span class="math notranslate nohighlight">\(\frac{\partial F}{\partial\mathbf{\sigma}} = \frac{\mathbf{P\xi}}{\sqrt{\mathbf{\xi}^{T}\mathbf{P\xi}}}\)</span>, <span class="math notranslate nohighlight">\(\frac{\partial F}{\partial\alpha} = - \sqrt{\frac{2}{3}}K^{'}(\alpha)\)</span>, <span class="math notranslate nohighlight">\(\frac{\partial F}{\partial\mathbf{\beta}} = - \frac{\mathbf{P\xi}}{\sqrt{\mathbf{\xi}^{T}\mathbf{P\xi}}}\)</span> ,</p>
+<p><span class="math notranslate nohighlight">\(\dot{\alpha} = \dot{\lambda}\sqrt{\frac{2}{3}\mathbf{\xi}^{T}\mathbf{P\xi}}\)</span>, <span class="math notranslate nohighlight">\(\dot{\mathbf{\beta}} = \dot{\lambda}\frac{2}{3}H^{'}(\alpha)\mathbf{\xi}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\sigma}} = \mathbf{C}(\dot{\mathbf{\varepsilon}} - {\dot{\mathbf{\varepsilon}}}^{p}) = \mathbf{C}\dot{\mathbf{\varepsilon}} - \dot{\lambda}\mathbf{CP\xi}
+
+\]</div><span class="equation-number">(15.74)</span></div>
+<p>대입하여 정리하면,</p>
+<p><span class="math notranslate nohighlight">\(\dot{\lambda} = \frac{\mathbf{\xi}^{T}\mathbf{PC}\dot{\mathbf{\varepsilon}}}{\mathbf{\xi}^{T}\mathbf{PCP\xi}(1 + \beta)}\)</span> where, <span class="math notranslate nohighlight">\(\beta = \frac{\frac{2}{3}(K' + H')\mathbf{\xi}^{T}\mathbf{P\xi}}{\mathbf{\xi}^{T}\mathbf{PCP\xi}}\)</span></p>
+<p>이다. 계속해서 탄소성계수는 다음과 같이 유도할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\sigma}} = \mathbf{C}\dot{\mathbf{\varepsilon}} - \dot{\lambda}\mathbf{CP\xi} = \mathbf{C}\dot{\mathbf{\varepsilon}} - \frac{\mathbf{\xi}^{T}\mathbf{PC}\dot{\mathbf{\varepsilon}}}{\mathbf{\xi}^{T}\mathbf{PCP\xi}(1 + \beta)}\mathbf{CP\xi} = (\mathbf{C} - \frac{(\mathbf{CP\xi})^{T}\mathbf{CP\xi}}{\mathbf{\xi}^{T}\mathbf{PCP\xi}(1 + \beta)})\dot{\mathbf{\varepsilon}}
+
+\]</div><span class="equation-number">(15.75)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{C}^{ep} = \mathbf{C} - \frac{\mathbf{n} \otimes \mathbf{n}}{1 + \beta}\)</span>, where, <span class="math notranslate nohighlight">\(\mathbf{n} = \frac{\mathbf{CP}}{\sqrt{\mathbf{\xi}^{T}\mathbf{PCP\xi}}}\)</span></p>
+<ol class="arabic simple">
+<li><p>Quadratic form <span class="math notranslate nohighlight">\(x^{T}Ax\)</span>의 미분</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(\mathbf{x}^{T}\mathbf{Ax})}{\partial\mathbf{x}} = 2\mathbf{Ax}&#92;)</span></td>
+<td class="equation-number">(15.76)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(\sqrt{\mathbf{x}^{T}\mathbf{Ax}})}{\partial\mathbf{x}} = \frac{\mathbf{Ax}}{\sqrt{\mathbf{x}^{T}\mathbf{Ax}}}&#92;)</span></td>
+<td class="equation-number">(15.77)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d(\sqrt{\mathbf{x}^{T}\mathbf{Ax}}) = \frac{(\mathbf{Ax}) \cdot d\mathbf{x}}{\sqrt{\mathbf{x}^{T}\mathbf{Ax}}} = \frac{\mathbf{x}^{T}\mathbf{A}^{T}d\mathbf{x}}{\sqrt{\mathbf{x}^{T}\mathbf{Ax}}}&#92;)</span></td>
+<td class="equation-number">(15.78)</td>
+</tr>
+</table>
+</div></section>
+<section id="id8">
+<span id="1552"></span><h3>15.5.2 수치적분<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>이동경화가 없거나 이동경화계수 <span class="math notranslate nohighlight">\(H\,'\)</span>이 상수인 경우 소성계수 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>만을 변수로 하는 스칼라 회귀매핑을 유도할 수 있다. 비선형 이동경화의 경우 <span class="math notranslate nohighlight">\(\eta\)</span>, <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 변수로 하는 회귀매핑을 수행해야 한다.</p>
+<p>Backward Euler method를 적용하여 이산화된 지배방정식을 나열하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span></td>
+<td class="equation-number">(15.79)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \Delta\lambda\mathbf{P\eta}&#92;)</span></td>
+<td class="equation-number">(15.80)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}\mathbf{\eta}^{T}\mathbf{P\eta}}&#92;)</span></td>
+<td class="equation-number">(15.81)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F(\mathbf{\sigma},\kappa,\widetilde{\mathbf{\beta}}) = \frac{1}{2}\mathbf{\eta}^{T}\mathbf{P\eta} - \frac{1}{3}S^{2}(\kappa)&#92;)</span></td>
+<td class="equation-number">(15.82)</td>
+</tr>
+</table>
+</div><p>이동경화의 경우 선형성 여부에 따라 다음과 같이 이산화된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + \sqrt{\frac{2}{3}}(H(\kappa) - H(\kappa_{0}))\frac{\mathbf{\eta}}{\sqrt{\mathbf{\eta}^{T}\mathbf{P\eta}}}&#92;)</span> (nonlinear kinematic hardening)</td>
+<td class="equation-number">(15.83)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + \frac{2}{3}H&#x27;\Delta\lambda\mathbf{\eta}&#92;)</span>(linear kinematic hardening)</td>
+<td class="equation-number">(15.84)</td>
+</tr>
+</table>
+</div><p>탄성시도단계의 값들은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}^{tr} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}_{0}^{p})&#92;)</span></td>
+<td class="equation-number">(15.85)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\eta}^{tr} = \mathbf{\sigma}^{tr} - {\widetilde{\mathbf{\beta}}}_{0}&#92;)</span></td>
+<td class="equation-number">(15.86)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F^{tr} = \frac{1}{2}(\mathbf{\eta}^{tr})^{T}\mathbf{P}\mathbf{\eta}^{tr} - \frac{1}{3}S^{2}(\kappa_{0})&#92;)</span></td>
+<td class="equation-number">(15.87)</td>
+</tr>
+</table>
+</div><p>만약 <span class="math notranslate nohighlight">\(F^{tr} \leqq 0\)</span> 이면 <span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span>이고, 탄성시도단계의 값들이 해가된다. <span class="math notranslate nohighlight">\(F^{trial}\rangle 0\)</span>이면 다음의 과정을 통해 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 계산해야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}_{0}^{p}) - \Delta\lambda\mathbf{CP\eta} = \mathbf{\sigma}^{tr} - \Delta\lambda\mathbf{CP\eta}&#92;)</span></td>
+<td class="equation-number">(15.88)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \mathbf{\eta}^{tr} - \Delta\lambda\mathbf{CP\eta} - \sqrt{\frac{2}{3}}(H(\kappa) - H(\kappa_{0}))\frac{\mathbf{\eta}}{\sqrt{\mathbf{\eta}^{T}\mathbf{P\eta}}}&#92;)</span>(nonlinear kinematic hardening)</td>
+<td class="equation-number">(15.89a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \mathbf{\eta}^{tr} - \Delta\lambda\mathbf{CP\eta} - \frac{2}{3}H&#x27;\Delta\lambda\mathbf{\eta}&#92;)</span>(linear kinematic hardening)</td>
+<td class="equation-number">(15.89b)</td>
+</tr>
+</table>
+</div><section id="id9">
+<span id="1"></span><h4>(1) 선형 이동 경화<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>선형이동경화를 사용하는 경우 식 (15.89b)에서 양변에 <span class="math notranslate nohighlight">\(\mathbf{C}^{- 1}\)</span>을 곱하고 정리하면 다음과 같은 식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\lbrack \mathbf{C}^{- 1} + \frac{\Delta\lambda}{1 + \frac{2}{3}H'\Delta\lambda}\mathbf{P} \right\rbrack\mathbf{\eta} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda}\mathbf{C}^{- 1}\mathbf{\eta}^{tr}
+
+\]</div><span class="equation-number">(15.90)</span></div>
+<p>다시 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\eta} = \mathbf{A}(\Delta\lambda)\mathbf{\eta}^{tr} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda}\mathbf{\Xi}(\Delta\lambda)\mathbf{C}^{- 1}\mathbf{\eta}^{tr}
+
+\]</div><span class="equation-number">(15.91)</span></div>
+<p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A}(\Delta\lambda) = \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\left\lbrack \mathbf{C}^{- 1} + \frac{\Delta\lambda}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{P} \right\rbrack^{- 1}\mathbf{C}^{- 1}&#92;)</span></td>
+<td class="equation-number">(15.92)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi}(\Delta\lambda) = \left\lbrack \mathbf{C}^{- 1} + \frac{\Delta\lambda}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{P} \right\rbrack^{- 1}&#92;)</span></td>
+<td class="equation-number">(15.93)</td>
+</tr>
+</table>
+</div><p>위에서, <span class="math notranslate nohighlight">\(\Xi\)</span>를 modified algorithmic elastic modulus 라고 한다. 식 (15.91)에서 <span class="math notranslate nohighlight">\(\eta\)</span>는 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>에만 의존하는 값이다. 따라서 항복함수는 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>에만 의존하는 함수로 표현가능하므로 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>을 변수로하는 <span class="math notranslate nohighlight">\(F = 0\)</span>을 만족하도록 Newton 법을 적용할 수 있다. 편의를 위해 다음과 같은 변수를 정의하기로 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\xi}: = \mathbf{\eta}^{T}\mathbf{P\eta}
+
+\]</div><span class="equation-number">(15.94)</span></div>
+<p>식 (15.91)을 도입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\xi = (\mathbf{\eta}^{tr})^{T}\mathbf{A}(\Delta\lambda)^{T}\mathbf{PA}(\Delta\lambda)\mathbf{\eta}^{tr}
+
+\]</div><span class="equation-number">(15.95)</span></div>
+<p>이제 항복함수와 내부변수에 대한 방정식은 다음과 같이 표기된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F(\mathbf{\sigma},\kappa,\widetilde{\mathbf{\beta}}) = \frac{1}{2}\mathbf{\xi} - \frac{1}{3}S^{2}(\kappa)&#92;)</span></td>
+<td class="equation-number">(15.96)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}\mathbf{\xi}}&#92;)</span></td>
+<td class="equation-number">(15.97)</td>
+</tr>
+</table>
+</div><p>Newton법을 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+Jd(\Delta\lambda) = - F\text{     with }\Delta\lambda = \Delta\lambda + d(\Delta\lambda)
+
+\]</div><span class="equation-number">(15.98)</span></div>
+<p>위에서 자코비언 <span class="math notranslate nohighlight">\(J\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J = \frac{dF}{d(\Delta\lambda)} = \frac{1}{2}\frac{d\xi}{d(\Delta\lambda)} - \frac{2}{3}S(\kappa)S'(\kappa)\frac{d\kappa}{d(\Delta\lambda)}
+
+\]</div><span class="equation-number">(15.99)</span></div>
+<p>우변의 두 번재 항에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{d\kappa}{d(\Delta\lambda)} = \sqrt{\frac{2}{3}}(\sqrt{\mathbf{\xi}} + \frac{\Delta\lambda}{2\sqrt{\mathbf{\xi}}}\frac{d\xi}{d(\Delta\lambda)})
+
+\]</div><span class="equation-number">(15.100)</span></div>
+<p>따라서 자코비언은 다음과 같이 정리된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J = \frac{dF}{d(\Delta\lambda)} = \frac{1}{2}\frac{d\xi}{d(\Delta\lambda)} - \frac{2}{3}\sqrt{\frac{2}{3}}S(\kappa)S'(\kappa)(\sqrt{\mathbf{\xi}} + \frac{\Delta\lambda}{2\sqrt{\mathbf{\xi}}}\frac{d\xi}{d(\Delta\lambda)})
+
+\]</div><span class="equation-number">(15.101)</span></div>
+<p>식 (15.101)에서 <span class="math notranslate nohighlight">\(\mathbf{\xi}\)</span>의 미분항은 계산하기 위해서는 행렬 <span class="math notranslate nohighlight">\(A(\Delta\lambda)\)</span> 의 미분이 필요하다. 행렬의 미분은 탄성계수행렬 <span class="math notranslate nohighlight">\(\mathbf{C}\)</span>와 <span class="math notranslate nohighlight">\(P\)</span>가 동일한 고유기저(eigenbasis)를 가지는 성질을 이용해 대응하는 대각행렬을 구함으로써 계산가능하다. 행렬 <span class="math notranslate nohighlight">\(\mathbf{C}\)</span>와 <span class="math notranslate nohighlight">\(P\)</span>는 다음과 같이 고유분해가 가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{P} = \mathbf{Q}^{T}\mathbf{P}^{*}\mathbf{Q}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C} = \mathbf{Q}^{T}\mathbf{C}^{*}\mathbf{Q}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{- 1} = \mathbf{Q}^{T}(\mathbf{C}^{*})^{- 1}\mathbf{Q}&#92;)</span></td>
+<td class="equation-number">(15.102)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(Q\)</span>는 공통으로 적용되는 직교성을 갖는 고유행렬이고, 위첨자 *은 고유치로 구성된 대각행렬임을 의미한다.</p>
+<p>-평면응력조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{Q} = \begin{bmatrix} \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\  - \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{P}^{*} = \begin{bmatrix} \frac{1}{3} &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{*} = \begin{bmatrix} \frac{E}{1 - \nu} &amp; 0 &amp; 0 \\ 0 &amp; 2G &amp; 0 \\ 0 &amp; 0 &amp; G \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;((\mathbf{C}^{*})^{- 1} = \begin{bmatrix} \frac{1 - \nu}{E} &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{2G} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{G} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.103a)</td>
+</tr>
+</table>
+</div><ul class="simple">
+<li><p>쉘조건</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(\mathbf{Q} = \begin{bmatrix} \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{P}^{*} = \begin{bmatrix} \frac{1}{3} &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 \end{bmatrix}\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{*} = \begin{bmatrix} \frac{E}{1 - \nu} &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 2G &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; G &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;((\mathbf{C}^{*})^{- 1} = \begin{bmatrix} \frac{1 - \nu}{E} &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{2G} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{G} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{G} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{G} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.103b)</td>
+</tr>
+</table>
+</div><p>행렬 <span class="math notranslate nohighlight">\(\Xi\)</span>, <span class="math notranslate nohighlight">\(A\)</span> 역시 대각화가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A}(\Delta\lambda) = \mathbf{Q}^{T}\mathbf{A}^{*}(\Delta\lambda)\mathbf{Q}&#92;)</span></td>
+<td class="equation-number">(15.104)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi}(\Delta\lambda) = \mathbf{Q}^{T}\mathbf{\Xi}^{*}(\Delta\lambda)\mathbf{Q}&#92;)</span></td>
+<td class="equation-number">(15.105)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi}^{*}(\Delta\lambda) = \left\lbrack (\mathbf{C}^{*})^{- 1} + \frac{\Delta\lambda}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{P}^{*} \right\rbrack^{- 1}&#92;)</span></td>
+<td class="equation-number">(15.106a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A}^{*}(\Delta\lambda) = \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{\Xi}^{*}(\Delta\lambda)(\mathbf{C}^{*})^{- 1}&#92;)</span></td>
+<td class="equation-number">(15.106b)</td>
+</tr>
+</table>
+</div><p>위에서 대각화된 행렬 <span class="math notranslate nohighlight">\(\Xi*\)</span> <span class="math notranslate nohighlight">\(A*\)</span>은 다음과 같다.</p>
+<p>평면응력조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi}^{*}(\Delta\lambda) = \text{DIAG}\begin{bmatrix} \Xi_{1} &amp; \Xi_{2} &amp; \Xi_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.107a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A}^{*}(\Delta\lambda) = \text{DIAG}\begin{bmatrix} A_{1} &amp; A_{2} &amp; A_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.107b)</td>
+</tr>
+</table>
+</div><p>-쉘 조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi}^{*}(\Delta\lambda) = \text{DIAG}\begin{bmatrix} \Xi_{1} &amp; \Xi_{2} &amp; \Xi_{3} &amp; \Xi_{4} &amp; \Xi_{5} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.107c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A}^{*}(\Delta\lambda) = \text{DIAG}\begin{bmatrix} A_{1} &amp; A_{2} &amp; A_{3} &amp; A_{4} &amp; A_{5} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.107d)</td>
+</tr>
+</table>
+</div><p>위에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Xi_{1} = \frac{\frac{E}{1 - v}(1 + \frac{2}{3}H&#x27;\Delta\lambda)}{1 + \frac{2}{3}H&#x27;\Delta\lambda + \frac{E}{3(1 - v)}\Delta\lambda}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Xi_{2} = \frac{2G(1 + \frac{2}{3}H&#x27;\Delta\lambda)}{1 + \frac{2}{3}H&#x27;\Delta\lambda + 2G\Delta\lambda}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Xi_{3} = \Xi_{4} = \Xi_{5} = \frac{G(1 + \frac{2}{3}H&#x27;\Delta\lambda)}{1 + \frac{2}{3}H&#x27;\Delta\lambda + 2G\Delta\lambda}&#92;)</span></td>
+<td class="equation-number">(15.107e)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(A_{1} = \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda + \frac{E}{3(1 - v)}\Delta\lambda}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(A_{2} = A_{3} = A_{4} = A_{5} = \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda + 2G\Delta\lambda}&#92;)</span></td>
+<td class="equation-number">(15.107f)</td>
+</tr>
+</table>
+</div><p>대각화된 행렬을 도입하여 <span class="math notranslate nohighlight">\(\mathbf{\xi}\)</span>를 다시쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\xi = (\mathbf{Q}\mathbf{\eta}^{tr})^{T}(\mathbf{A}^{*})^{2}\mathbf{P}^{*}\mathbf{Q}\mathbf{\eta}^{tr}
+
+\]</div><span class="equation-number">(15.108)</span></div>
+<p>정리하면 다음과 같다.</p>
+<p>평면응력조건</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\xi = \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{6\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{2}} + \frac{\frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{2}}
+
+\]</div><span class="equation-number">(15.109)</span></div>
+<p>-쉘 조건</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\xi = \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{6\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{2}} + \frac{\frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2} + 2(\eta_{23}^{tr})^{2} + 2(\eta_{31}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{2}}
+
+\]</div><span class="equation-number">(15.110)</span></div>
+<p>따라서 다음과 같이 <span class="math notranslate nohighlight">\(\mathbf{\xi}\)</span>의 미분을 계산할 수 있다.</p>
+<p>평면응력조건</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{d\xi}{d\Delta\lambda} = - \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{3\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + \frac{E}{3(1 - v)}) - \frac{(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 4(\eta_{12}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + 2G)
+
+\]</div><span class="equation-number">(15.111)</span></div>
+<p>-쉘 조건</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{d\xi}{d\Delta\lambda} = - \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{3\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + \frac{E}{3(1 - v)}) - \frac{(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 4(\eta_{12}^{tr})^{2} + 4(\eta_{23}^{tr})^{2} + 4(\eta_{31}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + 2G)
+
+\]</div><span class="equation-number">(15.112)</span></div>
+<p>Newton 법이 끝난 후 <span class="math notranslate nohighlight">\(\eta\)</span>를 식 (15.91)으로 갱신하거나 뒤에 나오는 탄소성계수의 계산을 위해서는 <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(\Xi\)</span>의 계산이 필요하다. 이때 다음을 적용한다. 에서 계산된다. 이때 다음 식을 적용하면 된다.</p>
+<p>평면응력조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi} = \mathbf{Q}^{T}\mathbf{\Xi}*\mathbf{Q} = \begin{bmatrix} \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; 0 \\ \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; 0 \\ 0 &amp; 0 &amp; \Xi_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.113a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A} = \mathbf{Q}^{T}\mathbf{A}*\mathbf{Q} = \begin{bmatrix} \frac{1}{2}(A_{1} + A_{2}) &amp; \frac{1}{2}(A_{1} - A_{2}) &amp; 0 \\ \frac{1}{2}(A_{1} - A_{2}) &amp; \frac{1}{2}(A_{1} + A_{2}) &amp; 0 \\ 0 &amp; 0 &amp; A_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.113b)</td>
+</tr>
+</table>
+</div><p>-쉘 조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi} = \mathbf{Q}^{T}\mathbf{\Xi}*\mathbf{Q} = \begin{bmatrix} \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \Xi_{3} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \Xi_{4} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \Xi_{5} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.114a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A} = \mathbf{Q}^{T}\mathbf{A}*\mathbf{Q} = \begin{bmatrix} \frac{1}{2}(A_{1} + A_{2}) &amp; \frac{1}{2}(A_{1} - A_{2}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{1}{2}(A_{1} - A_{2}) &amp; \frac{1}{2}(A_{1} + A_{2}) &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; A_{3} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; A_{4} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; A_{5} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.114b)</td>
+</tr>
+</table>
+</div><p>일관탄소성계수는 지배방정식에서 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>을 변수로 미지수로 취급하여 미분을 통해 유도된다. 혼돈을 피하기 위해 유도에 사용되는 방정식을 다시 쓰면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}_{0}^{p}) - \Delta\lambda\mathbf{CP\eta} = \mathbf{\sigma}^{tr} - \Delta\lambda\mathbf{CP\eta}&#92;)</span></td>
+<td class="equation-number">(15.115a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + \frac{2}{3}H&#x27;\Delta\lambda\mathbf{\eta}&#92;)</span></td>
+<td class="equation-number">(15.115b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}\mathbf{\xi}}&#92;)</span></td>
+<td class="equation-number">(15.115c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F(\mathbf{\sigma},\kappa,\widetilde{\mathbf{\beta}}) = \frac{1}{2}\mathbf{\xi} - \frac{1}{3}S^{2}(\kappa)&#92;)</span></td>
+<td class="equation-number">(15.115d)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\eta} = \mathbf{\sigma} - \widetilde{\mathbf{\beta}} = \mathbf{A}(\Delta\lambda)\mathbf{\eta}^{tr} = \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{\Xi}(\Delta\lambda)\mathbf{C}^{- 1}\mathbf{\eta}^{tr}&#92;)</span></td>
+<td class="equation-number">(15.116a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\xi = \mathbf{\eta}^{T}\mathbf{P\eta} = (\mathbf{\eta}^{tr})^{T}\mathbf{A}(\Delta\lambda)^{T}\mathbf{PA}(\Delta\lambda)\mathbf{\eta}^{tr}&#92;)</span></td>
+<td class="equation-number">(15.116b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Xi}(\Delta\lambda) = \left\lbrack \mathbf{C}^{- 1} + \frac{\Delta\lambda}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{P} \right\rbrack^{- 1}&#92;)</span></td>
+<td class="equation-number">(15.116c)</td>
+</tr>
+</table>
+</div><p>식 (15.115a)와 (15.115b)를 미분하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma} = \mathbf{C}d\mathbf{\varepsilon} - \mathbf{CP\eta}d(\Delta\lambda) - \Delta\lambda\mathbf{CP}d\mathbf{\eta}&#92;)</span></td>
+<td class="equation-number">(15.117)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\widetilde{\mathbf{\beta}} = \frac{2}{3}H&#x27;\mathbf{\eta}d\Delta\lambda + \frac{2}{3}H&#x27;\Delta\lambda(d\mathbf{\sigma} - d\widetilde{\mathbf{\beta}})&#92;)</span></td>
+<td class="equation-number">(15.118)</td>
+</tr>
+</table>
+</div><p>식 (15.118)는 다음과 같이 정리할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\widetilde{\mathbf{\beta}} = \frac{\frac{2}{3}H'}{1 + \frac{2}{3}H'\Delta\lambda}(\mathbf{\eta}d\Delta\lambda + \Delta\lambda d\mathbf{\sigma})
+
+\]</div><span class="equation-number">(15.119)</span></div>
+<p>따라서 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\eta} = d\mathbf{\sigma} - d\widetilde{\mathbf{\beta}} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda}(d\mathbf{\sigma} - \frac{2}{3}H'\mathbf{\eta}d\Delta\lambda)
+
+\]</div><span class="equation-number">(15.120)</span></div>
+<p>식 (15.120)을 식 (15.117)에 대입하면 다음과 같은 식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{\Xi}\left\lbrack d\mathbf{\varepsilon} - \frac{\mathbf{P\eta}}{1 + \frac{2}{3}H'\Delta\lambda}d\Delta\lambda \right\rbrack
+
+\]</div><span class="equation-number">(15.121)</span></div>
+<p><span class="math notranslate nohighlight">\(d(\Delta\lambda)\)</span>는 항복함수의 미분 <span class="math notranslate nohighlight">\(dF = 0\)</span> 으로부터 계산 가능하다. 먼저 식 (15.115c)의 미분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\kappa = \sqrt{\frac{2}{3}}(\sqrt{\mathbf{\xi}}d\Delta\lambda + \frac{\Delta\lambda}{2\sqrt{\mathbf{\xi}}}d\xi) = \sqrt{\frac{2}{3}}(\sqrt{\frac{2}{3}}Sd\Delta\lambda + \frac{\Delta\lambda}{2\sqrt{\frac{2}{3}}S}d\xi) = \frac{2S}{3}d\Delta\lambda + \frac{\Delta\lambda}{2S}d\xi
+
+\]</div><span class="equation-number">(15.122)</span></div>
+<p><span class="math notranslate nohighlight">\(dF = 0\)</span> 을 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = \frac{1}{2}d\xi - \frac{2}{3}SS'd\kappa = 0
+
+\]</div><span class="equation-number">(15.123)</span></div>
+<p>식 (15.122)를 식 (15.123)에 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(1 - \frac{2}{3}S'\Delta\lambda)d\xi - \frac{4}{3}S'\xi d\Delta\lambda = 0
+
+\]</div><span class="equation-number">(15.124)</span></div>
+<p>식 (15.115d)에 미분을 구하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\xi = d\mathbf{\eta}^{T}\mathbf{P\eta} + \mathbf{\eta P}d\mathbf{\eta} = 2\mathbf{\eta}^{T}\mathbf{P}d\mathbf{\eta}
+
+\]</div><span class="equation-number">(15.125)</span></div>
+<p>식 (15.91)로부터 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\eta} = - \frac{\frac{2}{3}H&#x27;d(\Delta\lambda)}{(1 + \frac{2}{3}H&#x27;\Delta\lambda)^{2}}\mathbf{\Xi}(\Delta\lambda)\mathbf{C}^{- 1}\mathbf{\eta}^{tr} + \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}d\mathbf{\Xi}(\Delta\lambda)\mathbf{C}^{- 1}\mathbf{\eta}^{tr} + \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{\Xi}(\Delta\lambda)d\mathbf{\varepsilon}&#92;)</span><span class="math notranslate nohighlight">&#92;(= - \frac{\frac{2}{3}H&#x27;\mathbf{\eta}}{1 + \frac{2}{3}H&#x27;\Delta\lambda}d(\Delta\lambda) + \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}d\mathbf{\Xi}\mathbf{C}^{- 1}\mathbf{\eta}^{tr} + \frac{1}{1 + \frac{2}{3}H&#x27;\Delta\lambda}\mathbf{\Xi}d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(15.126)</td>
+</tr>
+</table>
+</div><p>임의의 행렬 역행렬이 존재하는 행렬 <span class="math notranslate nohighlight">\(M\)</span>은 다음을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\mathbf{M}^{- 1}) = - \mathbf{M}^{- 1}d\mathbf{M}\mathbf{M}^{- 1}
+
+\]</div><span class="equation-number">(15.127)</span></div>
+<p>따라서 다음을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\Xi} = - \frac{1}{(1 + \frac{2}{3}H'\Delta\lambda)^{2}}\mathbf{\Xi P\Xi}d(\Delta\lambda)
+
+\]</div><span class="equation-number">(15.128)</span></div>
+<p>식 (15.128)를 식 (15.126)에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\eta} = - \frac{\frac{2}{3}H'\mathbf{\eta}}{1 + \frac{2}{3}H'\Delta\lambda}d(\Delta\lambda) - \frac{1}{(1 + \frac{2}{3}H'\Delta\lambda)^{2}}\mathbf{\Xi P\eta}d(\Delta\lambda) + \frac{1}{1 + \frac{2}{3}H'\Delta\lambda}\mathbf{\Xi}d\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(15.129)</span></div>
+<p>식 (15.129)을 (15.125)에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\xi = 2\left\lbrack - \frac{\frac{2}{3}H'\mathbf{\xi}}{1 + \frac{2}{3}H'\Delta\lambda}d(\Delta\lambda) - \frac{1}{(1 + \frac{2}{3}H'\Delta\lambda)^{2}}\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}d(\Delta\lambda) + \frac{1}{1 + \frac{2}{3}H'\Delta\lambda}\mathbf{\eta}^{T}\mathbf{P\Xi}d\mathbf{\varepsilon} \right\rbrack
+
+\]</div><span class="equation-number">(15.130)</span></div>
+<p>식 (15.130)을 식 (15.124)에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(1 - \frac{2}{3}S'\Delta\lambda)\left\lbrack - \frac{\frac{2}{3}H'\mathbf{\xi}}{1 + \frac{2}{3}H'\Delta\lambda}d(\Delta\lambda) - \frac{1}{(1 + \frac{2}{3}H'\Delta\lambda)^{2}}\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}d(\Delta\lambda) + \frac{1}{1 + \frac{2}{3}H'\Delta\lambda}\mathbf{\eta}^{T}\mathbf{P\Xi}d\mathbf{\varepsilon} \right\rbrack - \frac{2}{3}S'\xi d\Delta\lambda = 0
+
+\]</div><span class="equation-number">(15.131)</span></div>
+<p>정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda) = \frac{a}{1 + c}\frac{\mathbf{\eta}^{T}\mathbf{P\Xi}d\mathbf{\varepsilon}}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}}
+
+\]</div><span class="equation-number">(15.132)</span></div>
+<p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(a = 1 + \frac{2}{3}H&#x27;\Delta\lambda&#92;)</span>, <span class="math notranslate nohighlight">&#92;(b = 1 - \frac{2}{3}S&#x27;\Delta\lambda&#92;)</span>,</td>
+<td class="equation-number">(15.133)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(c = \frac{2}{3}\frac{a}{b}\frac{\xi(S&#x27;a + H&#x27;b)}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}}&#92;)</span></td>
+<td class="equation-number">(15.134)</td>
+</tr>
+</table>
+</div><p>따라서 식 (15.121)에 대입하면 다음과 같이 탄소성계수를 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \left\lbrack \mathbf{\Xi} - \frac{1}{1 + c}\frac{(\mathbf{\Xi P\eta}) \otimes (\mathbf{\Xi P\eta})}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}} \right\rbrack d\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(15.135)</span></div>
+<div class="tm-algorithm">
+<p>Parameter : <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{tol} = 1E - 8&#92;)</span></p>
+<ol>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{\sigma}^{tr} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}_{0}^{p}) \\ &amp;\mathbf{\eta}^{tr} = \mathbf{\sigma}^{tr} - {\widetilde{\mathbf{\beta}}}_{0} \\ &amp;F^{tr} = \frac{1}{2}\mathbf{\xi}^{tr} - \frac{1}{3}S^{2}(\kappa_{0}) \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\mathbf{C} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 \\ \nu &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix} \\ &amp;\mathbf{\xi}^{tr} = \frac{1}{6}(\eta_{11}^{tr} + \eta_{22}^{tr})^{2} + \frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{with notation of}\quad \begin{aligned}[t] &amp;\mathbf{\varepsilon} = \begin{bmatrix} \mathit{\varepsilon}_{11} &amp; \mathit{\varepsilon}_{22} &amp; 2\mathit{\varepsilon}_{12} \end{bmatrix}^{T},\quad \mathbf{\varepsilon}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} \end{bmatrix}^{T} \\ &amp;\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{22} &amp; \mathit{\sigma}_{12} \end{bmatrix}^{T},\quad \widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{22} &amp; {\widetilde{\beta}}_{12} \end{bmatrix}^{T},\quad \mathbf{\eta} = \mathbf{\sigma} - \widetilde{\mathbf{\beta}} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} \end{bmatrix}^{T} \end{aligned}&#92;]</div></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F^{tr} &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, set <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span> then return</li>
+<li>Newton Method<div>3.1 Compute F, J</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}\mathbf{\xi}} \\ &amp;F = \frac{1}{2}\mathbf{\xi} - \frac{1}{3}S^{2}(\kappa) \\ &amp;J = \frac{dF}{d(\Delta\lambda)} = \frac{1}{2}\frac{d\xi}{d(\Delta\lambda)} - \frac{2}{3}\sqrt{\frac{2}{3}}S(\kappa)S'(\kappa)(\sqrt{\mathbf{\xi}} + \frac{\Delta\lambda}{2\sqrt{\mathbf{\xi}}}\frac{d\xi}{d(\Delta\lambda)}) \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\xi = \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{6\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{2}} + \frac{\frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{2}} \\ &amp;\frac{d\xi}{d\Delta\lambda} = - \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{3\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + \frac{E}{3(1 - v)}) - \frac{(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 4(\eta_{12}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + 2G) \end{aligned}&#92;]</div><div>3.2 If <span class="math notranslate nohighlight">&#92;(||F|| &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, break</div><div>3.3 Compute <span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span></div><div>3.4 Update</div><div class="math notranslate nohighlight">&#92;[\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;]</div></li>
+<li>Update<div>4.1 Compute <span class="math notranslate nohighlight">&#92;(A&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Xi&#92;)</span></div><div class="math notranslate nohighlight">&#92;[\mathbf{\Xi} = \begin{bmatrix} \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; 0 \\ \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; 0 \\ 0 &amp; 0 &amp; \Xi_{3} \end{bmatrix},\quad \mathbf{A} = \begin{bmatrix} \frac{1}{2}(A_{1} + A_{2}) &amp; \frac{1}{2}(A_{1} - A_{2}) &amp; 0 \\ \frac{1}{2}(A_{1} - A_{2}) &amp; \frac{1}{2}(A_{1} + A_{2}) &amp; 0 \\ 0 &amp; 0 &amp; A_{3} \end{bmatrix}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\Xi_{1} = \frac{\frac{E}{1 - v}(1 + \frac{2}{3}H'\Delta\lambda)}{1 + \frac{2}{3}H'\Delta\lambda + \frac{E}{3(1 - v)}\Delta\lambda},\quad \Xi_{2} = \frac{2G(1 + \frac{2}{3}H'\Delta\lambda)}{1 + \frac{2}{3}H'\Delta\lambda + 2G\Delta\lambda},\quad \Xi_{3} = \frac{G(1 + \frac{2}{3}H'\Delta\lambda)}{1 + \frac{2}{3}H'\Delta\lambda + 2G\Delta\lambda} \\ &amp;A_{1} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda + \frac{E}{3(1 - v)}\Delta\lambda},\quad A_{2} = A_{3} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda + 2G\Delta\lambda} \end{aligned}&#92;]</div><div>4.2 Update</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{\eta} = \mathbf{A}\mathbf{\eta}^{tr},\quad \widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + \frac{2}{3}H'\Delta\lambda\mathbf{\eta} \\ &amp;\mathbf{\sigma} = \mathbf{\eta} + \widetilde{\mathbf{\beta}},\quad \mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \Delta\lambda\mathbf{P\eta} \\ &amp;\mathbf{C}^{ep} = \mathbf{\Xi} - \frac{1}{1 + c}\frac{(\mathbf{\Xi P\eta}) \otimes (\mathbf{\Xi P\eta})}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\mathbf{P} = \begin{bmatrix} \frac{2}{3} &amp; - \frac{1}{3} &amp; 0 \\ - \frac{1}{3} &amp; \frac{2}{3} &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix},\quad c = \frac{2}{3}\frac{a}{b}\frac{\xi(S'a + H'b)}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}} \\ &amp;a = 1 + \frac{2}{3}H'\Delta\lambda,\quad b = 1 - \frac{2}{3}S'\Delta\lambda \end{aligned}&#92;]</div><div>4.3 Out-of-plane component</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathit{\varepsilon}_{33}^{p} = - (\mathit{\varepsilon}_{11}^{p} + \mathit{\varepsilon}_{22}^{p}) \\ &amp;\mathit{\varepsilon}_{33} = - \frac{v}{E}(\mathit{\sigma}_{11} + \mathit{\sigma}_{22}) + \mathit{\varepsilon}_{33}^{p} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.9</strong> Plane-stress return mapping with linear kinematic hardening</p>
+<div class="tm-algorithm">
+<p>Parameter : <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{tol} = 1E - 8&#92;)</span></p>
+<ol>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{\sigma}^{tr} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}_{0}^{p}) \\ &amp;\mathbf{\eta}^{tr} = \mathbf{\sigma}^{tr} - {\widetilde{\mathbf{\beta}}}_{0} \\ &amp;F^{tr} = \frac{1}{2}\mathbf{\xi}^{tr} - \frac{1}{3}S^{2}(\kappa_{0}) \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\mathbf{C} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 &amp; 0 &amp; 0 \\ \nu &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix} \\ &amp;\mathbf{\xi}^{tr} = \frac{1}{6}(\eta_{11}^{tr} + \eta_{22}^{tr})^{2} + \frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2} + 2(\eta_{23}^{tr})^{2} + 2(\eta_{31}^{tr})^{2} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{with notation of}\quad \begin{aligned}[t] &amp;\mathbf{\varepsilon} = \begin{bmatrix} \mathit{\varepsilon}_{11} &amp; \mathit{\varepsilon}_{22} &amp; 2\mathit{\varepsilon}_{12} &amp; 2\mathit{\varepsilon}_{23} &amp; 2\mathit{\varepsilon}_{31} \end{bmatrix}^{T},\quad \mathbf{\varepsilon}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} &amp; 2\mathit{\varepsilon}_{23}^{p} &amp; 2\mathit{\varepsilon}_{31}^{p} \end{bmatrix}^{T} \\ &amp;\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{22} &amp; \mathit{\sigma}_{12} &amp; \mathit{\sigma}_{23} &amp; \mathit{\sigma}_{31} \end{bmatrix}^{T},\quad \widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{22} &amp; {\widetilde{\beta}}_{12} &amp; {\widetilde{\beta}}_{23} &amp; {\widetilde{\beta}}_{31} \end{bmatrix}^{T} \\ &amp;\mathbf{\eta} = \mathbf{\sigma} - \widetilde{\mathbf{\beta}} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} &amp; \eta_{23} &amp; \eta_{31} \end{bmatrix}^{T} \end{aligned}&#92;]</div></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F^{tr} &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, set <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span> then return</li>
+<li>Newton Method<div>3.1 Compute F, J</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}\mathbf{\xi}} \\ &amp;F = \frac{1}{2}\mathbf{\xi} - \frac{1}{3}S^{2}(\kappa) \\ &amp;J = \frac{dF}{d(\Delta\lambda)} = \frac{1}{2}\frac{d\xi}{d(\Delta\lambda)} - \frac{2}{3}\sqrt{\frac{2}{3}}S(\kappa)S'(\kappa)(\sqrt{\mathbf{\xi}} + \frac{\Delta\lambda}{2\sqrt{\mathbf{\xi}}}\frac{d\xi}{d(\Delta\lambda)}) \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\xi = \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{6\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{2}} + \frac{\frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2} + 2(\eta_{23}^{tr})^{2} + 2(\eta_{31}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{2}} \\ &amp;\frac{d\xi}{d\Delta\lambda} = - \frac{(\eta_{11}^{tr} + \eta_{22}^{tr})^{2}}{3\left\lbrack 1 + (\frac{2}{3}H' + \frac{E}{3(1 - v)})\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + \frac{E}{3(1 - v)}) - \frac{(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 4(\eta_{12}^{tr})^{2} + 4(\eta_{23}^{tr})^{2} + 4(\eta_{31}^{tr})^{2}}{\left\lbrack 1 + (\frac{2}{3}H' + 2G)\Delta\lambda \right\rbrack^{3}}(\frac{2}{3}H' + 2G) \end{aligned}&#92;]</div><div>3.2 If <span class="math notranslate nohighlight">&#92;(||F|| &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, break</div><div>3.3 Compute <span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span></div><div>3.4 Update</div><div class="math notranslate nohighlight">&#92;[\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;]</div></li>
+<li>Update<div>4.1 Compute <span class="math notranslate nohighlight">&#92;(A&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Xi&#92;)</span></div><div class="math notranslate nohighlight">&#92;[\mathbf{\Xi} = \begin{bmatrix} \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{1}{2}(\Xi_{1} - \Xi_{2}) &amp; \frac{1}{2}(\Xi_{1} + \Xi_{2}) &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \Xi_{3} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \Xi_{4} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \Xi_{5} \end{bmatrix},\quad \mathbf{A} = \begin{bmatrix} \frac{1}{2}(A_{1} + A_{2}) &amp; \frac{1}{2}(A_{1} - A_{2}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{1}{2}(A_{1} - A_{2}) &amp; \frac{1}{2}(A_{1} + A_{2}) &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; A_{3} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; A_{4} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; A_{5} \end{bmatrix}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\Xi_{1} = \frac{\frac{E}{1 - v}(1 + \frac{2}{3}H'\Delta\lambda)}{1 + \frac{2}{3}H'\Delta\lambda + \frac{E}{3(1 - v)}\Delta\lambda},\quad \Xi_{2} = \frac{2G(1 + \frac{2}{3}H'\Delta\lambda)}{1 + \frac{2}{3}H'\Delta\lambda + 2G\Delta\lambda},\quad \Xi_{3} = \Xi_{4} = \Xi_{5} = \frac{G(1 + \frac{2}{3}H'\Delta\lambda)}{1 + \frac{2}{3}H'\Delta\lambda + 2G\Delta\lambda} \\ &amp;A_{1} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda + \frac{E}{3(1 - v)}\Delta\lambda},\quad A_{2} = A_{3} = A_{4} = A_{5} = \frac{1}{1 + \frac{2}{3}H'\Delta\lambda + 2G\Delta\lambda} \end{aligned}&#92;]</div><div>4.2 Update</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{\eta} = \mathbf{A}\mathbf{\eta}^{tr},\quad \widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + \frac{2}{3}H'\Delta\lambda\mathbf{\eta} \\ &amp;\mathbf{\sigma} = \mathbf{\eta} + \widetilde{\mathbf{\beta}},\quad \mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \Delta\lambda\mathbf{P\eta} \\ &amp;\mathbf{C}^{ep} = \mathbf{\Xi} - \frac{1}{1 + c}\frac{(\mathbf{\Xi P\eta}) \otimes (\mathbf{\Xi P\eta})}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\mathbf{P} = \begin{bmatrix} \frac{2}{3} &amp; - \frac{1}{3} &amp; 0 &amp; 0 &amp; 0 \\ - \frac{1}{3} &amp; \frac{2}{3} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 \end{bmatrix},\quad c = \frac{2}{3}\frac{a}{b}\frac{\xi(S'a + H'b)}{\mathbf{\eta}^{T}\mathbf{P}\Xi\mathbf{P\eta}} \\ &amp;a = 1 + \frac{2}{3}H'\Delta\lambda,\quad b = 1 - \frac{2}{3}S'\Delta\lambda \end{aligned}&#92;]</div><div>4.3 Out-of-plane component</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathit{\varepsilon}_{33}^{p} = - (\mathit{\varepsilon}_{11}^{p} + \mathit{\varepsilon}_{22}^{p}) \\ &amp;\mathit{\varepsilon}_{33} = - \frac{v}{E}(\mathit{\sigma}_{11} + \mathit{\sigma}_{22}) + \mathit{\varepsilon}_{33}^{p} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.10</strong> Shell-stress return mapping with linear kinematic hardening</p>
+</section>
+<section id="id10">
+<span id="2"></span><h4>(2) 비선형 이동 경화<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>비선형 이동경화를 적용하는 경우 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 만을 변수로하는 Newton법의 유도가 어렵다. CPPM을 적용할 경우 응력, 내부변수(<span class="math notranslate nohighlight">\(\widetilde{\beta}\)</span> , <span class="math notranslate nohighlight">\(\kappa\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>로 구성하는 Newton법을 적용가능하다. 보다 간략화된 버전은 다음을 만족한도록 <span class="math notranslate nohighlight">\(\eta\)</span>, <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 변수로 Newton법을 적용하는 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R}(\mathbf{x}) = \begin{bmatrix} \mathbf{R}_{\mathbf{\eta}} \\ R_{\kappa} \\ R_{F} \end{bmatrix} = \begin{bmatrix} \mathbf{\eta} - \mathbf{\eta}^{tr} + \Delta\lambda\mathbf{CP\eta} + \sqrt{\frac{2}{3}}(H(\kappa) - H(\kappa_{0}))\frac{\mathbf{\eta}}{\sqrt{\mathbf{\eta}^{T}\mathbf{P\eta}}} \\ \kappa - \kappa_{0} - \Delta\lambda\sqrt{\frac{2}{3}\mathbf{\eta}^{T}\mathbf{P\eta}} \\ \frac{1}{2}\mathbf{\eta}^{T}\mathbf{P\eta} - \frac{1}{3}S^{2}(\kappa) \end{bmatrix} = \mathbf{0}&#92;)</span> where <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} \mathbf{\eta} \\ \kappa \\ \Delta\lambda \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.136)</td>
+</tr>
+</table>
+</div><p>간편화된 식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R}(\mathbf{x}) = \begin{bmatrix} \mathbf{R}_{\mathbf{\eta}} \\ R_{\kappa} \\ R_{F} \end{bmatrix} = \begin{bmatrix} \left\lbrack 1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)} \right\rbrack\mathbf{\eta} - \mathbf{\eta}^{tr} + \Delta\lambda\mathbf{CP\eta} \\ \kappa - \kappa_{0} - \frac{2}{3}\Delta\lambda S(\kappa) \\ \frac{1}{2}\mathbf{\eta}^{T}\mathbf{P\eta} - \frac{1}{3}S^{2}(\kappa) \end{bmatrix} = \mathbf{0}&#92;)</span> where <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} \mathbf{\eta} \\ \kappa \\ \Delta\lambda \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(15.137)</td>
+</tr>
+</table>
+</div><p>Newton 법은 다음과 같이 적용가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J}d\mathbf{x} = \  - \mathbf{R}&#92;)</span> with <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \mathbf{x} + d\mathbf{x}&#92;)</span></td>
+<td class="equation-number">(15.138)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(R\)</span>의 자코비언은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \frac{\partial\mathbf{R}}{\partial\mathbf{x}} = \begin{bmatrix} (1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{I} + \Delta\lambda\mathbf{CP} &amp; \frac{H'(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S'(\kappa)}{{S(\kappa)}^{2}}\mathbf{\eta} &amp; \mathbf{CP\eta} \\ 0 &amp; 1 - \frac{2}{3}\Delta\lambda S'(\kappa) &amp; - \frac{2}{3}S(\kappa) \\ \mathbf{\eta}^{T}\mathbf{P} &amp; - \frac{2}{3}S(\kappa)S'(\kappa) &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(15.139)</span></div>
+<p>Newton법이 끝난후 back stress의 갱신은 다음식을 이용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + \sqrt{\frac{2}{3}}(H(\kappa) - H(\kappa_{0}))\frac{\mathbf{\eta}}{\sqrt{\mathbf{\eta}^{T}\mathbf{P\eta}}} = {\widetilde{\mathbf{\beta}}}_{0} + (\frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{\eta}
+
+\]</div><span class="equation-number">(15.140)</span></div>
+<p>일관탄소성계수는 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>를 변수로 취급하여 계산가능하다. 식 (15.137)를 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{R}(\mathbf{x}) = \mathbf{J}\begin{bmatrix} d\mathbf{\eta} \\ d\kappa \\ d\Delta\lambda \end{bmatrix} - \begin{bmatrix} \mathbf{C}d\mathbf{\varepsilon} \\ 0 \\ 0 \end{bmatrix} = 0
+
+\]</div><span class="equation-number">(15.141)</span></div>
+<p>따라서 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} d\mathbf{\eta} \\ d\kappa \\ d\Delta\lambda \end{bmatrix} = \mathbf{J}^{- 1}\begin{bmatrix} \mathbf{C}d\mathbf{\varepsilon} \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} \mathbf{J}_{11}^{- 1} &amp; \mathbf{J}_{12}^{- 1} &amp; \mathbf{J}_{13}^{- 1} \\ \mathbf{J}_{21}^{- 1} &amp; \mathbf{J}_{22}^{- 1} &amp; \mathbf{J}_{23}^{- 1} \\ \mathbf{J}_{31}^{- 1} &amp; \mathbf{J}_{32}^{- 1} &amp; \mathbf{J}_{33}^{- 1} \end{bmatrix}\begin{bmatrix} \mathbf{C}d\mathbf{\varepsilon} \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} \mathbf{J}_{11}^{- 1}\mathbf{C}d\mathbf{\varepsilon} \\ \mathbf{J}_{21}^{- 1}\mathbf{C}d\mathbf{\varepsilon} \\ \mathbf{J}_{31}^{- 1}\mathbf{C}d\mathbf{\varepsilon} \end{bmatrix}
+
+\]</div><span class="equation-number">(15.142)</span></div>
+<p>식 (15.142)로부터 다음 관계식을 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\eta} = \mathbf{J}_{11}^{- 1}\mathbf{C}d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(15.143a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\kappa = \mathbf{J}_{21}^{- 1}\mathbf{C}d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(15.143b)</td>
+</tr>
+</table>
+</div><p>식 (15.140)로부터 다음과 같은 미분식이 유도된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\widetilde{\mathbf{\beta}} = \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)}d\mathbf{\eta} + \frac{H'(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S'(\kappa)}{{S(\kappa)}^{2}}\mathbf{\eta}d\kappa
+
+\]</div><span class="equation-number">(15.144)</span></div>
+<p>따라서 다음과 같이 일관 탄소성계수를 유도할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma} = d\mathbf{\eta} + d\widetilde{\mathbf{\beta}}&#92;)</span><span class="math notranslate nohighlight">&#92;(= (1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})d\mathbf{\eta} + \frac{H&#x27;(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S&#x27;(\kappa)}{{S(\kappa)}^{2}}\mathbf{\eta}d\kappa&#92;)</span><span class="math notranslate nohighlight">&#92;(= \left\lbrack (1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{J}_{11}^{- 1} + \frac{H&#x27;(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S&#x27;(\kappa)}{{S(\kappa)}^{2}}\mathbf{J}_{21}^{- 1} \right\rbrack\mathbf{C}d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(15.145)</td>
+</tr>
+</table>
+</div><p>따라서 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}^{ep} = \left\lbrack (1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{J}_{11}^{- 1} + \frac{H'(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S'(\kappa)}{{S(\kappa)}^{2}}\mathbf{J}_{21}^{- 1} \right\rbrack\mathbf{C}
+
+\]</div><span class="equation-number">(15.146)</span></div>
+<p><strong class="tm-ref">Figure 15.11</strong>은 쉘 응력조건에 대한 알고리즘을 정리한 것이다. 평면응력에 대해서는 전단성분(23, 31 성분)을 소거하면 된다.</p>
+<div class="tm-algorithm">
+<p>Parameter : <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{tol} = 1E - 8&#92;)</span></p>
+<ol>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{\sigma}^{tr} = \mathbf{C}(\mathbf{\varepsilon} - \mathbf{\varepsilon}_{0}^{p}) \\ &amp;\mathbf{\eta}^{tr} = \mathbf{\sigma}^{tr} - {\widetilde{\mathbf{\beta}}}_{0} \\ &amp;F^{tr} = \frac{1}{2}\mathbf{\xi}^{tr} - \frac{1}{3}S^{2}(\kappa_{0}) \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \begin{aligned}[t] &amp;\mathbf{C} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 &amp; 0 &amp; 0 \\ \nu &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix} \\ &amp;\mathbf{\xi}^{tr} = \frac{1}{6}(\eta_{11}^{tr} + \eta_{22}^{tr})^{2} + \frac{1}{2}(\eta_{11}^{tr} - \eta_{22}^{tr})^{2} + 2(\eta_{12}^{tr})^{2} + 2(\eta_{23}^{tr})^{2} + 2(\eta_{31}^{tr})^{2} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{with notation of}\quad \begin{aligned}[t] &amp;\mathbf{\varepsilon} = \begin{bmatrix} \mathit{\varepsilon}_{11} &amp; \mathit{\varepsilon}_{22} &amp; 2\mathit{\varepsilon}_{12} &amp; 2\mathit{\varepsilon}_{23} &amp; 2\mathit{\varepsilon}_{31} \end{bmatrix}^{T},\quad \mathbf{\varepsilon}^{p} = \begin{bmatrix} \mathit{\varepsilon}_{11}^{p} &amp; \mathit{\varepsilon}_{22}^{p} &amp; 2\mathit{\varepsilon}_{12}^{p} &amp; 2\mathit{\varepsilon}_{23}^{p} &amp; 2\mathit{\varepsilon}_{31}^{p} \end{bmatrix}^{T} \\ &amp;\mathbf{\sigma} = \begin{bmatrix} \mathit{\sigma}_{11} &amp; \mathit{\sigma}_{22} &amp; \mathit{\sigma}_{12} &amp; \mathit{\sigma}_{23} &amp; \mathit{\sigma}_{31} \end{bmatrix}^{T},\quad \widetilde{\mathbf{\beta}} = \begin{bmatrix} {\widetilde{\beta}}_{11} &amp; {\widetilde{\beta}}_{22} &amp; {\widetilde{\beta}}_{12} &amp; {\widetilde{\beta}}_{23} &amp; {\widetilde{\beta}}_{31} \end{bmatrix}^{T} \\ &amp;\mathbf{\eta} = \mathbf{\sigma} - \widetilde{\mathbf{\beta}} = \begin{bmatrix} \eta_{11} &amp; \eta_{22} &amp; \eta_{12} &amp; \eta_{23} &amp; \eta_{31} \end{bmatrix}^{T} \end{aligned}&#92;]</div></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F^{tr} &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, set <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span> then return</li>
+<li>Newton Method<div>3.1 Compute F, J</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{R}(\mathbf{x}) = \begin{bmatrix} \mathbf{R}_{\mathbf{\eta}} \\ R_{\kappa} \\ R_{F} \end{bmatrix} = \begin{bmatrix} \left\lbrack 1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)} \right\rbrack\mathbf{\eta} - \mathbf{\eta}^{tr} + \Delta\lambda\mathbf{CP\eta} \\ \kappa - \kappa_{0} - \frac{2}{3}\Delta\lambda S(\kappa) \\ \frac{1}{2}\mathbf{\eta}^{T}\mathbf{P\eta} - \frac{1}{3}S^{2}(\kappa) \end{bmatrix} = \mathbf{0}\quad\text{where}\quad \mathbf{x} = \begin{bmatrix} \mathbf{\eta} \\ \kappa \\ \Delta\lambda \end{bmatrix} \\ &amp;\mathbf{J} = \frac{\partial\mathbf{R}}{\partial\mathbf{x}} = \begin{bmatrix} (1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{I} + \Delta\lambda\mathbf{CP} &amp; \frac{H'(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S'(\kappa)}{{S(\kappa)}^{2}}\mathbf{\eta} &amp; \mathbf{CP\eta} \\ 0 &amp; 1 - \frac{2}{3}\Delta\lambda S'(\kappa) &amp; - \frac{2}{3}S(\kappa) \\ \mathbf{\eta}^{T}\mathbf{P} &amp; - \frac{2}{3}S(\kappa)S'(\kappa) &amp; 0 \end{bmatrix} \end{aligned}&#92;]</div><div>3.2 If <span class="math notranslate nohighlight">&#92;(||F|| &lt; \mathbf{\varepsilon}_{tol}\mathbf{\sigma}_{Y0}&#92;)</span>, break</div><div>3.3 Compute <span class="math notranslate nohighlight">&#92;(\mathbf{J}d\mathbf{x} = - \mathbf{R}&#92;)</span></div><div>3.4 Update</div><div class="math notranslate nohighlight">&#92;[\mathbf{x} = \mathbf{x} + d\mathbf{x}&#92;]</div></li>
+<li>Update<div>4.1 Update</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\widetilde{\mathbf{\beta}} = {\widetilde{\mathbf{\beta}}}_{0} + (\frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{\eta} \\ &amp;\mathbf{\sigma} = \mathbf{\eta} + \widetilde{\mathbf{\beta}},\quad \mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \Delta\lambda\mathbf{P\eta} \\ &amp;\mathbf{C}^{ep} = \left\lbrack (1 + \frac{H(\kappa) - H(\kappa_{0})}{S(\kappa)})\mathbf{J}_{11}^{- 1} + \frac{H'(\kappa)S(\kappa) - (H(\kappa) - H(\kappa_{0}))S'(\kappa)}{{S(\kappa)}^{2}}\mathbf{J}_{21}^{- 1} \right\rbrack\mathbf{C} \end{aligned}&#92;]</div><div>4.3 Out-of-plane component</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathit{\varepsilon}_{33}^{p} = - (\mathit{\varepsilon}_{11}^{p} + \mathit{\varepsilon}_{22}^{p}) \\ &amp;\mathit{\varepsilon}_{33} = - \frac{v}{E}(\mathit{\sigma}_{11} + \mathit{\sigma}_{22}) + \mathit{\varepsilon}_{33}^{p} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.11</strong> Shell-stress return mapping with nonlinear kinematic hardening</p>
+</section>
+</section>
+</section>
+<section id="id11">
+<span id="156"></span><h2>15.6 일축응력조건 및 관련 고려 사항<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<span id="1561"></span><h3>15.6.1 개요<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>일축 von Mises 재료 모델을 이용해 철근을 모델링할 수 있다. 만약 철근의 파단을 고려한 해석이 필요할 경우 재료모델을 수정하여야 한다. 이를 고려하는 방법은 (1) 단순히 어떤 극한 변형률 도달하였을 때 파단되도록 하는 방법과 (2) 반복하중(cyclic loading)을 고려하여(즉, 피로하중을 고려하여) 파단되도록 하는 방법이 있다. 본 연구에서는 이론적 근거 없이 쉽게 적용할 수 있는 (1)의 방법을 적용하였으며, 다축 재료 모델역시 동일한 방법을 적용하고 있다. 즉, equivalent total strain이 사용자가 지정한 극한변형률에 한번이라도 도달하게 되면 그 이후 응력 및 강성을 0으로 처리한다.</p>
+<p>일축 응력 조건에서 von Mises 소성 모델은 <strong class="tm-ref">Figure 15.12</strong>과 같이 요약할 수 있다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Elastoplastic strain decomposition<br><span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon} = \mathit{\varepsilon}^{e} + \mathit{\varepsilon}^{p}&#92;)</span></li>
+<li>Elastic stress-strain relationship<br><span class="math notranslate nohighlight">&#92;(\sigma = E(\varepsilon - \mathit{\varepsilon}^{p})&#92;)</span></li>
+<li>Yield condition<br><span class="math notranslate nohighlight">&#92;(f(\sigma,q,\kappa) = |\sigma - q| - S(\kappa) \leq 0; ⥂&#92;)</span></li>
+<li>Flow rule<br><span class="math notranslate nohighlight">&#92;({\dot{\mathit{\varepsilon}}}^{p} = \dot{\lambda}\text{sgn}(\mathit{\sigma} - q)&#92;)</span></li>
+<li>Isotropic hardening and kinematic hardening<br><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \dot{\lambda}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{q} = \dot{\lambda}H^{&#x27;}(\kappa)\text{sgn}(\mathit{\sigma} - q)&#92;)</span></li>
+<li>Loading/unloading condition<br><span class="math notranslate nohighlight">&#92;(\dot{\lambda} \geq 0,F(\sigma,q,\kappa) \leq 0,\dot{\lambda}F(\sigma,q,\kappa) = 0&#92;)</span>,<br><span class="math notranslate nohighlight">&#92;(\dot{\lambda}\dot{F}(\sigma,q,\kappa) = 0(\text{if  }F(\mathit{\sigma},q,\kappa) = 0)&#92;)</span></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.12</strong> Uniaxial rate-independent plasticity</p>
+<p>Remark.</p>
+<p>탄소성 이론으로부터 plastic parameter <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span>와 elastoplastic modulus를 다음과 같이 유도할 수 있다. Consistency 조건으로부터 <span class="math notranslate nohighlight">\(F = 0\)</span>이면, <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\rangle 0\)</span>, <span class="math notranslate nohighlight">\(\overset{˙}{F} = 0\)</span> 이므로 다음과 같이 <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span>를 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{F}(\sigma,q,\kappa) = \frac{\partial f}{\partial\sigma}\dot{\mathit{\sigma}} + \frac{\partial f}{\partial q}\dot{q} + \frac{\partial f}{\partial\kappa}\dot{\kappa}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \text{sign}(\mathit{\sigma} - q)\lbrack\dot{\mathit{\sigma}} - \dot{q}\rbrack - S&#x27;(\kappa)\dot{\kappa}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \text{sign}(\mathit{\sigma} - q)\lbrack E\dot{\mathit{\varepsilon}} - E\dot{\lambda}\text{sign}(\mathit{\sigma} - q) - \dot{\lambda}H^{&#x27;}(\kappa)\text{sign}(\mathit{\sigma} - q)\rbrack - S&#x27;(\kappa)\dot{\lambda}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \text{sign}(\mathit{\sigma} - q)E\dot{\mathit{\varepsilon}} - \dot{\lambda}\lbrack E + H^{&#x27;}(\kappa) + S&#x27;(\kappa)\rbrack = 0&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\lambda} = \frac{\text{sign}(\mathit{\sigma} - q)E\dot{\mathit{\varepsilon}}}{\lbrack E + H^{&#x27;}(\kappa) + S&#x27;(\kappa)\rbrack}&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div><p>Elastoplastic modulus를 유도할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\mathit{\sigma}} = E(\dot{\mathit{\varepsilon}} - {\dot{\mathit{\varepsilon}}}^{p}) = E\dot{\mathit{\varepsilon}} - E\dot{\lambda}\text{sign}(\mathit{\xi})&#92;)</span><span class="math notranslate nohighlight">&#92;(= \frac{E\lbrack H^{&#x27;}(\kappa) + S&#x27;(\kappa)\rbrack}{E + H^{&#x27;}(\kappa) + S&#x27;(\kappa)}\dot{\mathit{\varepsilon}}&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathit{C}^{ep} = \frac{d\sigma}{d\varepsilon} = \frac{E\lbrack H^{&#x27;}(\kappa) + S&#x27;(\kappa)\rbrack}{E + H^{&#x27;}(\kappa) + S&#x27;(\kappa)}&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div></section>
+<section id="id13">
+<span id="1562"></span><h3>15.6.2 수치적분<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>수치적으로 응력을 적분하기 위해 역방향오일러법(backward Euler method)를 적용한다. 주요지배방정식을 나열하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma = E(\varepsilon - \mathit{\varepsilon}^{p})&#92;)</span></td>
+<td class="equation-number">(15.147)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}^{p} = \mathit{\varepsilon}_{0}^{p} + \Delta\lambda\text{sgn}(\mathit{\xi})&#92;)</span></td>
+<td class="equation-number">(15.148)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda&#92;)</span></td>
+<td class="equation-number">(15.149)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q = q_{0} + (H(\kappa) - H(\kappa_{0}))\text{sgn}(\mathit{\xi})&#92;)</span></td>
+<td class="equation-number">(15.150)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma = E(\varepsilon - \mathit{\varepsilon}^{p}) = E\lbrack\varepsilon - \mathit{\varepsilon}_{0}^{p} - \Delta\lambda\text{sgn}(\mathit{\xi})\rbrack&#92;)</span></td>
+<td class="equation-number">(15.151)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F = |\xi| - S(\kappa) \leq 0,\Delta\lambda \geq 0,\Delta\lambda F = 0&#92;)</span></td>
+<td class="equation-number">(15.152)</td>
+</tr>
+</table>
+</div><p>위에서 아래첨자 <span class="math notranslate nohighlight">\(n + 1\)</span>은 생략하였으며, <span class="math notranslate nohighlight">\(n\)</span>은 0으로 대체하였다.</p>
+<p>회귀매핑을 적용하기 위해, 다음과 같이 소성흐름(plastic flow)이 없다고 가정한 시도상태(trial state)를 정의한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathit{\sigma}^{tr} = E(\varepsilon - \mathit{\varepsilon}_{0}^{p})&#92;)</span></td>
+<td class="equation-number">(15.153)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathit{\xi}^{tr} = \mathit{\sigma}^{tr} - q_{0}&#92;)</span></td>
+<td class="equation-number">(15.154)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F^{tr} = |\mathit{\xi}^{tr}| - S(\kappa_{0})&#92;)</span></td>
+<td class="equation-number">(15.155)</td>
+</tr>
+</table>
+</div><p>만약, <span class="math notranslate nohighlight">\(F^{tr} \leqq 0\)</span> 이면, Kuhn-Tucker 조건에 의해 <span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span> 이고, 위에서 정의한 항은 모두 <span class="math notranslate nohighlight">\((*) = (*)^{tr}\)</span>을 만족한다. <span class="math notranslate nohighlight">\(F^{tr}\rangle 0\)</span> 이면, <span class="math notranslate nohighlight">\(\Delta\lambda\rangle 0\)</span> 으로, 소성흐름(plastic flow)가 존재하므로 회귀매핑을 통해 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 구한다.</p>
+<p>응력 및 reduced stress는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma = E(\varepsilon - \mathit{\varepsilon}^{p}) = E(\varepsilon - \mathit{\varepsilon}_{0}^{p} - \Delta\mathit{\varepsilon}^{p}) = \mathit{\sigma}^{tr} - E\Delta\lambda sign(\xi)&#92;)</span></td>
+<td class="equation-number">(15.156)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\xi = \sigma - q = E\lbrack\varepsilon - \mathit{\varepsilon}_{0}^{p} - \Delta\lambda\text{sign}(\mathit{\xi})\rbrack - q_{0} - (H(\kappa) - H(\kappa_{0}))\text{sign}(\mathit{\xi})&#92;)</span><span class="math notranslate nohighlight">&#92;(= \mathit{\xi}_{n + 1}^{tr} - \lbrack E\Delta\lambda + H(\kappa) - H(\kappa_{0})\rbrack\text{sign}(\mathit{\xi})&#92;)</span></td>
+<td class="equation-number">(15.157)</td>
+</tr>
+</table>
+</div><p>식 (15.157)을 다시 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\{|\xi| + E\Delta\lambda + H(\kappa) - H(\kappa_{0})\}\text{sign}(\mathit{\xi}) = |\mathit{\xi}^{tr}|\text{sgn}(\mathit{\xi}^{tr})
+
+\]</div><span class="equation-number">(15.158)</span></div>
+<p>식 (15.158)를 만족하기 위해서는 다음과 같은 두식을 만족해야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(|\xi| + E\Delta\lambda + H(\kappa) - H(\kappa_{0}) = |\mathit{\xi}^{tr}|&#92;)</span></td>
+<td class="equation-number">(15.159)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\text{sgn}(\mathit{\xi}) = \text{sgn}(\mathit{\xi}^{tr})&#92;)</span></td>
+<td class="equation-number">(15.160)</td>
+</tr>
+</table>
+</div><p>따라서 항복함수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F = |\mathit{\xi}^{tr}| - E\Delta\lambda - H(\kappa) + H(\kappa_{0}) - S(\kappa)
+
+\]</div><span class="equation-number">(15.161)</span></div>
+<p><span class="math notranslate nohighlight">\(F = 0\)</span> 을 만족하는 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 Newton 법을 적용해 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span> with <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span></td>
+<td class="equation-number">(15.162)</td>
+</tr>
+</table>
+</div><p>위에서 자코비언은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J = dF/d(\Delta\lambda) = - E - H'(\kappa) - S'(\kappa)
+
+\]</div><span class="equation-number">(15.163)</span></div>
+<p>일관접선탄성계수(algorithmic tangent modulus)는 <span class="math notranslate nohighlight">\(\mathit{\varepsilon}\)</span>을 변수로 취급한 후 위의 미분식들로부터 유도가능하다. 식 (15.156)에 <span class="math notranslate nohighlight">\(sgn(\xi) = sgn(\mathit{\xi}^{tr})\)</span> 을 적용한 후 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\sigma = Ed\varepsilon - Ed(\Delta\lambda){sgn}(\mathit{\xi}^{tr}) - E\Delta\lambda\frac{d{sgn}(\mathit{\xi}^{tr})}{d\varepsilon}d\varepsilon
+
+\]</div><span class="equation-number">(15.164)</span></div>
+<p>식 (15.164)에서 우변의 세 번째 항은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(\text{sgn}(\mathit{\xi}^{tr}))}{\partial\varepsilon} = \frac{\partial}{\partial\varepsilon}\frac{\mathit{\xi}^{tr}}{|\mathit{\xi}^{tr}|} = - \frac{\mathit{\xi}^{tr}}{|\mathit{\xi}^{tr}|^{2}}\frac{\partial|\mathit{\xi}^{tr}|}{\partial\varepsilon} + \frac{1}{|\mathit{\xi}^{tr}|}\frac{\partial\mathit{\xi}^{tr}}{\partial\varepsilon}&#92;)</span><span class="math notranslate nohighlight">&#92;(= - \frac{\mathit{\xi}^{tr}}{|\mathit{\xi}^{tr}|^{2}}\text{sgn}(\mathit{\xi}^{tr})\frac{\partial\mathit{\xi}^{tr}}{\partial\varepsilon} + \frac{1}{|\mathit{\xi}^{tr}|}\frac{\partial\mathit{\xi}^{tr}}{\partial\varepsilon} = 0&#92;)</span></td>
+<td class="equation-number">(15.165)</td>
+</tr>
+</table>
+</div><p>식 (15.164)에서 우변의 두 번째 항은 다음에서 식 (15.161)에서 <span class="math notranslate nohighlight">\(\mathit{\varepsilon}\)</span>을 변수로 미분하면 계산가능하다. <span class="math notranslate nohighlight">\(dF = 0\)</span>이므로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = \frac{\partial F}{\partial\varepsilon}d\varepsilon + \frac{\partial F}{\partial\Delta\lambda}d(\Delta\lambda) = \frac{\partial|\mathit{\xi}^{tr}|}{\partial\varepsilon}d\varepsilon + Jd(\Delta\lambda) = 0
+
+\]</div><span class="equation-number">(15.166)</span></div>
+<p>위식의 우변 첫항은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial|\mathit{\xi}^{tr}|}{\partial\varepsilon} = {sgn}(\mathit{\xi}^{tr})\frac{\partial\mathit{\xi}^{tr}}{\partial\varepsilon} = E{sgn}(\mathit{\xi}^{tr})
+
+\]</div><span class="equation-number">(15.167)</span></div>
+<p>따라서 식 (15.167)를 식 (15.166)에 대입하여 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda) = - \text{sgn}(\mathit{\xi}^{tr})\frac{E}{J}d\varepsilon = \text{sgn}(\mathit{\xi}^{tr})\frac{E}{E + H^{'}(\kappa) + S'(\kappa)}d\varepsilon
+
+\]</div><span class="equation-number">(15.168)</span></div>
+<p>식 (15.165), (15.168)을 식 (15.164)에 대입하면 다음과 같이 일관탄성계수(algorithmic tangent modulus)를 유도할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\sigma = Ed\varepsilon - \text{sgn}(\mathit{\xi}^{tr})\frac{E^{2}}{E + H^{'}(\kappa) + S'(\kappa)}{sgn}(\mathit{\xi}^{tr})d\varepsilon = \frac{E(H^{'}(\kappa) + S'(\kappa))}{E + H^{'}(\kappa) + S'(\kappa)}d\varepsilon = \mathit{C}^{ep}d\varepsilon
+
+\]</div><span class="equation-number">(15.169)</span></div>
+<p>이상의 결과를 이용하여, 1차원 탄소성 문제에 적용가능한 return-mapping algorithm을 정리하면, <strong class="tm-ref">Figure 15.13</strong>과 같다.</p>
+<div class="tm-algorithm">
+<p>Given strain field : <span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}&#92;)</span><br>Internal state variables : <span class="math notranslate nohighlight">&#92;((\mathit{\varepsilon}^{p},\kappa,q)&#92;)</span><br>Parameter : <span class="math notranslate nohighlight">&#92;(\mathit{\varepsilon}_{tol} = 1E - 8&#92;)</span></p>
+<ol>
+<li>Compute elastic trial stress<div class="math notranslate nohighlight">&#92;[\mathit{\sigma}^{tr} = E(\varepsilon - \mathit{\varepsilon}_{0}^{p}),\quad \mathit{\xi}^{tr} = \mathit{\sigma}^{tr} - q_{0},\quad F^{tr} = |\mathit{\xi}^{tr}| - S(\kappa_{0})&#92;]</div></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F^{tr} &lt; \mathit{\varepsilon}_{tol}\mathit{\sigma}_{Y0}&#92;)</span> then, elastic step : set <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span> &amp; EXIT</li>
+<li>Radial return mapping<div>3.1 Set <span class="math notranslate nohighlight">&#92;(\Delta\lambda = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\kappa_{0} = \kappa&#92;)</span></div><div>3.2 Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><div class="math notranslate nohighlight">&#92;[\begin{aligned} F &amp;= |\mathit{\xi}^{tr}| - E\Delta\lambda - H(\kappa) + H(\kappa_{0}) - S(\kappa) \\ J &amp;= dF/d(\Delta\lambda) = - E - H'(\kappa) - S'(\kappa) \end{aligned}&#92;]</div></div><div>3.3 If <span class="math notranslate nohighlight">&#92;(||F|| &lt; \mathit{\varepsilon}_{tol}\mathit{\sigma}_{Y0}&#92;)</span>, break</div><div>3.4 Solve <span class="math notranslate nohighlight">&#92;(d(\Delta\lambda)&#92;)</span> using <span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span></div><div>3.5 <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda&#92;)</span></div></li>
+<li>Update<div class="math notranslate nohighlight">&#92;[\sigma = \mathit{\sigma}^{tr} - E\Delta\lambda\,\text{sgn}(\mathit{\xi}^{tr})&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathit{\varepsilon}^{p} = \mathit{\varepsilon}_{0}^{p} + \Delta\lambda\,\text{sgn}(\mathit{\xi}^{tr}),\quad q = q_{0} + \lbrack H(\kappa) - H(\kappa_{0})\rbrack\,\text{sgn}(\xi^{tr})&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathit{C}^{ep} = \frac{E(H'(\kappa) + S'(\kappa))}{E + H'(\kappa) + S'(\kappa)}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 15.13</strong> Return mapping algorithm for uniaxial rate-independent plasticity</p>
+</section>
+</section>
+<section id="id14">
+<span id="157"></span><h2>15.7 참고 문헌<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>W. F. Chen, D. J. Han (1988), Plasticity for Structural Engineers, Springer.</p></li>
+<li><p>M. Kojic, K. J. Bathe (2004), Inelastic Analysis of Solids and Structures, Springer.</p></li>
+<li><p>J. C. Simo, T. J. R. Hughes (1998), Computational Inelasticity, Springer.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-14.html" class="btn btn-neutral float-left" title="TM-14 소성 일반" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-16.html" class="btn btn-neutral float-right" title="TM-16 Tresca 재료" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

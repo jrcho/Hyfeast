@@ -1,0 +1,549 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-21 일축 강재 모델 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-21.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-22 기타 일축 재료 모델" href="TM-22.html" />
+    <link rel="prev" title="TM-20 일축 콘크리트" href="TM-20.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-21.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-21.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-21 Uniaxial Steel Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">21.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#menegotto-pinto">21.2 Menegotto-Pinto 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mp">21.3 수정 MP 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">21.4 재료 정수</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">21.4.1 철근 모델링</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">21.4.2 프리스트레싱 강재 모델링</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">21.5 프리스트레싱 강재의 릴랙세이션</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">21.6 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-21 일축 강재 모델</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-21">
+<h1>TM-21 일축 강재 모델<a class="headerlink" href="#tm-21" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-21 1축 강재 모델.docx | LastWriteTimeUtc: 2026-12-03T10:53:12.441824Z -->
+<section id="id1">
+<span id="211"></span><h2>21.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>철근 또는 텐던과 같은 1차원 강재 봉부재에 대한 재료모델로 Menegotto-Pinto 모델(1973)을 도입하였다. Menegotto-Pinto 모델은 부드러운 전이구간을 갖는 이중 선형 곡선을 1개의 곡선식으로 표현가능하며, kinematic hardening 거동을 표현할 수 있는 장점이 있다. 단점으로는 isotropic hardening을 표현할 수 없으며, 응력이 부분 제하후 재재하되는 경우(partial reloading) 응력을 과대평가하는 문제점을 지니고 있다. 이러한 문제점은 여러 연구자에 의해 개선된 바 있다. 본 매뉴얼에서는 등방경화와 부분 재재하를 고려한 수정 Menegotto-Pinto 모델을 설명한다.</p>
+</section>
+<section id="menegotto-pinto">
+<span id="212-menegotto-pinto"></span><h2>21.2 Menegotto-Pinto 모델<a class="headerlink" href="#menegotto-pinto" title="Link to this heading"></a></h2>
+<p>철근 또는 텐던과 같은 1차원 강재 봉부재에 대한 재료모델로는 부드러운 이중선형곡선인 Ramberg-Osgood 모델(1943)이 최초로 제안된 이래 이후 여러 모델들이 제안되었으며 최근에는 Menegotto-Pinto 모델(1973)(이하 MP 모델)이 가장 흔히 사용되고 있다.</p>
+<p>MP 모델은 탄성구간, 전이곡선구간, 소성구간을 표현할 수 있는 1개의 곡선식으로 표현되며 반복재하를 고려할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma^{*} = b\varepsilon^{*} + \frac{(1 - b)\varepsilon^{*}}{\left( 1 + \left| \varepsilon^{*} \right|^{R} \right)^{\frac{1}{R}}}
+
+\]</div><span class="equation-number">(21.1)</span></div>
+<p>여기에서,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma^{*} = \frac{\sigma - \sigma_{r}}{\sigma_{0} - \sigma_{r}}&#92;)</span></td>
+<td class="equation-number">(21.2)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon^{*} = \frac{\varepsilon - \varepsilon_{r}}{\varepsilon_{0} - \varepsilon_{r}}&#92;)</span></td>
+<td class="equation-number">(21.3)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = R_{0} - \frac{a_{1}\xi}{a_{2} + \xi} &gt; 0&#92;)</span></td>
+<td class="equation-number">(21.4)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\xi = \left\{ \begin{matrix} \frac{|\varepsilon_{t,\max} - \varepsilon_{0}|}{\varepsilon_{y}},\text{  for }\dot{\varepsilon} &gt; 0\text{  }(\text{positive loading}) \\ \frac{|\varepsilon_{c,\max} - \varepsilon_{0}|}{\varepsilon_{y}},\text{  for }\dot{\varepsilon} &lt; 0\text{  }(\text{negative loading}) \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(21.5)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\sigma^{*}\)</span>과 <span class="math notranslate nohighlight">\(\varepsilon^{*}\)</span>은 반전점(reverse point) <span class="math notranslate nohighlight">\(\varepsilon_{r}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{r}\)</span>와 두 점근선의 교점 <span class="math notranslate nohighlight">\(\varepsilon_{0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{0}\)</span>에 대해 정규화된 응력과 변형률이며, <span class="math notranslate nohighlight">\(b\)</span>는 이차탄성계수를 초기탄성계수로 나눈 강성비(<span class="math notranslate nohighlight">\(b = E_{1}/E_{0}\)</span>)이다. <span class="math notranslate nohighlight">\(R\)</span>은 두 점근선의 곡률과 연관된 값으로 작을수록 부드러운 곡선이 되며, 변수 <span class="math notranslate nohighlight">\(\xi\)</span>의 함수이다. <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span>는 지금까지의 반전점 변형률 중 인장 및 압축 방향으로 그 절대치가 가장 큰 변형률이며, 초기값은 각각 <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span>, <span class="math notranslate nohighlight">\(- \varepsilon_{y}\)</span>이다. <span class="math notranslate nohighlight">\(\xi\)</span>의 정의에서는 현재 재하 방향에 따라 <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span>를 선택적으로 적용한다. 한편, <span class="math notranslate nohighlight">\(R_{0}\)</span>, <span class="math notranslate nohighlight">\(a_{1}\)</span>, <span class="math notranslate nohighlight">\(a_{2}\)</span>는 실험결과에 근거한 상수이다. 식 (21.1)로부터 계산할 수 있는 접선탄성계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{t} = \frac{d\sigma}{d\varepsilon} = \frac{\sigma_{0} - \sigma_{r}}{\varepsilon_{0} - \varepsilon_{r}}\left( b + \frac{1 - b}{\left( 1 + \left| \varepsilon^{*} \right|^{R} \right)^{1 + \frac{1}{R}}} \right)
+
+\]</div><span class="equation-number">(21.6)</span></div>
+<p>접선식은 한 재하 분기에서 반전점, 점근선 교점 및 곡률 매개변수 R을 고정하여 미분한 식이다. 거듭제곱항의 절댓값은 비정수 R에서도 실수로 평가하기 위한 표기이며, 분기 진행 방향으로 정규화한 변형률이 양수인 경우 기존 식과 같다.</p>
+<p><strong class="tm-ref">Figure 21.1</strong>은 MP 모델에 의해 계산된 응력-변형률 곡선을 나타내고 있다. 먼저 원점에서 인장(+) 방향으로 변형률이 증가하게 되는 경우, 초기값으로 <span class="math notranslate nohighlight">\(\varepsilon_{r} = \sigma_{r} = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{0} = \sigma_{y}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{0} = \varepsilon_{y}\)</span>, <span class="math notranslate nohighlight">\(R = R_{0}\)</span>이며, 정규화된 응력과 변형률 <span class="math notranslate nohighlight">\(\sigma* = \sigma/\sigma_{y}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon* = \varepsilon/\varepsilon_{y}\)</span>이다. 따라서 다음과 같은 곡선식을 따르게 된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\sigma}{\sigma_{y}} = b\frac{\varepsilon}{\varepsilon_{y}} + \frac{(1 - b)\frac{\varepsilon}{\varepsilon_{y}}}{(1 + (\frac{\varepsilon}{\varepsilon_{y}})^{R_{0}})^{1/R_{0}}}
+
+\]</div><span class="equation-number">(21.7)</span></div>
+<p>위 식을 다시 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma = E_{0}\varepsilon\left\lbrack b + \frac{(1 - b)}{\lbrack 1 + (\frac{E_{0}}{\sigma_{y}}\varepsilon)^{R_{0}}\rbrack^{1/R_{0}}} \right\rbrack
+
+\]</div><span class="equation-number">(21.8)</span></div>
+<p>최초의 응력제하가 발생하면 그 점이 반전점 <span class="math notranslate nohighlight">\(({\varepsilon_{r}}^{1}\)</span>, <span class="math notranslate nohighlight">\({\sigma_{r}}^{1}\)</span>)이 되며, <span class="math notranslate nohighlight">\(E_{0}\)</span> 기울기의 직선과 하부의 2차강성기울기의 점근선과의 교점 <span class="math notranslate nohighlight">\(({\varepsilon_{0}}^{1},{\sigma_{0}}^{1})\)</span>을 구할 수 있다. <span class="math notranslate nohighlight">\(\xi\)</span>는 식 (21.5)에서 구할 수 있으며 이때 <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span>의 초기값은 각각 <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span>, <span class="math notranslate nohighlight">\(- \varepsilon_{y}\)</span>이다. <span class="math notranslate nohighlight">\(R(\xi)\)</span>은 식 (21.4)에서 구할 수 있으며, <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span>는 이후 <span class="math notranslate nohighlight">\(\xi\)</span> 계산을 위해 <span class="math notranslate nohighlight">\({\varepsilon_{r}}^{1}\)</span>으로 갱신해야 한다. 다음 응력 제하시 까지 식 (21.1)로 응력-변형률 곡선을 계산할 수 있다. 이후 계산은 같은 방식으로 반복해 나간다. <strong class="tm-ref">Figure 21.2</strong>는 <span class="math notranslate nohighlight">\(\sigma_{y}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span>에 대해 정규화된 응력 및 변형률 평면에서 <span class="math notranslate nohighlight">\(\xi\)</span>와 <span class="math notranslate nohighlight">\(R(\xi)\)</span>의 정의를 도식적으로 나타내고 있다.</p>
+<p><strong class="tm-ref">Figure 21.3</strong>은 <span class="math notranslate nohighlight">\(R\)</span>의 변화에 따른 정규화된 응력-변형률 곡선을 나타낸 것으로 <span class="math notranslate nohighlight">\(R\)</span>이 클수록 두 점근선에 접근하며, 작을수록 멀어지며 부드러운 곡선임을 알 수 있다.</p>
+<p><img alt="" src="media/TM-21/image001.png" /></p>
+<p class="caption-below"><strong>Figure 21.1</strong> Menegotto-Pinto model</p>
+<p><img alt="" src="media/TM-21/image002.png" /></p>
+<p class="caption-below"><strong>Figure 21.2</strong> Normalized stress-strain coordinates and definition of the excursion parameter</p>
+<p><img alt="" src="media/TM-21/image003.png" /></p>
+<p class="caption-below"><strong>Figure 21.3</strong> Influence of R on the normalized stress-strain curve</p>
+<p>MP 모델의 단점으로는 (1) 등방경화를 표현할 수 없다는 점과 (2) 부분 재재하(partial reloading)시 응력을 과대평가는 점이다(Filippou 등, 1983). Filippou 등(1983)은 등방경화를 표현하기 위해 <strong class="tm-ref">Figure 21.4</strong>와 같이 소성변형의 진행에 따라 상한 및 하한의 점근선이 증가하도록 제안하였다. 수식으로 표현할 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\sigma_{st}}{\sigma_{y}} = \max\left\lbrack 0,\ a_{3}\left( \frac{\varepsilon_{\max}}{\varepsilon_{y}} - a_{4} \right) \right\rbrack
+
+\]</div><span class="equation-number">(21.9)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(\varepsilon_{\max} = \max(|\varepsilon_{c,\max}|,|\varepsilon_{t,\max}|)\)</span>이다.</p>
+<p>위에서, <span class="math notranslate nohighlight">\(\sigma_{st}\)</span>는 등방경화에 의한 항복응력 증가량이며, <span class="math notranslate nohighlight">\(a_{3}\)</span>, <span class="math notranslate nohighlight">\(a_{4}\)</span>는 실험에서 결정해야할 상수값이다. <strong class="tm-ref">Figure 21.5</strong>는 반복 응력 재하 조건에서 식 (21.9)의 고려유무에 따른 결과를 비교한 것이다.</p>
+<p>등방경화 증가량은 음수가 되지 않도록 0으로 제한한다. 전체 항복 점근선의 이동계수는 <span class="math notranslate nohighlight">\(1 + \frac{\sigma_{st}}{\sigma_{y}}\)</span>이다.</p>
+<p><img alt="" src="media/TM-21/image004.png" /></p>
+<p class="caption-below"><strong>Figure 21.4</strong> Yield stress shift due to isotropic hardening</p>
+<p><img alt="" src="media/TM-21/image005.png" /></p>
+<p class="caption-below"><strong>Figure 21.5</strong> Effect of isotropic hardening</p>
+<p>Filippou 등(1983)은 <strong class="tm-ref">Figure 21.6</strong>과 같이 부분재재하(partial reloading)시 응력이 과대 평가됨을 지적한 바 있다. 이후 Sakai 등(2003), Bosco 등(2014) 등 여러 연구자에 의해 이러한 문제점을 해결하기 위한 노력이 시도되었다. <strong class="tm-ref">Figure 21.7</strong>은 Sakai 등(2003)에 제안한 기법을 일부 수정한 본 연구에서 기법을 사용하여 부분재재하 문제를 해결한 예를 보이고 있다.</p>
+<p><img alt="" src="media/TM-21/image006.png" /></p>
+<p class="caption-below"><strong>Figure 21.6</strong> Partial reloading problem in the Menegotto-Pinto model</p>
+<p><img alt="" src="media/TM-21/image007.png" /></p>
+<p class="caption-below"><strong>Figure 21.7</strong> Modified Menegotto-Pinto model for partial reloading</p>
+</section>
+<section id="mp">
+<span id="213-mp"></span><h2>21.3 수정 MP 모델<a class="headerlink" href="#mp" title="Link to this heading"></a></h2>
+<p>본 연구에서는 Filippou 등(1983)이 제안한 등방경화를 채용하였으며, Sakai 등(2003)등이 제안한 기법을 일부 수정하여 부분재재하 문제를 해결할 수 있는 수정 MP 모델을 사용한다. 다음은 본 연구에서 수정한 사항을 정리한 것이다.</p>
+<p>(1) 등방경화의 고려</p>
+<p>Filippou 등(1983)이 제안한 등방경화식인 식 (21.9)를 채용하였다.</p>
+<p>(2) <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span>의 정의</p>
+<p>기존 연구에서는 반전점 변형률 중 인장 및 압축 방향으로 그 절대치가 가장 큰 변형률로 정의되며, 초기값은 <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span>, <span class="math notranslate nohighlight">\(- \varepsilon_{y}\)</span>이다. 이 정의는 초기 변형시 변형률이 항복 변형에 이르지 못하고 하중 제하(unloading)이 발생할 때 일관성있는 정의가 아니다. 이를 보완하기 위해 본 연구에서 상부 및 하부 항복 점근선에 투영된 값으로 정의하였다.</p>
+<p>(3) 부분재재하 문제(partial reloading problem)</p>
+<p>Sakai 등(2003)등이 제안한 기법에서, 부분재재하의 판단을 원점을 2차강성 기울기로 지나는 직선을 중심으로 판단하도록 수정하였다.</p>
+</section>
+<section id="id2">
+<span id="214"></span><h2>21.4 재료 정수<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="2141"></span><h3>21.4.1 철근 모델링<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Filippou 등(1983)의 연구에서는 실험결과를 통해 다음과 같은 값을 제안하고 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{0}&#92;)</span>=20, <span class="math notranslate nohighlight">&#92;(a_{1}&#92;)</span>=18.5, <span class="math notranslate nohighlight">&#92;(a_{2}&#92;)</span>=0.15, <span class="math notranslate nohighlight">&#92;(a_{3}&#92;)</span>=0.01, <span class="math notranslate nohighlight">&#92;(a_{4}&#92;)</span>=7</td>
+<td class="equation-number">(21.10)</td>
+</tr>
+</table>
+</div><p>결정해야할 다른 재료 상수는 <span class="math notranslate nohighlight">\(E_{0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{y}\)</span>, <span class="math notranslate nohighlight">\(b\)</span>이다. 초기탄성계수는 강재이므로 <span class="math notranslate nohighlight">\(E_{0}\)</span>=200,000 MPa, <span class="math notranslate nohighlight">\(\sigma_{y}\)</span>는 철근 등급에 따른 항복강도이다. 이차강성비 <span class="math notranslate nohighlight">\(b\)</span>는 명시적으로 제안된 값이 없으나 이차강성을 무시할 경우 0, 고려할 경우 SD40 일반철근은 0.01282, 용접용 철근의 경우 0.00586를 추천한다(항복 직후 항복고원 구간에서 과대평가가 될수 있음). 또한 극한변형률은 SD40 일반철근의 경우 0.08, 용접용 철근의 경우 0.13 정도이다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># 400 MPa rebar without hardening
+*MATERIAL, TYPE=USteel, Name=SD40
+ 200000, 400, 0, 20, 18.5, 0.15, 0.01, 7, 0.08
+
+# 400 MPa weldable rebar without hardening
+*MATERIAL, TYPE=USteel, Name=SD40W
+ 200000, 400, 0, 20, 18.5, 0.15, 0.01, 7, 0.13
+
+# 400 MPa rebar with hardening
+*MATERIAL, TYPE=USteel, Name=SD40-U
+ 200000, 400, 0.01282*200000, 20, 18.5, 0.15, 0.01, 7, 0.08
+
+# 400 MPa weldable rebar with hardening
+*MATERIAL, TYPE=USteel, Name=SD40W-U
+ 200000, 400, 0.00586*200000, 20, 18.5, 0.15, 0.01, 7, 0.13
+</pre></div>
+</div>
+<p><strong class="tm-ref">Figure 21.8</strong>과 <strong class="tm-ref">Figure 21.9</strong>는 Response 2000에서 제시하는 철근의 응력-변형률 곡선과 비교하여 일반 및 용접용 철근의 응력-변형률 곡선을 도시한 것이다. Response 2000은 항복직후 일정부분의 항복고원을 갖고 이후 강도가 증가하는 모델을 사용하는 것이 특징이다.</p>
+<p><img alt="" src="media/TM-21/image008.png" /></p>
+<p class="caption-below"><strong>Figure 21.8</strong> Stress-strain curve of 400 MPa rebar</p>
+<p><img alt="" src="media/TM-21/image009.png" /></p>
+<p class="caption-below"><strong>Figure 21.9</strong> Stress-strain curve of 400 MPa weldable rebar</p>
+</section>
+<section id="id4">
+<span id="2142"></span><h3>21.4.2 프리스트레싱 강재 모델링<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Mattock(1979)은 Menegotto-Pinto 식에 기반하여 다음과 같은 형태의 프리스트레싱 강재에 대한 응력-변형률 곡선을 제안하였다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{p} = E_{p}\varepsilon_{ps}\left\lbrack A + \frac{1 - A}{\left( 1 + \left( B\varepsilon_{ps} \right)^{C} \right)^{\frac{1}{C}}} \right\rbrack,\ \ f_{p} \leq f_{pu}
+
+\]</div><span class="equation-number">(21.11)</span></div>
+<p>위 식은 인장 변형률에 대한 텐던 포락선이며, 기준 인장강도와 지정한 극한변형률 이내에서 적용한다. 응력제거 처리 강연선과 저릴랙세이션 강연선의 지수는 각각 C = 6, C = 10에 대해 1/C로 평가한다.</p>
+<p>식 (21.8)과 비교할 경우 Menegotto-Pinto 식을 채용했음을 알 수 있다. 또한 Mattock(1979)은 실험결과와의 비교를 통해 인장강도 1860 MPa 강연선에 대한 응력-변형률 곡선을 제안하였다.</p>
+<p>For stress-relieved 7-wire strand</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{p} = 200000\varepsilon_{ps}\left\lbrack 0.03 + \frac{1 - 0.03}{\left( 1 + \left( 121\varepsilon_{ps} \right)^{6} \right)^{\frac{1}{6}}} \right\rbrack,\ \ f_{p} \leq f_{pu}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{0}&#92;)</span>=200,000 MPa, <span class="math notranslate nohighlight">&#92;(E_{1}&#92;)</span>=0.03*200,000, <span class="math notranslate nohighlight">&#92;(\sigma_{Y}&#92;)</span>=1652.891 MPa , <span class="math notranslate nohighlight">&#92;(R_{0}&#92;)</span>=6, <span class="math notranslate nohighlight">&#92;(\varepsilon_{u}&#92;)</span>=0.0428</td>
+<td class="equation-number">(21.12)</td>
+</tr>
+</table>
+</div><p>For low-relaxation 7-wire strand</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{p} = 200000\varepsilon_{ps}\left\lbrack 0.025 + \frac{1 - 0.025}{\left( 1 + \left( 118\varepsilon_{ps} \right)^{10} \right)^{\frac{1}{10}}} \right\rbrack,\ \ f_{p} \leq f_{pu}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{0}&#92;)</span>=200,000 MPa, <span class="math notranslate nohighlight">&#92;(E_{1}&#92;)</span>=0.025*200,000,<span class="math notranslate nohighlight">&#92;(\sigma_{Y}&#92;)</span>=1694.915MPa, <span class="math notranslate nohighlight">&#92;(R_{0}&#92;)</span>=10, <span class="math notranslate nohighlight">&#92;(\varepsilon_{u}&#92;)</span>=0.0415</td>
+<td class="equation-number">(21.13)</td>
+</tr>
+</table>
+</div><p>텐던에 대해서는 접근시 곡률 변화 및 등방경화 등에 대한 데이터가 보고된바 없다. 따라서 <span class="math notranslate nohighlight">\(a_{1}\)</span>, <span class="math notranslate nohighlight">\(a_{2}\)</span>, <span class="math notranslate nohighlight">\(a_{3}\)</span>, <span class="math notranslate nohighlight">\(a_{4}\)</span>은 고려하지 않는다.(<span class="math notranslate nohighlight">\(a_{1}\)</span>=0, <span class="math notranslate nohighlight">\(a_{2} = 0\)</span>, <span class="math notranslate nohighlight">\(a_{3}\)</span>=0, <span class="math notranslate nohighlight">\(a_{4}\)</span>=1)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Stress-relieved 7-wire strand with ultimate strength 1860 MPa
+*MATERIAL, TYPE=USteel, Name=STendon
+ 200000, 1652.891, 200000*0.03, 6, 0, 0, 0, 1, 0.0428
+
+# Low relaxation 7-wire strand with ultimate strength 1860 MPa
+*MATERIAL, TYPE=USteel, Name=RTendon
+ 200000, 1694.915, 200000*0.025, 10, 0, 0, 0, 1, 0.0415
+</pre></div>
+</div>
+<p><strong class="tm-ref">Figure 21.10</strong>은 1860 MPa 7연선의 응력-변형률 곡선을 KS 규격과 실제 실험 결과의 항복값 및 극한값을 잇는 이중선형으로 표시한 것과 비교하여 나타낸 것이다.</p>
+<p><img alt="" src="media/TM-21/image010.png" /></p>
+<p class="caption-below"><strong>Figure 21.10</strong> Stress-strain curves of 1860 MPa seven-wire strands</p>
+<p><img alt="" src="media/TM-21/image011.png" /></p>
+<p class="caption-below"><strong>Figure 21.11</strong> Cyclic response of a seven-wire strand</p>
+<p>※ 참고자료 (KS 규격의 7연선 규정)</p>
+<p class="caption-above"><strong>Table 21.1</strong> Nominal geometry of a 15.2 mm seven-wire strand</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th rowspan="2">KS 규격</th>
+<th>공칭 단면적</th>
+<th>공칭 직경</th>
+<th>최소 직경 차이</th>
+<th>심선 직경</th>
+<th>소선 직경</th>
+<th>꼬임 길이</th>
+</tr>
+<tr>
+<th>(mm²)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15.2mm</td>
+<td>138.70</td>
+<td>15.20</td>
+<td>0.08</td>
+<td>5.18</td>
+<td>5.04</td>
+<td>182.4~273.6</td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 21.2</strong> Reference strength properties of a 15.2 mm seven-wire strand</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th rowspan="2">KS규격<br>(15.2mm)</th>
+<th>기준 강도</th>
+<th>0.2% 영구 연신율 하중</th>
+<th>인장 하중</th>
+<th>연신율</th>
+<th>탄성계수</th>
+<th>포와송비</th>
+</tr>
+<tr>
+<th>(MPa)</th>
+<th>(kN)</th>
+<th>(kN)</th>
+<th>(%)</th>
+<th>(GPa)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A종</td>
+<td>1,720</td>
+<td>204</td>
+<td>240</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B종</td>
+<td>1,860</td>
+<td>222</td>
+<td>261</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C종</td>
+<td>2,160</td>
+<td>255</td>
+<td>300</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D종</td>
+<td>2,400</td>
+<td>283</td>
+<td>333</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id5">
+<span id="215"></span><h2>21.5 프리스트레싱 강재의 릴랙세이션<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>프리스트레싱 강재의 릴랙세이션(relaxation)은 텐던의 변형률이 거의 일정하게 유지되는 상태에서 시간이 경과함에 따라 프리스트레싱 응력이 감소하는 현상이다. 이는 프리스트레싱 강재의 시간종속 손실 중 하나이며, 콘크리트의 크리프 및 건조수축에 의한 프리스트레스 손실과는 구분된다. 앞 절에서 정의한 stress-relieved 7-wire strand와 low-relaxation 7-wire strand의 응력-변형률 곡선은 순간 재료거동을 정의하기 위한 포락선이다. 따라서 저릴랙세이션 강연선을 사용하더라도 시간 경과에 따른 릴렉세이션 손실이 자동으로 계산되는 것은 아니며, 별도의 시간종속 손실식으로 반영하여야 한다.</p>
+<p>릴랙세이션 손실은 초기 프리스트레싱 응력 <span class="math notranslate nohighlight">\(f_{pi}\)</span>에 대한 응력 감소량 <span class="math notranslate nohighlight">\(\Delta f_{pr}\)</span>의 비로 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+L(t) = \frac{\Delta f_{pr}(t)}{f_{pi}}
+
+\]</div><span class="equation-number">(21.14)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(L(t)\)</span>는 초기 기준응력에 대한 무차원 누적 릴랙세이션 손실률이다. 다음 식은 문서에 제시된 Class 1–3 손실식을 같은 기호와 단위로 정리한 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L(t) = 5.39\rho_{1000}e^{6.7\mu}\left( \frac{t}{1000} \right)^{0.75(1 - \mu)}10^{- 5}\ \ \ (Class\ 1)&#92;)</span></td>
+<td class="equation-number">(21.15)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L(t) = 0.66\rho_{1000}e^{9.1\mu}\left( \frac{t}{1000} \right)^{0.75(1 - \mu)}10^{- 5}\ \ \ (Class\ 2)&#92;)</span></td>
+<td class="equation-number">(21.16)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L(t) = 1.98\rho_{1000}e^{8.0\mu}\left( \frac{t}{1000} \right)^{0.75(1 - \mu)}10^{- 5}\ \ \ (Class\ 3)&#92;)</span></td>
+<td class="equation-number">(21.17)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mu = \frac{f_{pi}}{f_{pu}}&#92;)</span></td>
+<td class="equation-number">(21.18)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(f_{pi}\)</span>는 초기 프리스트레싱 기준응력, <span class="math notranslate nohighlight">\(f_{pu}\)</span>는 기준 인장강도, <span class="math notranslate nohighlight">\(t\)</span>는 긴장 후 경과 시간(hour), <span class="math notranslate nohighlight">\(\rho_{1000}\)</span>은 평균온도 20 ℃에서 1000시간 손실률을 퍼센트 수치로 넣는 매개변수이다. 예를 들어 2.5%는 2.5를 대입한다. 위 식의 결과 L(t)는 비율이므로 백분율 표시는 100L(t)이다.</p>
+<p>이하의 증분식은 초기 기준응력 <span class="math notranslate nohighlight">\(f_{pi}\)</span>를 일정하게 두고, <span class="math notranslate nohighlight">\(L(t)\)</span>를 현재 변형률에 독립적인 주어진 시간함수로 평가하는 단순화 모델이다. 적용 조건은 <span class="math notranslate nohighlight">\(0 &lt; f_{pi} &lt; f_{pu},\ \ t \geq 0\)</span>이다. 누적 손실과 한 시간증분의 추가 손실을 구분하여 다음과 같이 계산한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta f_{pr,n + 1} = f_{pi}\left\lbrack L\left( t_{n + 1} \right) - L\left( t_{n} \right) \right\rbrack
+
+\]</div><span class="equation-number">(21.19)</span></div>
+<p>따라서 릴랙세이션을 고려한 프리스트레싱 강재의 응력은 다음과 같이 보정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{p,n + 1} = f_{p,n + 1}^{mech} - f_{pi}L\left( t_{n + 1} \right)
+
+\]</div><span class="equation-number">(21.20)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(f_{p,n + 1}^{mech}\)</span>는 시간독립적 강재 모델의 응력이다. 응력 보정에는 마지막 시간증분의 손실만이 아니라 초기부터의 누적 손실 <span class="math notranslate nohighlight">\(f_{pi}L\left( t_{n + 1} \right)\)</span>을 차감한다.</p>
+<p>만약 재료모델 내부에서 릴랙세이션을 비역학적 변형률 형태로 저장하고자 할 경우, 응력 손실을 등가 릴렉세이션 변형률 증분으로 변환할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Delta\varepsilon_{pr,n + 1} = \frac{\Delta f_{pr,n + 1}}{E_{p}}&#92;)</span></td>
+<td class="equation-number">(21.21)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{p,n + 1}^{mech} = \varepsilon_{p,n + 1} - \varepsilon_{pr,n + 1}&#92;)</span></td>
+<td class="equation-number">(21.22)</td>
+</tr>
+</table>
+</div><p>등가 변형률 방식에서는 <span class="math notranslate nohighlight">\(\varepsilon_{pr,n + 1} = \varepsilon_{pr,n} + \Delta\varepsilon_{pr,n + 1}\)</span>로 손실 변형률을 누적하고 <span class="math notranslate nohighlight">\(E_{p} = E_{0}\)</span>인 초기 탄성계수를 사용한다. 직접 응력 보정과 비역학적 변형률 보정은 서로 다른 구현 방식이므로 같은 손실을 두 번 적용하지 않는다. 비선형 강재에서 두 방식의 전 이력이 일반적으로 동일한 것은 아니다.</p>
+<p>릴랙세이션 손실은 지속 인장응력을 받는 프리스트레싱 강재에 적용하며, 일반 철근의 반복이력 모델에는 기본적으로 적용하지 않는다. 또한 릴렉세이션 손실은 온도에 민감하므로, 기준에서 정한 온도 조건을 벗어나는 경우에는 별도의 보정 또는 실험적 검증이 필요하다.</p>
+<p>응력 수준이 변하는 해석에 설계기준식을 적용하려면 기준응력과 이미 발생한 손실에 대응하는 등가시간의 갱신 규칙이 추가로 필요하다. <strong class="tm-ref">Figure 21.12</strong>에 제시한 알고리즘의 접선 <span class="math notranslate nohighlight">\(D_{n + 1} = \frac{\partial\sigma_{s}}{\partial\varepsilon}\)</span>는 손실 함수가 현재 변형률에 독립이라는 가정에서만 성립한다. 기존 일축 모델의 업데이트에서 응력, 접선 및 다음 시행 내부상태를 함께 계산하고, 전체 해석의 수렴 후 상태를 확정한다.</p>
+<div class="tm-algorithm">
+<p>입력: <span class="math notranslate nohighlight">&#92;(\Delta\varepsilon_{n + 1},\ \Delta t,\ f_{pi},\ \mathbf{q}_{n}&#92;)</span></p>
+<ol>
+<li><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1} = \varepsilon_{n} + \Delta\varepsilon_{n + 1},\ \ t_{n + 1} = t_{n} + \Delta t&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(L_{n} = L\left( t_{n} \right),\ \ L_{n + 1} = L\left( t_{n + 1} \right)&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\Delta\sigma_{pr,n + 1} = f_{pi}\left\lbrack L_{n + 1} - L_{n} \right\rbrack&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\sigma_{pr,n + 1} = \sigma_{pr,n} + \Delta\sigma_{pr,n + 1} = f_{pi}L_{n + 1}&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\sigma_{mech,n + 1} = \sigma_{s}\left( \varepsilon_{n + 1},\ \mathbf{q}_{n} \right)&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = \sigma_{mech,n + 1} - \sigma_{pr,n + 1}&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(D_{n + 1} = \frac{\partial\sigma_{s}}{\partial\varepsilon}&#92;)</span></li>
+<li>수렴이 확인된 경우에만 다음 상태를 확정한다.<div><span class="math notranslate nohighlight">&#92;(\varepsilon_{n} \leftarrow \varepsilon_{n + 1},\ \ \sigma_{pr,n} \leftarrow \sigma_{pr,n + 1},\ \ \mathbf{q}_{n} \leftarrow \mathbf{q}_{n + 1},\ \ t_{n} \leftarrow t_{n + 1}&#92;)</span></div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 21.12</strong> Incremental relaxation algorithm for the fixed reference stress loss model</p>
+</section>
+<section id="id6">
+<span id="216"></span><h2>21.6 참고 문헌<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>M. Bosco, E. Ferrara, A. Ghersi, E. M. Marino, P. P. Rossi (2014), Improvement of the model proposed by Menegotto and Pinto for steel, Second European Conference on Earthquake Engineering and Seismology, Istanbul.</p></li>
+<li><p>F. C. Filippou, E. P. Popov, V. V. Bertero (1983), Effects of bond deterioration on hysteretic behavior of reinforced concrete joints, Report UCB/EERC-83/19, Earthquake Engineering Research Center, University of California, Berkeley.</p></li>
+<li><p>K. Kolozvari, K. Orakcal, J. W. Wallace (2015), Shear-flexure interaction modeling of reinforced concrete structural walls and columns under reversed cyclic loading, PEER Report 2015/12, Pacific Earthquake Engineering Research Center, University of California, Berkeley.</p></li>
+<li><p>A. H. Mattock (1979), Flexural strength of prestressed concrete sections by programmable calculator, PCI Journal, 24(1), 32–54.</p></li>
+<li><p>M. Menegotto, P. E. Pinto (1973), Method of analysis for cyclically loaded R.C. plane frames including changes in geometry and non-elastic behaviour of elements under combined normal force and bending, IABSE Symposium on Resistance and Ultimate Deformability of Structures Acted on by Well Defined Repeated Loads, Preliminary Report, IABSE Reports, 13, 15–22.</p></li>
+<li><p>Response-2000, University of Toronto, http://www.ecf.utoronto.ca/~bentz/r2k.htm.</p></li>
+<li><p>J. Sakai, K. Kawashima (2003), Modification of the Giuffrè, Menegotto and Pinto model for unloading and reloading paths with small strain variations, Doboku Gakkai Ronbunshu (Journal of JSCE), 738, 159–169.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-20.html" class="btn btn-neutral float-left" title="TM-20 일축 콘크리트" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-22.html" class="btn btn-neutral float-right" title="TM-22 기타 일축 재료 모델" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

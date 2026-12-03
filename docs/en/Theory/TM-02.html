@@ -1,0 +1,2197 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-02 Mathematical Backgrounds &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-02.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-03 Analysis Procedures" href="TM-03.html" />
+    <link rel="prev" title="TM-01 General Information" href="TM-01.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-02.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-02.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-02 Mathematical Backgrounds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vectors-and-tensors">1.1 Vectors and tensors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#overview">1.1.1 Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vector">1.1.2 Vector</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#tensor">1.1.3 Tensor</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#coordinate-transformations">1.1.4 Coordinate transformations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nonorthogonal-coordinates">1.1.5 Nonorthogonal coordinates</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#vector-tensor-analysis">1.1.6 Vector &amp; tensor analysis</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#continuum-mechanics">1.2 Continuum mechanics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#motion">1.2.1 Motion</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#deformation">1.2.2 Deformation</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#strain">1.2.3 Strain</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distortion-or-deviatoric-component">1.2.4 Distortion or deviatoric component</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rate-of-deformation-tensor-velocity-strain-mathbf-d">1.2.5 Rate-of-deformation tensor(velocity strain), <span class="math notranslate nohighlight">\(\mathbf{D}\)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stress-measures">1.2.6 Stress measures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#governing-equations">1.2.7 Governing Equations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#further-topics">1.3 Further topics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#parametric-representation-and-integration">1.3.1 Parametric Representation and Integration</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#rotations">1.3.2 Rotations</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#curvature">1.3.3 Curvature</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">1.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-02 Mathematical Backgrounds</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-02-mathematical-backgrounds">
+<h1>TM-02 Mathematical Backgrounds<a class="headerlink" href="#tm-02-mathematical-backgrounds" title="Link to this heading"></a></h1>
+<!-- Source: TM-02.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T05:37:10.860831Z -->
+<section id="vectors-and-tensors">
+<span id="11-vectors-and-tensors"></span><h2>1.1 Vectors and tensors<a class="headerlink" href="#vectors-and-tensors" title="Link to this heading"></a></h2>
+<section id="overview">
+<span id="111-overview"></span><h3>1.1.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>The finite element method approximates phenomena described by continuum mechanics. Quantities such as density, velocity, acceleration, and stress in solids and fluids are represented by scalars, vectors, and tensors. In print, scalars are usually italic and vectors and tensors are bold. In handwriting, where boldface is difficult to distinguish, a tilde beneath a letter denotes a vector and two underlines denote a tensor, as illustrated in <strong class="tm-ref">Table 2.1</strong>. This is tensor notation. In index notation, subscripts identify individual components and the summation convention abbreviates sums. For example, the product of a tensor and a vector can be written as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{Ax} \rightarrow A_{ij}x_{j} = \sum_{j = 1}^{3}{A_{ij}x_{j}}
+
+\]</div><span class="equation-number">(1.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(i\)</span> is a free index, while <span class="math notranslate nohighlight">\(j\)</span>, the index over which the sum is taken, is a dummy or repeated index. The summation convention has the following rules.</p>
+<ol class="arabic simple">
+<li><p>Repeated index is summed for 1 to 3</p></li>
+<li><p>Repeated subscript is not more than 2</p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(y_{i} = A_{ij}v_{j}\ \ \ .....(OK)\)</span> <span class="math notranslate nohighlight">\(y_{i} = A_{ii}v_{i}\ \ \ .....(NG)\)</span></p>
+<ol class="arabic simple" start="3">
+<li><p>Every term must have the same free subscript</p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(A_{i} = B_{i}\ \ \ .....(OK)\)</span> <span class="math notranslate nohighlight">\(A_{i} = B_{k}\ \ \ .....(NG)\)</span></p>
+<p><span class="math notranslate nohighlight">\(A_{ij}x_{y} + B_{ik}y_{k} = f_{i}\ \ \ .....(OK)\)</span> <span class="math notranslate nohighlight">\(A_{ij}x_{y} + B_{jk}y_{k} = f_{i}\ \ \ .....(NG)\)</span></p>
+<p>Vectors and tensors describe physical quantities, but matrix notation is convenient for numerical computation. Quantities through second order can be represented in matrix form. A vector is generally written as a column, <span class="math notranslate nohighlight">\(\{ x\}\)</span>, and a matrix as <span class="math notranslate nohighlight">\(\lbrack\mathbf{A}\rbrack\)</span>. Braces and brackets may be omitted when the meaning is clear. The following table compares the notations.</p>
+<p class="caption-above"><strong>Table 2.1</strong> Examples of notations</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Tensor notation</th>
+<th>Indical notation</th>
+<th colspan="2">Matrix notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x} \cdot \mathbf{y}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(x_{i}y_{i}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\{\mathbf{x}\}^{T}\{\mathbf{y}\}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{T}\mathbf{y}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x} \cdot \mathbf{Ax}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(x_{i}A_{ij}x_{j}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\{\mathbf{x}\}^{T}\lbrack\mathbf{A}\rbrack\{\mathbf{x}\}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{T}\mathbf{Ax}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{AB}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(A_{ik}B_{kj}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\lbrack\mathbf{A}\rbrack\lbrack\mathbf{B}\rbrack&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{AB}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vector">
+<span id="112-vector"></span><h3>1.1.2 Vector<a class="headerlink" href="#vector" title="Link to this heading"></a></h3>
+<p>A vector represents a quantity with magnitude and direction, such as velocity or gravitational acceleration. Geometrically, it is a directed line segment. The discussion here is restricted to three-dimensional space.</p>
+<section id="vector-representation">
+<span id="1-vector-representation"></span><h4>(1) Vector representation<a class="headerlink" href="#vector-representation" title="Link to this heading"></a></h4>
+<p>A vector is a linear combination of the unit basis vectors of its coordinate system.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v} = v_{i}\mathbf{e}_{i} = v_{1}\mathbf{e}_{1} + v_{2}\mathbf{e}_{2} + v_{3}\mathbf{e}_{3}
+
+\]</div><span class="equation-number">(1.2)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{e}_{i}\)</span> (<span class="math notranslate nohighlight">\(i\)</span> = 1, 2, 3) denotes the basis vectors.</p>
+</section>
+<section id="vector-norms">
+<span id="2-vector-norms"></span><h4>(2) Vector norms<a class="headerlink" href="#vector-norms" title="Link to this heading"></a></h4>
+<p>A vector norm measures magnitude. The following norms are commonly used in finite element analysis to test convergence.</p>
+<div class="theory-table"><table>
+<tr>
+<td>▪ Inifinite norm</td>
+<td><span class="math notranslate nohighlight">&#92;(\left\| \mathbf{v} \right\|_{\infty} = max(|v_{1}|,|v_{2}|,...,|v_{n}|)&#92;)</span></td>
+<td class="equation-number">(1.3)</td>
+</tr>
+<tr>
+<td>▪ L1-norm</td>
+<td><span class="math notranslate nohighlight">&#92;(\left\| \mathbf{v} \right\|_{1} = \sum_{}^{}|v_{i}|&#92;)</span></td>
+<td class="equation-number">(1.4)</td>
+</tr>
+<tr>
+<td>▪ 2nd order orthogonal tensor</td>
+<td><span class="math notranslate nohighlight">&#92;(\left\| \mathbf{v} \right\|_{2} = (\sum_{}^{}|v_{i}|^{2})^{1/2}&#92;)</span></td>
+<td class="equation-number">(1.5)</td>
+</tr>
+</table>
+</div><p>The L2 norm is also called the Euclidean norm. Its subscript 2 is sometimes omitted.</p>
+</section>
+<section id="vector-operations">
+<span id="3-vector-operations"></span><h4>(3) Vector operations<a class="headerlink" href="#vector-operations" title="Link to this heading"></a></h4>
+<p><strong>Dot product: two vectors give a scalar</strong></p>
+<p>The projection gives the length of the component of vector <span class="math notranslate nohighlight">\(v\)</span> in the direction of vector <span class="math notranslate nohighlight">\(u\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u} \cdot \mathbf{v} = u_{i}v_{i} = u_{1}v_{1} + u_{2}v_{2} + u_{3}v_{3} = \left\| \mathbf{u} \right\|\left\| \mathbf{v} \right\|\cos\theta
+
+\]</div><span class="equation-number">(1.6)</span></div>
+<p><strong>Cross product: two vectors give a vector</strong></p>
+<p>The magnitude of the cross product is the area of the parallelogram spanned by <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>. Its direction is perpendicular to the plane containing the vectors.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{w} = \mathbf{u} \times \mathbf{v}\mathbf{=}\det\begin{bmatrix} \mathbf{e}_{1} &amp; \mathbf{e}_{2} &amp; \mathbf{e}_{3} \\ u_{1} &amp; u_{2} &amp; u_{3} \\ v_{1} &amp; v_{2} &amp; v_{3} \end{bmatrix}\text{or    }w_{i} = \varepsilon_{ijk}u_{j}v_{k}
+
+\]</div><span class="equation-number">(1.7)</span></div>
+<p><strong class="tm-ref">Table 2.2</strong> lists useful identities for vector operations.</p>
+<p class="caption-above"><strong>Table 2.2</strong> Operations of vector</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u} \times \mathbf{v} = - \mathbf{v} \times \mathbf{u}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;((\mathbf{u} \cdot \mathbf{v})\mathbf{w} = \mathbf{u} \cdot (\mathbf{v} \cdot \mathbf{w})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u} \times (\mathbf{v} \times \mathbf{w}) \neq (\mathbf{u} \times \mathbf{v}) \times \mathbf{w}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u} \cdot \mathbf{u} = ||\mathbf{u}||&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\ (\mathbf{u} + \mathbf{v}) \times \mathbf{w} = \mathbf{u} \times \mathbf{w} + \mathbf{v} \times \mathbf{w}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u} \cdot \left( \mathbf{v} \times \mathbf{w} \right) = \mathbf{v} \cdot \left( \mathbf{w} \times \mathbf{u} \right)\mathbf{= w} \cdot \left( \mathbf{u} \times \mathbf{v} \right)&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u} \cdot \left( \mathbf{v} \times \mathbf{w} \right)\mathbf{=}\mathbf{v}\left( \mathbf{w}\mathbf{\cdot}\mathbf{u} \right)\mathbf{-}\mathbf{w}\left( \mathbf{u}\mathbf{\cdot}\mathbf{v} \right)&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\left( \mathbf{u} \times \mathbf{v} \right)\mathbf{\cdot}\mathbf{w}\mathbf{=}\mathbf{v}\left( \mathbf{w}\mathbf{\cdot}\mathbf{u} \right)\mathbf{-}\mathbf{u}\left( \mathbf{v}\mathbf{\cdot}\mathbf{w} \right)&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{i} \cdot \mathbf{e}_{j} = \delta_{ij}&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2"><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{1} \times \mathbf{e}_{2} = \mathbf{e}_{3}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{e}_{2} \times \mathbf{e}_{3} = \mathbf{e}_{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{e}_{3} \times \mathbf{e}_{1} = \mathbf{e}_{2}&#92;)</span></td>
+</tr>
+<tr>
+<td colspan="2"><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{2} \times \mathbf{e}_{1} = - \mathbf{e}_{3}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{e}_{3} \times \mathbf{e}_{2} = - \mathbf{e}_{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{e}_{1} \times \mathbf{e}_{3} = - \mathbf{e}_{2}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tensor">
+<span id="113-tensor"></span><h3>1.1.3 Tensor<a class="headerlink" href="#tensor" title="Link to this heading"></a></h3>
+<p>Tensors describe physical quantities such as stress and strain. They are classified by order: a vector is a first-order tensor, and second- and higher-order tensors are required in mechanics. Finite element formulations use tensors up to fourth order. Of the several possible definitions, we use a linear mapping involving tensors of lower order.</p>
+<section id="second-order-tensor-rank-2">
+<span id="1-second-order-tensor-rank-2"></span><h4>(1) Second-order tensor (rank 2)<a class="headerlink" href="#second-order-tensor-rank-2" title="Link to this heading"></a></h4>
+<p>A second-order tensor <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> defines a linear mapping between two vectors <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> (<span class="math notranslate nohighlight">\(T:\mathbf{u}\, \rightarrow \mathbf{v}\)</span>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{Tu} = \mathbf{v}
+
+\]</div><span class="equation-number">(1.8)</span></div>
+<p>Special second-order tensors include the identity, symmetric, skew-symmetric, and orthogonal tensors.</p>
+<div class="theory-table"><table>
+<tr>
+<td>▪ 2nd order symmetric tensor</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{S}^{T} = \mathbf{S}&#92;)</span></td>
+<td class="equation-number">(1.9)</td>
+</tr>
+<tr>
+<td>▪ 2nd order skew-symmetric tensor</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{W}^{T} = - \mathbf{W}&#92;)</span></td>
+<td class="equation-number">(1.10)</td>
+</tr>
+<tr>
+<td>▪ 2nd order orthogonal tensor</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{Q}^{T}\mathbf{Q} = \mathbf{I}&#92;)</span></td>
+<td class="equation-number">(1.11)</td>
+</tr>
+</table>
+</div><p>For any vector <span class="math notranslate nohighlight">\(\mathbf{w}\)</span>, its associated skew-symmetric matrix <span class="math notranslate nohighlight">\(\mathbf{W}_{\mathbf{w}}\)</span> is defined by the following relation for every vector <span class="math notranslate nohighlight">\(\mathbf{u}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{W}_{\mathbf{w}}\mathbf{u} = \mathbf{w} \times \mathbf{v}
+
+\]</div><span class="equation-number">(1.12)</span></div>
+<p>The matrix <span class="math notranslate nohighlight">\(\mathbf{W}_{\mathbf{w}}\)</span> satisfying this relation is given below.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{W}_{\mathbf{w}} = \begin{bmatrix} 0 &amp; - w_{3} &amp; w_{2} \\ w_{3} &amp; 0 &amp; - w_{1} \\  - w_{2} &amp; w_{1} &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(1.13)</span></div>
+<p>Relations <span class="math notranslate nohighlight">\(\mathbf{W}_{\mathbf{w}}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{w}\)</span> allow the cross product of two vectors to be written as the product of a second-order tensor and a vector.</p>
+<p>Every second-order tensor can be decomposed into symmetric and skew-symmetric parts.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = \mathbf{S} + \mathbf{W,\ \ where,\ S =}\frac{1}{2}\left( \mathbf{A} + \mathbf{A}^{T} \right),\ \mathbf{W} = \frac{1}{2}\left( \mathbf{A} - \mathbf{A}^{T} \right)
+
+\]</div><span class="equation-number">(1.14)</span></div>
+<p>For example, consider the deformation gradient tensor.</p>
+</section>
+<section id="higher-order-tensors">
+<span id="2-higher-order-tensors"></span><h4>(2) Higher-order tensors<a class="headerlink" href="#higher-order-tensors" title="Link to this heading"></a></h4>
+<p>Equation (1.8) can be applied recursively to define higher-order tensors. For example, a third-order tensor (rank 3) <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> maps an arbitrary vector v linearly to a second-order tensor V (<span class="math notranslate nohighlight">\(\mathbf{A:v\, \rightarrow V}\)</span>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{Av} = \mathbf{V}
+
+\]</div><span class="equation-number">(1.15)</span></div>
+<p>Similarly, a fourth-order tensor can be defined as a linear map from vectors to third-order tensors.</p>
+</section>
+<section id="tensor-product-diadic">
+<span id="3-tensor-productdiadic"></span><h4>(3) Tensor product(diadic)<a class="headerlink" href="#tensor-product-diadic" title="Link to this heading"></a></h4>
+<p>The tensor product uses the scalar component of <span class="math notranslate nohighlight">\(\mathbf{w}\)</span> in the direction <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> and projects the result along <span class="math notranslate nohighlight">\(\mathbf{u}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{u} \otimes \mathbf{v})\mathbf{w} = (\mathbf{w} \cdot \mathbf{v})\mathbf{u}
+
+\]</div><span class="equation-number">(1.16)</span></div>
+<p>The tensor product of two vectors is a second-order tensor with the following properties.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;((\mathbf{u} \otimes \mathbf{v})^{T} = \mathbf{v} \otimes \mathbf{u}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{S}(\mathbf{u} \otimes \mathbf{v}) = \mathbf{Su} \otimes \mathbf{v}&#92;)</span><br><span class="math notranslate nohighlight">&#92;((\mathbf{u} \otimes \mathbf{v})\mathbf{S} = \mathbf{u} \otimes \mathbf{S}^{T}\mathbf{v}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{u} \otimes (\mathbf{v}_{1} + \mathbf{v}_{2}) = \mathbf{u} \otimes \mathbf{v}_{1} + \mathbf{u} \otimes \mathbf{v}_{2}&#92;)</span></td>
+<td class="equation-number">(1.17)</td>
+</tr>
+</table>
+</div><p>The tensor product of two vectors has the following matrix representation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{a} \otimes \mathbf{b} = \mathbf{a}\mathbf{b}^{T} = \begin{pmatrix} a_{1} \\ a_{2} \\ a_{3} \end{pmatrix}\begin{pmatrix} b_{1} &amp; b_{2} &amp; b_{3} \end{pmatrix} = \begin{pmatrix} a_{1}b_{1} &amp; a_{1}b_{2} &amp; a_{1}b_{3} \\ a_{2}b_{1} &amp; a_{2}b_{2} &amp; a_{2}b_{3} \\ a_{3}b_{1} &amp; a_{2}b_{2} &amp; a_{2}b_{3} \end{pmatrix}
+
+\]</div><span class="equation-number">(1.18)</span></div>
+<p>The tensor product can also be defined for higher-order tensors.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{Α} \otimes \mathbf{B}
+
+\]</div><span class="equation-number">(1.19)</span></div>
+</section>
+<section id="tensor-representation">
+<span id="4-tensor-representation"></span><h4>(4) Tensor representation<a class="headerlink" href="#tensor-representation" title="Link to this heading"></a></h4>
+<p>Tensor components can be written using basis vectors and their tensor products. The following expressions give the representations for second-, third-, and fourth-order tensors.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{T} = T_{ij}\mathbf{e}_{i} \otimes \mathbf{e}_{j}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{T} = T_{ijk}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{T} = T_{ijkl}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}\)</span></p>
+</section>
+<section id="double-contraction">
+<span id="5-double-contraction"></span><h4>(5) Double contraction<a class="headerlink" href="#double-contraction" title="Link to this heading"></a></h4>
+<p>Double contraction is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A}:\mathbf{B} = A_{ij}B_{ij}
+
+\]</div><span class="equation-number">(1.20)</span></div>
+<p>The following are examples of double contraction.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}:\mathbf{\varepsilon} \Leftrightarrow \sigma_{ij} = C_{ijkl}\varepsilon_{kl}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi = \mathbf{\xi}:\mathbf{C}:\mathbf{\xi} \Leftrightarrow \phi = \xi_{ij}C_{ijkl}\xi_{kl}&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div></section>
+<section id="decompositions">
+<span id="6-decompositions"></span><h4>(6) Decompositions<a class="headerlink" href="#decompositions" title="Link to this heading"></a></h4>
+<p>Second-order tensors, or matrices, admit several decompositions. The simplest writes a tensor <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> as the sum of symmetric and skew-symmetric parts.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = \mathbf{S} + \mathbf{W}
+
+\]</div><span class="equation-number">(1.21)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> is symmetric and satisfies <span class="math notranslate nohighlight">\(\mathbf{S}^{T} = \mathbf{S}\)</span>, while <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> is skew-symmetric and satisfies <span class="math notranslate nohighlight">\(\mathbf{W}^{T} = - \mathbf{W}\)</span>. Their expressions follow.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{S} = \frac{1}{2}(\mathbf{A} + \mathbf{A}^{T})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{W} = \frac{1}{2}(\mathbf{A} - \mathbf{A}^{T})&#92;)</span></td>
+<td class="equation-number">(1.22)</td>
+</tr>
+</table>
+</div><p>Polar decomposition represents a second-order tensor <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> as the product of an orthogonal tensor and a symmetric tensor.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = \mathbf{QS}
+
+\]</div><span class="equation-number">(1.23)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span> is orthogonal and satisfies <span class="math notranslate nohighlight">\(\mathbf{Q}^{T}\mathbf{Q} = \mathbf{I}\)</span>. The tensor <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> is symmetric and satisfies <span class="math notranslate nohighlight">\(\mathbf{S}^{T} = \mathbf{S}\)</span>.</p>
+<p>Spectral decomposition represents a symmetric tensor in terms of its eigenvalues and eigenvectors. If <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> is symmetric, with eigenvalues <span class="math notranslate nohighlight">\(s_{i}\)</span> and eigenvectors <span class="math notranslate nohighlight">\(\mathbf{e}_{i}\)</span>, its spectral decomposition is as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S} = \sum_{i = 1}^{n}{s_{i}\mathbf{e}_{i} \otimes \mathbf{e}_{i}}
+
+\]</div><span class="equation-number">(1.24)</span></div>
+<p>All eigenvalues of <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> are real because the tensor is symmetric. If <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> is also positive definite, its eigenvalues are positive. The eigenvector directions in the spectral decomposition are called principal axes or principal directions.</p>
+<p>Eigendecomposition expresses a matrix <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> in the following form when it admits a full set of independent eigenvectors.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = \mathbf{X\Lambda}\mathbf{X}^{- 1}
+
+\]</div><span class="equation-number">(1.25)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{\Lambda}\)</span> is the diagonal matrix of eigenvalues and <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> is nonsingular. For a symmetric matrix the decomposition can use an orthogonal matrix, as shown below.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S} = \mathbf{Q\Lambda}\mathbf{Q}^{T}
+
+\]</div><span class="equation-number">(1.26)</span></div>
+<p>The columns of <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span> are mutually orthogonal eigenvectors; the matrix is orthogonal (<span class="math notranslate nohighlight">\(\mathbf{Q}^{T}\mathbf{Q} = \mathbf{I}\)</span>). The entries of <span class="math notranslate nohighlight">\(\mathbf{\Lambda}\)</span> are real eigenvalues.</p>
+<p>For a symmetric matrix, eigendecomposition and the spectral decomposition in tensor notation are equivalent. Expanding the spectral representation of a 3 × 3 matrix in matrix notation gives its eigendecomposition.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S} = \sum_{i = 1}^{3}{s_{i}\mathbf{e}_{i}\mathbf{e}_{i}^{T}} = {s_{1}\mathbf{e}_{1}\mathbf{e}}_{1}^{T} + s_{2}\mathbf{e}_{2}\mathbf{e}_{2}^{T} + {s_{3}\mathbf{e}_{3}\mathbf{e}}_{3}^{T} = \begin{bmatrix} \mathbf{e}_{1} &amp; \mathbf{e}_{2} &amp; \mathbf{e}_{3} \\  \downarrow &amp; \downarrow &amp; \downarrow  \end{bmatrix}\begin{bmatrix} s_{1} &amp; 0 &amp; 0 \\ 0 &amp; s_{2} &amp; 0 \\ 0 &amp; 0 &amp; s_{3} \end{bmatrix}\begin{bmatrix} \mathbf{e}_{1}^{T} &amp; \rightarrow \\ \mathbf{e}_{2}^{T} &amp; \rightarrow \\ \mathbf{e}_{3}^{T} &amp; \rightarrow  \end{bmatrix} = \mathbf{Q\Lambda}\mathbf{Q}^{T}
+
+\]</div><span class="equation-number">(1.27)</span></div>
+<p>Spectral decomposition has many applications. For example, given a symmetric tensor <span class="math notranslate nohighlight">\(S\)</span>, the tensor <span class="math notranslate nohighlight">\(\mathbf{P}\)</span> satisfying <span class="math notranslate nohighlight">\(\mathbf{P} = \mathbf{S}^{\alpha}\)</span> can be derived from the following relations.</p>
+<div class="theory-table"><table>
+<tr>
+<td>▪ Tensor notation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{P} = \sum_{i = 1}^{n}{s_{i}^{\alpha}\mathbf{e}_{i} \otimes \mathbf{e}_{i}}&#92;)</span></td>
+<td class="equation-number">(1.28)</td>
+</tr>
+<tr>
+<td>▪ Matrix notation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{P} = \mathbf{Q}\mathbf{\Lambda}^{\alpha}\mathbf{Q}^{T}&#92;)</span></td>
+<td class="equation-number">(1.29)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{\Lambda}^{\alpha} = diag({s_{1}}^{\alpha},{s_{2}}^{\alpha},...)\)</span>.</p>
+</section>
+</section>
+<section id="coordinate-transformations">
+<span id="114-coordinate-transformations"></span><h3>1.1.4 Coordinate transformations<a class="headerlink" href="#coordinate-transformations" title="Link to this heading"></a></h3>
+<p>A vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> has the following representations in the respective bases.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{a} = a_{i}\mathbf{e}_{i} = {\widetilde{a}}_{i}{\widetilde{\mathbf{e}}}_{i}
+
+\]</div><span class="equation-number">(1.30)</span></div>
+<p>Its components transform as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{a}}_{i} = \left( {\widetilde{\mathbf{e}}}_{i} \cdot \mathbf{e}_{j} \right)a_{j} = R_{ij}a_{j}
+
+\]</div><span class="equation-number">(1.31)</span></div>
+<p>In matrix notation this becomes</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\{ \widetilde{\mathbf{a}} \right\} = \mathbf{R}\left\{ \mathbf{a} \right\}&#92;)</span></td>
+<td>,where</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R} = \begin{bmatrix} {\widetilde{\mathbf{e}}}_{1} \cdot \mathbf{e}_{1} &amp; {\widetilde{\mathbf{e}}}_{1} \cdot \mathbf{e}_{2} &amp; {\widetilde{\mathbf{e}}}_{1} \cdot \mathbf{e}_{3} \\ {\widetilde{\mathbf{e}}}_{2} \cdot \mathbf{e}_{1} &amp; {\widetilde{\mathbf{e}}}_{2} \cdot \mathbf{e}_{2} &amp; {\widetilde{\mathbf{e}}}_{2} \cdot \mathbf{e}_{3} \\ {\widetilde{\mathbf{e}}}_{3} \cdot \mathbf{e}_{1} &amp; {\widetilde{\mathbf{e}}}_{3} \cdot \mathbf{e}_{2} &amp; {\widetilde{\mathbf{e}}}_{3} \cdot \mathbf{e}_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(1.32)</td>
+</tr>
+</table>
+</div><p>R satisfies <span class="math notranslate nohighlight">\(\mathbf{R}^{T}\mathbf{R = I}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{a} = \mathbf{R}^{T}\widetilde{\mathbf{a}}\)</span>.</p>
+<p>A second-order tensor A has the following representations in the two bases.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = A_{ij}\mathbf{e}_{i} \otimes \mathbf{e}_{j} = {\widetilde{A}}_{ij}{\widetilde{\mathbf{e}}}_{i} \otimes {\widetilde{\mathbf{e}}}_{j}
+
+\]</div><span class="equation-number">(1.33)</span></div>
+<p>Using <span class="math notranslate nohighlight">\(\left( \mathbf{a} \otimes \mathbf{b} \right):\left( \mathbf{c} \otimes \mathbf{d} \right) = (\mathbf{a} \cdot \mathbf{c})(\mathbf{b} \cdot \mathbf{d}\)</span> gives the following transformation of tensor components.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{A}}_{ij} = ({\widetilde{\mathbf{e}}}_{i} \cdot \mathbf{e}_{k})A_{kl}(\mathbf{e}_{l} \cdot {\widetilde{\mathbf{e}}}_{j})
+
+\]</div><span class="equation-number">(1.34)</span></div>
+<p>The corresponding matrix expression is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widetilde{\mathbf{A}} = \mathbf{R}\mathbf{A}\mathbf{R}^{T}
+
+\]</div><span class="equation-number">(1.35)</span></div>
+<p>Applying a material model in a finite element formulation can require a change of coordinates for symmetric stress and strain tensors, for example when material properties vary. These tensors are often stored as vectors, so corresponding vector transformations are needed. Let the strain and stress vectors in the global coordinate system (GCS) and local coordinate system (LCS) be defined below.</p>
+<p><strong>GCS</strong></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\{ \mathbf{\varepsilon} \right\} = \begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{yy} &amp; \varepsilon_{zz} &amp; 2\varepsilon_{xy} &amp; 2\varepsilon_{yz} &amp; 2\varepsilon_{zx} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\left\{ \mathbf{\sigma} \right\} = \begin{bmatrix} \sigma_{xx} &amp; \sigma_{yy} &amp; \sigma_{zz} &amp; \sigma_{xy} &amp; \sigma_{yz} &amp; \sigma_{zx} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(1.36)</td>
+</tr>
+</table>
+</div><p><strong>LCS</strong></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\{ \widehat{\mathbf{\varepsilon}} \right\} = \begin{bmatrix} {\widehat{\varepsilon}}_{xx} &amp; {\widehat{\varepsilon}}_{yy} &amp; {\widehat{\varepsilon}}_{zz} &amp; 2{\widehat{\varepsilon}}_{xy} &amp; 2{\widehat{\varepsilon}}_{yz} &amp; 2{\widehat{\varepsilon}}_{zx} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\left\{ \widehat{\mathbf{\sigma}} \right\} = \begin{bmatrix} {\widehat{\sigma}}_{xx} &amp; {\widehat{\sigma}}_{yy} &amp; {\widehat{\sigma}}_{zz} &amp; {\widehat{\sigma}}_{xy} &amp; {\widehat{\sigma}}_{yz} &amp; {\widehat{\sigma}}_{zx} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(1.37)</td>
+</tr>
+</table>
+</div><p>Expanding Eq. (1.34) gives the following transformation matrix.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\{ \widehat{\mathbf{\varepsilon}} \right\} = \mathbf{T}\left\{ \mathbf{\varepsilon} \right\}
+
+\]</div><span class="equation-number">(1.38)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{T} = \ \begin{bmatrix} l_{\widehat{x}x}^{2} &amp; l_{\widehat{x}y}^{2} &amp; l_{\widehat{x}z}^{2} &amp; l_{\widehat{x}x}l_{\widehat{x}y} &amp; l_{\widehat{x}y}l_{\widehat{x}z} &amp; l_{\widehat{x}z}l_{\widehat{x}x} \\ l_{\widehat{y}x}^{2} &amp; l_{\widehat{y}y}^{2} &amp; l_{\widehat{y}z}^{2} &amp; l_{\widehat{y}x}l_{\widehat{y}y} &amp; l_{\widehat{y}y}l_{\widehat{y}z} &amp; l_{\widehat{y}z}l_{\widehat{y}x} \\ l_{\widehat{z}x}^{2} &amp; l_{\widehat{z}y}^{2} &amp; l_{\widehat{z}z}^{2} &amp; l_{\widehat{z}x}l_{\widehat{z}y} &amp; l_{\widehat{z}y}l_{\widehat{z}z} &amp; l_{\widehat{z}z}l_{\widehat{z}x} \\ 2l_{\widehat{x}x}l_{\widehat{y}x} &amp; 2l_{\widehat{x}y}l_{\widehat{x}y} &amp; 2l_{\widehat{x}z}l_{\widehat{y}z} &amp; l_{\widehat{x}x}l_{\widehat{y}y} + l_{\widehat{x}y}l_{\widehat{y}x} &amp; l_{\widehat{x}y}l_{\widehat{y}z} + l_{\widehat{x}z}l_{\widehat{y}y} &amp; l_{\widehat{x}x}l_{\widehat{y}z} + l_{\widehat{x}z}l_{\widehat{y}x} \\ 2l_{\widehat{y}x}l_{\widehat{z}x} &amp; 2l_{\widehat{y}y}l_{\widehat{z}y} &amp; 2l_{\widehat{y}z}l_{\widehat{z}z} &amp; l_{\widehat{y}x}l_{\widehat{z}y} + l_{\widehat{y}y}l_{\widehat{z}x} &amp; l_{\widehat{y}y}l_{\widehat{z}z} + l_{\widehat{y}z}l_{\widehat{z}y} &amp; l_{\widehat{y}x}l_{\widehat{z}z} + l_{\widehat{y}z}l_{\widehat{z}x} \\ 2l_{\widehat{x}x}l_{\widehat{z}x} &amp; 2l_{\widehat{x}y}l_{\widehat{z}y} &amp; 2l_{\widehat{x}z}l_{\widehat{z}z} &amp; l_{\widehat{x}x}l_{\widehat{z}y} + l_{\widehat{x}y}l_{\widehat{z}x} &amp; l_{\widehat{x}y}l_{\widehat{z}z} + l_{\widehat{x}z}l_{\widehat{z}y} &amp; l_{\widehat{x}x}l_{\widehat{z}z} + l_{\widehat{x}z}l_{\widehat{z}x} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.39)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(l_{ij} = \mathbf{e}_{i} \cdot {\widehat{\mathbf{e}}}_{j},\ \ where\ i = x,y,z,\ j = \widehat{x},\widehat{y},\widehat{z}\)</span>. Stress components given in the LCS transform to the GCS as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\{ \mathbf{\sigma} \right\} = \mathbf{T}^{T}\left\{ \widehat{\mathbf{\sigma}} \right\}
+
+\]</div><span class="equation-number">(1.40)</span></div>
+<p>If the constitutive equation has the form <span class="math notranslate nohighlight">\(\left\{ \widehat{\mathbf{\sigma}} \right\} = \lbrack\widehat{\mathbf{C}}\rbrack\left\{ \widehat{\mathbf{\varepsilon}} \right\}\)</span> in the LCS, its GCS representation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\{ \mathbf{\sigma} \right\} = \left\lbrack \mathbf{C} \right\rbrack\left\{ \mathbf{\varepsilon} \right\},\ \ \ \ where\ \ \left\lbrack \mathbf{C} \right\rbrack = \mathbf{T}^{T}\left\lbrack \widehat{\mathbf{C}} \right\rbrack\mathbf{T}
+
+\]</div><span class="equation-number">(1.41)</span></div>
+</section>
+<section id="nonorthogonal-coordinates">
+<span id="115-nonorthogonal-coordinates"></span><h3>1.1.5 Nonorthogonal coordinates<a class="headerlink" href="#nonorthogonal-coordinates" title="Link to this heading"></a></h3>
+<p>So far, vectors and tensors have been represented in Cartesian coordinates. This section introduces nonorthogonal or convective coordinates, which are commonly used in deriving shell elements.</p>
+<section id="id1">
+<span id="1-nonorthogonal-coordinates"></span><h4>(1) Nonorthogonal coordinates<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>Cartesian coordinates use three orthogonal basis vectors <span class="math notranslate nohighlight">\(e_{i}\)</span> (<span class="math notranslate nohighlight">\(i\)</span> = 1, 2, 3). Their orthogonality is expressed as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{e}_{i} \cdot \mathbf{e}_{j} = \delta_{ij}
+
+\]</div><span class="equation-number">(1.42)</span></div>
+<p>In nonorthogonal coordinates, the basis vectors <span class="math notranslate nohighlight">\(\mathbf{g}_{i}\)</span> (<span class="math notranslate nohighlight">\(i\)</span> = 1, 2, 3) need not be mutually orthogonal (<span class="math notranslate nohighlight">\(\mathbf{g}_{i} \cdot \mathbf{g}_{j} \neq \delta_{ij}\)</span>). The vectors <span class="math notranslate nohighlight">\(\mathbf{g}_{i}\)</span> are the covariant basis vectors. The associated contravariant basis vectors <span class="math notranslate nohighlight">\(\mathbf{g}^{i}\)</span> are defined by the following condition.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{i} \cdot \mathbf{g}^{j} = \delta_{i}^{j}
+
+\]</div><span class="equation-number">(1.43)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\delta_{i}^{j}\)</span> is the mixed Kronecker delta (<span class="math notranslate nohighlight">\(\delta_{i}^{j} = 1\ for\ i = j,\ and\ \delta_{i}^{j} = 0\ for\ i \neq j)\)</span>). The quantity <span class="math notranslate nohighlight">\(\ \delta_{i}^{j}\)</span> is equal to <span class="math notranslate nohighlight">\(\delta_{ij}\)</span>; the upper and lower indices distinguish the contravariant and covariant positions.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image001.png" /></p>
+<p class="caption-below"><strong>Figure 2.1</strong> Covariance, contra-variance basis vector in 2D</p>
+<p>In a nonorthogonal coordinate system, vectors and tensors can be expressed in components as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{a} = a^{i}\mathbf{g}_{i} = a_{i}\mathbf{g}^{i}&#92;)</span></td>
+<td class="equation-number">(1.44)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A} = A^{ij}\mathbf{g}_{i} \otimes \mathbf{g}_{j} = A_{ij}\mathbf{g}^{i} \otimes \mathbf{g}^{j}&#92;)</span></td>
+<td class="equation-number">(1.45)</td>
+</tr>
+</table>
+</div><p>Components multiplying the covariant basis are contravariant and carry superscripts. Components multiplying the contravariant basis are covariant and carry subscripts. For example, covariant strain components are the coefficients of the strain tensor expressed in the contravariant basis.</p>
+</section>
+<section id="changing-the-basis-vectors">
+<span id="2-changing-the-basis-vectors"></span><h4>(2) Changing the basis vectors<a class="headerlink" href="#changing-the-basis-vectors" title="Link to this heading"></a></h4>
+<p>A vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> and a tensor <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> can be expressed in the following forms, depending on the basis.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{a} = a_{i}\mathbf{e}_{i} = {\widetilde{a}}_{i}\mathbf{g}^{i} = {\widetilde{a}}^{i}\mathbf{g}_{i}&#92;)</span></td>
+<td class="equation-number">(1.46)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{A} = A_{ij}\mathbf{e}_{i} \otimes \mathbf{e}_{j} = {\widetilde{A}}_{ij}\mathbf{g}^{i} \otimes \mathbf{g}^{j} = {\widetilde{A}}^{ij}\mathbf{g}_{i} \otimes \mathbf{g}_{j}&#92;)</span></td>
+<td class="equation-number">(1.47)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(a_{i}\)</span> and <span class="math notranslate nohighlight">\(A_{ij}\)</span> are components in an orthogonal basis; <span class="math notranslate nohighlight">\({\widetilde{a}}_{i}\)</span> and <span class="math notranslate nohighlight">\({\widetilde{A}}_{ij}\)</span> are covariant components, and <span class="math notranslate nohighlight">\({\widetilde{a}}^{i}\)</span> and <span class="math notranslate nohighlight">\({\widetilde{A}}^{ij}\)</span> are contravariant components. Vector components transform as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(a_{i} = (\mathbf{e}_{i} \cdot \mathbf{g}^{k}){\widetilde{a}}_{k} = (\mathbf{e}_{i} \cdot \mathbf{g}_{k}){\widetilde{a}}^{k}&#92;)</span></td>
+<td class="equation-number">(1.48)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{a}}_{i} = (\mathbf{g}_{i} \cdot \mathbf{e}_{k})a_{k} = (\mathbf{g}_{i} \cdot \mathbf{g}_{k}){\widetilde{a}}^{k}&#92;)</span></td>
+<td class="equation-number">(1.49)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{a}}^{i} = (\mathbf{g}^{i} \cdot \mathbf{e}_{k})a_{k} = (\mathbf{g}^{i} \cdot \mathbf{g}^{k}){\widetilde{a}}_{k}&#92;)</span></td>
+<td class="equation-number">(1.50)</td>
+</tr>
+</table>
+</div><p>Using <span class="math notranslate nohighlight">\((\mathbf{a} \otimes \mathbf{b}) \cdot \mathbf{c} = (\mathbf{b} \cdot \mathbf{c})\mathbf{a}\)</span> gives the corresponding tensor component transformation.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(A_{ij} = (\mathbf{e}_{i} \cdot \mathbf{g}^{k}){\widetilde{A}}_{kl}(\mathbf{g}^{l} \cdot \mathbf{e}_{j}) = (\mathbf{e}_{i} \cdot \mathbf{g}_{k}){\widetilde{A}}^{kl}(\mathbf{g}_{l} \cdot \mathbf{e}_{j})&#92;)</span></td>
+<td class="equation-number">(1.51)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{A}}_{ij} = (\mathbf{g}^{i} \cdot \mathbf{e}_{k})A_{kl}(\mathbf{e}_{l} \cdot \mathbf{g}^{j}) = (\mathbf{g}^{i} \cdot \mathbf{g}_{k}){\widetilde{A}}^{kl}(\mathbf{g}_{l} \cdot \mathbf{g}^{j})&#92;)</span></td>
+<td class="equation-number">(1.52)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{A}}^{ij} = (\mathbf{g}_{i} \cdot \mathbf{e}_{k})A_{kl}(\mathbf{g}_{j} \cdot \mathbf{e}_{l}) = (\mathbf{g}_{i} \cdot \mathbf{g}^{k}){\widetilde{A}}_{kl}(\mathbf{g}^{l} \cdot \mathbf{g}_{j})&#92;)</span></td>
+<td class="equation-number">(1.53)</td>
+</tr>
+</table>
+</div></section>
+<section id="relation-between-covariant-and-contravariant-basis-vectors">
+<span id="3-relation-between-covariant-and-contravariant-basis-vectors"></span><h4>(3) Relation between covariant and contravariant basis vectors<a class="headerlink" href="#relation-between-covariant-and-contravariant-basis-vectors" title="Link to this heading"></a></h4>
+<p>Equations (1.42) and (1.43) imply the following identity matrix relations for orthogonal and nonorthogonal bases.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I} = \mathbf{e}_{i} \otimes \mathbf{e}_{i} = \mathbf{e}_{1} \otimes \mathbf{e}_{1} + \mathbf{e}_{2} \otimes \mathbf{e}_{2} + \mathbf{e}_{3} \otimes \mathbf{e}_{3}&#92;)</span></td>
+<td class="equation-number">(1.54)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I} = \mathbf{g}_{i} \otimes \mathbf{g}^{i} = \mathbf{g}_{1} \otimes \mathbf{g}^{1} + \mathbf{g}_{2} \otimes \mathbf{g}^{2} + \mathbf{g}_{3} \otimes \mathbf{g}^{3}&#92;)</span></td>
+<td class="equation-number">(1.55)</td>
+</tr>
+</table>
+</div><p>Given the covariant basis vectors, the contravariant basis vectors can therefore be calculated as follows, with <span class="math notranslate nohighlight">\(\mathbf{g}_{i}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}^{i}\)</span> arranged as indicated in the matrix expression.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} (\mathbf{g}_{1})^{T} \rightarrow \\ (\mathbf{g}_{2})^{T} \rightarrow \\ (\mathbf{g}_{3})^{T} \rightarrow  \end{bmatrix}\begin{bmatrix} \begin{array}{r} \mathbf{g}^{1} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{2} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{3} \\  \downarrow  \end{array} \end{bmatrix} = \mathbf{I}&#92;)</span></td>
+<td>⇒</td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \begin{array}{r} \mathbf{g}^{1} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{2} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{3} \\  \downarrow  \end{array} \end{bmatrix} = \begin{bmatrix} (\mathbf{g}_{1})^{T} \rightarrow \\ (\mathbf{g}_{2})^{T} \rightarrow \\ (\mathbf{g}_{3})^{T} \rightarrow  \end{bmatrix}^{- 1}&#92;)</span></td>
+<td class="equation-number">(1.56)</td>
+</tr>
+</table>
+</div><p>Crisfield (1997) gives an alternative construction. Expressing <span class="math notranslate nohighlight">\(\mathbf{g}_{i}\)</span> in the contravariant basis gives <span class="math notranslate nohighlight">\(\mathbf{g}_{i} = a_{ik}\mathbf{g}^{j}\)</span>. Taking the dot product of both sides with <span class="math notranslate nohighlight">\(\mathbf{g}_{j}\)</span> gives the following relation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{i} = g_{ij}\mathbf{g}^{j},\ \ \ where\ g_{ij} = \mathbf{g}_{i} \cdot \mathbf{g}_{j}
+
+\]</div><span class="equation-number">(1.57)</span></div>
+<p>Similarly,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}^{i} = g^{ij}\mathbf{g}_{j},\ \ \ where\ g^{ij} = \mathbf{g}^{i} \cdot \mathbf{g}^{j}
+
+\]</div><span class="equation-number">(1.58)</span></div>
+<p>where <span class="math notranslate nohighlight">\(g_{ij}\)</span> and <span class="math notranslate nohighlight">\(g^{ij}\)</span> are called metric tensors. Taking the dot product of both sides of Eq. (1.57) with <span class="math notranslate nohighlight">\(\mathbf{g}^{k}\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{i}\mathbf{\cdot}\mathbf{g}^{k} = \delta_{i}^{k} = \ g_{ij}\mathbf{g}^{j}\mathbf{\cdot}\mathbf{g}^{k}\mathbf{=}g_{ij}g^{jk}
+
+\]</div><span class="equation-number">(1.59)</span></div>
+<p>Thus <span class="math notranslate nohighlight">\(\left\lbrack g_{ij} \right\rbrack\)</span> and <span class="math notranslate nohighlight">\(\lbrack g^{ij}\rbrack\)</span> are inverses.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\lbrack g^{ij} \right\rbrack = \left\lbrack g_{ij} \right\rbrack^{- 1}
+
+\]</div><span class="equation-number">(1.60)</span></div>
+<p>Compute <span class="math notranslate nohighlight">\(\left\lbrack g_{ij} \right\rbrack\)</span> first, invert it to obtain <span class="math notranslate nohighlight">\(\left\lbrack g^{ij} \right\rbrack\)</span>, and then use Eq. (1.57) to find the contravariant basis vectors. The following derivation shows the equivalence of the two constructions.</p>
+<p>Introduce the following matrix notation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\lbrack g_{ij} \right\rbrack = \mathbf{J}^{T}\mathbf{J},\ where\mathbf{\ J} = \begin{bmatrix} \begin{array}{r} \mathbf{g}_{1} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{2} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{3} \\  \downarrow  \end{array} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.61)</span></div>
+<p>Equation (1.57) can also be written in matrix form.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \begin{array}{r} \mathbf{g}^{1} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{2} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{3} \\  \downarrow  \end{array} \end{bmatrix} = \left\lbrack g^{ij} \right\rbrack^{T}\begin{bmatrix} \begin{array}{r} \mathbf{g}_{1} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{2} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{3} \\  \downarrow  \end{array} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.62)</span></div>
+<p>Substituting the inverse relation <span class="math notranslate nohighlight">\(\left\lbrack g^{ij} \right\rbrack = \left\lbrack g_{ij} \right\rbrack^{- 1}\)</span> and simplifying gives the following result.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \begin{array}{r} \mathbf{g}^{1} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{2} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}^{3} \\  \downarrow  \end{array} \end{bmatrix} = \left\lbrack g^{ij} \right\rbrack^{T}\mathbf{J =}\left( \mathbf{J}^{T}\mathbf{J} \right)^{\mathbf{-}T}\mathbf{J =}\mathbf{J}^{- T}
+
+\]</div><span class="equation-number">(1.63)</span></div>
+</section>
+<section id="natural-coordinates-and-the-jacobian">
+<span id="4-natural-coordinates-and-the-jacobian"></span><h4>(4) Natural coordinates and the Jacobian<a class="headerlink" href="#natural-coordinates-and-the-jacobian" title="Link to this heading"></a></h4>
+<p>Elements such as shells can be formulated in a nonorthogonal coordinate system derived from the natural coordinates. Assume the deformed configuration <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> is mapped from the natural coordinates <span class="math notranslate nohighlight">\(\mathbf{r} = (r,\, s,\, t)\)</span> (<span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{x}(r,s,t)\)</span>). The covariant basis vectors in the resulting coordinate system are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \frac{\partial\mathbf{x}}{\partial r},\ \ \mathbf{g}_{s} = \frac{\partial\mathbf{x}}{\partial s},\ \ \mathbf{g}_{t} = \frac{\partial\mathbf{x}}{\partial t}\ \ \ \ \ \ or\ \ \ \ \mathbf{g}_{i} = \frac{\partial\mathbf{x}}{\partial r_{i}}
+
+\]</div><span class="equation-number">(1.64)</span></div>
+<p>The Jacobian matrix is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \frac{\partial\mathbf{x}}{\partial\mathbf{r}} = \nabla_{\mathbf{r}}\mathbf{x} = \begin{bmatrix} \begin{array}{r} \mathbf{g}_{r} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{s} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{t} \\  \downarrow  \end{array} \end{bmatrix} = \begin{bmatrix} \frac{\partial\mathbf{x}}{\partial r} &amp; \frac{\partial\mathbf{x}}{\partial s} &amp; \frac{\partial\mathbf{x}}{\partial t} \\  \downarrow &amp; \downarrow &amp; \downarrow  \end{bmatrix} = \begin{bmatrix} \frac{\partial x}{\partial r} &amp; \frac{\partial x}{\partial s} &amp; \frac{\partial x}{\partial t} \\ \frac{\partial y}{\partial r} &amp; \frac{\partial y}{\partial s} &amp; \frac{\partial y}{\partial t} \\ \frac{\partial z}{\partial r} &amp; \frac{\partial z}{\partial s} &amp; \frac{\partial z}{\partial t} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.65)</span></div>
+<p>The covariant basis vectors and Jacobian can likewise be defined for the undeformed configuration <span class="math notranslate nohighlight">\(\mathbf{X} = \mathbf{X}(r,s,t)\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}_{r} = \frac{\partial\mathbf{X}}{\partial r},\ \ \mathbf{G}_{s} = \frac{\partial\mathbf{X}}{\partial s},\ \ \mathbf{G}_{t} = \frac{\partial\mathbf{X}}{\partial t}\ \ \ \ \ \ or\ \ \ \ \mathbf{G}_{i} = \frac{\partial\mathbf{X}}{\partial r_{i}}
+
+\]</div><span class="equation-number">(1.66)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}_{0} = \frac{\partial\mathbf{X}}{\partial\mathbf{r}} = \nabla_{\mathbf{r}}\mathbf{X} = \begin{bmatrix} \begin{array}{r} \mathbf{G}_{r} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{G}_{s} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{G}_{t} \\  \downarrow  \end{array} \end{bmatrix} = \begin{bmatrix} \frac{\partial\mathbf{X}}{\partial r} &amp; \frac{\partial\mathbf{X}}{\partial s} &amp; \frac{\partial\mathbf{X}}{\partial t} \\  \downarrow &amp; \downarrow &amp; \downarrow  \end{bmatrix} = \begin{bmatrix} \frac{\partial X}{\partial r} &amp; \frac{\partial X}{\partial s} &amp; \frac{\partial X}{\partial t} \\ \frac{\partial Y}{\partial r} &amp; \frac{\partial Y}{\partial s} &amp; \frac{\partial Y}{\partial t} \\ \frac{\partial Z}{\partial r} &amp; \frac{\partial Z}{\partial s} &amp; \frac{\partial Z}{\partial t} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.67)</span></div>
+</section>
+<section id="deformation-and-strain">
+<span id="5-deformation-and-strain"></span><h4>(5) Deformation and strain<a class="headerlink" href="#deformation-and-strain" title="Link to this heading"></a></h4>
+<p>Let <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> describe the configurations before and after deformation. The following derivation expresses the deformation gradient <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> as a tensor product of the current covariant basis vectors <span class="math notranslate nohighlight">\(\mathbf{g}_{i}\)</span> and the reference contravariant basis vectors <span class="math notranslate nohighlight">\(\mathbf{G}^{i}\)</span>, with summation over the basis index.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \frac{\partial\mathbf{x}}{\partial\mathbf{X}} = \frac{\partial\mathbf{x}}{\partial X_{j}} \otimes \mathbf{e}_{j} = \frac{\partial\mathbf{x}}{\partial r_{k}}\frac{\partial r_{k}}{\partial X_{j}} \otimes \mathbf{e}_{j} = \frac{\partial\mathbf{x}}{\partial r_{k}} \otimes \frac{\partial r_{k}}{\partial X_{j}}\mathbf{e}_{j} = \frac{\partial\mathbf{x}}{\partial r_{k}} \otimes \frac{\partial r_{k}}{\partial\mathbf{X}} = \mathbf{g}_{k} \otimes \mathbf{G}^{k}
+
+\]</div><span class="equation-number">(1.68)</span></div>
+<p>Collecting terms gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F} = \mathbf{g}_{i} \otimes \mathbf{G}^{i} = \mathbf{g}_{r} \otimes \mathbf{G}^{r} + \mathbf{g}_{s} \otimes \mathbf{G}^{s} + \mathbf{g}_{t} \otimes \mathbf{G}^{t}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \ \  = \begin{bmatrix} \begin{array}{r} \mathbf{g}_{r} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{s} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{t} \\  \downarrow  \end{array} \end{bmatrix}\begin{bmatrix} (\mathbf{G}^{r})^{T} \rightarrow \\ (\mathbf{G}^{s})^{T} \rightarrow \\ (\mathbf{G}^{t})^{T} \rightarrow  \end{bmatrix} = \begin{bmatrix} \begin{array}{r} \mathbf{g}_{r} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{s} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{g}_{t} \\  \downarrow  \end{array} \end{bmatrix}\begin{bmatrix} \begin{array}{r} \mathbf{G}_{r} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{G}_{s} \\  \downarrow  \end{array} &amp; \begin{array}{r} \mathbf{G}_{t} \\  \downarrow  \end{array} \end{bmatrix}^{- 1} = \mathbf{J}\mathbf{J}_{0}^{- 1}&#92;)</span></td>
+<td class="equation-number">(1.69)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{J}_{0}\)</span> are the Jacobians before and after deformation. The chain rule also gives this relation directly.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \frac{\partial\mathbf{x}}{\partial\mathbf{X}} = \frac{\partial\mathbf{x}}{\partial\mathbf{r}}\frac{\partial\mathbf{r}}{\partial\mathbf{X}} = \frac{\partial\mathbf{x}}{\partial\mathbf{r}}(\frac{\partial\mathbf{X}}{\partial\mathbf{r}})^{- 1} = \mathbf{J}\mathbf{J}_{0}^{- 1}
+
+\]</div><span class="equation-number">(1.70)</span></div>
+<p>By analogy with <span class="math notranslate nohighlight">\(d\mathbf{x} = \mathbf{F}d\mathbf{X}\)</span>, the following expression holds.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{i} = \mathbf{F}\mathbf{G}_{i}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{g}^{i} = \mathbf{F}^{- T}\mathbf{G}^{i}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\mathbf{G}_{i} = \mathbf{F}^{- 1}\mathbf{g}_{i}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\mathbf{G}^{i} = \mathbf{F}^{T}\mathbf{g}^{i}&#92;)</span></td>
+<td class="equation-number">(1.71)</td>
+</tr>
+</table>
+</div><p>The Green strain tensor follows from its definition.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E} = \frac{1}{2}(\mathbf{F}^{T}\mathbf{F} - \mathbf{I}) = \frac{1}{2}((\mathbf{g}_{i} \otimes \mathbf{G}^{i})^{T}(\mathbf{g}_{j} \otimes \mathbf{G}^{j}) - (\mathbf{G}_{i} \otimes \mathbf{G}^{j})\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \ \ \  = \frac{1}{2}(\mathbf{g}_{i} \cdot \mathbf{g}_{i} - \mathbf{G}_{i} \cdot \mathbf{G}_{j})\mathbf{G}^{i} \otimes \mathbf{G}^{j}&#92;)</span></td>
+<td class="equation-number">(1.72)</td>
+</tr>
+</table>
+</div><p>The covariant Green strain components associated with the contravariant basis and their second-order tensor representation are therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ij} = \frac{1}{2}\left( \mathbf{g}_{i} \cdot \mathbf{g}_{j} - \mathbf{G}_{i} \cdot \mathbf{G}_{j} \right)\ \ or\ \ \ \ \left\lbrack \mathbf{E} \right\rbrack = \left\lbrack E_{ij} \right\rbrack = \frac{1}{2}(\mathbf{J}^{T}\mathbf{J} - \mathbf{J}_{0}^{T}\mathbf{J}_{0})
+
+\]</div><span class="equation-number">(1.73)</span></div>
+<p>Green strain can also be expressed in terms of displacement. Applying <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{X + u}\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{i} = \frac{\partial\mathbf{x}}{\partial r_{i}} = \frac{\partial(\mathbf{X + u)}}{\partial r_{i}} = \mathbf{G}_{i} + \frac{\partial\mathbf{u}}{\partial r_{i}}
+
+\]</div><span class="equation-number">(1.74)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ij} = \frac{1}{2}\left( \frac{\partial\mathbf{u}}{\partial r_{i}} \cdot \mathbf{G}_{j} + \mathbf{G}_{i} \cdot \frac{\partial\mathbf{u}}{\partial r_{j}} + \frac{\partial\mathbf{u}}{\partial r_{i}} \cdot \frac{\partial\mathbf{u}}{\partial r_{j}} \right)
+
+\]</div><span class="equation-number">(1.75)</span></div>
+<p>The last term is nonlinear. In vector form, Green strain is <span class="math notranslate nohighlight">\(\begin{bmatrix} E_{rr} &amp; E_{ss} &amp; E_{tt} &amp; 2E_{rs} &amp; 2E_{st} &amp; 2E_{tr}\ \  \end{bmatrix}^{T}\)</span> and can be evaluated component by component.</p>
+<p>Green strain can be separated into a linear (infinitesimal) strain <span class="math notranslate nohighlight">\(e_{ij}\)</span> and a nonlinear contribution <span class="math notranslate nohighlight">\(\eta_{ij}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+e_{ij} = \frac{1}{2}\left( \frac{\partial\mathbf{u}}{\partial r_{i}} \cdot \mathbf{G}_{j} + \mathbf{G}_{i} \cdot \frac{\partial\mathbf{u}}{\partial r_{j}} \right)
+
+\]</div><span class="equation-number">(1.76)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\eta_{ij} = \frac{1}{2}\frac{\partial\mathbf{u}}{\partial r_{i}} \cdot \frac{\partial\mathbf{u}}{\partial r_{j}}
+
+\]</div><span class="equation-number">(1.77)</span></div>
+</section>
+<section id="work">
+<span id="6-work"></span><h4>(6) Work<a class="headerlink" href="#work" title="Link to this heading"></a></h4>
+<p>The principle of virtual work involves the contraction of two tensors. In nonorthogonal coordinates, this product takes the following form.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+W = \mathbf{A}:\mathbf{B} = A_{ij}B^{ij} = A^{ij}B_{ij}
+
+\]</div><span class="equation-number">(1.78)</span></div>
+</section>
+</section>
+<section id="vector-tensor-analysis">
+<span id="116-vector-tensor-analysis"></span><h3>1.1.6 Vector &amp; tensor analysis<a class="headerlink" href="#vector-tensor-analysis" title="Link to this heading"></a></h3>
+<p>A field assigns a physical quantity to each point in space. The quantity may be scalar, vector, or tensor valued. Examples include a temperature field <span class="math notranslate nohighlight">\(T(\mathbf{x})\)</span>, a velocity field <span class="math notranslate nohighlight">\(\mathbf{v}(\mathbf{x})\)</span>, and a stress field <span class="math notranslate nohighlight">\(\mathbf{\sigma}(\mathbf{x})\)</span>.</p>
+<section id="differential-operators">
+<span id="1-differential-operators"></span><h4>(1) Differential operators<a class="headerlink" href="#differential-operators" title="Link to this heading"></a></h4>
+<p>For a scalar field <span class="math notranslate nohighlight">\(f(\mathbf{x})\)</span> in three dimensions, the directional derivative at <span class="math notranslate nohighlight">\(\mathbf{x}_{0}\)</span> along a vector <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> is defined by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla f\left( \mathbf{x}_{0} \right) \cdot \mathbf{u =}Df\left( \mathbf{x}_{0} \right)\left\lbrack \mathbf{u} \right\rbrack
+
+\]</div><span class="equation-number">(1.79)</span></div>
+<p>The vector <span class="math notranslate nohighlight">\(\nabla f\left( \mathbf{x}_{0} \right)\)</span> is called the gradient of <span class="math notranslate nohighlight">\(f\)</span> at <span class="math notranslate nohighlight">\(\mathbf{x}_{0}\)</span>. Differentiating gives the following expression for the gradient of a scalar field.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla f\left( \mathbf{x} \right) = \frac{\partial f\left( \mathbf{x} \right)}{\partial\mathbf{x}} = \frac{\partial f}{\partial x_{i}}\mathbf{e}_{i} = \begin{bmatrix} \frac{\partial f}{\partial x_{1}} &amp; \frac{\partial f}{\partial x_{2}} &amp; \frac{\partial f}{\partial x_{3}} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.80)</span></div>
+<p>The gradient of a vector field is defined analogously. At <span class="math notranslate nohighlight">\(\mathbf{x}_{0}\)</span>, the derivative of the vector field v(x) is a second-order tensor <span class="math notranslate nohighlight">\(\nabla\mathbf{v}\left( \mathbf{x}_{\mathbf{0}} \right)\)</span>. The directional derivative along <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> is given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla\mathbf{v}\left( \mathbf{x}_{0} \right)\mathbf{u =}D\mathbf{v}\left( \mathbf{x}_{0} \right)\left\lbrack \mathbf{u} \right\rbrack
+
+\]</div><span class="equation-number">(1.81)</span></div>
+<p>The gradient of the vector field is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla\mathbf{v}(\mathbf{x}) = \frac{\partial\mathbf{v}(\mathbf{x})}{\partial\mathbf{x}} = \frac{\partial v_{i}}{\partial x_{j}}\mathbf{e}_{i} \otimes \mathbf{e}_{j} = \begin{bmatrix} \frac{\partial v_{1}}{\partial x_{1}} &amp; \frac{\partial v_{1}}{\partial x_{2}} &amp; \frac{\partial v_{1}}{\partial x_{3}} \\ \frac{\partial v_{2}}{\partial x_{1}} &amp; \frac{\partial v_{2}}{\partial x_{2}} &amp; \frac{\partial v_{2}}{\partial x_{3}} \\ \frac{\partial v_{3}}{\partial x_{1}} &amp; \frac{\partial v_{3}}{\partial x_{2}} &amp; \frac{\partial v_{3}}{\partial x_{3}} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.82)</span></div>
+<p>Differentiation with respect to a second-order tensor can be defined analogously. The derivative of a scalar function with respect to a second-order tensor is itself a tensor.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial W(\mathbf{\varepsilon})}{\partial\mathbf{\varepsilon}} = \partial_{\mathbf{\varepsilon}}W(\mathbf{\varepsilon}) = \frac{\partial W}{\partial\varepsilon_{ij}}\mathbf{e}_{i} \otimes \mathbf{e}_{j}
+
+\]</div><span class="equation-number">(1.83)</span></div>
+<p>For example, in hyperelasticity the stress can be obtained by differentiating the strain energy with respect to strain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \frac{\partial W}{\partial\mathbf{\varepsilon}} \Leftrightarrow \sigma_{ij}\mathbf{e}_{i} \otimes \mathbf{e}_{j} = \frac{\partial W}{\partial\varepsilon_{ij}}\mathbf{e}_{i} \otimes \mathbf{e}_{j}
+
+\]</div><span class="equation-number">(1.84)</span></div>
+<p>For an isotropic linear elastic material this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \frac{\partial^{2}W}{\partial\mathbf{\varepsilon}^{2}}:\mathbf{\varepsilon} = \mathbf{C}:\mathbf{\varepsilon} \Leftrightarrow \sigma_{ij} = \frac{\partial^{2}W}{\partial\varepsilon_{ij}\partial\varepsilon_{kl}}\varepsilon_{kl} = C_{ijkl}\varepsilon_{kl}
+
+\]</div><span class="equation-number">(1.85)</span></div>
+<p>The divergence of a vector field is the sum of the derivatives of its components in their respective coordinate directions. It maps a vector field to a scalar field.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+div\ \mathbf{v} = tr\ \left( \nabla\mathbf{v} \right) = \nabla\mathbf{v}:\mathbf{I} = \frac{\partial v_{i}}{\partial x_{i}} = \frac{\partial v_{x}}{\partial x} + \frac{\partial v_{y}}{\partial y} + \frac{\partial v_{z}}{\partial z}
+
+\]</div><span class="equation-number">(1.86)</span></div>
+<p>The curl <span class="math notranslate nohighlight">\(\nabla \times \ \mathbf{v}\)</span> of a vector field is a vector field defined by the cross product of the differential operator <span class="math notranslate nohighlight">\(\nabla = \begin{bmatrix} \frac{\partial}{\partial x_{1}} &amp; \frac{\partial}{\partial x_{2}} &amp; \frac{\partial}{\partial x_{3}} \end{bmatrix}\)</span> with that field.</p>
+</section>
+<section id="integral-theorem">
+<span id="2-integral-theorem"></span><h4>(2) Integral theorem<a class="headerlink" href="#integral-theorem" title="Link to this heading"></a></h4>
+<p>Gauss’s theorem expresses a volume integral of the directional derivatives of a scalar field as a surface integral. Its mathematical form is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_{\Omega}^{}\frac{\partial f\left( \mathbf{x} \right)}{\partial x_{i}}d\Omega = \int_{\Gamma}^{}{f\left( \mathbf{x} \right)n_{i}}d\Gamma\ \ \ \ \ \ \ or\ \ \ \ \ \ \int_{\Omega}^{}{\nabla f\left( \mathbf{x} \right)}d\Omega = \int_{\Gamma}^{}{f\left( \mathbf{x} \right)\mathbf{n}}d\Gamma\ \ \ or&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\int_{\Omega}^{}{(\frac{\partial f}{\partial x}\mathbf{i} + \frac{\partial f}{\partial y}\mathbf{j} + \frac{\partial f}{\partial z}\mathbf{k})d\Omega\ } = \int_{\Gamma}^{}{f\left( \mathbf{x} \right)(n_{x}\mathbf{i} + n_{y}\mathbf{j} + n_{z}\mathbf{k})d\Gamma\ }&#92;)</span></td>
+<td class="equation-number">(1.87)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(f\left( \mathbf{x} \right)\)</span> is a continuous (C0) scalar function. The equality holds component by component.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image002.png" /></p>
+<p class="caption-below"><strong>Figure 2.2</strong> Gauss’ theorem</p>
+<p>Analogous relations hold for vector and tensor fields. For a vector field, the divergence theorem reads</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\ \int_{\Omega}^{}\frac{\partial v_{i}\left( \mathbf{x} \right)}{\partial x_{i}}d\Omega = \int_{\Gamma}^{}{v_{i}\left( \mathbf{x} \right)n_{i}}d\Gamma\ \ \ \ \ \ \ or\ \ \ \ \ \ \int_{\Omega}^{}{\nabla \cdot \mathbf{v}\left( \mathbf{x} \right)}d\Omega = \int_{\Gamma}^{}{\mathbf{v}\left( \mathbf{x} \right) \cdot \mathbf{n}}d\Gamma\ \ \ \ \ or&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\int_{\Omega}^{}{(\frac{\partial v_{x}}{\partial x} + \frac{\partial v_{y}}{\partial y} + \frac{\partial v_{z}}{\partial z})d\Omega\ } = \int_{\Gamma}^{}{(v_{x}n_{x} + v_{y}n_{y} + v_{z}n_{z})d\Gamma\ }&#92;)</span></td>
+<td class="equation-number">(1.88)</td>
+</tr>
+</table>
+</div><p>For a tensor field it extends to</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}\frac{\partial v_{i}\left( \mathbf{x} \right)}{\partial x_{j}}d\Omega = \int_{\Gamma}^{}{v_{i}\left( \mathbf{x} \right)n_{j}}d\Gamma\ \ \ \ \ \ \ or\ \ \ \ \ \ \int_{\Omega}^{}{\nabla\mathbf{v}\left( \mathbf{x} \right)}d\Omega = \int_{\Gamma}^{}{\mathbf{v}\left( \mathbf{x} \right) \otimes \mathbf{n}}d\Gamma
+
+\]</div><span class="equation-number">(1.89)</span></div>
+<p>Green’s theorem in two dimensions relates an area integral to a line integral.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{A}^{}{\left( \frac{\partial Q(x,y)}{\partial x} - \frac{\partial P(x,y)}{\partial y} \right)dA} = \oint_{C}^{}{P(x,y)dx + Q(x,y)dy}
+
+\]</div><span class="equation-number">(1.90)</span></div>
+<p>Green’s theorem can be interpreted as the two-dimensional divergence theorem. The left side is an area integral. The right side is a line integral around the boundary curve C, traversed counterclockwise.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image003.png" /></p>
+<p class="caption-below"><strong>Figure 2.3</strong> Green’s theorem</p>
+<p>Green’s theorem can be used to calculate area. Setting <span class="math notranslate nohighlight">\(Q(x,y) = 0,\ \ \ P(x,y) = y\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+A = \int_{A}^{}{dA} = \oint_{C}^{}{ydx}
+
+\]</div><span class="equation-number">(1.91)</span></div>
+<p>Section moments can likewise be expressed as line integrals.</p>
+</section>
+</section>
+</section>
+<section id="continuum-mechanics">
+<span id="12-continuum-mechanics"></span><h2>1.2 Continuum mechanics<a class="headerlink" href="#continuum-mechanics" title="Link to this heading"></a></h2>
+<p>Continuum mechanics provides the foundation for nonlinear finite element analysis. It represents the properties and response of a solid or fluid by smooth functions of position, allowing a finite number of discontinuities. For example, a continuum constitutive model for a crystalline material neglects microscopic inhomogeneities and treats the properties and response as smooth between discontinuities. The purpose is to model the macroscopic behavior of fluids, solids, and structures.</p>
+<section id="motion">
+<span id="121-motion"></span><h3>1.2.1 Motion<a class="headerlink" href="#motion" title="Link to this heading"></a></h3>
+<section id="initial-undefomed-configuration-vs-current-deformed-configuration">
+<span id="1-initialundefomed-configuration-vs-currentdeformed-configuration"></span><h4>(1) Initial(undefomed) configuration vs. current(deformed configuration)<a class="headerlink" href="#initial-undefomed-configuration-vs-current-deformed-configuration" title="Link to this heading"></a></h4>
+<p>The region occupied by a body in its initial state is the initial or undeformed configuration. After deformation it occupies the current or deformed configuration. The configuration used to formulate a relation is its reference configuration; unless otherwise stated, this is the initial configuration. Subscript 0 denotes the initial domain <span class="math notranslate nohighlight">\(\Omega_{0}\)</span> and its boundary <span class="math notranslate nohighlight">\(\Gamma_{0}\)</span>. The current domain <span class="math notranslate nohighlight">\(\Omega\)</span> and boundary <span class="math notranslate nohighlight">\(\Gamma\)</span> have no such subscript. <strong class="tm-ref">Figure 2.4</strong> illustrates the two configurations.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image004.png" /></p>
+<p class="caption-below"><strong>Figure 2.4</strong> Initial and deformed configurations</p>
+</section>
+<section id="id2">
+<span id="2-motion"></span><h4>(2) Motion<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be the initial position vector of a particle, also called a material point. Its position after deformation, <span class="math notranslate nohighlight">\(x\)</span>, is given by the following mapping.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x} = \varphi(\mathbf{X},t)
+
+\]</div><span class="equation-number">(1.92)</span></div>
+<p>This mapping describes the motion of the body. The time-independent <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> is called the material or Lagrangian coordinate. The spatial or Eulerian coordinate <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> denotes the position at time <span class="math notranslate nohighlight">\(t\)</span> of the point initially at <span class="math notranslate nohighlight">\(X\)</span>. The notation <span class="math notranslate nohighlight">\(\mathbf{x}(\mathbf{X},t)\)</span> is also used for <span class="math notranslate nohighlight">\(\varphi(\mathbf{X},t)\)</span>. Although <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> can be described in different coordinate systems, they are usually expressed in the same basis, as in <strong class="tm-ref">Figure 2.4</strong>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{X} = X_{i}\mathbf{e}_{i}&#92;)</span> ; <span class="math notranslate nohighlight">&#92;(\mathbf{x} = x_{i}\mathbf{e}_{i}&#92;)</span></td>
+<td class="equation-number">(1.93)</td>
+</tr>
+</table>
+</div></section>
+<section id="lagrangian-vs-eulerian-description">
+<span id="3-lagrangian-vs-eulerian-description"></span><h4>(3) Lagrangian vs. Eulerian description<a class="headerlink" href="#lagrangian-vs-eulerian-description" title="Link to this heading"></a></h4>
+<p>A Lagrangian or material description specifies motion, deformation, or response by labeling a material point with its initial position <span class="math notranslate nohighlight">\(X\)</span>. An Eulerian or spatial description uses its current spatial position <span class="math notranslate nohighlight">\(x\)</span>. For example, <span class="math notranslate nohighlight">\(\rho = \rho(X,t)\)</span> gives the density at time <span class="math notranslate nohighlight">\(t\)</span> of the particle initially at <span class="math notranslate nohighlight">\(X\)</span>. In contrast, <span class="math notranslate nohighlight">\(\rho = \rho(x,t)\)</span> gives the density at the point currently at <span class="math notranslate nohighlight">\(x\)</span>, which was initially at <span class="math notranslate nohighlight">\(X\)</span>. The expressions <span class="math notranslate nohighlight">\(\rho = \rho(X,t)\)</span> and <span class="math notranslate nohighlight">\(\rho = \rho(x,t)\)</span> thus represent the same density in different variables. Solid mechanics commonly uses a Lagrangian description and fluid mechanics an Eulerian description.</p>
+</section>
+<section id="displacement-velocity-and-acceleration">
+<span id="4-displacement-velocity-and-acceleration"></span><h4>(4) Displacement, velocity, and acceleration<a class="headerlink" href="#displacement-velocity-and-acceleration" title="Link to this heading"></a></h4>
+<p>A material point’s displacement is its current position minus its initial position (<strong class="tm-ref">Figure 2.4</strong>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}(\mathbf{X},t) = \mathbf{x}(\mathbf{X},t) - \mathbf{X} = \varphi(\mathbf{X},t) - \varphi(\mathbf{X},0)
+
+\]</div><span class="equation-number">(1.94)</span></div>
+<p>Velocity <span class="math notranslate nohighlight">\(\mathbf{v}(\mathbf{X},t)\)</span> is the time rate of change of the material point’s current position at time <span class="math notranslate nohighlight">\(t\)</span>. Acceleration <span class="math notranslate nohighlight">\(\mathbf{a}(\mathbf{X},t)\)</span> is the time rate of change of velocity.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{v}\left( \mathbf{X},t \right) = \frac{\partial\mathbf{x}\left( \mathbf{X},t \right)}{\partial t} = \frac{\partial\mathbf{u}\left( \mathbf{X},t \right)}{\partial t}&#92;)</span></td>
+<td class="equation-number">(1.95)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{a}(\mathbf{X},t) = \frac{\partial\mathbf{v}(\mathbf{X},t)}{\partial t} = \frac{\partial^{2}\mathbf{u}(\mathbf{X},t)}{\partial t^{2}}&#92;)</span></td>
+<td class="equation-number">(1.96)</td>
+</tr>
+</table>
+</div><p>Differentiating a quantity while following a material point gives its material time derivative. The expression above is simple because <span class="math notranslate nohighlight">\(X\)</span> is independent of time. Differentiation at a fixed spatial coordinate in an Eulerian description gives the spatial time derivative. The total derivative of density illustrates the distinction.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Case <span class="math notranslate nohighlight">&#92;(\rho = \rho(\mathbf{X},t)&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\rho}{Dt} = \frac{\partial\rho}{\partial t}&#92;)</span></td>
+<td class="equation-number">(1.97)</td>
+</tr>
+<tr>
+<td>Case <span class="math notranslate nohighlight">&#92;(\rho = \rho(\mathbf{x},t)&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\rho}{Dt} = \frac{\partial\rho}{\partial t} + \frac{\partial\rho}{\partial\mathbf{x}} \cdot \mathbf{v} = \frac{\partial\rho}{\partial t} + \nabla\rho \cdot \mathbf{v}&#92;)</span></td>
+<td class="equation-number">(1.98)</td>
+</tr>
+</table>
+</div><p><strong class="tm-ref">Table 2.3</strong> lists spatial derivatives for several physical quantities.</p>
+<p class="caption-above"><strong>Table 2.3</strong> Spatial derivatives</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td>▪Density (scalar)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\rho}{Dt} = \frac{\partial\rho}{\partial t} + \frac{\partial\rho}{\partial\mathbf{x}} \cdot \mathbf{v} = \frac{\partial\rho}{\partial t} + \nabla\rho \cdot \mathbf{v}&#92;)</span></td>
+<td>, or</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\rho}{Dt} = \frac{\partial\rho}{\partial t} + \frac{\partial\rho}{\partial x_{i}}v_{i}&#92;)</span></td>
+</tr>
+<tr>
+<td>▪Acceleration (vector)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\mathbf{v}}{Dt} = \frac{\partial\mathbf{v}}{\partial t} + \frac{\partial\mathbf{v}}{\partial\mathbf{x}}\mathbf{v} = \frac{\partial\mathbf{v}}{\partial t} + \left( \nabla\mathbf{v} \right)\mathbf{v}&#92;)</span></td>
+<td>, or</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{Dv_{i}}{Dt} = \frac{\partial v_{i}}{\partial t} + \frac{\partial v_{i}}{\partial x_{j}}v_{j}&#92;)</span></td>
+</tr>
+<tr>
+<td>▪Stress (tensor)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\mathbf{\sigma}}{Dt} = \frac{\partial\mathbf{\sigma}}{\partial t} + \frac{\partial\mathbf{\sigma}}{\partial\mathbf{x}}\mathbf{v} = \frac{\partial\mathbf{\sigma}}{\partial t} + (\nabla\mathbf{\sigma})\mathbf{v}&#92;)</span></td>
+<td>, or</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\sigma_{ij}}{Dt} = \frac{\partial\sigma_{ij}}{\partial t} + \frac{\partial\sigma_{ij}}{\partial x_{k}}v_{k}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-reference-configuration-other-than-the-initial-configuration">
+<span id="5-a-reference-configuration-other-than-the-initial-configuration"></span><h4>(5) A reference configuration other than the initial configuration<a class="headerlink" href="#a-reference-configuration-other-than-the-initial-configuration" title="Link to this heading"></a></h4>
+<p>The reference configuration is usually the initial one, but the configuration at another time <span class="math notranslate nohighlight">\(\tau\)</span> may also serve as the reference. The reference coordinate <span class="math notranslate nohighlight">\(X^{\tau}\)</span> is then given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{X}^{\tau} = \varphi(\mathbf{X},\tau)
+
+\]</div><span class="equation-number">(1.99)</span></div>
+<p>The motion after time <span class="math notranslate nohighlight">\(\tau\)</span> can be represented by the following mapping.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x} = \varphi^{\tau}\left( \mathbf{X}^{\tau},t \right)\ \ \ for\ \ \ t \geqq \tau
+
+\]</div><span class="equation-number">(1.100)</span></div>
+<p>Differentiating motion in these coordinates gives a more involved expression, as for a spatial derivative. For example, the velocity is <span class="math notranslate nohighlight">\(\mathbf{v}(\mathbf{x},t) = \mathbf{v}(\varphi^{\tau}(\mathbf{X}^{\tau},t))\)</span> and the acceleration is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{D\mathbf{v}}{Dt} = \frac{\partial\mathbf{v}(\mathbf{x},t)}{\partial t} + \frac{\partial\mathbf{v}(\mathbf{x},t)}{\partial\mathbf{x}}\frac{\partial\varphi^{\tau}(\mathbf{X}^{\tau},t)}{\partial t} = \frac{\partial\mathbf{v}}{\partial t} + (\nabla\mathbf{v})\mathbf{v}
+
+\]</div><span class="equation-number">(1.101)</span></div>
+</section>
+</section>
+<section id="deformation">
+<span id="122-deformation"></span><h3>1.2.2 Deformation<a class="headerlink" href="#deformation" title="Link to this heading"></a></h3>
+<section id="deformation-gradient">
+<span id="1-deformation-gradient"></span><h4>(1) Deformation Gradient<a class="headerlink" href="#deformation-gradient" title="Link to this heading"></a></h4>
+<p>A fundamental measure of deformation is the deformation gradient <span class="math notranslate nohighlight">\(F\)</span>, defined by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{x} = \mathbf{F}d\mathbf{X}\ \ \ \ or\ \ \ {dx}_{i} = F_{ij}{dX}_{j}
+
+\]</div><span class="equation-number">(1.102)</span></div>
+<p>As <strong class="tm-ref">Figure 2.5</strong> illustrates, the deformation gradient maps a line element <span class="math notranslate nohighlight">\(d\mathbf{X}\)</span> joining P to a neighboring point Q to the deformed line element <span class="math notranslate nohighlight">\(d\mathbf{x}\)</span>. Because it relates the two configurations, it is called a two-point tensor. Its components are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \frac{\partial\mathbf{x}}{\partial\mathbf{X}} = \nabla_{0}\mathbf{x} = \begin{bmatrix} \frac{\partial x}{\partial X} &amp; \frac{\partial x}{\partial Y} &amp; \frac{\partial x}{\partial Z} \\ \frac{\partial y}{\partial X} &amp; \frac{\partial y}{\partial Y} &amp; \frac{\partial y}{\partial Z} \\ \frac{\partial z}{\partial X} &amp; \frac{\partial z}{\partial Y} &amp; \frac{\partial z}{\partial Z} \end{bmatrix} = \mathbf{I} + \frac{\partial\mathbf{u}}{\partial\mathbf{X}}\ \ \ or\ \ \ \ F_{ij} = \delta_{ij} + \frac{\partial u_{i}}{\partial X_{j}}
+
+\]</div><span class="equation-number">(1.103)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\nabla_{0}\)</span> denotes the gradient operator with respect to the initial configuration.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image005.png" /></p>
+<p class="caption-below"><strong>Figure 2.5</strong> Deformation gradient</p>
+<p>The determinant <span class="math notranslate nohighlight">\(J = \det(\mathbf{F})\)</span> of the deformation gradient measures the local change of volume. For an infinitesimal element the relation is</p>
+<div class="theory-table"><table>
+<tr>
+<td>Volume change</td>
+<td><span class="math notranslate nohighlight">&#92;(dv = J\,\, dV&#92;)</span></td>
+<td class="equation-number">(1.104)</td>
+</tr>
+</table>
+</div><p>The transformation of an infinitesimal area can likewise be written using <span class="math notranslate nohighlight">\(F\)</span> or <span class="math notranslate nohighlight">\(J\)</span> (Bonet and Wood, 2009).</p>
+<div class="theory-table"><table>
+<tr>
+<td>Area change</td>
+<td><span class="math notranslate nohighlight">&#92;(da = J\,\, F^{- T}dA_{0}&#92;)</span></td>
+<td class="equation-number">(1.105)</td>
+</tr>
+</table>
+</div><p><img alt="" src="../../Theory/media/TM-02/image006.png" /></p>
+<p class="caption-below"><strong>Figure 2.6</strong> Volume and area change(Bonet and Wood(2008))</p>
+<p>The quantities <span class="math notranslate nohighlight">\(F\)</span> and <span class="math notranslate nohighlight">\(J\)</span> enter the transformation of integrals, the separation of distortional and volumetric deformation, and conversions between stress measures. <strong class="tm-ref">Table 2.4</strong> lists useful properties.</p>
+<p class="caption-above"><strong>Table 2.4</strong> Use of deformation gradient</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td>Integral transformations</td>
+<td><span class="math notranslate nohighlight">&#92;(\int_{\Omega}^{}{f(x)d\Omega} = \int_{\Omega_{0}}^{}{f(\mathbf{X})Jd\Omega_{0}}&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Transformation of stress measures</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}d\Gamma = J\,\mathbf{F}^{- T}\mathbf{n}_{0}d\Gamma_{0}&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>▪ Mass of conservation</td>
+<td><span class="math notranslate nohighlight">&#92;(\rho_{0} = \rho J\ \ from\ dm = \rho_{0}\,{dV}_{0} = \rho\, dV&#92;)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="right-left-cauchy-green-deformation-tensor">
+<span id="2-rightleft-cauchy-green-deformation-tensor"></span><h4>(2) Right/Left Cauchy-Green Deformation Tensor<a class="headerlink" href="#right-left-cauchy-green-deformation-tensor" title="Link to this heading"></a></h4>
+<p>The following quantities are also widely used as deformation measures.</p>
+<p><strong>Right Cauchy-Green deformation tensor, <span class="math notranslate nohighlight">\(\mathbf{C}\)</span></strong></p>
+<div class="theory-table"><table>
+<tr>
+<td>Definition</td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{x}_{1} \cdot d\mathbf{x}_{2} = d\mathbf{X}_{1} \cdot \mathbf{C}d\mathbf{X}_{2}&#92;)</span></td>
+<td class="equation-number">(1.106)</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \mathbf{F}^{T}\mathbf{F}&#92;)</span></td>
+<td class="equation-number">(1.107)</td>
+</tr>
+</table>
+</div><p><strong>Left Cauchy-Green deformation tensor, <span class="math notranslate nohighlight">\(B\)</span></strong></p>
+<div class="theory-table"><table>
+<tr>
+<td>Definition</td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{X}_{1} \cdot d\mathbf{X}_{2} = d\mathbf{x}_{1} \cdot \mathbf{B}^{- 1}d\mathbf{x}_{2}&#92;)</span></td>
+<td class="equation-number">(1.108)</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{B} = \mathbf{F}\mathbf{F}^{T}&#92;)</span></td>
+<td class="equation-number">(1.109)</td>
+</tr>
+</table>
+</div><p>These tensors quantify both changes in length and changes in angle through the transformation of line elements.</p>
+</section>
+<section id="stretches">
+<span id="3-stretches"></span><h4>(3) Stretches<a class="headerlink" href="#stretches" title="Link to this heading"></a></h4>
+<p>In developing a theory, it is useful to isolate pure deformation from rigid-body rotation. Polar and spectral decomposition separate rotation and stretch in measures such as the deformation gradient.</p>
+<p>Applying polar decomposition to the deformation gradient <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> gives a rotation tensor and a material stretch tensor.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \mathbf{RU}
+
+\]</div><span class="equation-number">(1.110)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(R\)</span> is orthogonal, satisfying <span class="math notranslate nohighlight">\(R^{T}R = I\)</span>, and <span class="math notranslate nohighlight">\(U\)</span> is symmetric (<span class="math notranslate nohighlight">\(U^{T} = U\)</span>). As the following expression shows, the undeformed line element <span class="math notranslate nohighlight">\(dX\)</span> is first stretched and then rotated.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{x} = \mathbf{F}d\mathbf{X} = \mathbf{RU}d\mathbf{X}
+
+\]</div><span class="equation-number">(1.111)</span></div>
+<p>To calculate <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(U\)</span> for a given <span class="math notranslate nohighlight">\(\mathbf{F}\)</span>, first form the right Cauchy–Green tensor <span class="math notranslate nohighlight">\(\mathbf{C}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \mathbf{F}^{T}\mathbf{F} = \mathbf{U}^{T}\mathbf{R}^{T}\mathbf{RU} = \mathbf{U}^{2}
+
+\]</div><span class="equation-number">(1.112)</span></div>
+<p>Since <span class="math notranslate nohighlight">\(\mathbf{C}\)</span> is symmetric, its spectral decomposition is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \sum_{\alpha = 1}^{3}{\lambda_{\alpha}}^{2}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}
+
+\]</div><span class="equation-number">(1.113)</span></div>
+<p>Here <span class="math notranslate nohighlight">\({\lambda_{a}}^{2}\)</span> is an eigenvalue of <span class="math notranslate nohighlight">\(C\)</span> and <span class="math notranslate nohighlight">\(N_{\alpha}\)</span> is the corresponding eigenvector. It follows that <span class="math notranslate nohighlight">\(U\)</span> is given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{U} = \sum_{\alpha = 1}^{3}\lambda_{\alpha}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}
+
+\]</div><span class="equation-number">(1.114)</span></div>
+<p>The eigenvalues <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span> of the material stretch tensor <span class="math notranslate nohighlight">\(U\)</span> are called principal stretches. The vectors <span class="math notranslate nohighlight">\(\{ N_{1},N_{2},N_{3}\}\)</span> form the material vector triad. The rotation <span class="math notranslate nohighlight">\(R\)</span> can now be calculated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R = F}\mathbf{U}^{- 1}
+
+\]</div><span class="equation-number">(1.115)</span></div>
+<p>An alternative decomposition of the deformation gradient <span class="math notranslate nohighlight">\(F\)</span> uses the same rotation tensor <span class="math notranslate nohighlight">\(R\)</span> but first rotates the undeformed line element <span class="math notranslate nohighlight">\(dX\)</span> and then stretches it.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F = VR}&#92;)</span><br>noting that <span class="math notranslate nohighlight">&#92;(d\mathbf{x} = \mathbf{F}d\mathbf{X} = \mathbf{VR}d\mathbf{X}&#92;)</span></td>
+<td class="equation-number">(1.116)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{V}\)</span> is the spatial stretch tensor. From <span class="math notranslate nohighlight">\(F = RU = VR\)</span>, <span class="math notranslate nohighlight">\(V\)</span> can be calculated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{V} = \mathbf{RU}\mathbf{R}^{T} = \sum_{\alpha = 1}^{3}\lambda_{\alpha}(\mathbf{R}\mathbf{N}_{\alpha}) \otimes (\mathbf{R}\mathbf{N}_{\alpha})
+
+\]</div><span class="equation-number">(1.117)</span></div>
+<p>To examine its properties, first expand the left Cauchy–Green tensor <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{B} = \mathbf{F}\mathbf{F}^{T} = \mathbf{VR}\mathbf{R}^{T}\mathbf{V}^{T} = \mathbf{V}^{2}
+
+\]</div><span class="equation-number">(1.118)</span></div>
+<p>Its spectral decomposition, applied to <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>, is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{B} = \sum_{\alpha = 1}^{3}\gamma_{\alpha}^{2}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}
+
+\]</div><span class="equation-number">(1.119)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\gamma_{\alpha}^{2}\)</span> is an eigenvalue of <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(\mathbf{n}_{\alpha}\)</span> is its eigenvector. Consequently, <span class="math notranslate nohighlight">\(\mathbf{V}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{V} = \sum_{\alpha = 1}^{3}\gamma_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}
+
+\]</div><span class="equation-number">(1.120)</span></div>
+<p>Thus <span class="math notranslate nohighlight">\(\gamma_{\alpha} = \lambda_{\alpha}\)</span>, and the vectors obtained by applying <span class="math notranslate nohighlight">\(\mathbf{n}_{\alpha} = \mathbf{R}\mathbf{N}_{\alpha}\)</span> to <span class="math notranslate nohighlight">\(\mathbf{N}_{\alpha}\)</span> are rotated principal directions. The material and spatial stretch tensors have the same eigenvalues, the principal stretches. Rotation relates their eigenvectors: <span class="math notranslate nohighlight">\(\{\mathbf{N}_{1},\mathbf{N}_{2},\mathbf{N}_{3}\}\)</span> is the material vector triad and <span class="math notranslate nohighlight">\(\{\mathbf{n}_{1},\mathbf{n}_{2},\mathbf{n}_{3}\}\)</span> the spatial vector triad.</p>
+<p><strong class="tm-ref">Figure 2.7</strong> illustrates the vector triads before and after deformation. An initial line element <span class="math notranslate nohighlight">\(d\mathbf{X}_{1}\)</span> in direction <span class="math notranslate nohighlight">\(\mathbf{N}_{1}\)</span> maps to <span class="math notranslate nohighlight">\(d\mathbf{x}_{1}\)</span> in direction <span class="math notranslate nohighlight">\(\mathbf{n}_{1}\)</span>. Their respective lengths are <span class="math notranslate nohighlight">\({dL}_{1}\)</span> and <span class="math notranslate nohighlight">\({dl}_{1}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{x}_{1} = \mathbf{F}d\mathbf{X}_{1} = RU({dL}_{1}\mathbf{N}_{1}) = \lambda_{1}{dL}_{1}\mathbf{n}_{1} = {dl}_{1}\mathbf{n}_{1}
+
+\]</div><span class="equation-number">(1.121)</span></div>
+<p>The following relation therefore holds.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lambda_{1} = \frac{{dl}_{1}}{{dL}_{1}}
+
+\]</div><span class="equation-number">(1.122)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda_{1}\)</span> represents the ratio of the deformed length to the initial length. This gives <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span> its name, principal stretch.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image007.png" /></p>
+<p class="caption-below"><strong>Figure 2.7</strong> Material and spatial vector triad</p>
+</section>
+<section id="other-interpretation-of-stretches">
+<span id="4-other-interpretation-of-stretches"></span><h4>(4) Other interpretation of stretches<a class="headerlink" href="#other-interpretation-of-stretches" title="Link to this heading"></a></h4>
+<p>The previous section derived principal stretches mathematically. They also have a direct physical interpretation.</p>
+<p>In one dimension, a natural deformation measure is the ratio of the current to the original infinitesimal length.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lambda = \frac{dl}{dL}
+
+\]</div><span class="equation-number">(1.123)</span></div>
+<p>A stretch of one (<span class="math notranslate nohighlight">\(\lambda = 1\)</span>) indicates no change in length.</p>
+<p>In three dimensions, let an initial line element <span class="math notranslate nohighlight">\(dX\)</span> deform to <span class="math notranslate nohighlight">\(dx\)</span>. Its lengths in the reference and current configurations are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{dL}^{2} = d\mathbf{X} \cdot d\mathbf{X},\ \ \ {dl}^{2} = d\mathbf{x} \cdot d\mathbf{x}
+
+\]</div><span class="equation-number">(1.124)</span></div>
+<p>The ratio of these lengths is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lambda = \frac{dl}{dL} = \sqrt{\frac{d\mathbf{x} \cdot d\mathbf{x}}{d\mathbf{X} \cdot d\mathbf{X}}}
+
+\]</div><span class="equation-number">(1.125)</span></div>
+<p>Introducing the unit vector <span class="math notranslate nohighlight">\(N\)</span> in direction <span class="math notranslate nohighlight">\(dX\)</span> gives the following expression for <span class="math notranslate nohighlight">\(\lambda\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lambda^{2} = \mathbf{N}^{T}\mathbf{F}^{T}\mathbf{FN},\ \ \ where\ \ \mathbf{N} = \frac{d\mathbf{X}}{\sqrt{d\mathbf{X} \cdot d\mathbf{X}}}
+
+\]</div><span class="equation-number">(1.126)</span></div>
+<p>The quantity <span class="math notranslate nohighlight">\(\lambda^{2}\)</span> depends on the choice of unit vector <span class="math notranslate nohighlight">\(N\)</span>. If <span class="math notranslate nohighlight">\(\lambda = 1\)</span>, there is no length change in direction <span class="math notranslate nohighlight">\(\mathbf{N}\)</span>. The corresponding eigenvalue problem for the second-order tensor <span class="math notranslate nohighlight">\(\mathbf{F}^{T}\mathbf{F}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{F}^{T}\mathbf{F} - \lambda^{2}\mathbf{I})\mathbf{N} = 0
+
+\]</div><span class="equation-number">(1.127)</span></div>
+<p>Let <span class="math notranslate nohighlight">\(\lambda_{1}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{2}\)</span>, and <span class="math notranslate nohighlight">\(\lambda_{3}\)</span> be the values satisfying this equation and <span class="math notranslate nohighlight">\(\mathbf{N}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{N}_{2}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{N}_{3}\)</span> their eigenvectors. Together they specify stretches in any direction in three dimensions. The unit vectors <span class="math notranslate nohighlight">\(\mathbf{N}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{N}_{2}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{N}_{3}\)</span> give the principal directions, and <span class="math notranslate nohighlight">\(\lambda_{1}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{2}\)</span>, and <span class="math notranslate nohighlight">\(\lambda_{3}\)</span> the corresponding stretches. For the stretches <span class="math notranslate nohighlight">\(\lambda\)</span> to be real as defined here, <span class="math notranslate nohighlight">\(\mathbf{F}^{T}\mathbf{F}\)</span> must be positive definite. The directions <span class="math notranslate nohighlight">\(\mathbf{N}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{N}_{2}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{N}_{3}\)</span> are mutually orthogonal.</p>
+<p class="caption-above"><strong>Table 2.5</strong> Various deformation and strain tensors in terms of principal stretches and directions</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td>Deformation gradient, roation, material/spatial stretch tensors<br><span class="math notranslate nohighlight">&#92;(\mathbf{F = RU = VR}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{U} = \sum_{\alpha = 1}^{3}\lambda_{\alpha}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{V} = \sum_{\alpha = 1}^{3}\lambda_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{F} = \sum_{\alpha = 1}^{3}\lambda_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{N}_{\alpha}&#92;)</span><br>right/left Cauchy-Green tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \mathbf{F}^{T}\mathbf{F} = \mathbf{U}^{2}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{B} = \mathbf{F}\mathbf{F}^{T} = \mathbf{V}^{2}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \sum_{\alpha = 1}^{3}{\lambda_{\alpha}}^{2}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{B} = \sum_{\alpha = 1}^{3}{\lambda_{\alpha}}^{2}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{n}_{\alpha} = \mathbf{R}\mathbf{N}_{\alpha}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="strain">
+<span id="123-strain"></span><h3>1.2.3 Strain<a class="headerlink" href="#strain" title="Link to this heading"></a></h3>
+<p>Geometrically nonlinear analysis requires strain measures appropriate to finite motion. In particular, a strain measure must vanish under rigid-body translation and rotation. Otherwise a constitutive equation may predict nonzero stress from rigid rotation alone. This is why linear small-displacement strain is unsuitable for general geometrically nonlinear motion.</p>
+<section id="green-strain-green-lagrange-strain-lagrangian-strain-mathbf-e">
+<span id="1-green-straingreen-lagrange-strain-lagrangian-strain-mathbfe"></span><h4>(1) Green strain(Green-Lagrange strain, Lagrangian strain), <span class="math notranslate nohighlight">\(\mathbf{E}\)</span><a class="headerlink" href="#green-strain-green-lagrange-strain-lagrangian-strain-mathbf-e" title="Link to this heading"></a></h4>
+<p>Green strain is defined through the difference between the squares of the deformed and undeformed infinitesimal lengths.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{x} \cdot d\mathbf{x} - d\mathbf{X} \cdot d\mathbf{X} = 2d\mathbf{X} \cdot \mathbf{E}d\mathbf{X\ }&#92;)</span><br><span class="math notranslate nohighlight">&#92;(or\ \ \ {ds}^{2} - {dS}^{2} = 2d\mathbf{X} \cdot \mathbf{E}d\mathbf{X,}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(or\mathbf{\ \ \ }{dx}_{i}{dx}_{i} - {dX}_{i}{dX}_{i} = 2{dX}_{i}E_{ij}{dX}_{j}&#92;)</span></td>
+<td class="equation-number">(1.128)</td>
+</tr>
+</table>
+</div><p>Substituting the relation <span class="math notranslate nohighlight">\(d\mathbf{x} = \mathbf{F}d\mathbf{X}\)</span> gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}d\mathbf{X} \cdot \mathbf{F}d\mathbf{X} - d\mathbf{X} \cdot d\mathbf{X} = 2d\mathbf{X} \cdot \mathbf{E}d\mathbf{X}&#92;)</span><br>⇒ <span class="math notranslate nohighlight">&#92;(d\mathbf{X} \cdot \mathbf{F}^{T}\mathbf{F}d\mathbf{X} - d\mathbf{X} \cdot d\mathbf{X} = 2d\mathbf{X} \cdot \mathbf{E}d\mathbf{X}&#92;)</span><br>⇒ <span class="math notranslate nohighlight">&#92;(d\mathbf{X} \cdot (\mathbf{F}^{T}\mathbf{F} - \mathbf{I} - 2\mathbf{E})d\mathbf{X} = 0&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div><p>and requiring the result to hold for every <span class="math notranslate nohighlight">\(d\mathbf{X}\)</span> yields the following expression in terms of the deformation gradient.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E} = \frac{1}{2}(\mathbf{F}^{T}\mathbf{F} - \mathbf{I}) = \frac{1}{2}\lbrack(\frac{\partial\mathbf{x}}{\partial\mathbf{X}})^{T}\frac{\partial\mathbf{x}}{\partial\mathbf{X}} - \mathbf{I}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(or\ E_{ij} = \frac{1}{2}(F_{ki}F_{kj} - \delta_{ij}) = \frac{1}{2}(\frac{\partial x_{k}}{\partial X_{i}}\frac{\partial x_{k}}{\partial X_{j}} - \delta_{ij})&#92;)</span></td>
+<td class="equation-number">(1.129)</td>
+</tr>
+</table>
+</div><p>To express it through the displacement <span class="math notranslate nohighlight">\(\mathbf{u}\)</span>, use <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{X} + \mathbf{u}\)</span> to obtain</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E} = \frac{1}{2}\left( \nabla_{0}\mathbf{u +}\nabla_{0}\mathbf{u}^{T}\mathbf{+}\nabla_{0}\mathbf{u}\nabla_{0}\mathbf{u}^{T} \right)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(or\ E_{ij} = \frac{1}{2}(\frac{\partial u_{i}}{\partial X_{j}} + \frac{\partial u_{j}}{\partial X_{i}} + \frac{\partial u_{k}}{\partial X_{i}}\frac{\partial u_{k}}{\partial X_{j}})&#92;)</span></td>
+<td class="equation-number">(1.130)</td>
+</tr>
+</table>
+</div><p>To check the result under rigid motion, assume <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{RX} + \mathbf{x}_{T}\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is the rotation and <span class="math notranslate nohighlight">\(\mathbf{x}_{T}\)</span> the translation. Since <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{R}\)</span>, the Green strain vanishes.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{E} = \frac{1}{2}(\mathbf{R}^{T}\mathbf{R} - \mathbf{I}) = \frac{1}{2}(\mathbf{I} - \mathbf{I}) = 0\)</span></p>
+<p>Remark. Written in the displacement components <span class="math notranslate nohighlight">\(u\)</span>, <span class="math notranslate nohighlight">\(v\)</span>, and <span class="math notranslate nohighlight">\(w\)</span>, Green strain takes the following form.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(E_{11} = \frac{1}{2}\left\lbrack (\frac{\partial x}{\partial X})^{2} + (\frac{\partial y}{\partial X})^{2} + (\frac{\partial z}{\partial X})^{2} - 1 \right\rbrack = \frac{\partial u}{\partial X} + \frac{1}{2}\left\lbrack (\frac{\partial u}{\partial X})^{2} + (\frac{\partial v}{\partial X})^{2} + (\frac{\partial w}{\partial X})^{2} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{22} = \frac{1}{2}\left\lbrack (\frac{\partial x}{\partial Y})^{2} + (\frac{\partial y}{\partial Y})^{2} + (\frac{\partial z}{\partial Y})^{2} - 1 \right\rbrack = \frac{\partial v}{\partial Y} + \frac{1}{2}\left\lbrack (\frac{\partial u}{\partial Y})^{2} + (\frac{\partial v}{\partial Y})^{2} + (\frac{\partial w}{\partial Y})^{2} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{33} = \frac{1}{2}\left\lbrack (\frac{\partial x}{\partial Z})^{2} + (\frac{\partial y}{\partial Z})^{2} + (\frac{\partial z}{\partial Z})^{2} - 1 \right\rbrack = \frac{\partial w}{\partial Z} + \frac{1}{2}\left\lbrack (\frac{\partial u}{\partial Z})^{2} + (\frac{\partial v}{\partial Z})^{2} + (\frac{\partial w}{\partial Z})^{2} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{12} = \frac{1}{2}\left\lbrack \frac{\partial x}{\partial X}\frac{\partial x}{\partial Y} + \frac{\partial y}{\partial X}\frac{\partial y}{\partial Y} + \frac{\partial z}{\partial X}\frac{\partial z}{\partial Y} \right\rbrack = \frac{1}{2}(\frac{\partial u}{\partial Y} + \frac{\partial v}{\partial X}) + \frac{1}{2}\left\lbrack \frac{\partial u}{\partial X}\frac{\partial u}{\partial Y} + \frac{\partial v}{\partial X}\frac{\partial v}{\partial Y} + \frac{\partial w}{\partial X}\frac{\partial w}{\partial Y} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{23} = \frac{1}{2}\left\lbrack \frac{\partial x}{\partial Y}\frac{\partial x}{\partial Z} + \frac{\partial y}{\partial Y}\frac{\partial y}{\partial Z} + \frac{\partial z}{\partial Y}\frac{\partial z}{\partial Z} \right\rbrack = \frac{1}{2}(\frac{\partial v}{\partial Z} + \frac{\partial w}{\partial Y}) + \frac{1}{2}\left\lbrack \frac{\partial u}{\partial Y}\frac{\partial u}{\partial Z} + \frac{\partial v}{\partial Y}\frac{\partial v}{\partial Z} + \frac{\partial w}{\partial Y}\frac{\partial w}{\partial Z} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{31} = \frac{1}{2}\left\lbrack \frac{\partial x}{\partial Z}\frac{\partial x}{\partial X} + \frac{\partial y}{\partial Z}\frac{\partial y}{\partial X} + \frac{\partial z}{\partial Z}\frac{\partial z}{\partial X} \right\rbrack = \frac{1}{2}(\frac{\partial w}{\partial X} + \frac{\partial u}{\partial Z}) + \frac{1}{2}\left\lbrack \frac{\partial u}{\partial Z}\frac{\partial u}{\partial X} + \frac{\partial v}{\partial Z}\frac{\partial v}{\partial X} + \frac{\partial w}{\partial Z}\frac{\partial w}{\partial X} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(1.131)</td>
+</tr>
+</table>
+</div><p>Here</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial x}{\partial X} = 1 + \frac{\partial u}{\partial X},\ \ \frac{\partial x}{\partial Y} = \frac{\partial u}{\partial Y},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \frac{\partial x}{\partial Z} = \frac{\partial u}{\partial Z}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{\partial y}{\partial X} = \frac{\partial v}{\partial X},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \frac{\partial v}{\partial Y} = 1 + \frac{\partial v}{\partial Y},\ \ \frac{\partial z}{\partial Z} = \frac{\partial w}{\partial Z}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{\partial z}{\partial X} = \frac{\partial w}{\partial X},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \frac{\partial z}{\partial Y} = \frac{\partial z}{\partial Y},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \frac{\partial z}{\partial Z} = 1 + \frac{\partial w}{\partial Z}&#92;)</span></td>
+<td class="equation-number">(1.132)</td>
+</tr>
+</table>
+</div><p>as required.</p>
+<p>Remark 2. For a line element carrying only axial force, such as a truss or cable, Green strain is defined along the element’s local axis. In the figure, s and p denote the element coordinates before and after deformation. By definition, Green strain is given below, where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(E = \frac{dp^{2} - ds^{2}}{2ds^{2}}&#92;)</span></td>
+<td rowspan="3" class="equation-number">(1.133)</td>
+</tr>
+<tr>
+<td>where</td>
+<td><span class="math notranslate nohighlight">&#92;(ds^{2} = dX^{2} + dY^{2} + dZ^{2}&#92;)</span></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(dp^{2} = dx^{2} + dy^{2} + dz^{2}&#92;)</span></td>
+</tr>
+</table>
+</div><p>and simplification gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(E = \frac{dX_{k}}{ds}\frac{du_{k}}{ds} + \frac{1}{2}\frac{du_{k}}{ds}\frac{du_{k}}{ds}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \ \ \ \  = \frac{dX}{ds}\frac{du}{ds} + \frac{dY}{ds}\frac{dv}{ds} + \frac{dZ}{ds}\frac{dv}{ds} + \frac{1}{2}\left\lbrack (\frac{du}{ds})^{2} + (\frac{dv}{ds})^{2} + (\frac{dw}{ds})^{2} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(1.134)</td>
+</tr>
+</table>
+</div><p><img alt="" src="../../Theory/media/TM-02/image008.png" /></p>
+<p class="caption-below"><strong>Figure 2.8</strong> Green’s strain in one-dimension</p>
+</section>
+<section id="almansi-strain-eulerian-strain-mathbf-e">
+<span id="2-almansi-straineulerian-strain-mathbfe"></span><h4>(2) Almansi strain(Eulerian strain), <span class="math notranslate nohighlight">\(\mathbf{e}\)</span><a class="headerlink" href="#almansi-strain-eulerian-strain-mathbf-e" title="Link to this heading"></a></h4>
+<p>Almansi strain is defined by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{x} \cdot d\mathbf{x} - d\mathbf{X} \cdot d\mathbf{X} = 2d\mathbf{x} \cdot \mathbf{e}d\mathbf{x\ }&#92;)</span><br><span class="math notranslate nohighlight">&#92;(or\ \ \ {ds}^{2} - {dS}^{2} = 2d\mathbf{X} \cdot \mathbf{e}d\mathbf{X,}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(or\mathbf{\ \ \ }{dx}_{i}{dx}_{i} - {dX}_{i}{dX}_{i} = 2{dx}_{i}e_{ij}{dx}_{j}&#92;)</span></td>
+<td class="equation-number">(1.135)</td>
+</tr>
+</table>
+</div><p>Almansi and Green strain are related by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{E} = \mathbf{F}^{T}\mathbf{eF}
+
+\]</div><span class="equation-number">(1.136)</span></div>
+</section>
+<section id="interpretation-of-strains-in-terms-of-stretches">
+<span id="3-interpretation-of-strains-in-terms-of-stretches"></span><h4>(3) Interpretation of strains in terms of stretches<a class="headerlink" href="#interpretation-of-strains-in-terms-of-stretches" title="Link to this heading"></a></h4>
+<p><strong>Strain in one dimension</strong></p>
+<p>Stretch <span class="math notranslate nohighlight">\(\lambda\)</span> can itself serve as a deformation measure. For flexible rubber, for example, it can exceed <span class="math notranslate nohighlight">\(\lambda = 2\)</span>. For structural steel with <span class="math notranslate nohighlight">\(E = 200\ GPa\)</span> and <span class="math notranslate nohighlight">\(f_{y} = 200\ MPa\)</span>, the stretches at tensile and compressive yield are <span class="math notranslate nohighlight">\(\lambda = 1.001\)</span> and <span class="math notranslate nohighlight">\(0.999\)</span>, respectively. These lie so close to the undeformed value <span class="math notranslate nohighlight">\(\lambda = 1\)</span> that stretch is an inconvenient strain scale. A strain defined as a function of <span class="math notranslate nohighlight">\(\lambda\)</span> can instead be made zero in the undeformed state <span class="math notranslate nohighlight">\(\lambda = 1\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon = f(\lambda)\ \ with\ f(1) = 0
+
+\]</div><span class="equation-number">(1.137)</span></div>
+<p>A Taylor expansion gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon = f(1) + (\lambda - 1)\frac{df}{d\lambda} + \frac{1}{2!}(\lambda - 1)^{2}\frac{d^{2}f}{d\lambda^{2}} + \ldots
+
+\]</div><span class="equation-number">(1.138)</span></div>
+<p>For small deformations, strain should reduce to the change in length per unit original length. Thus, when <span class="math notranslate nohighlight">\(\lambda = 1\)</span>, one requires <span class="math notranslate nohighlight">\(df/d\lambda = 1\)</span> and the higher-order terms can be neglected. To assign a positive sign to tension and a negative sign to compression throughout <span class="math notranslate nohighlight">\(\lambda\)</span> (<span class="math notranslate nohighlight">\(\lambda &gt; 0\)</span>), one also requires <span class="math notranslate nohighlight">\(df/d\lambda\  &gt; 0\)</span>. A strain measure defined as in Eq. (2.2.x) must therefore satisfy the following conditions.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f(\lambda = 1) = 0,\ \ \frac{df}{d\lambda}(\lambda = 1) = 1,\ \ \frac{df}{d\lambda} &gt; 0\ for\ \lambda &gt; 0
+
+\]</div><span class="equation-number">(1.139)</span></div>
+<p>Several strain measures satisfy these conditions. Examples follow.</p>
+<p class="caption-above"><strong>Table 2.6</strong> Strain measures expressed in terms of principal stretch</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td>Nomial strain</td>
+<td><span class="math notranslate nohighlight">&#92;(f(\lambda) = \lambda - 1&#92;)</span></td>
+</tr>
+<tr>
+<td>Logarithmic strain</td>
+<td><span class="math notranslate nohighlight">&#92;(f(\lambda) = ln\lambda&#92;)</span></td>
+</tr>
+<tr>
+<td>Green strain</td>
+<td><span class="math notranslate nohighlight">&#92;(f(\lambda) = \frac{1}{2}(\lambda^{2} - 1)&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Nominal strain, also called Biot or engineering strain in one dimension, is useful for modest deformations. Logarithmic strain is useful for metals undergoing large deformation. Green strain is useful for problems with small strains and large displacements.</p>
+<p><strong>Strain in multiple dimensions</strong></p>
+<p>The one-dimensional relations can be generalized as functions of the principal stretches.</p>
+<p>Lagrangian and Eulerian strain tensors</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E} = \frac{1}{2}(\mathbf{F}^{T}\mathbf{F} - \mathbf{I}) = \frac{1}{2}(\mathbf{U}^{2} - \mathbf{I}) = \sum_{\alpha = 1}^{3}\frac{1}{2}({\lambda_{\alpha}}^{2} - 1)\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.140)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e} = \frac{1}{2}(\mathbf{I} - \mathbf{V}^{- 2}) = \sum_{\alpha = 1}^{3}\frac{1}{2}(1 - {\lambda_{\alpha}}^{- 2})\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.141)</td>
+</tr>
+</table>
+</div><p>Generalized material and spatial strain tensors of order n</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E}^{(n)} = \frac{1}{n}(\mathbf{U}^{n} - \mathbf{I}) = \sum_{\alpha = 1}^{3}\frac{1}{n}({\lambda_{\alpha}}^{n} - 1)\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.142)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}^{(n)} = \frac{1}{n}(I - \mathbf{V}^{- n}) = \sum_{\alpha = 1}^{3}\frac{1}{n}(1 - {\lambda_{\alpha}}^{- n})\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.143)</td>
+</tr>
+</table>
+</div><p>Material and spatial logarithmic strain tensors in case of <span class="math notranslate nohighlight">\(n \rightarrow 0\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E}^{(0)} = \ln\mathbf{U} = \sum_{\alpha = 1}^{3}{\ln\lambda_{\alpha}}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.144)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}^{(0)} = \ln\mathbf{V} = \sum_{\alpha = 1}^{3}{\ln\lambda_{\alpha}}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.145)</td>
+</tr>
+</table>
+</div></section>
+</section>
+<section id="distortion-or-deviatoric-component">
+<span id="124-distortion-or-deviatoric-component"></span><h3>1.2.4 Distortion or deviatoric component<a class="headerlink" href="#distortion-or-deviatoric-component" title="Link to this heading"></a></h3>
+<p>For incompressible or nearly incompressible materials, it is useful to separate distortional and volumetric deformation. In the deformation gradient <span class="math notranslate nohighlight">\(F\)</span>, define a purely distortional part <span class="math notranslate nohighlight">\(\overline{\mathbf{F}}\)</span> that satisfies <span class="math notranslate nohighlight">\(det(\overline{\mathbf{F}}) = 1\)</span>. Assuming <span class="math notranslate nohighlight">\(\mathbf{F} = x\overline{\mathbf{F}}\)</span> gives <span class="math notranslate nohighlight">\(det(\mathbf{F}) = x^{3}det(\overline{\mathbf{F}}) = x^{3}\)</span> and hence <span class="math notranslate nohighlight">\(x = J^{1/3}\)</span>. The resulting decomposition is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = (volumetric\ part) \times (distorsion\ part)\  = J^{1/3}\overline{\mathbf{F}}
+
+\]</div><span class="equation-number">(1.146)</span></div>
+<p>The right and left Cauchy–Green deformation tensors admit analogous decompositions.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = J^{2/3}\overline{\mathbf{C}}\ \ where\ \overline{\mathbf{C}} = {\overline{\mathbf{F}}}^{T}\overline{\mathbf{F}}
+
+\]</div><span class="equation-number">(1.147)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{B} = J^{2/3}\overline{\mathbf{B}}\ \ where\ \overline{\mathbf{B}} = \overline{\mathbf{F}}\mathbf{\ }{\overline{\mathbf{F}}}^{T}
+
+\]</div><span class="equation-number">(1.148)</span></div>
+<p><img alt="" src="../../Theory/media/TM-02/image009.png" /></p>
+<p class="caption-below"><strong>Figure 2.9</strong> Distortion in deformation gradient(Bonet and Wood(2008))</p>
+<p>The quantity <span class="math notranslate nohighlight">\(\overline{B}\)</span> is often used in hyperelasticity and is also called the deviatoric stretch matrix.</p>
+<p>With principal stretches, one can likewise construct measures that exclude the volume change. For example,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\overline{\mathbf{C}} = \sum_{\alpha = 1}^{3}{\left( \frac{\lambda_{\alpha}}{J^{\frac{1}{3}}} \right)^{2}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha}}
+
+\]</div><span class="equation-number">(1.149)</span></div>
+<p>The deviatoric principal stretches <span class="math notranslate nohighlight">\({\overline{\lambda}}_{\alpha}\)</span> and their related measures are therefore defined as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\overline{\lambda}}_{\alpha} = \frac{\lambda_{\alpha}}{J^{1/3}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\overline{\mathbf{U}} = \sum_{\alpha = 1}^{3}{\overline{\lambda}}_{\alpha}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha},\ \ \ \overline{\mathbf{V}} = \sum_{\alpha = 1}^{3}{\overline{\lambda}}_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\overline{\mathbf{C}} = \sum_{\alpha = 1}^{3}{{\overline{\lambda}}_{\alpha}}^{2}\mathbf{N}_{\alpha} \otimes \mathbf{N}_{\alpha},\ \ \mathbf{\ }\overline{\mathbf{B}} = \sum_{\alpha = 1}^{3}{{\overline{\lambda}}_{\alpha}}^{2}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(1.150)</td>
+</tr>
+</table>
+</div></section>
+<section id="rate-of-deformation-tensor-velocity-strain-mathbf-d">
+<span id="125-rate-of-deformation-tensorvelocity-strain-mathbfd"></span><h3>1.2.5 Rate-of-deformation tensor(velocity strain), <span class="math notranslate nohighlight">\(\mathbf{D}\)</span><a class="headerlink" href="#rate-of-deformation-tensor-velocity-strain-mathbf-d" title="Link to this heading"></a></h3>
+<p>To define the rate of deformation, first introduce the velocity gradient <span class="math notranslate nohighlight">\(L\)</span>, the spatial derivative of velocity.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{v} = \mathbf{L}d\mathbf{x},\ \ \ or\ \ {dv}_{i} = L_{ij}{dx}_{j}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{L} = \frac{\partial\mathbf{v}}{\partial\mathbf{x}} = (\nabla\mathbf{v})^{T},\ \ \ \ or\ \ L_{ij} = \frac{\partial v_{i}}{\partial x_{j}}&#92;)</span></td>
+<td class="equation-number">(1.151)</td>
+</tr>
+</table>
+</div><p>The velocity gradient maps an infinitesimal line element in the current configuration to the associated velocity difference. Its symmetric part is the rate-of-deformation tensor; its skew-symmetric part is the spin tensor.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{L} = (\nabla\mathbf{v})^{T} = \mathbf{D} + \mathbf{W},\ \ \ \ or\ \ L_{ij} = \frac{\partial v_{i}}{\partial x_{j}} = D_{ij} + W_{ij}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{D} = \frac{1}{2}\left( \mathbf{L} + \mathbf{L}^{T} \right)\ \ ,\ \ \mathbf{W} = \frac{1}{2}\left( \mathbf{L} - \mathbf{L}^{T} \right)&#92;)</span></td>
+<td class="equation-number">(1.152)</td>
+</tr>
+</table>
+</div><p><img alt="" src="../../Theory/media/TM-02/image010.png" /></p>
+<p class="caption-below"><strong>Figure 2.10</strong> Rate-of-deformation</p>
+<p><strong>Another form of velocity gradient and rate-of-deformation tensor</strong></p>
+<p>The velocity gradient and rate of deformation determine the time rate of change of the length of a line element.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial}{\partial t}(ds)^{2} = \frac{\partial}{\partial t}(d\mathbf{x} \cdot d\mathbf{x}) = 2d\mathbf{x} \cdot d\mathbf{v} = 2d\mathbf{x} \cdot \frac{\partial\mathbf{v}}{\partial x}d\mathbf{x} = 2d\mathbf{x} \cdot \mathbf{L}d\mathbf{x}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \  = d\mathbf{x} \cdot (\mathbf{L} + \mathbf{L}^{T} + \mathbf{L} - \mathbf{L}^{T})d\mathbf{x} = 2d\mathbf{x} \cdot \mathbf{D}d\mathbf{x}&#92;)</span></td>
+<td class="equation-number">(1.153)</td>
+</tr>
+</table>
+</div><p>Using <span class="math notranslate nohighlight">\(d\mathbf{x} \cdot \mathbf{L}d\mathbf{x} = d\mathbf{x} \cdot \mathbf{L}^{T}d\mathbf{x}\)</span> and rearranging shows that the time derivative of <span class="math notranslate nohighlight">\({ds}^{2}\)</span> can be expressed in terms of <span class="math notranslate nohighlight">\(\mathbf{L}\)</span> or <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial}{\partial t}(ds)^{2} \equiv \frac{\partial}{\partial t}(d\mathbf{x} \cdot d\mathbf{x}) = 2d\mathbf{x} \cdot \mathbf{L}d\mathbf{x} = 2d\mathbf{x} \cdot \mathbf{D}d\mathbf{x}
+
+\]</div><span class="equation-number">(1.154)</span></div>
+<p><strong>Rate-of-deformation in terms of rate of Green strain</strong></p>
+<p>The material time derivatives of the deformation gradient and Green strain are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\overset{˙}{\mathbf{F}} = \frac{D}{Dt}\frac{\partial\mathbf{x}}{\partial\mathbf{X}} = \frac{\partial\mathbf{v}}{\partial\mathbf{X}} = \nabla_{0}\mathbf{v}&#92;)</span></td>
+<td class="equation-number">(1.155)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\overset{˙}{\mathbf{E}} = \frac{1}{2}\frac{D}{Dt}(\mathbf{F}^{T}\mathbf{F} - \mathbf{I}) = \frac{1}{2}({\overset{˙}{\mathbf{F}}}^{T}\mathbf{F} + \mathbf{F}^{T}\overset{˙}{\mathbf{F}})&#92;)</span></td>
+<td class="equation-number">(1.156)</td>
+</tr>
+</table>
+</div><p>The velocity gradient and rate of deformation can also be expressed in terms of <span class="math notranslate nohighlight">\(F\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{L} = \overset{˙}{\mathbf{F}}\mathbf{F}^{- 1}&#92;)</span></td>
+<td class="equation-number">(1.157)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{D} = \frac{1}{2}(\overset{˙}{\mathbf{F}}\mathbf{F}^{- 1} + \mathbf{F}^{- T}{\overset{˙}{\mathbf{F}}}^{T})&#92;)</span></td>
+<td class="equation-number">(1.158)</td>
+</tr>
+</table>
+</div><p>The rate of deformation and the rate of Green strain are related by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\overset{˙}{\mathbf{E}} = \mathbf{F}^{T}\mathbf{DF},\ \ \ \ or\ \ \mathbf{D} = \mathbf{F}^{- T}\overset{˙}{\mathbf{E}}\mathbf{F}^{- 1}
+
+\]</div><span class="equation-number">(1.159)</span></div>
+</section>
+<section id="stress-measures">
+<span id="126-stress-measures"></span><h3>1.2.6 Stress measures<a class="headerlink" href="#stress-measures" title="Link to this heading"></a></h3>
+<p>Common stress measures for geometrically nonlinear analysis include Cauchy (true) stress <span class="math notranslate nohighlight">\(\sigma\)</span>, nominal stress <span class="math notranslate nohighlight">\(P\)</span>, and second Piola–Kirchhoff (PK2) stress <span class="math notranslate nohighlight">\(S\)</span>. Cauchy stress is defined in the current configuration through Cauchy’s traction law.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma}^{T}\mathbf{n} = \mathbf{t},\ \ \ \ \ \ \ \ or\ \ \ \ \ \ \sigma_{ji}n_{j} = t_{i}
+
+\]</div><span class="equation-number">(1.160)</span></div>
+<p>Balance of angular momentum requires Cauchy stress to be symmetric (<span class="math notranslate nohighlight">\(\sigma_{ij} = \sigma_{ji}\)</span>). The infinitesimal force <span class="math notranslate nohighlight">\(df\)</span> acting on an oriented area <span class="math notranslate nohighlight">\(d\Gamma\)</span> at the point is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{f} = \mathbf{t}\, d\Gamma = \mathbf{\sigma}^{T}\mathbf{n}d\Gamma
+
+\]</div><span class="equation-number">(1.161)</span></div>
+<p>Nominal stress is defined by referring the same infinitesimal force vector <span class="math notranslate nohighlight">\(df\)</span> to the area in the undeformed configuration.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{f} = \mathbf{t}\, d\Gamma = \mathbf{t}_{0}\, d\Gamma_{0} = \mathbf{P}^{T}\,\mathbf{n}_{0}d\Gamma_{0}
+
+\]</div><span class="equation-number">(1.162)</span></div>
+<p>The relation between the original and current areas is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{n}d\Gamma = J\,\,\mathbf{F}^{- T}\mathbf{n}_{0}d\Gamma_{0}
+
+\]</div><span class="equation-number">(1.163)</span></div>
+<p>so nominal and Cauchy stress satisfy</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{P} = J\,\,\mathbf{F}^{- 1}\mathbf{\sigma},\ \ \ \ or\ \ \ \ \mathbf{\sigma} = J\,^{- 1}\mathbf{FP}
+
+\]</div><span class="equation-number">(1.164)</span></div>
+<p><img alt="" src="../../Theory/media/TM-02/image011.png" /></p>
+<p class="caption-below"><strong>Figure 2.11</strong> Cauchy stress and nominal stress</p>
+<p>Remark. In the convention used here, the transpose of nominal stress is the first Piola–Kirchhoff (PK1) stress. Some authors call PK1 stress itself nominal stress.</p>
+<p>Unlike Cauchy stress, nominal stress need not be symmetric. For formulations referred to the undeformed configuration, the symmetric PK2 stress is therefore often convenient.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S}^{T}\,\mathbf{n}_{0}d\Gamma_{0} = \mathbf{F}^{- 1}d\mathbf{f} = \mathbf{F}^{- 1}\mathbf{t}_{0}d\Gamma_{0}
+
+\]</div><span class="equation-number">(1.165)</span></div>
+<p>The second Piola–Kirchhoff stress is related to nominal and Cauchy stress as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{P} = \mathbf{S}\mathbf{F}^{T}\ \ \ \ \ \ or\ \ \ \mathbf{S} = \mathbf{P}\mathbf{F}^{- T}
+
+\]</div><span class="equation-number">(1.166)</span></div>
+<p>Other measures include Kirchhoff stress. <strong class="tm-ref">Table 2.7</strong> summarizes conversions between the stress measures.</p>
+<p class="caption-above"><strong>Table 2.7</strong> Transformation of stresses</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td>▪Cauchy stress :</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = J^{- 1}\mathbf{FP} = J^{- 1}\mathbf{FS}\mathbf{F}^{T} = J^{- 1}\mathbf{\tau}&#92;)</span></td>
+</tr>
+<tr>
+<td>▪Nominal stress :</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{P} = J\mathbf{F}^{- 1}\mathbf{\sigma} = \mathbf{S}\mathbf{F}^{T} = \mathbf{F}^{- 1}\mathbf{\tau}&#92;)</span></td>
+</tr>
+<tr>
+<td>▪PK2 stress :</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{S} = J\mathbf{F}^{- 1}\mathbf{\sigma}\mathbf{F}^{- T} = \mathbf{P}\mathbf{F}^{T} = \mathbf{F}^{- 1}\mathbf{\tau}\mathbf{F}^{- T}&#92;)</span></td>
+</tr>
+<tr>
+<td>▪Kirchhof stress :</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\tau} = J\mathbf{\sigma} = \mathbf{FP} = \mathbf{FS}\mathbf{F}^{T}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="governing-equations">
+<span id="127-governing-equations"></span><h3>1.2.7 Governing Equations<a class="headerlink" href="#governing-equations" title="Link to this heading"></a></h3>
+<p>Four conservation laws provide the governing equations.</p>
+<ul class="simple">
+<li><p>Conservation of mass</p></li>
+<li><p>Conservation of linear momentum</p></li>
+<li><p>Conservation of angular momentum</p></li>
+<li><p>Conservation of energy</p></li>
+</ul>
+<p>In a static system, linear momentum balance reduces to the equilibrium equation. Angular momentum balance is expressed by the stress condition <span class="math notranslate nohighlight">\(\sigma_{ij} = \sigma_{ji}\)</span> and is not developed separately here. Conservation laws can be stated as local differential equations (strong form) or as integral equations (weak form), expressing the same underlying balance. They can also be stated in the current (Eulerian) or reference (Lagrangian) configuration.</p>
+<p><strong class="tm-ref">Table 2.8</strong> lists the conservation laws in differential form.</p>
+<p class="caption-above"><strong>Table 2.8</strong> Conservation laws - strong form</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Conservation law</th>
+<th>Eulerian description</th>
+<th>Lagrangian description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mass<br>conservation</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{D\rho}{Dt} + \rho div(\mathbf{v}) = 0&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{D\rho}{Dt} + \rho\frac{\partial v_{i}}{\partial x_{i}} = 0&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\rho(\mathbf{X},t)J(\mathbf{X},t) = \rho_{0}(\mathbf{X})&#92;)</span></td>
+</tr>
+<tr>
+<td>Linear momentum conservation</td>
+<td><span class="math notranslate nohighlight">&#92;(\rho\frac{D\mathbf{v}}{Dt} = \text{div}(\mathbf{\sigma}^{T}) + \rho\mathbf{b}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\rho\frac{Dv_{i}}{Dt} = \frac{\partial\sigma_{ji}}{\partial x_{j}} + \rho b_{i}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\rho_{0}\frac{\partial\mathbf{v}(\mathbf{X},t)}{\partial t} = div_{0}(\mathbf{P}^{T}) + \rho_{0}\mathbf{b}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\rho_{0}\frac{\partial v_{i}(\mathbf{X},t)}{\partial t} = \frac{\partial P_{ji}}{\partial X_{i}} + \rho_{0}b_{i}&#92;)</span></td>
+</tr>
+<tr>
+<td>Angular momentum conservation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{\sigma}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{FP} = \mathbf{P}^{T}\mathbf{F}^{T}&#92;)</span> ,or <span class="math notranslate nohighlight">&#92;(\mathbf{S} = \mathbf{S}^{T}&#92;)</span></td>
+</tr>
+<tr>
+<td>Energy<br>conservation</td>
+<td><span class="math notranslate nohighlight">&#92;(\rho\frac{Dw^{int}}{Dt} = \mathbf{D}:\mathbf{\sigma} - \nabla \cdot \mathbf{q} + \rho\mathbf{s}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\rho\frac{\partial w^{int}(\mathbf{X},t)}{\partial t} = {\dot{\mathbf{F}}}^{T}:\mathbf{P} - \nabla_{0} \cdot \widetilde{\mathbf{q}} + \rho_{0}\mathbf{s}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Let X denote the initial position of a particle and x its current position. The following relation holds.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x} = \mathbf{x(X)}
+
+\]</div><span class="equation-number">(1.167)</span></div>
+<p>An Eulerian description observes the quantity at a fixed position x in space. A Lagrangian description follows a material particle identified by its initial position X. The total or material derivative <span class="math notranslate nohighlight">\(D/Dt\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{D}{Dt} = \frac{\partial}{\partial t}\mathbf{+ v}\mathbf{\cdot}\nabla
+
+\]</div><span class="equation-number">(1.168)</span></div>
+</section>
+</section>
+<section id="further-topics">
+<span id="13-further-topics"></span><h2>1.3 Further topics<a class="headerlink" href="#further-topics" title="Link to this heading"></a></h2>
+<section id="parametric-representation-and-integration">
+<span id="131-parametric-representation-and-integration"></span><h3>1.3.1 Parametric Representation and Integration<a class="headerlink" href="#parametric-representation-and-integration" title="Link to this heading"></a></h3>
+<p>Finite element formulations commonly represent scalar and vector quantities parametrically. This section introduces the mathematical basis for parametric representations and their use in integration.</p>
+<p>Element and load formulations require domain, path, and surface integrals. Domain integration involves a change of variables, while path and surface integrals require a parameterization of the curve or surface. The relevant results are summarized below.</p>
+<section id="parameterization-of-a-domain">
+<span id="1-parameterization-of-a-domain"></span><h4>(1) Parameterization of a domain<a class="headerlink" href="#parameterization-of-a-domain" title="Link to this heading"></a></h4>
+<p>Consider a function <span class="math notranslate nohighlight">\(f(x,y,z)\)</span> in three dimensions whose spatial coordinates <span class="math notranslate nohighlight">\(x,\ y,\ z\)</span> are expressed in parameters <span class="math notranslate nohighlight">\(r,\ s,\ t\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x} = \mathbf{x}\left( \mathbf{r} \right)&#92;)</span></td>
+<td>or</td>
+<td><span class="math notranslate nohighlight">&#92;(x = x(r,s,t)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(y = y(r,s,t)&#92;)</span><span class="math notranslate nohighlight">&#92;(z = z(r,s,t)&#92;)</span></td>
+<td class="equation-number">(1.169)</td>
+</tr>
+</table>
+</div><p>The integral over domain D in the <span class="math notranslate nohighlight">\(x,\ y,\ z\)</span> coordinate system is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{D}^{}{f(x,y,z)dxdydz} = \int_{D*}^{}{f(r,s,t)\left\| \mathbf{J} \right\| drdsdt}
+
+\]</div><span class="equation-number">(1.170)</span></div>
+<p>where D* is the integration domain in the <span class="math notranslate nohighlight">\(r,\ s,\ t\)</span> coordinate system. The Jacobian matrix is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \frac{\partial\mathbf{x}}{\partial\mathbf{r}} = \frac{\partial(x,y,z)}{\partial(r,s,t)} = \begin{bmatrix} \frac{\partial x}{\partial r} &amp; \frac{\partial x}{\partial s} &amp; \frac{\partial x}{\partial t} \\ \frac{\partial y}{\partial r} &amp; \frac{\partial y}{\partial s} &amp; \frac{\partial y}{\partial t} \\ \frac{\partial z}{\partial r} &amp; \frac{\partial z}{\partial s} &amp; \frac{\partial z}{\partial t} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.171)</span></div>
+</section>
+<section id="parameterization-of-curves-and-surfaces">
+<span id="2-parameterization-of-curves-and-surfaces"></span><h4>(2) Parameterization of curves and surfaces<a class="headerlink" href="#parameterization-of-curves-and-surfaces" title="Link to this heading"></a></h4>
+<p>A curve in space can be parameterized as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(t) = \begin{bmatrix} x(t) &amp; y(t) &amp; z(t) \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(1.172)</span></div>
+<p>The velocity vector dr/dt is tangent to the curve.</p>
+<p>Path integral</p>
+<p>For a scalar function, let C be the path parameterized by <span class="math notranslate nohighlight">\(\sigma(t)\)</span> and let <span class="math notranslate nohighlight">\(s\)</span> denote arc length. The line integral is defined by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{C}^{}{f(s)ds} = \int_{C}^{}{f\left( \mathbf{\sigma}(t) \right)\left| \dot{\mathbf{\sigma}}(t) \right|}dt = \int_{C}^{}{f\left( x(t),y(t),z(t) \right)\left| \dot{\mathbf{\sigma}}(t) \right|}dt
+
+\]</div><span class="equation-number">(1.173)</span></div>
+<p>A surface in space can be parameterized as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(r,s) = (x(r,s),y(r,s),z(r,s))
+
+\]</div><span class="equation-number">(1.174)</span></div>
+<p>At any point on the surface,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{r} = \frac{\partial\mathbf{x}}{\partial r} = \begin{bmatrix} \frac{\partial x}{\partial r} &amp; \frac{\partial y}{\partial r} &amp; \frac{\partial z}{\partial r} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{s} = \frac{\partial\mathbf{x}}{\partial s} = \begin{bmatrix} \frac{\partial x}{\partial s} &amp; \frac{\partial y}{\partial s} &amp; \frac{\partial z}{\partial s} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(1.175)</td>
+</tr>
+</table>
+</div><p>are vectors in two tangent directions at that point, and</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{n} = \mathbf{g}_{r} \times \mathbf{g}_{s}
+
+\]</div><span class="equation-number">(1.176)</span></div>
+<p>is a normal vector.</p>
+<p>Surface integral</p>
+<p>If surface <span class="math notranslate nohighlight">\(S\)</span> has parameterization <span class="math notranslate nohighlight">\(\mathbf{x}(r,s)\)</span>, the surface integral of <span class="math notranslate nohighlight">\(f(x,y,z)\)</span> is defined by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi = \int_{S}^{}{f(x,y,z)dA} = \int_{S}^{}{f(u,v)\left| \mathbf{g}_{r} \times \mathbf{g}_{s} \right|drds}
+
+\]</div><span class="equation-number">(1.177)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> are tangent vectors.</p>
+</section>
+</section>
+<section id="rotations">
+<span id="132-rotations"></span><h3>1.3.2 Rotations<a class="headerlink" href="#rotations" title="Link to this heading"></a></h3>
+<p>Geometrically nonlinear beam and shell elements must accommodate finite rotations. These can be represented by a three-component rotation vector (axis-angle representation), a 3 × 3 rotation matrix, a four-component quaternion, or three Euler angles.</p>
+<p>A rotation vector is a pseudovector. The sum of two finite rotation vectors does not in general represent the composition of their rotations. Rotation matrices and quaternions admit a direct composition operation. Rotation vectors are nevertheless useful because they extend the rotational degrees of freedom used in small-displacement theory. Matrices or quaternions can then be used to compose successive rotations.</p>
+<section id="euler-s-rotation-theorem-and-the-rotation-vector">
+<span id="1-eulers-rotation-theorem-and-the-rotation-vector"></span><h4>(1) Euler’s rotation theorem and the rotation vector<a class="headerlink" href="#euler-s-rotation-theorem-and-the-rotation-vector" title="Link to this heading"></a></h4>
+<p>Euler’s rotation theorem states that a rigid-body rotation leaves a line fixed and can be represented as rotation about that line. General expressions for rotation vectors and matrices follow from this result.</p>
+<p><img alt="" src="../../Theory/media/TM-02/image012.png" /></p>
+<p class="caption-below"><strong>Figure 2.12</strong> Rotation about fixed axis</p>
+<p>Suppose vector <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> rotates through angle <span class="math notranslate nohighlight">\(\theta\)</span> about the unit axis <span class="math notranslate nohighlight">\(\mathbf{e}\)</span> to become <span class="math notranslate nohighlight">\(\mathbf{r}'\)</span>. The rotation vector has magnitude <span class="math notranslate nohighlight">\(\theta\)</span> and direction <span class="math notranslate nohighlight">\(\mathbf{e}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\theta} = \theta\mathbf{e} = \begin{bmatrix} \theta_{x} &amp; \theta_{y} &amp; \theta_{z} \end{bmatrix}^{T},\ \ \ \ where\ \ \theta = \left\| \mathbf{\theta} \right\|\mathbf{\in \lbrack}0\ 2\pi)
+
+\]</div><span class="equation-number">(1.178)</span></div>
+<p>The vector representing a rotation is not unique: angles <span class="math notranslate nohighlight">\(\theta\)</span>, <span class="math notranslate nohighlight">\(\theta + 2\pi\)</span>, and so on about the same axis <span class="math notranslate nohighlight">\(\mathbf{e}\)</span> can give the same rotation. Here the angle is restricted to <span class="math notranslate nohighlight">\(0 \leq \theta &lt; 2\pi\)</span>.</p>
+<p>In terms of the rotation matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>, the rotation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{'} = \mathbf{Rr}
+
+\]</div><span class="equation-number">(1.179)</span></div>
+<p>The rotation matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> can be obtained from Rodrigues’ formula.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \mathbf{I} + \frac{\sin\theta}{\theta}\mathbf{\Omega}(\mathbf{\theta}) + \frac{1 - \cos\theta}{\theta^{2}}\mathbf{\Omega}^{2}(\mathbf{\theta}) = \mathbf{I} + \sin\theta\mathbf{\Omega}(\mathbf{e}) + (1 - \cos\theta)\mathbf{\Omega}^{2}(\mathbf{e})
+
+\]</div><span class="equation-number">(1.180)</span></div>
+<p>The rotation matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is orthogonal (<span class="math notranslate nohighlight">\(\mathbf{R} = \mathbf{R}^{T}\)</span>). The skew-symmetric tensor <span class="math notranslate nohighlight">\(\mathbf{\Omega}(\mathbf{v})\)</span> maps an arbitrary vector <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> to <span class="math notranslate nohighlight">\(\mathbf{v} \times \mathbf{r}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{\Omega}^{T} = - \mathbf{\Omega}\)</span>, and has the following form.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v} \times \mathbf{r} = \mathbf{\Omega}\left( \mathbf{v} \right)\mathbf{r}\mathbf{\ \ \ \ }where\ \mathbf{\ }\mathbf{\Omega}\left( \mathbf{v} \right) = \begin{bmatrix} 0 &amp; - v_{3} &amp; v_{2} \\ v_{3} &amp; 0 &amp; - v_{1} \\  - v_{2} &amp; v_{1} &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(1.181)</span></div>
+<p>The tensor <span class="math notranslate nohighlight">\(\mathbf{\Omega}\)</span> has the following properties.</p>
+<div class="theory-table"><table>
+<tr>
+<td rowspan="3"></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Omega}^{2}(\mathbf{\theta})\mathbf{r} = \mathbf{\theta} \times (\mathbf{\theta} \times \mathbf{r}) = (\mathbf{\theta} \otimes \mathbf{\theta} - \theta^{2}\mathbf{I})\mathbf{r}&#92;)</span></td>
+<td rowspan="3" class="equation-number">(1.182)</td>
+</tr>
+<tr>
+<td>or <span class="math notranslate nohighlight">&#92;(\mathbf{\Omega}^{2}(\mathbf{\theta}) = \mathbf{\theta} \otimes \mathbf{\theta} - \theta^{2}\mathbf{I}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\Omega}^{n + 2}\left( \mathbf{\theta} \right) = - \theta^{2}\mathbf{\Omega}^{n}\left( \mathbf{\theta} \right),\ \ where\ n = 1,2,...&#92;)</span></td>
+</tr>
+</table>
+</div><p>Rodrigues’ rotation formula expresses the rotation matrix as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \cos\theta\mathbf{I} + \sin\theta\mathbf{\Omega}\left( \mathbf{e} \right) + \left( 1 - \cos\theta \right)\mathbf{e} \otimes \mathbf{e =}\cos\theta\mathbf{I} + \frac{\sin\theta}{\theta}\mathbf{\Omega}(\mathbf{\theta}) + \frac{1 - \cos\theta}{\theta^{2}}\mathbf{\theta} \otimes \mathbf{\theta}
+
+\]</div><span class="equation-number">(1.183)</span></div>
+<p>Its exponential-map representation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \exp{\mathbf{\Omega}\left( \mathbf{\theta} \right)} = \sum_{n = 0}^{\infty}\frac{\mathbf{\Omega}^{n}(\mathbf{\theta})}{n!} = \mathbf{I} + \mathbf{\Omega}(\mathbf{\theta}) + \frac{\mathbf{\Omega}^{2}(\mathbf{\theta})}{2} + \frac{\mathbf{\Omega}^{3}(\mathbf{\theta})}{6} + \cdots
+
+\]</div><span class="equation-number">(1.184)</span></div>
+<p>Equation (1.180) converts the rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span> to the rotation matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>. The inverse conversion is also possible. Equation (1.180) implies the following two identities.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sin\theta\mathbf{\Omega}\left( \mathbf{e} \right) = \frac{1}{2}\mathbf{(R -}\mathbf{R}^{T}\mathbf{)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(tr\left( \mathbf{R} \right) = 1 + 2\cos\theta&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div><p>Collecting terms gives</p>
+<div class="theory-table"><table>
+<tr>
+<td rowspan="2"></td>
+<td><span class="math notranslate nohighlight">&#92;(\sin\theta\mathbf{e =}\frac{1}{2}\begin{bmatrix} R_{32} - R_{23} &amp; R_{13} - R_{31} &amp; R_{21} - R_{12} \end{bmatrix}^{T}&#92;)</span></td>
+<td rowspan="2" class="equation-number">(1.185)</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\cos\theta = \frac{1}{2}(R_{11} + R_{22} + R_{33} - 1)&#92;)</span></td>
+</tr>
+</table>
+</div><p>It follows that</p>
+<div class="theory-table"><table>
+<tr>
+<td rowspan="2"></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \theta\mathbf{e}&#92;)</span><span class="math notranslate nohighlight">&#92;(where,\ \theta = \arccos\left( \frac{1}{2}\left( R_{11} + R_{22} + R_{33} - 1 \right) \right)&#92;)</span></td>
+<td rowspan="2" class="equation-number">(1.186)</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\ \ \ \ \ \ \ \ \ \ \ \ \ \ e =}\frac{1}{2\sin\theta}\begin{bmatrix} R_{32} - R_{23} &amp; R_{13} - R_{31} &amp; R_{21} - R_{12} \end{bmatrix}^{T}&#92;)</span></td>
+</tr>
+</table>
+</div><p>Although this expression is analytical, it becomes numerically problematic as <span class="math notranslate nohighlight">\(\theta\)</span> approaches zero or <span class="math notranslate nohighlight">\(n\pi\)</span>. The following algorithm satisfying <span class="math notranslate nohighlight">\(0 \leq \theta &lt; 2\pi\)</span> can be used in practice.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Check <span class="math notranslate nohighlight">&#92;(\mathbf{R}&#92;)</span> if <span class="math notranslate nohighlight">&#92;(\mathbf{R}^{T}\mathbf{R} = \mathbf{I}&#92;)</span></li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\mathbf{v} = \frac{1}{2}\begin{bmatrix} R_{32} - R_{23} &amp; R_{13} - R_{31} &amp; R_{21} - R_{12} \end{bmatrix}^{T}&#92;)</span></li>
+<li>Set <span class="math notranslate nohighlight">&#92;(c = \frac{1}{2}(R_{11} + R_{22} + R_{33} - 1)&#92;)</span></li>
+<li>Set <span class="math notranslate nohighlight">&#92;(s = \left\| \mathbf{v} \right\|&#92;)</span></li>
+<li>If <span class="math notranslate nohighlight">&#92;(s = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(c = 1&#92;)</span>, then <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{0}&#92;)</span></li>
+<li>If <span class="math notranslate nohighlight">&#92;(s = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(c = - 1&#92;)</span>, then take <span class="math notranslate nohighlight">&#92;(\mathbf{v}&#92;)</span> = a nonzero column of <span class="math notranslate nohighlight">&#92;(\mathbf{R} + \mathbf{I}&#92;)</span>, and <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \pi\frac{\mathbf{v}}{\left\| \mathbf{v} \right\|}&#92;)</span></li>
+<li>Otherwise,<ol><li><span class="math notranslate nohighlight">&#92;(\theta = \mathrm{arctan2}(s,c)&#92;)</span></li><li>If <span class="math notranslate nohighlight">&#92;(\theta &lt; 0&#92;)</span>, then <span class="math notranslate nohighlight">&#92;(\theta = \theta + 2\pi&#92;)</span></li><li><span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \frac{\theta}{s}\mathbf{v}&#92;)</span></li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 2.13</strong> Algorithm of inverse Rodrigues formula</p>
+<p>The two-argument inverse tangent arctan2(y,x) returns <span class="math notranslate nohighlight">\(\mathbf{\lbrack} - \pi\ \pi\rbrack\)</span>.</p>
+</section>
+<section id="euler-angle">
+<span id="2-euler-angle"></span><h4>(2) Euler angle<a class="headerlink" href="#euler-angle" title="Link to this heading"></a></h4>
+<p>Euler angles describe a different parameterization from a rotation vector. They are the individual angles in a sequence of rotations about the z, y, and x axes in the convention used here.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}\mathbf{=}\mathbf{R}_{z}(\psi)\mathbf{R}_{y}(\theta)\mathbf{R}_{x}(\phi)
+
+\]</div><span class="equation-number">(1.187)</span></div>
+<p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R}_{\mathbf{x}}(\phi) = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\phi &amp; {- \sin}\phi \\ 0 &amp; \sin\phi &amp; \cos\phi \end{bmatrix},\ \mathbf{R}_{\mathbf{y}}(\theta) = \begin{bmatrix} \cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 0 &amp; 0 \\  - \sin\theta &amp; 0 &amp; \cos\theta \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{R}_{\mathbf{z}}(\psi) = \begin{bmatrix} \cos\psi &amp; - \sin\psi &amp; 0 \\ \sin\psi &amp; \cos\psi &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(1.188)</td>
+</tr>
+</table>
+</div><p>The inverse transformation from a rotation matrix to Euler angles is also possible.</p>
+</section>
+<section id="unit-quaternions">
+<span id="3-unit-quaternions"></span><h4>(3) Unit quaternions<a class="headerlink" href="#unit-quaternions" title="Link to this heading"></a></h4>
+<p>William Rowan Hamilton introduced quaternions in 1843 as an extension of complex numbers. In notation such as <span class="math notranslate nohighlight">\(q = q_{0} + q_{1}i + q_{2}j + q_{3}k = (q_{0},\mathbf{q}\,)\)</span>, the components <span class="math notranslate nohighlight">\(q_{0}\)</span>, <span class="math notranslate nohighlight">\(q_{1}\)</span>, <span class="math notranslate nohighlight">\(q_{2}\)</span>, and <span class="math notranslate nohighlight">\(q_{3}\)</span> are real, and the basis elements <span class="math notranslate nohighlight">\(i\)</span>, <span class="math notranslate nohighlight">\(j\)</span>, and <span class="math notranslate nohighlight">\(k\)</span> satisfy <span class="math notranslate nohighlight">\(i^{2} = j^{2} = k^{2} = ijk = - 1\)</span>. Quaternions can represent scaling and rotation between vectors. A unit quaternion satisfying <span class="math notranslate nohighlight">\(\left\| q \right\| = \sqrt{{q_{0}}^{2} + {q_{1}}^{2} + {q_{2}}^{2} + {q_{3}}^{2}} = 1\)</span> represents a rotation. The rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span> can be expressed by the following unit quaternion, whose components are also called Euler parameters.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+q_{0} = \cos\frac{\theta}{2}\mathbf{,\ \ \ \ \ q} = \frac{\sin{(\theta/2})}{\theta}\mathbf{\theta} = (\sin\frac{\theta}{2})\mathbf{e}
+
+\]</div><span class="equation-number">(1.189)</span></div>
+<p>Rodrigues’ formula gives the following relation to the rotation matrix.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = 2(q_{0}^{2} - \frac{1}{2})\mathbf{I} + 2q_{0}\mathbf{\Omega}(\mathbf{q}) + 2\mathbf{q} \otimes \mathbf{q}
+
+\]</div><span class="equation-number">(1.190)</span></div>
+<p>In terms of the unit quaternion components, this becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = 2\begin{bmatrix} q_{0}^{2} + q_{1}^{2} - \frac{1}{2} &amp; q_{1}q_{2} - q_{0}q_{3} &amp; q_{1}q_{3} + q_{0}q_{2} \\ q_{1}q_{2} + q_{0}q_{3} &amp; q_{0}^{2} + q_{2}^{2} - \frac{1}{2} &amp; q_{2}q_{3} - q_{0}q_{1} \\ q_{1}q_{3} - q_{0}q_{2} &amp; q_{2}q_{3} + q_{0}q_{1} &amp; q_{0}^{2} + q_{3}^{2} - \frac{1}{2} \end{bmatrix}
+
+\]</div><span class="equation-number">(1.191)</span></div>
+<p>The rotation of vector <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> is expressed by the following quaternion operation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}' = \mathbf{Rr} = 2(q_{0}^{2} - \frac{1}{2})\mathbf{r} + 2q_{0}\mathbf{q} \times \mathbf{r} + 2(\mathbf{q} \cdot \mathbf{r})\mathbf{q}
+
+\]</div><span class="equation-number">(1.192)</span></div>
+<p>A unit quaternion is not a unique representation of a rotation: <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(- q\)</span> represent the same rotation. Quaternion multiplication is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p \circ q = (p_{0}q_{0} - \mathbf{p} \cdot \mathbf{q},p_{0}\mathbf{q} + q_{0}\mathbf{p} + \mathbf{p} \times \mathbf{q})
+
+\]</div><span class="equation-number">(1.193)</span></div>
+<p>Equation (1.189) converts a rotation vector to a unit quaternion. The inverse conversion is given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\theta = 2{arctan2}{(\left| \left| \mathbf{q} \right| \right|,q)},\ and\ then\ \ \mathbf{\theta\ } = \theta\frac{\mathbf{q}}{||\mathbf{q}||}
+
+\]</div><span class="equation-number">(1.194)</span></div>
+<p>A rotation matrix can also be converted to a unit quaternion.</p>
+</section>
+<section id="compound-rotations">
+<span id="4-compound-rotations"></span><h4>(4) Compound Rotations<a class="headerlink" href="#compound-rotations" title="Link to this heading"></a></h4>
+<p>Let the rotations represented by <span class="math notranslate nohighlight">\(\Delta\mathbf{\theta}_{1}\)</span>, <span class="math notranslate nohighlight">\(\Delta\mathbf{\theta}_{2}\)</span>, …, <span class="math notranslate nohighlight">\(\Delta\mathbf{\theta}_{n}\)</span> occur in sequence. If <span class="math notranslate nohighlight">\(\mathbf{\theta}_{n + 1}\)</span> is the resulting rotation vector in the fixed coordinate system after step <span class="math notranslate nohighlight">\(n\)</span>, the composition can be written using rotation matrices as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td rowspan="3"></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{r}_{n + 1} = \mathbf{R}(\Delta\mathbf{\theta}_{n})\mathbf{R}(\Delta\mathbf{\theta}_{n - 1})\cdots\mathbf{R}(\Delta\mathbf{\theta}_{1})\mathbf{r}_{1} = \mathbf{R}(\mathbf{\theta}_{n + 1})\mathbf{r}_{1} = \mathbf{R}(\Delta\mathbf{\theta}_{n})\mathbf{r}_{n}&#92;)</span></td>
+<td rowspan="3" class="equation-number">(1.195)</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(or&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R}(\mathbf{\theta}_{n + 1}) = \mathbf{R}(\Delta\mathbf{\theta}_{n})\mathbf{R}(\mathbf{\theta}_{n})&#92;)</span></td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{r}_{1}\)</span> is the initial position vector, <span class="math notranslate nohighlight">\(\mathbf{r}_{n + 1}\)</span> is the position after rotation step <span class="math notranslate nohighlight">\(n\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{R}(\mathbf{\theta}_{n})\)</span> is the rotation matrix corresponding to rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}_{n}\)</span>. In quaternion form, the sequence is represented by quaternion multiplication.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+q^{n + 1} = \Delta q^{n} \circ q^{n}\ \ \ \ \ or\ \ \ \ \ \ \ q(\mathbf{\theta}_{n + 1}) = q(\Delta\mathbf{\theta}_{n}) \circ q(\mathbf{\theta}_{n})
+
+\]</div><span class="equation-number">(1.196)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(q^{n}\)</span> or <span class="math notranslate nohighlight">\(q(\mathbf{\theta}_{n})\)</span> denotes the unit quaternion corresponding to rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}_{n}\)</span>.</p>
+</section>
+<section id="rotational-degrees-of-freedom">
+<span id="5-rotational-degrees-of-freedom"></span><h4>(5) Rotational degrees of freedom<a class="headerlink" href="#rotational-degrees-of-freedom" title="Link to this heading"></a></h4>
+<p>Finite element formulations commonly use the three components of rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta} = \theta\mathbf{e} = \begin{bmatrix} \theta_{x} &amp; \theta_{x} &amp; \theta_{x} \end{bmatrix}^{T}\)</span> as rotational degrees of freedom. For example, <span class="math notranslate nohighlight">\((\pi/2,\pi/2,0)\)</span> represents a rotation of <span class="math notranslate nohighlight">\(\pi/\sqrt{2}\)</span> about the (1,1,0) axis. This convention extends the notation for infinitesimal rotations in geometrically linear analysis. A finite rotation vector, however, describes a single rotation from a reference to a current configuration in a fixed frame. It does not encode the path: angles <span class="math notranslate nohighlight">\(\theta\)</span>, <span class="math notranslate nohighlight">\(\theta + 2\pi\)</span>, and so on about the same axis can represent the same rotation. For example, applying (<span class="math notranslate nohighlight">\(\pi/2\)</span>, 0, 0) followed by (0, 0, <span class="math notranslate nohighlight">\(\pi/2\)</span>) gives the final rotation vector <span class="math notranslate nohighlight">\(2\pi/3\sqrt{3}(1, - 1,1)\)</span> shown in the figure.</p>
+<p>Infinitesimal rotations can be updated by vector addition. Finite rotations require multiplication of rotation matrices or quaternions. A node’s current rotation can be represented by rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>, rotation matrix <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>, or quaternion <span class="math notranslate nohighlight">\(\mathbf{q}\)</span>, with conversions between them. For increment <span class="math notranslate nohighlight">\(\Delta\mathbf{\theta}\)</span>, compute the corresponding matrix <span class="math notranslate nohighlight">\(\mathbf{Q}(\Delta\mathbf{\theta)}\)</span> and multiply to obtain the updated matrix <span class="math notranslate nohighlight">\(\mathbf{Q}\left( \mathbf{\theta +}\Delta\mathbf{\theta} \right)\mathbf{=}\mathbf{Q}\left( \Delta\mathbf{\theta} \right)\mathbf{Q}(\mathbf{\theta)}\)</span>. The analogous quaternion update is computationally more efficient. In an incremental–iterative solution, rotational corrections within an iteration must also be composed in this way. A three-component rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span> or a four-component quaternion <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> is commonly used to store the nodal rotation. Quaternions are used for updates, while nodal rotation output is given as a rotation vector.</p>
+<p>A five-degree-of-freedom shell has two rotational degrees of freedom in the current shell plane, whose normal is the nodal director. Describing the resulting finite rotation still requires a three-component rotation vector <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>, as for a six-degree-of-freedom shell. The increment <span class="math notranslate nohighlight">\(\Delta\mathbf{\theta}\)</span>, however, is assembled from only two independent rotational increments <span class="math notranslate nohighlight">\(\Delta\alpha\)</span> and <span class="math notranslate nohighlight">\(\Delta\beta\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\mathbf{\theta =}\Delta\alpha\mathbf{v}_{1} + \Delta\beta\mathbf{v}_{2}
+
+\]</div><span class="equation-number">(1.197)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{v}_{1}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}_{2}\)</span> are local basis vectors in the shell plane.</p>
+<p>Note. ABAQUS uses quaternion updates for both incremental rotations and iterative corrections. It stores the quaternion internally and uses rotation vectors for output and for the degrees of freedom calculated at each stage.</p>
+</section>
+</section>
+<section id="curvature">
+<span id="133-curvature"></span><h3>1.3.3 Curvature<a class="headerlink" href="#curvature" title="Link to this heading"></a></h3>
+<p>Curvature is the reciprocal of the radius of curvature. It equals the magnitude of the derivative of the unit tangent vector with respect to arc length <span class="math notranslate nohighlight">\(s\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa = \frac{1}{r} = \left\| \frac{d\mathbf{T}}{ds} \right\| = \left\| \frac{d^{2}\mathbf{r}}{ds^{2}} \right\|
+
+\]</div><span class="equation-number">(1.198)</span></div>
+<p>For a plane curve <span class="math notranslate nohighlight">\(r(t) = (x(t),y(t))\)</span> parameterized by t, the curvature is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa(t) = \frac{||\dot{x}\ddot{y} - \dot{y}\ddot{x}||}{({\dot{x}}^{2} + {\dot{y}}^{2})^{3/2}}
+
+\]</div><span class="equation-number">(1.199)</span></div>
+<p>For a curve of the form <span class="math notranslate nohighlight">\(y = f(x)\)</span> this becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa(x) = \frac{||y^{''}||}{(1 + {y^{'}}^{2})^{3/2}}
+
+\]</div><span class="equation-number">(1.200)</span></div>
+<p>In engineering applications the expression is commonly approximated by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa(x) \approx ||\frac{d^{2}y}{dx^{2}}||
+
+\]</div><span class="equation-number">(1.201)</span></div>
+<p><img alt="" src="../../Theory/media/TM-02/image013.png" /></p>
+<p class="caption-below"><strong>Figure 2.14</strong> Curvature</p>
+</section>
+</section>
+<section id="references">
+<span id="14-references"></span><h2>1.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2016), Abaqus Theory Guide, Dassault Systèmes.</p></li>
+<li><p>Abaqus (2016), Abaqus Analysis User’s Guide, Dassault Systèmes.</p></li>
+<li><p>T. Belytschko, W. K. Liu, B. Moran, K. I. Elkhodary (2014), Nonlinear Finite Elements for Continua and Structures, 2nd ed., Wiley.</p></li>
+<li><p>M. A. Crisfield (1997), Non-linear Finite Element Analysis of Solids and Structures, Volume 2: Advanced Topics, Wiley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-01.html" class="btn btn-neutral float-left" title="TM-01 General Information" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-03.html" class="btn btn-neutral float-right" title="TM-03 Analysis Procedures" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

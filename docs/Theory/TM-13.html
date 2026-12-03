@@ -1,0 +1,736 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-13 재료 일반 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-13.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-14 소성 일반" href="TM-14.html" />
+    <link rel="prev" title="TM-12 EmbeddedLine 요소" href="TM-12.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-13.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-13.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-13 Material Fundamentals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">13.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#isotropic-linear-elasticity">13.2 등방 선형 탄성 재료(Isotropic Linear Elasticity)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">13.2.1 3차원 조건</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">13.2.2 텐서표기법과 고유치분해</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">13.2.3 구속된 응력 또는 변형률 조건</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#orthotropic-linear-elasticity">13.3 Orthotropic Linear Elasticity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id5">13.3.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">13.3.2 좌표변환</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">13.3.3 구속된 응력 또는 변형률 조건</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#laminar-linear-elasticity">13.3.4 Laminar Linear Elasticity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">13.3.5 방향성을 갖는 재료의 처리</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">13.4 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-13 재료 일반</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-13">
+<h1>TM-13 재료 일반<a class="headerlink" href="#tm-13" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-13 재료 일반.docx | LastWriteTimeUtc: 2026-12-03T05:22:08.562087Z -->
+<section id="id1">
+<span id="131"></span><h2>13.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>재료모델은 현상태의 응력, 변형률 및 내부변수에 대한 정보를 가지고 있으며, 필요한 경우 값을 얻어낼 수 있다. 변형률은 탄성 및 소성변형률의 합으로 정의되는 역학적 변형률(mechanical strain)과 온도, 크리프변형률과 같은 비역학적 변형률(non-mechanical strain)의 조합으로 표현가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \mathbf{\varepsilon}^{m} + \mathbf{\varepsilon}^{nm} = (\mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{p}) + (\mathbf{\varepsilon}^{\theta} + \mathbf{\varepsilon}^{cr} + ...)
+
+\]</div><span class="equation-number">(13.1)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\varepsilon^{m}\)</span>은 역학적 변형률, <span class="math notranslate nohighlight">\(\varepsilon^{nm}\)</span>은 비역학적 변형률, <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span>는 탄성변형률(elastic strain), <span class="math notranslate nohighlight">\(\varepsilon^{p}\)</span>는 소성변형률(plastic strain), <span class="math notranslate nohighlight">\(\varepsilon^{\theta}\)</span>는 온도변형률(thermal strain), <span class="math notranslate nohighlight">\(\varepsilon^{cr}\)</span>은 크리프변형률(creep strain) 등이다. 각 재료모델에 따라 정의되는 변형률이 다르며, 기본적으로 현단계의 역학적변형률, 소성변형률(소성모델 only), 온도를 내부적으로 유지하게 된다. 이때 온도변형률은 온도팽창계수와 온도로부터 계산가능하다. 한편, 재료모델은 자신이 사용되는 유한요소의 응력조건에 따라 <strong class="tm-ref">Table 13.1</strong>과 같이 6가지 경우에 대한 구성방정식이 존재할 수 있다. 따라서 적용하는 요소의 특성에 따라 선택한 재료가 그 모델을 지원하는지를 구분해야 한다. 전단변형률 성분은 벡터(vector)로 표현되었을 때 engineering shear strain을 사용함을 강조하기 위해 <span class="math notranslate nohighlight">\(2\varepsilon_{12}\)</span>형태로 사용하였다.</p>
+<p class="caption-above"><strong>Table 13.1</strong> Finite elements by material stress condition</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>응력조건</th>
+<th>적용가능 요소</th>
+<th>참고사항</th>
+<th>내부 정보<br>응력, 변형률, 소성변형률, 내부변수, 온도, ...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniaxial</td>
+<td>트러스, 스프링<br>, 보 등</td>
+<td>단면을 통해 간접적으로 적용<br>국부좌표계 적용</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\rbrack&#92;)</span> <span class="math notranslate nohighlight">&#92;(\varepsilon = \lbrack\varepsilon_{11}\rbrack&#92;)</span> <span class="math notranslate nohighlight">&#92;(\varepsilon^{p} = \lbrack{\varepsilon_{11}}^{p}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span>(material dependent), <span class="math notranslate nohighlight">&#92;(T&#92;)</span>, ...</td>
+</tr>
+<tr>
+<td>Plane stress</td>
+<td>평면응력요소</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{33} = 0&#92;)</span></td>
+<td rowspan="3"><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\ \ \sigma_{22}\ \ \sigma_{12}\ \ \sigma_{33}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{m} = \lbrack{\varepsilon_{11}}^{m}\ \ {\varepsilon_{22}}^{m}\ \ 2{\varepsilon_{12}}^{m}\ \ {\varepsilon_{33}}^{m}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{p} = \lbrack{\varepsilon_{11}}^{p}\ \ {\varepsilon_{22}}^{p}\ \ 2{\varepsilon_{12}}^{p}\ \ {\varepsilon_{33}}^{p}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span>(material dependent) <span class="math notranslate nohighlight">&#92;(T&#92;)</span>, ...</td>
+</tr>
+<tr>
+<td>Plane strain</td>
+<td>평면변형요소</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{33} = 0&#92;)</span></td>
+</tr>
+<tr>
+<td>Axisymmetric</td>
+<td>축대칭요소</td>
+<td>(r,z,<span class="math notranslate nohighlight">&#92;(\theta&#92;)</span>)에서 r=1,z=2</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>쉘 또는 Plate요소</td>
+<td>단면을 통해 간접적으로 적용<br>국부좌표계 적용<br><span class="math notranslate nohighlight">&#92;(\sigma_{33} = 0&#92;)</span></td>
+<td rowspan="2"><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\ \ \sigma_{22}\ \ \sigma_{33}\ \ \sigma_{12}\ \ \sigma_{23}\ \ \sigma_{31}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{m} = \lbrack{\varepsilon_{11}}^{m}\ \ {\varepsilon_{22}}^{m}\ \ {\varepsilon_{33}}^{m}\ \ 2{\varepsilon_{12}}^{m}\ \ 2{\varepsilon_{23}}^{m}\ \ 2{\varepsilon_{31}}^{m}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{p} = \lbrack{\varepsilon_{11}}^{p}\ \ {\varepsilon_{22}}^{p}\ \ {\varepsilon_{33}}^{p}\ \ 2{\varepsilon_{12}}^{p}\ \ 2{\varepsilon_{23}}^{p}\ \ 2{\varepsilon_{31}}^{p}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span>(material dependent) <span class="math notranslate nohighlight">&#92;(T&#92;)</span>, ...</td>
+</tr>
+<tr>
+<td>General</td>
+<td>솔리드 요소</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Hyfeast에는 <strong class="tm-ref">Table 13.2</strong>와 같이 탄성(Elasticity), von Mises, Drucker-Prager, 콘크리트 소성손상 모델 등 다양한 재료 모델이 준비되어 있다. 표에는 적용가능한 응력조건을 표시하였다.</p>
+<p class="caption-above"><strong>Table 13.2</strong> Material</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th></th>
+<th>UN</th>
+<th>PS</th>
+<th>PE</th>
+<th>AX</th>
+<th>SH</th>
+<th>3D</th>
+<th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isotropic Elasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Orthotropic Elasticity</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>J2 Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Tresca Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Mohr-Coulomb Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Drucker-Prager Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Concrete Damage Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Uniaxial Concrete</td>
+<td>○</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>time-dependent behavior</td>
+</tr>
+<tr>
+<td>Uniaxial Gap/Hook</td>
+<td>○</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isotropic-linear-elasticity">
+<span id="132-isotropic-linear-elasticity"></span><h2>13.2 등방 선형 탄성 재료(Isotropic Linear Elasticity)<a class="headerlink" href="#isotropic-linear-elasticity" title="Link to this heading"></a></h2>
+<p>등방선형탄성재료는 탄성계수(<span class="math notranslate nohighlight">\(E\)</span>), 포아송비(<span class="math notranslate nohighlight">\(\nu\)</span>) 등 2개의 재료상수와 1개의 온도팽창계수(<span class="math notranslate nohighlight">\(\alpha\)</span>)를 갖는 선형재료를 의미하며, 가장 대표적인 재료모델이다. 변형률로는 탄성변형률과 온도변형률을 가지는 것으로 가정한다.</p>
+<p>※ 참고</p>
+<p>등방재료에서 온도팽창까지 등방일 필요는 없다. 다시 말하면 등방재료에서도 비등방온도팽창(anisotropic thermal expansion)을 정의할 수 있다. 하지만, 본 연구에서는 등방재료는 등방온도팽창을, 직교재료(orthotropic)에서는 직교온도팽창계수를 적용한다.</p>
+<section id="id2">
+<span id="1321-3"></span><h3>13.2.1 3차원 조건<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>탄성 재료에서 변형률은 탄성변형률과 온도변형률을 갖는 것으로 가정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{\theta} = \mathbf{\varepsilon}^{e} + \alpha\Delta T\mathbf{1}
+
+\]</div><span class="equation-number">(13.2)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\sigma\)</span>는 응력, <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span>는 탄성변형률, <span class="math notranslate nohighlight">\(\varepsilon^{\theta}\)</span>는 온도변형률이다. <span class="math notranslate nohighlight">\(\alpha\)</span>는 온도팽창계수, <span class="math notranslate nohighlight">\(\Delta T\)</span> 는 기준온도로부터의 증분이다. 역학적변형률로 탄성변형률만 존재하며, 비역학적변형률로 온도변형률을 가정하였다.</p>
+<p>선형 등방 탄성 재료의 구성방정식은 응력과 탄성변형률의 관계식으로 구성할 수 있다. 텐서표기법으로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \mathbf{C}{:\mathbf{\varepsilon}}^{e} = \lambda(\text{tr}(\mathbf{\varepsilon}^{e}))\mathbf{1} + 2G\mathbf{\varepsilon}^{e}
+
+\]</div><span class="equation-number">(13.3)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(C\)</span>는 4차 등방탄성텐서로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \lambda\mathbf{1} \otimes \mathbf{1} + 2G\mathbf{I} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I}^{S} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(13.4)</span></div>
+<p>식에서 <span class="math notranslate nohighlight">\(1\)</span>은 2차 단위 텐서(2nd-order identity tensor)이고, <span class="math notranslate nohighlight">\(I\)</span>는 4차 대칭 단위 텐서(4th-order symmetric identity tensor)이다. 등방탄성텐서 <span class="math notranslate nohighlight">\(C\)</span>는 2개의 독립적인 상수에 의해 표현 가능하다. 다음은 이들 상수간의 관계식이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\lambda = \frac{E\nu}{(1 + \nu)(1 - 2\nu)} = \frac{3K - 2G}{3}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(G = \frac{E}{2(1 + \nu)}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(K = \frac{E}{3(1 - 2\nu)} = \lambda + \frac{2}{3}G&#92;)</span></td>
+<td class="equation-number">(13.5)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\lambda\)</span>와 <span class="math notranslate nohighlight">\(G\)</span>는 Lamé 상수(단, <span class="math notranslate nohighlight">\(G\)</span>는 전단탄성계수), <span class="math notranslate nohighlight">\(E\)</span>는 탄성계수, <span class="math notranslate nohighlight">\(K\)</span>는 체적탄성계수, <span class="math notranslate nohighlight">\(\nu\)</span>는 포아송비 등이다. 정식화에 따라 (변형률) = (compliance tensor):(stress) 형태로 표현할 때는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon}^{e} = \mathbf{D:\sigma =}\frac{1}{2G}\mathbf{\sigma} - \frac{\lambda}{2G(3\lambda + 2G)}tr\left( \mathbf{\sigma} \right)\mathbf{1}
+
+\]</div><span class="equation-number">(13.6)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(D\)</span>는 4차 등방순응도텐서로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{D} = \frac{1}{2G}\mathbf{I}\mathbf{-}\frac{\lambda}{2G(3\lambda + 2G)}\mathbf{1} \otimes \mathbf{1}
+
+\]</div><span class="equation-number">(13.7)</span></div>
+<p>탄성 구성방정식 (13.3)은 체적(volumetric) 성분과 비체적(deviatoric) 성분으로 구분하여 표현할 수 있다.(tensor notation)</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = 2G\mathbf{e}^{e}\mathbf{;\ \ s} = \text{dev}\left( \mathbf{\sigma} \right) = \mathbf{\sigma} - \frac{1}{3}\text{tr}\left( \mathbf{\sigma} \right)\mathbf{1},\mathbf{e}^{e} = \text{dev}\left( \mathbf{\varepsilon} \right) = \mathbf{\varepsilon}^{e} - \frac{1}{3}\text{tr}\left( \mathbf{\varepsilon}^{e} \right)\mathbf{1}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(p = K\varepsilon_{v};\ \ \ p = \frac{1}{3}\text{tr}(\mathbf{\sigma}) = \frac{1}{3}(\sigma_{11} + \sigma_{22} + \sigma_{33}),\varepsilon_{v}^{e} = \text{tr}(\mathbf{\varepsilon}^{e}) = \varepsilon_{11}^{e} + \varepsilon_{22}^{e} + \varepsilon_{33}^{e}&#92;)</span></td>
+<td class="equation-number">(13.8)</td>
+</tr>
+</table>
+</div><p>행렬표기법으로 나타낼 경우 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}\mathbf{\varepsilon}^{e},\ \ \ or&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \begin{bmatrix} \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; 0 &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; 0 &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(13.9)</td>
+</tr>
+</table>
+</div><p>변형률의 분해는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ 2\varepsilon_{12} \\ 2\varepsilon_{23} \\ 2\varepsilon_{31} \end{bmatrix} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{\theta} = \begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix} + \begin{bmatrix} \alpha\Delta T \\ \alpha\Delta T \\ \alpha\Delta T \\ 0 \\ 0 \\ 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(13.10)</span></div>
+<p>행렬표기법에서는 전단변형률 성분을 <span class="math notranslate nohighlight">\(\gamma_{ij} = 2\varepsilon_{ij}\ ,\ i \neq j\)</span> 와 같이 engineering shear strain으로 표기한다. <span class="math notranslate nohighlight">\(C\)</span>의 다른 표현과 역행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \begin{bmatrix} \lambda + 2G &amp; \lambda &amp; \lambda &amp; 0 &amp; 0 &amp; 0 \\ \lambda &amp; \lambda + 2G &amp; \lambda &amp; 0 &amp; 0 &amp; 0 \\ \lambda &amp; \lambda &amp; \lambda + 2G &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; G \end{bmatrix}\ \ \ \  = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; 0 &amp; 0 &amp; 0 \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; 0 &amp; 0 &amp; 0 \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; G \end{bmatrix}
+
+\]</div><span class="equation-number">(13.11)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}^{- 1} = \begin{bmatrix} \frac{1}{E} &amp; - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; \frac{1}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; \frac{1}{E} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.12)</span></div>
+<p>체적 및 비체적 성분으로 분리해서 표현하는 경우 행렬표기법으로 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{Bmatrix} s_{11} \\ s_{22} \\ s_{33} \\ s_{12} \\ s_{23} \\ s_{31} \end{Bmatrix} = 2G\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} \end{bmatrix}\begin{Bmatrix} e_{11}^{E} \\ e_{22}^{E} \\ e_{33}^{E} \\ 2e_{12}^{E} \\ 2e_{23}^{E} \\ 2e_{31}^{E} \end{Bmatrix} = \mathbf{C}_{dev}\mathbf{e}\mathbf{,}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(p = K\varepsilon_{v}&#92;)</span></td>
+<td class="equation-number">(13.13)</td>
+</tr>
+</table>
+</div><p>선형등방탄성재료는 응력과 변형률의 주방향이 일치하는 특성을 가지고 있기 때문에 주축(principal direction)으로 표현할 경우 편리하게 표현가능하다. 다음은 행렬표기법으로 나타낸 구성방정식이다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{\sigma}} = \begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} \varepsilon_{1} \\ \varepsilon_{2} \\ \varepsilon_{3} \end{Bmatrix} = \widehat{\mathbf{C}}\widehat{\mathbf{\varepsilon}}
+
+\]</div><span class="equation-number">(13.14)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div><p>식에서 <span class="math notranslate nohighlight">\(\widehat{}\)</span>은 주응력 공간에서의 값을 의미한다. <span class="math notranslate nohighlight">\(\widehat{C}\)</span>의 역행렬은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{- 1} = \begin{bmatrix} \frac{1}{E} &amp; - \frac{\nu}{E} &amp; - \frac{\nu}{E} \\  - \frac{\nu}{E} &amp; \frac{1}{E} &amp; - \frac{\nu}{E} \\  - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; \frac{1}{E} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.15)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div><p>체적 및 비체적 성분으로 분리해서 표현하는 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{s}} = \begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} = 2G\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{Bmatrix} e_{1} \\ e_{2} \\ e_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}_{dev}\widehat{\mathbf{e}},\ \ p = K\varepsilon_{v}
+
+\]</div><span class="equation-number">(13.16)</span></div>
+</section>
+<section id="id3">
+<span id="1322"></span><h3>13.2.2 텐서표기법과 고유치분해<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>선형탄성재료는 소성모델 등 기타 재료모델을 다룰 때 기본모델을 구성한다. 기타 재료모델에 대한 이론 전개시 텐서 표기법 및 고유치 분해 등이 흔히 사용되며 여기에서는 이들을 정리하였다.</p>
+<p>텐서표기법을 사용할 경우 2차 단위 텐서와 4차 단위 텐서가 흔히 사용된다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}\mathbf{1} = \delta_{ij}\mathbf{e}_{i} \otimes \mathbf{e}_{j}&#92;)</span> : 2nd-order identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I} = \delta_{ik}\delta_{jl}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span> : fourth-order identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{T} = \delta_{il}\delta_{jk}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span> : transposition of fourth-order identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{S} = \frac{1}{2}(\mathbf{I} + \mathbf{I}^{T}) = \frac{1}{2}(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span><br>: fourth-order symmetric identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{dev} = \mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}&#92;)</span>: fourth-order tensor, which maps a tensor to deviatoric<br>part<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{skew} = \frac{1}{2}(\mathbf{I} - \mathbf{I}^{T})&#92;)</span> : fourth-order tensor, which maps a tensor to skew part<br><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{1} = \delta_{ij}\delta_{kl}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span></td>
+<td class="equation-number">(13.17)</td>
+</tr>
+</table>
+</div><p>4차 단위 텐서는 2차텐서에서 다른 2차텐서로의 선형 매핑으로 정의될 수 있다. 임의의 2차텐서 <span class="math notranslate nohighlight">\(A\)</span>에 대해 다음을 만족한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}:\mathbf{A} = \mathbf{A}\mathbf{,\ \ }\mathbf{I}^{T}:\mathbf{A} = \mathbf{A}^{T},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{S}:\mathbf{A} = \frac{1}{2}(\mathbf{A} + \mathbf{A}^{T})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{dev}:\mathbf{A} = \mathbf{A} - \frac{1}{3}tr(\mathbf{A})\mathbf{1} = dev(\mathbf{A})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{skew}:\mathbf{A} = \frac{1}{2}(\mathbf{A} - \mathbf{A}^{T})&#92;)</span><br><span class="math notranslate nohighlight">&#92;((\mathbf{1} \otimes \mathbf{1}):\mathbf{A} = tr(\mathbf{A})\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(13.18)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(I\)</span>는 자기자신으로 매핑시켜 주며, <span class="math notranslate nohighlight">\(I^{S}\)</span>는 대칭으로 만들어 준다. <span class="math notranslate nohighlight">\(I^{dev}\)</span>와 <span class="math notranslate nohighlight">\(I^{skew}\)</span>는 각각 2차텐서의 비체적성분(deviatoric part)과 비틀림성분(skew part)으로 매핑시켜 준다. 만약 <span class="math notranslate nohighlight">\(A\)</span>가 대칭이면 <span class="math notranslate nohighlight">\(I\)</span>와 <span class="math notranslate nohighlight">\(I^{S}\)</span>에 의한 매핑은 서로 같게 되고, <span class="math notranslate nohighlight">\(I^{skew}\)</span>에 대한 매핑은 <span class="math notranslate nohighlight">\(0\)</span>이다.</p>
+<p>tr(<em>) 연산자와 dev(</em>) 연산자의 주요성질은 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(tr\lbrack\mathbf{A} + \mathbf{B}\rbrack = tr\lbrack\mathbf{A}\rbrack + tr\lbrack\mathbf{B}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(dev\lbrack\mathbf{A} + \mathbf{B}\rbrack = dev\lbrack\mathbf{A}\rbrack + dev\lbrack\mathbf{B}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(dev\lbrack\mathbf{1}\rbrack = 0&#92;)</span></td>
+<td class="equation-number">(13.19)</td>
+</tr>
+</table>
+</div><p>고유치분해(spectral decomposition 또는 eigen decomposition)는 2차 대칭 텐서 <span class="math notranslate nohighlight">\(A\)</span>에 대해 다음과 같이 표기된다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = \sum_{\alpha = 1}^{3}A_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}
+
+\]</div><span class="equation-number">(13.20)</span></div>
+<p><span class="math notranslate nohighlight">\(A_{\alpha}\)</span>는 <span class="math notranslate nohighlight">\(\mathbf{A}\)</span>의 고유치이고, <span class="math notranslate nohighlight">\(\mathbf{n}_{\alpha}\)</span>는 대응하는 고유벡터이다. 대칭이므로 모든 고유치는 실수이며, 모든 고유치가 서로 다르지(distinct) 않더라도 직교(orthogonal)하는 고유벡터가 존재하므로 위와 같은 표현이 가능하다. 등방탄성재료에서 응력 텐서와 탄성변형률 텐서는 고유치는 다르지만 동일한 eigenvector(즉, principal directions)를 갖는다. 이를 이용한 응력과 탄성변형률의 고유치분해는 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \sum_{\alpha = 1}^{3}\sigma_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{e} = \sum_{\alpha = 1}^{3}\varepsilon_{\alpha}^{e}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(13.21)</td>
+</tr>
+</table>
+</div><p>위에서, <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{e}\)</span> 는 응력 및 탄성변형률 텐서이고, <span class="math notranslate nohighlight">\(\sigma_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{\alpha}^{e}\)</span>는 응력 및 탄성변형률 텐서의 고유치이고, <span class="math notranslate nohighlight">\(\mathbf{n}_{\alpha}\)</span>는 공유되는 고유벡터이다. 고유치로 구성되는 벡터 <span class="math notranslate nohighlight">\(\widehat{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{1} &amp; \sigma_{2} &amp; \sigma_{3} \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\varepsilon}}}^{e} = \begin{bmatrix} \varepsilon_{1}^{e} &amp; \varepsilon_{2}^{e} &amp; \varepsilon_{3}^{e} \end{bmatrix}^{T}\)</span>는 식 (13.14)를 만족한다.</p>
+</section>
+<section id="id4">
+<span id="1323"></span><h3>13.2.3 구속된 응력 또는 변형률 조건<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>평면응력 및 쉘 조건은 응력이 구속된 조건이며, 축대칭 및 평면변형은 변형률이 구속된 조건이다. 여기에서는 등방탄성재료에 대한 상세사항을 정리한다. 쉘조건과 평면조건(평면응력, 평면변형, 축대칭조건)으로 구분하여 기술한다.</p>
+<p>쉘 조건(shell)은 <span class="math notranslate nohighlight">\(\sigma_{33} = 0\)</span> 으로 부과되는 조건이다. 응력과 탄성변형률의 관계식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 &amp; 0 &amp; 0 \\ \nu &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{33} = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\varepsilon_{33}^{e} = - \frac{\nu}{E}(\sigma_{11} + \sigma_{22}) = - \frac{\nu}{1 - \nu}(\varepsilon_{11}^{e} + \varepsilon_{22}^{e})&#92;)</span></td>
+<td class="equation-number">(13.22)</td>
+</tr>
+</table>
+</div><p>비역학적 변형률인 온도변형률이 존재할 경우 전체 변형률과의 관계는 식 (13.10)과 같다.</p>
+<p>평면조건은 축대칭조건, 평면변형, 평면응력조건을 의미하며, 면외방향의 응력과 전체 변형률 및 변형률을 구성하는 개별 변형률(탄성변형률, 온도변형률 등)이 존재하지 않는다. 따라서 면외방향의 전단성분은 논의의 대상에서 제외할 수 있다.</p>
+<p>축대칭(axisymmetric) 조건은 면외방향의 전단응력 및 전단변형률이 존재하지 않는 조건이다. 응력과 탄성변형률의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{33} \end{bmatrix} = \begin{bmatrix} \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ {2\varepsilon}_{12}^{e} \\ \varepsilon_{33}^{e} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.23)</span></div>
+<p>비역학적 변형률인 온도변형률이 존재할 경우 전체 변형률과의 관계는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ {2\varepsilon}_{12} \\ \varepsilon_{33} \end{bmatrix} = \begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ {2\varepsilon}_{12}^{e} \\ \varepsilon_{33}^{e} \end{bmatrix} + \begin{bmatrix} \alpha\Delta T \\ \alpha\Delta T \\ 0 \\ \alpha\Delta T \end{bmatrix} = \mathbf{\varepsilon}^{e}\mathbf{+}\mathbf{\varepsilon}^{\theta}
+
+\]</div><span class="equation-number">(13.24)</span></div>
+<p>평면변형(plane strain) 조건은 면외방향의 변형률이 존재하지 않는 조건이다(<span class="math notranslate nohighlight">\(\varepsilon_{13} = \varepsilon_{23} = \varepsilon_{33} = 0\)</span>). 온도변형률을 고려할 경우 <span class="math notranslate nohighlight">\({\varepsilon_{33}}^{e} = - \alpha\Delta T\)</span> 이므로 식 (13.23)으로부터 다음과 같은 관계식이 유도된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{33} \end{bmatrix} = \begin{bmatrix} \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ {2\varepsilon}_{12}^{e} \\  - \alpha\Delta T \end{bmatrix}
+
+\]</div><span class="equation-number">(13.25)</span></div>
+<p>비역학적 변형률인 온도변형률이 존재할 경우 전체 변형률과의 관계는 식 (13.24)와 같다. 평면변형조건의 유한요소에서 내력과 요소강성행렬을 계산하기 위해서는 면내성분의 응력과 탄성계수행렬만 사용된다. 따라서 식 (13.25)에서 응력은 <span class="math notranslate nohighlight">\(\sigma_{11}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{22}\)</span> , <span class="math notranslate nohighlight">\(\sigma_{12}\)</span>가, 탄성계수행렬은 좌측상단 3×3 행렬이 필요하다. 이 형태로 정리할 경우 식 (13.25)의 행렬 분리를 통해 다음과 같이 정리할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{bmatrix} = \frac{E}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix} 1 - \nu &amp; \nu &amp; 0 \\ \nu &amp; 1 - \nu &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - 2\nu}{2} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ 2\varepsilon_{12}^{e} \end{bmatrix} - \frac{E\nu}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix} \alpha\Delta T \\ \alpha\Delta T \\ 0 \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{33} = \frac{E\nu}{(1 + \nu)(1 - 2\nu)}(\varepsilon_{11}^{e} + \varepsilon_{22}^{e}) - \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)}\alpha\Delta T&#92;)</span></td>
+<td class="equation-number">(13.26)</td>
+</tr>
+</table>
+</div><p>평면응력(plane stress) 조건은 면외방향의 응력 및 변형률이 존재하지 않고, 면외방향 응력이 0(<span class="math notranslate nohighlight">\(\sigma_{33} = 0\)</span> )인 조건이다. 응력과 탄성변형률의 관계식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{bmatrix} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 \\ \nu &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ 2\varepsilon_{12}^{e} \end{bmatrix}&#92;)</span><span class="math notranslate nohighlight">&#92;(\varepsilon_{33}^{e} = - \frac{\nu}{E}(\sigma_{11} + \sigma_{22}) = - \frac{\nu}{1 - \nu}(\varepsilon_{11}^{e} + \varepsilon_{22}^{e})&#92;)</span></td>
+<td class="equation-number">(13.27)</td>
+</tr>
+</table>
+</div><p>비역학적 변형률인 온도변형률이 존재할 경우 전체 변형률과의 관계는 식 (13.24)와 같다.</p>
+</section>
+</section>
+<section id="orthotropic-linear-elasticity">
+<span id="133-orthotropic-linear-elasticity"></span><h2>13.3 Orthotropic Linear Elasticity<a class="headerlink" href="#orthotropic-linear-elasticity" title="Link to this heading"></a></h2>
+<section id="id5">
+<span id="1331"></span><h3>13.3.1 개요<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Orthotropic material은 <span class="math notranslate nohighlight">\(E_{1}\)</span>, <span class="math notranslate nohighlight">\(E_{2}\)</span>, <span class="math notranslate nohighlight">\(E_{3}\)</span>, <span class="math notranslate nohighlight">\(G_{12}\)</span>, <span class="math notranslate nohighlight">\(G_{23}\)</span>, <span class="math notranslate nohighlight">\(G_{31}\)</span>, <span class="math notranslate nohighlight">\(\nu_{12}\)</span>, <span class="math notranslate nohighlight">\(\nu_{23}\)</span>, <span class="math notranslate nohighlight">\(\nu_{31}\)</span> 등 9개의 탄성관련 재료 상수와 <span class="math notranslate nohighlight">\(\alpha_{1}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{2}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{3}\)</span> 등 3개의 온도팽창계수를 가진다. 전단탄성계수는 <span class="math notranslate nohighlight">\(G_{ij} = G_{ji}\)</span>의 관계를 만족하나, Poisson parameter는 <span class="math notranslate nohighlight">\(\nu_{ij} \neq \nu_{ji}\)</span>이고 다음의 관계식을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\nu_{ij}}{E_{i}} = \frac{\nu_{ji}}{E_{j}}
+
+\]</div><span class="equation-number">(13.28)</span></div>
+<p>사용된 Poisson parameter는 각방향의 uniaxial test에 대해 다음과 같이 정의된 것이다.</p>
+<ul class="simple">
+<li><p>1-directional tension</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\nu_{12} = - \varepsilon_{2/}\varepsilon_{1}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\nu_{13} = - \varepsilon_{3/}\varepsilon_{1}&#92;)</span></td>
+<td class="equation-number">(13.29)</td>
+</tr>
+</table>
+</div><ul class="simple">
+<li><p>2-directional tension</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\nu_{21} = - \varepsilon_{1/}\varepsilon_{2}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\nu_{23} = - \varepsilon_{3/}\varepsilon_{2}&#92;)</span></td>
+<td class="equation-number">(13.30)</td>
+</tr>
+</table>
+</div><ul class="simple">
+<li><p>3-directional tension</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\nu_{31} = - \varepsilon_{1/}\varepsilon_{3}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\nu_{32} = - \varepsilon_{2/}\varepsilon_{3}&#92;)</span></td>
+<td class="equation-number">(13.31)</td>
+</tr>
+</table>
+</div><p>즉, <span class="math notranslate nohighlight">\(\nu_{ij}\)</span>에서 <span class="math notranslate nohighlight">\(i\)</span>는 가력방향이고, <span class="math notranslate nohighlight">\(j\)</span>는 가력에 의해 발생하는 횡방향 변형을 의미한다. 구성방정식은 재료에 대한 좌표계 123을 기준으로 다음과 같이 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\bar{\mathbf{\varepsilon}}}^{e} = \begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix} = \begin{bmatrix} \frac{1}{E_{1}} &amp; - \frac{\nu_{21}}{E_{2}} &amp; - \frac{\nu_{31}}{E_{3}} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu_{12}}{E_{1}} &amp; \frac{1}{E_{2}} &amp; - \frac{\nu_{32}}{E_{3}} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu_{13}}{E_{1}} &amp; - \frac{\nu_{23}}{E_{2}} &amp; \frac{1}{E_{3}} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{G_{12}} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{G_{23}} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{G_{31}} \end{bmatrix}\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = {\bar{\mathbf{D}}}^{e}\bar{\mathbf{\sigma}}
+
+\]</div><span class="equation-number">(13.32)</span></div>
+<p><span class="math notranslate nohighlight">\(\bar{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \begin{bmatrix} \frac{E_{1}}{D}(1 - \frac{E_{3}}{E_{2}}\nu_{23}^{2}) &amp; \frac{E_{2}}{D}(\nu_{12} + \frac{E_{3}}{E_{2}}\nu_{13}\nu_{23}) &amp; \frac{E_{3}}{D}(\nu_{13} + \nu_{12}\nu_{23}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{E_{2}}{D}(\nu_{12} + \frac{E_{3}}{E_{2}}\nu_{13}\nu_{23}) &amp; \frac{E_{2}}{D}(1 - \frac{E_{3}}{E_{1}}\nu_{13}^{2}) &amp; \frac{E_{3}}{D}(\nu_{23} + \frac{E_{2}}{E_{1}}\nu_{12}\nu_{13}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{E_{3}}{D}(\nu_{13} + \nu_{12}\nu_{23}) &amp; \frac{E_{3}}{D}(\nu_{23} + \frac{E_{2}}{E_{1}}\nu_{12}\nu_{13}) &amp; \frac{E_{3}}{D}(1 - \frac{E_{2}}{E_{1}}\nu_{12}^{2}) &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G_{12} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G_{23} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; G_{31} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix} = {\bar{\mathbf{C}}}^{e}{\bar{\mathbf{\varepsilon}}}^{e}\)</span><span class="math notranslate nohighlight">\(D = \frac{E_{1}E_{2}E_{3} - \nu_{23}^{2}E_{1}E_{3}^{2} - \nu_{12}^{2}E_{2}^{2}E_{3} - 2\nu_{12}\nu_{13}\nu_{23}E_{2}E_{3}^{2} - \nu_{13}^{2}E_{2}E_{3}^{2}}{E_{1}E_{2}E_{3}}\)</span></p>
+<p>(13.33)</p>
+<p>위에서 <span class="math notranslate nohighlight">\(\overline{}\)</span>는 재료의 좌표계를 기준으로 함을 강조하기 위해 나타낸 것이다. 유한요소에 적용되기 위해서는 좌표변환이 필요하다.</p>
+<p>온도변형률을 정의하기 위한 온도팽창계수 역시 세 방향으로 다르게 정의된다. 다음은 전체변형률과 탄성변형률, 온도변형률의 관계식이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ 2\varepsilon_{12} \\ 2\varepsilon_{23} \\ 2\varepsilon_{31} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{Bmatrix} + \begin{Bmatrix} \alpha_{1}\Delta T \\ \alpha_{2}\Delta T \\ \alpha_{3}\Delta T \\ 0 \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(13.34)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\alpha_{i}\)</span> 는 방향별 온도팽창계수이다.</p>
+</section>
+<section id="id6">
+<span id="1332"></span><h3>13.3.2 좌표변환<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>요소 유형에 따라 지정하는 재료축은 다음과 같다.</p>
+<ul class="simple">
+<li><p>솔리드 요소: 재료축은 전체좌표계를 기준으로 지정한다. 재료축을 생략하면 전체좌표축을 재료축으로 쓴다.</p></li>
+<li><p>연속체 쉘 요소(CS6·CS8): 전체좌표계를 기준으로 지정한 재료축을 각 적분점의 쉘 국부축으로 변환한 뒤 강성과 열팽창을 계산한다. 재료축을 생략하면 쉘 국부축을 재료축으로 쓴다.</p></li>
+<li><p>S3F·S4F 쉘 요소: 적층 쉘 단면(CompositePlate 단면)을 지정하면 재료 1축을 쉘 면에 투영한 방향을 기준 방향으로 삼고, 각 층의 재료축은 기준 방향에서 그 층의 적층각만큼 회전해 정한다. 재료축을 생략하면 쉘 국부 1축이 기준 방향이다. 지정한 재료 1축이 쉘 면에 수직이면 투영 방향을 정할 수 없으므로 입력 오류로 처리한다. 층별 열변형률과 전체변형률에도 같은 축 변환을 적용한다.</p></li>
+</ul>
+</section>
+<section id="id7">
+<span id="1333"></span><h3>13.3.3 구속된 응력 또는 변형률 조건<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+</section>
+<section id="laminar-linear-elasticity">
+<span id="1334-laminar-linear-elasticity"></span><h3>13.3.4 Laminar Linear Elasticity<a class="headerlink" href="#laminar-linear-elasticity" title="Link to this heading"></a></h3>
+<p>적층 쉘 요소에 적용하는 orthotropic material을 의미한다. <span class="math notranslate nohighlight">\(E_{1}\)</span>, <span class="math notranslate nohighlight">\(E_{2}\)</span>, <span class="math notranslate nohighlight">\(G_{12}\)</span>, <span class="math notranslate nohighlight">\(G_{23}\)</span>, <span class="math notranslate nohighlight">\(G_{31}\)</span>, <span class="math notranslate nohighlight">\(\nu_{12}\)</span> 등 6개의 재료 상수로 표현이 가능하다. 온도 변형률 및 <span class="math notranslate nohighlight">\(\varepsilon_{33}^{e}\)</span>의 계산을 위해서는 <span class="math notranslate nohighlight">\(\nu_{13}\)</span>, <span class="math notranslate nohighlight">\(\nu_{23}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{1}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{2}\)</span>를 정의할 필요가 있다. (Orthotropic material을 shell 조건에 적용한 것으로 이해할 것)</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\bar{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{1} \\ \sigma_{2} \\ \tau_{12} \\ \tau_{13} \\ \tau_{23} \end{bmatrix} = \begin{bmatrix} \frac{E_{1}}{D} &amp; \frac{\nu_{12}E_{2}}{D} &amp; 0 &amp; 0 &amp; 0 \\  &amp; \frac{E_{2}}{D} &amp; 0 &amp; 0 &amp; 0 \\  &amp; &amp; G_{12} &amp; 0 &amp; 0 \\  &amp; &amp; &amp; G_{13} &amp; 0 \\ sym. &amp; &amp; &amp; &amp; G_{23} \end{bmatrix}\begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ 2\varepsilon_{12} \\ 2\varepsilon_{13} \\ 2\varepsilon_{23} \end{bmatrix} = \bar{\mathbf{E}}\bar{\mathbf{\varepsilon}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(D = 1 - \frac{E_{2}}{E_{1}}{\nu_{12}}^{2} = 1 - \nu_{12}\nu_{21}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{33}^{e} = - \frac{\nu_{13}}{E_{1}}\sigma_{11} - \frac{\nu_{23}}{E_{2}}\sigma_{22} = - \frac{\nu_{31}}{E_{3}}\sigma_{11} - \frac{\nu_{23}}{E_{2}}\sigma_{22}&#92;)</span></td>
+<td class="equation-number">(13.35)</td>
+</tr>
+</table>
+</div><p><img alt="" src="media/TM-13/image001.png" /></p>
+<p class="caption-below"><strong>Figure 13.1</strong> Material axes of a ply in a laminated shell</p>
+<p><strong class="tm-ref">Figure 13.1</strong>과 같이 각 층의 재료축(<span class="math notranslate nohighlight">\(x_{1}\)</span>, <span class="math notranslate nohighlight">\(x_{2}\)</span>, <span class="math notranslate nohighlight">\(x_{3}\)</span>)은 쉘 국부좌표축(<span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span>)을 <span class="math notranslate nohighlight">\(z\)</span>축(<span class="math notranslate nohighlight">\(= x_{3}\)</span>축)에 대해 그 층의 적층각 <span class="math notranslate nohighlight">\(\theta\)</span>만큼 회전한 것이다. <span class="math notranslate nohighlight">\(c = \cos\theta\)</span>, <span class="math notranslate nohighlight">\(s = \sin\theta\)</span>로 두면, 쉘 국부좌표계의 응력과 변형률은 다음과 같이 재료좌표계(1, 2, 3)로 변환된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\bar{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{13} \\ \sigma_{23} \end{bmatrix} = \begin{bmatrix} c^{2} &amp; s^{2} &amp; 2cs &amp; 0 &amp; 0 \\ s^{2} &amp; c^{2} &amp; - 2cs &amp; 0 &amp; 0 \\  - cs &amp; cs &amp; c^{2} - s^{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; c &amp; s \\ 0 &amp; 0 &amp; 0 &amp; - s &amp; c \end{bmatrix}\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \\ \sigma_{xz} \\ \sigma_{yz} \end{bmatrix} = \begin{bmatrix} \mathbf{T}_{\sigma 1} &amp; 0 \\ 0 &amp; \mathbf{T}_{2} \end{bmatrix}\mathbf{\sigma} = \mathbf{T}_{\sigma}\mathbf{\sigma}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\bar{\mathbf{\varepsilon}} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ 2\varepsilon_{12} \\ 2\varepsilon_{13} \\ 2\varepsilon_{23} \end{bmatrix} = \begin{bmatrix} c^{2} &amp; s^{2} &amp; cs &amp; 0 &amp; 0 \\ s^{2} &amp; c^{2} &amp; - cs &amp; 0 &amp; 0 \\  - 2cs &amp; 2cs &amp; c^{2} - s^{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; c &amp; s \\ 0 &amp; 0 &amp; 0 &amp; - s &amp; c \end{bmatrix}\begin{bmatrix} \varepsilon_{x} \\ \varepsilon_{y} \\ 2\varepsilon_{xy} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \end{bmatrix} = \begin{bmatrix} \mathbf{T}_{\varepsilon 1} &amp; 0 \\ 0 &amp; \mathbf{T}_{2} \end{bmatrix}\mathbf{\sigma} = \mathbf{T}_{\varepsilon}\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(13.36)</td>
+</tr>
+</table>
+</div><p>이고, 변환 행렬은 <span class="math notranslate nohighlight">\(\mathbf{T}_{\sigma}^{- 1} = \mathbf{T}_{\varepsilon}^{T}\)</span>의 관계를 만족한다. 따라서 xyz 좌표에서 정의되는 구성방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = ({\mathbf{T}_{\varepsilon}}^{T}\bar{\mathbf{E}}\mathbf{T}_{\varepsilon})\mathbf{\varepsilon} = \mathbf{E\varepsilon}
+
+\]</div><span class="equation-number">(13.37)</span></div>
+<p>단면력-단면변형 관계는 각각의 정의와 앞서의 구성방정식으로부터 유도할 수 있다. 앞서의 orthotropic 재료의 구성방정식을 다시 쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \\ \sigma_{xz} \\ \sigma_{yz} \end{bmatrix} = \begin{bmatrix} \mathbf{Q} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{G} \end{bmatrix}\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.38)</span></div>
+</section>
+<section id="id8">
+<span id="1335"></span><h3>13.3.5 방향성을 갖는 재료의 처리<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>계산에 필요한 응력에 대해서는 좌표변환이 필요하다. 재료 모델이 정의된 좌표계에서의 응력 <span class="math notranslate nohighlight">\(\sigma_{ij}\)</span>와 단면력 계산에 필요한 좌표계에서의 응력 <span class="math notranslate nohighlight">\(\sigma_{ij}^{'}\)</span>은 다음과 같은 관계를 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{ij}{\widehat{\mathbf{e}}}_{i} \otimes {\widehat{\mathbf{e}}}_{j} = \sigma_{ij}^{'}{\widehat{\mathbf{e}}}_{i}^{'} \otimes {\widehat{\mathbf{e}}}_{j}^{'}
+
+\]</div><span class="equation-number">(13.39)</span></div>
+<p>텐서 성분간의 변환은 <span class="math notranslate nohighlight">\((\mathbf{a} \otimes \mathbf{b}) \cdot \mathbf{c} = (\mathbf{b} \cdot \mathbf{c})\mathbf{a}\)</span>를 이용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{ij}^{'} = ({\widehat{\mathbf{e}}}_{i}^{'} \cdot {\widehat{\mathbf{e}}}_{k})\sigma_{kl}({\widehat{\mathbf{e}}}_{l} \cdot {\widehat{\mathbf{e}}}_{j}^{'})
+
+\]</div><span class="equation-number">(13.40)</span></div>
+<p>행렬표기법을 도입하여 표시하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\sigma\ }}}^{\mathbf{&#x27;}} = \mathbf{T}\widehat{\mathbf{\sigma\ }}&#92;)</span></td>
+<td class="equation-number">(13.41)</td>
+</tr>
+<tr>
+<td></td>
+<td colspan="2"><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{xx}^{&#x27;} \\ \sigma_{yy}^{&#x27;} \\ \sigma_{zz}^{&#x27;} \\ 2\sigma_{xy}^{&#x27;} \\ 2\sigma_{yz}^{&#x27;} \\ 2\sigma_{zx}^{&#x27;} \end{bmatrix} = \begin{bmatrix} l_{xx}^{2} &amp; l_{yx}^{2} &amp; l_{zx}^{2} &amp; l_{xx}l_{yx} &amp; l_{yx}l_{zx} &amp; l_{zx}l_{xx} \\ l_{xy}^{2} &amp; l_{yy}^{2} &amp; l_{zy}^{2} &amp; l_{xy}l_{yy} &amp; l_{yy}l_{zy} &amp; l_{zy}l_{xy} \\ l_{xz}^{2} &amp; l_{yz}^{2} &amp; l_{zz}^{2} &amp; l_{xz}l_{yz} &amp; l_{yz}l_{zz} &amp; l_{zz}l_{xz} \\ 2l_{xx}l_{xy} &amp; 2l_{yx}l_{yy} &amp; 2l_{zx}l_{zy} &amp; l_{xx}l_{yy} + l_{yx}l_{xy} &amp; l_{yx}l_{zy} + l_{zx}l_{yy} &amp; l_{zx}l_{xy} + l_{xx}l_{zy} \\ 2l_{xy}l_{xz} &amp; 2l_{yy}l_{yz} &amp; 2l_{zy}l_{zz} &amp; l_{xy}l_{yz} + l_{yy}l_{xz} &amp; l_{yy}l_{zz} + l_{zy}l_{yz} &amp; l_{zy}l_{xz} + l_{xy}l_{zz} \\ 2l_{xz}l_{xx} &amp; 2l_{yz}l_{yx} &amp; 2l_{zz}l_{zx} &amp; l_{xz}l_{yx} + l_{yz}l_{xx} &amp; l_{yz}l_{zx} + l_{zz}l_{yx} &amp; l_{zz}l_{xx} + l_{xz}l_{zx} \end{bmatrix}\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ 2\sigma_{xy} \\ 2\sigma_{yz} \\ 2\sigma_{zx} \end{bmatrix}&#92;)</span></td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(l_{ij} = {\widehat{\mathbf{e}}}_{i} \cdot {\widehat{\mathbf{e}}}_{j}^{'}\)</span>(<span class="math notranslate nohighlight">\(i,j = x,y,z\)</span>)이다. 첫째 첨자는 원래 좌표축, 둘째 첨자는 변환된 좌표축을 가리킨다. 식 (13.41)의 벡터는 전단 성분을 두 배로 둔 것이므로, 공학 전단변형률을 쓰는 변형률 벡터도 같은 행렬로 변환된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{\varepsilon}}}^{'} = \mathbf{T}\widehat{\mathbf{\varepsilon}},\quad\widehat{\mathbf{\varepsilon}} = \begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{yy} &amp; \varepsilon_{zz} &amp; 2\varepsilon_{xy} &amp; 2\varepsilon_{yz} &amp; 2\varepsilon_{zx} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(13.42)</span></div>
+<p>전단 성분을 한 번만 두는 응력 벡터 <span class="math notranslate nohighlight">\(\mathbf{\sigma} = \begin{bmatrix} \sigma_{xx} &amp; \sigma_{yy} &amp; \sigma_{zz} &amp; \sigma_{xy} &amp; \sigma_{yz} &amp; \sigma_{zx} \end{bmatrix}^{T}\)</span>의 변환행렬은 <span class="math notranslate nohighlight">\(\mathbf{T}_{\sigma} = \mathbf{R}^{- 1}\mathbf{TR}\)</span>이고, 여기서 <span class="math notranslate nohighlight">\(\mathbf{R} = diag(1,1,1,2,2,2)\)</span>이다. 이 행렬은 <span class="math notranslate nohighlight">\(\mathbf{T}_{\sigma}^{- 1} = \mathbf{T}^{T}\)</span>를 만족하므로, 응력과 변형률의 곱 <span class="math notranslate nohighlight">\(\mathbf{\sigma}^{T}\widehat{\mathbf{\varepsilon}}\)</span>은 좌표계와 무관하게 보존된다.</p>
+</section>
+</section>
+<section id="id9">
+<span id="134"></span><h2>13.4 참고 문헌<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>L. P. Kollár, G. S. Springer (2003), Mechanics of Composite Structures, Cambridge University Press.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-12.html" class="btn btn-neutral float-left" title="TM-12 EmbeddedLine 요소" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-14.html" class="btn btn-neutral float-right" title="TM-14 소성 일반" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

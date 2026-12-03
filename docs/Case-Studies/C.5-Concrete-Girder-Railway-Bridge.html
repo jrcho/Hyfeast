@@ -1,0 +1,3598 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.5-Concrete-Girder-Railway-Bridge.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용" href="C.6-Infinite-Reservoir-Dam.html" />
+    <link rel="prev" title="C.4 Yu Group 1 철근콘크리트 보의 정적 휨 실험 비교" href="C.4-RC-Beam-Yu-Group-1.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.5-Concrete-Girder-Railway-Bridge.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.5-Concrete-Girder-Railway-Bridge.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.5 Concrete Girder Railway Bridge</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 철도교 설계기준</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">1.1 철도설계기준(철도교편, 2004)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">1.2 고속철도설계기준(노반편, 2005)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">1.3 호남고속철도설계지침(2007)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">1.4 철도설계기준(2011)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eurocode-env-1991-2-part-2">1.5 EUROCODE (ENV 1991-2 Part 2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">1.6 일본과 대만의 기준</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">1.7 이 사례의 검토 항목</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2 공진과 공진소멸</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">3 교량</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id10">3.1 제원</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">3.2 재료</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">3.3 거더 단면</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13">3.4 바닥판과 부가 질량</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">4 궤도</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id15">4.1 궤도 형식</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16">4.2 궤도 모델</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17">4.3 궤도 재료와 단면</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18">4.4 궤도 스프링</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">5 유한요소 모델</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id20">5.1 좌표계와 교량 본체</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#node-to-surface">5.2 Node-To-Surface 구속조건</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id21">5.3 자갈궤도 모델</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id22">5.4 콘크리트궤도 모델</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id23">5.5 출력 위치와 센서</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">6 하중</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">7 해석 방법</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id26">7.1 해석 단계</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id27">7.2 요소 크기, 해석 시간, 시간 증분</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id28">7.3 해석 속도</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id29">7.4 감쇠</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id30">7.5 입력</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id31">8 결과</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id32">8.1 고유진동수</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id33">8.2 속도별 최대 응답</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id34">8.3 기준 검토</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id35">8.4 공진 속도의 응답</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id36">9 재검토본과 달라진 점</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id37">10 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id38">11 부록: 속도별 최대 응답</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id39">12 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-5-ktx">
+<span id="c5-ktx"></span><h1>C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석<a class="headerlink" href="#c-5-ktx" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 지간 30 m, 35 m의 복선 IPC 거더교에 자갈궤도와 콘크리트궤도를 함께 모델링하고, KTX를 이동집중하중으로 0~420 km/h에서 주행시켜 철도설계기준(2011)에 따라 교량의 동적 안전성을 검토한다. 비교 기준은 「IPC 거더 철도 교량의 동적 안전성 해석연구」(한국건설기술연구원, 2012)의 KTX 해석을 2024년에 Hyfeast의 새 보요소와 단면 계산으로 다시 해석하고 교정한 재검토본(이하 재검토본)이다. 원래 보고서는 KTX, 화물열차, 새마을열차를 다루었으나 재검토본과 이 사례는 KTX만 다룬다. 이 사례는 재검토본의 모델과 해석 조건을 그대로 옮기고 현재 hfAnalyzer로 다시 계산한다.</p>
+<p>검토 기준과 공진 이론으로 무엇을 어떤 속도에서 확인할지 정하고, 교량과 궤도의 제원을 정리한 뒤, 그 제원을 입력 파일의 절점·요소·구속조건으로 옮기는 방법, 하중과 해석 조건, 결과의 순서로 설명한다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 철도교 설계기준<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>국내 철도 관련 기준으로는 200 km/h 이하의 일반철도 교량을 위한 철도설계기준(철도교편, 2004), 고속철도를 위한 고속철도설계기준(노반편, 2005)과 호남고속철도설계지침(2007)이 있고, 2011년에 일반철도와 고속철도 기준을 통합한 철도설계기준(2011)이 제정되었다. 해외 기준으로는 EUROCODE(ENV 1991-2 Part 2), 일본 철도구조물 등 설계표준(변위제한편, 2006), 대만 고속철도 설계기준이 있다. 이 사례는 가장 최근의 철도설계기준(2011)으로 검토하며, 상판 가속도에는 EUROCODE의 진동수 대역 개념을 함께 고려한다.</p>
+<section id="id2">
+<span id="2004"></span><h3>1.1 철도설계기준(철도교편, 2004)<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>설계속도 200 km/h 이하, 지간 150 m 이하의 철도교에 적용한다. 표준열차하중 LS-22에 충격계수를 곱해 동적 효과를 고려하며, 교량의 동특성에 관한 규정은 적정 고유진동수 범위의 권장뿐이다. 1급선은 UIC 776-1R Appendix 102에 따라 첫 번째 휨모드의 고유진동수가 Figure C.5.1의 상·하한 범위에 들도록 권장한다.</p>
+<figure class="align-center" id="id40">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.1.png"><img alt="../_images/C.5.1.png" class="study-figure labelled-figure" src="media/C.5.1.png" style="width: 35em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.1</strong> Upper and Lower Limits of the Natural Frequency against Span Length (UIC 776-1R)</span><a class="headerlink" href="#id40" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<span id="2005"></span><h3>1.2 고속철도설계기준(노반편, 2005)<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>고유진동수 상·하한 규정은 없고, 운행 한계조건으로 처짐, 가속도, 회전각, 면틀림을 규정한다. 설계 단계에서 충격계수를 곱한 HL 하중과 동적증폭계수를 고려한 실열차하중에 의한 변형과 응력을 함께 검토하며, 복선에서는 상판의 진동과 처짐을 단선 재하로 검토한다. 주행 안정성을 위해 구조물 최대 고정점 간 거리는 80 m, 레일신축이음장치를 둘 때는 400 m 이하로 제한한다.</p>
+<ul class="simple">
+<li><p>열차속도와 관계없이 공진을 가능한 한 방지하거나 공진 시 변형 안전성을 확보하도록 설계하고, 교량 상판 전체의 연직가속도는 <span class="math notranslate nohighlight">\(0.35g\)</span> 이하로 한다.</p></li>
+<li><p>실열차하중과 동적증폭을 고려한 상판 비틀림 각변화(면틀림)는 <span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span> 이내로 한다.</p></li>
+<li><p>도상이 있는 복선 교량에서 충격계수를 고려한 HL 하중과 상하연 온도차에 의한 단부 각변위의 합은 교대·토공부와 접하는 단부에서 <span class="math notranslate nohighlight">\(\theta=3.5\times10^{-3}\,\mathrm{rad}\)</span>, 교량과 교량 사이에서 <span class="math notranslate nohighlight">\(\theta_1+\theta_2=5\times10^{-3}\,\mathrm{rad}\)</span> 이하로 한다. 단선 교량은 각각 <span class="math notranslate nohighlight">\(6.5\times10^{-3}\)</span>, <span class="math notranslate nohighlight">\(10\times10^{-3}\,\mathrm{rad}\)</span>이다.</p></li>
+<li><p>220 km/h 이상의 교량은 실열차 동적해석에 의한 단부 회전각을 교대·토공부와 접하는 단부에서 <span class="math notranslate nohighlight">\(\theta=2\times10^{-3}/h\)</span>, 교량 사이에서 <span class="math notranslate nohighlight">\(\theta_1+\theta_2=4\times10^{-3}/h\)</span> rad 이하로 한다(온도차 영향 제외). <span class="math notranslate nohighlight">\(h\)</span>(m)는 레일면에서 휨에 의한 수평 위치 변화가 없는 고정 수준면(단면 중심 또는 받침의 회전 중심)까지의 높이이다.</p></li>
+<li><p>충격계수를 고려하지 않은 HL 하중 또는 동적계수를 적용한 실차량에 의한 처짐은 하중이 재하된 축선에서 <span class="math notranslate nohighlight">\(f/L\le1/1700\)</span>이다.</p></li>
+<li><p>승차감은 객차 내 연직가속도 <span class="math notranslate nohighlight">\(0.05g\)</span>로 제한한다.</p></li>
+</ul>
+</section>
+<section id="id4">
+<span id="2007"></span><h3>1.3 호남고속철도설계지침(2007)<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>여객전용선인 호남고속철도 교량을 위한 지침으로 동적해석에 관한 사항을 자세히 규정한다.</p>
+<ul class="simple">
+<li><p>주행속도 200 km/h 이상의 교량은 연행하중에 의한 공진 위험이 있으므로 동적해석을 수행한다. 일부 구간이 200 km/h 미만이어도 공진을 가능한 한 방지하거나 공진 시 변형 안전성을 확보한다.</p></li>
+<li><p>동적해석은 시간이력해석 또는 모드중첩법으로 한다. 시간 간격은 충분히 작아야 하며, 모드중첩법에서는 첫 번째 휨·비틂모드를 포함하여 국부모드를 제외한 5번째 모드까지 고려한다. 열차가 교량 시점에서 출발하여 완전히 통과할 때까지 해석한다.</p></li>
+<li><p>설계속도의 1.2배까지 20 km/h 이하 간격으로 해석하고, 자유진동해석으로 구한 임계속도 <span class="math notranslate nohighlight">\(V_{cr}=f_1 S_{eff}\)</span>를 반드시 포함한다. <span class="math notranslate nohighlight">\(f_1\)</span>은 첫 번째 휨 고유진동수, <span class="math notranslate nohighlight">\(S_{eff}\)</span>는 객차 중심 간격인 지배적 타격간격으로 KTX와 G7은 <span class="math notranslate nohighlight">\(18.7\,\mathrm{m}\)</span>이다.</p></li>
+<li><p>열차는 연행 이동집중하중을 원칙으로 하며, 필요하면 교량–열차 상호작용을 고려한 다차원 열차 모델을 쓴다. 연속교는 전체를, 단순교가 병행 구성되면 단순교 1개를 모델링하고, 정적 설계의 격자모델 이상의 모델을 쓴다. 공간뼈대요소로 단순화하면 실제 하중 위치를 적용할 수 있도록 편심을 고려한다. 재료와 단면 특성치는 정적 설계 값을 쓰고, 2차 고정하중을 포함한 모든 질량을 고려한다. 동적해석은 궤도 수와 관계없이 궤도 중심의 단선 재하로 한다.</p></li>
+<li><p>첫 번째 휨모드 고유진동수의 하한은 <span class="math notranslate nohighlight">\(n_0=80/L\)</span>(<span class="math notranslate nohighlight">\(L=4\sim20\,\mathrm{m}\)</span>), <span class="math notranslate nohighlight">\(n_0=23.58L^{-0.592}\)</span>(<span class="math notranslate nohighlight">\(L=20\sim100\,\mathrm{m}\)</span>)이며, 만족하지 못하면 정밀 이동하중 해석을 한다.</p></li>
+<li><p>충격계수를 고려한 표준활하중의 가장 불리한 재하에서 상판 최대 처짐은 <span class="math notranslate nohighlight">\(f/L\le1/600\)</span>이다.</p></li>
+<li><p>승차감은 충격계수를 고려한 단선 재하 표준열차활하중의 연직처짐 <span class="math notranslate nohighlight">\(L/\delta\)</span>를 경간과 운행속도에 따라 Figure C.5.2로 제한한다. 이 값은 3련 이상 단순교의 “매우 양호” 기준이며, 1·2련 단순교와 2경간 연속교는 70 %, 3경간 이상 연속교는 90 %를 적용한다(Table C.5.1). 객차 내 연직가속도는 매우 양호 <span class="math notranslate nohighlight">\(1.0\)</span>, 양호 <span class="math notranslate nohighlight">\(1.3\)</span>, 보통 <span class="math notranslate nohighlight">\(2.0\,\mathrm{m/s^2}\)</span>이다.</p></li>
+<li><p>상판의 과도한 수직가속도는 궤도 불안정, 차륜–레일 접촉력 감소, 받침 들림을 유발하므로 콘크리트궤도 교량의 최대 수직가속도는 <span class="math notranslate nohighlight">\(0.5g=5.0\,\mathrm{m/s^2}\)</span> 이하로 한다.</p></li>
+<li><p>면틀림은 3 m 떨어진 두 지점의 양쪽 레일 캔트 변화량으로 <span class="math notranslate nohighlight">\(1.5\,\mathrm{mm/3m}\)</span> 이내이며, 궤도 선형(완화곡선 등)에 의한 면틀림을 더한 총량은 <span class="math notranslate nohighlight">\(7.5\,\mathrm{mm/3m}\)</span> 이내이다. 단부회전각 규정은 없다.</p></li>
+</ul>
+<figure class="align-center" id="id41">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.2.png"><img alt="../_images/C.5.2.png" class="study-figure labelled-figure" src="media/C.5.2.png" style="width: 39em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.2</strong> Vertical Deflection Limits <span class="math notranslate nohighlight">\(L/\delta\)</span> for Riding Comfort of Simple Bridges of Three or More Spans</span><a class="headerlink" href="#id41" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.1</strong> Vertical Deflection Limits for “Very Good” Riding Comfort at 350 km/h (Honam High-Speed Railway Guideline, 2007)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>구분</p></th>
+<th class="head"><p>10 m</p></th>
+<th class="head"><p>20 m</p></th>
+<th class="head"><p>30 m</p></th>
+<th class="head"><p>40 m</p></th>
+<th class="head"><p>50 m</p></th>
+<th class="head"><p>60 m</p></th>
+<th class="head"><p>65 m</p></th>
+<th class="head"><p>70 m</p></th>
+<th class="head"><p>80 m</p></th>
+<th class="head"><p>90 m</p></th>
+<th class="head"><p>100 m</p></th>
+<th class="head"><p>110 m</p></th>
+<th class="head"><p>120 m</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3련 이상 단순교</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/2500</p></td>
+<td><p>L/2700</p></td>
+<td><p>L/2600</p></td>
+<td><p>L/2400</p></td>
+<td><p>L/2300</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/1700</p></td>
+</tr>
+<tr class="row-odd"><td><p>3경간 이상 연속교</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/2000</p></td>
+<td><p>L/2300</p></td>
+<td><p>L/2500</p></td>
+<td><p>L/2400</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/1600</p></td>
+</tr>
+<tr class="row-even"><td><p>1·2련 단순교, 2경간 연속교</p></td>
+<td><p>L/1100</p></td>
+<td><p>L/1100</p></td>
+<td><p>L/1200</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/1700</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1200</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<span id="2011"></span><h3>1.4 철도설계기준(2011)<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>일반철도와 고속철도 기준을 통합한 기준이다. 설계속도 200 km/h 이하의 일반철도 교량은 첫 번째 고유진동수가 3.0 Hz 이하일 때만 동적거동을 검토한다. 동적해석은 공진속도를 포함하여 설계속도의 1.1배까지 10 km/h 간격으로 수행한다. 검토 항목은 상판 연직가속도(자갈궤도 <span class="math notranslate nohighlight">\(0.35g\)</span>, 콘크리트궤도 <span class="math notranslate nohighlight">\(0.5g\)</span>), 교량의 연직처짐(Table C.5.2), 상판 면틀림(<span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span>)이며, 단부회전각은 검토하지 않는다. 동적해석에 쓰는 감쇠비의 하한은 EUROCODE와 같이 교량 형식과 경간으로 정한다(Table C.5.3). EUROCODE와 달리 추가감쇠비는 규정하지 않는다.</p>
+<p class="caption-above"><strong>Table C.5.2</strong> Maximum Vertical Deflection for “Very Good” Riding Comfort (Railway Design Standard, 2011)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>설계속도 <span class="math notranslate nohighlight">\(V\)</span> (km/h)</p></th>
+<th class="head"><p>0~20 m</p></th>
+<th class="head"><p>25 m</p></th>
+<th class="head"><p>30 m</p></th>
+<th class="head"><p>35 m</p></th>
+<th class="head"><p>40 m</p></th>
+<th class="head"><p>45 m</p></th>
+<th class="head"><p>50 m</p></th>
+<th class="head"><p>55 m</p></th>
+<th class="head"><p>60~75 m</p></th>
+<th class="head"><p>80~95 m</p></th>
+<th class="head"><p>100~120 m</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(270&lt;V\le350\)</span></p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1750</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/2350</p></td>
+<td><p>L/2500</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/1900</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(200&lt;V\le270\)</span></p></td>
+<td><p>L/1300</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1700</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/2000</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/2000</p></td>
+<td><p>L/1700</p></td>
+<td><p>L/1400</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(V\le200\)</span></p></td>
+<td><p>L/1100</p></td>
+<td><p>L/1200</p></td>
+<td><p>L/1300</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1300</p></td>
+<td><p>L/1200</p></td>
+<td><p>L/1100</p></td>
+<td><p>L/800</p></td>
+<td><p>L/600</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.5.3</strong> Lower Limits of the Damping Ratio (%) for Dynamic Analysis, <span class="math notranslate nohighlight">\(L\)</span> = Span (m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>교량 형식</p></th>
+<th class="head"><p>경간 <span class="math notranslate nohighlight">\(&lt;20\,\mathrm{m}\)</span></p></th>
+<th class="head"><p>경간 <span class="math notranslate nohighlight">\(\ge20\,\mathrm{m}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>강구조(강판형교)</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.5+0.125(20-L)\)</span></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>강합성구조, PSC 구조</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.0+0.07(20-L)\)</span></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Filler Beam, 철근콘크리트</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5+0.07(20-L)\)</span></p></td>
+<td><p>1.5</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.5.4</strong> Comparison of the Korean Design Standards</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>목적</p></th>
+<th class="head"><p>항목</p></th>
+<th class="head"><p>철도설계기준(2004)</p></th>
+<th class="head"><p>고속철도설계기준(2005)</p></th>
+<th class="head"><p>호남고속철도설계지침(2007)</p></th>
+<th class="head"><p>철도설계기준(2011)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>열차운행 안전성</p></td>
+<td><p>고유진동수 하한</p></td>
+<td><p><span class="math notranslate nohighlight">\(23.58L^{-0.592}\)</span></p></td>
+<td><p>-</p></td>
+<td><p><span class="math notranslate nohighlight">\(23.58L^{-0.592}\)</span></p></td>
+<td><p>3 Hz (200 km/h 이하 일반철도에서 이동하중 해석이 필요한 값)</p></td>
+</tr>
+<tr class="row-odd"><td><p>열차운행 안전성</p></td>
+<td><p>상판 최대 연직가속도</p></td>
+<td><p>-</p></td>
+<td><p>자갈궤도 <span class="math notranslate nohighlight">\(0.35g\)</span></p></td>
+<td><p>콘크리트궤도 <span class="math notranslate nohighlight">\(0.5g\)</span></p></td>
+<td><p>자갈궤도 <span class="math notranslate nohighlight">\(0.35g\)</span>, 콘크리트궤도 <span class="math notranslate nohighlight">\(0.5g\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>열차운행 안전성</p></td>
+<td><p>상판 최대 단부회전각</p></td>
+<td><p>-</p></td>
+<td><p>콘크리트궤도 <span class="math notranslate nohighlight">\(2\times10^{-3}/h\)</span> rad</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>열차운행 안전성</p></td>
+<td><p>면틀림</p></td>
+<td><p>-</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5\,\mathrm{mm/3m}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>승차감</p></td>
+<td><p>최대 연직처짐</p></td>
+<td><p><span class="math notranslate nohighlight">\(L/1600\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L/1700\)</span></p></td>
+<td><p>Table C.5.1</p></td>
+<td><p>Table C.5.2</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eurocode-env-1991-2-part-2">
+<h3>1.5 EUROCODE (ENV 1991-2 Part 2)<a class="headerlink" href="#eurocode-env-1991-2-part-2" title="Link to this heading"></a></h3>
+<p>정적해석에 의한 설계를 원칙으로 하며, 표준설계하중 LM71(필요하면 SW/0, SW/2)에 충격계수 <span class="math notranslate nohighlight">\(\Phi\)</span>를 곱해 동적 효과를 고려한다. 열차 운행속도, 교량 형식과 동특성, 공진속도와 운행속도의 관계에 따라 흐름도로 동해석 필요 여부를 정한다. 동해석이 필요하면 실제열차(RT) 또는 HSLM 하중으로 40 m/s(144 km/h)부터 최대 운행속도의 1.2배까지 해석하고, 공진속도 <span class="math notranslate nohighlight">\(v_i=n_0\lambda_i\)</span> 부근은 더 조밀하게 해석한다. <span class="math notranslate nohighlight">\(n_0\)</span>는 열차가 재하되지 않은 상태의 첫 번째 고유진동수, <span class="math notranslate nohighlight">\(\lambda_i=d/i\)</span>(<span class="math notranslate nohighlight">\(i=1,2,3,4\)</span>)는 가진 주파장, <span class="math notranslate nohighlight">\(d\)</span>는 유효타격간격이다. 실열차 동해석에서는 다음을 고려하도록 한다.</p>
+<ul class="simple">
+<li><p>차량–교량 질량 상호작용을 무시하고 이동집중하중으로 모델링한다.</p></li>
+<li><p>근접 모드, 휨과 비틂모드의 상호작용, 국부거동, 사교를 고려한다.</p></li>
+<li><p>재하 길이 10 m 이하에서 축하중을 단일 집중하중으로 두면 동적 효과가 과다하므로 궤도에 의한 분산을 고려한다.</p></li>
+<li><p>30 m 이하 경간을 이동집중하중으로 모델링하면 추가감쇠비를 고려한다.</p></li>
+</ul>
+<p>UIC 776-1에 따라 고유진동수의 상한 <span class="math notranslate nohighlight">\(94.76L_\Phi^{-0.748}\)</span>, 하한 <span class="math notranslate nohighlight">\(80/L_\Phi\)</span>(<span class="math notranslate nohighlight">\(4\le L_\Phi\le20\,\mathrm{m}\)</span>), <span class="math notranslate nohighlight">\(23.58L_\Phi^{-0.592}\)</span>(<span class="math notranslate nohighlight">\(20&lt;L_\Phi\le100\,\mathrm{m}\)</span>)을 두어 동해석 여부를 정한다. 주행안전성을 위한 연직처짐은 LM71(또는 SW/0, SW/2)을 가장 불리하게(복선 재하 포함) 재하한 상태에서 <span class="math notranslate nohighlight">\(L/600\)</span> 이하이며, 승차감을 위한 처짐은 속도별 그래프(350 km/h, 40 m 경간에서 약 <span class="math notranslate nohighlight">\(L/1700\)</span>)로 단선 재하에 대해 제한한다. 승차감 처짐에는 하중증가계수 <span class="math notranslate nohighlight">\(\alpha\)</span>를 고려하지 않는다. 실열차 동해석 결과와 충격계수를 고려한 LM71 응답 중 불리한 값을 쓴다. 차체 연직가속도는 매우 양호 <span class="math notranslate nohighlight">\(1.0\)</span>, 양호 <span class="math notranslate nohighlight">\(1.3\)</span>, 보통 <span class="math notranslate nohighlight">\(2.0\,\mathrm{m/s^2}\)</span>이다.</p>
+<p>교량 상판의 연직가속도는 도상과 궤도의 안정성을 위해 자갈궤도 <span class="math notranslate nohighlight">\(0.35g\)</span>, 콘크리트궤도 <span class="math notranslate nohighlight">\(0.5g\)</span>로 제한하며, 30 Hz, <span class="math notranslate nohighlight">\(1.5f_1\)</span>, <span class="math notranslate nohighlight">\(f_3\)</span> 중 가장 큰 진동수까지의 대역에서 평가한다(<span class="math notranslate nohighlight">\(f_1\)</span>, <span class="math notranslate nohighlight">\(f_3\)</span>는 첫 번째와 세 번째 고유진동수). 이보다 높은 대역까지 해석하거나 측정하면 저역통과 필터를 적용한다. 단부회전각과 면틀림의 제한은 두지 않는다. 감쇠비 하한은 Table C.5.3과 같고, 여기에 추가감쇠비를 더할 수 있다.</p>
+</section>
+<section id="id6">
+<span id="_2"></span><h3>1.6 일본과 대만의 기준<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>일본은 2006년 「철도구조물 등 설계표준·동해설 – 변위제한」을 제정하여 열차 종류와 속도, 안전성과 사용성, 평상시와 지진 시로 세분한 변위 기준을 둔다. 주행안전성과 승차감 모두 연직처짐으로 환산한 한계를 열차 종류(신칸센, 전차·내연동차, 기관차), 단선·복선, 최고속도, 경간별로 정한다. 승차감 한계의 기준이 되는 차체 연직가속도 한계는 진동수 <span class="math notranslate nohighlight">\(f\)</span> [Hz]에 대해 <span class="math notranslate nohighlight">\(f&lt;1.5\)</span>에서 <span class="math notranslate nohighlight">\(2.0\)</span>, <span class="math notranslate nohighlight">\(1.5\le f&lt;6.0\)</span>에서 <span class="math notranslate nohighlight">\(3.0/f\)</span>, <span class="math notranslate nohighlight">\(6.0\le f&lt;20.0\)</span>에서 <span class="math notranslate nohighlight">\(0.5\,\mathrm{m/s^2}\)</span>이다. 단부회전각과 면틀림 규정은 없다.</p>
+<p>대만 고속철도 설계기준은 UIC와 같은 고유진동수 상·하한을 두고, 350 km/h까지 단선 재하로 동적해석한다. 교량 수직진동가속도는 <span class="math notranslate nohighlight">\(0.35g\)</span> 이하, 면틀림은 <span class="math notranslate nohighlight">\(0.4\,\mathrm{mm/m}\)</span> 이내이다. 신축이음부 단부회전각은 장대레일의 도상궤도와 슬래브에서 교량–교대 사이 <span class="math notranslate nohighlight">\(8\times10^{-3}/h\)</span>, 단순교 사이 <span class="math notranslate nohighlight">\(\theta_1+\theta_2=8\times10^{-3}/h\)</span> rad(거더 높이가 다르면 각 경간 <span class="math notranslate nohighlight">\(4\times10^{-3}/h_i\)</span>의 합)이고, 레일이음부가 있으면 각각 <span class="math notranslate nohighlight">\(10\times10^{-3}/h\)</span>, <span class="math notranslate nohighlight">\(5\times10^{-3}/h_i\)</span>의 합이다. <span class="math notranslate nohighlight">\(h\)</span>는 받침 중심에서 레일 상면까지의 거리이다. 처짐은 1~5경간에서 <span class="math notranslate nohighlight">\(L/\Delta=2200\)</span>이며, 5경간을 넘으면 교량 총길이 <span class="math notranslate nohighlight">\(L_T\)</span>에 따라 <span class="math notranslate nohighlight">\(2200/\sqrt{(5L+167)/(L_T+167)}\)</span>(<span class="math notranslate nohighlight">\(L_T&lt;800\,\mathrm{m}\)</span>), <span class="math notranslate nohighlight">\(2200/\sqrt{(5L+167)/967}\)</span>(<span class="math notranslate nohighlight">\(L_T\ge800\,\mathrm{m}\)</span>)로 줄인다. <span class="math notranslate nohighlight">\(\Delta\)</span>는 단선 재하 최대 처짐이다.</p>
+</section>
+<section id="id7">
+<span id="_3"></span><h3>1.7 이 사례의 검토 항목<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>철도설계기준(2011)에 따라 승차감을 위한 상판 최대 연직처짐, 열차운행 안정성을 위한 상판 최대 연직가속도와 궤도 면틀림을 검토한다. 처짐 기준은 Table C.5.2에서 설계속도 <span class="math notranslate nohighlight">\(270&lt;V\le350\)</span>의 KTX와 지간 30 m, 35 m에 해당하는 값이며, <span class="math notranslate nohighlight">\(L\)</span>은 받침 사이 거리 29.0 m, 33.9 m를 쓴다.</p>
+<p class="caption-above"><strong>Table C.5.5</strong> Items Checked in This Case Study (Railway Design Standard, 2011)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>목적</p></th>
+<th class="head"><p>항목</p></th>
+<th class="head"><p>기준</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>열차운행 안정성</p></td>
+<td><p>상판 최대 연직가속도</p></td>
+<td><p>자갈궤도 <span class="math notranslate nohighlight">\(0.35g=3.434\,\mathrm{m/s^2}\)</span>, 콘크리트궤도 <span class="math notranslate nohighlight">\(0.5g=4.905\,\mathrm{m/s^2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>열차운행 안정성</p></td>
+<td><p>궤도 면틀림</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>승차감</p></td>
+<td><p>최대 연직처짐 (KTX)</p></td>
+<td><p>30 m: <span class="math notranslate nohighlight">\(L/1600=18.13\,\mathrm{mm}\)</span>, 35 m: <span class="math notranslate nohighlight">\(L/1750=19.37\,\mathrm{mm}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id8">
+<span id="_4"></span><h2>2 공진과 공진소멸<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>열차하중은 일정 간격으로 연행하는 이동하중으로 이상화할 수 있으며, 유효타격간격은 지배적인 차량 간 거리이다. KTX는 객차 중심 간격 <span class="math notranslate nohighlight">\(18.7\,\mathrm{m}\)</span>마다 대차 하나(2축, <span class="math notranslate nohighlight">\(2\times17\,\mathrm{t}\)</span>)가, 화물열차는 <span class="math notranslate nohighlight">\(13.95\,\mathrm{m}\)</span>마다 <span class="math notranslate nohighlight">\(4\times20\,\mathrm{t}\)</span>가 연행한다(Figure C.5.3).</p>
+<figure class="align-center" id="id42">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.3.png"><img alt="../_images/C.5.3.png" class="study-figure labelled-figure" src="media/C.5.3.png" style="width: 30em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.3</strong> Effective Load Spacing of the Freight Train and the KTX</span><a class="headerlink" href="#id42" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>지간 <span class="math notranslate nohighlight">\(L\)</span>의 단순보 위를 이동하중 <span class="math notranslate nohighlight">\(P_k\)</span>가 속도 <span class="math notranslate nohighlight">\(v\)</span>로 지날 때 모드 <span class="math notranslate nohighlight">\(n\)</span>의 운동방정식은 다음과 같다(Figure C.5.4).</p>
+<div class="math notranslate nohighlight">
+\[
+M_n\ddot q_n+K_n q_n=P_n(t),\qquad M_n=\frac{mL}{2},\qquad K_n=\frac{n^4\pi^4EI}{2L^3},\qquad P_n(t)=\sum_k P_k\,\Pi_{T}(t-t_k)\sin\frac{n\pi v(t-t_k)}{L}
+\]</div>
+<p><span class="math notranslate nohighlight">\(\Pi_T\)</span>는 하중 <span class="math notranslate nohighlight">\(k\)</span>가 교량 위에 있는 시간 <span class="math notranslate nohighlight">\(T=L/v\)</span> 동안만 1인 함수이고, <span class="math notranslate nohighlight">\(t_k\)</span>는 하중 <span class="math notranslate nohighlight">\(k\)</span>가 교량에 들어오는 시각이다.</p>
+<figure class="align-center" id="id43">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.4.png"><img alt="../_images/C.5.4.png" class="study-figure labelled-figure" src="media/C.5.4.png" style="width: 56em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.4</strong> Moving Loads at a Regular Spacing on a Simple Beam and the Modal Equation</span><a class="headerlink" href="#id43" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>하중 간격을 유효타격간격 <span class="math notranslate nohighlight">\(d\)</span>로 두면 홀수차 모드의 응답은 다음에 비례한다. 짝수차 모드는 응답이 가장 큰 지간 중앙에서 0이므로 제외한다.</p>
+<div class="math notranslate nohighlight">
+\[
+q_n \sim \frac{\cos(\omega_n L/2v)}{\sin(\omega_n d/2v)},\qquad n=1,3,\dots
+\]</div>
+<p>분모가 0이면 공진, 분자가 0이면 공진소멸이 일어난다.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{공진: } v=\frac{f_n d}{i}=f_n d,\ \frac{f_n d}{2},\ \frac{f_n d}{3},\dots\qquad
+\text{공진소멸: } v=\frac{f_n L}{j+0.5}=\frac{f_n L}{0.5},\ \frac{f_n L}{1.5},\ \frac{f_n L}{2.5},\dots
+\]</div>
+<p><span class="math notranslate nohighlight">\(\omega_n=2\pi f_n\)</span>이다. 고유진동수, 유효타격간격, 경간장이 주어지면 응답이 커지는 속도와 작아지는 속도가 이산적으로 무수히 존재한다. 응답을 지배하는 1차 휨모드에 대해 <span class="math notranslate nohighlight">\(v=f_1 d\)</span>를 주공진 속도, <span class="math notranslate nohighlight">\(v=f_1 d/2\)</span>를 부공진 속도라 한다. 같은 조건이 1차 비틂모드에도 성립하며, 1차 휨모드와 비틂모드가 너무 가까우면 공진속도에서 응답이 커지므로 EUROCODE는 이때 정밀해석을 요구한다.</p>
+<p>주공진 속도로 주행해도 응답이 억제되는 공진소멸 지간장은 <span class="math notranslate nohighlight">\(f_1 d=f_1 L/(j+0.5)\)</span>에서 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+L=d\,(j+0.5),\qquad j=0,1,2,\dots
+\]</div>
+<p class="caption-above"><strong>Table C.5.6</strong> Cancellation Spans (m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>열차</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(d\)</span> (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=0\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>KTX</p></td>
+<td><p>18.7</p></td>
+<td><p>9.35</p></td>
+<td><p>28.05</p></td>
+<td><p>46.75</p></td>
+<td><p>65.45</p></td>
+<td><p>84.15</p></td>
+</tr>
+<tr class="row-odd"><td><p>화물열차</p></td>
+<td><p>13.95</p></td>
+<td><p>6.975</p></td>
+<td><p>20.925</p></td>
+<td><p>34.875</p></td>
+<td><p>48.825</p></td>
+<td><p>62.775</p></td>
+</tr>
+<tr class="row-even"><td><p>새마을열차</p></td>
+<td><p>23.5</p></td>
+<td><p>11.75</p></td>
+<td><p>35.25</p></td>
+<td><p>58.75</p></td>
+<td><p>82.25</p></td>
+<td><p>105.75</p></td>
+</tr>
+</tbody>
+</table>
+<p>지간 30 m는 KTX의 공진소멸 지간장 28.05 m에 가까우므로 작은 응답이 기대된다. 지간 35 m는 KTX의 공진소멸 지간장에서 떨어져 있어 공진 시 큰 응답이 예상되므로 가속도, 처짐, 면틀림을 정밀한 동적해석으로 검토해야 한다.</p>
+</section>
+<section id="id9">
+<span id="_5"></span><h2>3 교량<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id10">
+<span id="_6"></span><h3>3.1 제원<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>두 교량 모두 단경간 복선 IPC 거더교이며 폭 <span class="math notranslate nohighlight">\(B=10.9\,\mathrm{m}\)</span>, 바닥판 두께 <span class="math notranslate nohighlight">\(280\,\mathrm{mm}\)</span>이다. 거더 5개를 <span class="math notranslate nohighlight">\(2\,\mathrm{m}\)</span> 간격(<span class="math notranslate nohighlight">\(y=1.45\)</span>, 3.45, 5.45, 7.45, 9.45 m)으로 두고, 궤도 중심은 <span class="math notranslate nohighlight">\(y=3.3\)</span>, 7.6 m이다. 거더는 지점부의 변단면, 일반부의 등단면, 지점부의 변단면으로 이어진다.</p>
+<p class="caption-above"><strong>Table C.5.7</strong> Bridges</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>30 m 교량</p></th>
+<th class="head"><p>35 m 교량</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>교량 연장</p></td>
+<td><p>29.9 m</p></td>
+<td><p>34.9 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>순지간장(받침 간 거리)</p></td>
+<td><p>29.0 m</p></td>
+<td><p>33.9 m</p></td>
+</tr>
+<tr class="row-even"><td><p>거더</p></td>
+<td><p>5개, 높이 2.2 m</p></td>
+<td><p>5개, 높이 2.6 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>가로보</p></td>
+<td><p>5개, <span class="math notranslate nohighlight">\(300\times2000\,\mathrm{mm}\)</span></p></td>
+<td><p>6개, <span class="math notranslate nohighlight">\(300\times2400\,\mathrm{mm}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>변단면부 길이(받침에서)</p></td>
+<td><p>4.15 m</p></td>
+<td><p>4.10 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>궤도</p></td>
+<td><p>자갈궤도(<code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code>), 콘크리트궤도(<code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code>)</p></td>
+<td><p>자갈궤도(<code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code>), 콘크리트궤도(<code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id44">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.5.png"><img alt="../_images/C.5.5.png" class="study-figure labelled-figure" src="media/C.5.5.png" style="width: 53.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.5</strong> Cross Sections of the 30 m Bridge with (a) Ballast Track and (b) Concrete Track; One Half at the Support, the Other at the Middle</span><a class="headerlink" href="#id44" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id45">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.6.png"><img alt="../_images/C.5.6.png" class="study-figure labelled-figure" src="media/C.5.6.png" style="width: 72em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.6</strong> Plan and Side View of the 30 m Bridge</span><a class="headerlink" href="#id45" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id46">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.7.png"><img alt="../_images/C.5.7.png" class="study-figure labelled-figure" src="media/C.5.7.png" style="width: 55em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.7</strong> Cross Sections of the 35 m Bridge with (a) Ballast Track and (b) Concrete Track</span><a class="headerlink" href="#id46" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id47">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.8.png"><img alt="../_images/C.5.8.png" class="study-figure labelled-figure" src="media/C.5.8.png" style="width: 72em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.8</strong> Plan and Side View of the 35 m Bridge</span><a class="headerlink" href="#id47" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id11">
+<span id="_7"></span><h3>3.2 재료<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>콘크리트의 탄성계수는 <span class="math notranslate nohighlight">\(E_c=8500\sqrt[3]{f_{cu}}\)</span> [MPa], <span class="math notranslate nohighlight">\(f_{cu}=f_{ck}+8\)</span> [MPa]로 구한다. 포아송비는 0.1667, 질량 계산용 단위중량은 콘크리트 <span class="math notranslate nohighlight">\(24.5\,\mathrm{kN/m^3}\)</span>(단위질량 <span class="math notranslate nohighlight">\(2450\,\mathrm{kg/m^3}\)</span>)이다.</p>
+<p class="caption-above"><strong>Table C.5.8</strong> Concrete</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>부재</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_{ck}\)</span> (MPa)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(E_c\)</span> (GPa)</p></th>
+<th class="head"><p>입력 재료</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>거더, 가로보</p></td>
+<td><p>40</p></td>
+<td><p>30.891</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GirderCB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>바닥판</p></td>
+<td><p>27</p></td>
+<td><p>27.804</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concreteMid</span></code>, <code class="docutils literal notranslate"><span class="pre">concreteSide</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>TCL</p></td>
+<td><p>30</p></td>
+<td><p>28.577</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concrete30</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<span id="_8"></span><h3>3.3 거더 단면<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>거더 단면은 hf2DStudio에서 단부(변단면 시작부)와 일반부(변단면 종점)의 단면 형상을 메시로 나누어 만든다(Figure C.5.9, 원본 <code class="docutils literal notranslate"><span class="pre">IPC.sec</span></code>). 이 메시를 <code class="docutils literal notranslate"><span class="pre">IPCSection.inp</span></code>에 <code class="docutils literal notranslate"><span class="pre">*CellMeshPoint</span></code>로 저장하고, hfAnalyzer가 단면 상수를 계산한다. 변단면부는 <code class="docutils literal notranslate"><span class="pre">*Section,</span> <span class="pre">Type=Beam,</span> <span class="pre">Taper=Group</span></code>으로 두 단면 사이를 보간하며, 받침 쪽 단면 <code class="docutils literal notranslate"><span class="pre">GLVar30</span></code>, <code class="docutils literal notranslate"><span class="pre">GRVar30</span></code>(35 m는 <code class="docutils literal notranslate"><span class="pre">GLVar35</span></code>, <code class="docutils literal notranslate"><span class="pre">GRVar35</span></code>)과 일반부 단면 <code class="docutils literal notranslate"><span class="pre">GC30</span></code>(<code class="docutils literal notranslate"><span class="pre">GC35</span></code>)을 둔다. Table C.5.9는 재검토본에 정리된 단면 상수이다. 단면 좌표의 원점은 거더 하면에서 30 m 교량은 1.1 m, 35 m 교량은 1.3 m 높이(거더 높이의 절반)이며, 모델의 거더 절점이 이 높이에 있다.</p>
+<figure class="align-center" id="id48">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.9.png"><img alt="../_images/C.5.9.png" class="study-figure labelled-figure" src="media/C.5.9.png" style="width: 56em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.9</strong> Girder Section Meshes in hf2DStudio, End (Left) and Middle (Right): (a) 30 m and (b) 35 m Bridge</span><a class="headerlink" href="#id48" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.9</strong> Girder Section Constants</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>상수</p></th>
+<th class="head"><p>30 m 일반부</p></th>
+<th class="head"><p>30 m 단부</p></th>
+<th class="head"><p>35 m 일반부</p></th>
+<th class="head"><p>35 m 단부</p></th>
+<th class="head"><p>비고</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span> (m²)</p></td>
+<td><p>0.81865</p></td>
+<td><p>1.99572</p></td>
+<td><p>0.89865</p></td>
+<td><p>2.3722</p></td>
+<td><p>단면적</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(I_y\)</span> (m⁴)</p></td>
+<td><p>0.531886</p></td>
+<td><p>0.814903</p></td>
+<td><p>0.808138</p></td>
+<td><p>1.35952</p></td>
+<td><p>강축</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(I_z\)</span> (m⁴)</p></td>
+<td><p>0.0326041</p></td>
+<td><p>0.137195</p></td>
+<td><p>0.0328708</p></td>
+<td><p>0.165165</p></td>
+<td><p>약축</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(J\)</span> (m⁴)</p></td>
+<td><p>0.0186337</p></td>
+<td><p>0.397942</p></td>
+<td><p>0.0197006</p></td>
+<td><p>0.500283</p></td>
+<td><p>비틂</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A_{sy}\)</span> (m²)</p></td>
+<td><p>0.46968</p></td>
+<td><p>1.59853</p></td>
+<td><p>0.470127</p></td>
+<td><p>1.85272</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A_{sz}\)</span> (m²)</p></td>
+<td><p>0.418096</p></td>
+<td><p>1.65722</p></td>
+<td><p>0.491683</p></td>
+<td><p>1.96189</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(z_c\)</span> (m)</p></td>
+<td><p>−0.0381206</p></td>
+<td><p>0.00804567</p></td>
+<td><p>−0.0439297</p></td>
+<td><p>0.0154242</p></td>
+<td><p>도심</p></td>
+</tr>
+</tbody>
+</table>
+<p>가로보는 사각 단면(<code class="docutils literal notranslate"><span class="pre">*Cell,</span> <span class="pre">Type=Rectangle</span></code>) <span class="math notranslate nohighlight">\(0.3\times2.0\,\mathrm{m}\)</span>(35 m는 <span class="math notranslate nohighlight">\(0.3\times2.4\,\mathrm{m}\)</span>)이다.</p>
+</section>
+<section id="id13">
+<span id="_9"></span><h3>3.4 바닥판과 부가 질량<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>바닥판은 두께 <span class="math notranslate nohighlight">\(280\,\mathrm{mm}\)</span>의 셸이다. 강성이 없는 층은 질량만 바닥판 밀도에 더한다. 궤도가 놓이는 중앙부(<code class="docutils literal notranslate"><span class="pre">SlabMid</span></code>, <span class="math notranslate nohighlight">\(y=1.0\sim9.9\,\mathrm{m}\)</span>)에는 자갈궤도에서 자갈도상(두께 <span class="math notranslate nohighlight">\(400\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(19\,\mathrm{kN/m^3}\)</span>)을, 콘크리트궤도에서 PCL 층(두께 <span class="math notranslate nohighlight">\(150\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(24.5\,\mathrm{kN/m^3}\)</span>)을 더한다. 양쪽 끝(<code class="docutils literal notranslate"><span class="pre">SlabSide</span></code>, <span class="math notranslate nohighlight">\(y=0\sim1.0\)</span>, <span class="math notranslate nohighlight">\(9.9\sim10.9\,\mathrm{m}\)</span>)에는 난간 콘크리트(두께 <span class="math notranslate nohighlight">\(440\,\mathrm{mm}\)</span>)를 더한다. 난간의 강성은 무시한다.</p>
+<p class="caption-above"><strong>Table C.5.10</strong> Equivalent Slab Densities (kg/m³)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>영역</p></th>
+<th class="head"><p>자갈궤도</p></th>
+<th class="head"><p>콘크리트궤도</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SlabMid</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\((2450\times0.28+1900\times0.40)/0.28=5164.29\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2450\times0.28+2450\times0.15)/0.28=3762.5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SlabSide</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\((2450\times0.28+2450\times0.44)/0.28=6300\)</span></p></td>
+<td><p>6300</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id14">
+<span id="_10"></span><h2>4 궤도<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<section id="id15">
+<span id="_11"></span><h3>4.1 궤도 형식<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>콘크리트궤도는 RHEDA 2000을 가정한다(Figure C.5.10). 바닥판 전면에 높이 <span class="math notranslate nohighlight">\(150\,\mathrm{mm}\)</span>의 PCL 층을 타설하고 바닥판 측면에서 철근으로 고정한다. PCL을 타설할 때 <span class="math notranslate nohighlight">\(700\times700\times130\,\mathrm{mm}\)</span>의 전단키를 함께 만들어 TCL과 전단 연결한다. 그 위에 침목을 <span class="math notranslate nohighlight">\(650\,\mathrm{mm}\)</span> 간격으로 배치하고 TCL 층을 타설한다. TCL 블록은 종방향 6~8 m, 횡방향 2.8 m, 높이 330~390 mm이며, 종방향 길이는 경간장에 맞춘다. 예를 들어 35 m 경간은 7 m 블록 5개, 40 m는 8 m 블록 5개, 25 m는 6 m + 7 m + 6 m + 6 m이다.</p>
+<figure class="align-center" id="id49">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.10.png"><img alt="../_images/C.5.10.png" class="study-figure labelled-figure" src="media/C.5.10.png" style="width: 59em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.10</strong> Concrete Track RHEDA 2000: (a) Section, (b) Side View and (c) Plan</span><a class="headerlink" href="#id49" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>자갈궤도는 침목 아래 자갈도상(두께 <span class="math notranslate nohighlight">\(400\,\mathrm{mm}\)</span>)이 있는 일반적인 궤도이며, 침목 간격은 <span class="math notranslate nohighlight">\(600\,\mathrm{mm}\)</span>이다.</p>
+</section>
+<section id="id16">
+<span id="_12"></span><h3>4.2 궤도 모델<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>교량 본체는 거더와 가로보를 2절점 보요소, 바닥판을 4절점 셸요소로 모델링하고, 거더 높이를 고려하여 거더–바닥판, 거더–받침을 Beam-type 구속조건으로 연결한다. 궤도는 다음과 같이 모델링한다(Figure C.5.11, C.5.12, Table C.5.11).</p>
+<ul class="simple">
+<li><p>콘크리트궤도: PCL 층은 질량으로만 고려한다. TCL 층은 평균 높이 <span class="math notranslate nohighlight">\(360\,\mathrm{mm}\)</span>를 3층의 솔리드요소로 나누어 하중이 분배되도록 하고, 블록은 종방향으로 서로 분리한다. TCL 블록 하면 절점은 바닥판에 Node-To-Surface 구속조건으로 연직(Z) 방향만 구속하고, 전단키 위치에서는 평면 내 두 방향(X, Y)을 구속한다. 침목은 TCL에 포함되므로 따로 모델링하지 않는다. TCL 상면에 <span class="math notranslate nohighlight">\(650\,\mathrm{mm}\)</span> 간격으로 레일 지지점(침목 절점)을 두어 Node-To-Surface로 TCL 상면에 묶고, 지지점과 레일 사이에 레일패드와 체결장치를 나타내는 2절점 스프링(궤도 스프링)을 둔다.</p></li>
+<li><p>자갈궤도: 침목과 레일을 보요소로, 자갈도상을 2절점 스프링(궤도 스프링)으로 모델링한다. 침목 아래 자갈도상의 강성이 상대적으로 작으므로 레일과 침목 사이에는 스프링을 두지 않고 절점을 공유한다. 교량 위 궤도 스프링 하면의 절점을 바닥판에 Node-To-Surface로 연결한다.</p></li>
+<li><p>레일의 연속성을 고려하여 교량 양쪽 토공부에 교량 길이만큼 레일을 더 모델링하고, 지반 스프링 형태의 궤도 스프링으로 받친다.</p></li>
+</ul>
+<figure class="align-center" id="id50">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.11.png"><img alt="../_images/C.5.11.png" class="study-figure labelled-figure" src="media/C.5.11.png" style="width: 43em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.11</strong> Model of the Bridge with Concrete Track: Longitudinal (Top) and Transverse (Bottom) Views</span><a class="headerlink" href="#id50" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id51">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.12.png"><img alt="../_images/C.5.12.png" class="study-figure labelled-figure" src="media/C.5.12.png" style="width: 43em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.12</strong> Model of the Bridge with Ballast Track: Longitudinal (Top) and Transverse (Bottom) Views</span><a class="headerlink" href="#id51" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.11</strong> Elements and Constraints of the Bridge Models</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>구분</p></th>
+<th class="head"><p>부재</p></th>
+<th class="head"><p>요소/구속조건</p></th>
+<th class="head"><p>비고</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>교량 본체</p></td>
+<td><p>거더</p></td>
+<td><p>2절점 보</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>교량 본체</p></td>
+<td><p>가로보</p></td>
+<td><p>2절점 보</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>교량 본체</p></td>
+<td><p>바닥판</p></td>
+<td><p>4절점 셸</p></td>
+<td><p>도상·PCL·난간 질량 포함</p></td>
+</tr>
+<tr class="row-odd"><td><p>교량 본체</p></td>
+<td><p>거더+가로보–바닥판</p></td>
+<td><p>Beam-type 구속조건</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>교량 본체</p></td>
+<td><p>거더–받침 절점</p></td>
+<td><p>Beam-type 구속조건</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>교량 본체</p></td>
+<td><p>난간 콘크리트</p></td>
+<td><p>강성 무시, 질량 고려</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>콘크리트궤도</p></td>
+<td><p>PCL</p></td>
+<td><p>강성 무시, 질량 고려</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>콘크리트궤도</p></td>
+<td><p>TCL(침목 포함)</p></td>
+<td><p>8절점 솔리드</p></td>
+<td><p>3층, 총높이 360 mm</p></td>
+</tr>
+<tr class="row-even"><td><p>콘크리트궤도</p></td>
+<td><p>TCL 하면–바닥판</p></td>
+<td><p>Node-To-Surface</p></td>
+<td><p>Z, 전단키는 X, Y</p></td>
+</tr>
+<tr class="row-odd"><td><p>콘크리트궤도</p></td>
+<td><p>레일</p></td>
+<td><p>2절점 보</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>콘크리트궤도</p></td>
+<td><p>침목</p></td>
+<td><p>무시</p></td>
+<td><p>TCL에 포함, 0.65 m 간격</p></td>
+</tr>
+<tr class="row-odd"><td><p>콘크리트궤도</p></td>
+<td><p>교량 내 레일–침목</p></td>
+<td><p>2절점 스프링</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>콘크리트궤도</p></td>
+<td><p>침목 절점–TCL 상면</p></td>
+<td><p>Node-To-Surface</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>콘크리트궤도</p></td>
+<td><p>교량 외 레일–지반</p></td>
+<td><p>지반 스프링</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p>자갈도상</p></td>
+<td><p>2절점 스프링, 지반 스프링</p></td>
+<td><p>궤도 스프링</p></td>
+</tr>
+<tr class="row-odd"><td><p>자갈궤도</p></td>
+<td><p>침목</p></td>
+<td><p>2절점 보</p></td>
+<td><p>0.6 m 간격</p></td>
+</tr>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p>레일</p></td>
+<td><p>2절점 보</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>자갈궤도</p></td>
+<td><p>궤도 스프링 하단–바닥판</p></td>
+<td><p>Node-To-Surface</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id17">
+<span id="_13"></span><h3>4.3 궤도 재료와 단면<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>속도 200 km/h 이상을 고려하여 두 궤도 모두 고속철도용 레일 UIC 60을 쓴다. 자갈궤도의 침목은 길이 2.4 m의 국철연속식 89년형(강도 40 MPa)이며, 변단면은 무시하고 중앙부 단면(상면폭 180 mm, 저면폭 220 mm, 높이 180 mm)을 쓴다.</p>
+<p class="caption-above"><strong>Table C.5.12</strong> Rail UIC 60 and Sleeper</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>레일 UIC 60</p></th>
+<th class="head"><p>침목(89년형 중앙부)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>탄성계수</p></td>
+<td><p>210 GPa</p></td>
+<td><p>30.891 GPa</p></td>
+</tr>
+<tr class="row-odd"><td><p>단위질량</p></td>
+<td><p>7845 kg/m³</p></td>
+<td><p>0 (침목 질량은 넣지 않음)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span> (m²)</p></td>
+<td><p><span class="math notranslate nohighlight">\(7.686\times10^{-3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.600\times10^{-2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(I_y\)</span> (m⁴)</p></td>
+<td><p><span class="math notranslate nohighlight">\(3.055\times10^{-5}\)</span> (강축)</p></td>
+<td><p><span class="math notranslate nohighlight">\(9.688\times10^{-5}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(I_z\)</span> (m⁴)</p></td>
+<td><p><span class="math notranslate nohighlight">\(5.083\times10^{-6}\)</span> (약축)</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.212\times10^{-4}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(J\)</span> (m⁴)</p></td>
+<td><p><span class="math notranslate nohighlight">\(2.200\times10^{-6}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.809\times10^{-4}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>TCL은 두께 <span class="math notranslate nohighlight">\(360\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(f_{ck}=30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(E_c=28.6\,\mathrm{GPa}\)</span>, <span class="math notranslate nohighlight">\(24.5\,\mathrm{kN/m^3}\)</span>의 3층 8절점 솔리드이다. PCL(두께 <span class="math notranslate nohighlight">\(150\,\mathrm{mm}\)</span>)과 자갈도상(두께 <span class="math notranslate nohighlight">\(400\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(19\,\mathrm{kN/m^3}\)</span>)은 질량만 바닥판에 포함하며, 자갈도상의 강성과 감쇠는 궤도 스프링으로 반영한다.</p>
+</section>
+<section id="id18">
+<span id="_14"></span><h3>4.4 궤도 스프링<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>궤도 스프링 상수와 감쇠계수는 이 모델에 맞게 산정한 레일 1개, 지지점 1개당 값이다(Table C.5.13, C.5.14). 콘크리트궤도에서는 레일패드와 체결장치(레일–침목 연결)의 기여분이고, 자갈궤도에서는 레일–침목 연결, 자갈도상, 토공부의 기여분을 모두 포함한다. 자갈궤도는 일반철도 선로등급의 값을 쓴다.</p>
+<p class="caption-above"><strong>Table C.5.13</strong> Track Spring Constants per Rail (kN/mm)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>궤도 형식</p></th>
+<th class="head"><p>선로 등급</p></th>
+<th class="head"><p>노반</p></th>
+<th class="head"><p>수직</p></th>
+<th class="head"><p>종방향</p></th>
+<th class="head"><p>횡방향</p></th>
+<th class="head"><p>비고</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p>일반철도</p></td>
+<td><p>교량/터널</p></td>
+<td><p>95.8</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p>PANDROL e-Clip 기준(일반 5 mm EVA 패드, 고속 10 mm 고무 패드)</p></td>
+</tr>
+<tr class="row-odd"><td><p>자갈궤도</p></td>
+<td><p>일반철도</p></td>
+<td><p>토공</p></td>
+<td><p>41.8</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p>고속철도</p></td>
+<td><p>교량/터널</p></td>
+<td><p>50.7</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>자갈궤도</p></td>
+<td><p>고속철도</p></td>
+<td><p>토공</p></td>
+<td><p>33.1</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>콘크리트궤도</p></td>
+<td><p>일반/고속철도</p></td>
+<td><p>교량/터널/토공</p></td>
+<td><p>61.1</p></td>
+<td><p>39.0</p></td>
+<td><p>10.0</p></td>
+<td><p>PANDROL SFC 기준</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>수직: 자갈궤도는 Zhai 등의 3층 모델로 계산하고, 콘크리트궤도는 「레일체결장치 성능시험 시방서」(한국철도시설공단, 2002)의 실험 방법에 의한 실험값으로 계산한다.</p></li>
+<li><p>종방향: 장대레일 안정성 해석에 쓰는 UIC 774-3의 열차하중 재하 시 종저항력을 준용한다(Figure C.5.13).</p></li>
+<li><p>횡방향: 실측값(횡압/변위)으로 계산한다.</p></li>
+</ul>
+<figure class="align-center" id="id52">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.13.png"><img alt="../_images/C.5.13.png" class="study-figure labelled-figure" src="media/C.5.13.png" style="width: 24em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.13</strong> Longitudinal Track Resistance against Rail Displacement by Track Type and Train Loading (UIC 774-3)</span><a class="headerlink" href="#id52" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.14</strong> Track Spring Damping Coefficients per Rail (kN·s/m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>궤도 형식</p></th>
+<th class="head"><p>선로 등급</p></th>
+<th class="head"><p>노반</p></th>
+<th class="head"><p>수직</p></th>
+<th class="head"><p>종방향</p></th>
+<th class="head"><p>횡방향</p></th>
+<th class="head"><p>상재질량 (t)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p>일반철도</p></td>
+<td><p>교량/터널</p></td>
+<td><p>99.36</p></td>
+<td><p>30.45</p></td>
+<td><p>32.10</p></td>
+<td><p>0.161</p></td>
+</tr>
+<tr class="row-odd"><td><p>자갈궤도</p></td>
+<td><p>일반철도</p></td>
+<td><p>토공</p></td>
+<td><p>65.59</p></td>
+<td><p>30.45</p></td>
+<td><p>32.10</p></td>
+<td><p>0.161</p></td>
+</tr>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p>고속철도</p></td>
+<td><p>교량/터널</p></td>
+<td><p>77.93</p></td>
+<td><p>32.82</p></td>
+<td><p>34.59</p></td>
+<td><p>0.187</p></td>
+</tr>
+<tr class="row-odd"><td><p>자갈궤도</p></td>
+<td><p>고속철도</p></td>
+<td><p>토공</p></td>
+<td><p>62.92</p></td>
+<td><p>32.82</p></td>
+<td><p>34.59</p></td>
+<td><p>0.187</p></td>
+</tr>
+<tr class="row-even"><td><p>콘크리트궤도</p></td>
+<td><p>일반/고속철도</p></td>
+<td><p>교량/터널/토공</p></td>
+<td><p>19.53</p></td>
+<td><p>15.60</p></td>
+<td><p>7.90</p></td>
+<td><p>0.039</p></td>
+</tr>
+</tbody>
+</table>
+<p>상재질량은 레일과 침목(자갈궤도)만 고려하며, 감쇠비는 자갈궤도 40 %, 콘크리트궤도 20 %로 가정한다.</p>
+</section>
+</section>
+<section id="id19">
+<span id="_15"></span><h2>5 유한요소 모델<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<p>앞의 제원을 입력 파일로 옮기는 방법이다. 네 교량의 입력은 같은 구조이며, 30 m 교량을 기준으로 설명하고 35 m의 다른 값을 괄호에 쓴다.</p>
+<section id="id20">
+<span id="_16"></span><h3>5.1 좌표계와 교량 본체<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(x\)</span>는 교축 방향으로 한쪽 받침이 <span class="math notranslate nohighlight">\(x=0\)</span>, 다른 받침이 <span class="math notranslate nohighlight">\(x=29.0\)</span>(33.9) m이다. <span class="math notranslate nohighlight">\(y\)</span>는 교축직각 방향으로 바닥판 한쪽 끝이 <span class="math notranslate nohighlight">\(y=0\)</span>, 반대쪽 끝이 <span class="math notranslate nohighlight">\(y=10.9\,\mathrm{m}\)</span>이며, <span class="math notranslate nohighlight">\(z\)</span>는 연직 위 방향으로 바닥판 중앙면이 <span class="math notranslate nohighlight">\(z=0\)</span>이다.</p>
+<ul class="simple">
+<li><p>바닥판 절점: 교축직각 방향으로 25줄을 둔다. 절점 번호 <span class="math notranslate nohighlight">\(100k+i\)</span>(<span class="math notranslate nohighlight">\(k=0,\dots,24\)</span>)의 <span class="math notranslate nohighlight">\(y\)</span>는 0, 0.5, 1.0, 1.45, 1.9, 2.42, 2.93, 3.45, 3.87, 4.28, 4.7, 5.075, 5.45, 5.825, 6.2, 6.62, 7.03, 7.45, 7.97, 8.48, 9.0, 9.45, 9.9, 10.4, 10.9 m이다. 거더 위치(1.45, 3.45, 5.45, 7.45, 9.45 m)에 절점줄이 있다. 교축 방향은 받침에서 4.15 m(4.10 m)를 8등분, 다음 2.85 m(2.35 m)를 6(5)등분, 가운데 15.0 m(21.0 m)를 30(42)등분하고 반대쪽을 대칭으로 나누어 59(69)개 절점을 둔다(<code class="docutils literal notranslate"><span class="pre">*NCOPY</span></code>, <code class="docutils literal notranslate"><span class="pre">*NFILL</span></code>). 요소는 S4F이며 <code class="docutils literal notranslate"><span class="pre">SlabMid</span></code>, <code class="docutils literal notranslate"><span class="pre">SlabSide</span></code> 영역으로 나누어 Table C.5.10의 밀도를 준다.</p></li>
+<li><p>거더 절점: 거더 5개의 절점(<code class="docutils literal notranslate"><span class="pre">G1</span></code> 등)은 바닥판과 같은 <span class="math notranslate nohighlight">\(x\)</span> 분할로 <span class="math notranslate nohighlight">\(z=-1.24\)</span>(<span class="math notranslate nohighlight">\(-1.44\)</span>) m, 즉 바닥판 중앙면에서 바닥판 두께의 절반과 거더 높이의 절반만큼 아래에 둔다. 요소는 B3D2H이고, 받침 쪽 8개 요소(<code class="docutils literal notranslate"><span class="pre">GL</span></code>, <code class="docutils literal notranslate"><span class="pre">GR</span></code>, 변단면부)와 나머지(<code class="docutils literal notranslate"><span class="pre">GC</span></code>)에 각각 변단면과 일반부 단면을 준다.</p></li>
+<li><p>가로보: 거더 절점 사이를 B3D2H로 잇는다. 30 m 교량은 <span class="math notranslate nohighlight">\(x=0\)</span>, 7.0, 14.5, 22.0, 29.0 m의 5개, 35 m 교량은 <span class="math notranslate nohighlight">\(x=0\)</span>, 6.45, 13.45, 20.45, 27.45, 33.9 m의 6개이다.</p></li>
+<li><p>받침: 거더 하면 높이 <span class="math notranslate nohighlight">\(z=-2.34\)</span>(<span class="math notranslate nohighlight">\(-2.74\)</span>) m에 받침 절점(<code class="docutils literal notranslate"><span class="pre">BCPoint</span></code>, 9001~9005와 9101~9105)을 두고, 거더 양 끝 절점과 <code class="docutils literal notranslate"><span class="pre">BeamLink</span></code>(<code class="docutils literal notranslate"><span class="pre">Girder2BC</span></code>)로 잇는다. 받침 지지조건(<code class="docutils literal notranslate"><span class="pre">BC</span></code>)은 <span class="math notranslate nohighlight">\(x=0\)</span> 쪽 첫 거더가 X, Y, Z, 나머지 거더가 X, Z이고, 반대쪽 첫 거더가 Y, Z, 나머지가 Z이다.</p></li>
+<li><p>거더–바닥판: 각 거더 절점줄(<code class="docutils literal notranslate"><span class="pre">GirderLine1</span></code>~<code class="docutils literal notranslate"><span class="pre">5</span></code>)을 바로 위의 바닥판 절점줄(<code class="docutils literal notranslate"><span class="pre">SlabLine1</span></code>~<code class="docutils literal notranslate"><span class="pre">5</span></code>)과 <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=BeamLink</span></code>(<code class="docutils literal notranslate"><span class="pre">Girder2Slab</span></code>)로 잇는다. <code class="docutils literal notranslate"><span class="pre">BeamLink</span></code>는 두 절점이 강체로 움직이도록 회전을 고려하여 구속하므로 거더의 편심이 반영된다.</p></li>
+</ul>
+</section>
+<section id="node-to-surface">
+<h3>5.2 Node-To-Surface 구속조건<a class="headerlink" href="#node-to-surface" title="Link to this heading"></a></h3>
+<p>궤도를 모델링하면 600 mm 간격의 침목이나 일정 크기의 TCL 블록 절점을 바닥판 셸의 절점과 맞추기 어렵다. 이를 위해 궤도 쪽 절점을 바닥판 요소로 이루어진 면에 구속하는 <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=NodeToSurface</span></code>를 쓴다(Figure C.5.14). 절점 P를 면에 투영한 점 Q의 변위를 그 요소의 형상함수로 보간하고, P의 지정한 방향 변위를 Q의 변위와 같게 둔다. 구속조건이 복잡하게 얽히면 과구속이 생기거나 변환법의 종속 자유도를 고르는 문제가 생기는데, hfAnalyzer는 구속조건의 선형독립성을 자동으로 검토하여 처리한다(자동 과구속 처리, <a class="reference external" href="C.8-FSSI-Over-Constraint.html">C.8</a> 참조).</p>
+<figure class="align-center" id="id53">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.14.png"><img alt="../_images/C.5.14.png" class="study-figure labelled-figure" src="media/C.5.14.png" style="width: 37.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.14</strong> Node-To-Surface Constraint between a Node Set and a Surface</span><a class="headerlink" href="#id53" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id21">
+<span id="_17"></span><h3>5.3 자갈궤도 모델<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>절점: 궤도 하나의 침목 아래에 <span class="math notranslate nohighlight">\(y\)</span> 방향으로 6개 점(궤도 1: <span class="math notranslate nohighlight">\(y=2.1\)</span>, 2.55, 3.05, 3.55, 4.05, 4.5 m, 궤도 2: 6.4, 6.85, 7.35, 7.85, 8.35, 8.8 m)을 둔다. 이 행을 <span class="math notranslate nohighlight">\(x=-30.5\)</span>(<span class="math notranslate nohighlight">\(-35.85\)</span>) m부터 0.6 m 간격으로 151(177)개 만들어 도상 하면 절점(<code class="docutils literal notranslate"><span class="pre">TrackBottom</span></code>, <span class="math notranslate nohighlight">\(z=0\)</span>)으로 하고, 0.15 m 위로 복사하여 침목·레일 절점(<code class="docutils literal notranslate"><span class="pre">TrackTop</span></code>, <span class="math notranslate nohighlight">\(z=0.15\)</span>)을 만든다. 레일은 <span class="math notranslate nohighlight">\(y=2.55\)</span>, 4.05, 6.85, 8.35 m이다.</p></li>
+<li><p>침목: 교량 위의 49(57)개 행(<span class="math notranslate nohighlight">\(x=0.1\sim28.9\)</span>, <span class="math notranslate nohighlight">\(0.15\sim33.75\)</span> m)에서 <code class="docutils literal notranslate"><span class="pre">TrackTop</span></code>의 6개 점을 B3D2H 5개로 잇는다(<code class="docutils literal notranslate"><span class="pre">Sleeper</span></code>). 침목 단면은 Table C.5.12이다.</p></li>
+<li><p>자갈도상 스프링: 교량 위의 각 침목 점에서 <code class="docutils literal notranslate"><span class="pre">TrackBottom</span></code>과 <code class="docutils literal notranslate"><span class="pre">TrackTop</span></code>을 2절점 <code class="docutils literal notranslate"><span class="pre">Spring</span></code>(<code class="docutils literal notranslate"><span class="pre">MCK</span></code> 단면)으로 잇는다. 레일 1개당 값을 침목 길이 2.4 m 중 레일 하나가 맡는 1.2 m로 나누고 각 점의 분담 길이를 곱한다(Table C.5.15). 스프링 하면 절점(<code class="docutils literal notranslate"><span class="pre">TrackBottomInBridge</span></code>)은 바닥판 중앙부 면(<code class="docutils literal notranslate"><span class="pre">SlabMid</span></code>)에 X, Y, Z 방향으로 <code class="docutils literal notranslate"><span class="pre">NodeToSurface</span></code>(<code class="docutils literal notranslate"><span class="pre">Ballast2Slab</span></code>)로 묶는다.</p></li>
+<li><p>토공부 레일 스프링: 교량 밖의 레일 절점은 <code class="docutils literal notranslate"><span class="pre">EarthSpring</span></code>(<code class="docutils literal notranslate"><span class="pre">RailSpringOutOfBridge</span></code>)으로 지반에 잇고, 토공 값(수직 41.8 kN/mm, 수직 감쇠 65.59 kN·s/m)을 준다.</p></li>
+<li><p>레일: <code class="docutils literal notranslate"><span class="pre">TrackTop</span></code>의 레일 절점을 B3D2H로 이어(<code class="docutils literal notranslate"><span class="pre">Rail1</span></code>~<code class="docutils literal notranslate"><span class="pre">Rail4</span></code>) UIC 60 단면을 준다. 레일 축 회전(RX)은 모든 레일 절점에서 고정한다(<code class="docutils literal notranslate"><span class="pre">BCRail</span></code>).</p></li>
+</ul>
+<p class="caption-above"><strong>Table C.5.15</strong> Ballast Springs under One Sleeper of One Track (<code class="docutils literal notranslate"><span class="pre">MCK</span></code> Sections <code class="docutils literal notranslate"><span class="pre">Ballast1</span></code> to <code class="docutils literal notranslate"><span class="pre">Ballast6</span></code>)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>점 <span class="math notranslate nohighlight">\(y\)</span> (m), 궤도 1</p></th>
+<th class="head"><p>분담 길이 (m)</p></th>
+<th class="head"><p>수직 (MN/m)</p></th>
+<th class="head"><p>종방향 (MN/m)</p></th>
+<th class="head"><p>횡방향 (MN/m)</p></th>
+<th class="head"><p>수직 감쇠 (kN·s/m)</p></th>
+<th class="head"><p>종방향 감쇠 (kN·s/m)</p></th>
+<th class="head"><p>횡방향 감쇠 (kN·s/m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2.1</p></td>
+<td><p>0.225</p></td>
+<td><p>17.9625</p></td>
+<td><p>1.6875</p></td>
+<td><p>1.875</p></td>
+<td><p>18.63</p></td>
+<td><p>5.709</p></td>
+<td><p>6.019</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.55 (레일)</p></td>
+<td><p>0.475</p></td>
+<td><p>37.9208</p></td>
+<td><p>3.5625</p></td>
+<td><p>3.9583</p></td>
+<td><p>39.33</p></td>
+<td><p>12.053</p></td>
+<td><p>12.706</p></td>
+</tr>
+<tr class="row-even"><td><p>3.05</p></td>
+<td><p>0.5</p></td>
+<td><p>39.9167</p></td>
+<td><p>3.75</p></td>
+<td><p>4.1667</p></td>
+<td><p>41.4</p></td>
+<td><p>12.688</p></td>
+<td><p>13.375</p></td>
+</tr>
+<tr class="row-odd"><td><p>3.55</p></td>
+<td><p>0.5</p></td>
+<td><p>39.9167</p></td>
+<td><p>3.75</p></td>
+<td><p>4.1667</p></td>
+<td><p>41.4</p></td>
+<td><p>12.688</p></td>
+<td><p>13.375</p></td>
+</tr>
+<tr class="row-even"><td><p>4.05 (레일)</p></td>
+<td><p>0.475</p></td>
+<td><p>37.9208</p></td>
+<td><p>3.5625</p></td>
+<td><p>3.9583</p></td>
+<td><p>39.33</p></td>
+<td><p>12.053</p></td>
+<td><p>12.706</p></td>
+</tr>
+<tr class="row-odd"><td><p>4.5</p></td>
+<td><p>0.225</p></td>
+<td><p>17.9625</p></td>
+<td><p>1.6875</p></td>
+<td><p>1.875</p></td>
+<td><p>18.63</p></td>
+<td><p>5.709</p></td>
+<td><p>6.019</p></td>
+</tr>
+<tr class="row-even"><td><p>합계</p></td>
+<td><p>2.4</p></td>
+<td><p>191.6</p></td>
+<td><p>18.0</p></td>
+<td><p>20.0</p></td>
+<td><p>198.72</p></td>
+<td><p>60.9</p></td>
+<td><p>64.2</p></td>
+</tr>
+</tbody>
+</table>
+<p>합계는 레일 2개의 값(Table C.5.13, C.5.14의 2배)과 같다.</p>
+</section>
+<section id="id22">
+<span id="_18"></span><h3>5.4 콘크리트궤도 모델<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>TCL: 궤도마다 폭 2.8 m(<span class="math notranslate nohighlight">\(y=1.9\sim4.7\)</span>, <span class="math notranslate nohighlight">\(6.2\sim9.0\)</span> m)의 블록을 교축 방향으로 분리하여 둔다. 블록 하나는 교축 방향 16개, 폭 방향 6개, 높이 3개(0.12 m씩, <span class="math notranslate nohighlight">\(z=0.14\sim0.50\)</span> m)의 C3D8로 나눈다. 블록 길이는 30 m 교량이 7.0 + 7.5 + 7.5 + 7.0 m(4개), 35 m 교량이 6.45 + 7.0 + 7.0 + 7.0 + 6.45 m(5개)이다.</p></li>
+<li><p>TCL–바닥판: 블록 하면 절점(<code class="docutils literal notranslate"><span class="pre">TCL1</span></code>)을 바닥판 중앙부 면에 Z 방향으로, 궤도 중심선(<span class="math notranslate nohighlight">\(y=3.3\)</span>, 7.6 m) 위의 블록당 4개 절점(전단키, <code class="docutils literal notranslate"><span class="pre">ShearKey</span></code>)을 X, Y 방향으로 묶는다(<code class="docutils literal notranslate"><span class="pre">TCL2Slab</span></code>).</p></li>
+<li><p>레일과 지지점: 레일 절점을 <span class="math notranslate nohighlight">\(z=0.6\,\mathrm{m}\)</span>에 0.65 m 간격으로 <span class="math notranslate nohighlight">\(x=-32.3\sim61.3\)</span>(<span class="math notranslate nohighlight">\(-36.35\sim70.25\)</span>) m에 둔다. 교량 위의 45(53)개 레일 절점마다 0.1 m 아래에 지지점(<code class="docutils literal notranslate"><span class="pre">Sleeper</span></code>, TCL 상면 <span class="math notranslate nohighlight">\(z=0.5\,\mathrm{m}\)</span>)을 만들어 TCL 상면(<code class="docutils literal notranslate"><span class="pre">TCLTop</span></code>)에 X, Y, Z 방향으로 묶고(<code class="docutils literal notranslate"><span class="pre">Rail2TCL</span></code>), 레일과 지지점을 2절점 <code class="docutils literal notranslate"><span class="pre">Spring</span></code>(<code class="docutils literal notranslate"><span class="pre">RailSpringInBridge</span></code>)으로 잇는다. 교량 밖의 레일 절점은 <code class="docutils literal notranslate"><span class="pre">EarthSpring</span></code>(<code class="docutils literal notranslate"><span class="pre">RailSpringOutOfBridge</span></code>)으로 받친다. 교량 안팎 모두 콘크리트궤도 값(수직 61.1 kN/mm 등)을 준다.</p></li>
+</ul>
+</section>
+<section id="id23">
+<span id="_19"></span><h3>5.5 출력 위치와 센서<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
+<p>응답은 경간 중앙 단면의 바닥판 절점에서 출력한다(Figure C.5.15). E1, E2는 바닥판 양 끝(<span class="math notranslate nohighlight">\(y=0\)</span>, 10.9 m), L은 열차가 지나는 궤도 1 아래의 점(<span class="math notranslate nohighlight">\(y=2.42\,\mathrm{m}\)</span>)이다. 30 m 교량의 단면은 중앙 가로보(<span class="math notranslate nohighlight">\(x=14.5\)</span> m)에서 0.5 m 떨어진 <span class="math notranslate nohighlight">\(x=15.0\,\mathrm{m}\)</span>(절점 31, 531, 2431, 절점집합 <code class="docutils literal notranslate"><span class="pre">MIDDLE</span></code>)이고, 35 m 교량은 중앙 <span class="math notranslate nohighlight">\(x=16.95\,\mathrm{m}\)</span>(절점 35, 535, 2435)이다. 면틀림은 <code class="docutils literal notranslate"><span class="pre">*Sensor,</span> <span class="pre">Type=TrackTwist</span></code>로 재하 궤도의 두 레일(<code class="docutils literal notranslate"><span class="pre">Rail1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rail2</span></code>)에서 3 m 길이의 사각 블록을 0.5 m씩 옮기며 계산한다.</p>
+<figure class="align-center" id="id54">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.15.png"><img alt="../_images/C.5.15.png" class="study-figure labelled-figure" src="media/C.5.15.png" style="width: 48.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.15</strong> Middle Section and the Response Points E1, L and E2</span><a class="headerlink" href="#id54" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id55">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.16.png"><img alt="../_images/C.5.16.png" class="study-figure labelled-figure" src="media/C.5.16.png" style="width: 32em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.16</strong> Models of the 30 m Bridge in hfStudio with (a) Ballast Track and (b) Concrete Track, Colored by Section</span><a class="headerlink" href="#id55" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id24">
+<span id="_20"></span><h2>6 하중<a class="headerlink" href="#id24" title="Link to this heading"></a></h2>
+<p>KTX 20량 편성(동력차 2량, 동력객차 2량, 객차 16량)의 46축을 축중 <span class="math notranslate nohighlight">\(17\,\mathrm{t}=166.77\,\mathrm{kN}\)</span>의 이동집중하중으로 나타낸다(Figure C.5.17, <code class="docutils literal notranslate"><span class="pre">KTX.inp</span></code>). 첫 축에서 각 축까지의 거리는 다음과 같으며, 마지막 축까지 380.18 m이다.</p>
+<p class="caption-above"><strong>Table C.5.16</strong> Axle Positions of the KTX behind the First Axle (m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>구간</p></th>
+<th class="head"><p>축 위치</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>앞 동력차</p></td>
+<td><p>0, 3.00, 14.00, 17.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>동력객차 앞 대차</p></td>
+<td><p>20.29, 23.29</p></td>
+</tr>
+<tr class="row-even"><td><p>관절대차 18개 (18.7 m 간격, 대차 축간 3.0 m)</p></td>
+<td><p>38.99, 41.99, 57.69, 60.69, …, 356.89, 359.89</p></td>
+</tr>
+<tr class="row-odd"><td><p>동력객차 뒤 대차</p></td>
+<td><p>363.18, 366.18</p></td>
+</tr>
+<tr class="row-even"><td><p>뒤 동력차</p></td>
+<td><p>377.18, 380.18</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id56">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.17.png"><img alt="../_images/C.5.17.png" class="study-figure labelled-figure" src="media/C.5.17.png" style="width: 72em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.17</strong> Axle Arrangement of the 20-Car KTX</span><a class="headerlink" href="#id56" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>이동하중은 <code class="docutils literal notranslate"><span class="pre">*Load,</span> <span class="pre">Type=LineMoving</span></code>의 Direct form으로 정의한다. 첫 dataline에 속도와 두 레일 요소집합을 주면 축중이 두 레일에 반씩 나뉜다. 하중의 기준점은 레일 요소집합의 시작점(<span class="math notranslate nohighlight">\(x=-30.5\)</span> m 등)이며, 각 축은 기준점에서 <span class="math notranslate nohighlight">\(s\)</span>만큼 떨어진 위치에 놓인다. 동적해석은 궤도 수와 관계없이 궤도 1에만 단선 재하한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Load, Type=LineMoving, Name=Moving
+ &lt;S&gt;, Rail1, Rail2
+  0.00, 0., 0., 0, 0, -166770
+ -3.00, 0., 0., 0, 0, -166770
+-14.00, 0., 0., 0, 0, -166770
+ ...
+</pre></div>
+</div>
+</section>
+<section id="id25">
+<span id="_21"></span><h2>7 해석 방법<a class="headerlink" href="#id25" title="Link to this heading"></a></h2>
+<section id="id26">
+<span id="_22"></span><h3>7.1 해석 단계<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
+<p>교량마다 고유진동수 해석, 0 km/h의 준정적 이동하중 해석, 속도별 동적해석을 수행한다. 각 단계에서 다음 요소집합과 구속조건을 활성화한다(입력에 정의된 <code class="docutils literal notranslate"><span class="pre">BCAtGirder</span></code>는 쓰지 않는다).</p>
+<p class="caption-above"><strong>Table C.5.17</strong> Activated Element Sets and Constraints</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>궤도</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">*Activate,</span> <span class="pre">Type=Element</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">*Activate,</span> <span class="pre">Type=Constraint</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>자갈궤도</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Slab,</span> <span class="pre">Girder,</span> <span class="pre">CB,</span> <span class="pre">Sleeper,</span> <span class="pre">Rail,</span> <span class="pre">RailSpringOutOfBridge,</span> <span class="pre">Ballast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BC,</span> <span class="pre">BCRail,</span> <span class="pre">Girder2Slab,</span> <span class="pre">Girder2BC,</span> <span class="pre">Ballast2Slab</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>콘크리트궤도</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Slab,</span> <span class="pre">Girder,</span> <span class="pre">CB,</span> <span class="pre">TCL,</span> <span class="pre">Rail,</span> <span class="pre">RailSpring</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BC,</span> <span class="pre">BCRail,</span> <span class="pre">Girder2Slab,</span> <span class="pre">Girder2BC,</span> <span class="pre">TCL2Slab,</span> <span class="pre">Rail2TCL</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>고유진동수: <code class="docutils literal notranslate"><span class="pre">*Step,</span> <span class="pre">Type=Frequency</span></code>로 20개 모드를 구한다. 레일이 토공부까지 이어진 전체 모델의 값이다.</p></li>
+<li><p>0 km/h: <code class="docutils literal notranslate"><span class="pre">*Step,</span> <span class="pre">Type=Static,</span> <span class="pre">Quasi</span></code>(<code class="docutils literal notranslate"><span class="pre">TUnit=s</span></code>)에서 하중을 20 m/s로 500 m 이동시킨다(<code class="docutils literal notranslate"><span class="pre">Uniform,</span> <span class="pre">0.01,</span> <span class="pre">2500</span></code>). 준정적 해석은 관성을 무시하므로 속도와 관계없이 정적 응답이 된다.</p></li>
+<li><p>동적해석: <code class="docutils literal notranslate"><span class="pre">*Step,</span> <span class="pre">Type=Dynamic</span></code>에서 HHT 시간적분(<code class="docutils literal notranslate"><span class="pre">*TimeIntegration,</span> <span class="pre">Type=HHT</span></code>, <span class="math notranslate nohighlight">\(\alpha=-0.05\)</span>)으로 전체 동적계의 행렬을 직접 적분한다. 모드중첩법이 아닌 직접적분을 쓰는 것은 고차모드에 의한 교량의 국부적인 영향까지 반영하기 위해서이다.</p></li>
+</ul>
+</section>
+<section id="id27">
+<span id="_23"></span><h3>7.2 요소 크기, 해석 시간, 시간 증분<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
+<p>보 부재의 거동을 모사할 수 있도록 요소 크기는 약 <span class="math notranslate nohighlight">\(l_e=0.5\,\mathrm{m}\)</span>이다. 총 해석 시간은 열차가 교량을 완전히 빠져나간 뒤 자유진동을 어느 정도 겪도록 정한다.</p>
+<div class="math notranslate nohighlight">
+\[
+T=\frac{L_{total}}{v}=\frac{L_{train}+L_{bridge}+\alpha}{v}
+\]</div>
+<p><span class="math notranslate nohighlight">\(L_{train}\)</span>은 열차 길이, <span class="math notranslate nohighlight">\(L_{bridge}\)</span>는 교량 길이, <span class="math notranslate nohighlight">\(\alpha\)</span>는 자유진동 여유이다. 이 사례는 하중 기준점에서 <span class="math notranslate nohighlight">\(L_{total}=500\,\mathrm{m}\)</span>로 두며, 마지막 축이 교량을 벗어난 뒤 30 m 교량에서 약 60 m, 35 m 교량에서 약 50 m를 더 이동한다.</p>
+<p>시간 증분은 철도설계기준(2011)과 EUROCODE를 함께 만족하도록 정한다. 철도설계기준(2011)은 이동하중이 한 요소를 3회 이상 타격하고 최소 5개 모드 이상을 표현하도록 하며, EUROCODE는 30 Hz, <span class="math notranslate nohighlight">\(1.5f_1\)</span>, <span class="math notranslate nohighlight">\(f_3\)</span> 중 큰 진동수까지의 대역을 요구한다.</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t=\min\left(\frac{l_e}{3v},\ \frac{1}{2f_{max}}\right),\qquad f_{max}=\max(30,\ 1.5f_1,\ f_3)
+\]</div>
+<p>첫 항은 수치적 안정을 위해 한 요소를 3회 이상 타격하게 하는 조건이고, 둘째 항은 <span class="math notranslate nohighlight">\(f_{max}\)</span>가 컷오프 진동수가 되게 하는 조건이다. 이 교량들은 <span class="math notranslate nohighlight">\(f_{max}=30\,\mathrm{Hz}\)</span>이므로 <span class="math notranslate nohighlight">\(1/(2f_{max})=1/60\,\mathrm{s}\)</span>이다. 속도 <span class="math notranslate nohighlight">\(V\)</span> [km/h]에 대해 <span class="math notranslate nohighlight">\(l_e/3v=0.6/V\)</span>이므로 <span class="math notranslate nohighlight">\(V\ge36\,\mathrm{km/h}\)</span>에서 <span class="math notranslate nohighlight">\(\Delta t=0.6/V\)</span>, 증분 수 <span class="math notranslate nohighlight">\(N=T/\Delta t=3000\)</span>이고, 10, 20, 30 km/h는 <span class="math notranslate nohighlight">\(\Delta t=1/60\,\mathrm{s}\)</span>, <span class="math notranslate nohighlight">\(N=10800\)</span>, 5400, 3600이다. 가속도 이력에는 따로 저역통과 필터를 적용하지 않으며, 시간 증분이 30 Hz 이상의 대역을 표현하도록 정해질 뿐이다.</p>
+</section>
+<section id="id28">
+<span id="_24"></span><h3>7.3 해석 속도<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<p>철도설계기준(2011)은 공진속도를 포함하여 설계속도의 1.1배까지 10 km/h 간격으로 해석하도록 한다. 이 사례는 0 km/h(준정적)와 10~420 km/h를 10 km/h 간격으로 해석하고, 1차 휨모드와 1차 비틂모드의 부공진·주공진 속도를 더해 교량당 47개 속도를 해석한다.</p>
+<p class="caption-above"><strong>Table C.5.18</strong> Resonance Speeds and Time Increments (<span class="math notranslate nohighlight">\(N=3000\)</span>)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>교량</p></th>
+<th class="head"><p>구분</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(V\)</span> (km/h)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(v\)</span> (m/s)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\Delta t\)</span> (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>휨 부공진 / 비틂 부공진 / 휨 공진 / 비틂 공진</p></td>
+<td><p>150.3 / 202.4 / 300.6 / 404.8</p></td>
+<td><p>41.751 / 56.219 / 83.502 / 112.438</p></td>
+<td><p>0.003992 / 0.002965 / 0.001996 / 0.001482</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>휨 부공진 / 비틂 부공진 / 휨 공진 / 비틂 공진</p></td>
+<td><p>159.1 / 194.3 / 318.2 / 388.6</p></td>
+<td><p>44.192 / 53.973 / 88.384 / 107.946</p></td>
+<td><p>0.003771 / 0.003088 / 0.001886 / 0.001544</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>휨 부공진 / 비틂 부공진 / 휨 공진 / 비틂 공진</p></td>
+<td><p>130.2 / 170.3 / 260.5 / 340.7</p></td>
+<td><p>36.180 / 47.318 / 72.360 / 94.636</p></td>
+<td><p>0.004607 / 0.003522 / 0.002303 / 0.001761</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>휨 부공진 / 비틂 부공진 / 휨 공진 / 비틂 공진</p></td>
+<td><p>137.6 / 161.2 / 275.3 / 322.4</p></td>
+<td><p>38.235 / 44.771 / 76.471 / 89.542</p></td>
+<td><p>0.004359 / 0.003723 / 0.002179 / 0.001861</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id29">
+<span id="_25"></span><h3>7.4 감쇠<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
+<p>철도설계기준(2011)에 따라 지간 20 m 이상의 PSC 구조 하한값인 감쇠비 1 %를 Rayleigh 감쇠로 준다(Table C.5.3). 감쇠행렬 <span class="math notranslate nohighlight">\(C=\alpha M+\beta K\)</span>의 계수는 1차 휨모드 진동수 <span class="math notranslate nohighlight">\(f_1\)</span>과 응답에 주요한 영향을 미치는 1차 비틂모드 진동수 <span class="math notranslate nohighlight">\(f_2\)</span>에서 감쇠비가 <span class="math notranslate nohighlight">\(\xi\)</span>가 되도록 정한다.</p>
+<div class="math notranslate nohighlight">
+\[
+\alpha=\frac{2\xi\,\omega_1\omega_2}{\omega_1+\omega_2},\qquad \beta=\frac{2\xi}{\omega_1+\omega_2},\qquad \omega_i=2\pi f_i
+\]</div>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">*RayleighDamping</span></code>의 <code class="docutils literal notranslate"><span class="pre">Equivalent,</span> <span class="pre">f1,</span> <span class="pre">f2,</span> <span class="pre">0.01,</span> <span class="pre">0.01</span></code>이며, 교량별 <span class="math notranslate nohighlight">\(f_1\)</span>, <span class="math notranslate nohighlight">\(f_2\)</span>는 Table C.5.19의 1, 2차 진동수이다. 궤도 스프링의 감쇠(Table C.5.14)는 Rayleigh 감쇠에 더해진다.</p>
+</section>
+<section id="id30">
+<span id="_26"></span><h3>7.5 입력<a class="headerlink" href="#id30" title="Link to this heading"></a></h3>
+<p>동적해석 드라이버 <code class="docutils literal notranslate"><span class="pre">ballast.inp</span></code>는 다음과 같다. <code class="docutils literal notranslate"><span class="pre">concrete.inp</span></code>는 활성화 목록만 다르다(Table C.5.17). 교량은 <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> 이름 <code class="docutils literal notranslate"><span class="pre">IPC30</span></code>, <code class="docutils literal notranslate"><span class="pre">IPC35</span></code>로 고르고, 속도별 값은 <code class="docutils literal notranslate"><span class="pre">-p</span></code>로 덮어쓴다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Parameter, Name=IPC30, "&lt;R&gt;=IPC30L2B, &lt;F1&gt;=4.46535, &lt;F2&gt;=6.01275, &lt;V&gt;=300.6, &lt;S&gt;=83.502045, &lt;DT&gt;=0.001995959, &lt;N&gt;=3000", Default
+*Parameter, Name=IPC35, "&lt;R&gt;=IPC35L2B, &lt;F1&gt;=3.8695, &lt;F2&gt;=5.06075, &lt;V&gt;=260.5, &lt;S&gt;=72.35965, &lt;DT&gt;=0.002303309, &lt;N&gt;=3000"
+
+*Include, File=&lt;R&gt;.inp
+*Include, File=KTX.inp
+
+*Step, Type=Dynamic, Name=DYN
+ Uniform, &lt;DT&gt;, &lt;N&gt;
+*TimeIntegration, Type=HHT
+*Activate, Type=Element
+ Slab, Girder, CB, Sleeper, Rail, RailSpringOutOfBridge, Ballast
+*Activate, Type=Constraint
+ BC, BCRail, Girder2Slab, Girder2BC, Ballast2Slab
+*Activate, Type=Load
+ Moving
+*RayleighDamping
+ Equivalent, &lt;F1&gt;, &lt;F2&gt;, 0.01, 0.01
+
+*History, Name=&lt;R&gt;/Track-&lt;V&gt;
+ DYN
+ Track
+*History, Name=&lt;R&gt;/MidD-&lt;V&gt;
+ DYN
+ D.Z@MIDDLE
+*History, Name=&lt;R&gt;/MidA-&lt;V&gt;
+ DYN
+ A.Z@MIDDLE
+</pre></div>
+</div>
+<p>필드 출력(<code class="docutils literal notranslate"><span class="pre">*Output</span></code>)은 두지 않고 이력만 출력한다. 3000 증분의 필드 출력을 모두 저장하면 해석 하나의 HDB가 수 GB가 된다.</p>
+</section>
+</section>
+<section id="id31">
+<span id="_27"></span><h2>8 결과<a class="headerlink" href="#id31" title="Link to this heading"></a></h2>
+<section id="id32">
+<span id="_28"></span><h3>8.1 고유진동수<a class="headerlink" href="#id32" title="Link to this heading"></a></h3>
+<p>네 교량의 고유진동수는 재검토본과 표기 자리까지 같다. 1차 모드는 휨, 2차 모드는 비틂이다. 콘크리트궤도는 TCL 층의 강성과 궤도 스프링의 종방향 강성이 더해져 자갈궤도보다 휨 진동수가 다소 높고, 휨과 비틂 모드의 순서는 같다. 30 m 교량의 1차 휨 진동수 4.47, 4.73 Hz와 35 m 교량의 3.87, 4.09 Hz는 모두 Figure C.5.1의 하한(<span class="math notranslate nohighlight">\(23.58L^{-0.592}\)</span>, 29.0 m에서 3.21 Hz, 33.9 m에서 2.93 Hz)보다 높다.</p>
+<p class="caption-above"><strong>Table C.5.19</strong> Natural Frequencies (Hz); KTX Resonance Speeds <span class="math notranslate nohighlight">\(f\,d\)</span> (km/h) in Parentheses</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모드</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></th>
+<th class="head"><p>형상</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>4.46535 (300.6)</p></td>
+<td><p>4.72644 (318.2)</p></td>
+<td><p>3.8695 (260.5)</p></td>
+<td><p>4.08934 (275.3)</p></td>
+<td><p>1차 휨</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>6.01275 (404.8)</p></td>
+<td><p>5.77252 (388.6)</p></td>
+<td><p>5.06075 (340.7)</p></td>
+<td><p>4.78836 (322.4)</p></td>
+<td><p>1차 비틂</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>11.0354</p></td>
+<td><p>10.6916</p></td>
+<td><p>9.8724</p></td>
+<td><p>9.52912</p></td>
+<td><p>2차 비틂</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>14.9284</p></td>
+<td><p>15.422</p></td>
+<td><p>12.9587</p></td>
+<td><p>13.3992</p></td>
+<td><p>2차 휨</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>17.2614</p></td>
+<td><p>17.4459</p></td>
+<td><p>14.5723</p></td>
+<td><p>14.6756</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>21.1168</p></td>
+<td><p>20.7857</p></td>
+<td><p>20.0473</p></td>
+<td><p>19.7632</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>22.9944</p></td>
+<td><p>23.4576</p></td>
+<td><p>20.1337</p></td>
+<td><p>20.448</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>26.8593</p></td>
+<td><p>27.0097</p></td>
+<td><p>25.4372</p></td>
+<td><p>25.5536</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id57">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.18.png"><img alt="../_images/C.5.18.png" class="study-figure labelled-figure" src="media/C.5.18.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.18</strong> Mode Shapes of the 30 m Bridge with Ballast Track (Re-Analysis)</span><a class="headerlink" href="#id57" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id58">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.19.png"><img alt="../_images/C.5.19.png" class="study-figure labelled-figure" src="media/C.5.19.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.19</strong> Mode Shapes of the 30 m Bridge with Concrete Track (Re-Analysis)</span><a class="headerlink" href="#id58" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id59">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.20.png"><img alt="../_images/C.5.20.png" class="study-figure labelled-figure" src="media/C.5.20.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.20</strong> Mode Shapes of the 35 m Bridge with Ballast Track (Re-Analysis)</span><a class="headerlink" href="#id59" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id60">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.21.png"><img alt="../_images/C.5.21.png" class="study-figure labelled-figure" src="media/C.5.21.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.21</strong> Mode Shapes of the 35 m Bridge with Concrete Track (Re-Analysis)</span><a class="headerlink" href="#id60" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id33">
+<span id="_29"></span><h3>8.2 속도별 최대 응답<a class="headerlink" href="#id33" title="Link to this heading"></a></h3>
+<p>0 km/h의 처짐과 면틀림은 네 교량 모두 재검토본과 같다. 동적해석에서 자갈궤도 두 교량과 30 m 콘크리트궤도는 모든 속도의 처짐과 면틀림이 재검토본과 0.11 % 이내로 같다. 가속도는 바닥판 끝점 E1, E2에서 1 % 이내, 하중점 L에서 최대 6 %까지 다르지만, 차이가 큰 속도는 가속도 자체가 작은 속도이며 교량별 최대값은 0.2 % 이내로 같다. 35 m 콘크리트궤도의 차이(가속도 최대 4 %, 처짐 최대 1.2 %)는 감쇠 진동수의 차이 때문이다(「<a class="reference external" href="#differences">재검토본과 달라진 점</a>」). 모든 속도의 값은 <a class="reference external" href="#appendix">부록 표</a>에 있다.</p>
+<figure class="align-center" id="id61">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.22.png"><img alt="../_images/C.5.22.png" class="study-figure labelled-figure" src="media/C.5.22.png" style="width: 43em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.22</strong> Maximum Responses of the Middle Section against Speed: (a) 30 m Span and (b) 35 m Span; Circles Are the Re-Analysis</span><a class="headerlink" href="#id61" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id34">
+<span id="_30"></span><h3>8.3 기준 검토<a class="headerlink" href="#id34" title="Link to this heading"></a></h3>
+<p class="caption-above"><strong>Table C.5.20</strong> Maximum Responses up to 420 km/h and the Criteria (Speed of the Maximum in Parentheses, km/h)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>교량</p></th>
+<th class="head"><p>가속도 (m/s²)</p></th>
+<th class="head"><p>재검토본</p></th>
+<th class="head"><p>기준</p></th>
+<th class="head"><p>처짐 (mm)</p></th>
+<th class="head"><p>재검토본</p></th>
+<th class="head"><p>기준</p></th>
+<th class="head"><p>면틀림 (mm/3m)</p></th>
+<th class="head"><p>재검토본</p></th>
+<th class="head"><p>기준</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>1.478 (410)</p></td>
+<td><p>1.480</p></td>
+<td><p>3.434</p></td>
+<td><p>4.001 (390)</p></td>
+<td><p>4.001</p></td>
+<td><p>18.13</p></td>
+<td><p>0.129 (404.8)</p></td>
+<td><p>0.129</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>1.897 (388.6)</p></td>
+<td><p>1.898</p></td>
+<td><p>4.905</p></td>
+<td><p>4.097 (388.6)</p></td>
+<td><p>4.098</p></td>
+<td><p>18.13</p></td>
+<td><p>0.182 (388.6)</p></td>
+<td><p>0.182</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>2.752 (260.5)</p></td>
+<td><p>2.752</p></td>
+<td><p>3.434</p></td>
+<td><p>7.428 (260.5)</p></td>
+<td><p>7.428</p></td>
+<td><p>19.37</p></td>
+<td><p>0.158 (340)</p></td>
+<td><p>0.158</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>2.786 (275.3)</p></td>
+<td><p>2.739</p></td>
+<td><p>4.905</p></td>
+<td><p>6.754 (275.3)</p></td>
+<td><p>6.692</p></td>
+<td><p>19.37</p></td>
+<td><p>0.238 (322.4)</p></td>
+<td><p>0.238</p></td>
+<td><p>1.2</p></td>
+</tr>
+</tbody>
+</table>
+<p>네 교량 모두 420 km/h까지 세 기준을 만족하므로 재검토본의 판단과 같다. 기준에 가장 가까운 항목은 35 m 자갈궤도의 가속도로 기준의 80 %이다. 처짐은 기준의 40 % 이하, 면틀림은 20 % 이하이다.</p>
+</section>
+<section id="id35">
+<span id="_31"></span><h3>8.4 공진 속도의 응답<a class="headerlink" href="#id35" title="Link to this heading"></a></h3>
+<p>응답의 양상은 공진소멸 지간장으로 설명된다. 30 m 교량은 1차 휨모드의 주공진 속도(300.6, 318.2 km/h)에서도 처짐이 정적 처짐의 1.17배에 그치고, 오히려 부공진 속도(150.3, 159.1 km/h)에서 처짐이 더 크다. 최대 가속도는 1차 비틂모드의 주공진 속도 부근(388.6~410 km/h)에서 나타난다. 35 m 교량은 1차 휨모드의 주공진 속도(260.5, 275.3 km/h)에서 응답이 가장 크며, 처짐이 정적 처짐의 2.2~2.3배, 같은 궤도의 30 m 교량 최대 처짐의 1.6~1.9배이다. 면틀림은 두 지간 모두 1차 비틂모드의 주공진 속도 부근에서 가장 크다.</p>
+<p class="caption-above"><strong>Table C.5.21</strong> Maximum Responses at the Resonance Speeds (Largest of E1, L and E2)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>교량</p></th>
+<th class="head"><p>구분</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(V\)</span> (km/h)</p></th>
+<th class="head"><p>가속도 (m/s²)</p></th>
+<th class="head"><p>처짐 (mm)</p></th>
+<th class="head"><p>면틀림 (mm/3m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>정적</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>2.742</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>휨 부공진</p></td>
+<td><p>150.3</p></td>
+<td><p>0.864</p></td>
+<td><p>3.725</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>비틂 부공진</p></td>
+<td><p>202.4</p></td>
+<td><p>0.816</p></td>
+<td><p>3.336</p></td>
+<td><p>0.100</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>휨 공진</p></td>
+<td><p>300.6</p></td>
+<td><p>1.049</p></td>
+<td><p>3.197</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>비틂 공진</p></td>
+<td><p>404.8</p></td>
+<td><p>1.369</p></td>
+<td><p>3.660</p></td>
+<td><p>0.129</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>정적</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>2.582</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>휨 부공진</p></td>
+<td><p>159.1</p></td>
+<td><p>0.889</p></td>
+<td><p>3.510</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>비틂 부공진</p></td>
+<td><p>194.3</p></td>
+<td><p>0.824</p></td>
+<td><p>3.200</p></td>
+<td><p>0.144</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>휨 공진</p></td>
+<td><p>318.2</p></td>
+<td><p>1.035</p></td>
+<td><p>3.031</p></td>
+<td><p>0.122</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>비틂 공진</p></td>
+<td><p>388.6</p></td>
+<td><p>1.897</p></td>
+<td><p>4.097</p></td>
+<td><p>0.182</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>정적</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>3.241</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>휨 부공진</p></td>
+<td><p>130.2</p></td>
+<td><p>0.296</p></td>
+<td><p>3.641</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>비틂 부공진</p></td>
+<td><p>170.3</p></td>
+<td><p>0.305</p></td>
+<td><p>3.345</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>휨 공진</p></td>
+<td><p>260.5</p></td>
+<td><p>2.752</p></td>
+<td><p>7.428</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>비틂 공진</p></td>
+<td><p>340.7</p></td>
+<td><p>1.697</p></td>
+<td><p>4.300</p></td>
+<td><p>0.158</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>정적</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>3.083</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>휨 부공진</p></td>
+<td><p>137.6</p></td>
+<td><p>0.276</p></td>
+<td><p>3.442</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>비틂 부공진</p></td>
+<td><p>161.2</p></td>
+<td><p>0.288</p></td>
+<td><p>3.334</p></td>
+<td><p>0.118</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>휨 공진</p></td>
+<td><p>275.3</p></td>
+<td><p>2.786</p></td>
+<td><p>6.754</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>비틂 공진</p></td>
+<td><p>322.4</p></td>
+<td><p>1.977</p></td>
+<td><p>4.199</p></td>
+<td><p>0.238</p></td>
+</tr>
+</tbody>
+</table>
+<p>Figure C.5.23은 경간 중앙 단면의 바닥판 25개 절점에서 휨 부공진, 휨 공진, 비틂 공진 속도의 최대 처짐과 가속도를 폭 방향으로 나타낸 것이다. 처짐은 재하 궤도 쪽(E1)이 크고 반대쪽(E2)으로 갈수록 작다. 휨 공진 속도에서 35 m 교량의 가속도는 폭 전체에서 거의 같아 휨모드가 지배하고, 비틂 공진 속도에서는 양 끝이 크고 가운데가 작아 비틂모드가 지배한다.</p>
+<figure class="align-center" id="id62">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.23.png"><img alt="../_images/C.5.23.png" class="study-figure labelled-figure" src="media/C.5.23.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.23</strong> Maximum Deflection and Acceleration across the Middle Section at the Secondary Bending, Primary Bending and Primary Torsion Resonance Speeds; Gray Lines Mark E1, L and E2</span><a class="headerlink" href="#id62" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>휨 주공진 속도에서 하중점 L의 이력(Figure C.5.24)을 보면 30 m 교량은 열차가 지나는 동안 진동 진폭이 거의 일정하고, 35 m 교량은 객차가 지날 때마다 진폭이 커진다.</p>
+<figure class="align-center" id="id63">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.5.24.png"><img alt="../_images/C.5.24.png" class="study-figure labelled-figure" src="media/C.5.24.png" style="width: 46.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.24</strong> Deflection and Acceleration of the Load Point L at the Primary Resonance Speed of the First Bending Mode</span><a class="headerlink" href="#id63" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id36">
+<span id="differences"></span><h2>9 재검토본과 달라진 점<a class="headerlink" href="#id36" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>재검토본의 콘크리트궤도 해석은 Rayleigh 감쇠의 두 진동수를 두 지간 모두 4.79257 Hz와 5.94324 Hz로 두었다. 이 사례는 교량별 1차 휨·비틂모드 진동수를 쓴다. 35 m 콘크리트궤도의 휨 공진 속도 275.3 km/h를 재검토본의 진동수로 다시 계산하면 가속도 2.7392 m/s², 처짐 6.692 mm로 재검토본과 같다. 1차 휨모드 진동수(4.089 Hz)가 감쇠비를 1 %로 맞춘 진동수보다 낮아 재검토본은 이 모드에 1 %보다 큰 감쇠를 준 것이다.</p></li>
+<li><p>재검토본은 콘크리트궤도의 상판 가속도도 자갈궤도 기준 <span class="math notranslate nohighlight">\(0.35g\)</span>와 비교했다. 철도설계기준(2011)의 콘크리트궤도 기준은 <span class="math notranslate nohighlight">\(0.5g\)</span>이다. 어느 기준으로도 판단은 같다.</p></li>
+<li><p>재검토본의 시간 증분 식은 <span class="math notranslate nohighlight">\(f_{max}=\max(30,1.5f_1,f_5)\)</span>로 적혀 있으나 EUROCODE의 대역은 <span class="math notranslate nohighlight">\(f_3\)</span>까지이다. 이 교량들은 어느 쪽이든 <span class="math notranslate nohighlight">\(f_{max}=30\,\mathrm{Hz}\)</span>이므로 시간 증분은 같다.</p></li>
+<li><p>재검토본의 입력은 <code class="docutils literal notranslate"><span class="pre">Uniform</span></code>의 두 번째 값에 해석 시간(s)을 주었으나 현재 hfAnalyzer는 증분 수를 받으므로 <code class="docutils literal notranslate"><span class="pre">&lt;N&gt;</span></code>으로 바꾸었다.</p></li>
+</ul>
+</section>
+<section id="id37">
+<span id="_32"></span><h2>10 입력 파일과 실행<a class="headerlink" href="#id37" title="Link to this heading"></a></h2>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">Examples/C.5</span> <span class="pre">High-Speed</span> <span class="pre">Railway</span> <span class="pre">Concrete</span> <span class="pre">Girder</span> <span class="pre">Bridge</span></code>에 있다.</p>
+<p class="caption-above"><strong>Table C.5.22</strong> Input Files</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>파일</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">IPC35L2B.inp</span></code></p></td>
+<td><p>30 m, 35 m 교량과 자갈궤도 모델</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">IPC35L2C.inp</span></code></p></td>
+<td><p>30 m, 35 m 교량과 콘크리트궤도 모델</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPCSection.inp</span></code></p></td>
+<td><p>거더 단면 메시(<code class="docutils literal notranslate"><span class="pre">IPC.sec</span></code>에서 생성)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KTX.inp</span></code></p></td>
+<td><p>KTX 46축 이동하중</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ballast-static.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">concrete-static.inp</span></code></p></td>
+<td><p>고유진동수와 0 km/h 준정적 해석</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ballast.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">concrete.inp</span></code></p></td>
+<td><p>동적해석</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code></p></td>
+<td><p>네 교량의 188개 해석</p></td>
+</tr>
+</tbody>
+</table>
+<p>입력을 작업 폴더로 복사하고 교량 이름의 하위 폴더를 만든 뒤 실행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer ballast-static.inp -p <span class="s2">"IPC30"</span> -o <span class="s2">"IPC30L2B/IPC30L2B-static"</span> -n 4 -s
+hfAnalyzer ballast.inp -p <span class="s2">"IPC30:&lt;V&gt;=300.6, &lt;S&gt;=83.502045, &lt;DT&gt;=0.001995959, &lt;N&gt;=3000"</span> -o <span class="s2">"IPC30L2B/IPC30L2B-300.6"</span> -n 4 -s
+</pre></div>
+</div>
+<p>결과는 하위 폴더에 <code class="docutils literal notranslate"><span class="pre">FRQ.prn</span></code>(고유진동수), <code class="docutils literal notranslate"><span class="pre">MidD-&lt;V&gt;.csv</span></code>(경간 중앙 단면 25개 절점의 연직처짐), <code class="docutils literal notranslate"><span class="pre">MidA-&lt;V&gt;.csv</span></code>(연직가속도), <code class="docutils literal notranslate"><span class="pre">Track-&lt;V&gt;.csv</span></code>(면틀림)로 출력된다. <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>은 네 교량의 188개 해석을 차례로 실행하며, <code class="docutils literal notranslate"><span class="pre">run-all.bat</span> <span class="pre">IPC35L2B</span></code>처럼 교량 이름을 주면 그 교량만 실행한다. 네 교량을 동시에 <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">4</span></code>로 실행했을 때 3000 증분인 속도 하나는 자갈궤도에서 약 2분, 콘크리트궤도에서 2~3분 걸렸고, 전체는 약 2시간 40분 걸렸다. <code class="docutils literal notranslate"><span class="pre">Result/ipc-bridge-results.xlsx</span></code>에는 고유진동수, 속도별 최대 응답, 재검토본의 값, 공진 속도의 폭 방향 분포와 이력이 있다.</p>
+</section>
+<section id="id38">
+<span id="appendix"></span><h2>11 부록: 속도별 최대 응답<a class="headerlink" href="#id38" title="Link to this heading"></a></h2>
+<p>경간 중앙 단면 E1, L, E2의 최대 연직가속도(m/s²)와 연직처짐(mm), 재하 궤도의 최대 면틀림(mm/3m)이다.</p>
+<details><summary><code>IPC30L2B</code> (30 m 자갈궤도)</summary>
+<p class="caption-above"><strong>Table C.5.23</strong> IPC30L2B 자갈도상교의 속도별 최대응답</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>속도 (km/h)</p></th>
+<th class="head"><p>가속도 E1</p></th>
+<th class="head"><p>가속도 L</p></th>
+<th class="head"><p>가속도 E2</p></th>
+<th class="head"><p>처짐 E1</p></th>
+<th class="head"><p>처짐 L</p></th>
+<th class="head"><p>처짐 E2</p></th>
+<th class="head"><p>면틀림</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>2.742</p></td>
+<td><p>2.361</p></td>
+<td><p>0.893</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0.000</p></td>
+<td><p>2.742</p></td>
+<td><p>2.362</p></td>
+<td><p>0.894</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.003</p></td>
+<td><p>0.003</p></td>
+<td><p>0.001</p></td>
+<td><p>2.744</p></td>
+<td><p>2.363</p></td>
+<td><p>0.894</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.006</p></td>
+<td><p>0.006</p></td>
+<td><p>0.004</p></td>
+<td><p>2.745</p></td>
+<td><p>2.364</p></td>
+<td><p>0.895</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.016</p></td>
+<td><p>0.017</p></td>
+<td><p>0.012</p></td>
+<td><p>2.749</p></td>
+<td><p>2.364</p></td>
+<td><p>0.903</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.077</p></td>
+<td><p>0.073</p></td>
+<td><p>0.070</p></td>
+<td><p>2.816</p></td>
+<td><p>2.427</p></td>
+<td><p>0.924</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.117</p></td>
+<td><p>0.110</p></td>
+<td><p>0.118</p></td>
+<td><p>2.841</p></td>
+<td><p>2.456</p></td>
+<td><p>0.979</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.084</p></td>
+<td><p>0.060</p></td>
+<td><p>0.083</p></td>
+<td><p>2.766</p></td>
+<td><p>2.372</p></td>
+<td><p>0.910</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.131</p></td>
+<td><p>0.104</p></td>
+<td><p>0.125</p></td>
+<td><p>2.814</p></td>
+<td><p>2.408</p></td>
+<td><p>0.964</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.052</p></td>
+<td><p>0.057</p></td>
+<td><p>0.047</p></td>
+<td><p>2.747</p></td>
+<td><p>2.358</p></td>
+<td><p>0.909</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.123</p></td>
+<td><p>0.100</p></td>
+<td><p>0.111</p></td>
+<td><p>2.751</p></td>
+<td><p>2.377</p></td>
+<td><p>0.925</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.098</p></td>
+<td><p>0.110</p></td>
+<td><p>0.094</p></td>
+<td><p>2.806</p></td>
+<td><p>2.412</p></td>
+<td><p>0.964</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.140</p></td>
+<td><p>0.151</p></td>
+<td><p>0.132</p></td>
+<td><p>2.805</p></td>
+<td><p>2.425</p></td>
+<td><p>0.986</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.126</p></td>
+<td><p>0.135</p></td>
+<td><p>0.106</p></td>
+<td><p>2.752</p></td>
+<td><p>2.366</p></td>
+<td><p>0.957</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>140</p></td>
+<td><p>0.232</p></td>
+<td><p>0.214</p></td>
+<td><p>0.175</p></td>
+<td><p>2.821</p></td>
+<td><p>2.440</p></td>
+<td><p>1.028</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>150</p></td>
+<td><p>0.833</p></td>
+<td><p>0.874</p></td>
+<td><p>0.835</p></td>
+<td><p>3.717</p></td>
+<td><p>3.316</p></td>
+<td><p>1.850</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>150.3</p></td>
+<td><p>0.830</p></td>
+<td><p>0.864</p></td>
+<td><p>0.832</p></td>
+<td><p>3.725</p></td>
+<td><p>3.320</p></td>
+<td><p>1.850</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.273</p></td>
+<td><p>0.305</p></td>
+<td><p>0.308</p></td>
+<td><p>2.955</p></td>
+<td><p>2.558</p></td>
+<td><p>1.021</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>170</p></td>
+<td><p>0.190</p></td>
+<td><p>0.229</p></td>
+<td><p>0.214</p></td>
+<td><p>2.843</p></td>
+<td><p>2.452</p></td>
+<td><p>1.018</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>180</p></td>
+<td><p>0.145</p></td>
+<td><p>0.217</p></td>
+<td><p>0.211</p></td>
+<td><p>2.822</p></td>
+<td><p>2.435</p></td>
+<td><p>0.986</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>190</p></td>
+<td><p>0.263</p></td>
+<td><p>0.271</p></td>
+<td><p>0.269</p></td>
+<td><p>2.850</p></td>
+<td><p>2.462</p></td>
+<td><p>0.985</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-odd"><td><p>200</p></td>
+<td><p>0.708</p></td>
+<td><p>0.533</p></td>
+<td><p>0.682</p></td>
+<td><p>3.207</p></td>
+<td><p>2.680</p></td>
+<td><p>1.235</p></td>
+<td><p>0.098</p></td>
+</tr>
+<tr class="row-even"><td><p>202.4</p></td>
+<td><p>0.816</p></td>
+<td><p>0.570</p></td>
+<td><p>0.764</p></td>
+<td><p>3.336</p></td>
+<td><p>2.745</p></td>
+<td><p>1.206</p></td>
+<td><p>0.100</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.518</p></td>
+<td><p>0.482</p></td>
+<td><p>0.425</p></td>
+<td><p>3.119</p></td>
+<td><p>2.651</p></td>
+<td><p>1.108</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.520</p></td>
+<td><p>0.589</p></td>
+<td><p>0.406</p></td>
+<td><p>3.000</p></td>
+<td><p>2.572</p></td>
+<td><p>1.173</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.467</p></td>
+<td><p>0.472</p></td>
+<td><p>0.418</p></td>
+<td><p>2.994</p></td>
+<td><p>2.571</p></td>
+<td><p>1.235</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.429</p></td>
+<td><p>0.574</p></td>
+<td><p>0.385</p></td>
+<td><p>3.030</p></td>
+<td><p>2.634</p></td>
+<td><p>1.292</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>0.373</p></td>
+<td><p>0.598</p></td>
+<td><p>0.383</p></td>
+<td><p>3.085</p></td>
+<td><p>2.696</p></td>
+<td><p>1.342</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>0.460</p></td>
+<td><p>0.644</p></td>
+<td><p>0.442</p></td>
+<td><p>3.196</p></td>
+<td><p>2.772</p></td>
+<td><p>1.383</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>270</p></td>
+<td><p>0.538</p></td>
+<td><p>0.704</p></td>
+<td><p>0.472</p></td>
+<td><p>3.281</p></td>
+<td><p>2.849</p></td>
+<td><p>1.413</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-even"><td><p>280</p></td>
+<td><p>0.529</p></td>
+<td><p>0.722</p></td>
+<td><p>0.469</p></td>
+<td><p>3.289</p></td>
+<td><p>2.852</p></td>
+<td><p>1.432</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-odd"><td><p>290</p></td>
+<td><p>0.711</p></td>
+<td><p>0.838</p></td>
+<td><p>0.644</p></td>
+<td><p>3.477</p></td>
+<td><p>3.044</p></td>
+<td><p>1.578</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-even"><td><p>300</p></td>
+<td><p>0.944</p></td>
+<td><p>0.854</p></td>
+<td><p>1.045</p></td>
+<td><p>3.197</p></td>
+<td><p>2.833</p></td>
+<td><p>1.623</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-odd"><td><p>300.6</p></td>
+<td><p>0.924</p></td>
+<td><p>0.816</p></td>
+<td><p>1.049</p></td>
+<td><p>3.197</p></td>
+<td><p>2.833</p></td>
+<td><p>1.624</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>310</p></td>
+<td><p>0.632</p></td>
+<td><p>0.789</p></td>
+<td><p>0.578</p></td>
+<td><p>3.201</p></td>
+<td><p>2.825</p></td>
+<td><p>1.435</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>0.766</p></td>
+<td><p>0.937</p></td>
+<td><p>0.516</p></td>
+<td><p>3.410</p></td>
+<td><p>2.943</p></td>
+<td><p>1.418</p></td>
+<td><p>0.086</p></td>
+</tr>
+<tr class="row-even"><td><p>330</p></td>
+<td><p>0.846</p></td>
+<td><p>1.016</p></td>
+<td><p>0.609</p></td>
+<td><p>3.272</p></td>
+<td><p>2.795</p></td>
+<td><p>1.395</p></td>
+<td><p>0.089</p></td>
+</tr>
+<tr class="row-odd"><td><p>340</p></td>
+<td><p>0.848</p></td>
+<td><p>1.030</p></td>
+<td><p>0.649</p></td>
+<td><p>3.559</p></td>
+<td><p>3.085</p></td>
+<td><p>1.368</p></td>
+<td><p>0.086</p></td>
+</tr>
+<tr class="row-even"><td><p>350</p></td>
+<td><p>0.811</p></td>
+<td><p>0.961</p></td>
+<td><p>0.672</p></td>
+<td><p>3.294</p></td>
+<td><p>2.814</p></td>
+<td><p>1.338</p></td>
+<td><p>0.090</p></td>
+</tr>
+<tr class="row-odd"><td><p>360</p></td>
+<td><p>0.805</p></td>
+<td><p>1.075</p></td>
+<td><p>0.703</p></td>
+<td><p>3.590</p></td>
+<td><p>3.094</p></td>
+<td><p>1.305</p></td>
+<td><p>0.090</p></td>
+</tr>
+<tr class="row-even"><td><p>370</p></td>
+<td><p>0.993</p></td>
+<td><p>1.187</p></td>
+<td><p>0.990</p></td>
+<td><p>3.522</p></td>
+<td><p>3.058</p></td>
+<td><p>1.497</p></td>
+<td><p>0.093</p></td>
+</tr>
+<tr class="row-odd"><td><p>380</p></td>
+<td><p>0.935</p></td>
+<td><p>1.075</p></td>
+<td><p>0.902</p></td>
+<td><p>3.387</p></td>
+<td><p>2.849</p></td>
+<td><p>1.299</p></td>
+<td><p>0.099</p></td>
+</tr>
+<tr class="row-even"><td><p>390</p></td>
+<td><p>1.418</p></td>
+<td><p>1.470</p></td>
+<td><p>1.194</p></td>
+<td><p>4.001</p></td>
+<td><p>3.383</p></td>
+<td><p>1.527</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>400</p></td>
+<td><p>1.443</p></td>
+<td><p>1.434</p></td>
+<td><p>1.370</p></td>
+<td><p>3.817</p></td>
+<td><p>3.142</p></td>
+<td><p>1.626</p></td>
+<td><p>0.126</p></td>
+</tr>
+<tr class="row-even"><td><p>404.8</p></td>
+<td><p>1.369</p></td>
+<td><p>1.331</p></td>
+<td><p>1.326</p></td>
+<td><p>3.660</p></td>
+<td><p>2.968</p></td>
+<td><p>1.377</p></td>
+<td><p>0.129</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>1.292</p></td>
+<td><p>1.329</p></td>
+<td><p>1.478</p></td>
+<td><p>3.640</p></td>
+<td><p>3.003</p></td>
+<td><p>1.540</p></td>
+<td><p>0.123</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>1.384</p></td>
+<td><p>1.384</p></td>
+<td><p>1.372</p></td>
+<td><p>3.696</p></td>
+<td><p>3.239</p></td>
+<td><p>1.704</p></td>
+<td><p>0.092</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details><summary><code>IPC30L2C</code> (30 m 콘크리트궤도)</summary>
+<p class="caption-above"><strong>Table C.5.24</strong> IPC30L2C 콘크리트도상교의 속도별 최대응답</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>속도 (km/h)</p></th>
+<th class="head"><p>가속도 E1</p></th>
+<th class="head"><p>가속도 L</p></th>
+<th class="head"><p>가속도 E2</p></th>
+<th class="head"><p>처짐 E1</p></th>
+<th class="head"><p>처짐 L</p></th>
+<th class="head"><p>처짐 E2</p></th>
+<th class="head"><p>면틀림</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>2.582</p></td>
+<td><p>2.145</p></td>
+<td><p>0.539</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>2.582</p></td>
+<td><p>2.145</p></td>
+<td><p>0.539</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.002</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>2.583</p></td>
+<td><p>2.145</p></td>
+<td><p>0.539</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.005</p></td>
+<td><p>0.004</p></td>
+<td><p>0.002</p></td>
+<td><p>2.585</p></td>
+<td><p>2.147</p></td>
+<td><p>0.540</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.011</p></td>
+<td><p>0.011</p></td>
+<td><p>0.008</p></td>
+<td><p>2.588</p></td>
+<td><p>2.148</p></td>
+<td><p>0.542</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.040</p></td>
+<td><p>0.037</p></td>
+<td><p>0.035</p></td>
+<td><p>2.602</p></td>
+<td><p>2.163</p></td>
+<td><p>0.560</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.087</p></td>
+<td><p>0.072</p></td>
+<td><p>0.088</p></td>
+<td><p>2.620</p></td>
+<td><p>2.175</p></td>
+<td><p>0.592</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.058</p></td>
+<td><p>0.057</p></td>
+<td><p>0.059</p></td>
+<td><p>2.597</p></td>
+<td><p>2.153</p></td>
+<td><p>0.579</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.132</p></td>
+<td><p>0.124</p></td>
+<td><p>0.121</p></td>
+<td><p>2.677</p></td>
+<td><p>2.235</p></td>
+<td><p>0.609</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.049</p></td>
+<td><p>0.042</p></td>
+<td><p>0.045</p></td>
+<td><p>2.584</p></td>
+<td><p>2.149</p></td>
+<td><p>0.562</p></td>
+<td><p>0.103</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.097</p></td>
+<td><p>0.065</p></td>
+<td><p>0.069</p></td>
+<td><p>2.596</p></td>
+<td><p>2.151</p></td>
+<td><p>0.547</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.079</p></td>
+<td><p>0.058</p></td>
+<td><p>0.039</p></td>
+<td><p>2.606</p></td>
+<td><p>2.164</p></td>
+<td><p>0.577</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.121</p></td>
+<td><p>0.106</p></td>
+<td><p>0.086</p></td>
+<td><p>2.643</p></td>
+<td><p>2.201</p></td>
+<td><p>0.605</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.128</p></td>
+<td><p>0.117</p></td>
+<td><p>0.106</p></td>
+<td><p>2.619</p></td>
+<td><p>2.181</p></td>
+<td><p>0.605</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>140</p></td>
+<td><p>0.134</p></td>
+<td><p>0.114</p></td>
+<td><p>0.097</p></td>
+<td><p>2.599</p></td>
+<td><p>2.155</p></td>
+<td><p>0.577</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-odd"><td><p>150</p></td>
+<td><p>0.292</p></td>
+<td><p>0.253</p></td>
+<td><p>0.223</p></td>
+<td><p>2.662</p></td>
+<td><p>2.227</p></td>
+<td><p>0.682</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-even"><td><p>159.1</p></td>
+<td><p>0.889</p></td>
+<td><p>0.878</p></td>
+<td><p>0.875</p></td>
+<td><p>3.510</p></td>
+<td><p>3.055</p></td>
+<td><p>1.449</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.814</p></td>
+<td><p>0.795</p></td>
+<td><p>0.831</p></td>
+<td><p>3.463</p></td>
+<td><p>3.000</p></td>
+<td><p>1.373</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>170</p></td>
+<td><p>0.241</p></td>
+<td><p>0.220</p></td>
+<td><p>0.320</p></td>
+<td><p>2.744</p></td>
+<td><p>2.305</p></td>
+<td><p>0.649</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>180</p></td>
+<td><p>0.215</p></td>
+<td><p>0.194</p></td>
+<td><p>0.301</p></td>
+<td><p>2.611</p></td>
+<td><p>2.196</p></td>
+<td><p>0.641</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>190</p></td>
+<td><p>0.435</p></td>
+<td><p>0.259</p></td>
+<td><p>0.511</p></td>
+<td><p>2.776</p></td>
+<td><p>2.260</p></td>
+<td><p>0.776</p></td>
+<td><p>0.124</p></td>
+</tr>
+<tr class="row-odd"><td><p>194.3</p></td>
+<td><p>0.824</p></td>
+<td><p>0.512</p></td>
+<td><p>0.760</p></td>
+<td><p>3.200</p></td>
+<td><p>2.509</p></td>
+<td><p>1.038</p></td>
+<td><p>0.144</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.447</p></td>
+<td><p>0.298</p></td>
+<td><p>0.338</p></td>
+<td><p>2.865</p></td>
+<td><p>2.333</p></td>
+<td><p>0.692</p></td>
+<td><p>0.117</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.421</p></td>
+<td><p>0.321</p></td>
+<td><p>0.228</p></td>
+<td><p>2.764</p></td>
+<td><p>2.285</p></td>
+<td><p>0.683</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.485</p></td>
+<td><p>0.393</p></td>
+<td><p>0.315</p></td>
+<td><p>2.851</p></td>
+<td><p>2.376</p></td>
+<td><p>0.730</p></td>
+<td><p>0.108</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.489</p></td>
+<td><p>0.415</p></td>
+<td><p>0.377</p></td>
+<td><p>2.906</p></td>
+<td><p>2.430</p></td>
+<td><p>0.773</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.456</p></td>
+<td><p>0.410</p></td>
+<td><p>0.405</p></td>
+<td><p>2.945</p></td>
+<td><p>2.464</p></td>
+<td><p>0.812</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>0.490</p></td>
+<td><p>0.476</p></td>
+<td><p>0.447</p></td>
+<td><p>3.008</p></td>
+<td><p>2.517</p></td>
+<td><p>0.848</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>0.531</p></td>
+<td><p>0.482</p></td>
+<td><p>0.510</p></td>
+<td><p>3.085</p></td>
+<td><p>2.580</p></td>
+<td><p>0.878</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>270</p></td>
+<td><p>0.583</p></td>
+<td><p>0.525</p></td>
+<td><p>0.539</p></td>
+<td><p>3.115</p></td>
+<td><p>2.598</p></td>
+<td><p>0.902</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-even"><td><p>280</p></td>
+<td><p>0.574</p></td>
+<td><p>0.518</p></td>
+<td><p>0.482</p></td>
+<td><p>3.091</p></td>
+<td><p>2.565</p></td>
+<td><p>0.918</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-odd"><td><p>290</p></td>
+<td><p>0.634</p></td>
+<td><p>0.578</p></td>
+<td><p>0.452</p></td>
+<td><p>3.143</p></td>
+<td><p>2.618</p></td>
+<td><p>0.926</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>300</p></td>
+<td><p>0.583</p></td>
+<td><p>0.555</p></td>
+<td><p>0.520</p></td>
+<td><p>3.091</p></td>
+<td><p>2.587</p></td>
+<td><p>0.927</p></td>
+<td><p>0.113</p></td>
+</tr>
+<tr class="row-odd"><td><p>310</p></td>
+<td><p>0.915</p></td>
+<td><p>0.807</p></td>
+<td><p>0.751</p></td>
+<td><p>3.356</p></td>
+<td><p>2.871</p></td>
+<td><p>1.225</p></td>
+<td><p>0.113</p></td>
+</tr>
+<tr class="row-even"><td><p>318.2</p></td>
+<td><p>1.035</p></td>
+<td><p>0.916</p></td>
+<td><p>0.913</p></td>
+<td><p>3.031</p></td>
+<td><p>2.569</p></td>
+<td><p>1.255</p></td>
+<td><p>0.122</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>0.882</p></td>
+<td><p>0.784</p></td>
+<td><p>0.848</p></td>
+<td><p>3.034</p></td>
+<td><p>2.570</p></td>
+<td><p>1.193</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-even"><td><p>330</p></td>
+<td><p>0.610</p></td>
+<td><p>0.593</p></td>
+<td><p>0.470</p></td>
+<td><p>3.054</p></td>
+<td><p>2.572</p></td>
+<td><p>0.892</p></td>
+<td><p>0.123</p></td>
+</tr>
+<tr class="row-odd"><td><p>340</p></td>
+<td><p>0.743</p></td>
+<td><p>0.678</p></td>
+<td><p>0.469</p></td>
+<td><p>3.242</p></td>
+<td><p>2.694</p></td>
+<td><p>0.869</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-even"><td><p>350</p></td>
+<td><p>0.664</p></td>
+<td><p>0.645</p></td>
+<td><p>0.573</p></td>
+<td><p>3.058</p></td>
+<td><p>2.561</p></td>
+<td><p>0.844</p></td>
+<td><p>0.125</p></td>
+</tr>
+<tr class="row-odd"><td><p>360</p></td>
+<td><p>1.044</p></td>
+<td><p>0.914</p></td>
+<td><p>0.778</p></td>
+<td><p>3.485</p></td>
+<td><p>2.878</p></td>
+<td><p>0.896</p></td>
+<td><p>0.132</p></td>
+</tr>
+<tr class="row-even"><td><p>370</p></td>
+<td><p>0.868</p></td>
+<td><p>0.708</p></td>
+<td><p>0.847</p></td>
+<td><p>3.238</p></td>
+<td><p>2.619</p></td>
+<td><p>0.985</p></td>
+<td><p>0.139</p></td>
+</tr>
+<tr class="row-odd"><td><p>380</p></td>
+<td><p>1.474</p></td>
+<td><p>1.137</p></td>
+<td><p>1.103</p></td>
+<td><p>3.774</p></td>
+<td><p>2.995</p></td>
+<td><p>1.090</p></td>
+<td><p>0.170</p></td>
+</tr>
+<tr class="row-even"><td><p>388.6</p></td>
+<td><p>1.897</p></td>
+<td><p>1.447</p></td>
+<td><p>1.808</p></td>
+<td><p>4.097</p></td>
+<td><p>3.253</p></td>
+<td><p>1.641</p></td>
+<td><p>0.182</p></td>
+</tr>
+<tr class="row-odd"><td><p>390</p></td>
+<td><p>1.852</p></td>
+<td><p>1.406</p></td>
+<td><p>1.845</p></td>
+<td><p>4.050</p></td>
+<td><p>3.211</p></td>
+<td><p>1.663</p></td>
+<td><p>0.181</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>1.322</p></td>
+<td><p>0.832</p></td>
+<td><p>1.286</p></td>
+<td><p>3.093</p></td>
+<td><p>2.459</p></td>
+<td><p>1.236</p></td>
+<td><p>0.145</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>1.137</p></td>
+<td><p>0.916</p></td>
+<td><p>1.103</p></td>
+<td><p>3.398</p></td>
+<td><p>2.875</p></td>
+<td><p>1.227</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>1.372</p></td>
+<td><p>1.054</p></td>
+<td><p>1.451</p></td>
+<td><p>3.563</p></td>
+<td><p>2.932</p></td>
+<td><p>1.364</p></td>
+<td><p>0.140</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details><summary><code>IPC35L2B</code> (35 m 자갈궤도)</summary>
+<p class="caption-above"><strong>Table C.5.25</strong> IPC35L2B 자갈도상교의 속도별 최대응답</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>속도 (km/h)</p></th>
+<th class="head"><p>가속도 E1</p></th>
+<th class="head"><p>가속도 L</p></th>
+<th class="head"><p>가속도 E2</p></th>
+<th class="head"><p>처짐 E1</p></th>
+<th class="head"><p>처짐 L</p></th>
+<th class="head"><p>처짐 E2</p></th>
+<th class="head"><p>면틀림</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>3.241</p></td>
+<td><p>2.815</p></td>
+<td><p>1.205</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0.000</p></td>
+<td><p>3.241</p></td>
+<td><p>2.815</p></td>
+<td><p>1.205</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.003</p></td>
+<td><p>0.004</p></td>
+<td><p>0.002</p></td>
+<td><p>3.243</p></td>
+<td><p>2.818</p></td>
+<td><p>1.205</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.007</p></td>
+<td><p>0.009</p></td>
+<td><p>0.005</p></td>
+<td><p>3.247</p></td>
+<td><p>2.821</p></td>
+<td><p>1.210</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.030</p></td>
+<td><p>0.034</p></td>
+<td><p>0.025</p></td>
+<td><p>3.274</p></td>
+<td><p>2.849</p></td>
+<td><p>1.236</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.055</p></td>
+<td><p>0.055</p></td>
+<td><p>0.059</p></td>
+<td><p>3.281</p></td>
+<td><p>2.847</p></td>
+<td><p>1.234</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.046</p></td>
+<td><p>0.041</p></td>
+<td><p>0.050</p></td>
+<td><p>3.288</p></td>
+<td><p>2.860</p></td>
+<td><p>1.228</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.059</p></td>
+<td><p>0.049</p></td>
+<td><p>0.048</p></td>
+<td><p>3.256</p></td>
+<td><p>2.808</p></td>
+<td><p>1.238</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.036</p></td>
+<td><p>0.039</p></td>
+<td><p>0.031</p></td>
+<td><p>3.270</p></td>
+<td><p>2.836</p></td>
+<td><p>1.219</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.066</p></td>
+<td><p>0.056</p></td>
+<td><p>0.054</p></td>
+<td><p>3.284</p></td>
+<td><p>2.846</p></td>
+<td><p>1.218</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.063</p></td>
+<td><p>0.070</p></td>
+<td><p>0.066</p></td>
+<td><p>3.308</p></td>
+<td><p>2.861</p></td>
+<td><p>1.277</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.088</p></td>
+<td><p>0.092</p></td>
+<td><p>0.074</p></td>
+<td><p>3.294</p></td>
+<td><p>2.853</p></td>
+<td><p>1.287</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.131</p></td>
+<td><p>0.140</p></td>
+<td><p>0.126</p></td>
+<td><p>3.256</p></td>
+<td><p>2.841</p></td>
+<td><p>1.269</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.274</p></td>
+<td><p>0.259</p></td>
+<td><p>0.295</p></td>
+<td><p>3.643</p></td>
+<td><p>3.205</p></td>
+<td><p>1.581</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>130.2</p></td>
+<td><p>0.273</p></td>
+<td><p>0.263</p></td>
+<td><p>0.296</p></td>
+<td><p>3.641</p></td>
+<td><p>3.206</p></td>
+<td><p>1.579</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>140</p></td>
+<td><p>0.124</p></td>
+<td><p>0.167</p></td>
+<td><p>0.105</p></td>
+<td><p>3.389</p></td>
+<td><p>2.959</p></td>
+<td><p>1.353</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>150</p></td>
+<td><p>0.150</p></td>
+<td><p>0.217</p></td>
+<td><p>0.155</p></td>
+<td><p>3.423</p></td>
+<td><p>2.997</p></td>
+<td><p>1.369</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.230</p></td>
+<td><p>0.202</p></td>
+<td><p>0.208</p></td>
+<td><p>3.393</p></td>
+<td><p>2.959</p></td>
+<td><p>1.345</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>170</p></td>
+<td><p>0.279</p></td>
+<td><p>0.262</p></td>
+<td><p>0.315</p></td>
+<td><p>3.331</p></td>
+<td><p>2.885</p></td>
+<td><p>1.518</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>170.3</p></td>
+<td><p>0.273</p></td>
+<td><p>0.266</p></td>
+<td><p>0.305</p></td>
+<td><p>3.345</p></td>
+<td><p>2.882</p></td>
+<td><p>1.505</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>180</p></td>
+<td><p>0.191</p></td>
+<td><p>0.241</p></td>
+<td><p>0.153</p></td>
+<td><p>3.414</p></td>
+<td><p>2.936</p></td>
+<td><p>1.358</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>190</p></td>
+<td><p>0.190</p></td>
+<td><p>0.279</p></td>
+<td><p>0.172</p></td>
+<td><p>3.369</p></td>
+<td><p>2.891</p></td>
+<td><p>1.402</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.266</p></td>
+<td><p>0.323</p></td>
+<td><p>0.212</p></td>
+<td><p>3.426</p></td>
+<td><p>2.978</p></td>
+<td><p>1.493</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.405</p></td>
+<td><p>0.363</p></td>
+<td><p>0.285</p></td>
+<td><p>3.536</p></td>
+<td><p>3.097</p></td>
+<td><p>1.576</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.438</p></td>
+<td><p>0.435</p></td>
+<td><p>0.386</p></td>
+<td><p>3.632</p></td>
+<td><p>3.204</p></td>
+<td><p>1.646</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.486</p></td>
+<td><p>0.532</p></td>
+<td><p>0.372</p></td>
+<td><p>3.711</p></td>
+<td><p>3.287</p></td>
+<td><p>1.703</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.614</p></td>
+<td><p>0.701</p></td>
+<td><p>0.523</p></td>
+<td><p>3.884</p></td>
+<td><p>3.424</p></td>
+<td><p>1.787</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>1.317</p></td>
+<td><p>1.357</p></td>
+<td><p>1.240</p></td>
+<td><p>4.706</p></td>
+<td><p>4.216</p></td>
+<td><p>2.824</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>2.714</p></td>
+<td><p>2.678</p></td>
+<td><p>2.738</p></td>
+<td><p>7.420</p></td>
+<td><p>6.866</p></td>
+<td><p>5.482</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-odd"><td><p>260.5</p></td>
+<td><p>2.744</p></td>
+<td><p>2.696</p></td>
+<td><p>2.752</p></td>
+<td><p>7.428</p></td>
+<td><p>6.879</p></td>
+<td><p>5.532</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>270</p></td>
+<td><p>1.723</p></td>
+<td><p>1.963</p></td>
+<td><p>1.841</p></td>
+<td><p>5.346</p></td>
+<td><p>4.931</p></td>
+<td><p>3.604</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>280</p></td>
+<td><p>1.071</p></td>
+<td><p>1.273</p></td>
+<td><p>1.256</p></td>
+<td><p>4.025</p></td>
+<td><p>3.655</p></td>
+<td><p>2.509</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>290</p></td>
+<td><p>0.739</p></td>
+<td><p>1.026</p></td>
+<td><p>0.924</p></td>
+<td><p>3.860</p></td>
+<td><p>3.404</p></td>
+<td><p>1.945</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>300</p></td>
+<td><p>0.550</p></td>
+<td><p>0.876</p></td>
+<td><p>0.648</p></td>
+<td><p>3.841</p></td>
+<td><p>3.375</p></td>
+<td><p>1.929</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>310</p></td>
+<td><p>0.538</p></td>
+<td><p>0.787</p></td>
+<td><p>0.627</p></td>
+<td><p>3.815</p></td>
+<td><p>3.336</p></td>
+<td><p>1.808</p></td>
+<td><p>0.090</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>0.521</p></td>
+<td><p>0.794</p></td>
+<td><p>0.736</p></td>
+<td><p>3.782</p></td>
+<td><p>3.291</p></td>
+<td><p>1.821</p></td>
+<td><p>0.097</p></td>
+</tr>
+<tr class="row-even"><td><p>330</p></td>
+<td><p>0.915</p></td>
+<td><p>0.846</p></td>
+<td><p>1.298</p></td>
+<td><p>3.934</p></td>
+<td><p>3.278</p></td>
+<td><p>2.344</p></td>
+<td><p>0.122</p></td>
+</tr>
+<tr class="row-odd"><td><p>340</p></td>
+<td><p>1.577</p></td>
+<td><p>1.001</p></td>
+<td><p>1.724</p></td>
+<td><p>4.308</p></td>
+<td><p>3.271</p></td>
+<td><p>2.982</p></td>
+<td><p>0.158</p></td>
+</tr>
+<tr class="row-even"><td><p>340.7</p></td>
+<td><p>1.559</p></td>
+<td><p>1.057</p></td>
+<td><p>1.697</p></td>
+<td><p>4.300</p></td>
+<td><p>3.258</p></td>
+<td><p>2.968</p></td>
+<td><p>0.158</p></td>
+</tr>
+<tr class="row-odd"><td><p>350</p></td>
+<td><p>1.469</p></td>
+<td><p>1.320</p></td>
+<td><p>1.113</p></td>
+<td><p>4.076</p></td>
+<td><p>3.301</p></td>
+<td><p>2.245</p></td>
+<td><p>0.118</p></td>
+</tr>
+<tr class="row-even"><td><p>360</p></td>
+<td><p>1.015</p></td>
+<td><p>1.151</p></td>
+<td><p>0.738</p></td>
+<td><p>3.868</p></td>
+<td><p>3.390</p></td>
+<td><p>1.772</p></td>
+<td><p>0.076</p></td>
+</tr>
+<tr class="row-odd"><td><p>370</p></td>
+<td><p>0.898</p></td>
+<td><p>1.116</p></td>
+<td><p>0.546</p></td>
+<td><p>3.620</p></td>
+<td><p>3.142</p></td>
+<td><p>1.865</p></td>
+<td><p>0.077</p></td>
+</tr>
+<tr class="row-even"><td><p>380</p></td>
+<td><p>0.818</p></td>
+<td><p>1.058</p></td>
+<td><p>0.468</p></td>
+<td><p>3.652</p></td>
+<td><p>3.156</p></td>
+<td><p>1.433</p></td>
+<td><p>0.078</p></td>
+</tr>
+<tr class="row-odd"><td><p>390</p></td>
+<td><p>0.756</p></td>
+<td><p>1.026</p></td>
+<td><p>0.451</p></td>
+<td><p>3.851</p></td>
+<td><p>3.387</p></td>
+<td><p>1.739</p></td>
+<td><p>0.076</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>0.708</p></td>
+<td><p>1.034</p></td>
+<td><p>0.532</p></td>
+<td><p>3.770</p></td>
+<td><p>3.333</p></td>
+<td><p>1.831</p></td>
+<td><p>0.078</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>0.681</p></td>
+<td><p>1.081</p></td>
+<td><p>0.402</p></td>
+<td><p>3.595</p></td>
+<td><p>3.122</p></td>
+<td><p>1.542</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>0.684</p></td>
+<td><p>1.133</p></td>
+<td><p>0.413</p></td>
+<td><p>3.703</p></td>
+<td><p>3.228</p></td>
+<td><p>1.498</p></td>
+<td><p>0.081</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details><summary><code>IPC35L2C</code> (35 m 콘크리트궤도)</summary>
+<p class="caption-above"><strong>Table C.5.26</strong> IPC35L2C 콘크리트도상교의 속도별 최대응답</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>속도 (km/h)</p></th>
+<th class="head"><p>가속도 E1</p></th>
+<th class="head"><p>가속도 L</p></th>
+<th class="head"><p>가속도 E2</p></th>
+<th class="head"><p>처짐 E1</p></th>
+<th class="head"><p>처짐 L</p></th>
+<th class="head"><p>처짐 E2</p></th>
+<th class="head"><p>면틀림</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>3.083</p></td>
+<td><p>2.572</p></td>
+<td><p>0.733</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0.000</p></td>
+<td><p>3.083</p></td>
+<td><p>2.572</p></td>
+<td><p>0.734</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.003</p></td>
+<td><p>0.003</p></td>
+<td><p>0.001</p></td>
+<td><p>3.084</p></td>
+<td><p>2.572</p></td>
+<td><p>0.734</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.006</p></td>
+<td><p>0.006</p></td>
+<td><p>0.003</p></td>
+<td><p>3.086</p></td>
+<td><p>2.573</p></td>
+<td><p>0.735</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.028</p></td>
+<td><p>0.026</p></td>
+<td><p>0.022</p></td>
+<td><p>3.085</p></td>
+<td><p>2.575</p></td>
+<td><p>0.743</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.051</p></td>
+<td><p>0.046</p></td>
+<td><p>0.063</p></td>
+<td><p>3.126</p></td>
+<td><p>2.610</p></td>
+<td><p>0.786</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.042</p></td>
+<td><p>0.031</p></td>
+<td><p>0.040</p></td>
+<td><p>3.125</p></td>
+<td><p>2.609</p></td>
+<td><p>0.751</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.089</p></td>
+<td><p>0.077</p></td>
+<td><p>0.069</p></td>
+<td><p>3.165</p></td>
+<td><p>2.641</p></td>
+<td><p>0.797</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.071</p></td>
+<td><p>0.040</p></td>
+<td><p>0.075</p></td>
+<td><p>3.149</p></td>
+<td><p>2.605</p></td>
+<td><p>0.763</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.047</p></td>
+<td><p>0.037</p></td>
+<td><p>0.027</p></td>
+<td><p>3.097</p></td>
+<td><p>2.586</p></td>
+<td><p>0.740</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.064</p></td>
+<td><p>0.063</p></td>
+<td><p>0.055</p></td>
+<td><p>3.129</p></td>
+<td><p>2.610</p></td>
+<td><p>0.776</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.067</p></td>
+<td><p>0.056</p></td>
+<td><p>0.051</p></td>
+<td><p>3.151</p></td>
+<td><p>2.618</p></td>
+<td><p>0.807</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.141</p></td>
+<td><p>0.096</p></td>
+<td><p>0.101</p></td>
+<td><p>3.120</p></td>
+<td><p>2.591</p></td>
+<td><p>0.788</p></td>
+<td><p>0.108</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.166</p></td>
+<td><p>0.133</p></td>
+<td><p>0.125</p></td>
+<td><p>3.097</p></td>
+<td><p>2.600</p></td>
+<td><p>0.764</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>137.6</p></td>
+<td><p>0.270</p></td>
+<td><p>0.254</p></td>
+<td><p>0.276</p></td>
+<td><p>3.442</p></td>
+<td><p>2.931</p></td>
+<td><p>1.091</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>140</p></td>
+<td><p>0.184</p></td>
+<td><p>0.172</p></td>
+<td><p>0.185</p></td>
+<td><p>3.291</p></td>
+<td><p>2.777</p></td>
+<td><p>0.937</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>150</p></td>
+<td><p>0.129</p></td>
+<td><p>0.138</p></td>
+<td><p>0.135</p></td>
+<td><p>3.202</p></td>
+<td><p>2.694</p></td>
+<td><p>0.855</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.272</p></td>
+<td><p>0.190</p></td>
+<td><p>0.252</p></td>
+<td><p>3.273</p></td>
+<td><p>2.717</p></td>
+<td><p>0.994</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>161.2</p></td>
+<td><p>0.288</p></td>
+<td><p>0.200</p></td>
+<td><p>0.251</p></td>
+<td><p>3.334</p></td>
+<td><p>2.745</p></td>
+<td><p>1.000</p></td>
+<td><p>0.118</p></td>
+</tr>
+<tr class="row-odd"><td><p>170</p></td>
+<td><p>0.210</p></td>
+<td><p>0.188</p></td>
+<td><p>0.186</p></td>
+<td><p>3.249</p></td>
+<td><p>2.700</p></td>
+<td><p>0.832</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-even"><td><p>180</p></td>
+<td><p>0.234</p></td>
+<td><p>0.199</p></td>
+<td><p>0.195</p></td>
+<td><p>3.238</p></td>
+<td><p>2.688</p></td>
+<td><p>0.847</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-odd"><td><p>190</p></td>
+<td><p>0.215</p></td>
+<td><p>0.172</p></td>
+<td><p>0.169</p></td>
+<td><p>3.258</p></td>
+<td><p>2.700</p></td>
+<td><p>0.853</p></td>
+<td><p>0.112</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.209</p></td>
+<td><p>0.196</p></td>
+<td><p>0.162</p></td>
+<td><p>3.216</p></td>
+<td><p>2.661</p></td>
+<td><p>0.912</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.279</p></td>
+<td><p>0.225</p></td>
+<td><p>0.221</p></td>
+<td><p>3.225</p></td>
+<td><p>2.672</p></td>
+<td><p>0.967</p></td>
+<td><p>0.112</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.304</p></td>
+<td><p>0.288</p></td>
+<td><p>0.307</p></td>
+<td><p>3.286</p></td>
+<td><p>2.777</p></td>
+<td><p>1.015</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.425</p></td>
+<td><p>0.376</p></td>
+<td><p>0.292</p></td>
+<td><p>3.392</p></td>
+<td><p>2.874</p></td>
+<td><p>1.053</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.480</p></td>
+<td><p>0.417</p></td>
+<td><p>0.330</p></td>
+<td><p>3.487</p></td>
+<td><p>2.959</p></td>
+<td><p>1.081</p></td>
+<td><p>0.108</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>0.516</p></td>
+<td><p>0.483</p></td>
+<td><p>0.431</p></td>
+<td><p>3.567</p></td>
+<td><p>3.027</p></td>
+<td><p>1.101</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>0.986</p></td>
+<td><p>0.935</p></td>
+<td><p>0.851</p></td>
+<td><p>3.811</p></td>
+<td><p>3.267</p></td>
+<td><p>1.692</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>270</p></td>
+<td><p>2.242</p></td>
+<td><p>2.117</p></td>
+<td><p>2.108</p></td>
+<td><p>6.075</p></td>
+<td><p>5.455</p></td>
+<td><p>3.680</p></td>
+<td><p>0.112</p></td>
+</tr>
+<tr class="row-even"><td><p>275.3</p></td>
+<td><p>2.786</p></td>
+<td><p>2.692</p></td>
+<td><p>2.748</p></td>
+<td><p>6.754</p></td>
+<td><p>6.188</p></td>
+<td><p>4.751</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-odd"><td><p>280</p></td>
+<td><p>2.461</p></td>
+<td><p>2.400</p></td>
+<td><p>2.571</p></td>
+<td><p>6.090</p></td>
+<td><p>5.649</p></td>
+<td><p>4.437</p></td>
+<td><p>0.115</p></td>
+</tr>
+<tr class="row-even"><td><p>290</p></td>
+<td><p>1.212</p></td>
+<td><p>1.289</p></td>
+<td><p>1.551</p></td>
+<td><p>3.729</p></td>
+<td><p>3.182</p></td>
+<td><p>2.573</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-odd"><td><p>300</p></td>
+<td><p>0.718</p></td>
+<td><p>0.786</p></td>
+<td><p>1.237</p></td>
+<td><p>3.732</p></td>
+<td><p>3.277</p></td>
+<td><p>2.077</p></td>
+<td><p>0.132</p></td>
+</tr>
+<tr class="row-even"><td><p>310</p></td>
+<td><p>0.721</p></td>
+<td><p>0.629</p></td>
+<td><p>1.284</p></td>
+<td><p>3.723</p></td>
+<td><p>3.124</p></td>
+<td><p>1.930</p></td>
+<td><p>0.157</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>1.672</p></td>
+<td><p>0.947</p></td>
+<td><p>1.958</p></td>
+<td><p>4.127</p></td>
+<td><p>3.097</p></td>
+<td><p>2.813</p></td>
+<td><p>0.236</p></td>
+</tr>
+<tr class="row-even"><td><p>322.4</p></td>
+<td><p>1.869</p></td>
+<td><p>1.038</p></td>
+<td><p>1.977</p></td>
+<td><p>4.199</p></td>
+<td><p>3.089</p></td>
+<td><p>2.773</p></td>
+<td><p>0.238</p></td>
+</tr>
+<tr class="row-odd"><td><p>330</p></td>
+<td><p>1.621</p></td>
+<td><p>1.113</p></td>
+<td><p>1.270</p></td>
+<td><p>4.275</p></td>
+<td><p>3.287</p></td>
+<td><p>1.992</p></td>
+<td><p>0.185</p></td>
+</tr>
+<tr class="row-even"><td><p>340</p></td>
+<td><p>1.083</p></td>
+<td><p>0.827</p></td>
+<td><p>0.627</p></td>
+<td><p>3.632</p></td>
+<td><p>3.021</p></td>
+<td><p>0.984</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>350</p></td>
+<td><p>0.841</p></td>
+<td><p>0.711</p></td>
+<td><p>0.426</p></td>
+<td><p>3.676</p></td>
+<td><p>3.052</p></td>
+<td><p>1.106</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-even"><td><p>360</p></td>
+<td><p>0.718</p></td>
+<td><p>0.672</p></td>
+<td><p>0.351</p></td>
+<td><p>3.606</p></td>
+<td><p>3.014</p></td>
+<td><p>0.992</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>370</p></td>
+<td><p>0.702</p></td>
+<td><p>0.685</p></td>
+<td><p>0.332</p></td>
+<td><p>3.494</p></td>
+<td><p>2.894</p></td>
+<td><p>0.853</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>380</p></td>
+<td><p>0.754</p></td>
+<td><p>0.677</p></td>
+<td><p>0.341</p></td>
+<td><p>3.714</p></td>
+<td><p>3.123</p></td>
+<td><p>1.049</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>390</p></td>
+<td><p>0.693</p></td>
+<td><p>0.655</p></td>
+<td><p>0.460</p></td>
+<td><p>3.609</p></td>
+<td><p>3.022</p></td>
+<td><p>0.993</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>0.759</p></td>
+<td><p>0.676</p></td>
+<td><p>0.447</p></td>
+<td><p>3.362</p></td>
+<td><p>2.786</p></td>
+<td><p>0.856</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>0.708</p></td>
+<td><p>0.680</p></td>
+<td><p>0.460</p></td>
+<td><p>3.740</p></td>
+<td><p>3.125</p></td>
+<td><p>0.980</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>0.701</p></td>
+<td><p>0.661</p></td>
+<td><p>0.601</p></td>
+<td><p>3.812</p></td>
+<td><p>3.187</p></td>
+<td><p>1.020</p></td>
+<td><p>0.123</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="id39">
+<span id="_33"></span><h2>12 참고문헌<a class="headerlink" href="#id39" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>한국건설기술연구원(2012), IPC 거더 철도 교량의 동적 안전성 해석연구, 건기연 2012-013.</p></li>
+<li><p>한국철도시설공단(2004), 철도설계기준(철도교편).</p></li>
+<li><p>한국철도시설공단(2005), 고속철도설계기준(노반편).</p></li>
+<li><p>한국철도시설공단(2007), 호남고속철도설계지침.</p></li>
+<li><p>한국철도시설공단(2011), 철도설계기준(노반편).</p></li>
+<li><p>한국철도시설공단(2002), 레일체결장치 성능시험 시방서.</p></li>
+<li><p>UIC (2009), UIC Code 776-2, Design Requirements for Rail-Bridges Based on Interaction Phenomena between Train, Track and Bridge, 2nd edition.</p></li>
+<li><p>CEN, EUROCODE 1 (ENV 1991-2 Part 2), Traffic Loads on Bridges.</p></li>
+<li><p>Yang, Y.B., Yau, J.D., Wu, Y.S. (2004), Vehicle-Bridge Interaction Dynamics with Application to High-Speed Railways, World Scientific.</p></li>
+<li><p>서사범(2006), 선로공학(개정판), 얼과알.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.4-RC-Beam-Yu-Group-1.html" class="btn btn-neutral float-left" title="C.4 Yu Group 1 철근콘크리트 보의 정적 휨 실험 비교" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.6-Infinite-Reservoir-Dam.html" class="btn btn-neutral float-right" title="C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

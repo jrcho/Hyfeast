@@ -1,0 +1,453 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.8 FSSI 모델의 과구속 제약 처리 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.8-FSSI-Over-Constraint.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답" href="C.9-FSSI-Rectangular-Tank.html" />
+    <link rel="prev" title="C.7 비적합 메시의 유체–구조물 연결" href="C.7-Nonconformal-FSI-Tank.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.8-FSSI-Over-Constraint.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.8-FSSI-Over-Constraint.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.8 FSSI Over-Constraint Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 비교 조건</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 과구속 개수</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4 계산시간</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5 논문과 달라진 점</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">6 한계</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">7 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">8 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.8 FSSI 모델의 과구속 제약 처리</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-8-fssi">
+<span id="c8-fssi"></span><h1>C.8 FSSI 모델의 과구속 제약 처리<a class="headerlink" href="#c-8-fssi" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 유체–구조물–지반 상호작용(FSSI) 모델에서 Q-less sparse QR과 블록 Gauss 소거의 과구속 제약 처리를 비교한다. Cho et al.(2025)의 Table 1을 현재 hfAnalyzer로 다시 계산하고, 논문 이후 달라진 구현과 그 효과를 함께 적는다. 과구속 개수는 논문과 같다. 계산시간은 이 사례를 측정한 PC에서 1회 실행한 값이다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 모델<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>직사각형 수조, 내부 유체, 근역 지반과 원역 지반으로 이루어진 FSSI 모델이다. 형상은 고정하고 요소 크기만 바꾼다. 100%가 기준 메쉬이고, 50~90%는 더 거친 메쉬, 110%는 더 조밀한 메쉬이다.</p>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.8.1.png"><img alt="../_images/C.8.1.png" class="study-figure labelled-figure" src="media/C.8.1.png" style="width: 40em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.8.1</strong> FSSI Model at (a) 50% and (b) 100% Mesh, with the Values Published in Cho et al. (2025), CC BY 4.0</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>제약식은 세 접합면에서 생긴다. 90% 메쉬의 식 수를 예로 든다.</p>
+<p class="caption-above"><strong>Table C.8.3</strong> 90% 메시에서 접면별 구속식 수</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>접합면</p></th>
+<th class="head"><p>입력</p></th>
+<th class="head text-right"><p>90% 메쉬의 식 수</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>유체–수조 벽체</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WaterToTank</span></code></p></td>
+<td class="text-right"><p>2,485</p></td>
+</tr>
+<tr class="row-odd"><td><p>수조–근역 지반</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TankToSoil</span></code></p></td>
+<td class="text-right"><p>7,335</p></td>
+</tr>
+<tr class="row-even"><td><p>원역–근역 지반</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FarFieldToNearField</span></code></p></td>
+<td class="text-right"><p>12,540</p></td>
+</tr>
+</tbody>
+</table>
+<p>수조의 모서리 절점은 인접한 지반 면마다 하나씩 식을 가지므로 같은 절점에 식이 2~3개 붙는다. 이런 식의 일부가 과구속이 된다.</p>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 비교 조건<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>처리 방법은 <code class="docutils literal notranslate"><span class="pre">*Environment,</span> <span class="pre">TYPE=Control</span></code>의 <code class="docutils literal notranslate"><span class="pre">ConstraintHandler=QR</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">ConstraintHandler=Gauss</span></code>로 고른다. 7개 메쉬와 2개 방법으로 입력은 14개이다. 각 입력은 제약 처리와 1증분 계산까지만 수행한다(<code class="docutils literal notranslate"><span class="pre">Uniform,0.02,1</span></code>). 시간은 콘솔의 <code class="docutils literal notranslate"><span class="pre">Result</span> <span class="pre">of</span> <span class="pre">constraint</span> <span class="pre">handling</span></code> 값이다.</p>
+<p>세 결과를 비교한다. 이 쪽의 이름은 다음 뜻으로 쓴다.</p>
+<ul class="simple">
+<li><p><strong>논문</strong>: Cho et al. (2025)에 실린 값</p></li>
+<li><p><strong>beta.1</strong>: 논문을 계산할 때 쓴 <code class="docutils literal notranslate"><span class="pre">v1.0.0-beta.1</span></code> 실행파일. 논문과 PC가 달라도 현재 코드와 비교할 수 있도록 현재 PC에서 다시 실행했다. 이 버전은 <code class="docutils literal notranslate"><span class="pre">Uniform</span></code>을 지원하지 않아 Step만 <code class="docutils literal notranslate"><span class="pre">EquiTime,0.02,1</span></code>로 바꿨다.</p></li>
+<li><p><strong>현재 코드</strong>: 이 사례를 측정할 때의 hfAnalyzer. 아래 “<a class="reference external" href="#differences">논문과 달라진 점</a>”의 변경을 포함한다.</p></li>
+<li><p><strong>현재 PC</strong>: 이 사례를 측정한 PC(아래 표의 CPU와 메모리). 독자의 PC가 아니다. 다른 PC에서 실행하면 시간은 달라진다.</p></li>
+</ul>
+<p class="caption-above"><strong>Table C.8.4</strong> 논문·기존 버전·현 버전의 해석 조건</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p>beta.1 재실행</p></th>
+<th class="head"><p>현재 코드</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>Intel Core i9-14900K</p></td>
+<td><p>Intel Core Ultra 9 386H (16코어)</p></td>
+<td><p>Intel Core Ultra 9 386H (16코어)</p></td>
+</tr>
+<tr class="row-odd"><td><p>메모리</p></td>
+<td><p>128 GB</p></td>
+<td><p>64 GB</p></td>
+<td><p>64 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>실행 횟수</p></td>
+<td><p>3회 평균</p></td>
+<td><p>1회</p></td>
+<td><p>1회</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eigen</p></td>
+<td><p>3.4.0(beta.1 기준)</p></td>
+<td><p>3.4.0</p></td>
+<td><p>3.4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>스레드</p></td>
+<td><p>병렬 미사용</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">8</span></code>, OpenMP·MKL 8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">8</span></code>, OpenMP·MKL 8</p></td>
+</tr>
+</tbody>
+</table>
+<p>현재 PC의 운영체제는 Windows 11이다. 1회 측정이므로 시간에는 실행 간 편차가 포함된다. 예를 들어 같은 알고리즘으로 100% QR을 여러 번 실행했을 때 약 19~32초 범위였다.</p>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 과구속 개수<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table C.8.1</strong> Constraint Counts Shared by the Paper, beta.1 and the Current Code</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>메쉬</p></th>
+<th class="head text-right"><p>자유도</p></th>
+<th class="head text-right"><p>제약식</p></th>
+<th class="head text-right"><p>과구속</p></th>
+<th class="head text-right"><p>slave 자유도</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>50%</p></td>
+<td class="text-right"><p>64,577</p></td>
+<td class="text-right"><p>7,580</p></td>
+<td class="text-right"><p>168</p></td>
+<td class="text-right"><p>7,412</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>60%</p></td>
+<td class="text-right"><p>101,765</p></td>
+<td class="text-right"><p>10,300</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p>10,108</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>70%</p></td>
+<td class="text-right"><p>159,240</p></td>
+<td class="text-right"><p>13,808</p></td>
+<td class="text-right"><p>216</p></td>
+<td class="text-right"><p>13,592</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>80%</p></td>
+<td class="text-right"><p>229,460</p></td>
+<td class="text-right"><p>17,408</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>17,168</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>90%</p></td>
+<td class="text-right"><p>320,295</p></td>
+<td class="text-right"><p>22,360</p></td>
+<td class="text-right"><p>276</p></td>
+<td class="text-right"><p>22,084</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>100%</p></td>
+<td class="text-right"><p>427,327</p></td>
+<td class="text-right"><p>26,888</p></td>
+<td class="text-right"><p>288</p></td>
+<td class="text-right"><p>26,600</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>110%</p></td>
+<td class="text-right"><p>556,979</p></td>
+<td class="text-right"><p>31,832</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>31,532</p></td>
+</tr>
+</tbody>
+</table>
+<p>현재 코드의 Gauss와 QR은 7개 메쉬 모두 위 값과 같다. 14건 모두 1증분 계산을 마쳤다.</p>
+<p>이 개수는 기준값에 좌우되지 않는다. 과구속이 생긴 Gauss 블록의 특이값을 직접 계산하면, 0에 해당하는 값은 모두 <span class="math notranslate nohighlight">\(10^{-12}\)</span> 미만이고 나머지는 <span class="math notranslate nohighlight">\(10^{-3}\)</span> 이상이다. 따라서 기준값을 <span class="math notranslate nohighlight">\(10^{-10}\)</span>에서 <span class="math notranslate nohighlight">\(10^{-3}\)</span>까지 바꿔도 과구속 개수는 변하지 않는다. 식이 자유도보다 많은 작은 블록에서는 자유도 수를 넘는 식도 과구속으로 센다.</p>
+</section>
+<section id="id4">
+<span id="_4"></span><h2>4 계산시간<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table C.8.2</strong> Constraint Handling Time in Seconds</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>메쉬</p></th>
+<th class="head text-right"><p>논문 Gauss</p></th>
+<th class="head text-right"><p>논문 QR</p></th>
+<th class="head text-right"><p>beta.1 Gauss</p></th>
+<th class="head text-right"><p>beta.1 QR</p></th>
+<th class="head text-right"><p>현재 Gauss</p></th>
+<th class="head text-right"><p>현재 QR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>50%</p></td>
+<td class="text-right"><p>1.84</p></td>
+<td class="text-right"><p>3.07</p></td>
+<td class="text-right"><p>2.56</p></td>
+<td class="text-right"><p>3.76</p></td>
+<td class="text-right"><p>2.72</p></td>
+<td class="text-right"><p>1.78</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>60%</p></td>
+<td class="text-right"><p>4.89</p></td>
+<td class="text-right"><p>5.95</p></td>
+<td class="text-right"><p>7.24</p></td>
+<td class="text-right"><p>7.70</p></td>
+<td class="text-right"><p>6.49</p></td>
+<td class="text-right"><p>3.07</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>70%</p></td>
+<td class="text-right"><p>10.16</p></td>
+<td class="text-right"><p>11.48</p></td>
+<td class="text-right"><p>13.98</p></td>
+<td class="text-right"><p>14.67</p></td>
+<td class="text-right"><p>13.53</p></td>
+<td class="text-right"><p>4.84</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>80%</p></td>
+<td class="text-right"><p>20.85</p></td>
+<td class="text-right"><p>21.03</p></td>
+<td class="text-right"><p>30.85</p></td>
+<td class="text-right"><p>26.92</p></td>
+<td class="text-right"><p>29.04</p></td>
+<td class="text-right"><p>8.88</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>90%</p></td>
+<td class="text-right"><p>42.79</p></td>
+<td class="text-right"><p>38.72</p></td>
+<td class="text-right"><p>60.60</p></td>
+<td class="text-right"><p>47.54</p></td>
+<td class="text-right"><p>61.22</p></td>
+<td class="text-right"><p>13.93</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>100%</p></td>
+<td class="text-right"><p>68.45</p></td>
+<td class="text-right"><p>60.73</p></td>
+<td class="text-right"><p>95.76</p></td>
+<td class="text-right"><p>90.57</p></td>
+<td class="text-right"><p>115.82</p></td>
+<td class="text-right"><p>19.40</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>110%</p></td>
+<td class="text-right"><p>127.84</p></td>
+<td class="text-right"><p>97.36</p></td>
+<td class="text-right"><p>246.86</p></td>
+<td class="text-right"><p>170.14</p></td>
+<td class="text-right"><p>180.36</p></td>
+<td class="text-right"><p>27.57</p></td>
+</tr>
+</tbody>
+</table>
+<p>논문 시간은 PC와 실행 방식이 달라 절대값을 직접 비교하지 않는다. beta.1은 현재 PC에서도 논문과 비슷한 경향을 보인다. 작은 메쉬에서는 Gauss가, 큰 메쉬에서는 QR이 빠르다.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.8.2.png"><img alt="../_images/C.8.2.png" class="study-figure labelled-figure" src="media/C.8.2.png" style="width: 49.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.8.2</strong> Constraint Handling Time against the Number of Constraints on the Current PC, Single Run</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>같은 PC에서 beta.1과 비교하면 현재 QR은 0.16~0.47배로 줄었고 Gauss는 0.73~1.21배로 비슷하다. 그래서 현재 코드에서는 모든 메쉬에서 QR이 Gauss보다 빠르다. 큰 메쉬에서 QR이 유리하다는 논문의 결론은 그대로이고 차이는 더 커졌다. 50~80%에서 Gauss가 빠르거나 비슷했던 경향은 현재 코드에서 나타나지 않는다.</p>
+</section>
+<section id="id5">
+<span id="differences"></span><h2>5 논문과 달라진 점<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>과구속 처리 알고리즘의 구성은 논문과 같고 기준값도 <span class="math notranslate nohighlight">\(10^{-5}\)</span> 그대로이다. 다음 세 가지가 달라졌다.</p>
+<p class="caption-above"><strong>Table C.8.5</strong> 논문 이후 구현 변경 사항과 영향</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>부분</p></th>
+<th class="head"><p>논문 시점</p></th>
+<th class="head"><p>현재 코드</p></th>
+<th class="head"><p>효과</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>slave 후보 선택(두 방법 공통)</p></td>
+<td><p>식 순서대로 계수가 가장 큰 자유도를 선택</p></td>
+<td><p>가장 큰 자유도를 앞선 식이 이미 가져간 식은 후보를 마지막에 선택</p></td>
+<td><p>같은 절점의 반복 식이 우선 과구속으로 제거된다</p></td>
+</tr>
+<tr class="row-odd"><td><p>QR에 넘기는 식의 순서</p></td>
+<td><p>식이 만들어진 순서</p></td>
+<td><p>후보가 정해진 순서</p></td>
+<td><p>서로 무관한 식이 섞이지 않아 fill-in이 줄고 QR 시간이 줄어든다</p></td>
+</tr>
+<tr class="row-even"><td><p>Gauss 피벗</p></td>
+<td><p>행에서 가장 큰 값</p></td>
+<td><p>행과 열 모두에서 가장 큰 값(rook pivoting)</p></td>
+<td><p>소거 배수가 1 이하가 되어 종속 행을 독립으로 판정하지 않는다</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>후보 순서가 필요한 이유: 이 변경 없이 90% QR을 실행했을 때 중복 식 대신 수조 절점을 지반에 잇는 식이 사실상 빠져 첫 증분에서 발산한 적이 있다.</p></li>
+<li><p>식 순서가 필요한 이유: Eigen의 <code class="docutils literal notranslate"><span class="pre">SparseQR</span></code>은 <span class="math notranslate nohighlight">\(k\)</span>번째 피벗을 항상 <span class="math notranslate nohighlight">\(k\)</span>번째 행에 둔다. 식 순서와 후보 순서가 어긋나면 반사 변환이 무관한 식을 섞는다. 90%에서 R의 비영 원소가 약 1억 2,400만 개에서 약 105만 개로 줄었다.</p></li>
+<li><p>Gauss 피벗을 바꾼 이유: 행 안에서만 피벗을 고르면 소거 배수가 커진다(100%에서 최대 823배). 그 결과 0이어야 할 종속 행이 <span class="math notranslate nohighlight">\(2\times10^{-4}\)</span>로 남아 독립으로 판정되고, 소거 순서에 따라 100%의 과구속이 285개로 나올 수 있었다. 논문 3.2절의 “각 행에서 가장 큰 값을 피벗으로 고른다”는 설명은 현재 코드와 다르다.</p></li>
+</ul>
+<p>어느 자유도가 slave가 되는지는 논문 시점과 다를 수 있다. 같은 제약식을 만족하면 해는 같아야 하지만, 이 사례에서는 FSSI 모델의 시간이력 응답을 비교하지 않았다.</p>
+</section>
+<section id="id6">
+<span id="_5"></span><h2>6 한계<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>1증분까지만 계산하므로 논문 모델의 동적 응답은 비교하지 않는다. 이 모델은 탱크를 7.31 m 묻은 것이며, Step의 증분 수(<code class="docutils literal notranslate"><span class="pre">Uniform,0.02,1</span></code>)를 2670으로 늘리면 <span class="math notranslate nohighlight">\(x\)</span> 방향 El Centro 지진에 대한 응답을 구할 수 있다. 지반 블록의 굴착 깊이를 바꾸면 매립 깊이에 따른 응답도 비교할 수 있다. 지표에 놓인 같은 탱크의 지진 응답은 <a class="reference external" href="C.9-FSSI-Rectangular-Tank.html">C.9</a>에 있다.</p></li>
+<li><p>Gauss에서 버려지는 피벗은 최대 <span class="math notranslate nohighlight">\(8\times10^{-6}\)</span>로 기준값 <span class="math notranslate nohighlight">\(10^{-5}\)</span>에 가깝다. 남는 피벗의 최소값은 <span class="math notranslate nohighlight">\(1.3\times10^{-2}\)</span>이다.</p></li>
+<li><p>beta.1의 110% QR은 제약 처리를 마친 뒤 해석 준비 단계에서 비정상 종료했다. 표의 개수와 시간은 그 전에 출력된 값이다.</p></li>
+</ul>
+</section>
+<section id="id7">
+<span id="_6"></span><h2>7 입력 파일과 실행<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">Examples/C.8</span> <span class="pre">FSSI</span> <span class="pre">Over-Constraint</span> <span class="pre">Handling</span></code>에 있다. 작업 폴더로 해석 입력과 지진파 파일(<code class="docutils literal notranslate"><span class="pre">BaseMotion*.inp</span></code>)을 복사한 뒤 실행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer fssi100_QR.inp -n 8 -o result-QR
+hfAnalyzer fssi100_Gauss.inp -n 8 -o result-Gauss
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-o</span></code>에 같은 이름을 주면 앞의 HDB를 덮어쓰므로 이름을 구분한다. 1증분만 계산해도 결과 파일이 크고 기록에 시간이 걸린다. 50% 메쉬 QR 한 건에서 CSV와 HDB가 1 GB를 넘고, 30초 안에 끝나지 않았다.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>은 14개 입력을 입력 이름의 폴더에서 차례로 실행한다. <code class="docutils literal notranslate"><span class="pre">Result/constraint-handling-results.csv</span></code>에는 위 두 표의 값이, <code class="docutils literal notranslate"><span class="pre">Result/block-singular-values.csv</span></code>에는 특이값 확인 결과가 있다.</p>
+</section>
+<section id="id8">
+<span id="_7"></span><h2>8 참고문헌<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Cho, K., Yoon, H., Rhee, D.S., Lee, J.H. (2025), Application of the Q-Less QR Factorization to Resolve Sparse Linear Over-Constraints, Applied Sciences, 15, 13059. <a class="reference external" href="https://doi.org/10.3390/app152413059">https://doi.org/10.3390/app152413059</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.7-Nonconformal-FSI-Tank.html" class="btn btn-neutral float-left" title="C.7 비적합 메시의 유체–구조물 연결" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.9-FSSI-Rectangular-Tank.html" class="btn btn-neutral float-right" title="C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

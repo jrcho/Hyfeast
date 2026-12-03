@@ -1,0 +1,899 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-26 Fluid-Structure Interaction &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-26.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-27 Soil-Structure Interaction" href="TM-27.html" />
+    <link rel="prev" title="TM-25 차량-교량 상호작용 해석" href="TM-25.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-26.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-26.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-26 Fluid–Structure Interaction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">26.1 이론</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">26.2 비적합 경계 메쉬</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">26.2.1 형상함수를 고려한 방법(비평활 함수 적분에 의한 방법)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">26.2.2 구속조건을 적용하는 방법</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">26.3 고유모드 및 모달해석</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6">26.3.1 유체</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">26.3.2 유체-구조 연성계</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">26.3.3 슬로싱 모드 판별</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">26.4 음향 원역</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id10">26.4.1 요소층의 반사계수</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">26.4.2 요소 행렬</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#super-element">26.4.3 Super element의 구성</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">26.5 요소와 경계조건</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sensor">26.6 Sensor 기능</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#visual-displacement">26.7 유사 변위(Visual Displacement)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">26.8 주의사항</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">26.9 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-26 Fluid-Structure Interaction</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-26-fluid-structure-interaction">
+<h1>TM-26 Fluid-Structure Interaction<a class="headerlink" href="#tm-26-fluid-structure-interaction" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-26 FSI.docx | LastWriteTimeUtc: 2026-12-03T05:22:11.213768Z -->
+<section id="id1">
+<span id="261"></span><h2>26.1 이론<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>비점성 압축성 유체의 파전파는 다음과 같은 wave equation으로 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla^{2}p = \frac{1}{c^{2}}\frac{\partial^{2}p}{\partial t^{2}}
+
+\]</div><span class="equation-number">(26.1)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(p = p(x,y,z;t)\)</span>인 유체 동압력(hydrodynamic pressure)이다. 압력은 압축상태가 +로 정의된다. c는 유체내 압축파의 속도로 <span class="math notranslate nohighlight">\(\sqrt{K/\rho}\)</span>이다(물의 경우 <span class="math notranslate nohighlight">\(K = 2.1904E9\ Pa,\ \rho = 1000\ kg/m^{3},\)</span>c=1,480 m/s). 유체입자의 운동 <span class="math notranslate nohighlight">\((u,v,w)\)</span>과 동압력의 관계는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\ddot{\mathbf{u}} = - \frac{1}{\rho}\nabla p,\ \ \ \ or&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ddot{u} = - \frac{1}{\rho}\frac{\partial p}{\partial x},\ \ \ \ \ \ddot{v} = - \frac{1}{\rho}\frac{\partial p}{\partial y},\ \ \ \ \ \ddot{w} = - \frac{1}{\rho}\frac{\partial p}{\partial z}&#92;)</span></td>
+<td class="equation-number">(26.2)</td>
+</tr>
+</table>
+</div><p>유체의 경계에서는 필드 변수인 <span class="math notranslate nohighlight">\(p\)</span>의 값이 주어진 essential boundary condition과 그 플럭스(flux, <span class="math notranslate nohighlight">\(\frac{\partial p}{\partial n}\)</span>)이 주어지는 natural boundary condition이 가능하다. 특수한 경계조건으로는 impedance boundary 등이 있다(Cook et al., 2002).</p>
+<div class="theory-table"><table>
+<tr>
+<td>Essential boundary condition</td>
+<td><span class="math notranslate nohighlight">&#92;(p\left( \mathbf{x} \right) = p_{0}\left( \mathbf{x} \right)&#92;)</span></td>
+<td class="equation-number">(26.3)</td>
+</tr>
+<tr>
+<td>Natural boundary condition</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = \left( \frac{\partial p}{\partial n} \right)_{0}&#92;)</span></td>
+<td class="equation-number">(26.4)</td>
+</tr>
+<tr>
+<td>Impedance boundary condition</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - a\ddot{p} - b\dot{p}&#92;)</span></td>
+<td class="equation-number">(26.5)</td>
+</tr>
+</table>
+</div><p>Impedance boundary를 이용하면 계수 a, b를 설정에 따라 아래와 같은 유체 자유 표면에서의 표면 유동(sloshing)이나, 무한 영역의 non-reflecting boundary 등을 모사할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Sloshing on free surface</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - \frac{1}{g}\ddot{p}&#92;)</span></td>
+<td class="equation-number">(26.6)</td>
+</tr>
+<tr>
+<td>Non-reflecting boundary<br>(boundary absorption)</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - \frac{\beta}{c}\dot{p}&#92;)</span></td>
+<td class="equation-number">(26.7)</td>
+</tr>
+</table>
+</div><p>한편 고체와 연결되어 있는 경계면에서는 다음과 같은 조건을 만족해야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Fluid-solid interface</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - \rho{\ddot{u}}_{n}&#92;)</span></td>
+<td class="equation-number">(26.8)</td>
+</tr>
+</table>
+</div><p>정식화를 위해 weighted residual method를 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{w\left( \mathbf{x} \right)\left\lbrack \nabla^{2}p\left( \mathbf{x} \right) - \frac{1}{c^{2}}\ddot{p}(\mathbf{x}) \right\rbrack d\Omega} = 0
+
+\]</div><span class="equation-number">(26.9)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(w\left( \mathbf{x} \right)\)</span>는 가중함수(weighting function)이다. 다변수(multi-variables)에 대한 부분적분(integration by parts)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{f\left( \mathbf{x} \right)\nabla \cdot \mathbf{v}\left( \mathbf{x} \right)d\Omega} = \int_{\Gamma}^{}{f\left( \mathbf{x} \right)\mathbf{v}\left( \mathbf{x} \right)\mathbf{\cdot n}d\Gamma} - \int_{\Omega}^{}{\nabla f\left( \mathbf{x} \right) \cdot \mathbf{v}\left( \mathbf{x} \right)d\Omega}
+
+\]</div><span class="equation-number">(26.10)</span></div>
+<p>을 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{w\left( \mathbf{x} \right)\nabla^{2}p\left( \mathbf{x} \right)d\Omega} = \int_{\Gamma}^{}{w\nabla p \cdot \mathbf{n}d\Gamma} - \int_{\Omega}^{}{\nabla w \cdot \nabla pd\Omega}
+
+\]</div><span class="equation-number">(26.11)</span></div>
+<p>따라서 (26.9)를 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{c^{2}}\int_{\Omega}^{}{w\left( \mathbf{x} \right)\ddot{p}(\mathbf{x})d\Omega} + \int_{\Omega}^{}{\nabla w \cdot \nabla pd\Omega} = \int_{\Gamma}^{}{w\left( \mathbf{x} \right)\frac{\partial p}{\partial n}d\Gamma}
+
+\]</div><span class="equation-number">(26.12)</span></div>
+<p>유한요소망을 구성한 후 각 요소에 대해 이산화를 도입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p^{e} = N_{I}\left( \mathbf{x} \right)p_{I}^{e},\ \ w^{e} = N_{I}\left( \mathbf{x} \right)w_{I}^{e},
+
+\]</div><span class="equation-number">(26.13)</span></div>
+<p>위에서 위첨자 e는 요소를 의미하고,<span class="math notranslate nohighlight">\(\ N_{I}\left( \mathbf{x} \right)\)</span>는 형상함수, 아래첨자 I는 요소 절점을 의미한다. (26.12)에 대입하고 임의의 파라미터 <span class="math notranslate nohighlight">\(w_{I}\)</span>에 대해 만족하도록 정리하면 다음과 같은 유한요소방정식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}^{e}{\ddot{\mathbf{p}}}^{e} + \mathbf{K}^{e}\mathbf{p}^{e} = \mathbf{F}^{e}
+
+\]</div><span class="equation-number">(26.14)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{IJ}^{e} = \frac{1}{c^{2}}\int_{\Omega}^{}{N_{I}N_{J}d\Omega} = \frac{\rho}{K}\int_{\Omega}^{}{N_{I}N_{J}d\Omega}
+
+\]</div><span class="equation-number">(26.15)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+K_{IJ}^{e} = \int_{\Omega}^{}{\left( \frac{dN_{I}}{dx}\frac{dN_{J}}{dx} + \frac{dN_{I}}{dy}\frac{dN_{J}}{dy} + \frac{dN_{I}}{dz}\frac{dN_{J}}{dz} \right)d\Omega}
+
+\]</div><span class="equation-number">(26.16)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma}
+
+\]</div><span class="equation-number">(26.17)</span></div>
+<p>어셈블된 형태의 전체 운동방정식으로 표현할 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{p}\ddot{\mathbf{p}} + \mathbf{K}_{p}\mathbf{p} = \mathbf{F}_{p}
+
+\]</div><span class="equation-number">(26.18)</span></div>
+<p>여기에서 아래첨자 p는 유체의 파전파임을 강조하기 위해 도입된 것이고, <span class="math notranslate nohighlight">\(\mathbf{M}_{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{M}^{e}\mathbf{,}\mathbf{K}_{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{K}^{e}\mathbf{,}\mathbf{F}_{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{F}^{e}\mathbf{\ }\mathbf{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{p}^{e}\)</span> 등과 같다.</p>
+<p>Essential boundary condition은 이산화 수행시 적합한 압력장을 고려하는 것으로 이미 고려되어 있다. Natural boundary condition은 (26.17)과 같이 계산된다. Impedance boundary 에서는 지배방정식의 형태가 변경된다. Impedance boundary에서의 하중 기여분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma} = - a\int_{\Gamma}^{}{N_{I}\ddot{p}\ d\Gamma} - b\int_{\Gamma}^{}{N_{I}\dot{p}\ d\Gamma} = - a\int_{\Gamma}^{}{N_{I}N_{J}\ d\Gamma}{\ddot{p}}_{J} - b\int_{\Gamma}^{}{N_{I}N_{J}\ d\Gamma}{\dot{p}}_{J} = - \mathbf{M}_{i}^{e}{\ddot{\mathbf{p}}}^{e} - \mathbf{C}_{i}^{e}{\dot{\mathbf{p}}}^{e}
+
+\]</div><span class="equation-number">(26.19)</span></div>
+<p>따라서 지배방정식은 다음과 같이 경계의 영향으로 인한 부가 질량과 부가 감쇠를 가지는 형태로 표현되게 된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{(}\mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)}\ddot{\mathbf{p}} + \mathbf{C}_{i}\dot{\mathbf{p}}\mathbf{+}\mathbf{K}_{p}\mathbf{p} = \mathbf{F}_{p}
+
+\]</div><span class="equation-number">(26.20)</span></div>
+<p>만약 고체 매질과의 연계된 계를 고려할 경우 고체-유체 경계면의 처리가 필요하다. 고체 영역에 대한 지배방정식은 다음과 같다고 가정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}\ddot{\mathbf{u}} + \mathbf{C}\dot{\mathbf{u}} + \mathbf{Ku} = \mathbf{F}
+
+\]</div><span class="equation-number">(26.21)</span></div>
+<p>또한 경계에서의 변위는 다음과 같이 보간된다고 가정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}\left( \mathbf{x} \right) = \begin{bmatrix} u &amp; v &amp; w \end{bmatrix}^{T} = N_{I}\mathbf{u}_{I}
+
+\]</div><span class="equation-number">(26.22)</span></div>
+<p>여기에서 경계면의 고체 역시 유체와 동일한 형상함수를 가정하였다. 법선벡터 <span class="math notranslate nohighlight">\(\mathbf{n =}\begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}^{T}\)</span>를 이용하면 법선 방향 변위 <span class="math notranslate nohighlight">\(u_{n}\left( \mathbf{x} \right)\)</span>는 다음과 같이 표현된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u_{n}\left( \mathbf{x} \right) = \begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}\begin{bmatrix} u(\mathbf{x}) \\ v(\mathbf{x}) \\ w(\mathbf{x}) \end{bmatrix} = \begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}N_{I}\begin{bmatrix} u_{I} \\ v_{I} \\ w_{I} \end{bmatrix} = {\widetilde{\mathbf{N}}}_{I}\mathbf{u}_{I}
+
+\]</div><span class="equation-number">(26.23)</span></div>
+<p>(26.17)에서 유체 영역 입장에서 고체의 운동에 의한 하중의 기여분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}{\ddot{u}}_{n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}{\widetilde{\mathbf{N}}}_{J}d\Gamma}{\ddot{\mathbf{u}}}_{J} = - \rho\mathbf{S}_{IJ}{\ddot{\mathbf{u}}}_{J}
+
+\]</div><span class="equation-number">(26.24)</span></div>
+<p>반대로 (26.21)에서 고체에 가력되는 유체의 압력에 의한 하중 기여분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F}_{I} = \begin{bmatrix} F_{xI} \\ F_{yI} \\ F_{zI} \end{bmatrix} = \int_{\Gamma}^{}{N_{I}\mathbf{n}pd\Gamma} = \int_{\Gamma}^{}{{\widetilde{\mathbf{N}}}_{I}^{T}N_{J}d\Gamma}p_{J} = \mathbf{S}_{IJ}^{T}p_{J}
+
+\]</div><span class="equation-number">(26.25)</span></div>
+<p>따라서 연계된 계의 방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{F}_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.26)</span></div>
+<p>지진 해석시 <span class="math notranslate nohighlight">\(\mathbf{F}_{p}\mathbf{= 0}\)</span>이고, 지반운동 <span class="math notranslate nohighlight">\({\ddot{u}}_{g}\)</span>에 대한 상대운동 <span class="math notranslate nohighlight">\(\mathbf{u}^{r}\)</span>으로 표현되는 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{r} = \mathbf{u - r}u_{g}
+
+\]</div><span class="equation-number">(26.27)</span></div>
+<p>따라서 상대운동으로 지진하중을 적용하는 경우 다음과 같이 식이 변경된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{r} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ 0 &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{r} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{r} \\ \mathbf{p} \end{bmatrix} = - \begin{bmatrix} \mathbf{M} \\ \rho\mathbf{S} \end{bmatrix}\mathbf{r}{\ddot{u}}_{g}
+
+\]</div><span class="equation-number">(26.28)</span></div>
+<p>유체만으로 모델링된 경우 지진 해석하는 경우, 강체로 가정할 수 있는 고체와의 경계에서 지진하중이 작용하게 된다. 따라서 지배방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\lbrack \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \right\rbrack\ddot{\mathbf{p}}\mathbf{+}\mathbf{C}_{i}\dot{\mathbf{p}}\mathbf{+}\mathbf{K}_{p}\mathbf{p} = - \rho\mathbf{Sr}{\ddot{u}}_{g}&#92;)</span></td>
+<td></td>
+<td class="equation-number">(26.29)</td>
+</tr>
+</table>
+</div><p>Remark.</p>
+<div class="theory-table"><table>
+<tr>
+<td>1. 본 연구에서는 무한영역을 처리하는 데 Sommerfeld radiation condition에 실험에서 결정되는 계수 <span class="math notranslate nohighlight">&#92;(\beta&#92;)</span>를 고려하여 부가 감쇠 행렬을 구성하는 방식을 적용하였다. 무한영역은 (26.7)의 non-reflecting boundary만으로 처리할 수도 있고, 진행 방향으로 중간점 적분한 음향 요소층의 끝단에 <span class="math notranslate nohighlight">&#92;(\beta = 1&#92;)</span>인 (26.7)을 부과하여 처리할 수도 있다. 음향 원역은 26.4절에서 설명한다.<br>2. ABAQUS의 impedance (경계조건)으로 <span class="math notranslate nohighlight">&#92;({\dot{u}}_{n} = \frac{1}{k_{1}}\ \dot{p} + \frac{1}{c_{1}}p&#92;)</span>형태를 사용하고 있다. 따라서 (26.8)의 관계를 적용하여 본 연구에서 도입한 impedance factor와 비교하면 <span class="math notranslate nohighlight">&#92;(a = \frac{\rho}{k_{1}},\ b = \frac{\rho}{c_{1}}&#92;)</span>에 해당한다.<br>3. 비압축성 유체(<span class="math notranslate nohighlight">&#92;(K \rightarrow \infty&#92;)</span>)의 지배방정식은 <span class="math notranslate nohighlight">&#92;(\nabla^{2}p = 0&#92;)</span> 이며, 유한요소 정식화를 수행하면 질량행렬이 존재하지 않게 된다.<br>4. 비압축성 유체(<span class="math notranslate nohighlight">&#92;(K \rightarrow \infty&#92;)</span>)이고, impedance boundary가 없다면 동압력에 대한 질량행렬, 감쇠행렬이 없다. 따라서 유체에 대한 지배방정식은 다음과 같으며, 질량이 필요한 고유치 해석이 되지 않는다.<br><div class="numbered-equation"><div class="math notranslate nohighlight">&#92;[\mathbf{K}_{p}\mathbf{p} = \mathbf{F}_{p}&#92;]</div><span class="equation-number">(26.30)</span></div><br>5. 또한 연계된 계의 방정식은 다음과 같다.<br><div class="numbered-equation"><div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{0} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{F}_{p} \end{bmatrix}&#92;]</div><span class="equation-number">(26.31)</span></div><br>이 식은 정리하면 고체 입장에서 다음과 같이 유체는 부가질량을 갖는 시스템이다.<br><div class="numbered-equation"><div class="math notranslate nohighlight">&#92;[(\mathbf{M} + \rho\mathbf{S}^{T}\mathbf{K}_{p}^{- 1}\mathbf{S})\ddot{\mathbf{u}} + \mathbf{C}\dot{\mathbf{u}} + \mathbf{Ku} = \mathbf{F} + \mathbf{S}^{T}\mathbf{K}_{p}^{- 1}\mathbf{F}_{p}&#92;]</div><span class="equation-number">(26.32)</span></div></td>
+</tr>
+</table>
+</div></section>
+<section id="id2">
+<span id="262"></span><h2>26.2 비적합 경계 메쉬<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>식 (26.22)~(26.28)은 고체와 유체의 경계면 메쉬가 일치하는 경우(conformal mesh)에 적용가능하다. 모델링 편의상 고체와 유체를 독립적으로 모델링하는 경우 경계면에서 양측의 메쉬는 일치하지 않는다(nonconformal mesh). 경계면에서 비적합 메쉬인 경우에는 (1) 서로 다른 형상함수를 고려하여 정식화를 수행하거나, (2) 구속조건을 적용하는 등의 방법을 적용할 수 있다.</p>
+<section id="id3">
+<span id="2621"></span><h3>26.2.1 형상함수를 고려한 방법(비평활 함수 적분에 의한 방법)<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>식 (26.22)~(26.28)의 정식화와 달리 고체 영역에서의 형상함수를 <span class="math notranslate nohighlight">\(N_{I}^{s}\)</span>로 표기한다. (26.22)~(26.28)의 정식화를 적용하면 다만 유체와 고체를 연결하는 행렬인 S만 다음과 같이 다르게 정의된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S}_{IJ} = \int_{\Gamma}^{}{N_{I}{\widetilde{\mathbf{N}}}_{J}^{s}d\Gamma}
+
+\]</div><span class="equation-number">(26.33)</span></div>
+<p>위 식에서 <span class="math notranslate nohighlight">\(N_{I}\)</span>는 유체 경계면의 형상함수이고 <span class="math notranslate nohighlight">\({\widetilde{\mathbf{N}}}_{J}^{s} = \begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}N_{J}^{s}\)</span>로 고체 경계면의 형상함수에 방향벡터를 곱한 것이다. 위식의 적분은 경계면을 따라 이루어 지게 된다. 경계면을 따라 양측의 형상함수는 piece-wise continuous 함수이므로, 두 형상함수의 곱은 piece-wise continous 함수이나, smooth 하지는 않다. 따라서 적분의 정밀도를 높일 필요가 있다. 이 연구에서는 유체측 경계면(surface)을 구성하는 개별 경계면(face) 를 따라 적분을 수행한다. 2차원 2절점 face인 경우 5개의 적분점이, 3차원에서 4절점 face인 경우 5*5 Gauss Legendre Integration을, 3절점 face의 경우 12 적분점을 사용한다.</p>
+</section>
+<section id="id4">
+<span id="2622"></span><h3>26.2.2 구속조건을 적용하는 방법<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>유체측 경계면의 절점압력에 대응하는 법선 방향 변위 자유도를 내부 자유도로 생성한 후 이를 고체측 경계면의 자유도로 구속조건으로 연결하는 방식을 적용할 수 있다. 유체측 경계면의 법선 방향의 자유도 <span class="math notranslate nohighlight">\(u_{I}^{n}\)</span>는 다음과 나타낼 수 있다. 유체 영역 입장에서 고체의 운동에 의한 하중의 기여분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}{\ddot{u}}_{n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}N_{J}d\Gamma}{\ddot{u}}_{nJ} = - \rho Q_{IJ}{\ddot{u}}_{nJ}
+
+\]</div><span class="equation-number">(26.34)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(N_{I}\)</span> 는 유체측 경계면의 형상함수이다. 고체에 가력되는 유체의 압력에 의한 하중 기여분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{nI} = \int_{\Gamma}^{}{N_{I}pd\Gamma} = \int_{\Gamma}^{}{N_{I}N_{J}d\Gamma}p_{J} = Q_{IJ}p_{J}
+
+\]</div><span class="equation-number">(26.35)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(F_{nI}\)</span> 는 고체에 가력되는 유체 압력의 기여분으로 경계면에서 법선방향의 하중이다. 유체와 유체경계면의 영향을 고려한 지배방정식은 다음과 같이 표시할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{0} &amp; \mathbf{0} \\ \rho\mathbf{Q} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{n} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{0} &amp; \mathbf{0} \\ 0 &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{n} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{0} &amp; \mathbf{-}\mathbf{Q}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{n} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{F}_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.36)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{Q =}\lbrack Q_{IJ}\rbrack\)</span> 이고, <span class="math notranslate nohighlight">\(\mathbf{Q}^{T}\mathbf{= Q}\)</span>로 대칭행렬이다. 위식에서 전치행렬 <span class="math notranslate nohighlight">\(\mathbf{Q}^{T}\)</span>을 도입한 것은 앞서 수식과 일관성을 유지하기 위해서이다. 따라서, 전체 방정식은</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \rho\mathbf{Q} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ {\ddot{\mathbf{u}}}^{n} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ 0 &amp; \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ {\dot{\mathbf{u}}}^{n} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-}\mathbf{Q}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{u}^{n} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{0} \\ \mathbf{F}_{p} \end{bmatrix}&#92;)</span></td>
+<td></td>
+<td class="equation-number">(26.37)</td>
+</tr>
+</table>
+</div><p>이고, 이식은 다음의 구속방정식을 동시에 만족해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(26.38)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{u}^{n} = \left\lbrack u_{I}^{n} \right\rbrack^{T}\)</span>이고, T는 구속행렬이다. 이 식은 다음으로부터 구성할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u_{I}^{n} = \begin{bmatrix} n_{Ix} &amp; n_{Iy} &amp; n_{Iz} \end{bmatrix}\begin{bmatrix} u(\mathbf{x}) \\ v(\mathbf{x}) \\ w(\mathbf{x}) \end{bmatrix} = \begin{bmatrix} n_{Ix} &amp; n_{Iy} &amp; n_{Iz} \end{bmatrix}N_{J}^{s}\left( \mathbf{r} \right)\begin{bmatrix} u_{J} \\ v_{J} \\ w_{J} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.39)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{n}_{I}\mathbf{=}\begin{bmatrix} n_{Ix} &amp; n_{Iy} &amp; n_{Iz} \end{bmatrix}^{T}\)</span> 은 I점에서 법선벡터이고, <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>는 유체의 압력이 정의되는 점의 좌표이다. <span class="math notranslate nohighlight">\(N_{J}^{s}\)</span>는 고체면의 형상함수이고, <span class="math notranslate nohighlight">\(\begin{bmatrix} u_{J} &amp; v_{J} &amp; w_{J} \end{bmatrix}^{T}\)</span>는 I점이 연결된 고체면의 절점자유도이다. 풀어서 쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u_{I}^{n} = \begin{bmatrix} n_{Ix}N_{1} &amp; n_{Iy}N_{1} &amp; n_{Iz}N_{1} &amp; n_{Ix}N_{2} &amp; n_{Iy}N_{2} &amp; n_{Iz}N_{2} &amp; \ldots \end{bmatrix}\left\lbrack \begin{array}{r} \begin{array}{r} \begin{matrix} u_{1} \\ v_{1} \\ w_{1} \end{matrix} \\ \begin{matrix} u_{2} \\ v_{2} \\ w_{2} \end{matrix} \end{array} \\ \begin{matrix}  \\  \vdots \\  \end{matrix} \end{array} \right\rbrack
+
+\]</div><span class="equation-number">(26.40)</span></div>
+<p>지진 해석이고, 유체에 작용하는 하중이 없고(<span class="math notranslate nohighlight">\(\mathbf{F}_{p}\mathbf{= 0}\)</span>), 지반운동 <span class="math notranslate nohighlight">\({\ddot{u}}_{g}\)</span>에 대한 상대운동 <span class="math notranslate nohighlight">\(\mathbf{u}^{r}\)</span>으로 표현되는 경우 <span class="math notranslate nohighlight">\(\mathbf{u}^{r} = \mathbf{u - r}u_{g}\)</span> 이다. <span class="math notranslate nohighlight">\(\mathbf{u}^{n}\)</span>에 대응하는 상대운동 <span class="math notranslate nohighlight">\(\mathbf{u}^{rn}\)</span>는 <span class="math notranslate nohighlight">\(\mathbf{u}^{rn}\mathbf{=}\mathbf{T}\mathbf{u}^{r}\)</span>로 표시할 수 있고, <span class="math notranslate nohighlight">\(\mathbf{u}^{n}\mathbf{=}\mathbf{u}^{rn}\mathbf{+}\mathbf{Tr}u_{g}\)</span> 이다. 따라서 상대운동으로 지진하중을 적용하는 경우 다음과 같이 식이 변경된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \rho\mathbf{Q} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{r} \\ {\ddot{\mathbf{u}}}^{rn} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ 0 &amp; \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{r} \\ {\dot{\mathbf{u}}}^{rn} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-}\mathbf{Q}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{r} \\ \mathbf{u}^{rn} \\ \mathbf{p} \end{bmatrix} = - \begin{bmatrix} \mathbf{M} \\ \mathbf{0} \\ \rho\mathbf{QT} \end{bmatrix}\mathbf{r}{\ddot{u}}_{g}&#92;)</span></td>
+<td></td>
+<td class="equation-number">(26.41)</td>
+</tr>
+</table>
+</div><p>이식은 다음의 구속방정식을 동시에 만족해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{rn}\mathbf{=}\mathbf{T}\mathbf{u}^{r}
+
+\]</div><span class="equation-number">(26.42)</span></div>
+<p><img alt="" src="media/TM-26/image001.png" /></p>
+<p class="caption-below"><strong>Figure 26.1</strong> Schematic drawings on nodal directors and constraints</p>
+</section>
+</section>
+<section id="id5">
+<span id="263"></span><h2>26.3 고유모드 및 모달해석<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<span id="2631"></span><h3>26.3.1 유체<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>유체 시스템에서 감쇠를 고려하지 않는 경우 고유치 문제는 다음과 같은 외부가진이 없는 시스템을 대상으로 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{(}\mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)}\ddot{\mathbf{p}} + \mathbf{K}_{p}\mathbf{p} = \mathbf{0}
+
+\]</div><span class="equation-number">(26.43)</span></div>
+<p>이 식에 대응하는 고유치 문제는 일반 고체 문제를 풀때와 동일하게 구성하고 그 해를 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{p}\mathbf{\phi}_{p} = \lambda\mathbf{(}\mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)}\mathbf{\phi}_{p}\mathbf{\ }
+
+\]</div><span class="equation-number">(26.44)</span></div>
+<p>일반 구조계 문제처럼 모달 질량(보통 modal acoustic inertia로 부름), 모달 강성(보통 modal compressible energy로 부름) 을 정의할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(I_{p,r} = \mathbf{\phi}_{p,r}^{T}\left( \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \right)\mathbf{\phi}_{p,r}&#92;)</span></td>
+<td class="equation-number">(26.45)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(C_{p,r} = \mathbf{\phi}_{p,r}^{T}\mathbf{K}_{p}\mathbf{\phi}_{p,r}&#92;)</span></td>
+<td class="equation-number">(26.46)</td>
+</tr>
+</table>
+</div><p>만약 mass orthogonalization(<span class="math notranslate nohighlight">\(\mathbf{\phi}_{p,s}^{T}\left( \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \right)\mathbf{\phi}_{p,s}\mathbf{=}\delta_{rs})\)</span>을 적용했다면, <span class="math notranslate nohighlight">\(I_{p,r} = 1\)</span>이다. 만약 모달해석을 수행하는 경우 대칭계이므로 구조계 문제처럼 문제 해결이 가능하다.</p>
+</section>
+<section id="id7">
+<span id="2632-"></span><h3>26.3.2 유체-구조 연성계<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>유체와 구조물이 연계된 시스템에서 감쇠를 고려하지 않는 경우 고유치 문제는 다음과 같은 외부가진이 없는 시스템을 대상으로 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.47)</span></div>
+<p>이 식에 대응하는 고유치 문제는 다음과 같이 구성된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\mathbf{-}\omega^{2}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix} \right)\begin{bmatrix} \mathbf{\phi}_{u} \\ \mathbf{\phi}_{p} \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.48)</span></div>
+<p>비대칭 행렬인 경우 고유치는 복소수가 될 수 있지만, 적절한 변환을 통해 (26.48)의 고유치가 실수임을 알 수 있다(Abaqus, 2016). 보조변수(auxiliary variables) <span class="math notranslate nohighlight">\(\mathbf{\psi} = \mathbf{\phi}_{u}/\omega^{2}\)</span>를 도입하고, <span class="math notranslate nohighlight">\(\mathbf{K}_{p}\mathbf{\psi} = \mathbf{K}_{p}\mathbf{\phi}_{p}/\omega^{2}\)</span>임을 이용하여 식을 확대(augment)하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} &amp; \mathbf{0} \\ \mathbf{-}\mathbf{S} &amp; \mathbf{- (M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)/}\rho &amp; \mathbf{K}_{p}/\rho \\ \mathbf{0} &amp; \mathbf{K}_{p}/\rho &amp; \mathbf{0} \end{bmatrix}\mathbf{-}\omega^{2}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{K}_{p}/\rho \end{bmatrix} \right)\begin{bmatrix} \mathbf{\phi}_{u} \\ \mathbf{\phi}_{p} \\ \mathbf{\ \psi\ } \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{0} \\ \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.49)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{K}_{p}\)</span>가 대칭이므로, 시스템 질량 및 강성 행렬은 대칭행렬이다. 따라서 실수인 고유치를 갖는다.</p>
+<p>Hyfeast에서는 (26.49)와 같은 변환없이 (26.48)을 직접 사용하고 있으며 Arpack에서 제공하는 비대칭행렬에 대한 고유치 솔버를 적용한다. 비대칭계이므로 다음과 같은 우고유치문제와 좌고유치문제를 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{c}\mathbf{\phi =}\lambda\mathbf{M}_{c}\mathbf{\phi,\ \ }\mathbf{\ }\mathbf{\psi}^{T}\mathbf{K}_{c}\mathbf{=}\lambda\mathbf{\psi}^{T}\mathbf{M}_{c}
+
+\]</div><span class="equation-number">(26.50)</span></div>
+<p>여기에서 다음과 같이 정의하기로 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}_{c}\mathbf{=}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\mathbf{,\ \ }\mathbf{M}_{c}\mathbf{=}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\mathbf{\ }&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\phi =}\begin{bmatrix} \mathbf{\phi}_{u} \\ \mathbf{\phi}_{p} \end{bmatrix}\mathbf{,\ }\mathbf{\psi =}\begin{bmatrix} \mathbf{\psi}_{u} \\ \mathbf{\psi}_{p} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(26.51)</td>
+</tr>
+</table>
+</div><p>고유치 문제를 풀고 Bi-orthogonalization을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\psi}_{r}^{T}\mathbf{M}_{c}\mathbf{\phi}_{s}\mathbf{=}\mathbf{\delta}_{rs}
+
+\]</div><span class="equation-number">(26.52)</span></div>
+<p>이식은 다시 쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{\psi}_{u,r}^{T}\mathbf{\ } &amp; \mathbf{\psi}_{p,r}^{T}\mathbf{\ \ } \end{bmatrix}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \mathbf{\phi}_{u,r} \\ \mathbf{\phi}_{p,r} \end{bmatrix}\mathbf{=}\mathbf{\delta}_{rs}
+
+\]</div><span class="equation-number">(26.53)</span></div>
+<p>유체-구조 연성계의 원래 지배방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{F}_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.54)</span></div>
+<p>지진응답을 지반운동에 대한 상대운동으로 표현하는 경우, 구조변위만 상대변위로 두고 유체압력은 그대로 사용한다. 이때 지반가속도에 의한 관성하중이 우변에 나타나며 식 (26.54)는 다음과 같이 된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{r} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ 0 &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{r} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{r} \\ \mathbf{p} \end{bmatrix} = - \begin{bmatrix} \mathbf{M} \\ \rho\mathbf{S} \end{bmatrix}\mathbf{r}{\ddot{u}}_{g}
+
+\]</div><span class="equation-number">(26.55)</span></div>
+<p>식 (26.55)에서 지반의 강체운동 성분을 분리하여도 좌변의 질량 및 강성 연산자는 식 (26.54)와 동일하므로, 식 (26.48)에서 구한 좌·우 고유모드를 상대응답의 기저로 그대로 사용할 수 있다. 따라서 상대응답을 우고유벡터로 전개하여 식 (26.55)에 대입하고, 대응하는 좌고유벡터를 곱하여 투영한다. 식 (26.52)의 쌍직교 정규화를 적용하고 감쇠를 모드별 감쇠비로 표현하면 각 모달좌표에 대한 방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\overset{¨}{q}}_{r}(t) + 2\omega_{r}\xi_{r}{\overset{˙}{q}}_{r}(t) + \omega_{r}^{2}q_{r}(t) = - \Gamma_{j,r}^{L}{\ddot{u}}_{g}(t)
+
+\]</div><span class="equation-number">(26.56)</span></div>
+<p>식 (26.56)의 좌모드참여계수는 지반가속도 하중패턴이 해당 모드를 직접 가진하는 크기를 나타낸다. 식 (26.52)의 쌍직교 정규화를 적용하면 다음과 같이 쓸 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Gamma_{j,r}^{L} = \mathbf{\psi}_{r}^{T}\mathbf{M}_{c}\mathbf{r}_{c,j}\mathbf{=}\begin{bmatrix} \mathbf{\psi}_{u,r}^{T}\mathbf{\ } &amp; \mathbf{\psi}_{p,r}^{T}\mathbf{\ \ } \end{bmatrix}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \mathbf{r}_{j} \\ \mathbf{0} \end{bmatrix}\mathbf{=}\mathbf{\psi}_{u,r}^{T}\mathbf{M}\mathbf{r}_{j}\mathbf{+}\mathbf{\psi}_{p,r}^{T}\rho\mathbf{S}\mathbf{r}_{j}
+
+\]</div><span class="equation-number">(26.57)</span></div>
+<p>식 (26.57)은 좌고유벡터가 지반가속도 하중을 모달좌표에 투영하는 역할을 나타낸다. 여기서 하중패턴 <span class="math notranslate nohighlight">\(\mathbf{s}_{j} = \mathbf{M}_{c}\mathbf{r}_{c,j}\)</span>는 연성계 질량행렬과 가진 방향의 영향벡터를 곱하여 얻는다. 좌고유벡터는 모달 가진을 결정하고 우고유벡터는 물리 응답을 회복하므로, 비대칭계에서는 두 벡터의 역할을 구분하여야 한다.</p>
+<p>관심 주파수 대역에서 가진 참여도가 작은 모드를 선별할 때에는 좌모드참여계수의 상대 크기인 MPR (modal participation ratio)을 사용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{MPR}_{j,r} = \frac{\left| \Gamma_{j,r}^{L} \right|}{\max_{m \in M_{b}}\left| \Gamma_{j,m}^{L} \right|\mathbf{\ }}\mathbf{=}\frac{\left| \mathbf{\psi}_{r}^{T}\mathbf{s}_{j} \right|}{\max_{m \in M_{b}}\left| \mathbf{\psi}_{m}^{T}\mathbf{s}_{j} \right|\mathbf{\ }}\mathbf{\ \ }
+
+\]</div><span class="equation-number">(26.58)</span></div>
+<p>식 (26.58)의 분모는 참여도 필터를 적용하기 전에 관심 대역에 들어온 후보 모드 집합에서 구한 방향별 최대 좌모드참여계수이다. MPR은 같은 좌표 단위와 좌·우 고유벡터 정규화 규칙 아래에서 비교하는 상대 가진 지표이며, 물리적인 질량 분율이나 응답 오차의 상한이 아니다. 비대칭계에서도 일반화 유효모달질량을 대수적으로 정의할 수 있으나 모드별 항의 부호가 일정하지 않아 부분 누적값이 단조롭게 증가하지 않는다. 따라서 누적 EMMR을 절단 기준으로 사용하지 않으며 MPR도 누적하지 않는다. 관심 대역 또는 후보 집합이 바뀌면 식 (26.58)의 분모도 바뀌므로 비교 조건과 함께 명시하여야 한다.</p>
+</section>
+<section id="id8">
+<span id="2633"></span><h3>26.3.3 슬로싱 모드 판별<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>자유수면의 중력 복원력을 포함하는 유체-구조 연성계에서는 대류모드와 그 밖의 모드에 서로 다른 모달감쇠비를 적용할 수 있다. 모드 형상을 육안으로 확인하지 않고 판별하기 위하여, 복원된 우고유벡터에서 전체 저장에너지와 자유수면 저장에너지의 비율을 평가한다.</p>
+<p>전체 저장에너지는 활성 요소의 탄성·저장에너지와 저장에너지를 갖는 보존적 구속조건의 기여를 중복 없이 합산한다. 자유수면 에너지는 양의 복원항을 갖는 모든 활성 AcousticImpedance 표면에서 합산한다. 중력 자유수면은 a=1/g, b=0으로 나타내며 b항은 감쇠항이므로 저장에너지에 포함하지 않는다. 같은 모드 진폭에서의 최대 저장에너지는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{V,r} = \sum_{e\mathcal{\in E}}^{}ESE_{e,r} + \sum_{c\mathcal{\in C}}^{}E_{c,r},\quad E_{fs,r} = \frac{1}{2}\int_{\Gamma_{f}}^{}\frac{p_{r}^{2}}{\rho_{f}g}\, d\Gamma
+
+\]</div><span class="equation-number">(26.59)</span></div>
+<p>식 (26.59)의 첫 번째 값은 프로그램 출력에서 ALLESE, 두 번째 값은 FSE에 해당한다. 전체 저장에너지는 구조요소의 탄성에너지, 음향요소의 압축 저장에너지와 자유수면을 포함한 보존적 구속조건의 저장에너지로 구성한다. 이상적인 유체-구조 연결은 영역 사이의 에너지 전달을 나타내므로 별도의 저장에너지로 다시 더하지 않는다. 또한 비대칭 전체 강성행렬의 이차형식을 물리적 에너지로 간주하지 않고 각 요소와 구속조건의 물리적 저장에너지를 합산한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+r_{fs,r} = \frac{E_{fs,r}}{E_{V,r}} = \frac{FSE_{r}}{ALLESE_{r}}
+
+\]</div><span class="equation-number">(26.60)</span></div>
+<p>식 (26.60)의 분자와 분모는 같은 우고유벡터에서 계산한 이차형식이므로 모드의 부호와 공통 배율에 대해 비율이 변하지 않는다. 각 고유모드에서 이 비율이 사용자가 지정한 임계값 이상이면 Sloshing, 작으면 Non-sloshing으로 판정한다. Non-sloshing은 자유수면 에너지 비율이 임계값보다 작다는 뜻이며, 해당 모드를 모두 충격모드라고 단정하는 명칭은 아니다.</p>
+<p>*Modal, …, ByType을 사용하는 모달해석에서는 Sloshing과 Non-sloshing에 사용자가 지정한 감쇠비를 각각 배정한다. 입력의 Sloshing 행은 판별 임계값과 Sloshing 감쇠비를 정하고, Default 행은 나머지 판별 가능 모드의 감쇠비를 정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\xi_{r} = \left\{ \begin{matrix} \xi_{S}, &amp; \text{Sloshing}, \\ \xi_{N}, &amp; \text{Non-sloshing} \end{matrix} \right.
+
+\]</div><span class="equation-number">(26.61)</span></div>
+<p>식 (26.61)의 Sloshing 감쇠비와 Non-sloshing 감쇠비는 각각 입력의 Sloshing 행과 Default 행에서 가져온다. 감쇠비는 실제 해석에 사용하는 최종 모드 기저에 배정한다. 주파수 필터 또는 축소기저를 사용한 경우에도 별도의 선행 해석 결과를 모드 번호로 대응시키지 않고, 각 해석이 반환한 기저에서 식 (26.59)와 식 (26.60)을 다시 평가한다.</p>
+</section>
+</section>
+<section id="id9">
+<span id="264"></span><h2>26.4 음향 원역<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>음향 원역은 한 축 방향으로 무한히 뻗는 균질 유체 영역이다. 무한영역은 (26.7)의 non-reflecting boundary만으로 처리할 수도 있지만, 이 경계는 감쇠파(evanescent wave)를 흡수하지 못하므로 구조물에서 충분히 떨어진 위치에 두어야 한다. 음향 원역은 진행 방향으로 중간점 적분한 음향 요소층을 쌓고 끝단에 <span class="math notranslate nohighlight">\(\beta = 1\)</span>인 (26.7)을 부과한다. 요소층은 감쇠파를 흡수하고, 끝단의 (26.7)은 음향 전파파(propagating wave)를 흡수한다. 이 구성은 TM-27의 Simple PMDL을 압력장에 적용한 것이며, (26.7)의 non-reflecting boundary는 솔리드의 점성경계에 해당한다. 진행 방향의 중간점 적분은 PMDL 요소층의 특징이며, Simple PMDL은 PMDL의 복소 두께 대신 실수 두께의 요소층을 쓴다.</p>
+<p>중간점 적분 음향 요소는 진행 방향으로는 요소 중앙의 적분점 1개로, 횡방향으로는 일반 음향 요소와 같이 적분한 요소이다. 음향 원역은 이 요소를 개별 요소로 생성하지 않고, <strong class="tm-ref">Figure 26.2</strong>와 같이 요소층과 끝단 경계 전체를 하나의 super element로 묶은 구속조건으로 구성한다. 근역과는 입구 격자점의 압력 <span class="math notranslate nohighlight">\(\mathbf{p}_{b}\)</span>만 공유하고, 원역 내부와 종단 격자점의 압력 <span class="math notranslate nohighlight">\(\mathbf{p}_{e}\)</span>는 구속조건이 소유하는 내부 자유도이다.</p>
+<p><img alt="" src="media/TM-26/image002.png" /></p>
+<p class="caption-below"><strong>Figure 26.2</strong> Acoustic far field represented as a super element</p>
+<section id="id10">
+<span id="2641"></span><h3>26.4.1 요소층의 반사계수<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>진행 방향을 국부 <span class="math notranslate nohighlight">\(x\)</span>축, 횡방향을 국부 <span class="math notranslate nohighlight">\(y\)</span>축으로 두고 (26.1)의 해를 다음과 같이 둔다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(x,y,t) = \widetilde{p}(x)\, e^{- i(k_{2}y - \omega t)},\quad\quad k_{1}^{2} + k_{2}^{2} = \left( \frac{\omega}{c} \right)^{2}
+
+\]</div><span class="equation-number">(26.62)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(k_{1}\)</span>과 <span class="math notranslate nohighlight">\(k_{2}\)</span>는 진행 방향과 횡방향의 파수이다. <span class="math notranslate nohighlight">\(k_{1}\)</span>은 전파파에서 양의 실수, 감쇠파에서 음의 허수부를 갖는다. 횡방향을 유한요소로 이산화한 경우에는 <span class="math notranslate nohighlight">\(k_{2}^{2}\)</span> 대신 횡방향 1차원 요소 행렬을 조립한 <span class="math notranslate nohighlight">\(\mathbf{K}_{T}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{M}_{T}\)</span>의 일반화 고유값 <span class="math notranslate nohighlight">\(\lambda\)</span>를 쓴다. 즉 <span class="math notranslate nohighlight">\(\mathbf{K}_{T}\mathbf{\phi} = \lambda\mathbf{M}_{T}\mathbf{\phi}\)</span>이고 <span class="math notranslate nohighlight">\(k_{1}^{2} = (\omega/c)^{2} - \lambda\)</span>이며, 이하의 관계는 각 횡방향 모드에 대해 성립한다. 자유수면이 있으면 <span class="math notranslate nohighlight">\(\mathbf{K}_{T}\)</span>에는 수면 절점의 <span class="math notranslate nohighlight">\(- \omega^{2}/g\)</span> 항이 포함된다. <span class="math notranslate nohighlight">\(+ x\)</span> 방향으로만 진행하는 해 <span class="math notranslate nohighlight">\(\widetilde{p} = Ae^{- ik_{1}x}\)</span>는 경계 <span class="math notranslate nohighlight">\(x = x_{0}\)</span>에서 다음을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{d\widetilde{p}}{dx}(x_{0}) + K_{exact}\,\widetilde{p}(x_{0}) = 0,\quad\quad K_{exact} = ik_{1}
+
+\]</div><span class="equation-number">(26.63)</span></div>
+<p><span class="math notranslate nohighlight">\(x_{0}\)</span>와 <span class="math notranslate nohighlight">\(x_{1} = x_{0} + L\)</span> 사이의 요소층 하나를 선형 형상함수로 이산화하고 진행 방향으로 중간점 적분하면 다음과 같다. <span class="math notranslate nohighlight">\(K_{1}\)</span>은 <span class="math notranslate nohighlight">\(x_{1}\)</span> 바깥 영역이 <span class="math notranslate nohighlight">\(x_{1}\)</span>에 주는 강성이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} K_{0}{\widetilde{p}}_{0} \\ 0 \end{bmatrix} = \begin{bmatrix} a &amp; b \\ b &amp; a \end{bmatrix}\begin{bmatrix} {\widetilde{p}}_{0} \\ {\widetilde{p}}_{1} \end{bmatrix} + \begin{bmatrix} 0 \\ K_{1}{\widetilde{p}}_{1} \end{bmatrix},\quad\quad a = \frac{1}{L} - \frac{k_{1}^{2}L}{4},\quad b = - \frac{1}{L} - \frac{k_{1}^{2}L}{4}
+
+\]</div><span class="equation-number">(26.64)</span></div>
+<p><span class="math notranslate nohighlight">\({\widetilde{p}}_{1}\)</span>을 소거하면 <span class="math notranslate nohighlight">\(K_{0} = a - b^{2}/(a + K_{1})\)</span>이다. <span class="math notranslate nohighlight">\(a^{2} - b^{2} = K_{exact}^{2}\)</span>이므로 <span class="math notranslate nohighlight">\(K_{1} = K_{exact}\)</span>이면 <span class="math notranslate nohighlight">\(K_{0} = K_{exact}\)</span>이다. 즉 중간점 적분한 요소층은 층 길이 <span class="math notranslate nohighlight">\(L\)</span>과 관계없이 반무한 영역의 정확한 강성을 그대로 전달한다. 이 성질은 요소층의 모든 항을 진행 방향으로 중간점 적분할 때 성립한다. 질량항뿐 아니라 횡방향 강성항과, 자유수면처럼 진행 방향과 나란한 면의 경계 행렬도 진행 방향으로 중간점 적분해야 한다. 집중질량을 쓰면 (26.64)의 <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span>가 달라져 <span class="math notranslate nohighlight">\(a^{2} - b^{2} = K_{exact}^{2}\)</span>이 성립하지 않는다. 요소층 <span class="math notranslate nohighlight">\(n\)</span>개와 끝단 조건으로 절단한 영역의 반사계수는 TM-27의 (27.294)–(27.302)와 같은 과정으로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R = R_{n + 1}\prod_{j = 1}^{n}{\frac{a_{j} - K_{exact}}{a_{j} + K_{exact}},}\quad\quad R_{n + 1} = \frac{K_{exact} - K_{n + 1}}{K_{exact} + K_{n + 1}}
+
+\]</div><span class="equation-number">(26.65)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(a_{j}\)</span>는 <span class="math notranslate nohighlight">\(j\)</span>번째 층의 길이 <span class="math notranslate nohighlight">\(L_{j}\)</span>로 구한 <span class="math notranslate nohighlight">\(a\)</span>이고, <span class="math notranslate nohighlight">\(K_{n + 1}\)</span>은 끝단 조건의 강성이다. 감쇠파에서는 <span class="math notranslate nohighlight">\(k_{1} = - i\kappa\)</span> <span class="math notranslate nohighlight">\((\kappa &gt; 0)\)</span>이고 <span class="math notranslate nohighlight">\(K_{exact} = \kappa\)</span>이므로 각 층의 계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{a_{j} - K_{exact}}{a_{j} + K_{exact}} = \left( \frac{1 - \kappa L_{j}/2}{1 + \kappa L_{j}/2} \right)^{2}
+
+\]</div><span class="equation-number">(26.66)</span></div>
+<p>이 값은 0과 1 사이이고 <span class="math notranslate nohighlight">\(L_{j} = 2/\kappa\)</span>에서 0이 된다. 따라서 길이가 다른 층을 쌓으면 감쇠율이 다른 감쇠파를 함께 흡수할 수 있다. 전파파에서는 <span class="math notranslate nohighlight">\(k_{1}\)</span>이 실수이므로 각 층의 계수의 크기가 1이고, 요소층은 전파파를 반사 없이 통과시킨다. 음향 전파파는 끝단의 (26.7)이 흡수한다. <span class="math notranslate nohighlight">\(\beta = 1\)</span>인 (26.7)은 주파수 영역에서 <span class="math notranslate nohighlight">\(K_{n + 1} = i\omega/c\)</span>이므로, 입사각을 <span class="math notranslate nohighlight">\(\theta\)</span> <span class="math notranslate nohighlight">\((k_{1} = (\omega/c)\cos\theta)\)</span>라 하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{n + 1} = \frac{\cos\theta - 1}{\cos\theta + 1}
+
+\]</div><span class="equation-number">(26.67)</span></div>
+<p>수직 입사에서는 반사가 없고, 입사각이 커질수록 반사가 커진다. 끝단 조건 (26.7)만 사용하면 감쇠파는 <span class="math notranslate nohighlight">\(|R_{n + 1}| = 1\)</span>로 모두 반사되므로 경계를 구조물에서 충분히 멀리 두어야 한다. 중간점 적분 요소층을 두면 감쇠파가 요소층에서 흡수되므로 경계를 구조물에 가깝게 둘 수 있다. (26.67)은 <span class="math notranslate nohighlight">\(0 &lt; k_{1} \leq \omega/c\)</span>인 음향 전파파에 대한 것이다. 자유수면이 있으면 <span class="math notranslate nohighlight">\(\lambda &lt; 0\)</span>인 표면 중력파 모드가 있고, 이 모드는 <span class="math notranslate nohighlight">\(k_{1} &gt; \omega/c\)</span>이므로 (26.65)의 <span class="math notranslate nohighlight">\(R_{n + 1} = (k_{1} - \omega/c)/(k_{1} + \omega/c)\)</span>가 1에 가깝다. 즉 <span class="math notranslate nohighlight">\(\beta = 1\)</span>인 끝단은 표면 중력파를 거의 모두 반사한다. 수심 <span class="math notranslate nohighlight">\(H\)</span>에서 표면 중력파의 위상속도 <span class="math notranslate nohighlight">\(c_{s} = \omega/k_{1}\)</span>은 <span class="math notranslate nohighlight">\(\sqrt{gH}\)</span> 이하이므로 <span class="math notranslate nohighlight">\(R_{n + 1} = (c - c_{s})/(c + c_{s})\)</span>이고, 물에서 수심이 100 m이면 <span class="math notranslate nohighlight">\(R_{n + 1} \geq 0.958\)</span>이다. 표면 중력파의 전파속도도 <span class="math notranslate nohighlight">\(\sqrt{gH}\)</span> 이하이므로, 해석 시간 <span class="math notranslate nohighlight">\(T\)</span> 동안 반사파가 입구로 돌아오지 않도록 원역의 길이를 <span class="math notranslate nohighlight">\(\sqrt{gH}\, T/2\)</span> 이상으로 둔다.</p>
+</section>
+<section id="id11">
+<span id="2642"></span><h3>26.4.2 요소 행렬<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>중간점 적분 음향 요소는 4절점 직사각형 또는 8절점 직육면체 음향 요소에서 (26.15), (26.16)을 지정한 방향으로는 요소 중앙의 적분점 1개로, 나머지 방향으로는 정확하게 적분한 요소이다. 중간점 적분하는 방향에 따라 2차원에는 Mx, My, Mxy의 3종이, 3차원에는 Mx, My, Mz, Mxy, Mxz, Myz, Mxyz의 7종이 있다. 이 이름은 적분 방향을 구분하는 표기이다. <strong class="tm-ref">Figure 26.3</strong>와 같이 근역의 면과 마주하는 원역에는 그 면에 수직인 방향을 중간점 적분하는 요소를, 두 면 또는 세 면이 만나는 모서리 영역에는 해당 방향을 모두 중간점 적분하는 요소를 배치한다. 원역의 바깥 경계에는 <span class="math notranslate nohighlight">\(\beta = 1\)</span>인 (26.7)을 둔다.</p>
+<p><img alt="" src="media/TM-26/image003.png" /></p>
+<p class="caption-below"><strong>Figure 26.3</strong> Placement of midpoint integrated acoustic elements: (a) two-dimensional model, (b) three-dimensional quarter model</p>
+<p>변의 길이가 <span class="math notranslate nohighlight">\(h_{x}\)</span>, <span class="math notranslate nohighlight">\(h_{y}\)</span>, <span class="math notranslate nohighlight">\(h_{z}\)</span>인 요소에서 절점 <span class="math notranslate nohighlight">\(I\)</span>의 국부 좌표를 <span class="math notranslate nohighlight">\((x_{I},y_{I},z_{I})\)</span>라 하자. 방향 <span class="math notranslate nohighlight">\(d\)</span> <span class="math notranslate nohighlight">\((d = x,y,z)\)</span>에 대해 두 절점 <span class="math notranslate nohighlight">\(I\)</span>, <span class="math notranslate nohighlight">\(J\)</span>의 계수를 다음과 같이 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mu_{d}(I,J) = \left\{ \begin{matrix} 1/4, &amp; midpoint \\ 1/3, &amp; d_{I} = d_{J} \\ 1/6, &amp; d_{I} \neq d_{J} \end{matrix} \right.\ ,\quad\quad\sigma_{d}(I,J) = \left\{ \begin{matrix} 1, &amp; d_{I} = d_{J} \\  - 1, &amp; d_{I} \neq d_{J} \end{matrix} \right.
+
+\]</div><span class="equation-number">(26.68)</span></div>
+<p><span class="math notranslate nohighlight">\(\mu_{d}\)</span>의 첫 번째 값은 방향 <span class="math notranslate nohighlight">\(d\)</span>로 중간점 적분하는 경우이다. 2차원 요소의 두께를 <span class="math notranslate nohighlight">\(t\)</span>라 하면 요소 행렬의 성분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{IJ}^{e} = \frac{t\, h_{x}h_{y}}{c^{2}}\,\mu_{x}\mu_{y},\quad\quad K_{IJ}^{e} = t\, h_{x}h_{y}\left( \frac{\sigma_{x}\mu_{y}}{h_{x}^{2}} + \frac{\mu_{x}\sigma_{y}}{h_{y}^{2}} \right)
+
+\]</div><span class="equation-number">(26.69)</span></div>
+<p>3차원 요소의 성분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{IJ}^{e} = \frac{h_{x}h_{y}h_{z}}{c^{2}}\,\mu_{x}\mu_{y}\mu_{z},\quad\quad K_{IJ}^{e} = h_{x}h_{y}h_{z}\left( \frac{\sigma_{x}\mu_{y}\mu_{z}}{h_{x}^{2}} + \frac{\mu_{x}\sigma_{y}\mu_{z}}{h_{y}^{2}} + \frac{\mu_{x}\mu_{y}\sigma_{z}}{h_{z}^{2}} \right)
+
+\]</div><span class="equation-number">(26.70)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mu_{d}\)</span>와 <span class="math notranslate nohighlight">\(\sigma_{d}\)</span>는 <span class="math notranslate nohighlight">\((I,J)\)</span>에 대한 값이다. 중간점 적분하는 방향이 없으면 일반 음향 요소의 행렬과 같다. 2차원 요소의 절점을 <span class="math notranslate nohighlight">\((0,0)\)</span>, <span class="math notranslate nohighlight">\((h_{x},0)\)</span>, <span class="math notranslate nohighlight">\((h_{x},h_{y})\)</span>, <span class="math notranslate nohighlight">\((0,h_{y})\)</span>의 순서로 번호를 매기면 Mx 요소의 행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{x}^{e} = \frac{t\, h_{x}h_{y}}{24c^{2}}\begin{bmatrix} 2 &amp; 2 &amp; 1 &amp; 1 \\ 2 &amp; 2 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 2 &amp; 2 \\ 1 &amp; 1 &amp; 2 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.71)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{x}^{e} = \frac{t\, h_{y}}{6h_{x}}\begin{bmatrix} 2 &amp; - 2 &amp; - 1 &amp; 1 \\  - 2 &amp; 2 &amp; 1 &amp; - 1 \\  - 1 &amp; 1 &amp; 2 &amp; - 2 \\ 1 &amp; - 1 &amp; - 2 &amp; 2 \end{bmatrix} + \frac{t\, h_{x}}{4h_{y}}\begin{bmatrix} 1 &amp; 1 &amp; - 1 &amp; - 1 \\ 1 &amp; 1 &amp; - 1 &amp; - 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.72)</span></div>
+<p>My 요소의 행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{y}^{e} = \frac{t\, h_{x}h_{y}}{24c^{2}}\begin{bmatrix} 2 &amp; 1 &amp; 1 &amp; 2 \\ 1 &amp; 2 &amp; 2 &amp; 1 \\ 1 &amp; 2 &amp; 2 &amp; 1 \\ 2 &amp; 1 &amp; 1 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.73)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{y}^{e} = \frac{t\, h_{y}}{4h_{x}}\begin{bmatrix} 1 &amp; - 1 &amp; - 1 &amp; 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\ 1 &amp; - 1 &amp; - 1 &amp; 1 \end{bmatrix} + \frac{t\, h_{x}}{6h_{y}}\begin{bmatrix} 2 &amp; 1 &amp; - 1 &amp; - 2 \\ 1 &amp; 2 &amp; - 2 &amp; - 1 \\  - 1 &amp; - 2 &amp; 2 &amp; 1 \\  - 2 &amp; - 1 &amp; 1 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.74)</span></div>
+<p>Mxy 요소의 행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{xy}^{e} = \frac{t\, h_{x}h_{y}}{16c^{2}}\begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.75)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{xy}^{e} = \frac{t\, h_{y}}{4h_{x}}\begin{bmatrix} 1 &amp; - 1 &amp; - 1 &amp; 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\ 1 &amp; - 1 &amp; - 1 &amp; 1 \end{bmatrix} + \frac{t\, h_{x}}{4h_{y}}\begin{bmatrix} 1 &amp; 1 &amp; - 1 &amp; - 1 \\ 1 &amp; 1 &amp; - 1 &amp; - 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.76)</span></div>
+<p>Mx 요소에서 <span class="math notranslate nohighlight">\(x\)</span> 방향의 질량 성분 <span class="math notranslate nohighlight">\(h_{x}/4\)</span>와 강성 성분 <span class="math notranslate nohighlight">\(\pm 1/h_{x}\)</span>는 (26.64)의 <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span>를 이루는 진행 방향 성분과 같다. <span class="math notranslate nohighlight">\(\mathbf{M}_{xy}^{e}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{K}_{xy}^{e}\)</span>는 절점 압력이 <span class="math notranslate nohighlight">\((1, - 1,1, - 1)\)</span>인 모래시계 (hourglass) 모드에 대해 모두 0이다. 집중질량을 사용하면 요소의 질량 <span class="math notranslate nohighlight">\(t\, h_{x}h_{y}/c^{2}\)</span>(3차원은 <span class="math notranslate nohighlight">\(h_{x}h_{y}h_{z}/c^{2}\)</span>)를 꼭짓점에 똑같이 나눈 대각행렬을 쓴다.</p>
+</section>
+<section id="super-element">
+<span id="2643-super-element"></span><h3>26.4.3 Super element의 구성<a class="headerlink" href="#super-element" title="Link to this heading"></a></h3>
+<p>음향 원역은 입구에서 방사 종단까지 진행 방향으로 이어지는 직교 격자로 나누고 각 격자점에 압력 자유도를 하나씩 둔다. 각 셀은 진행 방향만 중간점 적분한 Mx, My 또는 Mz 요소이다. 진행 방향의 격자 간격은 구간마다 다르게 둘 수 있으며, 이는 (26.65)의 층 길이 <span class="math notranslate nohighlight">\(L_{j}\)</span>를 정하는 것과 같다. 입구를 근역 음향요소와 연결할 때 두 격자가 일치하면 압력 자유도를 공유하고, 일치하지 않으면 입구 격자점의 압력을 근역 요소면의 절점 압력으로 보간하는 구속을 둔다.</p>
+<p>경계면의 기여는 (26.19)와 같이 조립한다. 면 <span class="math notranslate nohighlight">\(f\)</span>에서 형상함수의 곱을 적분한 행렬을 <span class="math notranslate nohighlight">\(\mathbf{G}^{f}\)</span>라 하면 자유수면과 방사 종단의 부가 질량과 부가 감쇠는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}^{f} = \int_{\Gamma^{f}}^{}{\mathbf{N}^{T}\mathbf{N}\, d\Gamma,}\quad\quad\mathbf{M}_{i} = \frac{1}{g}\bigcup_{f \in \Gamma_{s}}^{}{\mathbf{G}^{f},}\quad\quad\mathbf{C}_{i} = \frac{1}{c}\bigcup_{f \in \Gamma_{r}}^{}\mathbf{G}^{f}
+
+\]</div><span class="equation-number">(26.77)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\Gamma_{s}\)</span>는 자유수면, <span class="math notranslate nohighlight">\(\Gamma_{r}\)</span>은 방사 종단이다. <span class="math notranslate nohighlight">\(\mathbf{G}^{f}\)</span>의 성분은 면 안의 각 방향에 대해 (26.68)의 <span class="math notranslate nohighlight">\(\mu_{d}\)</span>를 곱한 것이다. 진행 방향과 나란한 자유수면에서는 셀과 같이 진행 방향을 중간점 적분하고, 진행 방향에 수직인 방사 종단은 정확하게 적분한다. <span class="math notranslate nohighlight">\(\mathbf{M}_{i}\)</span>는 (26.6)의 <span class="math notranslate nohighlight">\(a = 1/g\)</span>, <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span>는 (26.7)에서 <span class="math notranslate nohighlight">\(\beta = 1\)</span>인 <span class="math notranslate nohighlight">\(b = 1/c\)</span>에 해당한다. 압력을 0으로 두는 면에는 (26.3)을 적용하고, 조건을 지정하지 않은 측벽과 바닥에서는 (26.17)의 플럭스를 0으로 둔다.</p>
+<p>구조면과 맞닿는 면에서는 (26.24), (26.25)의 결합행렬 <span class="math notranslate nohighlight">\(\mathbf{S}\)</span>를 조립한다. 구조면의 절점이 유체 격자점과 일치하지 않으면 두 방법 중 하나로 <span class="math notranslate nohighlight">\(\mathbf{S}\)</span>를 구한다. 첫째는 (26.33)과 같이 유체면의 적분점을 구조면에 투영하여 적분하는 방법이다. 둘째는 (26.38)의 <span class="math notranslate nohighlight">\(\mathbf{u}^{n} = \mathbf{Tu}\)</span>를 대입하여 <span class="math notranslate nohighlight">\(\mathbf{u}^{n}\)</span>을 소거한 <span class="math notranslate nohighlight">\(\mathbf{S} = \mathbf{QT}\)</span>를 쓰는 방법이다. 여기에서 <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>는 (26.34)의 행렬이고, <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>는 (26.40)과 같이 각 격자점을 구조면에 투영한 위치의 형상함수 값이다. 음향 원역에서 <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>는 (26.77)의 <span class="math notranslate nohighlight">\(\mathbf{G}^{f}\)</span>와 같은 적분으로 구하므로, 진행 방향과 나란한 면에서는 진행 방향을 중간점 적분한다. 첫째 방법은 구조면에 투영한 적분점에서 Gauss 적분한다.</p>
+<p>음향 원역을 포함한 연성계의 방정식은 (26.26)에서 압력, 결합행렬과 유체 행렬을 다음과 같이 둔 것이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{p} = \begin{bmatrix} \mathbf{p}_{b} \\ \mathbf{p}_{e} \end{bmatrix},\quad\quad\mathbf{S} = \begin{bmatrix} \mathbf{S}_{b} \\ \mathbf{S}_{e} \end{bmatrix},\quad\quad\mathbf{M}_{p} = \bigcup_{e}^{}{\mathbf{M}^{e},}\quad\quad\mathbf{K}_{p} = \bigcup_{e}^{}\mathbf{K}^{e}
+
+\]</div><span class="equation-number">(26.78)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}_{i}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span>는 (26.77)의 행렬이다. 입구 압력 <span class="math notranslate nohighlight">\(\mathbf{p}_{b}\)</span>의 행에는 입구를 공유하는 근역 음향요소의 행렬도 함께 조립된다. 해석기는 <span class="math notranslate nohighlight">\(\mathbf{p}_{e}\)</span>를 정적 축약하지 않고 구조 변위, 근역 압력과 같은 연립방정식에서 함께 푼다.</p>
+<p>상대운동으로 지진하중을 적용하는 경우에는 (26.28)과 같이 결합행렬에 의한 하중 <span class="math notranslate nohighlight">\(- \rho\mathbf{Sr}{\ddot{u}}_{g}\)</span>를 압력 행에 가한다. 지반을 따라 움직이는 강체벽 면에는 (26.29)와 같은 하중을 가하며, 면의 법선가속도에 의한 하중은 면적을 꼭짓점에 똑같이 나누어 분배한다.</p>
+<p>고유진동수 해석에서는 방사 종단의 <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span>를 제외하고 (26.48)의 고유치 문제를 푼다. 직접 시간적분에서는 <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span>를 포함한 전체 방정식을 적분한다. 유체 체적의 Rayleigh 감쇠는 셀 행렬 <span class="math notranslate nohighlight">\(\bigcup_{e}^{}\mathbf{M}^{e}\)</span>, <span class="math notranslate nohighlight">\(\bigcup_{e}^{}\mathbf{K}^{e}\)</span>에만 적용하거나, 자유수면과 구조 결합항을 포함한 연성 행렬 전체에 적용할 수 있다.</p>
+</section>
+</section>
+<section id="id12">
+<span id="265"></span><h2>26.5 요소와 경계조건<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>제공하는 요소는 다음과 같다.</p>
+<ul class="simple">
+<li><p><strong>Acoustic continuum element</strong></p>
+<ul>
+<li><p>AC2D3: 2차원 3절점 triangular</p></li>
+<li><p>AC2D4: 2차원 4절점 quadrilateral</p></li>
+<li><p>AC3D4: 3차원 4절점 tetrahedron</p></li>
+<li><p>AC3D6: 3차원 6절점 prism</p></li>
+<li><p>AC3D8: 3차원 8절점 hexahedron</p></li>
+</ul>
+</li>
+<li><p><strong>Constraint(여기서는 Boundary condition)</strong></p>
+<ul>
+<li><p>Support: pressure를 0인 조건.</p></li>
+<li><p>AcousticImpedance: impedance boundary condition을 부과</p></li>
+<li><p>AcousticSolidLink: 솔리드 요소와 유체의 연결면을 설정하거나 또는 지진하중 변환</p></li>
+<li><p>AcousticFarField: 한 방향으로 뻗는 균질 음향 원역과 방사 종단을 정의</p></li>
+</ul>
+</li>
+<li><p><strong>Load</strong></p>
+<ul>
+<li><p>Concentric: concentric flux를 절점에 작용시킴.</p></li>
+<li><p>Displacement: 0이 아닌 pressure 조건.</p></li>
+<li><p>SurfaceDistributed: flux를 요소 표면에 작용시킴.</p></li>
+<li><p>SeismicRelative: AcousticSolidLink 만을 적용한 모델(구조는 강체)에서의 지진하중 부여</p></li>
+</ul>
+</li>
+<li><p><strong>Section</strong></p>
+<ul>
+<li><p>Solid 단면을 적용하나 재료는 Acoustic 재료를 사용해야 함</p></li>
+</ul>
+</li>
+<li><p><strong>Material</strong></p>
+<ul>
+<li><p>Acoustic: 체적탄성계수와 밀도를 정의. 체적탄성계수를 강제로 0을 지정하면 무한대로 인식하며 비압축성유체로 가정.</p></li>
+</ul>
+</li>
+</ul>
+<p><strong class="tm-ref">Figure 26.4</strong>은 댐에 대한 지진해석시 유체-구조물 상호작용을 고려한 모델을 나타내고 있다. 댐체와 유체는 각각 솔리드 요소와 acoustic 요소로 모델링된다. 자유면은 슬로싱을 고려하여 <span class="math notranslate nohighlight">\(a = 1/g,\ \ b = 0\)</span>인 AcousticImpedance, far field는 <span class="math notranslate nohighlight">\(a = 0,\ \ b = \beta/c\)</span>인 AcousticImpedance를 적용한다. 유체-고체의 경계면은 AcousticSolidLink를 적용한다.</p>
+<p><img alt="" src="media/TM-26/image004.png" /></p>
+<p class="caption-below"><strong>Figure 26.4</strong> Fluid-structure interaction analysis of dam</p>
+<p>저수지 원역에는 AcousticImpedance 대신 26.4절의 음향 원역(AcousticFarField)을 적용할 수 있다. <strong class="tm-ref">Figure 26.5</strong>의 (a)는 근역 음향요소의 끝면을 Port로 원역 입구에 연결한 모델이고, (b)는 근역 음향요소 없이 원역 입구를 댐 상류면에 직접 연결한 모델이다. (b)에서는 입구 면에 Solid 경계를 지정하여 (26.33) 또는 <span class="math notranslate nohighlight">\(\mathbf{S} = \mathbf{QT}\)</span>로 댐과 결합한다. 원역의 자유수면 조건과 방사 종단은 AcousticFarField에 포함된다.</p>
+<p><img alt="" src="media/TM-26/image005.png" /></p>
+<p class="caption-below"><strong>Figure 26.5</strong> Dam–reservoir model with AcousticFarField: (a) connected to near-field acoustic elements, (b) connected to the dam face</p>
+<p>유체와 구조물의 메쉬가 일치하지 않는 경우에는 AcousticSolidLink에 유체면과 구조물면을 함께 지정한다. 결합행렬은 26.2절의 UseConstraint 또는 UseIntegration 방법으로 구한다. 또한 댐체를 강체로 가정하는 경우 지진해석시는 솔리드 요소가 없더라도 구조물과 접하는 유체 표면에 AcousticSolidLink를 설정해야 지진하중이 가력되게 된다.</p>
+<p><img alt="" src="media/TM-26/image006.png" /></p>
+<p class="caption-below"><strong>Figure 26.6</strong> Unaligned modeling for Fluid-structure interaction</p>
+<p><img alt="" src="media/TM-26/image007.png" /></p>
+<p class="caption-below"><strong>Figure 26.7</strong> Analysis of dam when rigid assumption</p>
+</section>
+<section id="sensor">
+<span id="266-sensor"></span><h2>26.6 Sensor 기능<a class="headerlink" href="#sensor" title="Link to this heading"></a></h2>
+<p>일반 변위기반 연속체 요소는 임의 위치에서 특정 방향으로의 변형률, 변위, 속도, 가속도 등의 필드값은 출력하는 기능을 제공한다. Acoustic element는 압력과 그 1차, 2차 시간 미분항 등 변위, 속도, 가속도에 대응하는 필드값을 출력할 수 있다. 변형률에 대응하는 필드값을 존재하지 않으며, 방향성이 없다.</p>
+<p>주어진 <span class="math notranslate nohighlight">\(\mathbf{x}_{GCS}\)</span>로부터 natural coordinate <span class="math notranslate nohighlight">\(\mathbf{r} = (r,s,t)\)</span>를 찾는 것은 변위 기반 솔리드 요소와 동일하다. 이후 센서값, 즉 압력값은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{r}) = \mathbf{N(r)p}
+
+\]</div><span class="equation-number">(26.79)</span></div>
+</section>
+<section id="visual-displacement">
+<span id="267-visual-displacement"></span><h2>26.7 유사 변위(Visual Displacement)<a class="headerlink" href="#visual-displacement" title="Link to this heading"></a></h2>
+<p>해석 수행후 Postprocessing시 변형 형상을 표시하기 위해서는 절점 변위를 나타낼 필요가 있다. Hyfeast에는 다음으로 유사변위(visual displacement)를 계산한다. 아래 식으로부터 각 요소내의 임의 점에서 가속도를 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\ddot{\mathbf{u}} = - \frac{1}{\rho}\nabla p = - \frac{1}{\rho}\left\lbrack \ \begin{matrix} \frac{\partial N_{I}}{\partial x}p_{I} \\ \frac{\partial N_{I}}{\partial y}p_{I} \\ \frac{\partial N_{I}}{\partial z}p_{I} \end{matrix} \right\rbrack
+
+\]</div><span class="equation-number">(26.80)</span></div>
+<p>이를 시간에 따라 적분하면 속도와 변위를 구할 수 있다. 만약 동압력의 시간적분은 <span class="math notranslate nohighlight">\(\widehat{p}\mathbf{=}\int_{}^{}{pdt}\mathbf{,\ \ \ }\widetilde{p}\mathbf{=}\int_{}^{}{\widehat{p}dt}\)</span>로 정의하면, 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{u}}\mathbf{=}\int_{}^{}{\ddot{\mathbf{u}}dt}\mathbf{=} - \frac{1}{\rho}\left\lbrack \ \begin{matrix} \frac{\partial N_{I}}{\partial x}{\widehat{p}}_{I} \\ \frac{\partial N_{I}}{\partial y}{\widehat{p}}_{I} \\ \frac{\partial N_{I}}{\partial z}{\widehat{p}}_{I} \end{matrix} \right\rbrack\mathbf{,\ \ \ \ \ }\mathbf{u =}\int_{}^{}{\dot{\mathbf{u}}dt}\mathbf{=} - \frac{1}{\rho}\left\lbrack \ \begin{matrix} \frac{\partial N_{I}}{\partial x}{\widetilde{p}}_{I} \\ \frac{\partial N_{I}}{\partial y}{\widetilde{p}}_{I} \\ \frac{\partial N_{I}}{\partial z}{\widetilde{p}}_{I} \end{matrix} \right\rbrack
+
+\]</div><span class="equation-number">(26.81)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\({\widehat{p}}_{I}\mathbf{=}\int_{}^{}{p_{I}dt}\mathbf{,\ \ \ }{\widetilde{p}}_{I}\mathbf{=}\int_{}^{}{{\widehat{p}}_{I}dt}\)</span> 는 절점에서 동압력 시간적분값들이다. 절점에서 가속도, 속도, 변위는 인접하는 요소에서 계산되는 값이 연속적이지 않다. 따라서 여기에서는 각 요소별로 절점에서는 가속도, 속도, 변위를 계산한 이후 인접요소수로 나누어 계산한다.</p>
+<p>고유치해석에서는 동압력 p에 대한 모드에 대해 같은 방식으로 가속도에 대한 모드를 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\ddot{\mathbf{u}}}^{\alpha} = - \frac{1}{\rho}\nabla p^{\alpha}
+
+\]</div><span class="equation-number">(26.82)</span></div>
+<p>여기에서 위첨자 <span class="math notranslate nohighlight">\(\alpha\)</span>는 모드번호를 의미한다. 속도 및 변위에 대한 모드는 다음과 같이 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{u}}}^{\alpha}\mathbf{= -}\frac{1}{\omega_{\alpha}}{\ddot{\mathbf{u}}}^{\alpha} = \frac{1}{\rho\omega_{\alpha}}\nabla p^{\alpha}\mathbf{,\ \ \ \ \ }\mathbf{u}^{\alpha}\mathbf{= -}\frac{1}{\omega_{\alpha}^{2}}{\ddot{\mathbf{u}}}^{\alpha} = \frac{1}{\rho\omega_{\alpha}^{2}}\nabla p^{\alpha}\ \ \ \ (no\ sum)
+
+\]</div><span class="equation-number">(26.83)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\omega_{\alpha}\)</span>는 <span class="math notranslate nohighlight">\(\alpha\)</span>번째 고유진동수이고, 속도에 대한 식은 분모에서 허수 <span class="math notranslate nohighlight">\(i\omega_{\alpha}\)</span> 대신 <span class="math notranslate nohighlight">\(\omega_{\alpha}\)</span>를 적용한 식으로 그 크기만 의미가 있다.</p>
+</section>
+<section id="id13">
+<span id="268"></span><h2>26.8 주의사항<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<p>온도하중과 자중은 없음</p>
+</section>
+<section id="id14">
+<span id="269"></span><h2>26.9 참고 문헌<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2016), Abaqus Theory Guide, Dassault Systèmes.</p></li>
+<li><p>R. D. Cook, D. S. Malkus, M. E. Plesha, R. J. Witt (2002), Concepts and Applications of Finite Element Analysis, 4th ed., Wiley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-25.html" class="btn btn-neutral float-left" title="TM-25 차량-교량 상호작용 해석" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-27.html" class="btn btn-neutral float-right" title="TM-27 Soil-Structure Interaction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

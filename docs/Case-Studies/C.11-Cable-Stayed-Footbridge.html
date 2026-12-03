@@ -1,0 +1,422 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.11-Cable-Stayed-Footbridge.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.12 JRC 철근콘크리트 사무동의 내진 응답" href="C.12-JRC-EC8-Building.html" />
+    <link rel="prev" title="C.10 정상 불포화 침투해석의 수렴성과 계산효율" href="C.10-Steady-Unsaturated-Seepage.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.11-Cable-Stayed-Footbridge.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.11-Cable-Stayed-Footbridge.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.11 Cable-Stayed Footbridge</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 교량과 해석 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 고유진동수</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 보행하중</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">3.1 이 사례에서 적용한 보행하중</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">3.2 보행에 의한 교량 응답</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">4 도약하중</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">5 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">6 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-11">
+<span id="c11"></span><h1>C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과<a class="headerlink" href="#c-11" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 한국건설기술연구원의 하이브리드 보도사장교 Super Bridge 1에서 한 사람이 걸을 때와 제자리에서 한 번 도약할 때의 진동을 해석한다. 먼저 동조질량감쇠기(TMD) 설치 전 교량의 1차 고유진동수를 계측값과 비교한다. 이어서 같은 하중을 TMD 설치 전후 모델에 가하고, 보행자가 있는 날개 끝에서 수직 변위와 가속도가 얼마나 달라지는지 살펴본다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 교량과 해석 모델<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>평면에서 세 갈래로 뻗은 바닥판을 중앙 주탑과 사장 케이블이 지지한다. 그림 C.11.1(a)는 배포 입력을 hfStudio에서 연 교량 모델이다. 좌우로 길게 뻗은 두 날개는 초고성능 콘크리트(UHPC), 앞쪽의 짧은 날개는 일반 콘크리트이다. 해석에서는 왼쪽 UHPC 날개에 보행자 한 사람의 하중을 가한다. 수직 방향은 모델의 전역 <span class="math notranslate nohighlight">\(Z\)</span>축이며 위쪽이 양(+)이다.</p>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.1.png"><img alt="../_images/C.11.1.png" class="study-figure labelled-figure" src="media/C.11.1.png" style="width: 38.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.1</strong> Super Bridge 1 in hfStudio (a) and Load, Observation and TMD Locations at the Loaded Wing Tip (b)</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>그림 (b)는 왼쪽 날개의 끝부분을 위에서 본 배치도이다. 보행은 날개 끝 폭의 중앙에서 시작해 주탑 쪽으로 진행하며, 끝단 모서리의 <strong>절점 1001</strong>에서 응답을 읽는다. 도약은 끝단에서 약 0.7 m 안쪽인 <strong>절점 1302</strong> 한 곳에 하중을 가하고, 바로 바깥쪽 끝단의 <strong>절점 1301</strong>에서 응답을 읽는다. 사각형은 이 날개의 TMD 두 기가 바닥판에 연결되는 지점이다. 반대쪽 UHPC 날개에도 대칭으로 두 기가 있다.</p>
+<p class="caption-above"><strong>Table C.11.3</strong> 보도교 주요 부재의 유한요소 모델</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>부위</p></th>
+<th class="head"><p>배포 입력의 모델</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>바닥판</p></td>
+<td><p>4절점 셸 <code class="docutils literal notranslate"><span class="pre">S4F</span></code>. UHPC 날개는 두께 70 mm, 탄성계수 45 GPa이다. 일반 콘크리트 날개는 750 mm, 28.57 GPa이다.</p></td>
+</tr>
+<tr class="row-odd"><td><p>거더와 가로보</p></td>
+<td><p>UHPC 날개 양측에 직사각형 거더(0.31 m × 0.35 m)를 두고 가로보(0.40 m × 0.35 m)로 연결한다.</p></td>
+</tr>
+<tr class="row-even"><td><p>주탑과 케이블</p></td>
+<td><p>주탑과 케이블을 3차원 보요소 <code class="docutils literal notranslate"><span class="pre">B3D2H</span></code>로 모델링한다. 케이블 26개의 단면적은 각각 237 mm², 탄성계수는 150 GPa이다. 주탑 기초 절점 6100의 6자유도를 고정한다.</p></td>
+</tr>
+<tr class="row-odd"><td><p>TMD</p></td>
+<td><p>두 UHPC 날개의 양쪽 가장자리(절점 1006, 1706, 2006, 2706)에 각각 264 kg의 집중질량을 둔다. 각 질량을 바닥판에 수직 스프링(44,800 N/m)과 점성 감쇠기(0.1 N·s/m)로 연결한다.</p></td>
+</tr>
+</tbody>
+</table>
+<p>기존 해석 모델은 케이블에 트러스 요소를 사용했다. 표 C.11.1에서 기존 모델과 현재 보요소 모델의 고유진동수를 비교한다.</p>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 고유진동수<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>TMD는 스프링과 감쇠기로 바닥판에 연결한 보조질량이다. 바닥판이 진동하면 보조질량과 바닥판 사이에 상대운동이 생기고, 연결부를 통해 바닥판에 힘이 작용한다. 따라서 설치 효과를 살펴보려면 먼저 교량과 보조질량이 함께 진동할 때의 고유진동수를 구하고, 이어서 실제 하중을 가했을 때 바닥판의 응답이 얼마나 변하는지 계산해야 한다.</p>
+<p>교량 요소만 활성화한 <code class="docutils literal notranslate"><span class="pre">FRQ</span></code>와 TMD 요소까지 활성화한 <code class="docutils literal notranslate"><span class="pre">TMD-FRQ</span></code>에서 각각 낮은 순으로 10개 모드를 구한다. 표 C.11.1은 이 중 첫 두 진동수를 계측값 및 기존 모델의 해석값과 비교한다. 열마다 진동수 순서로 정렬했으므로 설치 전후 같은 번호의 모드 형상이 서로 같다고 전제하지 않는다.</p>
+<p class="caption-above"><strong>Table C.11.1</strong> Lowest Natural Frequencies of the Bridge (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>TMD</p></th>
+<th class="head text-right"><p>차수</p></th>
+<th class="head text-right"><p>계측값</p></th>
+<th class="head text-right"><p>기존 모델 해석값</p></th>
+<th class="head text-right"><p>현재 모델 해석값</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>설치 전</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1.91</p></td>
+<td class="text-right"><p>1.94</p></td>
+<td class="text-right"><p>1.906</p></td>
+</tr>
+<tr class="row-odd"><td><p>설치 전</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>2.46</p></td>
+<td class="text-right"><p>2.258</p></td>
+</tr>
+<tr class="row-even"><td><p>설치 후</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1.76</p></td>
+<td class="text-right"><p>1.734</p></td>
+</tr>
+<tr class="row-odd"><td><p>설치 후</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1.96</p></td>
+<td class="text-right"><p>1.915</p></td>
+</tr>
+</tbody>
+</table>
+<p>설치 전 1차 계산값은 계측값과 같은 자릿수로 반올림하면 1.91 Hz이다. 대시는 계측값이 보고되지 않은 조건이다. TMD 한 기의 질량과 스프링으로 구한 고유진동수는 <span class="math notranslate nohighlight">\(\sqrt{k/m}/(2\pi)=2.07\)</span> Hz로, 아래 보행하중의 반복진동수 2 Hz에 가깝다.</p>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 보행하중<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>발이 바닥에 닿으면 바닥판을 아래로 누르는 힘이 커지고, 발을 떼면 그 발의 힘은 0이 된다. 그림 C.11.2(a)의 세로축은 한 발의 접촉력을 사람의 정적 체중 <span class="math notranslate nohighlight">\(W\)</span>로 나눈 값이다. 보통 걸음(normal walk)에서는 발을 디딜 때와 밀어낼 때 두 봉우리가 보인다. 점선은 반대 발이 다음 걸음을 시작할 때의 힘을 나타낸다. 빠르게 달리는 경우(running)에는 더 짧은 시간에 체중의 몇 배에 이르는 힘이 작용한다.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.2.png"><img alt="../_images/C.11.2.png" class="study-figure labelled-figure" src="media/C.11.2.png" style="width: 29em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.2(a)</strong> Single-Foot Contact Forces for Walking, Jogging and Running (<a class="reference external" href="#wheeler-1982">Wheeler, 1982</a>)</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>한 걸음의 파형을 왼발과 오른발에 번갈아 배치하면 그림 (b)의 하중열이 된다. 왼쪽 달리기 예에서는 한 발을 뗀 뒤 다음 발이 닿을 때까지 공중에 있는 구간이 생긴다. 오른쪽 걷기 예에서는 먼저 닿은 발의 힘이 사라지기 전에 다음 발의 힘이 커진다.</p>
+<figure class="align-center" id="id11">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.2b.png"><img alt="../_images/C.11.2b.png" class="study-figure labelled-figure" src="media/C.11.2b.png" style="width: 26.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.2(b)</strong> Successive Left and Right Footfalls in Running and Walking (<a class="reference external" href="#wheeler-1982">Wheeler, 1982</a>)</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>그림 (c)는 발걸음 빈도가 달라질 때 하중 조건을 어떻게 읽는지 보여준다. 위 도표의 가로축은 초당 발걸음 수, 세로축은 한 걸음 길이이고, 가는 곡선은 같은 보행속도(m/s)를 잇는다. 아래 도표에서는 같은 빈도에서 최대 접촉력과 체중의 비(왼쪽 축), 한 발의 접촉시간(오른쪽 축)을 읽는다. 빈도가 높아지면 대체로 접촉시간이 짧아지고 최대 접촉력은 커진다.</p>
+<figure class="align-center" id="id12">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.2c.png"><img alt="../_images/C.11.2c.png" class="study-figure labelled-figure" src="media/C.11.2c.png" style="width: 21.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.2(c)</strong> Step Length, Speed, Peak Force and Contact Time versus Step Frequency (<a class="reference external" href="#wheeler-1982">Wheeler, 1982</a>)</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="id4">
+<span id="_4"></span><h3>3.1 이 사례에서 적용한 보행하중<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>보행해석에서는 한 발의 힘을 <strong>반사인파 한 개</strong>로 단순화한다. 체중 <span class="math notranslate nohighlight">\(W=700\)</span> N인 한 사람이 UHPC 날개 끝에서 주탑을 향해 걷는다. 아래 그림의 A, B, C는 바닥판 위에 차례로 발을 디디는 세 위치이다. 발이 닿아 있는 동안 그 발의 하중은 한 위치에 머물고 크기만 변한다. 다음 발은 0.5 s 뒤에 0.7 m 앞을 디딘다. 따라서 초당 두 걸음, 평균 보행속도 1.4 m/s이다.</p>
+<figure class="align-center" id="id13">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.3.png"><img alt="../_images/C.11.3.png" class="study-figure labelled-figure" src="media/C.11.3.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.3</strong> Successive Footfall Locations and Half-Sine Forces Applied in the Walking Analysis</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>첫발 A는 0 s에 닿고, 0.30 s에 최대 1,400 N(체중의 2배)으로 바닥판을 누른 다음, 0.60 s에 떨어진다. B는 A가 떨어지기 전인 0.50 s에 이미 닿는다. 그림 (b)의 음영 구간 0.50~0.60 s에는 <strong>0.7 m 떨어진 두 점에 동시에</strong> 힘이 작용한다. 그 중간인 0.55 s에 A의 힘은 줄고 B의 힘은 커지면서 각각 약 362 N이 된다. 그림 (a)의 두 화살표가 바로 이 순간이다. 다음 발 C도 같은 방식으로 1.00 s에 닿는다.</p>
+<p>입력 <code class="docutils literal notranslate"><span class="pre">moving.inp</span></code>의 <code class="docutils literal notranslate"><span class="pre">PedestrianMoving</span></code> 하중에서 발이 닿은 뒤 경과시간을 <span class="math notranslate nohighlight">\(\tau\)</span>라 하면, 그 발이 바닥판에 가하는 전역 수직력은 다음과 같다. 그림은 아래 방향 힘의 <strong>크기</strong>를 표시하고, 식은 위쪽을 양으로 하는 모델의 부호를 사용한다.</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}F_z(\tau)=
+\begin{cases}
+-1400\sin\!\left(\pi\tau/0.60\right)\;\mathrm{N}, &amp; 0\le\tau\le0.60\;\mathrm{s},\\
+0, &amp; \text{그 밖의 시간}.
+\end{cases}\end{split}
+\]</div>
+<p>해석기는 발 디딤점이 놓인 바닥판 셸 요소의 형상함수로 그 힘을 요소 절점에 배분한다. 두 발이 닿아 있으면 각 발의 위치에서 구한 하중을 함께 적용한다. 그 결과로 얻는 절점 1001의 응답을 아래에서 비교한다.</p>
+</section>
+<section id="id5">
+<span id="_5"></span><h3>3.2 보행에 의한 교량 응답<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>보행과 도약 모두 시간간격 0.01 s로 10 s까지 계산한다. Rayleigh 감쇠는 각 모델의 첫 두 고유진동수에서 감쇠비가 0.7%가 되도록 지정한다. 아래 최대값은 그 10 s 동안 해당 관측 절점에서 기록한 수직 성분 절댓값의 최대이다.</p>
+<p>그림 C.11.4의 위쪽은 변위, 아래쪽은 가속도이다. 음의 변위는 아래쪽 처짐을 뜻한다. 파란 선은 교량만 활성화한 경우이고 주황 선은 같은 보행 조건에서 TMD 네 기를 함께 활성화한 경우이다. 예를 들어 최대 가속도 저감률은 두 곡선에서 각각 읽은 절댓값 최대치로 계산한다.</p>
+<div class="math notranslate nohighlight">
+\[
+\left(1-\frac{0.23574}{0.56387}\right)\times100=58.2\%.
+\]</div>
+<figure class="align-center" id="id14">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.4.png"><img alt="../_images/C.11.4.png" class="study-figure labelled-figure" src="media/C.11.4.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.4</strong> Vertical Displacement and Acceleration at Node 1001 During Walking</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>날개 끝 절점 1001에서 TMD 설치 전에는 보행이 반복되면서 진폭이 커져 4.03 s에 최대 가속도 0.564 m/s²에 도달한다. 설치 후에는 최대 가속도가 0.236 m/s²로 58.2% 감소하고, 최대 변위는 4.124 mm에서 2.894 mm로 29.8% 감소한다.</p>
+</section>
+</section>
+<section id="id6">
+<span id="_6"></span><h2>4 도약하중<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>같은 날개 끝의 절점 1302에 한 번의 수직 하중 펄스를 가하고, 인접 절점 1301의 응답을 읽는다. 하중은 0.025 s에 시작하여 0.150 s에 최대가 되고 0.275 s에 끝난다. 입력은 이 0.25 s 동안의 사인제곱 파형을 0.0125 s 간격의 점으로 정의하고 점 사이를 선형 보간한다. 최대하중은 체중 700 N에 하중계수 <span class="math notranslate nohighlight">\(K_p\)</span>를 곱한 값이다.</p>
+<p>접촉 시작 후 경과시간을 <span class="math notranslate nohighlight">\(\tau\)</span>, 접촉시간을 <span class="math notranslate nohighlight">\(t_d\)</span>라 하면, 체중 <span class="math notranslate nohighlight">\(W\)</span>에 대한 수직 도약하중의 비는 다음과 같다. <span class="math notranslate nohighlight">\(K_p=F_{\max}/W\)</span>는 최대하중과 체중의 비이다.</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{|F_z(\tau)|}{W}=K_p\sin^2\!\left(\frac{\pi\tau}{t_d}\right),\qquad 0\le\tau\le t_d.
+\]</div>
+<figure class="align-center" id="id15">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.5.png"><img alt="../_images/C.11.5.png" class="study-figure labelled-figure" src="media/C.11.5.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.5</strong> Single Jump Pulses Applied at Node 1302 for Four Peak Load Factors</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>그림 C.11.5의 네 곡선은 서로 다른 네 번의 해석에 각각 입력하는 하중이다. 모두 같은 점에서 한 번만 작용한다. 예를 들어 빨간 곡선은 0.150 s에 2,800 N에 도달한 뒤 0.275 s에 끝난다. 이후 그림 C.11.6에 남는 진동은 하중을 뗀 뒤 교량의 응답이다.</p>
+<p class="caption-above"><strong>Table C.11.2</strong> Peak Absolute Vertical Response at Node 1301 After a Single Jump</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><span class="math notranslate nohighlight">\(K_p\)</span></p></th>
+<th class="head text-right"><p>최대하중 (N)</p></th>
+<th class="head text-right"><p>설치 전 변위 (mm)</p></th>
+<th class="head text-right"><p>설치 후 변위 (mm)</p></th>
+<th class="head text-right"><p>설치 전 가속도 (m/s²)</p></th>
+<th class="head text-right"><p>설치 후 가속도 (m/s²)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>700</p></td>
+<td class="text-right"><p>0.999</p></td>
+<td class="text-right"><p>0.974</p></td>
+<td class="text-right"><p>0.193</p></td>
+<td class="text-right"><p>0.154</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1,400</p></td>
+<td class="text-right"><p>1.997</p></td>
+<td class="text-right"><p>1.947</p></td>
+<td class="text-right"><p>0.386</p></td>
+<td class="text-right"><p>0.308</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>2,100</p></td>
+<td class="text-right"><p>2.996</p></td>
+<td class="text-right"><p>2.921</p></td>
+<td class="text-right"><p>0.578</p></td>
+<td class="text-right"><p>0.462</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>2,800</p></td>
+<td class="text-right"><p>3.994</p></td>
+<td class="text-right"><p>3.895</p></td>
+<td class="text-right"><p>0.771</p></td>
+<td class="text-right"><p>0.615</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id16">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.11.6.png"><img alt="../_images/C.11.6.png" class="study-figure labelled-figure" src="media/C.11.6.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.6</strong> Vertical Response at Node 1301 to a Single 2,800 N Jump Pulse</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>선형 모델이므로 도약하중을 두 배로 하면 변위와 가속도도 두 배가 된다. <span class="math notranslate nohighlight">\(K_p=4\)</span>일 때 TMD 설치로 최대 변위는 2.5%, 최대 가속도는 20.2% 감소한다. 최대 가속도는 두 모델 모두 하중이 끝난 뒤에 나타나며, 설치 전에는 0.73 s, 설치 후에는 0.47 s이다. 이 저감률은 절점 1301의 단발 도약 응답에 해당하고, 보행 저감률은 절점 1001의 반복 보행 응답에 해당한다.</p>
+<p>이 사례에서 계측과 직접 대조할 수 있는 값은 TMD 설치 전의 1차 고유진동수이다. 보행과 도약의 저감률은 지정한 체중, 하중 파형, 감쇠비와 관측 위치에서 얻은 두 모델의 비교값이다. 한 번의 도약으로도 하중이 끝난 뒤 교량은 계속 진동하므로, 효과를 평가할 때는 재하 구간을 포함한 전체 시간이력을 사용한다.</p>
+</section>
+<section id="id7">
+<span id="_7"></span><h2>5 입력 파일과 실행<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>설치 폴더의 <code class="docutils literal notranslate"><span class="pre">Examples/C.11</span> <span class="pre">Cable-Stayed</span> <span class="pre">Footbridge/</span></code>를 작업 폴더로 복사한다. 세 입력을 같은 폴더에 둔 채 <a class="reference external" href="../hfAnalyzer/3.1-Running.html">hfAnalyzer 실행 안내</a>에 따라 복사본에서 다음 명령을 실행한다. 전체 실행은 <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>을 사용한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer FootBridge.inp
+hfAnalyzer moving.inp
+hfAnalyzer jumping.inp
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FootBridge.inp</span></code>는 공통 교량과 고유진동수 해석을 정의한다. 다른 두 입력은 이 파일을 포함하므로 보행이나 도약만 검토할 때는 해당 명령 하나로 계산할 수 있다. <code class="docutils literal notranslate"><span class="pre">FootBridge.log</span></code>의 진동수는 <code class="docutils literal notranslate"><span class="pre">Result/frequencies.csv</span></code>와 비교한다.</p>
+<p class="caption-above"><strong>Table C.11.4</strong> TMD 적용 전후 보행 응답의 이력 파일과 출력 열</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>그림</p></th>
+<th class="head"><p>TMD 설치 전 이력</p></th>
+<th class="head"><p>TMD 설치 후 이력</p></th>
+<th class="head"><p>읽을 열</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C.11.4 보행</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Moving.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MovingTMD.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D.Z&#64;1001</span></code>, <code class="docutils literal notranslate"><span class="pre">A.Z&#64;1001</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C.11.6 도약 (<span class="math notranslate nohighlight">\(K_p=4\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Jump-Sine-4-0.25.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JumpTMD-Sine-4-0.25.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D.Z&#64;1301</span></code>, <code class="docutils literal notranslate"><span class="pre">A.Z&#64;1301</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>가로축에는 <code class="docutils literal notranslate"><span class="pre">STime</span></code>(s)을 사용한다. 변위 열은 m이므로 1,000을 곱하면 그림의 mm가 되고, 가속도 열은 m/s²이다. 각 열의 절댓값 최대를 취하면 <code class="docutils literal notranslate"><span class="pre">Result/peak-response.csv</span></code>의 해당 행과 대조할 수 있다. 표 C.11.2의 다른 도약 조건은 파일명의 하중계수 4를 1, 2, 3으로 바꾸어 읽는다.</p>
+<p>과거 해석의 계산표는 보행·도약 및 하중계수별 응답을 기록한다. <code class="docutils literal notranslate"><span class="pre">Moving.csv</span></code>와 <code class="docutils literal notranslate"><span class="pre">Jumping.csv</span></code>에는 TMD 설치 전후의 Z방향 응답이 있다. <code class="docutils literal notranslate"><span class="pre">Sine-1-0.25.csv</span></code>부터 <code class="docutils literal notranslate"><span class="pre">Sine-4-0.25.csv</span></code>까지는 별도 해석에서 절점 1301과 1706의 Y방향 변위·속도·가속도를 기록한 표이다. 각 표는 0.01 s부터 10 s까지 1,000개 시점을 담고 있다. 예를 들어 <code class="docutils literal notranslate"><span class="pre">Sine-1-0.25.csv</span></code>의 <code class="docutils literal notranslate"><span class="pre">N1301-A-Y</span></code> 열에서 절댓값 최대를 구하면 0.2418이다. 과거 표의 축 표기를 그대로 사용하므로 현재 해석의 <code class="docutils literal notranslate"><span class="pre">A.Z&#64;1301</span></code>과 구분해 읽는다.</p>
+</section>
+<section id="id8">
+<span id="_8"></span><h2>6 참고문헌<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>한국건설기술연구원(2009), 하이브리드 사장교 통합 기술 개발.</p></li>
+<li><p>DM 엔지니어링(2007), 초고성능콘트리트 보도교 설계 용역 보고서.</p></li>
+<li><p>Wheeler, J. E. (1982), Prediction and Control of Pedestrian-Induced Vibration in Footbridges, <em>Journal of the Structural Division</em>, ASCE.
+<span id="wheeler-1982"></span></p></li>
+<li><p>Sim, J., et al. (2008), Statistical Model of Crowd Jumping Loads, <em>Journal of Structural Engineering</em>, ASCE.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.10-Steady-Unsaturated-Seepage.html" class="btn btn-neutral float-left" title="C.10 정상 불포화 침투해석의 수렴성과 계산효율" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.12-JRC-EC8-Building.html" class="btn btn-neutral float-right" title="C.12 JRC 철근콘크리트 사무동의 내진 응답" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

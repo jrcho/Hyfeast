@@ -1,0 +1,3597 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.5-Concrete-Girder-Railway-Bridge.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction" href="C.6-Infinite-Reservoir-Dam.html" />
+    <link rel="prev" title="C.4 Static Flexure Test of the Yu Group 1 RC Beam" href="C.4-RC-Beam-Yu-Group-1.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.5-Concrete-Girder-Railway-Bridge.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.5-Concrete-Girder-Railway-Bridge.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.5 Concrete Girder Railway Bridge</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#design-standards-for-railway-bridges">1 Design Standards for Railway Bridges</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#railway-design-standard-railway-bridges-2004">1.1 Railway Design Standard (Railway Bridges, 2004)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#high-speed-railway-design-standard-roadbed-2005">1.2 High-Speed Railway Design Standard (Roadbed, 2005)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#honam-high-speed-railway-design-guideline-2007">1.3 Honam High-Speed Railway Design Guideline (2007)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#railway-design-standard-2011">1.4 Railway Design Standard (2011)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eurocode-env-1991-2-part-2">1.5 EUROCODE (ENV 1991-2 Part 2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#japanese-and-taiwanese-standards">1.6 Japanese and Taiwanese Standards</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#items-checked-in-this-case-study">1.7 Items Checked in This Case Study</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#resonance-and-cancellation">2 Resonance and Cancellation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bridges">3 Bridges</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dimensions">3.1 Dimensions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#materials">3.2 Materials</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#girder-sections">3.3 Girder Sections</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#slab-and-added-mass">3.4 Slab and Added Mass</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#track">4 Track</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#track-types">4.1 Track Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#track-models">4.2 Track Models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#track-materials-and-sections">4.3 Track Materials and Sections</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#track-springs">4.4 Track Springs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#finite-element-model">5 Finite Element Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#coordinates-and-bridge">5.1 Coordinates and Bridge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#node-to-surface-constraint">5.2 Node-To-Surface Constraint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ballast-track-model">5.3 Ballast Track Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#concrete-track-model">5.4 Concrete Track Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#output-points-and-sensor">5.5 Output Points and Sensor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#load">6 Load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis-method">7 Analysis Method</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#analysis-steps">7.1 Analysis Steps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#element-size-analysis-time-and-time-increment">7.2 Element Size, Analysis Time and Time Increment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#speeds">7.3 Speeds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#damping">7.4 Damping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#input">7.5 Input</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#results">8 Results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#natural-frequencies">8.1 Natural Frequencies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#maximum-responses-by-speed">8.2 Maximum Responses by Speed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-against-the-criteria">8.3 Check against the Criteria</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#responses-at-the-resonance-speeds">8.4 Responses at the Resonance Speeds</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-the-re-analysis">9 Differences from the Re-Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-running">10 Input Files and Running</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#appendix-maximum-responses-by-speed">11 Appendix: Maximum Responses by Speed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">12 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-5-ktx-moving-load-on-high-speed-railway-concrete-girder-bridges">
+<span id="c5-ktx-moving-load-on-high-speed-railway-concrete-girder-bridges"></span><h1>C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges<a class="headerlink" href="#c-5-ktx-moving-load-on-high-speed-railway-concrete-girder-bridges" title="Link to this heading"></a></h1>
+<p><strong>Application.</strong> Double-track IPC girder bridges of 30 m and 35 m span are modeled together with ballast or concrete track, and a KTX train runs over them as moving point loads at 0 to 420 km/h to check the dynamic safety of the bridges against the Railway Design Standard (2011). The comparison baseline is the 2024 re-analysis and correction (below, the re-analysis) of the KTX analyses of “Dynamic Safety Analysis of IPC Girder Railway Bridges” (Korea Institute of Civil Engineering and Building Technology, 2012), made with the new beam element and section calculation of Hyfeast. The original report covered the KTX, freight and Saemaul trains; the re-analysis and this case study cover the KTX only. This case study takes over the model and analysis conditions of the re-analysis and recomputes them with the current hfAnalyzer.</p>
+<p>The design criteria and the resonance theory decide what is checked and at which speeds; then the bridge and track data are summarized, the way they are turned into nodes, elements and constraints of the input files is described, and the loads, the analysis conditions and the results follow.</p>
+<section id="design-standards-for-railway-bridges">
+<h2>1 Design Standards for Railway Bridges<a class="headerlink" href="#design-standards-for-railway-bridges" title="Link to this heading"></a></h2>
+<p>The Korean standards are the Railway Design Standard (Railway Bridges, 2004) for conventional bridges up to 200 km/h, the High-Speed Railway Design Standard (Roadbed, 2005) and the Honam High-Speed Railway Design Guideline (2007) for high-speed lines, and the Railway Design Standard (2011), which merged the conventional and high-speed standards. Foreign standards are EUROCODE (ENV 1991-2 Part 2), the Japanese Design Standards for Railway Structures (Displacement Limits, 2006) and the Taiwanese high-speed railway design standard. This case study checks against the latest Railway Design Standard (2011) and also considers the frequency band of EUROCODE for the deck acceleration.</p>
+<section id="railway-design-standard-railway-bridges-2004">
+<h3>1.1 Railway Design Standard (Railway Bridges, 2004)<a class="headerlink" href="#railway-design-standard-railway-bridges-2004" title="Link to this heading"></a></h3>
+<p>It applies to railway bridges with design speeds up to 200 km/h and spans up to 150 m. The standard train load LS-22 is multiplied by an impact factor for the dynamic effect, and the only rule on the dynamic properties is a recommended natural frequency range. For first-class lines the frequency of the first bending mode should lie within the limits of Figure C.5.1 according to UIC 776-1R Appendix 102.</p>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.1.png"><img alt="../_images/C.5.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.1.png" style="width: 35em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.1</strong> Upper and Lower Limits of the Natural Frequency against Span Length (UIC 776-1R)</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="high-speed-railway-design-standard-roadbed-2005">
+<h3>1.2 High-Speed Railway Design Standard (Roadbed, 2005)<a class="headerlink" href="#high-speed-railway-design-standard-roadbed-2005" title="Link to this heading"></a></h3>
+<p>There are no natural frequency limits; deflection, acceleration, rotation and twist are limited as operating conditions. In design, the deformations and stresses of the HL load with the impact factor and of the real trains with the dynamic amplification are both checked; for double track the deck vibration and deflection are checked with one track loaded. For running safety the maximum distance between fixed points of the structure is 80 m, or 400 m with rail expansion devices.</p>
+<ul class="simple">
+<li><p>Resonance is to be avoided where possible at any train speed, or deformation safety at resonance is to be ensured; the vertical acceleration of the whole deck is at most <span class="math notranslate nohighlight">\(0.35g\)</span>.</p></li>
+<li><p>The change of the deck twist angle (track twist) with real trains and their dynamic amplification is within <span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span>.</p></li>
+<li><p>For double-track bridges with ballast, the sum of the end rotations from the HL load with the impact factor and the top-bottom temperature difference is at most <span class="math notranslate nohighlight">\(\theta=3.5\times10^{-3}\,\mathrm{rad}\)</span> at an end next to an abutment or embankment and <span class="math notranslate nohighlight">\(\theta_1+\theta_2=5\times10^{-3}\,\mathrm{rad}\)</span> between bridges; for single-track bridges <span class="math notranslate nohighlight">\(6.5\times10^{-3}\)</span> and <span class="math notranslate nohighlight">\(10\times10^{-3}\,\mathrm{rad}\)</span>.</p></li>
+<li><p>For bridges with speeds of 220 km/h or more, the end rotation from dynamic analysis with real trains (without temperature) is at most <span class="math notranslate nohighlight">\(\theta=2\times10^{-3}/h\)</span> next to an abutment or embankment and <span class="math notranslate nohighlight">\(\theta_1+\theta_2=4\times10^{-3}/h\)</span> rad between bridges, where <span class="math notranslate nohighlight">\(h\)</span> (m) is the height from the rail level to the fixed level without horizontal movement due to bending (section centroid or bearing rotation center).</p></li>
+<li><p>The deflection under the HL load without impact factor, or under real trains with the dynamic factor, measured on the loaded axis, is <span class="math notranslate nohighlight">\(f/L\le1/1700\)</span>.</p></li>
+<li><p>Riding comfort limits the vertical acceleration in the coach to <span class="math notranslate nohighlight">\(0.05g\)</span>.</p></li>
+</ul>
+</section>
+<section id="honam-high-speed-railway-design-guideline-2007">
+<h3>1.3 Honam High-Speed Railway Design Guideline (2007)<a class="headerlink" href="#honam-high-speed-railway-design-guideline-2007" title="Link to this heading"></a></h3>
+<p>This guideline for the passenger-only Honam high-speed line regulates the dynamic analysis in detail.</p>
+<ul class="simple">
+<li><p>Bridges with speeds of 200 km/h or more are analyzed dynamically because of the resonance risk of regularly spaced loads. Where some sections are slower than 200 km/h, resonance is still to be avoided where possible or deformation safety at resonance ensured.</p></li>
+<li><p>The dynamic analysis is a time history analysis or a mode superposition. The time step is sufficiently small; mode superposition includes the first bending and torsion modes and at least the first five global modes. The analysis runs from the train entering the bridge until it has completely left it.</p></li>
+<li><p>The speeds go up to 1.2 times the design speed at intervals of at most 20 km/h and must include the critical speed <span class="math notranslate nohighlight">\(V_{cr}=f_1 S_{eff}\)</span> from the free vibration analysis, where <span class="math notranslate nohighlight">\(f_1\)</span> is the first bending frequency and <span class="math notranslate nohighlight">\(S_{eff}\)</span> the governing load spacing, the coach center distance, 18.7 m for the KTX and G7.</p></li>
+<li><p>Trains are moving point loads in principle; multi-dimensional train models with train-bridge interaction may be used if needed. A continuous bridge is modeled entirely, and of repeated simple spans one span is modeled, with a model at least as detailed as the grillage of the static design. Simplified space frames keep the eccentricity so that loads act at their real positions. Material and section properties are those of the static design, and all masses, including secondary dead loads, are included. The dynamic analysis loads one track at its center regardless of the number of tracks.</p></li>
+<li><p>The lower limit of the first bending frequency is <span class="math notranslate nohighlight">\(n_0=80/L\)</span> (<span class="math notranslate nohighlight">\(L=4\)</span> to 20 m) and <span class="math notranslate nohighlight">\(n_0=23.58L^{-0.592}\)</span> (<span class="math notranslate nohighlight">\(L=20\)</span> to 100 m); otherwise a refined moving load analysis is required.</p></li>
+<li><p>Under the most unfavorable placement of the standard live load with the impact factor, the maximum deck deflection is <span class="math notranslate nohighlight">\(f/L\le1/600\)</span>.</p></li>
+<li><p>For riding comfort the vertical deflection <span class="math notranslate nohighlight">\(L/\delta\)</span> under the standard train load with impact factor on one track is limited by span and speed as in Figure C.5.2. These are “very good” limits for simple bridges of three or more spans; simple bridges of one or two spans and two-span continuous bridges use 70 %, continuous bridges of three or more spans 90 % (Table C.5.1). The vertical coach acceleration is <span class="math notranslate nohighlight">\(1.0\)</span> (very good), <span class="math notranslate nohighlight">\(1.3\)</span> (good) and <span class="math notranslate nohighlight">\(2.0\,\mathrm{m/s^2}\)</span> (acceptable).</p></li>
+<li><p>Excessive deck acceleration causes track instability, loss of wheel-rail contact and bearing uplift, so the maximum vertical acceleration of concrete-track bridges is at most <span class="math notranslate nohighlight">\(0.5g=5.0\,\mathrm{m/s^2}\)</span>.</p></li>
+<li><p>Track twist, the change of cant between both rails at two points 3 m apart, is within <span class="math notranslate nohighlight">\(1.5\,\mathrm{mm/3m}\)</span>, and with the twist from the track alignment (transition curves) within <span class="math notranslate nohighlight">\(7.5\,\mathrm{mm/3m}\)</span>. End rotations are not limited.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.2.png"><img alt="../_images/C.5.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.2.png" style="width: 39em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.2</strong> Vertical Deflection Limits <span class="math notranslate nohighlight">\(L/\delta\)</span> for Riding Comfort of Simple Bridges of Three or More Spans</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.1</strong> Vertical Deflection Limits for “Very Good” Riding Comfort at 350 km/h (Honam High-Speed Railway Guideline, 2007)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bridge</p></th>
+<th class="head"><p>10 m</p></th>
+<th class="head"><p>20 m</p></th>
+<th class="head"><p>30 m</p></th>
+<th class="head"><p>40 m</p></th>
+<th class="head"><p>50 m</p></th>
+<th class="head"><p>60 m</p></th>
+<th class="head"><p>65 m</p></th>
+<th class="head"><p>70 m</p></th>
+<th class="head"><p>80 m</p></th>
+<th class="head"><p>90 m</p></th>
+<th class="head"><p>100 m</p></th>
+<th class="head"><p>110 m</p></th>
+<th class="head"><p>120 m</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Simple bridges of 3 or more spans</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/2500</p></td>
+<td><p>L/2700</p></td>
+<td><p>L/2600</p></td>
+<td><p>L/2400</p></td>
+<td><p>L/2300</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/1700</p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous bridges of 3 or more spans</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/2000</p></td>
+<td><p>L/2300</p></td>
+<td><p>L/2500</p></td>
+<td><p>L/2400</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/1600</p></td>
+</tr>
+<tr class="row-even"><td><p>Simple bridges of 1 or 2 spans, 2-span continuous bridges</p></td>
+<td><p>L/1100</p></td>
+<td><p>L/1100</p></td>
+<td><p>L/1200</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/1800</p></td>
+<td><p>L/1700</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1200</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="railway-design-standard-2011">
+<h3>1.4 Railway Design Standard (2011)<a class="headerlink" href="#railway-design-standard-2011" title="Link to this heading"></a></h3>
+<p>This standard merges the conventional and high-speed standards. Conventional bridges with design speeds up to 200 km/h are checked dynamically only when the first natural frequency is 3.0 Hz or lower. The dynamic analysis covers speeds up to 1.1 times the design speed at 10 km/h intervals, including the resonance speeds. The items are the deck vertical acceleration (<span class="math notranslate nohighlight">\(0.35g\)</span> for ballast track, <span class="math notranslate nohighlight">\(0.5g\)</span> for concrete track), the vertical deflection (Table C.5.2) and the deck twist (<span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span>); end rotations are not checked. The lower limit of the damping ratio for dynamic analysis follows the bridge type and span as in EUROCODE (Table C.5.3). Unlike EUROCODE, no additional damping is specified.</p>
+<p class="caption-above"><strong>Table C.5.2</strong> Maximum Vertical Deflection for “Very Good” Riding Comfort (Railway Design Standard, 2011)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Design speed <span class="math notranslate nohighlight">\(V\)</span> (km/h)</p></th>
+<th class="head"><p>0-20 m</p></th>
+<th class="head"><p>25 m</p></th>
+<th class="head"><p>30 m</p></th>
+<th class="head"><p>35 m</p></th>
+<th class="head"><p>40 m</p></th>
+<th class="head"><p>45 m</p></th>
+<th class="head"><p>50 m</p></th>
+<th class="head"><p>55 m</p></th>
+<th class="head"><p>60-75 m</p></th>
+<th class="head"><p>80-95 m</p></th>
+<th class="head"><p>100-120 m</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(270&lt;V\le350\)</span></p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1750</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/2350</p></td>
+<td><p>L/2500</p></td>
+<td><p>L/2200</p></td>
+<td><p>L/1900</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(200&lt;V\le270\)</span></p></td>
+<td><p>L/1300</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1600</p></td>
+<td><p>L/1700</p></td>
+<td><p>L/1900</p></td>
+<td><p>L/2000</p></td>
+<td><p>L/2100</p></td>
+<td><p>L/2000</p></td>
+<td><p>L/1700</p></td>
+<td><p>L/1400</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(V\le200\)</span></p></td>
+<td><p>L/1100</p></td>
+<td><p>L/1200</p></td>
+<td><p>L/1300</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1500</p></td>
+<td><p>L/1400</p></td>
+<td><p>L/1300</p></td>
+<td><p>L/1200</p></td>
+<td><p>L/1100</p></td>
+<td><p>L/800</p></td>
+<td><p>L/600</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.5.3</strong> Lower Limits of the Damping Ratio (%) for Dynamic Analysis, <span class="math notranslate nohighlight">\(L\)</span> = Span (m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bridge type</p></th>
+<th class="head"><p>Span <span class="math notranslate nohighlight">\(&lt;20\,\mathrm{m}\)</span></p></th>
+<th class="head"><p>Span <span class="math notranslate nohighlight">\(\ge20\,\mathrm{m}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Steel (plate girder)</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.5+0.125(20-L)\)</span></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Composite, PSC</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.0+0.07(20-L)\)</span></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Filler beam, reinforced concrete</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5+0.07(20-L)\)</span></p></td>
+<td><p>1.5</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.5.4</strong> Comparison of the Korean Design Standards</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Railway (2004)</p></th>
+<th class="head"><p>High-speed (2005)</p></th>
+<th class="head"><p>Honam guideline (2007)</p></th>
+<th class="head"><p>Railway (2011)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Running safety</p></td>
+<td><p>Lower natural frequency limit</p></td>
+<td><p><span class="math notranslate nohighlight">\(23.58L^{-0.592}\)</span></p></td>
+<td><p>-</p></td>
+<td><p><span class="math notranslate nohighlight">\(23.58L^{-0.592}\)</span></p></td>
+<td><p>3 Hz (moving load analysis needed for conventional lines up to 200 km/h)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Running safety</p></td>
+<td><p>Maximum deck vertical acceleration</p></td>
+<td><p>-</p></td>
+<td><p>Ballast <span class="math notranslate nohighlight">\(0.35g\)</span></p></td>
+<td><p>Concrete track <span class="math notranslate nohighlight">\(0.5g\)</span></p></td>
+<td><p>Ballast <span class="math notranslate nohighlight">\(0.35g\)</span>, concrete track <span class="math notranslate nohighlight">\(0.5g\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Running safety</p></td>
+<td><p>Maximum deck end rotation</p></td>
+<td><p>-</p></td>
+<td><p>Concrete track <span class="math notranslate nohighlight">\(2\times10^{-3}/h\)</span> rad</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Running safety</p></td>
+<td><p>Track twist</p></td>
+<td><p>-</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5\,\mathrm{mm/3m}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Riding comfort</p></td>
+<td><p>Maximum vertical deflection</p></td>
+<td><p><span class="math notranslate nohighlight">\(L/1600\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L/1700\)</span></p></td>
+<td><p>Table C.5.1</p></td>
+<td><p>Table C.5.2</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eurocode-env-1991-2-part-2">
+<h3>1.5 EUROCODE (ENV 1991-2 Part 2)<a class="headerlink" href="#eurocode-env-1991-2-part-2" title="Link to this heading"></a></h3>
+<p>Design is based on static analysis in principle, with the standard load LM71 (or SW/0, SW/2) multiplied by the dynamic factor <span class="math notranslate nohighlight">\(\Phi\)</span>. A flowchart based on the train speed, the bridge type and dynamic properties, and the relation between resonance and operating speeds decides whether a dynamic analysis is needed. If so, real trains (RT) or the HSLM loads are analyzed from 40 m/s (144 km/h) up to 1.2 times the maximum line speed, with finer steps near the resonance speeds <span class="math notranslate nohighlight">\(v_i=n_0\lambda_i\)</span>, where <span class="math notranslate nohighlight">\(n_0\)</span> is the first natural frequency of the unloaded structure, <span class="math notranslate nohighlight">\(\lambda_i=d/i\)</span> (<span class="math notranslate nohighlight">\(i=1,2,3,4\)</span>) the principal wavelength of excitation and <span class="math notranslate nohighlight">\(d\)</span> the regular load spacing. The dynamic analysis with real trains considers:</p>
+<ul class="simple">
+<li><p>moving point loads, neglecting the vehicle-bridge mass interaction;</p></li>
+<li><p>closely spaced modes, the interaction of bending and torsion modes, local behavior and skew;</p></li>
+<li><p>the load distribution by the track for loaded lengths up to 10 m, since single point axle loads overestimate the dynamic effect;</p></li>
+<li><p>additional damping when spans up to 30 m are modeled with moving point loads.</p></li>
+</ul>
+<p>Following UIC 776-1, the natural frequency limits <span class="math notranslate nohighlight">\(94.76L_\Phi^{-0.748}\)</span> (upper), <span class="math notranslate nohighlight">\(80/L_\Phi\)</span> (<span class="math notranslate nohighlight">\(4\le L_\Phi\le20\,\mathrm{m}\)</span>) and <span class="math notranslate nohighlight">\(23.58L_\Phi^{-0.592}\)</span> (<span class="math notranslate nohighlight">\(20&lt;L_\Phi\le100\,\mathrm{m}\)</span>) (lower) decide whether a dynamic analysis is needed. For running safety the vertical deflection under LM71 (or SW/0, SW/2) in the most unfavorable placement (including multiple tracks) is at most <span class="math notranslate nohighlight">\(L/600\)</span>; for riding comfort the deflection with one track loaded is limited by speed-dependent graphs (about <span class="math notranslate nohighlight">\(L/1700\)</span> for 350 km/h and a 40 m span), without the load classification factor <span class="math notranslate nohighlight">\(\alpha\)</span>. The more unfavorable of the real-train dynamic analysis and LM71 with the dynamic factor is used. The vertical car body acceleration is <span class="math notranslate nohighlight">\(1.0\)</span> (very good), <span class="math notranslate nohighlight">\(1.3\)</span> (good) and <span class="math notranslate nohighlight">\(2.0\,\mathrm{m/s^2}\)</span> (acceptable).</p>
+<p>For ballast and track stability the deck vertical acceleration is limited to <span class="math notranslate nohighlight">\(0.35g\)</span> for ballast track and <span class="math notranslate nohighlight">\(0.5g\)</span> for concrete track, evaluated up to the largest of 30 Hz, <span class="math notranslate nohighlight">\(1.5f_1\)</span> and <span class="math notranslate nohighlight">\(f_3\)</span> (<span class="math notranslate nohighlight">\(f_1\)</span> and <span class="math notranslate nohighlight">\(f_3\)</span> are the first and third natural frequencies). Analyses or measurements with a wider band are low-pass filtered. End rotations and twist are not limited. The lower damping limits are those of Table C.5.3, to which additional damping may be added.</p>
+</section>
+<section id="japanese-and-taiwanese-standards">
+<h3>1.6 Japanese and Taiwanese Standards<a class="headerlink" href="#japanese-and-taiwanese-standards" title="Link to this heading"></a></h3>
+<p>In 2006 Japan issued the Design Standards for Railway Structures and Commentary (Displacement Limits), with displacement limits subdivided by train type and speed, safety and serviceability, and normal and earthquake conditions. Both running safety and riding comfort are expressed as vertical deflection limits by train type (Shinkansen, electric and diesel cars, locomotives), single or double track, maximum speed and span. The car body acceleration limit underlying the riding comfort limits is <span class="math notranslate nohighlight">\(2.0\)</span> for <span class="math notranslate nohighlight">\(f&lt;1.5\)</span>, <span class="math notranslate nohighlight">\(3.0/f\)</span> for <span class="math notranslate nohighlight">\(1.5\le f&lt;6.0\)</span> and <span class="math notranslate nohighlight">\(0.5\,\mathrm{m/s^2}\)</span> for <span class="math notranslate nohighlight">\(6.0\le f&lt;20.0\)</span>, with <span class="math notranslate nohighlight">\(f\)</span> in Hz. End rotations and twist are not limited.</p>
+<p>The Taiwanese high-speed railway standard uses the UIC natural frequency limits and analyzes up to 350 km/h with one track loaded. The vertical deck acceleration is at most <span class="math notranslate nohighlight">\(0.35g\)</span> and the twist within <span class="math notranslate nohighlight">\(0.4\,\mathrm{mm/m}\)</span>. The end rotation at expansion joints, for ballastless track and slabs with continuous welded rail, is <span class="math notranslate nohighlight">\(8\times10^{-3}/h\)</span> between bridge and abutment and <span class="math notranslate nohighlight">\(\theta_1+\theta_2=8\times10^{-3}/h\)</span> rad between simple spans (the sum of <span class="math notranslate nohighlight">\(4\times10^{-3}/h_i\)</span> for spans of different girder heights); with rail joints <span class="math notranslate nohighlight">\(10\times10^{-3}/h\)</span> and the sum of <span class="math notranslate nohighlight">\(5\times10^{-3}/h_i\)</span>. <span class="math notranslate nohighlight">\(h\)</span> is the distance from the bearing center to the top of the rail. The deflection limit is <span class="math notranslate nohighlight">\(L/\Delta=2200\)</span> for one to five spans and, beyond five spans, <span class="math notranslate nohighlight">\(2200/\sqrt{(5L+167)/(L_T+167)}\)</span> (<span class="math notranslate nohighlight">\(L_T&lt;800\,\mathrm{m}\)</span>) or <span class="math notranslate nohighlight">\(2200/\sqrt{(5L+167)/967}\)</span> (<span class="math notranslate nohighlight">\(L_T\ge800\,\mathrm{m}\)</span>), with <span class="math notranslate nohighlight">\(L_T\)</span> the total bridge length and <span class="math notranslate nohighlight">\(\Delta\)</span> the maximum deflection with one track loaded.</p>
+</section>
+<section id="items-checked-in-this-case-study">
+<h3>1.7 Items Checked in This Case Study<a class="headerlink" href="#items-checked-in-this-case-study" title="Link to this heading"></a></h3>
+<p>Following the Railway Design Standard (2011), the maximum vertical deck deflection is checked for riding comfort, and the maximum vertical deck acceleration and the track twist for running safety. The deflection limits are those of Table C.5.2 for the KTX (<span class="math notranslate nohighlight">\(270&lt;V\le350\)</span>) and spans of 30 m and 35 m, with <span class="math notranslate nohighlight">\(L\)</span> the distance between bearings, 29.0 m and 33.9 m.</p>
+<p class="caption-above"><strong>Table C.5.5</strong> Items Checked in This Case Study (Railway Design Standard, 2011)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Criterion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Running safety</p></td>
+<td><p>Maximum deck vertical acceleration</p></td>
+<td><p>Ballast track <span class="math notranslate nohighlight">\(0.35g=3.434\,\mathrm{m/s^2}\)</span>, concrete track <span class="math notranslate nohighlight">\(0.5g=4.905\,\mathrm{m/s^2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Running safety</p></td>
+<td><p>Track twist</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.2\,\mathrm{mm/3m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Riding comfort</p></td>
+<td><p>Maximum vertical deflection (KTX)</p></td>
+<td><p>30 m: <span class="math notranslate nohighlight">\(L/1600=18.13\,\mathrm{mm}\)</span>, 35 m: <span class="math notranslate nohighlight">\(L/1750=19.37\,\mathrm{mm}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="resonance-and-cancellation">
+<h2>2 Resonance and Cancellation<a class="headerlink" href="#resonance-and-cancellation" title="Link to this heading"></a></h2>
+<p>Train loads can be idealized as moving loads at a regular spacing, the effective spacing being the governing distance between vehicles. The KTX carries one bogie (two axles, <span class="math notranslate nohighlight">\(2\times17\,\mathrm{t}\)</span>) every <span class="math notranslate nohighlight">\(18.7\,\mathrm{m}\)</span> of coach center distance, and the freight train <span class="math notranslate nohighlight">\(4\times20\,\mathrm{t}\)</span> every <span class="math notranslate nohighlight">\(13.95\,\mathrm{m}\)</span> (Figure C.5.3).</p>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.3.png"><img alt="../_images/C.5.3.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.3.png" style="width: 30em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.3</strong> Effective Load Spacing of the Freight Train and the KTX</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>When moving loads <span class="math notranslate nohighlight">\(P_k\)</span> cross a simple beam of span <span class="math notranslate nohighlight">\(L\)</span> at speed <span class="math notranslate nohighlight">\(v\)</span>, the equation of mode <span class="math notranslate nohighlight">\(n\)</span> is (Figure C.5.4)</p>
+<div class="math notranslate nohighlight">
+\[
+M_n\ddot q_n+K_n q_n=P_n(t),\qquad M_n=\frac{mL}{2},\qquad K_n=\frac{n^4\pi^4EI}{2L^3},\qquad P_n(t)=\sum_k P_k\,\Pi_{T}(t-t_k)\sin\frac{n\pi v(t-t_k)}{L}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Pi_T\)</span> is one only during the time <span class="math notranslate nohighlight">\(T=L/v\)</span> that load <span class="math notranslate nohighlight">\(k\)</span> is on the bridge, and <span class="math notranslate nohighlight">\(t_k\)</span> is the time load <span class="math notranslate nohighlight">\(k\)</span> enters the bridge.</p>
+<figure class="align-center" id="id4">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.4.png"><img alt="../_images/C.5.4.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.4.png" style="width: 56em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.4</strong> Moving Loads at a Regular Spacing on a Simple Beam and the Modal Equation</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>With the load spacing equal to the effective spacing <span class="math notranslate nohighlight">\(d\)</span>, the response of an odd mode is proportional to the expression below. Even modes vanish at midspan, where the response is largest, and are left out.</p>
+<div class="math notranslate nohighlight">
+\[
+q_n \sim \frac{\cos(\omega_n L/2v)}{\sin(\omega_n d/2v)},\qquad n=1,3,\dots
+\]</div>
+<p>Resonance occurs where the denominator vanishes and cancellation where the numerator vanishes:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Resonance: } v=\frac{f_n d}{i}=f_n d,\ \frac{f_n d}{2},\ \frac{f_n d}{3},\dots\qquad
+\text{Cancellation: } v=\frac{f_n L}{j+0.5}=\frac{f_n L}{0.5},\ \frac{f_n L}{1.5},\ \frac{f_n L}{2.5},\dots
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(\omega_n=2\pi f_n\)</span>. For given natural frequencies, effective spacing and span there are infinitely many discrete speeds at which the response grows or shrinks. For the first bending mode, which governs the response, <span class="math notranslate nohighlight">\(v=f_1 d\)</span> is the primary resonance speed and <span class="math notranslate nohighlight">\(v=f_1 d/2\)</span> the secondary resonance speed. The same conditions hold for the first torsion mode; when the first bending and torsion modes are too close, the response at the resonance speeds grows, which is why EUROCODE then requires a refined analysis.</p>
+<p>The cancellation spans, at which the response is suppressed even at the primary resonance speed, follow from <span class="math notranslate nohighlight">\(f_1 d=f_1 L/(j+0.5)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+L=d\,(j+0.5),\qquad j=0,1,2,\dots
+\]</div>
+<p class="caption-above"><strong>Table C.5.6</strong> Cancellation Spans (m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Train</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(d\)</span> (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=0\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(j=4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>KTX</p></td>
+<td><p>18.7</p></td>
+<td><p>9.35</p></td>
+<td><p>28.05</p></td>
+<td><p>46.75</p></td>
+<td><p>65.45</p></td>
+<td><p>84.15</p></td>
+</tr>
+<tr class="row-odd"><td><p>Freight</p></td>
+<td><p>13.95</p></td>
+<td><p>6.975</p></td>
+<td><p>20.925</p></td>
+<td><p>34.875</p></td>
+<td><p>48.825</p></td>
+<td><p>62.775</p></td>
+</tr>
+<tr class="row-even"><td><p>Saemaul</p></td>
+<td><p>23.5</p></td>
+<td><p>11.75</p></td>
+<td><p>35.25</p></td>
+<td><p>58.75</p></td>
+<td><p>82.25</p></td>
+<td><p>105.75</p></td>
+</tr>
+</tbody>
+</table>
+<p>A 30 m span is close to the KTX cancellation span of 28.05 m, so a small response is expected. A 35 m span is away from the KTX cancellation spans, so a large response at resonance is expected, and the acceleration, deflection and twist must be checked with a refined dynamic analysis.</p>
+</section>
+<section id="bridges">
+<h2>3 Bridges<a class="headerlink" href="#bridges" title="Link to this heading"></a></h2>
+<section id="dimensions">
+<h3>3.1 Dimensions<a class="headerlink" href="#dimensions" title="Link to this heading"></a></h3>
+<p>Both bridges are single-span double-track IPC girder bridges with a width of <span class="math notranslate nohighlight">\(B=10.9\,\mathrm{m}\)</span> and a <span class="math notranslate nohighlight">\(280\,\mathrm{mm}\)</span> slab. Five girders lie at <span class="math notranslate nohighlight">\(2\,\mathrm{m}\)</span> spacing (<span class="math notranslate nohighlight">\(y=1.45\)</span>, 3.45, 5.45, 7.45, 9.45 m), and the track centers are at <span class="math notranslate nohighlight">\(y=3.3\)</span> and 7.6 m. Each girder consists of a tapered part at a support, a uniform part and a tapered part at the other support.</p>
+<p class="caption-above"><strong>Table C.5.7</strong> Bridges</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>30 m bridge</p></th>
+<th class="head"><p>35 m bridge</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bridge length</p></td>
+<td><p>29.9 m</p></td>
+<td><p>34.9 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Span (distance between bearings)</p></td>
+<td><p>29.0 m</p></td>
+<td><p>33.9 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Girders</p></td>
+<td><p>5, height 2.2 m</p></td>
+<td><p>5, height 2.6 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crossbeams</p></td>
+<td><p>5, <span class="math notranslate nohighlight">\(300\times2000\,\mathrm{mm}\)</span></p></td>
+<td><p>6, <span class="math notranslate nohighlight">\(300\times2400\,\mathrm{mm}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Tapered length (from the bearing)</p></td>
+<td><p>4.15 m</p></td>
+<td><p>4.10 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track</p></td>
+<td><p>Ballast (<code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code>), concrete (<code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code>)</p></td>
+<td><p>Ballast (<code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code>), concrete (<code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id5">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.5.png"><img alt="../_images/C.5.5.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.5.png" style="width: 53.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.5</strong> Cross Sections of the 30 m Bridge with (a) Ballast Track and (b) Concrete Track; One Half at the Support, the Other at the Middle</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.6.png"><img alt="../_images/C.5.6.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.6.png" style="width: 72em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.6</strong> Plan and Side View of the 30 m Bridge</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id7">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.7.png"><img alt="../_images/C.5.7.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.7.png" style="width: 55em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.7</strong> Cross Sections of the 35 m Bridge with (a) Ballast Track and (b) Concrete Track</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.8.png"><img alt="../_images/C.5.8.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.8.png" style="width: 72em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.8</strong> Plan and Side View of the 35 m Bridge</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="materials">
+<h3>3.2 Materials<a class="headerlink" href="#materials" title="Link to this heading"></a></h3>
+<p>The elastic modulus of concrete is <span class="math notranslate nohighlight">\(E_c=8500\sqrt[3]{f_{cu}}\)</span> [MPa] with <span class="math notranslate nohighlight">\(f_{cu}=f_{ck}+8\)</span> [MPa]. The Poisson’s ratio is 0.1667, and the unit weight for the mass is <span class="math notranslate nohighlight">\(24.5\,\mathrm{kN/m^3}\)</span> (density <span class="math notranslate nohighlight">\(2450\,\mathrm{kg/m^3}\)</span>).</p>
+<p class="caption-above"><strong>Table C.5.8</strong> Concrete</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_{ck}\)</span> (MPa)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(E_c\)</span> (GPa)</p></th>
+<th class="head"><p>Input material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Girders, crossbeams</p></td>
+<td><p>40</p></td>
+<td><p>30.891</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GirderCB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Slab</p></td>
+<td><p>27</p></td>
+<td><p>27.804</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concreteMid</span></code>, <code class="docutils literal notranslate"><span class="pre">concreteSide</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>TCL</p></td>
+<td><p>30</p></td>
+<td><p>28.577</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concrete30</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="girder-sections">
+<h3>3.3 Girder Sections<a class="headerlink" href="#girder-sections" title="Link to this heading"></a></h3>
+<p>The girder sections are made in hf2DStudio by meshing the shapes of the end section (start of the taper) and the middle section (end of the taper) (Figure C.5.9, source <code class="docutils literal notranslate"><span class="pre">IPC.sec</span></code>). The meshes are stored in <code class="docutils literal notranslate"><span class="pre">IPCSection.inp</span></code> as <code class="docutils literal notranslate"><span class="pre">*CellMeshPoint</span></code>, and hfAnalyzer computes the section constants. <code class="docutils literal notranslate"><span class="pre">*Section,</span> <span class="pre">Type=Beam,</span> <span class="pre">Taper=Group</span></code> interpolates between the two sections in the tapered parts, with the support-side sections <code class="docutils literal notranslate"><span class="pre">GLVar30</span></code>, <code class="docutils literal notranslate"><span class="pre">GRVar30</span></code> (<code class="docutils literal notranslate"><span class="pre">GLVar35</span></code>, <code class="docutils literal notranslate"><span class="pre">GRVar35</span></code> for 35 m) and the uniform section <code class="docutils literal notranslate"><span class="pre">GC30</span></code> (<code class="docutils literal notranslate"><span class="pre">GC35</span></code>). Table C.5.9 lists the section constants given in the re-analysis. The origin of the section coordinates is 1.1 m (30 m bridge) or 1.3 m (35 m bridge) above the girder bottom, half the girder height, where the girder nodes of the model lie.</p>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.9.png"><img alt="../_images/C.5.9.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.9.png" style="width: 56em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.9</strong> Girder Section Meshes in hf2DStudio, End (Left) and Middle (Right): (a) 30 m and (b) 35 m Bridge</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.9</strong> Girder Section Constants</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>30 m middle</p></th>
+<th class="head"><p>30 m end</p></th>
+<th class="head"><p>35 m middle</p></th>
+<th class="head"><p>35 m end</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span> (m²)</p></td>
+<td><p>0.81865</p></td>
+<td><p>1.99572</p></td>
+<td><p>0.89865</p></td>
+<td><p>2.3722</p></td>
+<td><p>Area</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(I_y\)</span> (m⁴)</p></td>
+<td><p>0.531886</p></td>
+<td><p>0.814903</p></td>
+<td><p>0.808138</p></td>
+<td><p>1.35952</p></td>
+<td><p>Strong axis</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(I_z\)</span> (m⁴)</p></td>
+<td><p>0.0326041</p></td>
+<td><p>0.137195</p></td>
+<td><p>0.0328708</p></td>
+<td><p>0.165165</p></td>
+<td><p>Weak axis</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(J\)</span> (m⁴)</p></td>
+<td><p>0.0186337</p></td>
+<td><p>0.397942</p></td>
+<td><p>0.0197006</p></td>
+<td><p>0.500283</p></td>
+<td><p>Torsion</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A_{sy}\)</span> (m²)</p></td>
+<td><p>0.46968</p></td>
+<td><p>1.59853</p></td>
+<td><p>0.470127</p></td>
+<td><p>1.85272</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A_{sz}\)</span> (m²)</p></td>
+<td><p>0.418096</p></td>
+<td><p>1.65722</p></td>
+<td><p>0.491683</p></td>
+<td><p>1.96189</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(z_c\)</span> (m)</p></td>
+<td><p>−0.0381206</p></td>
+<td><p>0.00804567</p></td>
+<td><p>−0.0439297</p></td>
+<td><p>0.0154242</p></td>
+<td><p>Centroid</p></td>
+</tr>
+</tbody>
+</table>
+<p>The crossbeams have rectangular sections (<code class="docutils literal notranslate"><span class="pre">*Cell,</span> <span class="pre">Type=Rectangle</span></code>) of <span class="math notranslate nohighlight">\(0.3\times2.0\,\mathrm{m}\)</span> (<span class="math notranslate nohighlight">\(0.3\times2.4\,\mathrm{m}\)</span> for 35 m).</p>
+</section>
+<section id="slab-and-added-mass">
+<h3>3.4 Slab and Added Mass<a class="headerlink" href="#slab-and-added-mass" title="Link to this heading"></a></h3>
+<p>The slab is a <span class="math notranslate nohighlight">\(280\,\mathrm{mm}\)</span> shell. Layers without stiffness are added to the slab density as mass only. The middle part where the tracks lie (<code class="docutils literal notranslate"><span class="pre">SlabMid</span></code>, <span class="math notranslate nohighlight">\(y=1.0\)</span> to <span class="math notranslate nohighlight">\(9.9\,\mathrm{m}\)</span>) carries the ballast (<span class="math notranslate nohighlight">\(400\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(19\,\mathrm{kN/m^3}\)</span>) for ballast track or the PCL layer (<span class="math notranslate nohighlight">\(150\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(24.5\,\mathrm{kN/m^3}\)</span>) for concrete track. Both edges (<code class="docutils literal notranslate"><span class="pre">SlabSide</span></code>, <span class="math notranslate nohighlight">\(y=0\)</span> to 1.0 and 9.9 to <span class="math notranslate nohighlight">\(10.9\,\mathrm{m}\)</span>) carry the parapet concrete (<span class="math notranslate nohighlight">\(440\,\mathrm{mm}\)</span>), whose stiffness is neglected.</p>
+<p class="caption-above"><strong>Table C.5.10</strong> Equivalent Slab Densities (kg/m³)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Region</p></th>
+<th class="head"><p>Ballast track</p></th>
+<th class="head"><p>Concrete track</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SlabMid</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\((2450\times0.28+1900\times0.40)/0.28=5164.29\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2450\times0.28+2450\times0.15)/0.28=3762.5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SlabSide</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\((2450\times0.28+2450\times0.44)/0.28=6300\)</span></p></td>
+<td><p>6300</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="track">
+<h2>4 Track<a class="headerlink" href="#track" title="Link to this heading"></a></h2>
+<section id="track-types">
+<h3>4.1 Track Types<a class="headerlink" href="#track-types" title="Link to this heading"></a></h3>
+<p>The concrete track is assumed to be RHEDA 2000 (Figure C.5.10). A <span class="math notranslate nohighlight">\(150\,\mathrm{mm}\)</span> PCL layer is cast over the whole slab and anchored to the slab sides with reinforcement. Shear keys of <span class="math notranslate nohighlight">\(700\times700\times130\,\mathrm{mm}\)</span> are cast with the PCL for the shear connection to the TCL. The sleepers are placed at <span class="math notranslate nohighlight">\(650\,\mathrm{mm}\)</span> and the TCL layer is cast. A TCL block is 6 to 8 m long, 2.8 m wide and 330 to 390 mm high, its length matched to the span; for example a 35 m span has five 7 m blocks, a 40 m span five 8 m blocks and a 25 m span 6 m + 7 m + 6 m + 6 m.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.10.png"><img alt="../_images/C.5.10.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.10.png" style="width: 59em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.10</strong> Concrete Track RHEDA 2000: (a) Section, (b) Side View and (c) Plan</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The ballast track is a conventional track with ballast (<span class="math notranslate nohighlight">\(400\,\mathrm{mm}\)</span>) under the sleepers, which are spaced at <span class="math notranslate nohighlight">\(600\,\mathrm{mm}\)</span>.</p>
+</section>
+<section id="track-models">
+<h3>4.2 Track Models<a class="headerlink" href="#track-models" title="Link to this heading"></a></h3>
+<p>The girders and crossbeams are two-node beam elements and the slab four-node shells; with the girder height taken into account, the girders are linked to the slab and to the bearings with beam-type constraints. The track is modeled as follows (Figures C.5.11, C.5.12, Table C.5.11).</p>
+<ul class="simple">
+<li><p>Concrete track: the PCL layer is mass only. The TCL layer, with a mean height of <span class="math notranslate nohighlight">\(360\,\mathrm{mm}\)</span>, is divided into three layers of solid elements so that it distributes the load, and the blocks are separated longitudinally. The bottom nodes of the TCL blocks are tied to the slab with Node-To-Surface constraints in the vertical (Z) direction only, and at the shear keys in the two in-plane directions (X, Y). The sleepers are part of the TCL and not modeled separately. Rail supports (sleeper nodes) at <span class="math notranslate nohighlight">\(650\,\mathrm{mm}\)</span> on the TCL top are tied to the TCL top with Node-To-Surface, and two-node springs (track springs) representing the rail pads and fasteners connect them to the rails.</p></li>
+<li><p>Ballast track: the sleepers and rails are beam elements and the ballast two-node springs (track springs). The ballast under the sleepers is relatively soft, so the rails share nodes with the sleepers without springs between them. The bottom nodes of the track springs on the bridge are tied to the slab with Node-To-Surface.</p></li>
+<li><p>For rail continuity, the rails extend one bridge length over the embankment on each side, supported by ground-spring track springs.</p></li>
+</ul>
+<figure class="align-center" id="id11">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.11.png"><img alt="../_images/C.5.11.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.11.png" style="width: 43em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.11</strong> Model of the Bridge with Concrete Track: Longitudinal (Top) and Transverse (Bottom) Views</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id12">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.12.png"><img alt="../_images/C.5.12.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.12.png" style="width: 43em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.12</strong> Model of the Bridge with Ballast Track: Longitudinal (Top) and Transverse (Bottom) Views</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.11</strong> Elements and Constraints of the Bridge Models</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Member</p></th>
+<th class="head"><p>Element/constraint</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bridge</p></td>
+<td><p>Girders</p></td>
+<td><p>Two-node beam</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Bridge</p></td>
+<td><p>Crossbeams</p></td>
+<td><p>Two-node beam</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Bridge</p></td>
+<td><p>Slab</p></td>
+<td><p>Four-node shell</p></td>
+<td><p>Includes ballast, PCL and parapet mass</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bridge</p></td>
+<td><p>Girders and crossbeams to slab</p></td>
+<td><p>Beam-type constraint</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Bridge</p></td>
+<td><p>Girders to bearing nodes</p></td>
+<td><p>Beam-type constraint</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Bridge</p></td>
+<td><p>Parapet concrete</p></td>
+<td><p>Mass only</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Concrete track</p></td>
+<td><p>PCL</p></td>
+<td><p>Mass only</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Concrete track</p></td>
+<td><p>TCL (with sleepers)</p></td>
+<td><p>Eight-node solid</p></td>
+<td><p>Three layers, 360 mm in total</p></td>
+</tr>
+<tr class="row-even"><td><p>Concrete track</p></td>
+<td><p>TCL bottom to slab</p></td>
+<td><p>Node-To-Surface</p></td>
+<td><p>Z; X, Y at the shear keys</p></td>
+</tr>
+<tr class="row-odd"><td><p>Concrete track</p></td>
+<td><p>Rails</p></td>
+<td><p>Two-node beam</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Concrete track</p></td>
+<td><p>Sleepers</p></td>
+<td><p>Not modeled</p></td>
+<td><p>Part of the TCL, 0.65 m spacing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Concrete track</p></td>
+<td><p>Rail to sleeper on the bridge</p></td>
+<td><p>Two-node spring</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Concrete track</p></td>
+<td><p>Sleeper node to TCL top</p></td>
+<td><p>Node-To-Surface</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Concrete track</p></td>
+<td><p>Rail to ground off the bridge</p></td>
+<td><p>Ground spring</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Ballast track</p></td>
+<td><p>Ballast</p></td>
+<td><p>Two-node spring, ground spring</p></td>
+<td><p>Track springs</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ballast track</p></td>
+<td><p>Sleepers</p></td>
+<td><p>Two-node beam</p></td>
+<td><p>0.6 m spacing</p></td>
+</tr>
+<tr class="row-even"><td><p>Ballast track</p></td>
+<td><p>Rails</p></td>
+<td><p>Two-node beam</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ballast track</p></td>
+<td><p>Track spring bottom to slab</p></td>
+<td><p>Node-To-Surface</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="track-materials-and-sections">
+<h3>4.3 Track Materials and Sections<a class="headerlink" href="#track-materials-and-sections" title="Link to this heading"></a></h3>
+<p>Both tracks use the high-speed rail UIC 60 for speeds above 200 km/h. The sleepers of the ballast track are the 2.4 m long Korean National Railroad 1989 type (40 MPa); the taper is neglected and the middle section (top width 180 mm, bottom width 220 mm, height 180 mm) is used.</p>
+<p class="caption-above"><strong>Table C.5.12</strong> Rail UIC 60 and Sleeper</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Rail UIC 60</p></th>
+<th class="head"><p>Sleeper (1989 type, middle)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Elastic modulus</p></td>
+<td><p>210 GPa</p></td>
+<td><p>30.891 GPa</p></td>
+</tr>
+<tr class="row-odd"><td><p>Density</p></td>
+<td><p>7845 kg/m³</p></td>
+<td><p>0 (sleeper mass not included)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span> (m²)</p></td>
+<td><p><span class="math notranslate nohighlight">\(7.686\times10^{-3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.600\times10^{-2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(I_y\)</span> (m⁴)</p></td>
+<td><p><span class="math notranslate nohighlight">\(3.055\times10^{-5}\)</span> (strong axis)</p></td>
+<td><p><span class="math notranslate nohighlight">\(9.688\times10^{-5}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(I_z\)</span> (m⁴)</p></td>
+<td><p><span class="math notranslate nohighlight">\(5.083\times10^{-6}\)</span> (weak axis)</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.212\times10^{-4}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(J\)</span> (m⁴)</p></td>
+<td><p><span class="math notranslate nohighlight">\(2.200\times10^{-6}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.809\times10^{-4}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>The TCL consists of three layers of eight-node solids, <span class="math notranslate nohighlight">\(360\,\mathrm{mm}\)</span> thick, <span class="math notranslate nohighlight">\(f_{ck}=30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(E_c=28.6\,\mathrm{GPa}\)</span>, <span class="math notranslate nohighlight">\(24.5\,\mathrm{kN/m^3}\)</span>. The PCL (<span class="math notranslate nohighlight">\(150\,\mathrm{mm}\)</span>) and the ballast (<span class="math notranslate nohighlight">\(400\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(19\,\mathrm{kN/m^3}\)</span>) enter only as slab mass; the stiffness and damping of the ballast are represented by the track springs.</p>
+</section>
+<section id="track-springs">
+<h3>4.4 Track Springs<a class="headerlink" href="#track-springs" title="Link to this heading"></a></h3>
+<p>The track spring constants and damping coefficients are values per rail and per support point, derived for this model (Tables C.5.13, C.5.14). For concrete track they are the contribution of the rail pads and fasteners (rail-to-sleeper connection); for ballast track they include the rail-to-sleeper connection, the ballast and the embankment. The ballast track uses the values of the conventional line class.</p>
+<p class="caption-above"><strong>Table C.5.13</strong> Track Spring Constants per Rail (kN/mm)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Track</p></th>
+<th class="head"><p>Line class</p></th>
+<th class="head"><p>Subgrade</p></th>
+<th class="head"><p>Vertical</p></th>
+<th class="head"><p>Longitudinal</p></th>
+<th class="head"><p>Lateral</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ballast</p></td>
+<td><p>Conventional</p></td>
+<td><p>Bridge/tunnel</p></td>
+<td><p>95.8</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p>PANDROL e-Clip (5 mm EVA pad, conventional; 10 mm rubber pad, high-speed)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ballast</p></td>
+<td><p>Conventional</p></td>
+<td><p>Embankment</p></td>
+<td><p>41.8</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Ballast</p></td>
+<td><p>High-speed</p></td>
+<td><p>Bridge/tunnel</p></td>
+<td><p>50.7</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ballast</p></td>
+<td><p>High-speed</p></td>
+<td><p>Embankment</p></td>
+<td><p>33.1</p></td>
+<td><p>9.0</p></td>
+<td><p>10.0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Concrete</p></td>
+<td><p>Conventional/high-speed</p></td>
+<td><p>Bridge/tunnel/embankment</p></td>
+<td><p>61.1</p></td>
+<td><p>39.0</p></td>
+<td><p>10.0</p></td>
+<td><p>PANDROL SFC</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Vertical: for ballast track from the three-layer model of Zhai et al.; for concrete track from test values by the method of the specification for performance tests of rail fastening systems (Korea Rail Network Authority, 2002).</p></li>
+<li><p>Longitudinal: the longitudinal track resistance under train load of UIC 774-3, used in rail stability analyses of continuous welded rail (Figure C.5.13).</p></li>
+<li><p>Lateral: from measured lateral force over displacement.</p></li>
+</ul>
+<figure class="align-center" id="id13">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.13.png"><img alt="../_images/C.5.13.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.13.png" style="width: 24em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.13</strong> Longitudinal Track Resistance against Rail Displacement by Track Type and Train Loading (UIC 774-3)</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.5.14</strong> Track Spring Damping Coefficients per Rail (kN·s/m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Track</p></th>
+<th class="head"><p>Line class</p></th>
+<th class="head"><p>Subgrade</p></th>
+<th class="head"><p>Vertical</p></th>
+<th class="head"><p>Longitudinal</p></th>
+<th class="head"><p>Lateral</p></th>
+<th class="head"><p>Supported mass (t)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ballast</p></td>
+<td><p>Conventional</p></td>
+<td><p>Bridge/tunnel</p></td>
+<td><p>99.36</p></td>
+<td><p>30.45</p></td>
+<td><p>32.10</p></td>
+<td><p>0.161</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ballast</p></td>
+<td><p>Conventional</p></td>
+<td><p>Embankment</p></td>
+<td><p>65.59</p></td>
+<td><p>30.45</p></td>
+<td><p>32.10</p></td>
+<td><p>0.161</p></td>
+</tr>
+<tr class="row-even"><td><p>Ballast</p></td>
+<td><p>High-speed</p></td>
+<td><p>Bridge/tunnel</p></td>
+<td><p>77.93</p></td>
+<td><p>32.82</p></td>
+<td><p>34.59</p></td>
+<td><p>0.187</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ballast</p></td>
+<td><p>High-speed</p></td>
+<td><p>Embankment</p></td>
+<td><p>62.92</p></td>
+<td><p>32.82</p></td>
+<td><p>34.59</p></td>
+<td><p>0.187</p></td>
+</tr>
+<tr class="row-even"><td><p>Concrete</p></td>
+<td><p>Conventional/high-speed</p></td>
+<td><p>Bridge/tunnel/embankment</p></td>
+<td><p>19.53</p></td>
+<td><p>15.60</p></td>
+<td><p>7.90</p></td>
+<td><p>0.039</p></td>
+</tr>
+</tbody>
+</table>
+<p>The supported mass includes only the rail and, for ballast track, the sleeper; the damping ratios are assumed to be 40 % for ballast track and 20 % for concrete track.</p>
+</section>
+</section>
+<section id="finite-element-model">
+<h2>5 Finite Element Model<a class="headerlink" href="#finite-element-model" title="Link to this heading"></a></h2>
+<p>This section turns the data above into the input files. The four inputs share one structure; the 30 m bridge is described, with the different values of the 35 m bridge in parentheses.</p>
+<section id="coordinates-and-bridge">
+<h3>5.1 Coordinates and Bridge<a class="headerlink" href="#coordinates-and-bridge" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(x\)</span> runs along the bridge, with one bearing line at <span class="math notranslate nohighlight">\(x=0\)</span> and the other at <span class="math notranslate nohighlight">\(x=29.0\)</span> (33.9) m. <span class="math notranslate nohighlight">\(y\)</span> runs across, with one slab edge at <span class="math notranslate nohighlight">\(y=0\)</span> and the other at <span class="math notranslate nohighlight">\(y=10.9\,\mathrm{m}\)</span>; <span class="math notranslate nohighlight">\(z\)</span> points up, with the slab mid-surface at <span class="math notranslate nohighlight">\(z=0\)</span>.</p>
+<ul class="simple">
+<li><p>Slab nodes: 25 lines across the bridge. Node <span class="math notranslate nohighlight">\(100k+i\)</span> (<span class="math notranslate nohighlight">\(k=0,\dots,24\)</span>) has <span class="math notranslate nohighlight">\(y\)</span> = 0, 0.5, 1.0, 1.45, 1.9, 2.42, 2.93, 3.45, 3.87, 4.28, 4.7, 5.075, 5.45, 5.825, 6.2, 6.62, 7.03, 7.45, 7.97, 8.48, 9.0, 9.45, 9.9, 10.4, 10.9 m, with node lines at the girders (1.45, 3.45, 5.45, 7.45, 9.45 m). Along the bridge, 4.15 m (4.10 m) from the bearing is divided into 8, the next 2.85 m (2.35 m) into 6 (5), the middle 15.0 m (21.0 m) into 30 (42), and the other side symmetrically, giving 59 (69) nodes (<code class="docutils literal notranslate"><span class="pre">*NCOPY</span></code>, <code class="docutils literal notranslate"><span class="pre">*NFILL</span></code>). The elements are S4F, grouped into <code class="docutils literal notranslate"><span class="pre">SlabMid</span></code> and <code class="docutils literal notranslate"><span class="pre">SlabSide</span></code> with the densities of Table C.5.10.</p></li>
+<li><p>Girder nodes: the nodes of the five girders (<code class="docutils literal notranslate"><span class="pre">G1</span></code> and so on) follow the <span class="math notranslate nohighlight">\(x\)</span> division of the slab at <span class="math notranslate nohighlight">\(z=-1.24\)</span> (<span class="math notranslate nohighlight">\(-1.44\)</span>) m, half the slab thickness plus half the girder height below the slab mid-surface. The elements are B3D2H; the eight elements at each support (<code class="docutils literal notranslate"><span class="pre">GL</span></code>, <code class="docutils literal notranslate"><span class="pre">GR</span></code>, tapered) and the rest (<code class="docutils literal notranslate"><span class="pre">GC</span></code>) get the tapered and the uniform sections.</p></li>
+<li><p>Crossbeams: B3D2H elements between girder nodes, five at <span class="math notranslate nohighlight">\(x=0\)</span>, 7.0, 14.5, 22.0, 29.0 m for the 30 m bridge and six at <span class="math notranslate nohighlight">\(x=0\)</span>, 6.45, 13.45, 20.45, 27.45, 33.9 m for the 35 m bridge.</p></li>
+<li><p>Bearings: bearing nodes (<code class="docutils literal notranslate"><span class="pre">BCPoint</span></code>, 9001 to 9005 and 9101 to 9105) lie at the girder bottom, <span class="math notranslate nohighlight">\(z=-2.34\)</span> (<span class="math notranslate nohighlight">\(-2.74\)</span>) m, linked to the girder end nodes with <code class="docutils literal notranslate"><span class="pre">BeamLink</span></code> (<code class="docutils literal notranslate"><span class="pre">Girder2BC</span></code>). The support conditions (<code class="docutils literal notranslate"><span class="pre">BC</span></code>) are X, Y, Z at the first girder and X, Z at the others on the <span class="math notranslate nohighlight">\(x=0\)</span> side, and Y, Z at the first girder and Z at the others on the opposite side.</p></li>
+<li><p>Girders to slab: each girder node line (<code class="docutils literal notranslate"><span class="pre">GirderLine1</span></code> to <code class="docutils literal notranslate"><span class="pre">5</span></code>) is linked to the slab node line above it (<code class="docutils literal notranslate"><span class="pre">SlabLine1</span></code> to <code class="docutils literal notranslate"><span class="pre">5</span></code>) with <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=BeamLink</span></code> (<code class="docutils literal notranslate"><span class="pre">Girder2Slab</span></code>). <code class="docutils literal notranslate"><span class="pre">BeamLink</span></code> constrains the two nodes to move as a rigid body including rotations, which represents the girder eccentricity.</p></li>
+</ul>
+</section>
+<section id="node-to-surface-constraint">
+<h3>5.2 Node-To-Surface Constraint<a class="headerlink" href="#node-to-surface-constraint" title="Link to this heading"></a></h3>
+<p>With the track modeled, the nodes of sleepers at 600 mm or of TCL blocks of a given size can hardly coincide with the slab shell nodes. <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=NodeToSurface</span></code> ties the track nodes to the surface of the slab elements instead (Figure C.5.14). The displacement of the projection Q of a node P on the surface is interpolated with the shape functions of that element, and the displacement of P in the given directions is set equal to it. Complex constraints may become over-constrained or make the choice of dependent degrees of freedom in the transformation method difficult; hfAnalyzer checks the linear independence of the constraints automatically (automatic over-constraint handling, see <a class="reference external" href="C.8-FSSI-Over-Constraint.html">C.8</a>).</p>
+<figure class="align-center" id="id14">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.14.png"><img alt="../_images/C.5.14.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.14.png" style="width: 37.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.14</strong> Node-To-Surface Constraint between a Node Set and a Surface</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ballast-track-model">
+<h3>5.3 Ballast Track Model<a class="headerlink" href="#ballast-track-model" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Nodes: six points across each track under a sleeper (track 1: <span class="math notranslate nohighlight">\(y=2.1\)</span>, 2.55, 3.05, 3.55, 4.05, 4.5 m; track 2: 6.4, 6.85, 7.35, 7.85, 8.35, 8.8 m). This row is repeated 151 (177) times at 0.6 m from <span class="math notranslate nohighlight">\(x=-30.5\)</span> (<span class="math notranslate nohighlight">\(-35.85\)</span>) m to form the ballast bottom nodes (<code class="docutils literal notranslate"><span class="pre">TrackBottom</span></code>, <span class="math notranslate nohighlight">\(z=0\)</span>), which are copied 0.15 m up to form the sleeper and rail nodes (<code class="docutils literal notranslate"><span class="pre">TrackTop</span></code>, <span class="math notranslate nohighlight">\(z=0.15\)</span>). The rails are at <span class="math notranslate nohighlight">\(y=2.55\)</span>, 4.05, 6.85, 8.35 m.</p></li>
+<li><p>Sleepers: in the 49 (57) rows on the bridge (<span class="math notranslate nohighlight">\(x=0.1\)</span> to 28.9, 0.15 to 33.75 m), five B3D2H elements connect the six <code class="docutils literal notranslate"><span class="pre">TrackTop</span></code> points (<code class="docutils literal notranslate"><span class="pre">Sleeper</span></code>), with the section of Table C.5.12.</p></li>
+<li><p>Ballast springs: at every sleeper point on the bridge, a two-node <code class="docutils literal notranslate"><span class="pre">Spring</span></code> (<code class="docutils literal notranslate"><span class="pre">MCK</span></code> section) connects <code class="docutils literal notranslate"><span class="pre">TrackBottom</span></code> and <code class="docutils literal notranslate"><span class="pre">TrackTop</span></code>. The per-rail value is divided by the 1.2 m of the 2.4 m sleeper that each rail takes and multiplied by the tributary length of each point (Table C.5.15). The spring bottom nodes (<code class="docutils literal notranslate"><span class="pre">TrackBottomInBridge</span></code>) are tied to the middle slab surface (<code class="docutils literal notranslate"><span class="pre">SlabMid</span></code>) in X, Y, Z with <code class="docutils literal notranslate"><span class="pre">NodeToSurface</span></code> (<code class="docutils literal notranslate"><span class="pre">Ballast2Slab</span></code>).</p></li>
+<li><p>Embankment rail springs: rail nodes off the bridge are connected to the ground with <code class="docutils literal notranslate"><span class="pre">EarthSpring</span></code> (<code class="docutils literal notranslate"><span class="pre">RailSpringOutOfBridge</span></code>) with the embankment values (vertical 41.8 kN/mm, vertical damping 65.59 kN·s/m).</p></li>
+<li><p>Rails: B3D2H elements along the rail nodes of <code class="docutils literal notranslate"><span class="pre">TrackTop</span></code> (<code class="docutils literal notranslate"><span class="pre">Rail1</span></code> to <code class="docutils literal notranslate"><span class="pre">Rail4</span></code>) with the UIC 60 section. The rotation about the rail axis (RX) is fixed at all rail nodes (<code class="docutils literal notranslate"><span class="pre">BCRail</span></code>).</p></li>
+</ul>
+<p class="caption-above"><strong>Table C.5.15</strong> Ballast Springs under One Sleeper of One Track (<code class="docutils literal notranslate"><span class="pre">MCK</span></code> Sections <code class="docutils literal notranslate"><span class="pre">Ballast1</span></code> to <code class="docutils literal notranslate"><span class="pre">Ballast6</span></code>)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Point <span class="math notranslate nohighlight">\(y\)</span> (m), track 1</p></th>
+<th class="head"><p>Tributary length (m)</p></th>
+<th class="head"><p>Vertical (MN/m)</p></th>
+<th class="head"><p>Longitudinal (MN/m)</p></th>
+<th class="head"><p>Lateral (MN/m)</p></th>
+<th class="head"><p>Vertical damping (kN·s/m)</p></th>
+<th class="head"><p>Longitudinal damping (kN·s/m)</p></th>
+<th class="head"><p>Lateral damping (kN·s/m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2.1</p></td>
+<td><p>0.225</p></td>
+<td><p>17.9625</p></td>
+<td><p>1.6875</p></td>
+<td><p>1.875</p></td>
+<td><p>18.63</p></td>
+<td><p>5.709</p></td>
+<td><p>6.019</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.55 (rail)</p></td>
+<td><p>0.475</p></td>
+<td><p>37.9208</p></td>
+<td><p>3.5625</p></td>
+<td><p>3.9583</p></td>
+<td><p>39.33</p></td>
+<td><p>12.053</p></td>
+<td><p>12.706</p></td>
+</tr>
+<tr class="row-even"><td><p>3.05</p></td>
+<td><p>0.5</p></td>
+<td><p>39.9167</p></td>
+<td><p>3.75</p></td>
+<td><p>4.1667</p></td>
+<td><p>41.4</p></td>
+<td><p>12.688</p></td>
+<td><p>13.375</p></td>
+</tr>
+<tr class="row-odd"><td><p>3.55</p></td>
+<td><p>0.5</p></td>
+<td><p>39.9167</p></td>
+<td><p>3.75</p></td>
+<td><p>4.1667</p></td>
+<td><p>41.4</p></td>
+<td><p>12.688</p></td>
+<td><p>13.375</p></td>
+</tr>
+<tr class="row-even"><td><p>4.05 (rail)</p></td>
+<td><p>0.475</p></td>
+<td><p>37.9208</p></td>
+<td><p>3.5625</p></td>
+<td><p>3.9583</p></td>
+<td><p>39.33</p></td>
+<td><p>12.053</p></td>
+<td><p>12.706</p></td>
+</tr>
+<tr class="row-odd"><td><p>4.5</p></td>
+<td><p>0.225</p></td>
+<td><p>17.9625</p></td>
+<td><p>1.6875</p></td>
+<td><p>1.875</p></td>
+<td><p>18.63</p></td>
+<td><p>5.709</p></td>
+<td><p>6.019</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum</p></td>
+<td><p>2.4</p></td>
+<td><p>191.6</p></td>
+<td><p>18.0</p></td>
+<td><p>20.0</p></td>
+<td><p>198.72</p></td>
+<td><p>60.9</p></td>
+<td><p>64.2</p></td>
+</tr>
+</tbody>
+</table>
+<p>The sums equal the values of two rails (twice Tables C.5.13 and C.5.14).</p>
+</section>
+<section id="concrete-track-model">
+<h3>5.4 Concrete Track Model<a class="headerlink" href="#concrete-track-model" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>TCL: each track has blocks 2.8 m wide (<span class="math notranslate nohighlight">\(y=1.9\)</span> to 4.7 and 6.2 to 9.0 m), separated along the bridge. A block is divided into 16 C3D8 elements along the bridge, 6 across and 3 in height (0.12 m each, <span class="math notranslate nohighlight">\(z=0.14\)</span> to 0.50 m). The block lengths are 7.0 + 7.5 + 7.5 + 7.0 m (four blocks) for the 30 m bridge and 6.45 + 7.0 + 7.0 + 7.0 + 6.45 m (five blocks) for the 35 m bridge.</p></li>
+<li><p>TCL to slab: the block bottom nodes (<code class="docutils literal notranslate"><span class="pre">TCL1</span></code>) are tied to the middle slab surface in Z, and four nodes per block on the track center line (<span class="math notranslate nohighlight">\(y=3.3\)</span>, 7.6 m, shear keys, <code class="docutils literal notranslate"><span class="pre">ShearKey</span></code>) in X and Y (<code class="docutils literal notranslate"><span class="pre">TCL2Slab</span></code>).</p></li>
+<li><p>Rails and supports: rail nodes at <span class="math notranslate nohighlight">\(z=0.6\,\mathrm{m}\)</span> and 0.65 m spacing run from <span class="math notranslate nohighlight">\(x=-32.3\)</span> to 61.3 (<span class="math notranslate nohighlight">\(-36.35\)</span> to 70.25) m. For each of the 45 (53) rail nodes on the bridge, a support node 0.1 m below (<code class="docutils literal notranslate"><span class="pre">Sleeper</span></code>, on the TCL top at <span class="math notranslate nohighlight">\(z=0.5\,\mathrm{m}\)</span>) is tied to the TCL top (<code class="docutils literal notranslate"><span class="pre">TCLTop</span></code>) in X, Y, Z (<code class="docutils literal notranslate"><span class="pre">Rail2TCL</span></code>) and connected to the rail with a two-node <code class="docutils literal notranslate"><span class="pre">Spring</span></code> (<code class="docutils literal notranslate"><span class="pre">RailSpringInBridge</span></code>). Rail nodes off the bridge are supported by <code class="docutils literal notranslate"><span class="pre">EarthSpring</span></code> (<code class="docutils literal notranslate"><span class="pre">RailSpringOutOfBridge</span></code>). Both use the concrete-track values (vertical 61.1 kN/mm and so on).</p></li>
+</ul>
+</section>
+<section id="output-points-and-sensor">
+<h3>5.5 Output Points and Sensor<a class="headerlink" href="#output-points-and-sensor" title="Link to this heading"></a></h3>
+<p>The responses are output at the slab nodes of the middle section (Figure C.5.15). E1 and E2 are the slab edges (<span class="math notranslate nohighlight">\(y=0\)</span>, 10.9 m) and L is the point under track 1, which the train runs on (<span class="math notranslate nohighlight">\(y=2.42\,\mathrm{m}\)</span>). For the 30 m bridges the section is at <span class="math notranslate nohighlight">\(x=15.0\,\mathrm{m}\)</span>, 0.5 m from the middle crossbeam at <span class="math notranslate nohighlight">\(x=14.5\)</span> m (nodes 31, 531, 2431 of the node set <code class="docutils literal notranslate"><span class="pre">MIDDLE</span></code>); for the 35 m bridges it is the middle, <span class="math notranslate nohighlight">\(x=16.95\,\mathrm{m}\)</span> (nodes 35, 535, 2435). The twist is computed by <code class="docutils literal notranslate"><span class="pre">*Sensor,</span> <span class="pre">Type=TrackTwist</span></code> on the two rails of the loaded track (<code class="docutils literal notranslate"><span class="pre">Rail1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rail2</span></code>), moving a 3 m long rectangle in steps of 0.5 m.</p>
+<figure class="align-center" id="id15">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.15.png"><img alt="../_images/C.5.15.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.15.png" style="width: 48.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.15</strong> Middle Section and the Response Points E1, L and E2</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id16">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.16.png"><img alt="../_images/C.5.16.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.16.png" style="width: 32em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.16</strong> Models of the 30 m Bridge in hfStudio with (a) Ballast Track and (b) Concrete Track, Colored by Section</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="load">
+<h2>6 Load<a class="headerlink" href="#load" title="Link to this heading"></a></h2>
+<p>The 46 axles of a 20-car KTX (2 power cars, 2 motorized coaches, 16 coaches) are moving point loads of <span class="math notranslate nohighlight">\(17\,\mathrm{t}=166.77\,\mathrm{kN}\)</span> (Figure C.5.17, <code class="docutils literal notranslate"><span class="pre">KTX.inp</span></code>). The distances from the first axle are as follows, 380.18 m to the last axle.</p>
+<p class="caption-above"><strong>Table C.5.16</strong> Axle Positions of the KTX behind the First Axle (m)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Axle positions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Front power car</p></td>
+<td><p>0, 3.00, 14.00, 17.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>Front bogie of the motorized coach</p></td>
+<td><p>20.29, 23.29</p></td>
+</tr>
+<tr class="row-even"><td><p>18 articulated bogies (18.7 m apart, axles 3.0 m apart)</p></td>
+<td><p>38.99, 41.99, 57.69, 60.69, …, 356.89, 359.89</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rear bogie of the motorized coach</p></td>
+<td><p>363.18, 366.18</p></td>
+</tr>
+<tr class="row-even"><td><p>Rear power car</p></td>
+<td><p>377.18, 380.18</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id17">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.17.png"><img alt="../_images/C.5.17.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.17.png" style="width: 72em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.17</strong> Axle Arrangement of the 20-Car KTX</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The moving load is the Direct form of <code class="docutils literal notranslate"><span class="pre">*Load,</span> <span class="pre">Type=LineMoving</span></code>. With the speed and two rail element sets in the first dataline, each axle load is split equally between the rails. The load reference point is the start of the rail element set (<span class="math notranslate nohighlight">\(x=-30.5\)</span> m and so on), and each axle lies at distance <span class="math notranslate nohighlight">\(s\)</span> from it. The dynamic analysis loads only track 1, regardless of the number of tracks.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Load, Type=LineMoving, Name=Moving
+ &lt;S&gt;, Rail1, Rail2
+  0.00, 0., 0., 0, 0, -166770
+ -3.00, 0., 0., 0, 0, -166770
+-14.00, 0., 0., 0, 0, -166770
+ ...
+</pre></div>
+</div>
+</section>
+<section id="analysis-method">
+<h2>7 Analysis Method<a class="headerlink" href="#analysis-method" title="Link to this heading"></a></h2>
+<section id="analysis-steps">
+<h3>7.1 Analysis Steps<a class="headerlink" href="#analysis-steps" title="Link to this heading"></a></h3>
+<p>For each bridge a natural frequency analysis, a quasi-static moving load analysis at 0 km/h and the dynamic analyses at each speed are run. Each step activates the following element sets and constraints (<code class="docutils literal notranslate"><span class="pre">BCAtGirder</span></code>, defined in the input, is not used).</p>
+<p class="caption-above"><strong>Table C.5.17</strong> Activated Element Sets and Constraints</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Track</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">*Activate,</span> <span class="pre">Type=Element</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">*Activate,</span> <span class="pre">Type=Constraint</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ballast</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Slab,</span> <span class="pre">Girder,</span> <span class="pre">CB,</span> <span class="pre">Sleeper,</span> <span class="pre">Rail,</span> <span class="pre">RailSpringOutOfBridge,</span> <span class="pre">Ballast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BC,</span> <span class="pre">BCRail,</span> <span class="pre">Girder2Slab,</span> <span class="pre">Girder2BC,</span> <span class="pre">Ballast2Slab</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Concrete</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Slab,</span> <span class="pre">Girder,</span> <span class="pre">CB,</span> <span class="pre">TCL,</span> <span class="pre">Rail,</span> <span class="pre">RailSpring</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BC,</span> <span class="pre">BCRail,</span> <span class="pre">Girder2Slab,</span> <span class="pre">Girder2BC,</span> <span class="pre">TCL2Slab,</span> <span class="pre">Rail2TCL</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Natural frequencies: <code class="docutils literal notranslate"><span class="pre">*Step,</span> <span class="pre">Type=Frequency</span></code> computes 20 modes of the whole model, with the rails extended over the embankments.</p></li>
+<li><p>0 km/h: <code class="docutils literal notranslate"><span class="pre">*Step,</span> <span class="pre">Type=Static,</span> <span class="pre">Quasi</span></code> (<code class="docutils literal notranslate"><span class="pre">TUnit=s</span></code>) moves the load 500 m at 20 m/s (<code class="docutils literal notranslate"><span class="pre">Uniform,</span> <span class="pre">0.01,</span> <span class="pre">2500</span></code>). The quasi-static analysis has no inertia, so the result is the static response regardless of the speed.</p></li>
+<li><p>Dynamic analyses: <code class="docutils literal notranslate"><span class="pre">*Step,</span> <span class="pre">Type=Dynamic</span></code> integrates the matrices of the whole dynamic system directly in time with HHT (<code class="docutils literal notranslate"><span class="pre">*TimeIntegration,</span> <span class="pre">Type=HHT</span></code>, <span class="math notranslate nohighlight">\(\alpha=-0.05\)</span>). Direct integration instead of mode superposition captures the local effects of higher modes of the bridge.</p></li>
+</ul>
+</section>
+<section id="element-size-analysis-time-and-time-increment">
+<h3>7.2 Element Size, Analysis Time and Time Increment<a class="headerlink" href="#element-size-analysis-time-and-time-increment" title="Link to this heading"></a></h3>
+<p>The element size is about <span class="math notranslate nohighlight">\(l_e=0.5\,\mathrm{m}\)</span>, fine enough for the beam members. The analysis time lets the bridge vibrate freely for a while after the train has left it:</p>
+<div class="math notranslate nohighlight">
+\[
+T=\frac{L_{total}}{v}=\frac{L_{train}+L_{bridge}+\alpha}{v}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(L_{train}\)</span> is the train length, <span class="math notranslate nohighlight">\(L_{bridge}\)</span> the bridge length and <span class="math notranslate nohighlight">\(\alpha\)</span> a margin for free vibration. This case study uses <span class="math notranslate nohighlight">\(L_{total}=500\,\mathrm{m}\)</span> from the load reference point; after the last axle has left the bridge, the train runs about 60 m further for the 30 m bridges and about 50 m for the 35 m bridges.</p>
+<p>The time increment satisfies both the Railway Design Standard (2011), which requires a moving load to hit each element at least three times and at least five modes to be represented, and EUROCODE, which requires the band up to the largest of 30 Hz, <span class="math notranslate nohighlight">\(1.5f_1\)</span> and <span class="math notranslate nohighlight">\(f_3\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t=\min\left(\frac{l_e}{3v},\ \frac{1}{2f_{max}}\right),\qquad f_{max}=\max(30,\ 1.5f_1,\ f_3)
+\]</div>
+<p>The first term makes a load hit each element at least three times for numerical stability; the second makes <span class="math notranslate nohighlight">\(f_{max}\)</span> the cut-off frequency. These bridges have <span class="math notranslate nohighlight">\(f_{max}=30\,\mathrm{Hz}\)</span>, so <span class="math notranslate nohighlight">\(1/(2f_{max})=1/60\,\mathrm{s}\)</span>. For a speed <span class="math notranslate nohighlight">\(V\)</span> in km/h, <span class="math notranslate nohighlight">\(l_e/3v=0.6/V\)</span>, so from <span class="math notranslate nohighlight">\(V\ge36\,\mathrm{km/h}\)</span> <span class="math notranslate nohighlight">\(\Delta t=0.6/V\)</span> and the number of increments is <span class="math notranslate nohighlight">\(N=T/\Delta t=3000\)</span>; at 10, 20 and 30 km/h <span class="math notranslate nohighlight">\(\Delta t=1/60\,\mathrm{s}\)</span> and <span class="math notranslate nohighlight">\(N=10800\)</span>, 5400 and 3600. The acceleration histories are not low-pass filtered; the time increment only makes them represent the band up to at least 30 Hz.</p>
+</section>
+<section id="speeds">
+<h3>7.3 Speeds<a class="headerlink" href="#speeds" title="Link to this heading"></a></h3>
+<p>The Railway Design Standard (2011) requires speeds up to 1.1 times the design speed at 10 km/h intervals including the resonance speeds. This case study analyzes 0 km/h (quasi-static) and 10 to 420 km/h at 10 km/h intervals, plus the secondary and primary resonance speeds of the first bending and torsion modes, 47 speeds per bridge.</p>
+<p class="caption-above"><strong>Table C.5.18</strong> Resonance Speeds and Time Increments (<span class="math notranslate nohighlight">\(N=3000\)</span>)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bridge</p></th>
+<th class="head"><p>Case</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(V\)</span> (km/h)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(v\)</span> (m/s)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\Delta t\)</span> (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>Secondary bending / secondary torsion / primary bending / primary torsion</p></td>
+<td><p>150.3 / 202.4 / 300.6 / 404.8</p></td>
+<td><p>41.751 / 56.219 / 83.502 / 112.438</p></td>
+<td><p>0.003992 / 0.002965 / 0.001996 / 0.001482</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>Secondary bending / secondary torsion / primary bending / primary torsion</p></td>
+<td><p>159.1 / 194.3 / 318.2 / 388.6</p></td>
+<td><p>44.192 / 53.973 / 88.384 / 107.946</p></td>
+<td><p>0.003771 / 0.003088 / 0.001886 / 0.001544</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>Secondary bending / secondary torsion / primary bending / primary torsion</p></td>
+<td><p>130.2 / 170.3 / 260.5 / 340.7</p></td>
+<td><p>36.180 / 47.318 / 72.360 / 94.636</p></td>
+<td><p>0.004607 / 0.003522 / 0.002303 / 0.001761</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>Secondary bending / secondary torsion / primary bending / primary torsion</p></td>
+<td><p>137.6 / 161.2 / 275.3 / 322.4</p></td>
+<td><p>38.235 / 44.771 / 76.471 / 89.542</p></td>
+<td><p>0.004359 / 0.003723 / 0.002179 / 0.001861</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="damping">
+<h3>7.4 Damping<a class="headerlink" href="#damping" title="Link to this heading"></a></h3>
+<p>Following the Railway Design Standard (2011), Rayleigh damping with the 1 % lower limit for PSC structures of 20 m span or more is used (Table C.5.3). The coefficients of <span class="math notranslate nohighlight">\(C=\alpha M+\beta K\)</span> give the damping ratio <span class="math notranslate nohighlight">\(\xi\)</span> at the first bending frequency <span class="math notranslate nohighlight">\(f_1\)</span> and at the first torsion frequency <span class="math notranslate nohighlight">\(f_2\)</span>, which also governs the response:</p>
+<div class="math notranslate nohighlight">
+\[
+\alpha=\frac{2\xi\,\omega_1\omega_2}{\omega_1+\omega_2},\qquad \beta=\frac{2\xi}{\omega_1+\omega_2},\qquad \omega_i=2\pi f_i
+\]</div>
+<p>The input is <code class="docutils literal notranslate"><span class="pre">Equivalent,</span> <span class="pre">f1,</span> <span class="pre">f2,</span> <span class="pre">0.01,</span> <span class="pre">0.01</span></code> of <code class="docutils literal notranslate"><span class="pre">*RayleighDamping</span></code>, with the first and second frequencies of Table C.5.19 for each bridge. The damping of the track springs (Table C.5.14) adds to the Rayleigh damping.</p>
+</section>
+<section id="input">
+<h3>7.5 Input<a class="headerlink" href="#input" title="Link to this heading"></a></h3>
+<p>The dynamic driver <code class="docutils literal notranslate"><span class="pre">ballast.inp</span></code> is shown below; <code class="docutils literal notranslate"><span class="pre">concrete.inp</span></code> differs only in the activation lists (Table C.5.17). The bridge is chosen with the <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> names <code class="docutils literal notranslate"><span class="pre">IPC30</span></code> and <code class="docutils literal notranslate"><span class="pre">IPC35</span></code>, and the values of each speed are overridden with <code class="docutils literal notranslate"><span class="pre">-p</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Parameter, Name=IPC30, "&lt;R&gt;=IPC30L2B, &lt;F1&gt;=4.46535, &lt;F2&gt;=6.01275, &lt;V&gt;=300.6, &lt;S&gt;=83.502045, &lt;DT&gt;=0.001995959, &lt;N&gt;=3000", Default
+*Parameter, Name=IPC35, "&lt;R&gt;=IPC35L2B, &lt;F1&gt;=3.8695, &lt;F2&gt;=5.06075, &lt;V&gt;=260.5, &lt;S&gt;=72.35965, &lt;DT&gt;=0.002303309, &lt;N&gt;=3000"
+
+*Include, File=&lt;R&gt;.inp
+*Include, File=KTX.inp
+
+*Step, Type=Dynamic, Name=DYN
+ Uniform, &lt;DT&gt;, &lt;N&gt;
+*TimeIntegration, Type=HHT
+*Activate, Type=Element
+ Slab, Girder, CB, Sleeper, Rail, RailSpringOutOfBridge, Ballast
+*Activate, Type=Constraint
+ BC, BCRail, Girder2Slab, Girder2BC, Ballast2Slab
+*Activate, Type=Load
+ Moving
+*RayleighDamping
+ Equivalent, &lt;F1&gt;, &lt;F2&gt;, 0.01, 0.01
+
+*History, Name=&lt;R&gt;/Track-&lt;V&gt;
+ DYN
+ Track
+*History, Name=&lt;R&gt;/MidD-&lt;V&gt;
+ DYN
+ D.Z@MIDDLE
+*History, Name=&lt;R&gt;/MidA-&lt;V&gt;
+ DYN
+ A.Z@MIDDLE
+</pre></div>
+</div>
+<p>There is no field output (<code class="docutils literal notranslate"><span class="pre">*Output</span></code>), only histories; storing the field output of all 3000 increments would make the HDB of one analysis several GB.</p>
+</section>
+</section>
+<section id="results">
+<h2>8 Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<section id="natural-frequencies">
+<h3>8.1 Natural Frequencies<a class="headerlink" href="#natural-frequencies" title="Link to this heading"></a></h3>
+<p>The natural frequencies of all four bridges agree with the re-analysis to the digits shown. The first mode is bending and the second torsion. The concrete track adds the stiffness of the TCL layer and the longitudinal stiffness of the track springs, so its bending frequencies are somewhat higher than those of the ballast track; the order of the bending and torsion modes is the same. The first bending frequencies, 4.47 and 4.73 Hz for the 30 m bridges and 3.87 and 4.09 Hz for the 35 m bridges, all exceed the lower limit of Figure C.5.1 (<span class="math notranslate nohighlight">\(23.58L^{-0.592}\)</span>, 3.21 Hz at 29.0 m and 2.93 Hz at 33.9 m).</p>
+<p class="caption-above"><strong>Table C.5.19</strong> Natural Frequencies (Hz); KTX Resonance Speeds <span class="math notranslate nohighlight">\(f\,d\)</span> (km/h) in Parentheses</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></th>
+<th class="head"><p>Shape</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>4.46535 (300.6)</p></td>
+<td><p>4.72644 (318.2)</p></td>
+<td><p>3.8695 (260.5)</p></td>
+<td><p>4.08934 (275.3)</p></td>
+<td><p>First bending</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>6.01275 (404.8)</p></td>
+<td><p>5.77252 (388.6)</p></td>
+<td><p>5.06075 (340.7)</p></td>
+<td><p>4.78836 (322.4)</p></td>
+<td><p>First torsion</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>11.0354</p></td>
+<td><p>10.6916</p></td>
+<td><p>9.8724</p></td>
+<td><p>9.52912</p></td>
+<td><p>Second torsion</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>14.9284</p></td>
+<td><p>15.422</p></td>
+<td><p>12.9587</p></td>
+<td><p>13.3992</p></td>
+<td><p>Second bending</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>17.2614</p></td>
+<td><p>17.4459</p></td>
+<td><p>14.5723</p></td>
+<td><p>14.6756</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>21.1168</p></td>
+<td><p>20.7857</p></td>
+<td><p>20.0473</p></td>
+<td><p>19.7632</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>22.9944</p></td>
+<td><p>23.4576</p></td>
+<td><p>20.1337</p></td>
+<td><p>20.448</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>26.8593</p></td>
+<td><p>27.0097</p></td>
+<td><p>25.4372</p></td>
+<td><p>25.5536</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id18">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.18.png"><img alt="../_images/C.5.18.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.18.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.18</strong> Mode Shapes of the 30 m Bridge with Ballast Track (Re-Analysis)</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id19">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.19.png"><img alt="../_images/C.5.19.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.19.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.19</strong> Mode Shapes of the 30 m Bridge with Concrete Track (Re-Analysis)</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id20">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.20.png"><img alt="../_images/C.5.20.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.20.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.20</strong> Mode Shapes of the 35 m Bridge with Ballast Track (Re-Analysis)</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id21">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.21.png"><img alt="../_images/C.5.21.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.21.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.21</strong> Mode Shapes of the 35 m Bridge with Concrete Track (Re-Analysis)</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="maximum-responses-by-speed">
+<h3>8.2 Maximum Responses by Speed<a class="headerlink" href="#maximum-responses-by-speed" title="Link to this heading"></a></h3>
+<p>The deflections and twist at 0 km/h agree with the re-analysis for all four bridges. In the dynamic analyses of the two ballast-track bridges and the 30 m concrete-track bridge, the deflections and twist at every speed agree with the re-analysis within 0.11 %. The accelerations differ by less than 1 % at the slab edges E1 and E2 and by up to 6 % at the load point L, but the large differences occur at speeds where the acceleration itself is small, and the maximum of each bridge agrees within 0.2 %. The differences of the 35 m concrete-track bridge (up to 4 % in acceleration and 1.2 % in deflection) come from the damping frequencies (see <a class="reference external" href="#differences">Differences from the Re-Analysis</a>). The values of all speeds are in the <a class="reference external" href="#appendix">appendix</a>.</p>
+<figure class="align-center" id="id22">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.22.png"><img alt="../_images/C.5.22.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.22.png" style="width: 43em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.22</strong> Maximum Responses of the Middle Section against Speed: (a) 30 m Span and (b) 35 m Span; Circles Are the Re-Analysis</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="check-against-the-criteria">
+<h3>8.3 Check against the Criteria<a class="headerlink" href="#check-against-the-criteria" title="Link to this heading"></a></h3>
+<p class="caption-above"><strong>Table C.5.20</strong> Maximum Responses up to 420 km/h and the Criteria (Speed of the Maximum in Parentheses, km/h)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bridge</p></th>
+<th class="head"><p>Acceleration (m/s²)</p></th>
+<th class="head"><p>Re-analysis</p></th>
+<th class="head"><p>Criterion</p></th>
+<th class="head"><p>Deflection (mm)</p></th>
+<th class="head"><p>Re-analysis</p></th>
+<th class="head"><p>Criterion</p></th>
+<th class="head"><p>Twist (mm/3m)</p></th>
+<th class="head"><p>Re-analysis</p></th>
+<th class="head"><p>Criterion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>1.478 (410)</p></td>
+<td><p>1.480</p></td>
+<td><p>3.434</p></td>
+<td><p>4.001 (390)</p></td>
+<td><p>4.001</p></td>
+<td><p>18.13</p></td>
+<td><p>0.129 (404.8)</p></td>
+<td><p>0.129</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>1.897 (388.6)</p></td>
+<td><p>1.898</p></td>
+<td><p>4.905</p></td>
+<td><p>4.097 (388.6)</p></td>
+<td><p>4.098</p></td>
+<td><p>18.13</p></td>
+<td><p>0.182 (388.6)</p></td>
+<td><p>0.182</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>2.752 (260.5)</p></td>
+<td><p>2.752</p></td>
+<td><p>3.434</p></td>
+<td><p>7.428 (260.5)</p></td>
+<td><p>7.428</p></td>
+<td><p>19.37</p></td>
+<td><p>0.158 (340)</p></td>
+<td><p>0.158</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>2.786 (275.3)</p></td>
+<td><p>2.739</p></td>
+<td><p>4.905</p></td>
+<td><p>6.754 (275.3)</p></td>
+<td><p>6.692</p></td>
+<td><p>19.37</p></td>
+<td><p>0.238 (322.4)</p></td>
+<td><p>0.238</p></td>
+<td><p>1.2</p></td>
+</tr>
+</tbody>
+</table>
+<p>All four bridges satisfy the three criteria up to 420 km/h, which is the judgment of the re-analysis. The item closest to its criterion is the acceleration of the 35 m ballast-track bridge, at 80 % of the criterion. The deflections stay below 40 % and the twist below 20 % of their criteria.</p>
+</section>
+<section id="responses-at-the-resonance-speeds">
+<h3>8.4 Responses at the Resonance Speeds<a class="headerlink" href="#responses-at-the-resonance-speeds" title="Link to this heading"></a></h3>
+<p>The cancellation spans explain the responses. In the 30 m bridges the deflection at the primary resonance speed of the first bending mode (300.6, 318.2 km/h) is only 1.17 times the static deflection, and the deflection is larger at the secondary resonance speed (150.3, 159.1 km/h). The maximum acceleration occurs near the primary resonance speed of the first torsion mode (388.6 to 410 km/h). In the 35 m bridges the response is largest at the primary resonance speed of the first bending mode (260.5, 275.3 km/h), where the deflection is 2.2 to 2.3 times the static deflection and 1.6 to 1.9 times the maximum deflection of the 30 m bridge with the same track. For both spans the twist is largest near the primary resonance speed of the first torsion mode.</p>
+<p class="caption-above"><strong>Table C.5.21</strong> Maximum Responses at the Resonance Speeds (Largest of E1, L and E2)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bridge</p></th>
+<th class="head"><p>Case</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(V\)</span> (km/h)</p></th>
+<th class="head"><p>Acceleration (m/s²)</p></th>
+<th class="head"><p>Deflection (mm)</p></th>
+<th class="head"><p>Twist (mm/3m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>Static</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>2.742</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>Secondary bending</p></td>
+<td><p>150.3</p></td>
+<td><p>0.864</p></td>
+<td><p>3.725</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>Secondary torsion</p></td>
+<td><p>202.4</p></td>
+<td><p>0.816</p></td>
+<td><p>3.336</p></td>
+<td><p>0.100</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>Primary bending</p></td>
+<td><p>300.6</p></td>
+<td><p>1.049</p></td>
+<td><p>3.197</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B</span></code></p></td>
+<td><p>Primary torsion</p></td>
+<td><p>404.8</p></td>
+<td><p>1.369</p></td>
+<td><p>3.660</p></td>
+<td><p>0.129</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>Static</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>2.582</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>Secondary bending</p></td>
+<td><p>159.1</p></td>
+<td><p>0.889</p></td>
+<td><p>3.510</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>Secondary torsion</p></td>
+<td><p>194.3</p></td>
+<td><p>0.824</p></td>
+<td><p>3.200</p></td>
+<td><p>0.144</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>Primary bending</p></td>
+<td><p>318.2</p></td>
+<td><p>1.035</p></td>
+<td><p>3.031</p></td>
+<td><p>0.122</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C</span></code></p></td>
+<td><p>Primary torsion</p></td>
+<td><p>388.6</p></td>
+<td><p>1.897</p></td>
+<td><p>4.097</p></td>
+<td><p>0.182</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>Static</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>3.241</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>Secondary bending</p></td>
+<td><p>130.2</p></td>
+<td><p>0.296</p></td>
+<td><p>3.641</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>Secondary torsion</p></td>
+<td><p>170.3</p></td>
+<td><p>0.305</p></td>
+<td><p>3.345</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>Primary bending</p></td>
+<td><p>260.5</p></td>
+<td><p>2.752</p></td>
+<td><p>7.428</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2B</span></code></p></td>
+<td><p>Primary torsion</p></td>
+<td><p>340.7</p></td>
+<td><p>1.697</p></td>
+<td><p>4.300</p></td>
+<td><p>0.158</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>Static</p></td>
+<td><p>0</p></td>
+<td><p>-</p></td>
+<td><p>3.083</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>Secondary bending</p></td>
+<td><p>137.6</p></td>
+<td><p>0.276</p></td>
+<td><p>3.442</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>Secondary torsion</p></td>
+<td><p>161.2</p></td>
+<td><p>0.288</p></td>
+<td><p>3.334</p></td>
+<td><p>0.118</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>Primary bending</p></td>
+<td><p>275.3</p></td>
+<td><p>2.786</p></td>
+<td><p>6.754</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC35L2C</span></code></p></td>
+<td><p>Primary torsion</p></td>
+<td><p>322.4</p></td>
+<td><p>1.977</p></td>
+<td><p>4.199</p></td>
+<td><p>0.238</p></td>
+</tr>
+</tbody>
+</table>
+<p>Figure C.5.23 shows the maximum deflection and acceleration of the 25 slab nodes of the middle section across the width at the secondary bending, primary bending and primary torsion resonance speeds. The deflection is largest on the loaded side (E1) and decreases toward the other edge (E2). At the bending resonance speed the acceleration of the 35 m bridges is nearly uniform across the width, governed by the bending mode; at the torsion resonance speed it is large at both edges and small in the middle, governed by the torsion mode.</p>
+<figure class="align-center" id="id23">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.23.png"><img alt="../_images/C.5.23.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.23.png" style="width: 47.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.23</strong> Maximum Deflection and Acceleration across the Middle Section at the Secondary Bending, Primary Bending and Primary Torsion Resonance Speeds; Gray Lines Mark E1, L and E2</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The histories of the load point L at the primary bending resonance speed (Figure C.5.24) show that the vibration amplitude of the 30 m bridges stays nearly constant while the train passes, and that of the 35 m bridges grows with every coach.</p>
+<figure class="align-center" id="id24">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.5.24.png"><img alt="../_images/C.5.24.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.5.24.png" style="width: 46.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.5.24</strong> Deflection and Acceleration of the Load Point L at the Primary Resonance Speed of the First Bending Mode</span><a class="headerlink" href="#id24" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="differences-from-the-re-analysis">
+<span id="differences"></span><h2>9 Differences from the Re-Analysis<a class="headerlink" href="#differences-from-the-re-analysis" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The concrete-track analyses of the re-analysis set the two Rayleigh damping frequencies to 4.79257 Hz and 5.94324 Hz for both spans. This case study uses the first bending and torsion frequencies of each bridge. Recomputing the 35 m concrete-track bridge at its bending resonance speed of 275.3 km/h with the frequencies of the re-analysis gives an acceleration of 2.7392 m/s² and a deflection of 6.692 mm, the values of the re-analysis. The first bending frequency (4.089 Hz) lies below the frequencies at which the damping ratio was set to 1 %, so the re-analysis gave this mode more than 1 % damping.</p></li>
+<li><p>The re-analysis compared the deck acceleration of the concrete track with the ballast-track criterion <span class="math notranslate nohighlight">\(0.35g\)</span>. The criterion of the Railway Design Standard (2011) for concrete track is <span class="math notranslate nohighlight">\(0.5g\)</span>. Either criterion leads to the same judgment.</p></li>
+<li><p>The time increment formula of the re-analysis reads <span class="math notranslate nohighlight">\(f_{max}=\max(30,1.5f_1,f_5)\)</span>, whereas the EUROCODE band goes up to <span class="math notranslate nohighlight">\(f_3\)</span>. For these bridges <span class="math notranslate nohighlight">\(f_{max}=30\,\mathrm{Hz}\)</span> either way, so the time increment is the same.</p></li>
+<li><p>The inputs of the re-analysis gave the analysis time (s) as the second value of <code class="docutils literal notranslate"><span class="pre">Uniform</span></code>; the current hfAnalyzer takes the number of increments, so it is now <code class="docutils literal notranslate"><span class="pre">&lt;N&gt;</span></code>.</p></li>
+</ul>
+</section>
+<section id="input-files-and-running">
+<h2>10 Input Files and Running<a class="headerlink" href="#input-files-and-running" title="Link to this heading"></a></h2>
+<p>The inputs are in <code class="docutils literal notranslate"><span class="pre">Examples/C.5</span> <span class="pre">High-Speed</span> <span class="pre">Railway</span> <span class="pre">Concrete</span> <span class="pre">Girder</span> <span class="pre">Bridge</span></code>.</p>
+<p class="caption-above"><strong>Table C.5.22</strong> Input Files</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2B.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">IPC35L2B.inp</span></code></p></td>
+<td><p>30 m and 35 m bridges with ballast track</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IPC30L2C.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">IPC35L2C.inp</span></code></p></td>
+<td><p>30 m and 35 m bridges with concrete track</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPCSection.inp</span></code></p></td>
+<td><p>Girder section meshes (generated from <code class="docutils literal notranslate"><span class="pre">IPC.sec</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KTX.inp</span></code></p></td>
+<td><p>Moving loads of the 46 KTX axles</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ballast-static.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">concrete-static.inp</span></code></p></td>
+<td><p>Natural frequencies and the quasi-static case at 0 km/h</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ballast.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">concrete.inp</span></code></p></td>
+<td><p>Dynamic analyses</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code></p></td>
+<td><p>The 188 analyses of the four bridges</p></td>
+</tr>
+</tbody>
+</table>
+<p>Copy the inputs to a working folder, create subfolders named after the bridges, then run.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer ballast-static.inp -p <span class="s2">"IPC30"</span> -o <span class="s2">"IPC30L2B/IPC30L2B-static"</span> -n 4 -s
+hfAnalyzer ballast.inp -p <span class="s2">"IPC30:&lt;V&gt;=300.6, &lt;S&gt;=83.502045, &lt;DT&gt;=0.001995959, &lt;N&gt;=3000"</span> -o <span class="s2">"IPC30L2B/IPC30L2B-300.6"</span> -n 4 -s
+</pre></div>
+</div>
+<p>The results are written to the subfolder as <code class="docutils literal notranslate"><span class="pre">FRQ.prn</span></code> (natural frequencies), <code class="docutils literal notranslate"><span class="pre">MidD-&lt;V&gt;.csv</span></code> (vertical deflections of the 25 nodes of the middle section), <code class="docutils literal notranslate"><span class="pre">MidA-&lt;V&gt;.csv</span></code> (vertical accelerations) and <code class="docutils literal notranslate"><span class="pre">Track-&lt;V&gt;.csv</span></code> (twist). <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code> runs the 188 analyses of the four bridges in turn; give a bridge name, as in <code class="docutils literal notranslate"><span class="pre">run-all.bat</span> <span class="pre">IPC35L2B</span></code>, to run only that bridge. With the four bridges run at the same time with <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">4</span></code>, one speed of 3000 increments took about 2 minutes for the ballast track and 2 to 3 minutes for the concrete track, and the whole set took about 2 hours 40 minutes. <code class="docutils literal notranslate"><span class="pre">Result/ipc-bridge-results.xlsx</span></code> holds the natural frequencies, the maximum responses by speed, the values of the re-analysis, and the transverse distributions and histories at the resonance speeds.</p>
+</section>
+<section id="appendix-maximum-responses-by-speed">
+<span id="appendix"></span><h2>11 Appendix: Maximum Responses by Speed<a class="headerlink" href="#appendix-maximum-responses-by-speed" title="Link to this heading"></a></h2>
+<p>Maximum vertical acceleration (m/s²) and deflection (mm) at E1, L and E2 of the middle section, and maximum twist (mm/3m) of the loaded track.</p>
+<details><summary><code>IPC30L2B</code> (30 m, ballast track)</summary>
+<p class="caption-above"><strong>Table C.5.23</strong> Peak responses by speed for the IPC30L2B ballasted bridge</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Speed (km/h)</p></th>
+<th class="head"><p>Acc. E1</p></th>
+<th class="head"><p>Acc. L</p></th>
+<th class="head"><p>Acc. E2</p></th>
+<th class="head"><p>Defl. E1</p></th>
+<th class="head"><p>Defl. L</p></th>
+<th class="head"><p>Defl. E2</p></th>
+<th class="head"><p>Twist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>2.742</p></td>
+<td><p>2.361</p></td>
+<td><p>0.893</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0.000</p></td>
+<td><p>2.742</p></td>
+<td><p>2.362</p></td>
+<td><p>0.894</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.003</p></td>
+<td><p>0.003</p></td>
+<td><p>0.001</p></td>
+<td><p>2.744</p></td>
+<td><p>2.363</p></td>
+<td><p>0.894</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.006</p></td>
+<td><p>0.006</p></td>
+<td><p>0.004</p></td>
+<td><p>2.745</p></td>
+<td><p>2.364</p></td>
+<td><p>0.895</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.016</p></td>
+<td><p>0.017</p></td>
+<td><p>0.012</p></td>
+<td><p>2.749</p></td>
+<td><p>2.364</p></td>
+<td><p>0.903</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.077</p></td>
+<td><p>0.073</p></td>
+<td><p>0.070</p></td>
+<td><p>2.816</p></td>
+<td><p>2.427</p></td>
+<td><p>0.924</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.117</p></td>
+<td><p>0.110</p></td>
+<td><p>0.118</p></td>
+<td><p>2.841</p></td>
+<td><p>2.456</p></td>
+<td><p>0.979</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.084</p></td>
+<td><p>0.060</p></td>
+<td><p>0.083</p></td>
+<td><p>2.766</p></td>
+<td><p>2.372</p></td>
+<td><p>0.910</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.131</p></td>
+<td><p>0.104</p></td>
+<td><p>0.125</p></td>
+<td><p>2.814</p></td>
+<td><p>2.408</p></td>
+<td><p>0.964</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.052</p></td>
+<td><p>0.057</p></td>
+<td><p>0.047</p></td>
+<td><p>2.747</p></td>
+<td><p>2.358</p></td>
+<td><p>0.909</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.123</p></td>
+<td><p>0.100</p></td>
+<td><p>0.111</p></td>
+<td><p>2.751</p></td>
+<td><p>2.377</p></td>
+<td><p>0.925</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.098</p></td>
+<td><p>0.110</p></td>
+<td><p>0.094</p></td>
+<td><p>2.806</p></td>
+<td><p>2.412</p></td>
+<td><p>0.964</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.140</p></td>
+<td><p>0.151</p></td>
+<td><p>0.132</p></td>
+<td><p>2.805</p></td>
+<td><p>2.425</p></td>
+<td><p>0.986</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.126</p></td>
+<td><p>0.135</p></td>
+<td><p>0.106</p></td>
+<td><p>2.752</p></td>
+<td><p>2.366</p></td>
+<td><p>0.957</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>140</p></td>
+<td><p>0.232</p></td>
+<td><p>0.214</p></td>
+<td><p>0.175</p></td>
+<td><p>2.821</p></td>
+<td><p>2.440</p></td>
+<td><p>1.028</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>150</p></td>
+<td><p>0.833</p></td>
+<td><p>0.874</p></td>
+<td><p>0.835</p></td>
+<td><p>3.717</p></td>
+<td><p>3.316</p></td>
+<td><p>1.850</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>150.3</p></td>
+<td><p>0.830</p></td>
+<td><p>0.864</p></td>
+<td><p>0.832</p></td>
+<td><p>3.725</p></td>
+<td><p>3.320</p></td>
+<td><p>1.850</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.273</p></td>
+<td><p>0.305</p></td>
+<td><p>0.308</p></td>
+<td><p>2.955</p></td>
+<td><p>2.558</p></td>
+<td><p>1.021</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>170</p></td>
+<td><p>0.190</p></td>
+<td><p>0.229</p></td>
+<td><p>0.214</p></td>
+<td><p>2.843</p></td>
+<td><p>2.452</p></td>
+<td><p>1.018</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>180</p></td>
+<td><p>0.145</p></td>
+<td><p>0.217</p></td>
+<td><p>0.211</p></td>
+<td><p>2.822</p></td>
+<td><p>2.435</p></td>
+<td><p>0.986</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>190</p></td>
+<td><p>0.263</p></td>
+<td><p>0.271</p></td>
+<td><p>0.269</p></td>
+<td><p>2.850</p></td>
+<td><p>2.462</p></td>
+<td><p>0.985</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-odd"><td><p>200</p></td>
+<td><p>0.708</p></td>
+<td><p>0.533</p></td>
+<td><p>0.682</p></td>
+<td><p>3.207</p></td>
+<td><p>2.680</p></td>
+<td><p>1.235</p></td>
+<td><p>0.098</p></td>
+</tr>
+<tr class="row-even"><td><p>202.4</p></td>
+<td><p>0.816</p></td>
+<td><p>0.570</p></td>
+<td><p>0.764</p></td>
+<td><p>3.336</p></td>
+<td><p>2.745</p></td>
+<td><p>1.206</p></td>
+<td><p>0.100</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.518</p></td>
+<td><p>0.482</p></td>
+<td><p>0.425</p></td>
+<td><p>3.119</p></td>
+<td><p>2.651</p></td>
+<td><p>1.108</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.520</p></td>
+<td><p>0.589</p></td>
+<td><p>0.406</p></td>
+<td><p>3.000</p></td>
+<td><p>2.572</p></td>
+<td><p>1.173</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.467</p></td>
+<td><p>0.472</p></td>
+<td><p>0.418</p></td>
+<td><p>2.994</p></td>
+<td><p>2.571</p></td>
+<td><p>1.235</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.429</p></td>
+<td><p>0.574</p></td>
+<td><p>0.385</p></td>
+<td><p>3.030</p></td>
+<td><p>2.634</p></td>
+<td><p>1.292</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>0.373</p></td>
+<td><p>0.598</p></td>
+<td><p>0.383</p></td>
+<td><p>3.085</p></td>
+<td><p>2.696</p></td>
+<td><p>1.342</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>0.460</p></td>
+<td><p>0.644</p></td>
+<td><p>0.442</p></td>
+<td><p>3.196</p></td>
+<td><p>2.772</p></td>
+<td><p>1.383</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>270</p></td>
+<td><p>0.538</p></td>
+<td><p>0.704</p></td>
+<td><p>0.472</p></td>
+<td><p>3.281</p></td>
+<td><p>2.849</p></td>
+<td><p>1.413</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-even"><td><p>280</p></td>
+<td><p>0.529</p></td>
+<td><p>0.722</p></td>
+<td><p>0.469</p></td>
+<td><p>3.289</p></td>
+<td><p>2.852</p></td>
+<td><p>1.432</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-odd"><td><p>290</p></td>
+<td><p>0.711</p></td>
+<td><p>0.838</p></td>
+<td><p>0.644</p></td>
+<td><p>3.477</p></td>
+<td><p>3.044</p></td>
+<td><p>1.578</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-even"><td><p>300</p></td>
+<td><p>0.944</p></td>
+<td><p>0.854</p></td>
+<td><p>1.045</p></td>
+<td><p>3.197</p></td>
+<td><p>2.833</p></td>
+<td><p>1.623</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-odd"><td><p>300.6</p></td>
+<td><p>0.924</p></td>
+<td><p>0.816</p></td>
+<td><p>1.049</p></td>
+<td><p>3.197</p></td>
+<td><p>2.833</p></td>
+<td><p>1.624</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>310</p></td>
+<td><p>0.632</p></td>
+<td><p>0.789</p></td>
+<td><p>0.578</p></td>
+<td><p>3.201</p></td>
+<td><p>2.825</p></td>
+<td><p>1.435</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>0.766</p></td>
+<td><p>0.937</p></td>
+<td><p>0.516</p></td>
+<td><p>3.410</p></td>
+<td><p>2.943</p></td>
+<td><p>1.418</p></td>
+<td><p>0.086</p></td>
+</tr>
+<tr class="row-even"><td><p>330</p></td>
+<td><p>0.846</p></td>
+<td><p>1.016</p></td>
+<td><p>0.609</p></td>
+<td><p>3.272</p></td>
+<td><p>2.795</p></td>
+<td><p>1.395</p></td>
+<td><p>0.089</p></td>
+</tr>
+<tr class="row-odd"><td><p>340</p></td>
+<td><p>0.848</p></td>
+<td><p>1.030</p></td>
+<td><p>0.649</p></td>
+<td><p>3.559</p></td>
+<td><p>3.085</p></td>
+<td><p>1.368</p></td>
+<td><p>0.086</p></td>
+</tr>
+<tr class="row-even"><td><p>350</p></td>
+<td><p>0.811</p></td>
+<td><p>0.961</p></td>
+<td><p>0.672</p></td>
+<td><p>3.294</p></td>
+<td><p>2.814</p></td>
+<td><p>1.338</p></td>
+<td><p>0.090</p></td>
+</tr>
+<tr class="row-odd"><td><p>360</p></td>
+<td><p>0.805</p></td>
+<td><p>1.075</p></td>
+<td><p>0.703</p></td>
+<td><p>3.590</p></td>
+<td><p>3.094</p></td>
+<td><p>1.305</p></td>
+<td><p>0.090</p></td>
+</tr>
+<tr class="row-even"><td><p>370</p></td>
+<td><p>0.993</p></td>
+<td><p>1.187</p></td>
+<td><p>0.990</p></td>
+<td><p>3.522</p></td>
+<td><p>3.058</p></td>
+<td><p>1.497</p></td>
+<td><p>0.093</p></td>
+</tr>
+<tr class="row-odd"><td><p>380</p></td>
+<td><p>0.935</p></td>
+<td><p>1.075</p></td>
+<td><p>0.902</p></td>
+<td><p>3.387</p></td>
+<td><p>2.849</p></td>
+<td><p>1.299</p></td>
+<td><p>0.099</p></td>
+</tr>
+<tr class="row-even"><td><p>390</p></td>
+<td><p>1.418</p></td>
+<td><p>1.470</p></td>
+<td><p>1.194</p></td>
+<td><p>4.001</p></td>
+<td><p>3.383</p></td>
+<td><p>1.527</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>400</p></td>
+<td><p>1.443</p></td>
+<td><p>1.434</p></td>
+<td><p>1.370</p></td>
+<td><p>3.817</p></td>
+<td><p>3.142</p></td>
+<td><p>1.626</p></td>
+<td><p>0.126</p></td>
+</tr>
+<tr class="row-even"><td><p>404.8</p></td>
+<td><p>1.369</p></td>
+<td><p>1.331</p></td>
+<td><p>1.326</p></td>
+<td><p>3.660</p></td>
+<td><p>2.968</p></td>
+<td><p>1.377</p></td>
+<td><p>0.129</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>1.292</p></td>
+<td><p>1.329</p></td>
+<td><p>1.478</p></td>
+<td><p>3.640</p></td>
+<td><p>3.003</p></td>
+<td><p>1.540</p></td>
+<td><p>0.123</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>1.384</p></td>
+<td><p>1.384</p></td>
+<td><p>1.372</p></td>
+<td><p>3.696</p></td>
+<td><p>3.239</p></td>
+<td><p>1.704</p></td>
+<td><p>0.092</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details><summary><code>IPC30L2C</code> (30 m, concrete track)</summary>
+<p class="caption-above"><strong>Table C.5.24</strong> Peak responses by speed for the IPC30L2C concrete-track bridge</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Speed (km/h)</p></th>
+<th class="head"><p>Acc. E1</p></th>
+<th class="head"><p>Acc. L</p></th>
+<th class="head"><p>Acc. E2</p></th>
+<th class="head"><p>Defl. E1</p></th>
+<th class="head"><p>Defl. L</p></th>
+<th class="head"><p>Defl. E2</p></th>
+<th class="head"><p>Twist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>2.582</p></td>
+<td><p>2.145</p></td>
+<td><p>0.539</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>2.582</p></td>
+<td><p>2.145</p></td>
+<td><p>0.539</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.002</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>2.583</p></td>
+<td><p>2.145</p></td>
+<td><p>0.539</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.005</p></td>
+<td><p>0.004</p></td>
+<td><p>0.002</p></td>
+<td><p>2.585</p></td>
+<td><p>2.147</p></td>
+<td><p>0.540</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.011</p></td>
+<td><p>0.011</p></td>
+<td><p>0.008</p></td>
+<td><p>2.588</p></td>
+<td><p>2.148</p></td>
+<td><p>0.542</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.040</p></td>
+<td><p>0.037</p></td>
+<td><p>0.035</p></td>
+<td><p>2.602</p></td>
+<td><p>2.163</p></td>
+<td><p>0.560</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.087</p></td>
+<td><p>0.072</p></td>
+<td><p>0.088</p></td>
+<td><p>2.620</p></td>
+<td><p>2.175</p></td>
+<td><p>0.592</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.058</p></td>
+<td><p>0.057</p></td>
+<td><p>0.059</p></td>
+<td><p>2.597</p></td>
+<td><p>2.153</p></td>
+<td><p>0.579</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.132</p></td>
+<td><p>0.124</p></td>
+<td><p>0.121</p></td>
+<td><p>2.677</p></td>
+<td><p>2.235</p></td>
+<td><p>0.609</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.049</p></td>
+<td><p>0.042</p></td>
+<td><p>0.045</p></td>
+<td><p>2.584</p></td>
+<td><p>2.149</p></td>
+<td><p>0.562</p></td>
+<td><p>0.103</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.097</p></td>
+<td><p>0.065</p></td>
+<td><p>0.069</p></td>
+<td><p>2.596</p></td>
+<td><p>2.151</p></td>
+<td><p>0.547</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.079</p></td>
+<td><p>0.058</p></td>
+<td><p>0.039</p></td>
+<td><p>2.606</p></td>
+<td><p>2.164</p></td>
+<td><p>0.577</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.121</p></td>
+<td><p>0.106</p></td>
+<td><p>0.086</p></td>
+<td><p>2.643</p></td>
+<td><p>2.201</p></td>
+<td><p>0.605</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.128</p></td>
+<td><p>0.117</p></td>
+<td><p>0.106</p></td>
+<td><p>2.619</p></td>
+<td><p>2.181</p></td>
+<td><p>0.605</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>140</p></td>
+<td><p>0.134</p></td>
+<td><p>0.114</p></td>
+<td><p>0.097</p></td>
+<td><p>2.599</p></td>
+<td><p>2.155</p></td>
+<td><p>0.577</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-odd"><td><p>150</p></td>
+<td><p>0.292</p></td>
+<td><p>0.253</p></td>
+<td><p>0.223</p></td>
+<td><p>2.662</p></td>
+<td><p>2.227</p></td>
+<td><p>0.682</p></td>
+<td><p>0.105</p></td>
+</tr>
+<tr class="row-even"><td><p>159.1</p></td>
+<td><p>0.889</p></td>
+<td><p>0.878</p></td>
+<td><p>0.875</p></td>
+<td><p>3.510</p></td>
+<td><p>3.055</p></td>
+<td><p>1.449</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.814</p></td>
+<td><p>0.795</p></td>
+<td><p>0.831</p></td>
+<td><p>3.463</p></td>
+<td><p>3.000</p></td>
+<td><p>1.373</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>170</p></td>
+<td><p>0.241</p></td>
+<td><p>0.220</p></td>
+<td><p>0.320</p></td>
+<td><p>2.744</p></td>
+<td><p>2.305</p></td>
+<td><p>0.649</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>180</p></td>
+<td><p>0.215</p></td>
+<td><p>0.194</p></td>
+<td><p>0.301</p></td>
+<td><p>2.611</p></td>
+<td><p>2.196</p></td>
+<td><p>0.641</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>190</p></td>
+<td><p>0.435</p></td>
+<td><p>0.259</p></td>
+<td><p>0.511</p></td>
+<td><p>2.776</p></td>
+<td><p>2.260</p></td>
+<td><p>0.776</p></td>
+<td><p>0.124</p></td>
+</tr>
+<tr class="row-odd"><td><p>194.3</p></td>
+<td><p>0.824</p></td>
+<td><p>0.512</p></td>
+<td><p>0.760</p></td>
+<td><p>3.200</p></td>
+<td><p>2.509</p></td>
+<td><p>1.038</p></td>
+<td><p>0.144</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.447</p></td>
+<td><p>0.298</p></td>
+<td><p>0.338</p></td>
+<td><p>2.865</p></td>
+<td><p>2.333</p></td>
+<td><p>0.692</p></td>
+<td><p>0.117</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.421</p></td>
+<td><p>0.321</p></td>
+<td><p>0.228</p></td>
+<td><p>2.764</p></td>
+<td><p>2.285</p></td>
+<td><p>0.683</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.485</p></td>
+<td><p>0.393</p></td>
+<td><p>0.315</p></td>
+<td><p>2.851</p></td>
+<td><p>2.376</p></td>
+<td><p>0.730</p></td>
+<td><p>0.108</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.489</p></td>
+<td><p>0.415</p></td>
+<td><p>0.377</p></td>
+<td><p>2.906</p></td>
+<td><p>2.430</p></td>
+<td><p>0.773</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.456</p></td>
+<td><p>0.410</p></td>
+<td><p>0.405</p></td>
+<td><p>2.945</p></td>
+<td><p>2.464</p></td>
+<td><p>0.812</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>0.490</p></td>
+<td><p>0.476</p></td>
+<td><p>0.447</p></td>
+<td><p>3.008</p></td>
+<td><p>2.517</p></td>
+<td><p>0.848</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>0.531</p></td>
+<td><p>0.482</p></td>
+<td><p>0.510</p></td>
+<td><p>3.085</p></td>
+<td><p>2.580</p></td>
+<td><p>0.878</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>270</p></td>
+<td><p>0.583</p></td>
+<td><p>0.525</p></td>
+<td><p>0.539</p></td>
+<td><p>3.115</p></td>
+<td><p>2.598</p></td>
+<td><p>0.902</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-even"><td><p>280</p></td>
+<td><p>0.574</p></td>
+<td><p>0.518</p></td>
+<td><p>0.482</p></td>
+<td><p>3.091</p></td>
+<td><p>2.565</p></td>
+<td><p>0.918</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-odd"><td><p>290</p></td>
+<td><p>0.634</p></td>
+<td><p>0.578</p></td>
+<td><p>0.452</p></td>
+<td><p>3.143</p></td>
+<td><p>2.618</p></td>
+<td><p>0.926</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>300</p></td>
+<td><p>0.583</p></td>
+<td><p>0.555</p></td>
+<td><p>0.520</p></td>
+<td><p>3.091</p></td>
+<td><p>2.587</p></td>
+<td><p>0.927</p></td>
+<td><p>0.113</p></td>
+</tr>
+<tr class="row-odd"><td><p>310</p></td>
+<td><p>0.915</p></td>
+<td><p>0.807</p></td>
+<td><p>0.751</p></td>
+<td><p>3.356</p></td>
+<td><p>2.871</p></td>
+<td><p>1.225</p></td>
+<td><p>0.113</p></td>
+</tr>
+<tr class="row-even"><td><p>318.2</p></td>
+<td><p>1.035</p></td>
+<td><p>0.916</p></td>
+<td><p>0.913</p></td>
+<td><p>3.031</p></td>
+<td><p>2.569</p></td>
+<td><p>1.255</p></td>
+<td><p>0.122</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>0.882</p></td>
+<td><p>0.784</p></td>
+<td><p>0.848</p></td>
+<td><p>3.034</p></td>
+<td><p>2.570</p></td>
+<td><p>1.193</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-even"><td><p>330</p></td>
+<td><p>0.610</p></td>
+<td><p>0.593</p></td>
+<td><p>0.470</p></td>
+<td><p>3.054</p></td>
+<td><p>2.572</p></td>
+<td><p>0.892</p></td>
+<td><p>0.123</p></td>
+</tr>
+<tr class="row-odd"><td><p>340</p></td>
+<td><p>0.743</p></td>
+<td><p>0.678</p></td>
+<td><p>0.469</p></td>
+<td><p>3.242</p></td>
+<td><p>2.694</p></td>
+<td><p>0.869</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-even"><td><p>350</p></td>
+<td><p>0.664</p></td>
+<td><p>0.645</p></td>
+<td><p>0.573</p></td>
+<td><p>3.058</p></td>
+<td><p>2.561</p></td>
+<td><p>0.844</p></td>
+<td><p>0.125</p></td>
+</tr>
+<tr class="row-odd"><td><p>360</p></td>
+<td><p>1.044</p></td>
+<td><p>0.914</p></td>
+<td><p>0.778</p></td>
+<td><p>3.485</p></td>
+<td><p>2.878</p></td>
+<td><p>0.896</p></td>
+<td><p>0.132</p></td>
+</tr>
+<tr class="row-even"><td><p>370</p></td>
+<td><p>0.868</p></td>
+<td><p>0.708</p></td>
+<td><p>0.847</p></td>
+<td><p>3.238</p></td>
+<td><p>2.619</p></td>
+<td><p>0.985</p></td>
+<td><p>0.139</p></td>
+</tr>
+<tr class="row-odd"><td><p>380</p></td>
+<td><p>1.474</p></td>
+<td><p>1.137</p></td>
+<td><p>1.103</p></td>
+<td><p>3.774</p></td>
+<td><p>2.995</p></td>
+<td><p>1.090</p></td>
+<td><p>0.170</p></td>
+</tr>
+<tr class="row-even"><td><p>388.6</p></td>
+<td><p>1.897</p></td>
+<td><p>1.447</p></td>
+<td><p>1.808</p></td>
+<td><p>4.097</p></td>
+<td><p>3.253</p></td>
+<td><p>1.641</p></td>
+<td><p>0.182</p></td>
+</tr>
+<tr class="row-odd"><td><p>390</p></td>
+<td><p>1.852</p></td>
+<td><p>1.406</p></td>
+<td><p>1.845</p></td>
+<td><p>4.050</p></td>
+<td><p>3.211</p></td>
+<td><p>1.663</p></td>
+<td><p>0.181</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>1.322</p></td>
+<td><p>0.832</p></td>
+<td><p>1.286</p></td>
+<td><p>3.093</p></td>
+<td><p>2.459</p></td>
+<td><p>1.236</p></td>
+<td><p>0.145</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>1.137</p></td>
+<td><p>0.916</p></td>
+<td><p>1.103</p></td>
+<td><p>3.398</p></td>
+<td><p>2.875</p></td>
+<td><p>1.227</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>1.372</p></td>
+<td><p>1.054</p></td>
+<td><p>1.451</p></td>
+<td><p>3.563</p></td>
+<td><p>2.932</p></td>
+<td><p>1.364</p></td>
+<td><p>0.140</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details><summary><code>IPC35L2B</code> (35 m, ballast track)</summary>
+<p class="caption-above"><strong>Table C.5.25</strong> Peak responses by speed for the IPC35L2B ballasted bridge</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Speed (km/h)</p></th>
+<th class="head"><p>Acc. E1</p></th>
+<th class="head"><p>Acc. L</p></th>
+<th class="head"><p>Acc. E2</p></th>
+<th class="head"><p>Defl. E1</p></th>
+<th class="head"><p>Defl. L</p></th>
+<th class="head"><p>Defl. E2</p></th>
+<th class="head"><p>Twist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>3.241</p></td>
+<td><p>2.815</p></td>
+<td><p>1.205</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0.000</p></td>
+<td><p>3.241</p></td>
+<td><p>2.815</p></td>
+<td><p>1.205</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.003</p></td>
+<td><p>0.004</p></td>
+<td><p>0.002</p></td>
+<td><p>3.243</p></td>
+<td><p>2.818</p></td>
+<td><p>1.205</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.007</p></td>
+<td><p>0.009</p></td>
+<td><p>0.005</p></td>
+<td><p>3.247</p></td>
+<td><p>2.821</p></td>
+<td><p>1.210</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.030</p></td>
+<td><p>0.034</p></td>
+<td><p>0.025</p></td>
+<td><p>3.274</p></td>
+<td><p>2.849</p></td>
+<td><p>1.236</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.055</p></td>
+<td><p>0.055</p></td>
+<td><p>0.059</p></td>
+<td><p>3.281</p></td>
+<td><p>2.847</p></td>
+<td><p>1.234</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.046</p></td>
+<td><p>0.041</p></td>
+<td><p>0.050</p></td>
+<td><p>3.288</p></td>
+<td><p>2.860</p></td>
+<td><p>1.228</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.059</p></td>
+<td><p>0.049</p></td>
+<td><p>0.048</p></td>
+<td><p>3.256</p></td>
+<td><p>2.808</p></td>
+<td><p>1.238</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.036</p></td>
+<td><p>0.039</p></td>
+<td><p>0.031</p></td>
+<td><p>3.270</p></td>
+<td><p>2.836</p></td>
+<td><p>1.219</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.066</p></td>
+<td><p>0.056</p></td>
+<td><p>0.054</p></td>
+<td><p>3.284</p></td>
+<td><p>2.846</p></td>
+<td><p>1.218</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.063</p></td>
+<td><p>0.070</p></td>
+<td><p>0.066</p></td>
+<td><p>3.308</p></td>
+<td><p>2.861</p></td>
+<td><p>1.277</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.088</p></td>
+<td><p>0.092</p></td>
+<td><p>0.074</p></td>
+<td><p>3.294</p></td>
+<td><p>2.853</p></td>
+<td><p>1.287</p></td>
+<td><p>0.080</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.131</p></td>
+<td><p>0.140</p></td>
+<td><p>0.126</p></td>
+<td><p>3.256</p></td>
+<td><p>2.841</p></td>
+<td><p>1.269</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.274</p></td>
+<td><p>0.259</p></td>
+<td><p>0.295</p></td>
+<td><p>3.643</p></td>
+<td><p>3.205</p></td>
+<td><p>1.581</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>130.2</p></td>
+<td><p>0.273</p></td>
+<td><p>0.263</p></td>
+<td><p>0.296</p></td>
+<td><p>3.641</p></td>
+<td><p>3.206</p></td>
+<td><p>1.579</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>140</p></td>
+<td><p>0.124</p></td>
+<td><p>0.167</p></td>
+<td><p>0.105</p></td>
+<td><p>3.389</p></td>
+<td><p>2.959</p></td>
+<td><p>1.353</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>150</p></td>
+<td><p>0.150</p></td>
+<td><p>0.217</p></td>
+<td><p>0.155</p></td>
+<td><p>3.423</p></td>
+<td><p>2.997</p></td>
+<td><p>1.369</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.230</p></td>
+<td><p>0.202</p></td>
+<td><p>0.208</p></td>
+<td><p>3.393</p></td>
+<td><p>2.959</p></td>
+<td><p>1.345</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>170</p></td>
+<td><p>0.279</p></td>
+<td><p>0.262</p></td>
+<td><p>0.315</p></td>
+<td><p>3.331</p></td>
+<td><p>2.885</p></td>
+<td><p>1.518</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>170.3</p></td>
+<td><p>0.273</p></td>
+<td><p>0.266</p></td>
+<td><p>0.305</p></td>
+<td><p>3.345</p></td>
+<td><p>2.882</p></td>
+<td><p>1.505</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>180</p></td>
+<td><p>0.191</p></td>
+<td><p>0.241</p></td>
+<td><p>0.153</p></td>
+<td><p>3.414</p></td>
+<td><p>2.936</p></td>
+<td><p>1.358</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-odd"><td><p>190</p></td>
+<td><p>0.190</p></td>
+<td><p>0.279</p></td>
+<td><p>0.172</p></td>
+<td><p>3.369</p></td>
+<td><p>2.891</p></td>
+<td><p>1.402</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.266</p></td>
+<td><p>0.323</p></td>
+<td><p>0.212</p></td>
+<td><p>3.426</p></td>
+<td><p>2.978</p></td>
+<td><p>1.493</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.405</p></td>
+<td><p>0.363</p></td>
+<td><p>0.285</p></td>
+<td><p>3.536</p></td>
+<td><p>3.097</p></td>
+<td><p>1.576</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.438</p></td>
+<td><p>0.435</p></td>
+<td><p>0.386</p></td>
+<td><p>3.632</p></td>
+<td><p>3.204</p></td>
+<td><p>1.646</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.486</p></td>
+<td><p>0.532</p></td>
+<td><p>0.372</p></td>
+<td><p>3.711</p></td>
+<td><p>3.287</p></td>
+<td><p>1.703</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.614</p></td>
+<td><p>0.701</p></td>
+<td><p>0.523</p></td>
+<td><p>3.884</p></td>
+<td><p>3.424</p></td>
+<td><p>1.787</p></td>
+<td><p>0.083</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>1.317</p></td>
+<td><p>1.357</p></td>
+<td><p>1.240</p></td>
+<td><p>4.706</p></td>
+<td><p>4.216</p></td>
+<td><p>2.824</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>2.714</p></td>
+<td><p>2.678</p></td>
+<td><p>2.738</p></td>
+<td><p>7.420</p></td>
+<td><p>6.866</p></td>
+<td><p>5.482</p></td>
+<td><p>0.085</p></td>
+</tr>
+<tr class="row-odd"><td><p>260.5</p></td>
+<td><p>2.744</p></td>
+<td><p>2.696</p></td>
+<td><p>2.752</p></td>
+<td><p>7.428</p></td>
+<td><p>6.879</p></td>
+<td><p>5.532</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>270</p></td>
+<td><p>1.723</p></td>
+<td><p>1.963</p></td>
+<td><p>1.841</p></td>
+<td><p>5.346</p></td>
+<td><p>4.931</p></td>
+<td><p>3.604</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>280</p></td>
+<td><p>1.071</p></td>
+<td><p>1.273</p></td>
+<td><p>1.256</p></td>
+<td><p>4.025</p></td>
+<td><p>3.655</p></td>
+<td><p>2.509</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-even"><td><p>290</p></td>
+<td><p>0.739</p></td>
+<td><p>1.026</p></td>
+<td><p>0.924</p></td>
+<td><p>3.860</p></td>
+<td><p>3.404</p></td>
+<td><p>1.945</p></td>
+<td><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td><p>300</p></td>
+<td><p>0.550</p></td>
+<td><p>0.876</p></td>
+<td><p>0.648</p></td>
+<td><p>3.841</p></td>
+<td><p>3.375</p></td>
+<td><p>1.929</p></td>
+<td><p>0.084</p></td>
+</tr>
+<tr class="row-even"><td><p>310</p></td>
+<td><p>0.538</p></td>
+<td><p>0.787</p></td>
+<td><p>0.627</p></td>
+<td><p>3.815</p></td>
+<td><p>3.336</p></td>
+<td><p>1.808</p></td>
+<td><p>0.090</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>0.521</p></td>
+<td><p>0.794</p></td>
+<td><p>0.736</p></td>
+<td><p>3.782</p></td>
+<td><p>3.291</p></td>
+<td><p>1.821</p></td>
+<td><p>0.097</p></td>
+</tr>
+<tr class="row-even"><td><p>330</p></td>
+<td><p>0.915</p></td>
+<td><p>0.846</p></td>
+<td><p>1.298</p></td>
+<td><p>3.934</p></td>
+<td><p>3.278</p></td>
+<td><p>2.344</p></td>
+<td><p>0.122</p></td>
+</tr>
+<tr class="row-odd"><td><p>340</p></td>
+<td><p>1.577</p></td>
+<td><p>1.001</p></td>
+<td><p>1.724</p></td>
+<td><p>4.308</p></td>
+<td><p>3.271</p></td>
+<td><p>2.982</p></td>
+<td><p>0.158</p></td>
+</tr>
+<tr class="row-even"><td><p>340.7</p></td>
+<td><p>1.559</p></td>
+<td><p>1.057</p></td>
+<td><p>1.697</p></td>
+<td><p>4.300</p></td>
+<td><p>3.258</p></td>
+<td><p>2.968</p></td>
+<td><p>0.158</p></td>
+</tr>
+<tr class="row-odd"><td><p>350</p></td>
+<td><p>1.469</p></td>
+<td><p>1.320</p></td>
+<td><p>1.113</p></td>
+<td><p>4.076</p></td>
+<td><p>3.301</p></td>
+<td><p>2.245</p></td>
+<td><p>0.118</p></td>
+</tr>
+<tr class="row-even"><td><p>360</p></td>
+<td><p>1.015</p></td>
+<td><p>1.151</p></td>
+<td><p>0.738</p></td>
+<td><p>3.868</p></td>
+<td><p>3.390</p></td>
+<td><p>1.772</p></td>
+<td><p>0.076</p></td>
+</tr>
+<tr class="row-odd"><td><p>370</p></td>
+<td><p>0.898</p></td>
+<td><p>1.116</p></td>
+<td><p>0.546</p></td>
+<td><p>3.620</p></td>
+<td><p>3.142</p></td>
+<td><p>1.865</p></td>
+<td><p>0.077</p></td>
+</tr>
+<tr class="row-even"><td><p>380</p></td>
+<td><p>0.818</p></td>
+<td><p>1.058</p></td>
+<td><p>0.468</p></td>
+<td><p>3.652</p></td>
+<td><p>3.156</p></td>
+<td><p>1.433</p></td>
+<td><p>0.078</p></td>
+</tr>
+<tr class="row-odd"><td><p>390</p></td>
+<td><p>0.756</p></td>
+<td><p>1.026</p></td>
+<td><p>0.451</p></td>
+<td><p>3.851</p></td>
+<td><p>3.387</p></td>
+<td><p>1.739</p></td>
+<td><p>0.076</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>0.708</p></td>
+<td><p>1.034</p></td>
+<td><p>0.532</p></td>
+<td><p>3.770</p></td>
+<td><p>3.333</p></td>
+<td><p>1.831</p></td>
+<td><p>0.078</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>0.681</p></td>
+<td><p>1.081</p></td>
+<td><p>0.402</p></td>
+<td><p>3.595</p></td>
+<td><p>3.122</p></td>
+<td><p>1.542</p></td>
+<td><p>0.081</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>0.684</p></td>
+<td><p>1.133</p></td>
+<td><p>0.413</p></td>
+<td><p>3.703</p></td>
+<td><p>3.228</p></td>
+<td><p>1.498</p></td>
+<td><p>0.081</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details><summary><code>IPC35L2C</code> (35 m, concrete track)</summary>
+<p class="caption-above"><strong>Table C.5.26</strong> Peak responses by speed for the IPC35L2C concrete-track bridge</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Speed (km/h)</p></th>
+<th class="head"><p>Acc. E1</p></th>
+<th class="head"><p>Acc. L</p></th>
+<th class="head"><p>Acc. E2</p></th>
+<th class="head"><p>Defl. E1</p></th>
+<th class="head"><p>Defl. L</p></th>
+<th class="head"><p>Defl. E2</p></th>
+<th class="head"><p>Twist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>0.000</p></td>
+<td><p>3.083</p></td>
+<td><p>2.572</p></td>
+<td><p>0.733</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0.000</p></td>
+<td><p>3.083</p></td>
+<td><p>2.572</p></td>
+<td><p>0.734</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0.003</p></td>
+<td><p>0.003</p></td>
+<td><p>0.001</p></td>
+<td><p>3.084</p></td>
+<td><p>2.572</p></td>
+<td><p>0.734</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>0.006</p></td>
+<td><p>0.006</p></td>
+<td><p>0.003</p></td>
+<td><p>3.086</p></td>
+<td><p>2.573</p></td>
+<td><p>0.735</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>0.028</p></td>
+<td><p>0.026</p></td>
+<td><p>0.022</p></td>
+<td><p>3.085</p></td>
+<td><p>2.575</p></td>
+<td><p>0.743</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.051</p></td>
+<td><p>0.046</p></td>
+<td><p>0.063</p></td>
+<td><p>3.126</p></td>
+<td><p>2.610</p></td>
+<td><p>0.786</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>0.042</p></td>
+<td><p>0.031</p></td>
+<td><p>0.040</p></td>
+<td><p>3.125</p></td>
+<td><p>2.609</p></td>
+<td><p>0.751</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-odd"><td><p>70</p></td>
+<td><p>0.089</p></td>
+<td><p>0.077</p></td>
+<td><p>0.069</p></td>
+<td><p>3.165</p></td>
+<td><p>2.641</p></td>
+<td><p>0.797</p></td>
+<td><p>0.106</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>0.071</p></td>
+<td><p>0.040</p></td>
+<td><p>0.075</p></td>
+<td><p>3.149</p></td>
+<td><p>2.605</p></td>
+<td><p>0.763</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-odd"><td><p>90</p></td>
+<td><p>0.047</p></td>
+<td><p>0.037</p></td>
+<td><p>0.027</p></td>
+<td><p>3.097</p></td>
+<td><p>2.586</p></td>
+<td><p>0.740</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.064</p></td>
+<td><p>0.063</p></td>
+<td><p>0.055</p></td>
+<td><p>3.129</p></td>
+<td><p>2.610</p></td>
+<td><p>0.776</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>110</p></td>
+<td><p>0.067</p></td>
+<td><p>0.056</p></td>
+<td><p>0.051</p></td>
+<td><p>3.151</p></td>
+<td><p>2.618</p></td>
+<td><p>0.807</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>0.141</p></td>
+<td><p>0.096</p></td>
+<td><p>0.101</p></td>
+<td><p>3.120</p></td>
+<td><p>2.591</p></td>
+<td><p>0.788</p></td>
+<td><p>0.108</p></td>
+</tr>
+<tr class="row-odd"><td><p>130</p></td>
+<td><p>0.166</p></td>
+<td><p>0.133</p></td>
+<td><p>0.125</p></td>
+<td><p>3.097</p></td>
+<td><p>2.600</p></td>
+<td><p>0.764</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>137.6</p></td>
+<td><p>0.270</p></td>
+<td><p>0.254</p></td>
+<td><p>0.276</p></td>
+<td><p>3.442</p></td>
+<td><p>2.931</p></td>
+<td><p>1.091</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>140</p></td>
+<td><p>0.184</p></td>
+<td><p>0.172</p></td>
+<td><p>0.185</p></td>
+<td><p>3.291</p></td>
+<td><p>2.777</p></td>
+<td><p>0.937</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>150</p></td>
+<td><p>0.129</p></td>
+<td><p>0.138</p></td>
+<td><p>0.135</p></td>
+<td><p>3.202</p></td>
+<td><p>2.694</p></td>
+<td><p>0.855</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>160</p></td>
+<td><p>0.272</p></td>
+<td><p>0.190</p></td>
+<td><p>0.252</p></td>
+<td><p>3.273</p></td>
+<td><p>2.717</p></td>
+<td><p>0.994</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>161.2</p></td>
+<td><p>0.288</p></td>
+<td><p>0.200</p></td>
+<td><p>0.251</p></td>
+<td><p>3.334</p></td>
+<td><p>2.745</p></td>
+<td><p>1.000</p></td>
+<td><p>0.118</p></td>
+</tr>
+<tr class="row-odd"><td><p>170</p></td>
+<td><p>0.210</p></td>
+<td><p>0.188</p></td>
+<td><p>0.186</p></td>
+<td><p>3.249</p></td>
+<td><p>2.700</p></td>
+<td><p>0.832</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-even"><td><p>180</p></td>
+<td><p>0.234</p></td>
+<td><p>0.199</p></td>
+<td><p>0.195</p></td>
+<td><p>3.238</p></td>
+<td><p>2.688</p></td>
+<td><p>0.847</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-odd"><td><p>190</p></td>
+<td><p>0.215</p></td>
+<td><p>0.172</p></td>
+<td><p>0.169</p></td>
+<td><p>3.258</p></td>
+<td><p>2.700</p></td>
+<td><p>0.853</p></td>
+<td><p>0.112</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.209</p></td>
+<td><p>0.196</p></td>
+<td><p>0.162</p></td>
+<td><p>3.216</p></td>
+<td><p>2.661</p></td>
+<td><p>0.912</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>210</p></td>
+<td><p>0.279</p></td>
+<td><p>0.225</p></td>
+<td><p>0.221</p></td>
+<td><p>3.225</p></td>
+<td><p>2.672</p></td>
+<td><p>0.967</p></td>
+<td><p>0.112</p></td>
+</tr>
+<tr class="row-even"><td><p>220</p></td>
+<td><p>0.304</p></td>
+<td><p>0.288</p></td>
+<td><p>0.307</p></td>
+<td><p>3.286</p></td>
+<td><p>2.777</p></td>
+<td><p>1.015</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-odd"><td><p>230</p></td>
+<td><p>0.425</p></td>
+<td><p>0.376</p></td>
+<td><p>0.292</p></td>
+<td><p>3.392</p></td>
+<td><p>2.874</p></td>
+<td><p>1.053</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-even"><td><p>240</p></td>
+<td><p>0.480</p></td>
+<td><p>0.417</p></td>
+<td><p>0.330</p></td>
+<td><p>3.487</p></td>
+<td><p>2.959</p></td>
+<td><p>1.081</p></td>
+<td><p>0.108</p></td>
+</tr>
+<tr class="row-odd"><td><p>250</p></td>
+<td><p>0.516</p></td>
+<td><p>0.483</p></td>
+<td><p>0.431</p></td>
+<td><p>3.567</p></td>
+<td><p>3.027</p></td>
+<td><p>1.101</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-even"><td><p>260</p></td>
+<td><p>0.986</p></td>
+<td><p>0.935</p></td>
+<td><p>0.851</p></td>
+<td><p>3.811</p></td>
+<td><p>3.267</p></td>
+<td><p>1.692</p></td>
+<td><p>0.107</p></td>
+</tr>
+<tr class="row-odd"><td><p>270</p></td>
+<td><p>2.242</p></td>
+<td><p>2.117</p></td>
+<td><p>2.108</p></td>
+<td><p>6.075</p></td>
+<td><p>5.455</p></td>
+<td><p>3.680</p></td>
+<td><p>0.112</p></td>
+</tr>
+<tr class="row-even"><td><p>275.3</p></td>
+<td><p>2.786</p></td>
+<td><p>2.692</p></td>
+<td><p>2.748</p></td>
+<td><p>6.754</p></td>
+<td><p>6.188</p></td>
+<td><p>4.751</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-odd"><td><p>280</p></td>
+<td><p>2.461</p></td>
+<td><p>2.400</p></td>
+<td><p>2.571</p></td>
+<td><p>6.090</p></td>
+<td><p>5.649</p></td>
+<td><p>4.437</p></td>
+<td><p>0.115</p></td>
+</tr>
+<tr class="row-even"><td><p>290</p></td>
+<td><p>1.212</p></td>
+<td><p>1.289</p></td>
+<td><p>1.551</p></td>
+<td><p>3.729</p></td>
+<td><p>3.182</p></td>
+<td><p>2.573</p></td>
+<td><p>0.121</p></td>
+</tr>
+<tr class="row-odd"><td><p>300</p></td>
+<td><p>0.718</p></td>
+<td><p>0.786</p></td>
+<td><p>1.237</p></td>
+<td><p>3.732</p></td>
+<td><p>3.277</p></td>
+<td><p>2.077</p></td>
+<td><p>0.132</p></td>
+</tr>
+<tr class="row-even"><td><p>310</p></td>
+<td><p>0.721</p></td>
+<td><p>0.629</p></td>
+<td><p>1.284</p></td>
+<td><p>3.723</p></td>
+<td><p>3.124</p></td>
+<td><p>1.930</p></td>
+<td><p>0.157</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>1.672</p></td>
+<td><p>0.947</p></td>
+<td><p>1.958</p></td>
+<td><p>4.127</p></td>
+<td><p>3.097</p></td>
+<td><p>2.813</p></td>
+<td><p>0.236</p></td>
+</tr>
+<tr class="row-even"><td><p>322.4</p></td>
+<td><p>1.869</p></td>
+<td><p>1.038</p></td>
+<td><p>1.977</p></td>
+<td><p>4.199</p></td>
+<td><p>3.089</p></td>
+<td><p>2.773</p></td>
+<td><p>0.238</p></td>
+</tr>
+<tr class="row-odd"><td><p>330</p></td>
+<td><p>1.621</p></td>
+<td><p>1.113</p></td>
+<td><p>1.270</p></td>
+<td><p>4.275</p></td>
+<td><p>3.287</p></td>
+<td><p>1.992</p></td>
+<td><p>0.185</p></td>
+</tr>
+<tr class="row-even"><td><p>340</p></td>
+<td><p>1.083</p></td>
+<td><p>0.827</p></td>
+<td><p>0.627</p></td>
+<td><p>3.632</p></td>
+<td><p>3.021</p></td>
+<td><p>0.984</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>350</p></td>
+<td><p>0.841</p></td>
+<td><p>0.711</p></td>
+<td><p>0.426</p></td>
+<td><p>3.676</p></td>
+<td><p>3.052</p></td>
+<td><p>1.106</p></td>
+<td><p>0.110</p></td>
+</tr>
+<tr class="row-even"><td><p>360</p></td>
+<td><p>0.718</p></td>
+<td><p>0.672</p></td>
+<td><p>0.351</p></td>
+<td><p>3.606</p></td>
+<td><p>3.014</p></td>
+<td><p>0.992</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>370</p></td>
+<td><p>0.702</p></td>
+<td><p>0.685</p></td>
+<td><p>0.332</p></td>
+<td><p>3.494</p></td>
+<td><p>2.894</p></td>
+<td><p>0.853</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-even"><td><p>380</p></td>
+<td><p>0.754</p></td>
+<td><p>0.677</p></td>
+<td><p>0.341</p></td>
+<td><p>3.714</p></td>
+<td><p>3.123</p></td>
+<td><p>1.049</p></td>
+<td><p>0.111</p></td>
+</tr>
+<tr class="row-odd"><td><p>390</p></td>
+<td><p>0.693</p></td>
+<td><p>0.655</p></td>
+<td><p>0.460</p></td>
+<td><p>3.609</p></td>
+<td><p>3.022</p></td>
+<td><p>0.993</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>0.759</p></td>
+<td><p>0.676</p></td>
+<td><p>0.447</p></td>
+<td><p>3.362</p></td>
+<td><p>2.786</p></td>
+<td><p>0.856</p></td>
+<td><p>0.109</p></td>
+</tr>
+<tr class="row-odd"><td><p>410</p></td>
+<td><p>0.708</p></td>
+<td><p>0.680</p></td>
+<td><p>0.460</p></td>
+<td><p>3.740</p></td>
+<td><p>3.125</p></td>
+<td><p>0.980</p></td>
+<td><p>0.116</p></td>
+</tr>
+<tr class="row-even"><td><p>420</p></td>
+<td><p>0.701</p></td>
+<td><p>0.661</p></td>
+<td><p>0.601</p></td>
+<td><p>3.812</p></td>
+<td><p>3.187</p></td>
+<td><p>1.020</p></td>
+<td><p>0.123</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="references">
+<h2>12 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Korea Institute of Civil Engineering and Building Technology (2012), Dynamic Safety Analysis of IPC Girder Railway Bridges, KICT 2012-013 (in Korean).</p></li>
+<li><p>Korea Rail Network Authority (2004), Railway Design Standard (Railway Bridges) (in Korean).</p></li>
+<li><p>Korea Rail Network Authority (2005), High-Speed Railway Design Standard (Roadbed) (in Korean).</p></li>
+<li><p>Korea Rail Network Authority (2007), Honam High-Speed Railway Design Guideline (in Korean).</p></li>
+<li><p>Korea Rail Network Authority (2011), Railway Design Standard (Roadbed) (in Korean).</p></li>
+<li><p>Korea Rail Network Authority (2002), Specification for Performance Tests of Rail Fastening Systems (in Korean).</p></li>
+<li><p>UIC (2009), UIC Code 776-2, Design Requirements for Rail-Bridges Based on Interaction Phenomena between Train, Track and Bridge, 2nd edition.</p></li>
+<li><p>CEN, EUROCODE 1 (ENV 1991-2 Part 2), Traffic Loads on Bridges.</p></li>
+<li><p>Yang, Y.B., Yau, J.D., Wu, Y.S. (2004), Vehicle-Bridge Interaction Dynamics with Application to High-Speed Railways, World Scientific.</p></li>
+<li><p>Seo, S.B. (2006), Track Engineering, revised edition, Eolgwaal (in Korean).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.4-RC-Beam-Yu-Group-1.html" class="btn btn-neutral float-left" title="C.4 Static Flexure Test of the Yu Group 1 RC Beam" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.6-Infinite-Reservoir-Dam.html" class="btn btn-neutral float-right" title="C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

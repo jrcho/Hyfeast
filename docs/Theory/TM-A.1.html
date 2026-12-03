@@ -1,0 +1,704 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-A.1 Appendix 1 점탄성 모델 Viscoelasticity Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-A.1.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-A.2 Geometry" href="TM-A.2.html" />
+    <link rel="prev" title="TM-31 수치 솔버" href="TM-31.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-A.1.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-A.1.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-A.1 Viscoelasticity</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mathematical-background">1.2 Mathematical Background</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">1.2.1 리올로지 모델</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">1.2.2 수치적분</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">1.3 다축 점탄성 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id8">1.3.1 변형률 분해와 응력 회복</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">1.3.2 일반 등방 다축 크리프</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10">1.3.3 압축 주응력 경로</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#kelvin-chain">1.3.4 Kelvin chain 근사와 내부변수</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ugeneric-longterm-concrete">1.3.5 UGeneric + LongTerm, Concrete와의 관계</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">1.3.6 적용 범위와 한계</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">1.4 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-A.1 Appendix 1 점탄성 모델 Viscoelasticity Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-a-1-appendix-1-viscoelasticity-model">
+<span id="tm-a1-appendix-1-viscoelasticity-model"></span><h1>TM-A.1 Appendix 1 점탄성 모델 Viscoelasticity Model<a class="headerlink" href="#tm-a-1-appendix-1-viscoelasticity-model" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-A.1 점탄성.docx | LastWriteTimeUtc: 2026-12-03T06:01:21.502708Z -->
+<section id="id1">
+<span id="11"></span><h2>1.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>콘크리트 재료은 소성, 점탄성을 모두 가지고 있는 복잡한 재료이며, 주로 철근콘크리트 구조물에서 사용된다. 여기에서는 적층 보요소의 재료모델로 사용될 수 있는 1축 콘크리트 재료 모델인 UConcrete에 대해 기술한다. UConcrete의 소성 거동은 소성손상모델(damage plasticity model)에 근거하고 있다. 다시 말하면 18장의 Concrete Damage Plasticity Material의 특화된 모델이다. 또한 UConcrete는 크리프 및 건조수축같은 시간종속적 효과를 고려할 수 있다.</p>
+</section>
+<section id="mathematical-background">
+<span id="12-mathematical-background"></span><h2>1.2 Mathematical Background<a class="headerlink" href="#mathematical-background" title="Link to this heading"></a></h2>
+<section id="id2">
+<span id="121"></span><h3>1.2.1 리올로지 모델<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>점탄성(viscoelastic) 또는 점소성(viscoplasticity) 재료 모델은 각각 탄성(elastictiy), 점성(viscosity), 소성(plasticity)를 대표하는 스프링, 댐퍼, 마찰요소로 표현하는 리올로지(rheology) 표기법이 사용된다. 각각은 다음의 성질을 가지고 있다.</p>
+<ul class="simple">
+<li><p>스프링: 주어진 하중에 즉시 반응하여 변형을 유발시킨다. 주어진 하중과 발생한 변형량은 서로 선형관계이다. ( <span class="math notranslate nohighlight">\(\sigma = E\varepsilon\)</span> )</p></li>
+<li><p>댐퍼: 하중이 주어질 경우 초기에는 유체처럼 거동하여 변형없이 하중을 전달하지만, 시간에 따라 변형이 발생한다(즉, 변형의 시간변화율에 비례). (<span class="math notranslate nohighlight">\(\sigma(t) = \eta\overset{˙}{\varepsilon}(t)\)</span>)</p></li>
+<li><p>마찰요소: 주어진 하중이 어떤 한도 이상일때만 변형을 유발한다.</p></li>
+</ul>
+<p>다음은 점탄성재료를 설명할 때 등장하는 Kelvin-Voigt, Maxwell 재료에 대한 수치해를 정리한 것이다.</p>
+<section id="kelvin-maxwell">
+<span id="1-kelvin-maxwell"></span><h4>(1) Kelvin 모델과 Maxwell 모델<a class="headerlink" href="#kelvin-maxwell" title="Link to this heading"></a></h4>
+<p>Kelvin-Voigt 재료(또는 Kelvin 모델)는 지속응력하에서 발생하는 영구변형인 크리프변형을 모사할 수 있는 리올로지 표현이다. 이 모델은 <strong class="tm-ref">Figure A.1.1</strong>과 같이 스프링과 댐퍼가 병렬로 연결되는 모델을 의미한다. Kelvin 모델의 미분방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = E\varepsilon(t) + \eta\dot{\varepsilon}(t)\ \ \ \ or\ \ \ \ \varepsilon(t) + \lambda\dot{\varepsilon}(t) = \frac{1}{E}\sigma(t)
+
+\]</div><span class="equation-number">(1.1)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\lambda = \eta/E\)</span>는 지연시간(retardation time)이다. 만약 <span class="math notranslate nohighlight">\(t = 0\)</span>에서 <span class="math notranslate nohighlight">\(\sigma_{0}\)</span>이 가력되고 유지된다면(<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>) 풀어야할 미분방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon(t) + \lambda\dot{\varepsilon}(t) = \frac{1}{E}\sigma_{0}&#92;)</span> with <span class="math notranslate nohighlight">&#92;(\varepsilon(t = 0) = 0&#92;)</span></td>
+<td class="equation-number">(1.2)</td>
+</tr>
+</table>
+</div><p>Remark를 이용해 풀면 주어진 일정 응력에 대해 변형률은 다음과 같다.</p>
+<p><img alt="" src="media/TM-A.1/image001.png" /></p>
+<p class="caption-below"><strong>Figure A.1.1</strong> Creep deformation behavior of a Kelvin–Voigt material under constant stress</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \frac{\sigma_{0}}{E}(1 - e^{- t/\lambda}) = \varepsilon_{\infty}(1 - e^{- t/\lambda})
+
+\]</div><span class="equation-number">(1.3)</span></div>
+<p>그림에서 알 수 있듯이 지속응력하에서 Kelvin 모델은 하중 가력 초기에 유체처럼 변형없이 하중을 전달하고, 시간에 따라 지수함수형태의 변형이 유발되어 최종적으로 스프링만 있는 모델에서의 변형률에 도달함을 알 수 있다. Kelvin 모델은 지속응력하에서 추가적으로 발생하는 크리프 변형을 표현할 수 있다. Kelvin 모델에서 변형이 일정하게 유지되는 경우 <span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0}\)</span>에는 <span class="math notranslate nohighlight">\(\overset{˙}{\varepsilon}(t) = 0\)</span>이므로 응력 역시 상수(<span class="math notranslate nohighlight">\(\sigma(t) = E\varepsilon_{0}\)</span>)이다. 따라서 점탄성의 다른 부류인 응력이완(relaxation)을 표현하기에서는 이 모델이 적합하지 않다.</p>
+<p>Remark.</p>
+<div class="theory-table"><table>
+<tr>
+<td>1. <span class="math notranslate nohighlight">&#92;(y(t) + a\overset{˙}{y}(t) = b&#92;)</span> with <span class="math notranslate nohighlight">&#92;(y(t = 0) = y_{0}&#92;)</span>의 해는 다음과 같다.<br><span class="math notranslate nohighlight">&#92;(y(t) = y_{0}e^{- t/a} + b(1 - e^{- t/a})&#92;)</span></td>
+</tr>
+</table>
+</div><p>Maxwell 모델은 <strong class="tm-ref">Figure A.1.2</strong>처럼 스프링과 댐퍼가 직렬로 연결되는 모델을 의미한다. 지배방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\varepsilon}(t) = \frac{\sigma(t)}{\eta} + \frac{\dot{\sigma}(t)}{E}\ \ \ \ or\ \ \ \ \frac{\sigma(t)}{\widehat{\lambda}} + \dot{\sigma}(t) = E\dot{\varepsilon}(t)
+
+\]</div><span class="equation-number">(1.4)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\widehat{\lambda} = \eta/E\)</span>는 이완시간(relaxation time)이다. 만약 <span class="math notranslate nohighlight">\(t = 0\)</span>에서 <span class="math notranslate nohighlight">\(\sigma_{0}\)</span>이 가력되면 이때 초기변형 <span class="math notranslate nohighlight">\(\varepsilon_{0} = \sigma_{0}/E\)</span>가 발생된다. 이 초기변경을 일정하게 유지할 경우 (<span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0} = \sigma_{0}/E\)</span>) 풀어야할 미분방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\sigma(t)}{\widehat{\lambda}} + \dot{\sigma}(t) = 0\ \ with\ \sigma(t = 0) = \sigma_{0}
+
+\]</div><span class="equation-number">(1.5)</span></div>
+<p>Remark을 이용해 풀면 일정 변형률에 대한 응력은 다음과 같다.</p>
+<p><img alt="" src="media/TM-A.1/image002.png" /></p>
+<p class="caption-below"><strong>Figure A.1.2</strong> Stress relaxation behavior of a Maxwell material under constant strain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma_{0}e^{- t/\widehat{\lambda}}
+
+\]</div><span class="equation-number">(1.6)</span></div>
+<p>Maxwell 모델은 하중 가력 초기에는 스프링만이 변형을 유발하며, 초기변형이 유지되면 응력이 소산되어 결국 응력은 0으로 접근하게 된다. Maxwell 모델은 직렬연결이므로 각각의 변형률에 대한 해는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{E}(t) = \sigma(t)/E = (\sigma_{0}/E)e^{- t/\widehat{\lambda}} = \varepsilon_{0}e^{- t/\widehat{\lambda}}&#92;)</span></td>
+<td class="equation-number">(1.7)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{D}(t) = \varepsilon(t) - \varepsilon_{E}(t) = \varepsilon_{0}(1 - e^{- t/\widehat{\lambda}})&#92;)</span></td>
+<td class="equation-number">(1.8)</td>
+</tr>
+</table>
+</div><p>물리적으로 Maxwell 모델은 응력이완을 표현할 수 있는 모델이다.</p>
+<p>만약 초기응력이 <span class="math notranslate nohighlight">\(\sigma_{0}\)</span>이 가력되고 계속 유지되는 경우에는(<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon(t = 0) = \varepsilon_{0}\)</span>) 다음과 같이 점성으로 인한 변형이 선형적으로 증가하는 형태가 된다. Maxwell 모델은 지속하중하에서 선형증가하는 크리프를 다룰 수 있음을 알 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon_{E}(t) + \varepsilon_{D}(t) = \frac{\sigma_{0}}{E} + \frac{\sigma_{0}}{\eta}t
+
+\]</div><span class="equation-number">(1.9)</span></div>
+<p><img alt="" src="media/TM-A.1/image003.png" /></p>
+<p class="caption-below"><strong>Figure A.1.3</strong> Creep deformation behavior of a Maxwell material under constant stress</p>
+</section>
+<section id="id3">
+<span id="2-kelvin-maxwell"></span><h4>(2) 일반화된 Kelvin 모델과 Maxwell 모델<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>크리프나 응력이완 등을 다루는 점탄성 모델에서는 즉시탄성변형(instantaneous elastic strain)과 크리프변형을 분해하여 전체 변형률을 표현하며 임의 곡선 형태의 크리프 실험 결과를 반영하기 위해 <strong class="tm-ref">Figure A.1.4</strong>과 같이 보다 일반화된 스프링-댐퍼 모델을 채용하게 된다. 이 두 모델은 크리프나 응력이완 등의 점탄성거동을 표현할 수 있으며, 서로 변환이 가능하다. 일반화된 Kelvin 모델은 지속응력하에서 발생하는 변형률에 대한 해석해를 구할 수 있는 반면, 일반화된 Maxwell 모델은 지속변형률하에서 발생하는 응력에 대한 해석해를 구할 수 있다.</p>
+<p><img alt="" src="media/TM-A.1/image004.png" /></p>
+<p class="caption-below"><strong>Figure A.1.4</strong> Generalized viscoelasticity model</p>
+</section>
+<section id="kelvin">
+<span id="3-kelvin"></span><h4>(3) 일반화된 Kelvin 모델의 해석해<a class="headerlink" href="#kelvin" title="Link to this heading"></a></h4>
+<p><strong class="tm-ref">Figure A.1.5</strong>와 같이 <span class="math notranslate nohighlight">\(E_{0}\)</span>, <span class="math notranslate nohighlight">\(E_{1}\)</span>, <span class="math notranslate nohighlight">\(\eta_{1}\)</span>만 존재하는 간단한 Kelvin chain의 경우 다음과 같은 식을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = E_{0}\varepsilon^{e}(t) = E_{1}\varepsilon^{c} + \eta{\dot{\varepsilon}}^{c}\ and\ \ \varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t)
+
+\]</div><span class="equation-number">(1.10)</span></div>
+<p>위에서 두 번째 식은 전체 변형률이 즉시탄성변형률과 크리프변형률로 분해됨을 의미한다. 두식을 조합하면 다음과 같은 미분방정식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lbrack\frac{1}{E_{0}} + \frac{1}{E_{1}}\rbrack\sigma(t) + \frac{\lambda_{1}}{E_{0}}\dot{\sigma}(t) = \varepsilon(t) + \lambda_{1}\dot{\varepsilon}(t)
+
+\]</div><span class="equation-number">(1.11)</span></div>
+<p>에서 <span class="math notranslate nohighlight">\(\lambda_{1} = \eta_{1}/E_{1}\)</span>이다. <span class="math notranslate nohighlight">\(t = 0\)</span>에 <span class="math notranslate nohighlight">\(\sigma_{0}\)</span>을 가력한 후 계속 유지한다고 가정하면(<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>, constant stress condition) 해는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t) = \frac{\sigma_{0}}{E_{0}} + \frac{\sigma_{0}}{E_{1}}\lbrack 1 - e^{- t/\lambda_{1}}\rbrack
+
+\]</div><span class="equation-number">(1.12)</span></div>
+<p>반대로 초기변형률 <span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0}\)</span>을 일정하게 유지한다고 가정하면 해는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma_{\infty} - (\sigma_{\infty} - \sigma_{0})e^{- t/\lambda^{*}}
+
+\]</div><span class="equation-number">(1.13)</span></div>
+<p>여기에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{0} = E_{0}\varepsilon_{0}&#92;)</span> ,</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{\infty} = \frac{E_{0}E_{1}}{E_{0} + E_{1}}\varepsilon_{0}&#92;)</span> ,</td>
+<td><span class="math notranslate nohighlight">&#92;(\lambda^{*} = \frac{\eta_{1}}{E_{0} + E_{1}}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(1.14)</td>
+</tr>
+</table>
+</div><p>위 식에서 <span class="math notranslate nohighlight">\(\sigma_{\infty}\)</span>는 댐퍼의 거동을 무시할 때(즉, 직렬 스프링)의 응력이다. 이상에서 Kelvin chain으로 크리프 및 응력이완현상을 모두 표현할 수 있다.</p>
+<p><img alt="" src="media/TM-A.1/image005.png" /></p>
+<p class="caption-below"><strong>Figure A.1.5</strong> Behavior of a simple Kelvin chain under constant stress and strain</p>
+<p><strong class="tm-ref">Figure A.1.4</strong>에서 주어진 일반화된 Kelvin 모델은 지속응력하에서 발생하는 변형률에 대한 해석해를 다음과 같이 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t) = \frac{\sigma_{0}}{E_{0}} + \sum_{\alpha = 1}^{n}{\frac{\sigma_{0}}{E_{\alpha}}\lbrack 1 - e^{- t/\lambda_{\alpha}}\rbrack}
+
+\]</div><span class="equation-number">(1.15)</span></div>
+<p>일정변형률하의 해는 식 (11)는 해석적으로 계산이 불가능하다. 하지만 초기응력은 <span class="math notranslate nohighlight">\(\sigma_{0} = E_{0}\varepsilon_{0}\)</span>이고 최종응력 <span class="math notranslate nohighlight">\(\sigma_{\infty}\)</span>는 댐퍼를 무시한 스프링의 직렬연결에 대한 해이며, 응력의 변화는 연결하는 곡선이 된다.</p>
+</section>
+<section id="maxwell">
+<span id="4-maxwell"></span><h4>(4) 일반화된 Maxwell 모델의 해석해<a class="headerlink" href="#maxwell" title="Link to this heading"></a></h4>
+<p><strong class="tm-ref">Figure A.1.6</strong>과 같이 <span class="math notranslate nohighlight">\(E_{\infty}\)</span>, <span class="math notranslate nohighlight">\(E_{1}\)</span>, <span class="math notranslate nohighlight">\(\eta_{1}\)</span>만 존재하는 간단한 Maxwell chain의 경우 다음과 같은 식을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\varepsilon}(t) = \frac{{\dot{\sigma}}^{\infty}(t)}{E_{\infty}} = \frac{{\dot{\sigma}}^{r}(t)}{E_{1}} + \frac{\sigma^{r}(t)}{\eta_{1}}\ and\ \ \sigma(t) = \sigma^{\infty}(t) + \sigma^{r}(t)
+
+\]</div><span class="equation-number">(1.16)</span></div>
+<p>일정변형률 조건(<span class="math notranslate nohighlight">\(\varepsilon(t) = \varepsilon_{0}\)</span>)에서 다음의 해를 갖는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma^{\infty}(t) + \sigma^{r}(t) = E_{\infty}\varepsilon_{0} + E_{1}\varepsilon_{0}e^{- t/{\widehat{\lambda}}_{1}}
+
+\]</div><span class="equation-number">(1.17)</span></div>
+<p>일정응력 조건(<span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0}\)</span>)에서는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon_{\infty} + (\varepsilon_{0} - \varepsilon_{\infty})e^{- t/{\widehat{\lambda}}^{*}}
+
+\]</div><span class="equation-number">(1.18)</span></div>
+<p>여기에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{0} = \frac{\sigma_{0}}{E_{\infty} + E_{1}},&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{\infty} = \frac{\sigma_{0}}{E_{\infty}},&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\lambda}}^{*} = \frac{E_{\infty} + E_{1}}{E_{\infty}E_{1}}\eta_{1}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(1.19)</td>
+</tr>
+</table>
+</div><p>이상에서 Maxwell chain으로 크리프 및 응력이완현상을 모두 표현할 수 있다.</p>
+<p><img alt="" src="media/TM-A.1/image006.png" /></p>
+<p class="caption-below"><strong>Figure A.1.6</strong> Behavior of a simple Maxwell chain under constant stress and strain</p>
+<p><strong class="tm-ref">Figure A.1.4</strong>의 일반화된 Maxwell 모델은 일정변형률 조건에서의 해석해는 다음과 같이 유도할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \sigma^{\infty}(t) + \sigma^{r}(t) = E_{\infty}\varepsilon_{0} + \varepsilon_{0}\sum_{\alpha = 1}^{n}{E_{\alpha}e^{- t/{\widehat{\lambda}}_{\alpha}}}
+
+\]</div><span class="equation-number">(1.20)</span></div>
+<p>일정응력하의 해는 해석적으로 계산이 불가능하다. 하지만 초기변형률은 병렬스프링의 해에서 계산되며, 최종변형률 <span class="math notranslate nohighlight">\(\varepsilon_{\infty} = \sigma_{0}/E_{\infty}\)</span>이다.</p>
+</section>
+<section id="creep-function-relaxation-function">
+<span id="5-creep-function-relaxation-function"></span><h4>(5) 크리프함수(creep function)와 이완함수(relaxation function)<a class="headerlink" href="#creep-function-relaxation-function" title="Link to this heading"></a></h4>
+<p>점탄성 거동은 크리프함수나 이완함수를 통해 표현하게 된다. 만약 시각 <span class="math notranslate nohighlight">\(\tau\)</span>에서 <span class="math notranslate nohighlight">\(\Delta\sigma\)</span> 만큼 응력이 작용한다면 이 응력 증가분이 만든 시간 t에서의 변형률 변화율은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon(t) = J(t,\tau)\Delta\sigma
+
+\]</div><span class="equation-number">(1.21)</span></div>
+<p><span class="math notranslate nohighlight">\(J(t,\tau)\)</span>는 “시각 <span class="math notranslate nohighlight">\(\tau\)</span>에 작용한 단위 응력이 시각 t에 만드는 변형률”로 정의되는 되는 크리프 함수이다. 응력이 여러 시간에 걸쳐 작용한다면 전체별</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = J\left( t,\tau_{1} \right)\Delta\sigma_{1} + J\left( t,\tau_{2} \right)\Delta\sigma_{2} + \ldots + J\left( t,\tau_{n} \right)\Delta\sigma_{n} = \sum_{i = 1}^{n}{J\left( t,\tau_{i} \right)\Delta\sigma_{i}}
+
+\]</div><span class="equation-number">(1.22)</span></div>
+<p>연속 재하를 고려하면 다음과 같이 적분식 형태로 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \int_{0}^{t}{J(t,\tau)d\sigma(\tau)}
+
+\]</div><span class="equation-number">(1.23)</span></div>
+<p>비슷하게 이완현상은 “시각 <span class="math notranslate nohighlight">\(\tau\)</span>에 작용한 단위 변형률이 시각 t에 만드는 응력”으로 정의하는 “이완함수 <span class="math notranslate nohighlight">\(E(t,\tau)\)</span>를 도입하게 된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = \int_{0}^{t}{E(t,\tau)d\varepsilon(\tau)}
+
+\]</div><span class="equation-number">(1.24)</span></div>
+<p>크리프함수는 일정응력조건에서 변형률을 측정하는 크리프실험에서 구할 수 있으며, 이완함수는 일정변형률하의 응력을 측정하는 이완실험에서 구할 수 있다.</p>
+<p>식 (1.23)과 (1.24)으로부터 적분식을 계산하기 위해서는 응력 또는 변형률에 대한 전체 이력을 알고 있어야 한다(이러한 이유로 점탄성 재료를 material behavior with memory라고 함). 예를 들어 <span class="math notranslate nohighlight">\(t_{1},\ t_{2},\ldots,t_{n}\)</span>에 가력한 경우 <span class="math notranslate nohighlight">\(t_{n}\)</span>에서의 크리프변형률은 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon(t_{n}) = \sum_{i = 1}^{n}{J\left( t_{n},t_{i} \right)\Delta\sigma_{i}}\)</span></p>
+<p>다음 시각 <span class="math notranslate nohighlight">\(t_{n + 1}\)</span>에서는</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon\left( t_{n + 1} \right) = \sum_{i = 1}^{n}{J\left( t_{n + 1},t_{i} \right)\Delta\sigma_{i}} + J\left( t_{n + 1},t_{n + 1} \right)\Delta\sigma_{n + 1}\)</span></p>
+<p>이므로, 두식의 차이를 이용해 표시하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon\left( t_{n + 1} \right) = \varepsilon\left( t_{n} \right) + \sum_{i = 1}^{n}{\left\lbrack J\left( t_{n + 1},t_{i} \right) - J\left( t_{n},t_{i} \right) \right\rbrack\Delta\sigma_{i}} + J\left( t_{n + 1},t_{n + 1} \right)\Delta\sigma_{n + 1}
+
+\]</div><span class="equation-number">(1.25)</span></div>
+<p>위 식 우변의 중앙의 항을 살펴보면 <span class="math notranslate nohighlight">\(\varepsilon\left( t_{n + 1} \right)\)</span> 을 구하기 위해 이전응답 <span class="math notranslate nohighlight">\(\varepsilon\left( t_{n} \right)\)</span>과 그 이후의 응답에 미치는 영향이외에도 과거의 모든 응력 이력 <span class="math notranslate nohighlight">\(\Delta\sigma_{i}\)</span>을 알고 있어야 함을 알수 있다. 컴퓨터를 이용한 수치적분에서는 특별한 급수형태를 가정하여 응력이나 변형률에 대한 전체 이력을 저장하지 않는데 이때 도입되는 급수형태가 일반화된 Kelvin 모델이나 일반화된 Maxwell 모델의 해석해들이다. 예를 들어 크리프함수를 Dirichlet 급수(또는 Prony 급수)로 가정하는 것은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J(t,\tau) = \frac{1}{E_{0}(\tau)} + \sum_{\alpha = 1}^{n}{\frac{1}{E_{\alpha}(\tau)}\lbrack 1 - e^{- (t - \tau)/\lambda_{\alpha}}\rbrack}
+
+\]</div><span class="equation-number">(1.26)</span></div>
+<p>이 식은 일반화된 Kelvin 모델의 일정하중조건에서의 해석해에서 유도된 것이다. 다시말하면 크리프함수를 Dirichlet 급수로 표현하는 것은 물리적으로 Kelvin 모델을 도입한 것과 같다. 식에서 <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>와 같이 하중재하시 재령 <span class="math notranslate nohighlight">\(\tau\)</span>의 함수로 표현한 것은 재령효과(aging effect)를 고려하기 위한 것이다. <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(n\)</span> 등은 크리프 실험 결과로부터 결정되는(fitting) 재료상수이다. 이완함수의 경우에는 Maxwell 모델의 일정변형률조건에서의 해석해를 도입하여 다음과 같이 표현한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E(t,\tau) = E_{0}(\tau) + \sum_{\alpha = 1}^{n}{E_{\alpha}(\tau)e^{- (t - \tau)/{\widehat{\lambda}}_{\alpha}}}
+
+\]</div><span class="equation-number">(1.27)</span></div>
+<p>Maxwell 모델을 도입할 경우에서도 <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\lambda}}_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(n\)</span>은 이완실험 결과로부터 결정되는 재료상수이다.</p>
+</section>
+</section>
+<section id="id4">
+<span id="122"></span><h3>1.2.2 수치적분<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="id5">
+<span id="1"></span><h4>(1) 크리프 함수의 수치적분<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>크리프 함수로 점탄성재료의 구성방정식을 표현할 경우 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon(t) = \int_{0}^{t}{J(t,\tau)d\sigma(\tau)} = \int_{0}^{t}{J(t,\tau)\frac{d\sigma}{d\tau}d\tau}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \ \ \ \ \ \ \ \  = \int_{0}^{t}{(\frac{1}{E_{0}(\tau)} + C(t,\tau))\frac{d\sigma}{d\tau}d\tau} = \varepsilon^{e}(t) + \varepsilon^{c}(t)&#92;)</span></td>
+<td class="equation-number">(1.28)</td>
+</tr>
+</table>
+</div><p>위에서 변형률 <span class="math notranslate nohighlight">\(\varepsilon\)</span>는 탄성변형률 <span class="math notranslate nohighlight">\(\varepsilon^{e}(t)\)</span>와 크리프변형률 <span class="math notranslate nohighlight">\(\varepsilon^{c}(t)\)</span>의 합인 전체 변형률이다. <span class="math notranslate nohighlight">\(J(t,\tau)\)</span>는 크리프함수(creep function), <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>는 비크리프함수(specific creep function)이다.</p>
+<p>시간영역에서 대해 이산화를 수행할 경우 <span class="math notranslate nohighlight">\(t = t_{n}\)</span>과 <span class="math notranslate nohighlight">\(t = t_{n + 1}\)</span>에서의 점탄성변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n} = \int_{0}^{t_{n}}{J\left( t_{n},\tau \right)\dot{\sigma}d\tau},\ \ \varepsilon_{n + 1} = \int_{0}^{t_{n + 1}}{J(t_{n + 1},\tau)\dot{\sigma}d\tau}
+
+\]</div><span class="equation-number">(1.29)</span></div>
+<p>따라서 <span class="math notranslate nohighlight">\(t_{n + 1}\)</span>의 변형률을 다음과 같이 표시할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n + 1} = \varepsilon_{n} + \int_{0}^{t_{n}}{\left\lbrack J(t_{n + 1},\tau) - J(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau} + \int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},\tau)\dot{\sigma}d\tau}
+
+\]</div><span class="equation-number">(1.30)</span></div>
+<p>일반화된 중간점 법칙(generalized mid-point rule)을 도입하면( <span class="math notranslate nohighlight">\(t_{n + \theta} = (1 - \theta)t_{n} + \theta\, t_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\theta \in \lbrack 0,1\rbrack\)</span>), 식 (1.30)의 마지막항은 다음과 같이 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},\tau)\dot{\sigma}d\tau} = \frac{\sigma_{n + 1} - \sigma_{n}}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},t_{n + \theta})d\tau} \equiv \frac{\sigma_{n + 1} - \sigma_{n}}{{\widetilde{E}}_{n + \theta}}
+
+\]</div><span class="equation-number">(1.31)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\Delta t = t_{n + 1} - t_{n}\)</span>이다. 따라서 식 (1.30)은 다음과 같이 이산화된 점탄성 재료의 구성방정식으로 정리할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n + 1} = \varepsilon_{n} + {\widetilde{\varepsilon}}_{n + 1}^{c} + \frac{\sigma_{n + 1} - \sigma_{n}}{{\widetilde{E}}_{n + \theta}}
+
+\]</div><span class="equation-number">(1.32)</span></div>
+<p>여기에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{1}{{\widetilde{E}}_{n + \theta}} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J\left( t_{n + 1},\tau \right)d\tau}&#92;)</span></td>
+<td class="equation-number">(1.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{c} = \int_{0}^{t_{n}}{\left\lbrack J(t_{n + 1},\tau) - J(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau}&#92;)</span></td>
+<td class="equation-number">(1.34)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\({\widetilde{E}}_{n + \theta}\)</span>는 유효탄성계수(effective elastic modulus)이고 <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c}\)</span>는 유효증분크리프변형률(effective incremental creep strain)이다.</p>
+<p>Kelvin chain을 도입하여 크리프 함수 <span class="math notranslate nohighlight">\(J(t,\tau)\)</span>를 표현하는 경우 유효탄성계수(effective elastic modulus)는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{{\widetilde{E}}_{n + \theta}} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J(t_{n + 1},\tau)d\tau} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{\sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- (t_{n + 1} - \tau)/\lambda_{\alpha}} \right\rbrack}d\tau}
+
+\]</div><span class="equation-number">(1.35)</span></div>
+<p>위식에서 <span class="math notranslate nohighlight">\(\lambda_{0} = 0\)</span>이다. 식 (1.35)의 적분은 모든 항에 대한 일반화된 중간점 적분을 수행하는 방법 또는 <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>에 대해서는 <span class="math notranslate nohighlight">\(E_{\alpha}(t_{n + \theta})\)</span>를 적용하고 나머지 항을 해석적으로 적분을 수행하는 방법으로 적용할 수 있다.</p>
+<p>for full generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{{\widetilde{E}}_{n + \theta}} = \sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(t_{n + \theta})}\left\lbrack 1 - e^{- (t_{n + 1} - t_{n + \theta})/\lambda_{\alpha}} \right\rbrack}
+
+\]</div><span class="equation-number">(1.36)</span></div>
+<p>for partial generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{{\widetilde{E}}_{n + \theta}} = \sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(t_{n + \theta})}\left\lbrack 1 - \frac{\lambda_{\alpha}}{\Delta t}(1 - e^{- \Delta t/\lambda_{\alpha}}) \right\rbrack}
+
+\]</div><span class="equation-number">(1.37)</span></div>
+<p>Kelvin chain을 도입할 경우 유효크리프변형률 <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c}\)</span>는 다음과 같이 계산할 수 있다.</p>
+<p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c} = \int_{0}^{t_{n}}{\left\lbrack J(t_{n + 1},\tau) - J(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau} = \int_{0}^{t_{n}}{\sum_{\alpha = 0}^{n}{\frac{1}{E_{\alpha}(\tau)}(1 - e^{- \Delta t/\lambda_{\alpha}})e^{- (t_{n} - \tau)/\lambda_{\alpha}}}\dot{\sigma}d\tau}\)</span></p>
+<p>따라서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{c} = \sum_{\alpha = 0}^{n}{(1 - e^{- \Delta t/\lambda_{\alpha}})}{\widetilde{\varepsilon}}_{n + 1}^{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(where,\ \ \ {\widetilde{\varepsilon}}_{n + 1}^{\alpha} = \int_{0}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- (t_{n} - \tau)/\lambda_{\alpha}}\dot{\sigma}d\tau}&#92;)</span></td>
+<td class="equation-number">(1.38)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha}\)</span> (<span class="math notranslate nohighlight">\(\alpha = 1,...,m\)</span>) 는 다음과 같이 점화식 형태로 구할 수 있다.</p>
+<p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha} = \int_{0}^{t_{n - 1}}{\frac{1}{E_{\alpha}(\tau)}e^{- (t_{n} - \tau)/\lambda_{\alpha}}\dot{\sigma}d\tau} + \int_{t_{n - 1}}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- (t_{n} - \tau)/\lambda_{\alpha}}\dot{\sigma}d\tau}\)</span></p>
+<p>따라서 점화식은 적분방법에 따라 다음과 같다.</p>
+<p>for full generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon}}_{n + 1}^{\alpha} = e^{- \Delta t/\lambda_{\alpha}}{\widetilde{\varepsilon}}_{n}^{\alpha} + \frac{\Delta\sigma}{E_{\alpha}(t_{n - 1 + \theta})}e^{- (t_{n} - t_{n - 1 + \theta})/\lambda_{\alpha}}
+
+\]</div><span class="equation-number">(1.39)</span></div>
+<p>for partial generalized mid-point rule</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon}}_{n + 1}^{\alpha} = e^{- \Delta t/\lambda_{\alpha}}{\widetilde{\varepsilon}}_{n}^{\alpha} + \frac{\lambda_{\alpha}\Delta\sigma}{E_{\alpha}(t_{n - 1 + \theta})\Delta t}(1 - e^{- \Delta t/\lambda_{\alpha}})
+
+\]</div><span class="equation-number">(1.40)</span></div>
+<p>위 식을 적용할 때 주의할 점은 <span class="math notranslate nohighlight">\(t_{n + 1}\)</span> 단계에 대한 <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha}\)</span>는 계산함에 있어 이전 단계 <span class="math notranslate nohighlight">\(t_{n}\)</span>에 대한 식을 적용해야 한다는 점이다(<span class="math notranslate nohighlight">\(\Delta t = t_{n} - t_{n - 1}\)</span>, <span class="math notranslate nohighlight">\(\Delta\sigma = \sigma_{n} - \sigma_{n - 1}\)</span>). <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{\alpha}\)</span> (<span class="math notranslate nohighlight">\(\alpha = 1,...,n\)</span>) 는 재료 모델을 구성하는 상태변수이며 초기에는 0이다(<span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{1}^{\alpha} = 0\)</span>).</p>
+</section>
+<section id="id6">
+<span id="2"></span><h4>(2) 역학적 재료모델과의 연계<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>이전 절의 논의는 generalized mid-point rule을 적분법으로 도입한 것이다. 이 방법을 사용할 경우 크리프변형률과 탄성변형률이 분리되지 않는다. 다시 말하면 <span class="math notranslate nohighlight">\(t_{n + 1}\)</span> 단계의 크리프변형률 <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{c}\)</span>을 계산하기 위해서는 계산해야 할 대상인 <span class="math notranslate nohighlight">\(\sigma_{n + 1}\)</span>값을 알고 있어야 한다. 이 방법은 탄성재료에 적용하는 것은 쉽게 적용가능하지만 비탄성재료로 확장하기 쉽지 않다. 만약 Backward Euler method를 적용하면 이러한 문제점을 쉽게 해결할 수 있으며 기존의 비탄성재료의 알고리즘을 활용할 수 있다.</p>
+<p>수치적분법으로 <span class="math notranslate nohighlight">\(\theta = 1\)</span>인 Backward Euler method를 적용한다면 식 (1.33) 및 (1.34)에서 정의된 유효탄성계수 <span class="math notranslate nohighlight">\({\widetilde{E}}_{n + \theta}\)</span>와 유효증분크리프변형률 <span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c}\)</span>은 <span class="math notranslate nohighlight">\(n + 1\)</span> 단계의 탄성계수 <span class="math notranslate nohighlight">\(E_{0}(t_{n + 1})\)</span>과 증분크리프변형률 <span class="math notranslate nohighlight">\(\Delta\varepsilon_{n + 1}^{c} = \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c}\)</span>이 된다. 유도과정은 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\frac{1}{{\widetilde{E}}_{n + \theta}} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{J\left( t_{n + 1},\tau \right)d\tau} = \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{\frac{1}{E_{0}(\tau)}d\tau} + \frac{1}{\Delta t}\int_{t_{n}}^{t_{n + 1}}{C\left( t_{n + 1},\tau \right)d\tau} \approx \frac{1}{E_{0}(t_{n + 1})}\)</span></p>
+<p><span class="math notranslate nohighlight">\({\widetilde{\varepsilon}}_{n + 1}^{c} = \int_{0}^{t_{n}}{\left\lbrack J\left( t_{n + 1},\tau \right) - J\left( t_{n},\tau \right) \right\rbrack\dot{\sigma}d\tau} = \int_{0}^{t_{n}}{\left\lbrack C\left( t_{n + 1},\tau \right) - C\left( t_{n},\tau \right) \right\rbrack\dot{\sigma}d\tau} = \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c} - \int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)\dot{\sigma}d\tau} \approx \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c}\)</span></p>
+<p>위의 유도과정 중 마지막 식에서 Backward Euler가 적용되었고 <span class="math notranslate nohighlight">\(C(t_{n + 1},t_{n + 1}) = 0\)</span> 관계가 사용되었다. 따라서 식 (1.32)는 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{n + 1} = \varepsilon_{n} + \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c} + \frac{\sigma_{n + 1} - \sigma_{n}}{E_{0}(t_{n + 1})}\)</span></p>
+<p>따라서 다음과 같이 다시 쓸 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{n + 1} = \sigma_{n} + E_{0}\left( t_{n + 1} \right)\left( \varepsilon_{n + 1} - \varepsilon_{n} - \Delta\varepsilon_{n + 1}^{c} \right)
+
+\]</div><span class="equation-number">(1.41)</span></div>
+<p>여기에서 증분크리프 변형률에서 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon_{n + 1}^{c} = \varepsilon_{n + 1}^{c} - \varepsilon_{n}^{c} = \int_{0}^{t_{n}}{\left\lbrack C(t_{n + 1},\tau) - C(t_{n},\tau) \right\rbrack\dot{\sigma}d\tau}
+
+\]</div><span class="equation-number">(1.42)</span></div>
+<p>식 (1.41)는 일반적인 탄성재료의 수식인 <span class="math notranslate nohighlight">\(\sigma_{n + 1} = E_{0}\varepsilon_{n + 1}\)</span>과 다른 데 그 이유는 재령효과(aging effect)로 인해 탄성계수가 변화되기 때문이다. <strong class="tm-ref">Figure A.1.7</strong>은 응력에 변화에 따라 식 (1.41)를 나타낸 것이다.</p>
+<p><img alt="" src="media/TM-A.1/image007.png" /></p>
+<p class="caption-below"><strong>Figure A.1.7</strong> Aging effect of elastic materials</p>
+<p>식 (1.41)에서 정의되는 탄성변형률은 <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span>는 재령변화에 따라 발생하는 모든 탄성변형률의 합(accumulated elastic strain)이다. 만약 현재의 응력상태를 기준으로 하는 탄성변형률(<span class="math notranslate nohighlight">\(\sigma = E\varepsilon^{e}\)</span> 형태의 식을 만족하는 탄성변형률)을 도입할 경우 식 (1.41)는 다음과 같이 표현가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = E_{0}(t_{n + 1})\varepsilon_{n + 1}^{me}&#92;)</span></td>
+<td class="equation-number">(1.43)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{me} = \varepsilon_{n + 1}^{e} - \varepsilon_{n + 1}^{a} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{a}&#92;)</span></td>
+<td class="equation-number">(1.44)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{e} - \frac{\sigma_{n}}{E_{0}(t_{n + 1})} = \varepsilon_{n}^{a} + \frac{\sigma_{n}}{E_{0}(t_{n})} - \frac{\sigma_{n}}{E_{0}(t_{n + 1})}&#92;)</span></td>
+<td class="equation-number">(1.45)</td>
+</tr>
+</table>
+</div><p>위에서 역학적 탄성변형률(mechanical elastic strain) <span class="math notranslate nohighlight">\(\varepsilon^{me}\)</span>은 앞서의 합산 탄성변형률(accumulated elastic strain) <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span>와 달리 <span class="math notranslate nohighlight">\(\sigma = E\varepsilon^{e}\)</span> 형태의 식을 만족하는 탄성변형률로 정의된 것이다. 이 정의를 도입하기 위해 정의되는 재령변형률(aging strain) <span class="math notranslate nohighlight">\(\varepsilon^{a}\)</span>는 재령에 따른 탄성계수 변화에 따른 영구변형이다.</p>
+<p>비탄성재료에서는 소성을 포함한 리올로지 모델은 개념적으로 <strong class="tm-ref">Figure A.1.8</strong> 형태이다. Backward Euler method를 적용하고, 역학적 탄성변형률과 재령변형률 개념을 도입할 경우 다음과 같이 전체 변형률을 분리가능하다.</p>
+<p><img alt="" src="media/TM-A.1/image008.png" /></p>
+<p class="caption-below"><strong>Figure A.1.8</strong> Rheology of elasto-plastic material with viscosity</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n + 1} = \varepsilon_{n + 1}^{me} + \varepsilon_{n + 1}^{p} + \varepsilon_{n + 1}^{c} + \varepsilon_{n + 1}^{a}
+
+\]</div><span class="equation-number">(1.46)</span></div>
+<p>여기에서 크리프변형률 <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{c}\)</span>는 식 (1.42)에서 <span class="math notranslate nohighlight">\(t_{n}\)</span> 단계까지의 응력이력으로 계산가능하고, <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{a}\)</span>는 식 (1.45)로부터 계산 가능하고, <span class="math notranslate nohighlight">\(\varepsilon_{n + 1}^{me}\)</span>는 항상 <span class="math notranslate nohighlight">\(\sigma_{n + 1} = E_{n + 1}\varepsilon_{n + 1}^{me}\)</span>를 만족하도록 해야 한다. <strong class="tm-ref">Figure A.1.9</strong>는 비선형 재료에서 재령효과를 고려한 것을 나타낸 것이다.</p>
+<p><img alt="" src="media/TM-A.1/image009.png" /></p>
+<p class="caption-below"><strong>Figure A.1.9</strong> Aging effect of nonlinear materials</p>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Delta t&#92;)</span></p>
+<ol class="tm-steps">
+<li>1. Preprocessing<ol class="tm-steps"><li>1.1 Compute <span class="math notranslate nohighlight">&#92;(E_{0}(t_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{a} + \sigma_{n}/E_{n} - \sigma_{n}/E_{n + 1}&#92;)</span></li><li>1.2 Compute <span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{m} = \varepsilon_{n + 1} - {\widetilde{\varepsilon}}_{n + 1}^{nm} = \varepsilon_{n + 1} - (\varepsilon_{n + 1}^{a} + {\widetilde{\varepsilon}}_{n + 1}^{c})&#92;)</span></li></ol></li>
+<li>2. Mechanical update<ol class="tm-steps"><li>Compute <span class="math notranslate nohighlight">&#92;(\sigma_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(C_{n + 1}&#92;)</span> for given <span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}_{n + 1}^{m}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(E(t_{n + \theta})&#92;)</span></li></ol></li>
+<li>3. Compute <span class="math notranslate nohighlight">&#92;({\widetilde{\varepsilon}}^{\alpha}&#92;)</span> for next increment (only for converged state)</li>
+<li>4. Postprocessing (only for printing ... not necessary)<div class="math notranslate nohighlight">&#92;[\varepsilon_{n + 1}^{c} = {\widetilde{\varepsilon}}_{n + 1}^{c} + \varepsilon_{n}^{c} + \int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)\dot{\sigma}d\tau}&#92;]</div><div class="math notranslate nohighlight">&#92;[\varepsilon_{n + 1}^{e} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{p}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure A.1.10</strong> Viscoelastic material update procedure using existing mechanical model</p>
+</section>
+</section>
+</section>
+<section id="id7">
+<span id="13"></span><h2>1.3 다축 점탄성 정식화<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>앞 절의 Kelvin/Maxwell 모델과 수치적분식은 주로 1축 응력 경로를 기준으로 설명하였다. 솔리드, 쉘, 평면변형률, 축대칭 요소에서는 같은 시간의존 거동을 텐서 형식으로 확장해야 한다.</p>
+<section id="id8">
+<span id="131"></span><h3>1.3.1 변형률 분해와 응력 회복<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>총 변형률을 기계적 변형률과 장기 비역학 변형률로 나누어 다룬다. 크리프, 수축, 열변형은 초기변형률 형태로 응력 회복식에서 감산되며, aging 항은 재령에 따른 탄성계수 변화가 즉시탄성변형률 관계에 만드는 보정 성분이다.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{ij} = \varepsilon_{ij}^{m} + \varepsilon_{ij}^{cr} + \varepsilon_{ij}^{sh} + \varepsilon_{ij}^{ag} + \varepsilon_{ij}^{th}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\sigma_{ij}(t) = D_{ijkl}\left( E(t),\nu \right)\left( \varepsilon_{kl} - \varepsilon_{kl}^{cr} - \varepsilon_{kl}^{sh} - \varepsilon_{kl}^{ag} - \varepsilon_{kl}^{th} \right)\)</span></p>
+<p>여기서 현재 재령 탄성계수는 다음과 같이 둔다.</p>
+<p><span class="math notranslate nohighlight">\(E(t) = a_{E}(t)E_{28}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\nu\)</span>는 IsoElasticity dataline에서 입력한 Poisson’s ratio이다. 별도의 creep Poisson ratio는 입력하지 않고, <span class="math notranslate nohighlight">\(E = 1\)</span>로 정규화한 등방 compliance <span class="math notranslate nohighlight">\({\bar{\mathbf{S}}}_{\nu}\)</span>를 사용한다.</p>
+</section>
+<section id="id9">
+<span id="132"></span><h3>1.3.2 일반 등방 다축 크리프<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>등방 선형 점탄성의 가장 일반적인 다축 표현은 응력과 변형률을 편차 성분과 체적 성분으로 분리하는 것이다. 편차 응력은 형상변화 creep을, 평균응력 또는 체적응력은 체적 creep을 구동한다.</p>
+<p><span class="math notranslate nohighlight">\(\sigma_{ij} = s_{ij} + \sigma_{m}\delta_{ij},\quad\quad\sigma_{m} = \frac{1}{3}\sigma_{kk}\)</span></p>
+<p><span class="math notranslate nohighlight">\(e_{ij}^{cr}(t) = \int_{0}^{t}J_{dev}(t,\tau)\frac{\partial s_{ij}}{\partial\tau}d\tau\)</span></p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{kk}^{cr}(t) = \int_{0}^{t}J_{vol}(t,\tau)\frac{\partial\sigma_{kk}}{\partial\tau}d\tau\)</span></p>
+<p><span class="math notranslate nohighlight">\(J_{dev}\)</span>와 <span class="math notranslate nohighlight">\(J_{vol}\)</span>을 독립 함수로 두면 편차 creep과 체적 creep의 시간거동을 서로 다르게 표현할 수 있다. 실무적인 통합 모델에서는 두 함수의 비율이 시간에 무관하다고 보고, 하나의 specific creep <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>와 상수 creep Poisson ratio <span class="math notranslate nohighlight">\(\nu_{c}\)</span>로 환원한다.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{ij}^{cr}(t) = \int_{0}^{t}C(t,\tau)\left\lbrack \left( 1 + \nu_{c} \right)\frac{\partial\sigma_{ij}}{\partial\tau} - \nu_{c}\frac{\partial\sigma_{kk}}{\partial\tau}\delta_{ij} \right\rbrack d\tau\)</span></p>
+<p>IsoElasticity + LongTerm, Concrete 구현은 이 통합 모델을 기반으로 하되, <span class="math notranslate nohighlight">\(\nu_{c}\)</span>를 별도 입력으로 두지 않고 IsoElasticity의 <span class="math notranslate nohighlight">\(\nu\)</span>를 사용한다. 따라서 1축 압축 creep은 축방향 <span class="math notranslate nohighlight">\(C\sigma\)</span>, 횡방향 <span class="math notranslate nohighlight">\(- \nu C\sigma\)</span>의 형태로 환원된다.</p>
+</section>
+<section id="id10">
+<span id="133"></span><h3>1.3.3 압축 주응력 경로<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>콘크리트 장기 creep은 인장 균열 직전이나 인장 영역의 응력 이력을 직접 creep history에 넣지 않는다. 응력 벡터를 먼저 대칭 응력텐서로 바꾸고, 주응력 공간에서 압축 성분만 분리한 뒤 재료축 응력 벡터 순서로 되돌린다.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\sigma}^{c} = \sum_{i}^{}\min\left( \sigma_{i},0 \right)\mathbf{n}_{i} \otimes \mathbf{n}_{i}\)</span></p>
+<p>creep을 구동하는 증분은 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\Delta\mathbf{\sigma}_{n}^{c} = \mathbf{\sigma}_{n + 1}^{c} - \mathbf{\sigma}_{n}^{c}\)</span></p>
+<p>이 정의는 각 주방향에서 0 응력점을 기준으로 인장과 압축을 구분한다. 주방향이 요소축과 어긋나 있으면 재구성된 압축 텐서에는 전단 성분이 포함될 수 있다. 또한 압축 주방향과 직교한 인장 주방향에도 등방 compliance에 의해 <span class="math notranslate nohighlight">\(- \nu\)</span>$ 배의 횡방향 creep 변형률이 동반된다.</p>
+<p>압축에서 인장으로 넘어가는 증분에서는 $<span class="math notranslate nohighlight">\(\Delta\mathbf{\sigma}_{n}^{c}\)</span>가 기존 압축 응력을 제거하는 unloading increment로 들어가 chain 이력을 일부 되돌린다. 이후 인장 구간에서는 새 인장 응력 이력이 creep history에 직접 더해지지 않고, 기존 chain 상태가 자연 감쇠한다.</p>
+<p><span class="math notranslate nohighlight">\(\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right)\)</span></p>
+</section>
+<section id="kelvin-chain">
+<span id="134-kelvin-chain"></span><h3>1.3.4 Kelvin chain 근사와 내부변수<a class="headerlink" href="#kelvin-chain" title="Link to this heading"></a></h3>
+<p>ConcreteTime function이 제공하는 <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>는 재하재령 <span class="math notranslate nohighlight">\(\tau\)</span>와 현재 시간 <span class="math notranslate nohighlight">\(t\)</span>의 함수이다. 전체 응력 이력을 직접 저장하지 않기 위해 <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>를 retardation time이 로그 간격으로 배치된 Kelvin chain으로 맞춘다.</p>
+<p><span class="math notranslate nohighlight">\(\lambda_{\alpha} = \lambda_{1}10^{\alpha - 1},\quad\quad\alpha = 1,\ldots,m\)</span></p>
+<p><span class="math notranslate nohighlight">\(C(\tau + s,\tau) \approx \sum_{\alpha = 1}^{m}c_{\alpha}(\tau)\left\lbrack 1 - exp\left( - \frac{s}{\lambda_{\alpha}} \right) \right\rbrack\)</span></p>
+<p>증분해석에서는 각 Kelvin chain 항의 내부변수 <span class="math notranslate nohighlight">\(\mathbf{q}_{n}^{\alpha}\)</span>를 저장한다. 시간증분 <span class="math notranslate nohighlight">\(\Delta t_{n} = t_{n + 1} - t_{n}\)</span>에서 기존 chain 이력은 creep strain 증가량을 만들고, 새 압축 응력 경로 증분은 다음 chain 이력으로 저장된다.</p>
+<p><span class="math notranslate nohighlight">\(\Delta\mathbf{\varepsilon}_{n}^{cr} = \sum_{\alpha = 1}^{m}\left\lbrack 1 - exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack\mathbf{q}_{n}^{\alpha}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{q}_{n + 1}^{\alpha} = \mathbf{q}_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) + c_{\alpha}\left( t_{n + 1} \right){\bar{\mathbf{S}}}_{\nu}\Delta\mathbf{\sigma}_{n}^{c}\)</span></p>
+<p>여기서 <span class="math notranslate nohighlight">\({\bar{\mathbf{S}}}_{\nu}\)</span>는 <span class="math notranslate nohighlight">\(E = 1\)</span>로 정규화한 등방 compliance이다. 새로 저장되는 응력 증분은 전체 응력이 아니라 압축 주응력 경로에서 얻은 <span class="math notranslate nohighlight">\(\Delta\mathbf{\sigma}_{n}^{c}\)</span>이다.</p>
+</section>
+<section id="ugeneric-longterm-concrete">
+<span id="135-ugeneric-longterm-concrete"></span><h3>1.3.5 UGeneric + LongTerm, Concrete와의 관계<a class="headerlink" href="#ugeneric-longterm-concrete" title="Link to this heading"></a></h3>
+<p>UGeneric + LongTerm, Concrete는 일축 콘크리트 재료이므로 creep 구동 응력은 일축 압축 경로만 사용한다.</p>
+<p><span class="math notranslate nohighlight">\(\Delta\sigma_{n}^{c} = min\left( \sigma_{n + 1},0 \right) - min\left( \sigma_{n},0 \right)\)</span></p>
+<p>반면 IsoElasticity + LongTerm, Concrete는 같은 압축 전용 원리를 주응력 공간에서 적용한다. 즉, 일축 모델은 압축 응력 스칼라의 이력을 저장하고, 다축 모델은 압축 주응력으로 재구성한 텐서의 이력을 저장한다.</p>
+</section>
+<section id="id11">
+<span id="136"></span><h3>1.3.6 적용 범위와 한계<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>이 정식화는 등방 선형 aging viscoelasticity와 압축 지배 콘크리트 creep을 대상으로 한다. 균열, 손상, 건조 불균형으로 이방성이 커지는 경우에는 하나의 <span class="math notranslate nohighlight">\(\nu\)</span>와 정규화 등방 compliance만으로 충분하지 않을 수 있다. 또한 인장 응력 이력은 creep history에 직접 기여하지 않으므로 prestress 도입 후 인장 영역, 균열 직전 인장 응력 경로, 또는 인장 creep이 지배적인 문제에서는 결과의 보수성을 별도로 판단해야 한다.</p>
+</section>
+</section>
+<section id="id12">
+<span id="14"></span><h2>1.4 참고 문헌<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>건설교통부 (1999), 콘크리트구조설계기준.</p></li>
+<li><p>건설교통부 (2000), 도로교설계기준, 대한토목학회.</p></li>
+<li><p>건설교통부 (2000), 도로교설계기준·해설, 대한토목학회.</p></li>
+<li><p>AASHTO (2004), AASHTO LRFD Bridge Design Specifications, 3rd ed., American Association of State Highway and Transportation Officials.</p></li>
+<li><p>A. Aili, M. Vandamme, J.-M. Torrenti, B. Masson (2015), Theoretical and practical differences between creep and relaxation Poisson’s ratios in linear viscoelasticity, Mechanics of Time-Dependent Materials, 19(4), 537–555.</p></li>
+<li><p>American Concrete Institute (1997), Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures, ACI 209R-92 (Reapproved 1997).</p></li>
+<li><p>Z. P. Bažant (ed.) (1988), Mathematical Modeling of Creep and Shrinkage of Concrete, Wiley, Chichester.</p></li>
+<li><p>Comité Euro-International du Béton (1993), CEB-FIP Model Code 1990, Thomas Telford.</p></li>
+<li><p>K. S. Gopalakrishnan, A. M. Neville, A. Ghali (1969), Creep Poisson’s ratio of concrete under multiaxial compression, ACI Journal, 66(12), 1008–1020.</p></li>
+<li><p>TNO, DIANA User’s Manual, TNO DIANA.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-31.html" class="btn btn-neutral float-left" title="TM-31 수치 솔버" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-A.2.html" class="btn btn-neutral float-right" title="TM-A.2 Geometry" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

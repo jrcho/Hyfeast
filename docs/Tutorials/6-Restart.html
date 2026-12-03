@@ -1,0 +1,298 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 Restart &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Tutorials/6-Restart.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="7 외부 모델 가져오기" href="7-Import.html" />
+    <link rel="prev" title="5 AI 에이전트로 해석하기" href="5-AI-Agents.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Tutorials/6-Restart.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Tutorials/6-Restart.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Getting-Started.html">1. Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Beam-Cantilever.html">2. Beam Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Solid-Cantilever.html">3. Solid Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Automation.html">4. Automation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-AI-Agents.html">5. AI Agents</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6. Restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-the-example">6.1 Prepare the example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#source-analysis-and-saved-points">6.2 Source analysis and saved points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-two-paths-from-the-cli">6.3 Create two paths from the CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#select-a-saved-state-in-hfstudio">6.4 Select a saved state in hfStudio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#continue-after-a-normal-stop">6.5 Continue after a normal stop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checks">6.6 Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="7-Import.html">7. Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-ParaView-Animation.html">8. ParaView Animation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">튜토리얼</a></li>
+      <li class="breadcrumb-item active">6 Restart</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="restart">
+<h1>6 Restart<a class="headerlink" href="#restart" title="Link to this heading"></a></h1>
+<p>이 튜토리얼은 솔리드 외팔보의 저장 상태에서 두 해석 경로를 만들고, 정상 중단한 해석을 계속한다. 기능과 파일 처리 규칙은 <a class="reference external" href="../Finite-Element-Analysis/4-Restart-and-Continuation.html">Restart</a>를 참고한다.</p>
+<section id="prepare-the-example">
+<span id="prepare"></span><h2>6.1 Prepare the example<a class="headerlink" href="#prepare-the-example" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Examples/Tutorials/6-Restart/</span></code>의 다음 네 파일을 별도 작업 폴더(예: <code class="docutils literal notranslate"><span class="pre">D:\Work\Restart</span></code>)에 함께 복사한다. 원본 예제 폴더에서 직접 실행하기보다 작업 폴더에서 결과를 생성한다.</p>
+<p class="caption-above"><strong>Table T.6.1</strong> 재시작 예제 입력 파일의 역할</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>파일</p></th>
+<th class="head"><p>역할</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restart-model.inp</span></code></p></td>
+<td><p>공통 솔리드 외팔보 모델; 다른 입력에서 포함하며 단독 실행하지 않음</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restart-base.inp</span></code></p></td>
+<td><p>10개 증분으로 원본 계산, 0.4와 0.7 저장점 요청</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restart-branches.inp</span></code></p></td>
+<td><p>원본 HDB에서 두 새 Step 생성</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restart-stop.inp</span></code></p></td>
+<td><p>같은 모델을 100개 증분으로 계산해 중단·재개 연습</p></td>
+</tr>
+</tbody>
+</table>
+<p>명령줄은 <a class="reference external" href="../hfAnalyzer/3.1-Running.html#open-cli-shell">CLI 셸 열기</a>에 따라 실행 환경을 준비한다. 아래 명령은 네 파일이 있는 작업 폴더에서 실행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d D:\Work\Restart
+</pre></div>
+</div>
+<p>모델은 <a class="reference external" href="3-Solid-Cantilever.html">3 솔리드 외팔보</a>와 같은 2.4×0.30×0.60 m 콘크리트 블록(탄성계수 30 GPa, 포아송비 0.2)을 더 촘촘하게 나눈 것이다. <code class="docutils literal notranslate"><span class="pre">*ParametricModel,</span> <span class="pre">Type=Block3D,</span> <span class="pre">Name=Cantilever</span></code>로 X·Y·Z 방향을 64×8×16으로 분할해 <code class="docutils literal notranslate"><span class="pre">C3D8I</span></code> 요소 8,192개와 절점 9,945개를 만든다. 고정단 면 <code class="docutils literal notranslate"><span class="pre">Cantilever-NX</span></code>의 모든 절점을 고정하고, 자유단 면 <code class="docutils literal notranslate"><span class="pre">Cantilever-PX</span></code>에 Z 방향 표면력 -100 kPa를 가한다. 면적이 0.30×0.60 = 0.18 m²이므로 총하중은 -18 kN이다. 처짐은 자유단 면 중심의 절점집합 <code class="docutils literal notranslate"><span class="pre">Tip</span></code>(<code class="docutils literal notranslate"><span class="pre">*Nset,</span> <span class="pre">Type=Box</span></code>로 선택)에서 확인한다. 값은 N·m·s로 일관되게 작성되어 있다.</p>
+<figure class="align-center" id="id1">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="media/T.6.1.png"><img alt="../_images/T.6.1.png" class="tutorial-capture labelled-figure" src="media/T.6.1.png" style="width: 47em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.6.1</strong> 솔리드 외팔보 모델: 고정단 구속(왼쪽)과 자유단 면의 표면력(오른쪽)</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>전단변형을 포함한 보 이론의 자유단 처짐은 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+u_z=-\left(\frac{PL^3}{3EI_y}+\frac{PL}{\kappa GA}\right)=-(0.512+0.023)=-0.535\;\mathrm{mm},
+\qquad
+I_y=\frac{0.30\times0.60^3}{12},\;
+G=\frac{E}{2(1+\nu)},\;
+\kappa=\frac{5}{6}
+\]</div>
+<p>해석값 -0.5318 mm는 이 값과 0.6% 차이다. 이후 비교에는 해석값을 사용한다.</p>
+<p class="caption-above"><strong>Table T.6.2</strong> 재시작 상태별 끝단 Z 변위</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>상태</p></th>
+<th class="head"><p>자유단 Z 변위</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>원본 <code class="docutils literal notranslate"><span class="pre">Preload</span></code>의 0.4 저장점</p></td>
+<td><p>-0.2127 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>원본 <code class="docutils literal notranslate"><span class="pre">Preload</span></code> 완료, 18 kN</p></td>
+<td><p>-0.5318 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Reduced</span></code> 완료, 9 kN</p></td>
+<td><p>-0.2659 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Increased</span></code> 완료, 36 kN</p></td>
+<td><p>-1.0636 mm</p></td>
+</tr>
+</tbody>
+</table>
+<p>요소가 많아 응력 <code class="docutils literal notranslate"><span class="pre">S</span></code>를 저장하는 HDB가 크다. 원본 HDB는 약 80 MB, 두 경로를 추가한 HDB는 약 190 MB이며 이 튜토리얼 전체에 약 0.5 GB가 필요하다.</p>
+</section>
+<section id="source-analysis-and-saved-points">
+<span id="source"></span><h2>6.2 Source analysis and saved points<a class="headerlink" href="#source-analysis-and-saved-points" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-base</span><span class="p">.</span><span class="n">inp</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">restart-base.hdb</span></code>가 생성된다. 입력의 핵심 부분은 다음과 같다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Step, Type=Static, Name=Preload
+ Uniform, 0.1, 10
+...
+*RestartPoint, Time=0.4, 0.7
+</pre></div>
+</div>
+<p>위 <code class="docutils literal notranslate"><span class="pre">...</span></code>는 설명을 위한 생략 표시다. 실행에는 제공한 전체 입력을 사용한다. 0.4·0.7의 수렴 상태와 최종 상태가 저장된다. 마지막 변위는 <code class="docutils literal notranslate"><span class="pre">restart-base-Preload.prn</span></code>에서 확인한다. 파일에는 <code class="docutils literal notranslate"><span class="pre">Tip</span></code>의 절점 5005가 출력되며, 변위 단위는 m이므로 마지막 Z 성분 -0.000531801이 -0.532 mm에 해당한다.</p>
+<p>GUI로 원본을 만들려면 hfStudio에서 <code class="docutils literal notranslate"><span class="pre">restart-base.inp</span></code>를 <strong>File &gt; Import from File</strong>로 불러오고 <strong>File &gt; Save As</strong>로 <code class="docutils literal notranslate"><span class="pre">restart-base.hdb</span></code>에 저장한 뒤 해석을 실행한다. CLI로 이미 만들었다면 그 HDB를 열어 같은 결과를 확인한다.</p>
+</section>
+<section id="create-two-paths-from-the-cli">
+<span id="cli-branches"></span><h2>6.3 Create two paths from the CLI<a class="headerlink" href="#create-two-paths-from-the-cli" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-branches</span><span class="p">.</span><span class="n">inp</span> <span class="n">-k</span>
+<span class="n">hfAnalyzer</span> <span class="nb">restart-branches</span><span class="p">.</span><span class="n">inp</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>첫 명령은 부모 상태와 실행 계획만 검사하며 생략할 수 있다. 둘째 명령은 현재 입력을 검사하고 해석하여 <code class="docutils literal notranslate"><span class="pre">restart-branches.hdb</span></code>를 만든다. 해당 출력 HDB가 이미 있으면 새 이름을 선택하거나 이전 작업을 별도 폴더에 보관하고 실행한다.</p>
+<p>제공한 입력은 새 하중 <code class="docutils literal notranslate"><span class="pre">ReducedLoad</span></code>, <code class="docutils literal notranslate"><span class="pre">IncreasedLoad</span></code>를 정의하고 다음 부모를 선택한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=restart-base.hdb
+...
+*Step, Type=Static, Name=Reduced, Prev=0.4@Preload
+...
+*Step, Type=Static, Name=Increased, Prev=last@Preload
+</pre></div>
+</div>
+<p>두 Step 모두 기존 <code class="docutils literal notranslate"><span class="pre">TipLoad</span></code>를 비활성화하고 자신의 새 하중을 활성화한다. <code class="docutils literal notranslate"><span class="pre">Reduced</span></code>는 원본의 0.4 저장점에서, <code class="docutils literal notranslate"><span class="pre">Increased</span></code>는 원본의 마지막 저장 상태인 1.0에서 시작한다. <code class="docutils literal notranslate"><span class="pre">Increased</span></code>의 부모는 <code class="docutils literal notranslate"><span class="pre">Reduced</span></code>가 아니다.</p>
+<p><code class="docutils literal notranslate"><span class="pre">restart-branches.hdb</span></code>를 hfStudio에서 열면 <code class="docutils literal notranslate"><span class="pre">Preload</span></code>, <code class="docutils literal notranslate"><span class="pre">Reduced</span></code>, <code class="docutils literal notranslate"><span class="pre">Increased</span></code>의 결과를 함께 확인할 수 있다. **Analysis &gt; View Restart Path…**에서 각 가지의 부모 경계를 확인한다. <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> 경로의 부모는 0.4까지만 포함되며, 일반 <code class="docutils literal notranslate"><span class="pre">Preload</span></code> 결과에서는 1.0까지의 원본 결과가 유지된다.</p>
+<p>예제의 출력 이름은 저장된 원본 해석 이름을 유지하므로 새 Step의 텍스트 결과도 <code class="docutils literal notranslate"><span class="pre">restart-base-Reduced.prn</span></code>, <code class="docutils literal notranslate"><span class="pre">restart-base-Increased.prn</span></code>으로 생성된다. 각 파일의 마지막 Z 변위를 <a class="reference external" href="#prepare">6.1절</a>과 비교한다. 출력 HDB 이름이 바뀌어도 기존 CSV·PRN 경로는 자동 분리되지 않는다는 점을 함께 확인한다.</p>
+</section>
+<section id="select-a-saved-state-in-hfstudio">
+<span id="gui-branch"></span><h2>6.4 Select a saved state in hfStudio<a class="headerlink" href="#select-a-saved-state-in-hfstudio" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">restart-base.hdb</span></code>를 연다. 결과가 있으므로 후처리 모드로 열린다.</p></li>
+<li><p><strong>Load</strong> 패널에서 이름 <code class="docutils literal notranslate"><span class="pre">ReducedLoad</span></code>, 유형 <code class="docutils literal notranslate"><span class="pre">SurfaceDistributed</span></code>로 <code class="docutils literal notranslate"><span class="pre">Cantilever-PX,</span> <span class="pre">Traction,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">-50000</span></code>을 입력하고 <strong>Apply</strong>한다.</p></li>
+<li><p><strong>Step</strong> 패널에서 이름 <code class="docutils literal notranslate"><span class="pre">Reduced</span></code>, 유형 <code class="docutils literal notranslate"><span class="pre">Static</span></code>으로 새 Step을 만든다. <strong>Prev</strong> 줄에서 <code class="docutils literal notranslate"><span class="pre">[0.4]</span> <span class="pre">&#64;</span> <span class="pre">[Preload]</span></code>를 고르고, 본문에는 <code class="docutils literal notranslate"><span class="pre">restart-branches.inp</span></code>의 <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> Step 본문(증분, <code class="docutils literal notranslate"><span class="pre">TipLoad</span></code> 비활성화, <code class="docutils literal notranslate"><span class="pre">ReducedLoad</span></code> 활성화, 출력)을 넣고 <strong>Apply</strong>한다. Model Tree에 <code class="docutils literal notranslate"><span class="pre">Reduced*</span> <span class="pre">(Static)</span></code>가 나타난다. <code class="docutils literal notranslate"><span class="pre">Increased</span></code> Step과 하중은 이 연습에서는 넣지 않는다.</p></li>
+<li><p>필요하면 툴바의 <strong>Check Model</strong>로 Output 창에 <code class="docutils literal notranslate"><span class="pre">Restart</span> <span class="pre">plan:</span> <span class="pre">Reduced</span> <span class="pre">-</span> <span class="pre">run</span> <span class="pre">from</span> <span class="pre">0.4&#64;Preload</span></code>가 나오는지 확인한다. 이 검사는 생략할 수 있다.</p></li>
+<li><p>툴바의 <strong>Restart</strong>(가지 모양)를 누르고, CLI 연습과 겹치지 않도록 출력 HDB를 <code class="docutils literal notranslate"><span class="pre">D:\Work\Restart\restart-gui.hdb</span></code>로 지정한다. Restart 입력은 <code class="docutils literal notranslate"><span class="pre">restart-gui.inp</span></code>로 함께 저장된다.</p></li>
+<li><p>새 HDB가 열리면 <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> 결과에서 자유단 Z 변위 -0.266 mm를 확인한다.</p></li>
+</ol>
+<p>CLI와 GUI 모두 원본 HDB를 보존하고 별도 HDB에서 새 Step을 계산한다. 원본에 이미 있는 하중이나 Step을 같은 이름으로 다시 정의하지 않는다.</p>
+</section>
+<section id="continue-after-a-normal-stop">
+<span id="continue"></span><h2>6.5 Continue after a normal stop<a class="headerlink" href="#continue-after-a-normal-stop" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-stop</span><span class="p">.</span><span class="n">inp</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>진행 중 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>를 한 번 눌러 정상 중단을 요청하고 저장·종료를 기다린다. 계산이 끝나기 전에 요청해야 한다. 이 입력은 PC에 따라 수십 초가 걸린다. 0.4 저장점을 지난 뒤에 누르면 중단 위치를 확인하기 좋다. 먼저 끝나 버렸다면 같은 명령을 다시 실행한다. 일반 inp 실행은 기존 <code class="docutils literal notranslate"><span class="pre">restart-stop.hdb</span></code>를 덮어쓴다. 정상 중단한 실행은 계산 미완료이므로 종료 코드 1이지만 <code class="docutils literal notranslate"><span class="pre">restart-stop.log</span></code>에 <code class="docutils literal notranslate"><span class="pre">Stopped</span> <span class="pre">normally;</span> <span class="pre">saved</span> <span class="pre">state</span> <span class="pre">preserved.</span></code>가 있으면 정상 중단된 저장 상태를 확인할 수 있다. <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">-hdb-view</span> <span class="pre">restart-stop.hdb</span></code>에서는 <code class="docutils literal notranslate"><span class="pre">Preload</span></code>가 <code class="docutils literal notranslate"><span class="pre">state=completed</span></code>가 아닌 상태로 표시되고 중단 위치가 저장 위치에 나타난다.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-stop</span><span class="p">.</span><span class="n">hdb</span> <span class="n">-k</span>
+<span class="n">hfAnalyzer</span> <span class="nb">restart-stop</span><span class="p">.</span><span class="n">hdb</span> <span class="n">-o</span> <span class="nb">restart-resumed</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">restart-resumed.hdb</span></code>에서 남은 증분을 계산하며 중단된 <code class="docutils literal notranslate"><span class="pre">restart-stop.hdb</span></code>는 보존한다. 최종 자유단 Z 변위는 원본 완료 값과 같은 -0.532 mm다. 외부 텍스트 결과는 <code class="docutils literal notranslate"><span class="pre">restart-stop-Preload.prn</span></code>에 갱신된다.</p>
+<p>hfStudio에서는 <code class="docutils literal notranslate"><span class="pre">restart-stop.inp</span></code>를 불러와 HDB로 저장하고 실행한 뒤, 실행 중 중단 버튼을 눌러 저장이 끝날 때까지 기다린다. <strong>Stopped</strong> 상태를 확인하고 <strong>Continue HDB Analysis</strong>로 같은 해석을 계속한다. 작업본을 분리하려면 계속하기 전에 별도 HDB로 저장한다.</p>
+<p>완료된 <code class="docutils literal notranslate"><span class="pre">restart-resumed.hdb</span></code>에 <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">restart-resumed.hdb</span></code>를 실행하면 계산하거나 HDB를 변경하지 않는다. 정상 중단이 아닌 강제 종료 후 작업 파일이 남은 경우에는 <a class="reference external" href="../Finite-Element-Analysis/4-Restart-and-Continuation.html#files-and-status">임시 HDB 처리</a>를 따른다.</p>
+</section>
+<section id="checks">
+<h2>6.6 Checks<a class="headerlink" href="#checks" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>원본 HDB와 새 경로의 출력 HDB가 구분되어 있는가?</p></li>
+<li><p>두 새 Step의 부모가 각각 0.4와 마지막 저장점으로 선택되었는가?</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">View</span> <span class="pre">Restart</span> <span class="pre">Path...</span></code>의 부모 구간과 일반 Step의 전체 결과를 구분했는가?</p></li>
+<li><p>정상 중단 후 계속한 최종 변위가 중단 없는 계산의 값과 같은가?</p></li>
+<li><p>HDB 출력 이름과 별개로 유지되는 외부 PRN 경로를 확인했는가?</p></li>
+</ul>
+<p>동작·지원 범위·원본 보존 규칙은 <a class="reference external" href="../Finite-Element-Analysis/4-Restart-and-Continuation.html">Restart</a>, 입력 옵션은 <a class="reference external" href="../FE-Commands/16-Modelling.html#restart">*Restart</a>와 <a class="reference external" href="../FE-Commands/14-Step.html#restart-point">*RestartPoint</a>를 참고한다.</p>
+<p><a class="reference external" href="7-Import.html">7 외부 모델 가져오기</a>에서는 Tutorials 폴더의 MGT·Abaqus 예제를 가져와 모델을 확인하고 저장한다.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="5-AI-Agents.html" class="btn btn-neutral float-left" title="5 AI 에이전트로 해석하기" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="7-Import.html" class="btn btn-neutral float-right" title="7 외부 모델 가져오기" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

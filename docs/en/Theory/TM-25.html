@@ -1,0 +1,1888 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-25 Vehicle–Bridge Interaction Analysis &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-25.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-26 Fluid-Structure Interaction" href="TM-26.html" />
+    <link rel="prev" title="TM-24 Load" href="TM-24.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-25.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-25.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-25 Vehicle–Bridge Interaction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">25.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analytical-approach-for-a-beam">25.2 Analytical Approach for a Beam</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#governing-equations">25.2.1 Governing equations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modal-analysis-of-a-beam">25.2.2 Modal analysis of a beam</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#analytical-moving-load-solution-for-a-simply-supported-beam">25.3 Analytical Moving-Load Solution for a Simply Supported Beam</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#analytical-solution-for-a-train-of-moving-loads">25.3.1 Analytical solution for a train of moving loads</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#static-moving-load-analysis">25.3.2 Static moving-load analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vehiclebridge-interaction">25.3.3 Vehicle–bridge interaction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#finite-element-analysis-of-vehiclebridge-interaction">25.4 Finite Element Analysis of Vehicle–Bridge Interaction</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">25.4.1 Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#formulation">25.4.2 Formulation</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#interaction-with-spring-contact">25.4.3 Interaction with spring contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modal-analysis-of-the-bridge">25.4.4 Modal analysis of the bridge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rail-roughness">25.4.5 Rail roughness</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vehicle-elements">25.4.6 Vehicle elements</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vehicle-modeling">25.5 Vehicle Modeling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#sprung-model-sprungvehiclesection">25.5.1 Sprung Model (SprungVehicleSection)</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#ktx-model">25.5.2 KTX model</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">25.6 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-25 Vehicle–Bridge Interaction Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-25-vehiclebridge-interaction-analysis">
+<h1>TM-25 Vehicle–Bridge Interaction Analysis<a class="headerlink" href="#tm-25-vehiclebridge-interaction-analysis" title="Link to this heading"></a></h1>
+<!-- Source: TM-25.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T12:25:41.794574Z -->
+<p>This chapter develops coupled vehicle–bridge dynamics. It covers moving contact points, vehicle mass–spring–damper systems, bridge vibration modes, and surface roughness.</p>
+<section id="overview">
+<span id="251-overview"></span><h2>25.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Vehicle–bridge interaction analysis is used to assess ride comfort or predict bridge response more realistically. The contact point changes as the vehicle advances, but its path is prescribed. This distinguishes the problem from general contact analysis. The changing point of interaction requires updating the system during analysis even without material or geometric nonlinearity.</p>
+<p>For highway bridges, interaction analysis is commonly used to determine the dynamic magnification factor. It can also assess serviceability limits such as deflection for new deck types, including FRP decks. Their stiffness is generally lower than that of reinforced concrete decks, so applying conventional limits such as L/800 may produce uneconomic designs.</p>
+<p>Interaction is particularly important for high-speed railway bridges because heavy, fast-moving vehicles can produce significantly different responses when coupling is included. Moving-load analysis is common, but interaction analysis is needed for more accurate bridge response or vehicle response for ride comfort.</p>
+<p>This chapter presents governing equations, analytical solutions, finite element formulations, and vehicle modeling for motion along beams. Distinguish the scope of the beam derivation from the capabilities of the implemented elements. See TM-10 for moving springs and mass, damping, and stiffness elements, TM-24 for moving loads, and TM-03 for time integration and modal analysis.</p>
+<p>A direct method couples the vehicle and bridge equations through equilibrium and compatibility at contact. An iterative method enforces those conditions by successive exchange. The direct method avoids possible nonconvergence of the coupling iteration. Its coupled matrices can be nonsymmetric and require a new solution at each time step, making large three-dimensional problems expensive. This chapter treats two ways to reduce the cost: modal analysis and the Sherman–Morrison–Woodbury formula.</p>
+<p>Vehicles are generally assembled from masses, springs, and dampers. Many formulations derive the complete mass, damping, and stiffness matrices of one idealized vehicle by hand or from Lagrange’s equations. Such derivations can be lengthy and vehicle specific. The present approach assembles various vehicles from mass, damper, and spring elements with rigid arms. A moving link combines a spring and damper at a moving contact on a beam and can incorporate a rigid arm. Together these elements define the coupled vehicle–bridge system.</p>
+</section>
+<section id="analytical-approach-for-a-beam">
+<span id="252-analytical-approach-for-a-beam"></span><h2>25.2 Analytical Approach for a Beam<a class="headerlink" href="#analytical-approach-for-a-beam" title="Link to this heading"></a></h2>
+<section id="governing-equations">
+<span id="2521-governing-equations"></span><h3>25.2.1 Governing equations<a class="headerlink" href="#governing-equations" title="Link to this heading"></a></h3>
+<p>For an undamped beam, combine equilibrium of a differential segment</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial V}{\partial x}=p-m\frac{\partial^2u}{\partial t^2}&#92;)</span></td>
+<td class="equation-number">(25.1)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(V=\frac{\partial M}{\partial x}&#92;)</span></td>
+<td class="equation-number">(25.2)</td>
+</tr>
+</table>
+</div><p>with the constitutive equation</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M = EI\frac{\partial^{2}u}{\partial x^{2}}
+
+\]</div><span class="equation-number">(25.3)</span></div>
+<p>to obtain the governing equation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\frac{\partial^2u}{\partial x^2}\right]=p(x,t)&#92;)</span></td>
+<td class="equation-number">(25.4)</td>
+</tr>
+</table>
+</div><p>The solution requires boundary conditions and initial conditions (<span class="math notranslate nohighlight">\(u(x,0)\)</span>, <span class="math notranslate nohighlight">\(\overset{˙}{u}(x,0)\)</span>).</p>
+<p><img alt="" src="../../Theory/media/TM-25/image004.png" /></p>
+<p class="caption-below"><strong>Figure 25.1</strong> Dynamics of beam</p>
+<p>Beam damping may include internal damping proportional to strain rate and external damping represented by continuously distributed dampers. For internal damping,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma=E(\varepsilon+a_1\dot{\varepsilon})\qquad a_1:\text{ damping constant}&#92;)</span></td>
+<td class="equation-number">(25.5)</td>
+</tr>
+</table>
+</div><p>so the constitutive relation of Eq. (25.3) becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M = EI(x)\left\lbrack \frac{\partial^{2}u}{\partial x^{2}} + a_{i}\frac{\partial^{3}u}{\partial x^{2}\partial t} \right\rbrack
+
+\]</div><span class="equation-number">(25.6)</span></div>
+<p>The damped governing equation is therefore</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\left[\frac{\partial^2u}{\partial x^2}+a_1\frac{\partial^3u}{\partial x^2\partial t}\right]\right]+c(x)\frac{\partial u}{\partial t}=p(x,t)&#92;)</span></td>
+<td class="equation-number">(25.7)</td>
+</tr>
+</table>
+</div></section>
+<section id="modal-analysis-of-a-beam">
+<span id="2522-modal-analysis-of-a-beam"></span><h3>25.2.2 Modal analysis of a beam<a class="headerlink" href="#modal-analysis-of-a-beam" title="Link to this heading"></a></h3>
+<section id="undamped-free-vibration">
+<span id="1-undamped-free-vibration"></span><h4>(1) Undamped free vibration<a class="headerlink" href="#undamped-free-vibration" title="Link to this heading"></a></h4>
+<p>With no external force or damping, the governing equation for free vibration is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\frac{\partial^2u}{\partial x^2}\right]=0&#92;)</span></td>
+<td class="equation-number">(25.8)</td>
+</tr>
+</table>
+</div><p>Separating space and time gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\phi(x)q(t)&#92;)</span></td>
+<td class="equation-number">(25.9)</td>
+</tr>
+</table>
+</div><p>and hence</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial^2u}{\partial t^2}(x,t)=\phi(x)\ddot q(t),\qquad \frac{\partial^2u}{\partial x^2}(x,t)=\phi''(x)q(t)&#92;)</span></td>
+<td class="equation-number">(25.10)</td>
+</tr>
+</table>
+</div><p>Substitution into Eq. (25.8) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{-\ddot q(t)}{q(t)}=\frac{[EI(x)\phi''(x)]''}{m(x)\phi(x)}=\omega^2
+
+\]</div><span class="equation-number">(25.10a)</span></div>
+<p>and the following separate spatial and temporal equations:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\ddot q(t)+\omega^2q(t)=0&#92;)</span></td>
+<td class="equation-number">(25.11)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;([EI(x)\phi''(x)]''-\omega^2m(x)\phi(x)=0&#92;)</span></td>
+<td class="equation-number">(25.12)</td>
+</tr>
+</table>
+</div><p>For a uniform beam with EI(x) = EI and m(x) = m, the general solution of Eq. (25.12) is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+EI\phi^{(4)}(x)-\omega^2m\phi(x)=0\quad\text{or}\quad\phi^{(4)}(x)-\beta^4\phi(x)=0,\quad\beta^4=\omega^2m/EI
+
+\]</div><span class="equation-number">(25.12a)</span></div>
+<p>with</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Assume}\quad\phi(x)=Ae^{ax}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+a^4-\beta^4=0\quad\Rightarrow\quad a=-\beta,\beta,-\beta i,\beta i
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi(x)=A_1e^{-\beta x}+A_2e^{\beta x}+A_3e^{-i\beta x}+A_4e^{i\beta x}
+\]</div>
+<p>or equivalently</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi(x)=C_1\sin\beta x+C_2\cos\beta x+C_3\sinh\beta x+C_4\cosh\beta x,\quad\beta^4=\frac{\omega^2m}{EI}&#92;)</span></td>
+<td class="equation-number">(25.13)</td>
+</tr>
+</table>
+</div><p>Determine the constants <span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(C_{2}\)</span>, <span class="math notranslate nohighlight">\(C_{3}\)</span>, and <span class="math notranslate nohighlight">\(C_{4}\)</span> from the boundary conditions.</p>
+<p>For a uniform simply supported beam, the boundary conditions are</p>
+<div class="math notranslate nohighlight">
+\[
+x=0:\quad u(0,t)=0,\quad M(0,t)=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+x=L:\quad u(L,t)=0,\quad M(L,t)=0
+\]</div>
+<p>giving</p>
+<div class="math notranslate nohighlight">
+\[
+x=0:\quad\phi(0)=0,\quad\phi''(0)=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+x=L:\quad\phi(L)=0,\quad\phi''(L)=0
+\]</div>
+<p>Applying the conditions at x = 0 to the general solution (25.13) gives</p>
+<div class="math notranslate nohighlight">
+\[
+C_2=C_4=0
+\]</div>
+<p>Applying the conditions at x = L gives</p>
+<div class="math notranslate nohighlight">
+\[
+C_1\sin\beta L+C_3\sinh\beta L=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+-C_1\sin\beta L+C_3\sinh\beta L=0
+\]</div>
+<p>and hence</p>
+<div class="math notranslate nohighlight">
+\[
+C_3=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_1\sin\beta L=0
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(C_{1} = 0\)</span> gives the trivial solution,</p>
+<div class="math notranslate nohighlight">
+\[
+\sin\beta L=0
+\]</div>
+<p>the nontrivial solution satisfies the eigenvalue condition</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta_n=\frac{n\pi}{L},\qquad n=1,2,3,\ldots
+
+\]</div><span class="equation-number">(25.13a)</span></div>
+<p>The function <span class="math notranslate nohighlight">\(\varphi_{n}\)</span> corresponding to <span class="math notranslate nohighlight">\(\beta_{n}\)</span> is</p>
+<div class="theory-table"><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\phi_n(x)=C_1\sin\frac{n\pi x}{L}&#92;)</span></td>
+<td>Mode shape (eigenfunction)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(C_{1}\)</span> is arbitrary. Choosing unity gives a unit maximum mode shape. With <span class="math notranslate nohighlight">\(\varphi_{n}\)</span> and <span class="math notranslate nohighlight">\(q_{n}\)</span> for <span class="math notranslate nohighlight">\(n = 1,2,...\)</span>, Eq. (25.9) becomes</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.14)</td>
+</tr>
+</table>
+</div><p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}&#92;)</span></td>
+<td>; eigienvalue(natural angular frequency)</td>
+</tr>
+</table></td>
+<td class="equation-number">(25.15)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\phi_n(x)=\sin\frac{n\pi x}{L}&#92;)</span></td>
+<td>Mode shape (eigenfunction)</td>
+</tr>
+</table></td>
+<td class="equation-number">(25.16)</td>
+</tr>
+</table>
+</div><p><strong class="tm-ref">Figure 25.2</strong> illustrates the mode shapes of a simply supported beam.</p>
+<p>※ Eigenvalue problem</p>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-2-beam.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+u(0,t)=M(0,t)=0\quad\Longrightarrow\quad\phi(0)=\phi''(0)=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+u(L,t)=M(L,t)=0\quad\Longrightarrow\quad\phi(L)=\phi''(L)=0
+\]</div>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-2-mode1.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\phi_1(x)=\sin(\pi x/L),\qquad\omega_1=\frac{\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-2-mode2.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\phi_2(x)=\sin(2\pi x/L),\qquad\omega_2=\frac{4\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-2-mode3.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\phi_3(x)=\sin(3\pi x/L),\qquad\omega_3=\frac{9\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi_n(x)=\sin(n\pi x/L),\qquad\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<p class="caption-below"><strong>Figure 25.2</strong> Simply supported beam</p>
+</section>
+<section id="modal-orthogonality">
+<span id="2-modal-orthogonality"></span><h4>(2) Modal orthogonality<a class="headerlink" href="#modal-orthogonality" title="Link to this heading"></a></h4>
+<p>Express displacement <span class="math notranslate nohighlight">\(u(x,t)\)</span> as a superposition of free vibration modes:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.17)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(q_{n}(t)\)</span> is a generalized coordinate. For mode <span class="math notranslate nohighlight">\(m\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;([EI(x)\phi_m''(x)]''=\omega_m^2m(x)\phi_m(x)&#92;)</span></td>
+<td class="equation-number">(25.18)</td>
+</tr>
+</table>
+</div><p>holds. Multiply both sides by <span class="math notranslate nohighlight">\(\varphi_{n}\)</span> and integrate from 0 to L:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L\phi_n(x)[EI(x)\phi_m''(x)]''\,dx=\omega_m^2\int_0^L\phi_n(x)m(x)\phi_m(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.19)</td>
+</tr>
+</table>
+</div><p>Integrating the left side twice by parts gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_0^L\phi_n(x)[EI(x)\phi_m''(x)]''\,dx=\left.\phi_n(x)[EI(x)\phi_m''(x)]'\right|_0^L-\left.\phi_n'(x)[EI(x)\phi_m''(x)]\right|_0^L+\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx
+
+\]</div><span class="equation-number">(25.19a)</span></div>
+<p>Applying the boundary conditions (pinned, free, or fixed) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L\phi_n(x)[EI(x)\phi_m''(x)]''\,dx=\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.20)</td>
+</tr>
+</table>
+</div><p>so for mode m,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx=\omega_m^2\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.21)</td>
+</tr>
+</table>
+</div><p>holds. Repeating for mode <span class="math notranslate nohighlight">\(n\)</span> gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx=\omega_n^2\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.22)</td>
+</tr>
+</table>
+</div><p>Subtracting Eq. (25.22) from Eq. (25.21) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;((\omega_m^2-\omega_n^2)\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx=0&#92;)</span></td>
+<td class="equation-number">(25.23)</td>
+</tr>
+</table>
+</div><p>and hence the following orthogonality relations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+({\omega_{m}}^{2} - {\omega_{n}}^{2})\int_{0}^{L}{m(x)\varphi_{m}(x)\varphi_{n}(x)dx} = 0\text{ωₘ ≠ ωₙ}
+
+\]</div><span class="equation-number">(25.24)</span></div>
+</section>
+<section id="modal-analysis-of-undamped-forced-vibration">
+<span id="3-modal-analysis-of-undamped-forced-vibration"></span><h4>(3) Modal analysis of undamped forced vibration<a class="headerlink" href="#modal-analysis-of-undamped-forced-vibration" title="Link to this heading"></a></h4>
+<p>For the undamped forced vibration equation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\frac{\partial^2u}{\partial x^2}\right]=p(x,t)&#92;)</span></td>
+<td class="equation-number">(25.25)</td>
+</tr>
+</table>
+</div><p>express the solution as a linear combination of free vibration modes and generalized coordinates.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.26)</td>
+</tr>
+</table>
+</div><p>Substituting Eq. (25.26) into Eq. (25.25) gives</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{n=1}^{\infty} m(x)\phi_n(x)\ddot q_n(t)+\sum_{n=1}^{\infty}[EI(x)\phi_n''(x)]''q_n(t)=p(x,t)
+\]</div>
+<p>Multiply both sides by <span class="math notranslate nohighlight">\(\varphi_{m}(x)\)</span> and integrate from 0 to L:</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{n=1}^{\infty}\ddot q_n(t)\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx+\sum_{n=1}^{\infty} q_n(t)\int_0^L\phi_m(x)[EI(x)\phi_n''(x)]''\,dx=\int_0^L\phi_m(x)p(x,t)\,dx
+\]</div>
+<p>Applying orthogonality gives</p>
+<div class="math notranslate nohighlight">
+\[
+\ddot q_n(t)\int_0^L m(x)\phi_n(x)\phi_n(x)\,dx+q_n(t)\int_0^L\phi_n(x)[EI(x)\phi_n''(x)]''\,dx=\int_0^L\phi_n(x)p(x,t)\,dx
+\]</div>
+<p>or</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+K_nq_n(t)=P_n(t)&#92;)</span></td>
+<td class="equation-number">(25.27)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n=\int_0^L m(x)\phi_n^2(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.28)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(K_n=\int_0^L\phi_n(x)[EI(x)\phi_n''(x)]''\,dx=\int_0^L EI(x)[\phi_n''(x)]^2\,dx&#92;)</span></td>
+<td class="equation-number">(25.29)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(P_n(t)=\int_0^L\phi_n(x)p(x,t)\,dx&#92;)</span></td>
+<td class="equation-number">(25.30)</td>
+</tr>
+</table>
+</div><p>the uncoupled equations of motion for the individual modes. Equation (25.27) is a modal equation. The quantities <span class="math notranslate nohighlight">\(M_{n}\)</span>, <span class="math notranslate nohighlight">\(K_{n}\)</span>, and <span class="math notranslate nohighlight">\(P_{n}(t)\)</span> are generalized mass, stiffness, and force. As for a single-degree-of-freedom system, generalized mass and stiffness give the natural frequency through</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\omega_n=\sqrt{K_n/M_n}&#92;)</span></td>
+<td class="equation-number">(25.31)</td>
+</tr>
+</table>
+</div><p>Determine <span class="math notranslate nohighlight">\(q_{n}(t)\)</span> in Eq. (25.27) from the initial conditions. For the specified conditions</p>
+<p><span class="math notranslate nohighlight">\(u(x,0)=\sum_{n=1}^{\infty}\phi_n(x)q_n(0)\)</span>, <span class="math notranslate nohighlight">\(\dot u(x,0)=\sum_{n=1}^{\infty}\phi_n(x)\dot q_n(0)\)</span></p>
+<p>multiply by <span class="math notranslate nohighlight">\(\varphi_{m}(x)\)</span>, integrate, and apply orthogonality to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} qₙ(0) = \frac{\int_{0}^{L}{m(x)\varphi_{n}(x)u(x,0)dx}}{\int_{0}^{L}{m(x){\varphi_{n}(x)}^{2}dx}} \\ \overset{˙}{qₙ}(0) = \frac{\int_{0}^{L}{m(x)\varphi_{n}(x)\overset{˙}{u}(x,0)dx}}{\int_{0}^{L}{m(x){\varphi_{n}(x)}^{2}dx}} \end{array}
+
+\]</div><span class="equation-number">(25.32)</span></div>
+<p>Member internal forces in modal analysis follow from</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M(x,t)=\sum_{n=1}^{\infty} M_n(x,t)=\sum_{n=1}^{\infty} EI(x)\phi_n''(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(V(x,t)=\sum_{n=1}^{\infty} V_n(x,t)=\sum_{n=1}^{\infty}[EI(x)\phi_n''(x)]'q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.34)</td>
+</tr>
+</table>
+</div></section>
+</section>
+</section>
+<section id="analytical-moving-load-solution-for-a-simply-supported-beam">
+<span id="253-analytical-moving-load-solution-for-a-simply-supported-beam"></span><h2>25.3 Analytical Moving-Load Solution for a Simply Supported Beam<a class="headerlink" href="#analytical-moving-load-solution-for-a-simply-supported-beam" title="Link to this heading"></a></h2>
+<p><strong class="tm-ref">Figure 25.3</strong> classifies models of a body crossing a beam according to dynamics and interaction. Static moving-load analysis neglects dynamic effects, while dynamic moving-load analysis includes them. Moving-mass and moving-vehicle analyses include dynamic interaction. The former represents the vehicle by mass alone, and the latter also includes stiffness and damping.</p>
+<p>Modal beam solutions are derived here for static and dynamic moving loads and for a moving vehicle. The moving-mass derivation is omitted. Cases include a single moving point and a train of successive points as shown in <strong class="tm-ref">Figure 25.3</strong>.</p>
+<p><img alt="" src="../../Theory/media/TM-25/image056.png" /></p>
+<p class="caption-below"><strong>Figure 25.3</strong> Moving Particle on simply supported beam</p>
+<section id="analytical-solution-for-a-train-of-moving-loads">
+<span id="2531-analytical-solution-for-a-train-of-moving-loads"></span><h3>25.3.1 Analytical solution for a train of moving loads<a class="headerlink" href="#analytical-solution-for-a-train-of-moving-loads" title="Link to this heading"></a></h3>
+<p><img alt="" src="../../Theory/media/TM-25/image057.png" /></p>
+<p class="caption-below"><strong>Figure 25.4</strong> Train of moving loads on a simply supported beam</p>
+<p>In <strong class="tm-ref">Figure 25.4</strong>, <span class="math notranslate nohighlight">\(x_{k}\)</span> and <span class="math notranslate nohighlight">\(P_{k}\)</span> are the position and magnitude of moving load <span class="math notranslate nohighlight">\(k\)</span>, with <span class="math notranslate nohighlight">\(k = 1,...,N\)</span>. The distance from the first load is <span class="math notranslate nohighlight">\(l_{k}\)</span>, and <span class="math notranslate nohighlight">\(m\)</span> is the number of loads. For constant speed, express the loading by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p(x,t)=\sum_{k=1}^{N} p_k\delta(x-v(t-t_k))\Pi_{L/v}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.35)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\delta(x)\)</span> is the Dirac delta function and <span class="math notranslate nohighlight">\(\Pi_{T}(t)\)</span> is the time window defined by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Pi_T(t)=H(t)-H(t-T)=\begin{cases}1&amp;0\le t&lt;T\\0&amp;\text{otherwise}\end{cases}&#92;)</span></td>
+<td class="equation-number">(25.36)</td>
+</tr>
+</table>
+</div><p>The crossing time of one load is <span class="math notranslate nohighlight">\(L/v\)</span>, and the arrival time <span class="math notranslate nohighlight">\(t_{k}\)</span> is defined by <span class="math notranslate nohighlight">\(t_{k} = L_{k}/v\)</span>.</p>
+<p>The loading term in Eq. (25.35) gives the beam equation. The governing equation and its boundary and initial conditions follow.</p>
+<p>Governing equation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m\frac{\partial^2u}{\partial t^2}+EI\frac{\partial^4u}{\partial x^4}=\sum_{k=1}^{N} p_k\delta(x-x_k)\Pi_{T_d}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.37)</td>
+</tr>
+</table>
+</div><p>Boundary conditions</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(0,t)=u''(0,t)=u(L,t)=u''(L,t)=0&#92;)</span></td>
+<td class="equation-number">(25.38)</td>
+</tr>
+</table>
+</div><p>Initial conditions</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,0)=\dot u(x,0)=0&#92;)</span></td>
+<td class="equation-number">(25.39)</td>
+</tr>
+</table>
+</div><p>Free vibration analysis gives the natural frequencies and mode shapes</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}&#92;)</span>,<span class="math notranslate nohighlight">&#92;(\phi_n(x)=\sin\frac{n\pi x}{L}&#92;)</span></td>
+<td class="equation-number">(25.40)</td>
+</tr>
+</table>
+</div><p>Express the bridge response <span class="math notranslate nohighlight">\(u(x,t)\)</span> in these modes as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.41)</td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(q_{n}(t)\)</span> is a generalized coordinate. In terms of <span class="math notranslate nohighlight">\(q_{n}(t)\)</span>, the bridge equation becomes</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+K_nq_n(t)=P_n(t);\qquad q_n(0)=0,\quad\dot q_n(0)=0&#92;)</span></td>
+<td class="equation-number">(25.42)</td>
+</tr>
+</table>
+</div><p>where</p>
+<p><span class="math notranslate nohighlight">\(M_n=\frac{mL}{2}\)</span>, <span class="math notranslate nohighlight">\(K_n=\frac{n^4\pi^4 EI}{2L^3}\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}P_n(t)&amp;=\int_0^L\phi_n(x)p(x,t)\,dx=\sum_{k=1}^{N} p_k\Pi_{L/v}(t-t_k)\phi(v(t-t_k))\\&amp;=\sum_{k=1}^{N} p_k\Pi_{L/v}(t-t_k)\sin\frac{n\pi v(t-t_k)}{L}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.43)</td>
+</tr>
+</table>
+</div><p>Introducing modal damping gives the following equations in generalized coordinates.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+C_n\dot q_n(t)+K_nq_n(t)=\sum_{k=1}^{n}p_k\Pi_{L/v}(t-t_k)\sin\frac{n\pi v(t-t_k)}{L}&#92;)</span></td>
+<td class="equation-number">(25.44)</td>
+</tr>
+</table>
+</div><p>For a single load <span class="math notranslate nohighlight">\(p\)</span> (<span class="math notranslate nohighlight">\(N = 1\)</span>) without damping, the expressions reduce to</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+K_nq_n(t)=P_n(t)=p\Pi_{L/v}(t)\sin\frac{n\pi vt}{L}&#92;)</span></td>
+<td class="equation-number">(25.45)</td>
+</tr>
+</table>
+</div><p>Duhamel integration gives the analytical solution over the forced vibration interval (<span class="math notranslate nohighlight">\(t \leq L/v\)</span>).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)&amp;=\frac{1}{M_n\omega_n}\int_0^t P_n(\tau)\sin[\omega_n(t-\tau)]\,d\tau\\&amp;=\frac{p}{M_n\omega_n}\int_0^t\sin\frac{n\pi v\tau}{L}\sin[\omega_n(t-\tau)]\,d\tau\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.46)</td>
+</tr>
+</table>
+</div><p>Solving Eq. (25.45) gives</p>
+<p>(1) For <span class="math notranslate nohighlight">\(\omega_{n} \neq \frac{n\pi v}{L}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[\sin\frac{n\pi vt}{L}-\frac{n\pi v}{\omega_n L}\sin\omega_nt\right]&#92;)</span></td>
+<td class="equation-number">(25.47)</td>
+</tr>
+</table>
+</div><p>(2) <span class="math notranslate nohighlight">\(\omega_{n} = \frac{n\pi v}{L}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+qₙ(t) = \frac{p}{2M_{n}{\omega_{n}}^{2}}\lbrack\sin(\omega_{n}t) - \omega_{n}t\cos(\omega_{n}t)\rbrack
+
+\]</div><span class="equation-number">(25.48)</span></div>
+<p>From Eq. (25.47), at <span class="math notranslate nohighlight">\(t = L/v\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t=L/v)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-\frac{n\pi v}{\omega_n L}\sin\frac{\omega_n L}{v}\right]&#92;)</span></td>
+<td class="equation-number">(25.49)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot q_n(t=L/v)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[\frac{n\pi v}{L}(-1)^n-\frac{n\pi v}{L}\cos\frac{\omega_n L}{v}\right]&#92;)</span></td>
+<td class="equation-number">(25.50)</td>
+</tr>
+</table>
+</div><p>For the free vibration interval (<span class="math notranslate nohighlight">\(t \geq L/v\)</span>), use the free vibration equation</p>
+<div class="math notranslate nohighlight">
+\[
+q_n(t)=A\cos\omega_nt+B\sin\omega_nt
+\]</div>
+<p>with initial conditions taken from the forced response at <span class="math notranslate nohighlight">\(t = L/v\)</span> in Eqs. (25.49) and (25.50). This gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\frac{n\pi v}{\omega_n L}\left[(-1)^n\sin\omega_n(t-L/v)-\sin\omega_nt\right]&#92;)</span></td>
+<td class="equation-number">(25.51)</td>
+</tr>
+</table>
+</div><p>Applying the same procedure to Eq. (25.48) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{p}{M_n\omega_n}\left\{\frac{1}{4\omega_n}\left[\sin\omega_nt-\sin\omega_n(t-2L/v)\right]-\frac{L}{2v}\cos\omega_nt\right\}&#92;)</span></td>
+<td class="equation-number">(25.52)</td>
+</tr>
+</table>
+</div><p>In summary, the analytical solution for a single moving load is</p>
+<p>(1) For <span class="math notranslate nohighlight">\(\omega_{n} \neq \frac{n\pi v}{L}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\begin{cases}\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[\sin\frac{n\pi vt}{L}-\frac{n\pi v}{\omega_n L}\sin\omega_nt\right],&amp;0\le t\le L/v\\\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\frac{n\pi v}{\omega_n L}\left[(-1)^n\sin\omega_n(t-L/v)-\sin\omega_nt\right],&amp;t\ge L/v\end{cases}&#92;)</span></td>
+<td class="equation-number">(25.53)</td>
+</tr>
+</table>
+</div><p>or</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sin\frac{n\pi vt}{L}\Pi_{L/v}(t)-\frac{n\pi v}{\omega_n L}\sin(\omega_nt)H(t)\\&amp;+(-1)^n\frac{n\pi v}{\omega_n L}\sin\omega_n(t-L/v)H(t-L/v)\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.54)</td>
+</tr>
+</table>
+</div><p>(2) <span class="math notranslate nohighlight">\(\omega_{n} = \frac{n\pi v}{L}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} qₙ(t) = \frac{p}{2M_{n}{\omega_{n}}^{2}}\lbrack\sin(\omega_{n}t) - \omega_{n}t\cos(\omega_{n}t)\rbrack\text{0 ≤ t ≤ T} \\ qₙ(t) = - \frac{pT}{2M_{n}\omega_{n}}\cos(\omega_{n}t)\text{t ≥ T; T = L/v, ωₙT = nπ} \end{array}
+
+\]</div><span class="equation-number">(25.55)</span></div>
+<p>Using Eq. (25.46), obtain the following undamped solution for multiple moving loads.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\sum_{k=1}^{N} p_k\bigg[&amp;\sin\frac{n\pi v(t-t_k)}{L}\Pi_{L/v}(t-t_k)-\frac{n\pi v}{\omega_n L}\sin\omega_n(t-t_k)H(t-t_k)\\&amp;+(-1)^n\frac{n\pi v}{\omega_n L}\sin\omega_n(t-t_k-L/v)H(t-t_k-L/v)\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.56)</td>
+</tr>
+</table>
+</div><p>The first term on the right of Eq. (25.56) acts while an axle is on the bridge. The second acts after its entry and the third after its exit.</p>
+<p>For identical axle loads p at spacing d, let <span class="math notranslate nohighlight">\(t_k=(k-1)d/v\)</span> and <span class="math notranslate nohighlight">\(T=L/v\)</span>. Let r(t) count axles that have entered by time t and s(t) those currently on the bridge. Then <span class="math notranslate nohighlight">\(0\le s\le r\le N\)</span> and r−s axles have left.</p>
+<p>Entry occurs at <span class="math notranslate nohighlight">\(t_k\)</span> and exit at <span class="math notranslate nohighlight">\(t_k+T\)</span>. Sort both event types by time to define intervals and update r and s on each interval.</p>
+<p>Axles currently on the bridge have indices k = r−s+1, …, r. Those that have entered have k = 1, …, r, and those that have exited have k = 1, …, r−s. An empty sum is zero. For <span class="math notranslate nohighlight">\(a_n=n\pi v/L\ne\omega_n\)</span>, Eq. (25.56) becomes</p>
+<ol class="arabic simple">
+<li><p>During passage: <span class="math notranslate nohighlight">\(0\le t&lt;t_N+T\)</span>, r = r(t), s = s(t)</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sum_{k=r-s+1}^r\sin\frac{n\pi v(t-t_k)}{L}-\frac{n\pi v}{\omega_n L}\sum_{k=1}^r\sin\omega_n(t-t_k)\\&amp;+(-1)^n\frac{n\pi v}{\omega_n L}\sum_{k=1}^{r-s}\sin\omega_n(t-t_k-L/v)\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.57)</td>
+</tr>
+</table>
+</div><ol class="arabic simple" start="2">
+<li><p>After the last axle exits: <span class="math notranslate nohighlight">\(t\ge t_N+T\)</span>, r = N, s = 0</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-\frac{n\pi v}{\omega_n L}\sum_{k=1}^{N}\sin\omega_n(t-t_k)+(-1)^n\frac{n\pi v}{\omega_n L}\sum_{k=1}^{N}\sin\omega_n(t-t_k-L/v)\right]&#92;)</span></td>
+<td class="equation-number">(25.58)</td>
+</tr>
+</table>
+</div><p>Applying the relation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sin A+\sin B=2\sin\frac{A+B}{2}\cos\frac{A-B}{2}&#92;)</span></td>
+<td class="equation-number">(25.59)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sin A-\sin B=2\cos\frac{A+B}{2}\sin\frac{A-B}{2}&#92;)</span></td>
+<td class="equation-number">(25.60)</td>
+</tr>
+</table>
+</div><p>to Eqs. (25.57) and (25.58) gives</p>
+<p>(1) Odd n</p>
+<ol class="arabic simple">
+<li><p>During passage: <span class="math notranslate nohighlight">\(0\le t&lt;t_N+T\)</span>, r = r(t), s = s(t)</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sum_{k=r-s+1}^r\sin\frac{n\pi v(t-t_k)}{L}-\frac{n\pi v}{\omega_n L}\sum_{k=r-s+1}^r\sin\omega_n(t-t_k)\\&amp;-2\frac{n\pi v}{\omega_n L}\cos\frac{\omega_n L}{2v}\sum_{k=1}^{r-s}\sin\omega_n(t-t_k-L/(2v))\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.61)</td>
+</tr>
+</table>
+</div><ol class="arabic simple" start="2">
+<li><p>After the last axle exits: <span class="math notranslate nohighlight">\(t\ge t_N+T\)</span>, r = N, s = 0</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-2\frac{n\pi v}{\omega_n L}\cos\frac{\omega_n L}{2v}\sum_{k=1}^{N}\sin\omega_n(t-t_k-L/(2v))\right]&#92;)</span></td>
+<td class="equation-number">(25.62)</td>
+</tr>
+</table>
+</div><p>(2) Even n</p>
+<ol class="arabic simple">
+<li><p>During passage: <span class="math notranslate nohighlight">\(0\le t&lt;t_N+T\)</span>, r = r(t), s = s(t)</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sum_{k=r-s+1}^r\sin\frac{n\pi v(t-t_k)}{L}-\frac{n\pi v}{\omega_n L}\sum_{k=r-s+1}^r\sin\omega_n(t-t_k)\\&amp;-2\frac{n\pi v}{\omega_n L}\sin\frac{\omega_n L}{2v}\sum_{k=1}^{r-s}\cos\omega_n(t-t_k-L/(2v))\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.63)</td>
+</tr>
+</table>
+</div><ol class="arabic simple" start="2">
+<li><p>After the last axle exits: <span class="math notranslate nohighlight">\(t\ge t_N+T\)</span>, r = N, s = 0</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-2\frac{n\pi v}{\omega_n L}\sin\frac{\omega_n L}{2v}\sum_{k=1}^{N}\cos\omega_n(t-t_k-L/(2v))\right]&#92;)</span></td>
+<td class="equation-number">(25.64)</td>
+</tr>
+</table>
+</div><p>Using the trigonometric identities in Mangulis’ Handbook (1965)</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sum_{k=1}^{N}\sin(\alpha+k\theta)=\frac{-\sin\alpha+\sin(\alpha+\theta)-\sin(\alpha+(N+1)\theta)+\sin(\alpha+N\theta)}{2(1-\cos\theta)}&#92;)</span></td>
+<td class="equation-number">(25.65)</td>
+</tr>
+</table>
+</div><p>with Eq. (25.60) and the following relation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\cos A-\cos B=-2\sin\frac{A+B}{2}\sin\frac{A-B}{2}&#92;)</span></td>
+<td class="equation-number">(25.66)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(1-\cos A=2\sin^2\frac{A}{2}&#92;)</span></td>
+<td class="equation-number">(25.67)</td>
+</tr>
+</table>
+</div><p>gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sum_{k=m}^N\sin(\alpha-k\theta)=\frac{\sin[(N-m+1)\theta/2]\sin[\alpha-(N+m)\theta/2]}{\sin(\theta/2)}&#92;)</span></td>
+<td class="equation-number">(25.68)</td>
+</tr>
+</table>
+</div><p>Since <span class="math notranslate nohighlight">\(sin(\alpha + \pi/2 - k\theta) = cos(\alpha - k\theta)\)</span>, the following also holds.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sum_{k=m}^N\cos(\alpha-k\theta)=\frac{\sin[(N-m+1)\theta/2]\cos[\alpha-(N+m)\theta/2]}{\sin(\theta/2)}&#92;)</span></td>
+<td class="equation-number">(25.69)</td>
+</tr>
+</table>
+</div><p>For odd n, apply Eq. (25.68) to each sine sum in Eq. (25.61) to obtain</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\begin{aligned}\sum_{k=r-s+1}^r\sin\left[\frac{n\pi v}{L}(t-t_k)\right]&amp;=\sum_{k=p-s+1}^{r}\sin\left[\frac{n\pi v}{L}(t-(k-1)d/v)\right]\\&amp;=\frac{\sin(sn\pi d/(2L))}{\sin(n\pi d/(2L))}\sin\left[\frac{n\pi v}{L}(t-(2r-s-1)d/(2v))\right]\end{aligned}\end{split}
+\]</div>
+<p><span class="math notranslate nohighlight">\(\begin{aligned}\sum_{k=r-s+1}^r\sin\omega_n(t-t_k)&amp;=\sum_{k=r-s+1}^r\sin\omega_n(t-(k-1)d/v)\\&amp;=\frac{\sin(s\omega_n d/(2v))}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(2r-s-1)d/(2v))\right]\end{aligned}\)</span> <span class="math notranslate nohighlight">\(\begin{aligned}\sum_{k=1}^{r-s}\sin\omega_n(t-t_k-L/(2v))&amp;=\sum_{k=1}^{r-s}\sin\omega_n(t-(k-1)d/v-L/(2v))\\&amp;=\frac{\sin[(r-s)\omega_n d/(2v)]}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(r-s-1)d/(2v)-L/(2v))\right]\end{aligned}\)</span></p>
+<p>Substitution of these finite sums into Eq. (25.61) gives Eq. (25.70).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\frac{\sin(sn\pi d/(2L))}{\sin(n\pi d/(2L))}\sin\left[\frac{n\pi v}{L}(t-(2r+s-1)d/(2v))\right]\\&amp;-\frac{n\pi v}{\omega_n L}\frac{\sin(s\omega_n d/(2v))}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(2r+s-1)d/(2v))\right]\\&amp;-2\frac{n\pi v}{\omega_n L}\cos\frac{\omega_nL}{2v}\frac{\sin[(r-s)\omega_n d/(2v)]}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(r-s-1)d/(2v)-L/(2v))\right]\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.70)</td>
+</tr>
+</table>
+</div><p>Before interpreting the terms in Eq. (25.70), consider their common factor</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f(\theta)=\frac{\sin n\theta}{\sin\theta}&#92;)</span></td>
+<td class="equation-number">(25.71)</td>
+</tr>
+</table>
+</div><p>At <span class="math notranslate nohighlight">\(\theta=j\pi\)</span>, interpret Eq. (25.71) by continuity. For a positive integer q, <span class="math notranslate nohighlight">\(\lim_{\theta \rightarrow j\pi}\frac{\sin(q\theta)}{\sin(\theta)} = q{( - 1)}^{(q - 1)j}\)</span>. If only the numerator vanishes, the ratio is zero.</p>
+<p>Equation (25.70) assumes <span class="math notranslate nohighlight">\(a_n=n\pi v/L\ne\omega_n\)</span>. Phase alignment due to axle spacing satisfies the condition below. This differs from single-load resonance at <span class="math notranslate nohighlight">\(a_n=\omega_n\)</span>. For finitely many axles, the trigonometric sum has a finite limit even at a zero denominator.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\omega_{n}d}{2v} = j\pi,v = \frac{f_{n}d}{j}\text{j = 1,2,…}&#92;)</span></td>
+<td class="equation-number">(25.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_{n,exit}(t) = - \frac{\frac{2p}{mL}}{{\omega_{n}}^{2} - {a_{n}}^{2}}\frac{2a_{n}}{\omega_{n}}(r - s)\cos(\frac{\omega_{n}T}{2})\sin(\omega_{n}(t - \frac{T}{2}))&#92;)</span></td>
+<td class="equation-number">(25.73)</td>
+</tr>
+</table>
+</div><p>For odd n satisfying Eq. (25.72), Eq. (25.73) gives the contribution from axles that have exited. After all N axles leave, the free vibration amplitude is given below. The largest response during passage may be different.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+A_{n}^{\text{free}} = \frac{4pa_{n}N}{mL\omega_{n}|{\omega_{n}}^{2} - {a_{n}}^{2}|}|\cos(\frac{\omega_{n}T}{2})|
+
+\]</div><span class="equation-number">(25.74)</span></div>
+<p>For odd modes with <span class="math notranslate nohighlight">\(a_n\ne\omega_n\)</span>, the conditions are</p>
+<ol class="arabic simple">
+<li><p>Axle-spacing resonance: <span class="math notranslate nohighlight">\(\omega_n d/(2v)=j\pi\)</span>, j = 1, 2, …</p></li>
+</ol>
+<p>Resonant speed: <span class="math notranslate nohighlight">\(v=f_n d/j\)</span>. The first mode has its principal resonance at <span class="math notranslate nohighlight">\(v=f_1 d\)</span>.</p>
+<ol class="arabic simple" start="2">
+<li><p>The phase factor in the residual free vibration amplitude is <span class="math notranslate nohighlight">\(|\cos(\omega_n L/(2v))|\)</span>. A value of one means no phase cancellation.</p></li>
+</ol>
+<p>For n = 1 and <span class="math notranslate nohighlight">\(v=f_1 d\)</span>, the lengths with unit phase factor are <span class="math notranslate nohighlight">\(L_r=jd\)</span>, j = 1, 2, …</p>
+<ol class="arabic simple" start="3">
+<li><p>Residual free vibration vanishes for <span class="math notranslate nohighlight">\(\cos(\omega_n L/(2v))=0\)</span>, provided <span class="math notranslate nohighlight">\(a_n\ne\omega_n\)</span>.</p></li>
+</ol>
+<p>For n = 1 and <span class="math notranslate nohighlight">\(v=f_1 d\)</span>, the cancellation lengths are <span class="math notranslate nohighlight">\(L_c=(j+0.5)d\)</span>, j = 1, 2, …</p>
+<p>At L = 0.5d, <span class="math notranslate nohighlight">\(a_1=\omega_1\)</span>, so the cancellation expression is inapplicable. Use the resonant solution (25.55) or its superposition over loads.</p>
+</section>
+<section id="static-moving-load-analysis">
+<span id="2532-static-moving-load-analysis"></span><h3>25.3.2 Static moving-load analysis<a class="headerlink" href="#static-moving-load-analysis" title="Link to this heading"></a></h3>
+<p>Omit dynamic effects for static moving-load analysis. For a prismatic beam (<span class="math notranslate nohighlight">\(EI(x) = const.\)</span>), the governing equation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(EI\frac{\partial^4u}{\partial x^4}=\sum_{k=1}^n P_k\delta(x-x_k)\Pi_{L/v}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.75)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(u = u(x,t)\)</span>, <span class="math notranslate nohighlight">\(x_{k}(t) = v(t - t_{k})\)</span>, and <span class="math notranslate nohighlight">\(t_{k} = l_{k}/v\)</span>. The boundary conditions are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(0)=u''(0)=u(L,t)=u''(L,t)=0&#92;)</span></td>
+<td class="equation-number">(25.76)</td>
+</tr>
+</table>
+</div><p>Integrating Eq. (25.75) gives</p>
+<div class="math notranslate nohighlight">
+\[
+u''(x)=\sum_{k=1}^{n_c}\frac{P_k}{EI}(x-x_k)H(x-x_k)\Pi_{L/v}(t-t_k)+C_1x+C_2
+\]</div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u(x)=\sum_{k=1}^{n_c}\frac{P_k}{6EI}(x-x_k)^3H(x-x_k)\Pi_{L/v}(t-t_k)+\frac{C_1}{6}x^3+\frac{C_2}{2}x^2+C_3x+C_4
+
+\]</div><span class="equation-number">(25.76a)</span></div>
+<p>Determine <span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(C_{2}\)</span>, <span class="math notranslate nohighlight">\(C_{3}\)</span>, and <span class="math notranslate nohighlight">\(C_{4}\)</span> from the boundary conditions.</p>
+<div class="math notranslate nohighlight">
+\[
+C_1=-\sum_{k=1}^{n_c}\frac{P_k(L-x_k)}{EIL}\Pi_{L/v}(t-t_k),\quad C_2=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_3=-\sum_{k=1}^{n_c}\frac{P_k(L-x_k)}{6EIL}((L-x_k)^2-L^2)\Pi_{L/v}(t-t_k),\quad C_4=0
+\]</div>
+<p>The resulting solution is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{k=1}^{n_c}\frac{P_k}{6EI}\left[(x-x_k)^3H(x-x_k)+\frac{(L-x_k)x}{L}(L^2-x^2-(L-x_k)^2)\right]\Pi_{L/v}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.77)</td>
+</tr>
+</table>
+</div></section>
+<section id="vehiclebridge-interaction">
+<span id="2533-vehiclebridge-interaction"></span><h3>25.3.3 Vehicle–bridge interaction<a class="headerlink" href="#vehiclebridge-interaction" title="Link to this heading"></a></h3>
+<p><img alt="" src="../../Theory/media/TM-25/image107.png" /></p>
+<p class="caption-below"><strong>Figure 25.5</strong> Train of single-degree-of-freedom models</p>
+<p>The governing equations for single-degree-of-freedom vehicles traveling along the beam are</p>
+<p>Beam</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+EI\frac{\partial^4u}{\partial x^4}=\sum_{\substack{k=1\\0\le x_k\le L}}^n f_{bk}(t)\delta(x-x_k)&#92;)</span></td>
+<td class="equation-number">(25.78)</td>
+</tr>
+</table>
+</div><p>Vehicle <span class="math notranslate nohighlight">\(k\)</span></p>
+<p><span class="math notranslate nohighlight">\(\begin{bmatrix}m_{vk}&amp;0\\0&amp;0\end{bmatrix}\begin{Bmatrix}\ddot u_{vk}\\\ddot u_{ck}\end{Bmatrix}+\begin{bmatrix}c_{vk}&amp;-c_{vk}\\-c_{vk}&amp;c_{vk}\end{bmatrix}\begin{Bmatrix}\dot u_{vk}\\\dot u_{ck}\end{Bmatrix}+\begin{bmatrix}k_{vk}&amp;-k_{vk}\\-k_{vk}&amp;k_{vk}\end{bmatrix}\begin{Bmatrix}u_{vk}\\u_{ck}\end{Bmatrix}=\begin{Bmatrix}P_k-m_{vk}g\\ f_{vk}(t)\end{Bmatrix}\)</span> for <span class="math notranslate nohighlight">\(0 \leq x_{k} \leq L\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m_{vk}\ddot u_{vk}+c_{vk}\dot u_{vi}+k_{vk}u_{vk}=P_k-m_{vk}g&#92;)</span>for otherwise</td>
+<td class="equation-number">(25.79)</td>
+</tr>
+</table>
+</div><p>The interaction forces <span class="math notranslate nohighlight">\(f_{vk}\)</span> and <span class="math notranslate nohighlight">\(f_{bk}\)</span> act while the vehicle is on the beam (<span class="math notranslate nohighlight">\(0 \leq x_{k} \leq L\)</span>) and satisfy equilibrium:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{vk}(t)+f_{bk}(t)=0&#92;)</span>subject to <span class="math notranslate nohighlight">&#92;(0 \leq x_{k} \leq L&#92;)</span></td>
+<td class="equation-number">(25.80)</td>
+</tr>
+</table>
+</div><p>Contact compatibility while the vehicle is on the beam (<span class="math notranslate nohighlight">\(0 \leq x_{k} \leq L\)</span>) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u_{ck}(t)=\left.u(x,t)\right|_{x=x_k}&#92;)</span>subject to <span class="math notranslate nohighlight">&#92;(0\le x_k\le L&#92;)</span></td>
+<td class="equation-number">(25.81)</td>
+</tr>
+</table>
+</div><p>In the vehicle equation (25.79), assume zero additional external force <span class="math notranslate nohighlight">\(P_k=0\)</span> before entry and static equilibrium under self-weight. The initial conditions are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u_v(0)=u_{v,st}=-m_vg/k_v&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\dot u_v(0)=0&#92;)</span></td>
+<td class="equation-number">(25.82)</td>
+</tr>
+</table>
+</div><p>Expand the bridge response in free vibration modes:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)=\boldsymbol{\varphi}(x)\mathbf{q}(t)=\begin{bmatrix}\phi_1(x)&amp;\phi_2(x)&amp;\cdots\end{bmatrix}\begin{Bmatrix}q_1(t)\\q_2(t)\\\vdots\end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.83)</td>
+</tr>
+</table>
+</div><p>For a simply supported beam the modes and frequencies are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi_n(x)=\sin\frac{n\pi x}{L}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}&#92;)</span></td>
+<td class="equation-number">(25.84)</td>
+</tr>
+</table>
+</div><p>Including modal damping gives the beam modal equations</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td colspan="4"><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+C_n\dot q_n(t)+K_nq_n(t)=P_n(t)&#92;)</span></td>
+<td class="equation-number">(25.85)</td>
+</tr>
+<tr>
+<td colspan="2">where,</td>
+<td><span class="math notranslate nohighlight">&#92;(M_n=\frac{mL}{2}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(K_n=\frac{n^4\pi^4 EI}{2L^3}&#92;)</span>,</td>
+<td><span class="math notranslate nohighlight">&#92;(C_n=2M_n\omega_n\xi_n&#92;)</span></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td colspan="2"></td>
+<td colspan="2"><span class="math notranslate nohighlight">&#92;(P_n(t)=\sum_{\substack{k=1\\0\le x_k\le L}}^n\phi_n(x_k)f_{bk}(t)&#92;)</span></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td></td>
+<td colspan="4"></td>
+<td class="equation-number">(25.86)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div><p>With m retained modes, the matrix form is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}^*\ddot{\mathbf{q}}+\mathbf{C}^*\dot{\mathbf{q}}+\mathbf{K}^*\mathbf{q}=\sum_{\substack{k=1\\0\le x_k\le L}}^n\boldsymbol{\varphi}_k^T f_{bk}
+
+\]</div><span class="equation-number">(25.86a)</span></div>
+<p>or</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}M_1&amp;&amp;&amp;0\\&amp;M_2&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;M_m\end{bmatrix}\begin{Bmatrix}\ddot q_1\\\ddot q_2\\\vdots\\\ddot q_m\end{Bmatrix}+\begin{bmatrix}C_1&amp;&amp;&amp;0\\&amp;C_1&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;C_m\end{bmatrix}\begin{Bmatrix}\dot q_1\\\dot q_2\\\vdots\\\dot q_m\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}K_1&amp;&amp;&amp;0\\&amp;K_1&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;K_m\end{bmatrix}\begin{Bmatrix}q_1\\q_2\\\vdots\\q_m\end{Bmatrix}=\sum_{\substack{k=1\\0\le x_k\le L}}^n\begin{bmatrix}\phi_1(x_k)\\\phi_2(x_k)\\\vdots\\\phi_m(x_k)\end{bmatrix}f_{bk}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.87)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(M^{*}\)</span> and <span class="math notranslate nohighlight">\(K^{*}\)</span> are m × m diagonal matrices and <span class="math notranslate nohighlight">\(f_{b}(t)\)</span> is an n × 1 vector. The vehicle DOF is <span class="math notranslate nohighlight">\(n\)</span>. From compatibility, the contact displacement and its time derivative are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u_{ck}(t)=\begin{bmatrix}\phi_1(x_k)&amp;\phi_2(x_k)&amp;\cdots&amp;\phi_m(x_k)\end{bmatrix}\begin{Bmatrix}q_1\\q_2\\\vdots\\q_m\end{Bmatrix}=\boldsymbol{\varphi}_k\mathbf{q}=\boldsymbol{\varphi}(x_k(t))\mathbf{q}&#92;)</span></td>
+<td class="equation-number">(25.88)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot u_{ck}(t)=\boldsymbol{\varphi}(x_k(t))\dot{\mathbf{q}}+v\boldsymbol{\varphi}'(x_k(t))\mathbf{q}=\boldsymbol{\varphi}_k\dot{\mathbf{q}}+v\boldsymbol{\varphi}'_k\mathbf{q}&#92;)</span></td>
+<td class="equation-number">(25.89)</td>
+</tr>
+</table>
+</div><p>For vehicle k, partition Eq. (25.79) as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m_{vk}\ddot u_{vk}+c_{vk}\dot u_{vk}-c_{vk}\dot u_{ck}+k_{vk}u_{vk}-k_{vk}u_{ck}=P_k-m_{vk}g&#92;)</span></td>
+<td class="equation-number">(25.90)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{vk}(t)=-c_{vk}\dot u_{vk}+c_{vk}\dot u_{ck}-k_{vk}u_{vk}+k_{vk}u_{ck}&#92;)</span></td>
+<td class="equation-number">(25.91)</td>
+</tr>
+</table>
+</div><p>Applying compatibility (25.88) and (25.89) and equilibrium (25.80) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m_{vk}\ddot u_{vk}+c_{vk}\dot u_{vk}+k_{vk}u_{vk}-c_{vk}(\boldsymbol{\varphi}_k\dot{\mathbf{q}}+v\boldsymbol{\varphi}'_k\mathbf{q})-k_{vk}\boldsymbol{\varphi}_k\mathbf{q}=P_k-m_{vk}g&#92;)</span></td>
+<td class="equation-number">(25.92)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{bk}(t)=-f_{vk}(t)=c_{vk}\dot u_{vk}+k_{vk}u_{vk}-c_{vk}(\boldsymbol{\varphi}_k\dot{\mathbf{q}}+v\boldsymbol{\varphi}'_k\mathbf{q})-k_{vk}\boldsymbol{\varphi}_k\mathbf{q}&#92;)</span></td>
+<td class="equation-number">(25.93)</td>
+</tr>
+</table>
+</div><p>Substituting Eq. (25.93) on the right of Eq. (25.87) and combining with Eq. (25.92) gives the coupled equations of motion</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}^*&amp;\mathbf0\\\mathbf0&amp;\mathbf{m}_v\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{q}}\\\ddot{\mathbf{u}}_v\end{Bmatrix}+\left(\begin{bmatrix}\mathbf{K}^*&amp;\mathbf0\\\mathbf0&amp;\mathbf{c}_v\end{bmatrix}+\mathbf{C}(t)\right)\begin{Bmatrix}\dot{\mathbf{q}}\\\dot{\mathbf{u}}_v\end{Bmatrix}\\&amp;\quad+\left(\begin{bmatrix}\mathbf{K}^*&amp;\mathbf0\\\mathbf0&amp;\mathbf{k}_v\end{bmatrix}+\mathbf{K}(t)\right)\begin{Bmatrix}\mathbf{q}\\\mathbf{u}_v\end{Bmatrix}=\begin{Bmatrix}\mathbf0\\\mathbf{P}-g\mathbf{m}_v\mathbf1\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.94)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}_v=\begin{bmatrix}m_{v1}&amp;&amp;&amp;0\\&amp;m_{v2}&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;m_{vn}\end{bmatrix}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\mathbf{c}_v=\begin{bmatrix}c_{v1}&amp;&amp;&amp;0\\&amp;c_{v2}&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;c_{vn}\end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{k}_v=\begin{bmatrix}k_{v1}&amp;&amp;&amp;0\\&amp;k_{v2}&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;k_{vn}\end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.95)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_{v} = \left\lbrack \begin{array}{r} u_{v1} \\ u_{v2} \\  \vdots \\ u_{vN} \end{array} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(25.96)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\mathbf{c}_k(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\begin{bmatrix}\boldsymbol{\varphi}_k^Tc_{vk}\boldsymbol{\varphi}_k&amp;-\boldsymbol{\varphi}_k^T c_{vk}\\-c_{vk}\boldsymbol{\varphi}_k&amp;0\end{bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(25.97)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\mathbf{k}_k(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\begin{bmatrix}\boldsymbol{\varphi}_k^Tk_{vk}\boldsymbol{\varphi}_k+v\boldsymbol{\varphi}_k^T c_{vk}\boldsymbol{\varphi}'_k&amp;-\boldsymbol{\varphi}_k^Tk_{vk}\\-k_{vk}\boldsymbol{\varphi}_k-vc_{vk}\boldsymbol{\varphi}'_k&amp;0\end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.98)</td>
+</tr>
+</table>
+</div><p>In Eqs. (25.97) and (25.98), U denotes assembly. The matrices <span class="math notranslate nohighlight">\(c_{k}\)</span> and <span class="math notranslate nohighlight">\(k_{k}\)</span> are (m+1) × (m+1), with the last row and column corresponding to the contacting vehicle DOF. Damping and stiffness in Eq. (25.94) combine time-invariant matrices with the time-varying terms (25.97) and (25.98). The stiffness in Eq. (25.98) includes the derivative of the mode shape at the moving contact point and is nonsymmetric. With a spring alone and no contact damper, the mode-shape derivative drops out and <span class="math notranslate nohighlight">\(K(t)\)</span> is symmetric.</p>
+<p>For one retained mode with a spring-only connection, the result is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix}M_1&amp;0\\0&amp;m_v\end{bmatrix}\begin{Bmatrix}\ddot q_1\\\ddot u_v\end{Bmatrix}+\begin{bmatrix}K_1+k_v\sin^2\frac{\pi vt}{L}&amp;-k_v\sin\frac{\pi vt}{L}\\-k_v\sin\frac{\pi vt}{L}&amp;k_v\end{bmatrix}\begin{Bmatrix}q_1\\u_v\end{Bmatrix}=\begin{Bmatrix}0\\-m_vg\end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.99)</td>
+</tr>
+</table>
+</div><p>Biggs (1964) derived the following coupled equations for spring contact, a single bridge mode, and a relative vehicle displacement.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix}\ddot q_1\\\ddot z\end{Bmatrix}+\begin{bmatrix}\omega_1^2+2\omega_v^2\frac{m_v}{mL}\sin^2\frac{\pi vt}{L}&amp;-2\omega_v^2\frac{m_v}{mL}\sin\frac{\pi vt}{L}\\-\omega_v^2\sin\frac{\pi vt}{L}&amp;\omega_v^2\end{bmatrix}\begin{Bmatrix}q_1\\z\end{Bmatrix}=\begin{Bmatrix}-\frac{2m_vg}{mL}\sin\frac{\pi vt}{L}\\0\end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.100)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(w_{1} = \sqrt{K_{1}/M_{1}}\)</span> and <span class="math notranslate nohighlight">\(w_{v} = \sqrt{k_{v}/m_{v}}\)</span>. The right-hand load vector differs from Eq. (25.99) because Biggs measures the vehicle response <span class="math notranslate nohighlight">\(z\)</span> from static equilibrium under self-weight (<span class="math notranslate nohighlight">\(z = u_{v} - u_{v,st} = u_{v} + m_{v}g/k_{v}\)</span>). The equations are equivalent. Equation (25.99) uses the static equilibrium state for its initial conditions; the initial value of <span class="math notranslate nohighlight">\(z\)</span> in Eq. (25.100) is zero.</p>
+<p>The present formulation uses total vehicle displacement so that the static response remains available when nonlinear vehicle suspensions are included.</p>
+</section>
+</section>
+<section id="finite-element-analysis-of-vehiclebridge-interaction">
+<span id="254-finite-element-analysis-of-vehiclebridge-interaction"></span><h2>25.4 Finite Element Analysis of Vehicle–Bridge Interaction<a class="headerlink" href="#finite-element-analysis-of-vehiclebridge-interaction" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="2541-overview"></span><h3>25.4.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Analytical mode functions as used in Chapter 2 are available for simple boundaries such as a simply supported beam. More general geometries require finite elements. A direct method solves a single coupled dynamic system, while an iterative method solves separate bridge and vehicle systems until contact equilibrium is satisfied. Most interaction analyses concern service loads, where material or geometric nonlinearity is often unnecessary. Damping, which strongly affects the dynamic response, is commonly specified by bridge modal damping ratios.</p>
+</section>
+<section id="formulation">
+<span id="2542-formulation"></span><h3>25.4.2 Formulation<a class="headerlink" href="#formulation" title="Link to this heading"></a></h3>
+<p>The bridge and vehicle equations of motion are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{M}_b\ddot{\mathbf{U}}_b+\mathbf{C}_b\dot{\mathbf{U}}_b+\mathbf{K}_b\mathbf{U}_b=\mathbf{P}_b+\mathbf{F}_b&#92;)</span></td>
+<td class="equation-number">(25.101)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{U}}_v\\\ddot{\mathbf{U}}_c\end{Bmatrix}+\begin{bmatrix}\mathbf{C}_{vv}&amp;\mathbf{C}_{vc}\\\mathbf{C}_{cv}&amp;\mathbf{C}_{cc}\end{bmatrix}\begin{Bmatrix}\dot{\mathbf{U}}_v\\\dot{\mathbf{U}}_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}\mathbf{K}_{vv}&amp;\mathbf{K}_{vc}\\\mathbf{K}_{cv}&amp;\mathbf{K}_{cc}\end{bmatrix}\begin{Bmatrix}\mathbf{U}_v\\\mathbf{U}_c\end{Bmatrix}=\begin{Bmatrix}\mathbf{P}_v\\\mathbf{P}_c\end{Bmatrix}+\begin{Bmatrix}\mathbf{0}\\\mathbf{F}_c\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.102)</td>
+</tr>
+</table>
+</div><p>Subscript <span class="math notranslate nohighlight">\(b\)</span> denotes the bridge, <span class="math notranslate nohighlight">\(c\)</span> the vehicle contact points, and <span class="math notranslate nohighlight">\(v\)</span> the remaining vehicle DOFs. The interaction force is <span class="math notranslate nohighlight">\(F\)</span> and the ordinary external load is <span class="math notranslate nohighlight">\(P\)</span>. The bridge equations use global coordinates, while the vehicle uses its local coordinates. At time <span class="math notranslate nohighlight">\(t\)</span> the contact displacement <span class="math notranslate nohighlight">\(U_{c}(t)\)</span> is expressed in bridge DOFs as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_c(t)=\mathbf{R}\mathbf{N}(\mathbf{x}_c(t))\mathbf{U}_b(t)+\mathbf{R}\mathbf{I}(\mathbf{x}_c(t))=\mathbf{N}_c(t)\mathbf{U}_b(t)+\mathbf{I}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.103)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(N\)</span> is the bridge shape function, <span class="math notranslate nohighlight">\(R\)</span> rotates bridge (global) to vehicle coordinates, <span class="math notranslate nohighlight">\(x_{c}(t)\)</span> is the contact coordinate, and <span class="math notranslate nohighlight">\(I\)</span> the contact irregularity. Since <span class="math notranslate nohighlight">\(x_{c}(t)\)</span> depends on time, the contact velocity and acceleration are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overset{˙}{\mathbf{U}_{c}} = \overset{˙}{\mathbf{N}_{c}}\mathbf{U}_{b} + \mathbf{N}_{c}\overset{˙}{\mathbf{U}_{b}} + \overset{˙}{\mathbf{I}_{c}} \\ \overset{¨}{\mathbf{U}_{c}} = \overset{¨}{\mathbf{N}_{c}}\mathbf{U}_{b} + 2\overset{˙}{\mathbf{N}_{c}}\overset{˙}{\mathbf{U}_{b}} + \mathbf{N}_{c}\overset{¨}{\mathbf{U}_{b}} + \overset{¨}{\mathbf{I}_{c}} \end{array}
+
+\]</div><span class="equation-number">(25.104)</span></div>
+<p>Equations (25.103) and (25.104) enforce vehicle–bridge compatibility. Equation (25.105) enforces equilibrium.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}_b(t)=-\mathbf{N}_c(t)^T\mathbf{F}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.105)</td>
+</tr>
+</table>
+</div><p>The direct method imposes contact compatibility and equilibrium on the vehicle and bridge equations to obtain a coupled system. The iterative method satisfies the same conditions by repeated solution.</p>
+<section id="direct-method-coupled-equations-of-motion">
+<span id="1-direct-method-coupled-equations-of-motion"></span><h4>(1) Direct method: coupled equations of motion<a class="headerlink" href="#direct-method-coupled-equations-of-motion" title="Link to this heading"></a></h4>
+<p>Imposing compatibility and equilibrium gives the coupled equations</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} \mathbf{M}_{b} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} \mathbf{C}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{C}_{cc}\mathbf{N}_{c} &amp; {\mathbf{N}_{c}}^{T}\mathbf{C}_{cv} \\ \mathbf{C}_{vc}\mathbf{N}_{c} &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} \mathbf{K}_{b} + {\mathbf{N}_{c}}^{T}(\mathbf{K}_{cc}\mathbf{N}_{c} + \mathbf{C}_{cc}\overset{˙}{\mathbf{N}_{c}}) &amp; {\mathbf{N}_{c}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}\mathbf{N}_{c} + \mathbf{C}_{vc}\overset{˙}{\mathbf{N}_{c}} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} \mathbf{P}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{P}_{c} - {\mathbf{N}_{c}}^{T}(\mathbf{C}_{cc}\overset{˙}{\mathbf{I}_{c}} + \mathbf{K}_{cc}\mathbf{I}_{c}) \\ \mathbf{P}_{v} - \mathbf{C}_{vc}\overset{˙}{\mathbf{I}_{c}} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(25.106)</span></div>
+</section>
+<section id="iterative-method">
+<span id="2-iterative-method"></span><h4>(2) Iterative method<a class="headerlink" href="#iterative-method" title="Link to this heading"></a></h4>
+<p>Treat the bridge equation as the primary equation. Assume a bridge displacement, obtain the vehicle contact displacement by compatibility, and solve the vehicle equations. Apply the vehicle interaction forces as external loads on the bridge and recalculate bridge displacement. Accept convergence when it agrees with the assumed displacement within a prescribed tolerance. <strong class="tm-ref">Figure 25.6</strong> summarizes the algorithm. Treating the updated interaction force as a global residual also allows integration into an iterative procedure such as Newton’s method.</p>
+<div class="tm-algorithm">
+<p>Loop over <span class="math notranslate nohighlight">&#92;(t = t_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n = 1,2,...&#92;)</span> (Time increment loop)</p>
+<ol>
+<li>Assume the response of bridge, <span class="math notranslate nohighlight">&#92;(U_{b} = {U_{b}}^{0}&#92;)</span></li>
+<li>Compute vehicle position &amp; shape functions<div class="math notranslate nohighlight">&#92;[\mathbf{x}_{c}(t),\quad \mathbf{N}_{c}(t),\quad \dot{\mathbf{N}}_{c}(t),\quad \ddot{\mathbf{N}}_{c}(t)&#92;]</div></li>
+<li>Compute contact response<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{U}_{c} &amp;= \mathbf{N}_{c}\mathbf{U}_{b} + \mathbf{I}_{c} \\ \dot{\mathbf{U}}_{c} &amp;= \dot{\mathbf{N}}_{c}\mathbf{U}_{b} + \mathbf{N}_{c}\dot{\mathbf{U}}_{b} + \dot{\mathbf{I}}_{c} \end{aligned}&#92;]</div></li>
+<li>Solve the equations of motion of vehicle<div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \ddot{\mathbf{U}}_{v} \\ \ddot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{C}_{vv} &amp; \mathbf{C}_{vc} \\ \mathbf{C}_{cv} &amp; \mathbf{C}_{cc} \end{bmatrix}\begin{Bmatrix} \dot{\mathbf{U}}_{v} \\ \dot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}_{vv} &amp; \mathbf{K}_{vc} \\ \mathbf{K}_{cv} &amp; \mathbf{K}_{cc} \end{bmatrix}\begin{Bmatrix} \mathbf{U}_{v} \\ \mathbf{U}_{c} \end{Bmatrix} = \begin{Bmatrix} \mathbf{P}_{v} \\ \mathbf{P}_{c} \end{Bmatrix} + \begin{Bmatrix} 0 \\ \mathbf{F}_{c} \end{Bmatrix}&#92;]</div></li>
+<li>Compute interaction force on bridge<div class="math notranslate nohighlight">&#92;[\mathbf{F}_{b}(t) = -\mathbf{N}_{c}(t)^{T}\mathbf{F}_{c}(t)&#92;]</div></li>
+<li>Solve the equations of motion of bridge<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}\ddot{\mathbf{U}}_{b} + \mathbf{C}_{b}\dot{\mathbf{U}}_{b} + \mathbf{K}_{b}\mathbf{U}_{b} = \mathbf{P}_{b} + \mathbf{F}_{b}&#92;]</div></li>
+<li>If <span class="math notranslate nohighlight">&#92;(U_{b} \approx {U_{b}}^{0}&#92;)</span>, go to next time increment<br>Else, update <span class="math notranslate nohighlight">&#92;({\mathbf{U}_{b}}^{0} \leftarrow \mathbf{U}_{b}&#92;)</span>, then return to step 2.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 25.6</strong> General iterative algorithm</p>
+</section>
+</section>
+<section id="interaction-with-spring-contact">
+<span id="2543-interaction-with-spring-contact"></span><h3>25.4.3 Interaction with spring contact<a class="headerlink" href="#interaction-with-spring-contact" title="Link to this heading"></a></h3>
+<p>The time-dependent contact coordinate <span class="math notranslate nohighlight">\(x_{c}(t)\)</span> makes the coupled matrices in Eq. (25.106) nonsymmetric. Even the iterative method must handle time derivatives of the shape functions. This complication disappears if the contact point is massless and connects to the vehicle only by a spring. A Hertzian wheel contact spring makes this a practical assumption. Rewrite the vehicle equations as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{U}}_v\\\ddot{\mathbf{U}}_c\end{Bmatrix}+\begin{bmatrix}\mathbf{C}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\dot{\mathbf{U}}_v\\\dot{\mathbf{U}}_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}\mathbf{K}_{vv}&amp;\mathbf{K}_{vc}\\\mathbf{K}_{cv}&amp;\mathbf{K}_{cc}\end{bmatrix}\begin{Bmatrix}\mathbf{U}_v\\\mathbf{U}_c\end{Bmatrix}=\begin{Bmatrix}\mathbf{P}_v\\\mathbf{P}_c\end{Bmatrix}+\begin{Bmatrix}\mathbf{0}\\\mathbf{F}_c\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.107)</td>
+</tr>
+</table>
+</div><p>Under these conditions, the coupled equations have the following symmetric matrices.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} \mathbf{M}_{b} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} \mathbf{C}_{b} &amp; 0 \\ 0 &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} \mathbf{K}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{N}_{c} &amp; {\mathbf{N}_{c}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}\mathbf{N}_{c} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} \mathbf{P}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{P}_{c} - {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{I}_{c} \\ \mathbf{P}_{v} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(25.108)</span></div>
+<p>The iterative method still needs the contact displacement in Eq. (25.103), but no contact velocity or acceleration from Eq. (25.104); shape-function time derivatives are unnecessary. <strong class="tm-ref">Figure 25.7</strong> summarizes the spring-contact iteration.</p>
+<div class="tm-algorithm">
+<p>Loop over ( <span class="math notranslate nohighlight">&#92;(t = t_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n = 1,2,...&#92;)</span>) (Time increment loop)</p>
+<ol>
+<li>Assume the response of bridge, <span class="math notranslate nohighlight">&#92;(U_{b} = {U_{b}}^{0}&#92;)</span></li>
+<li>Compute vehicle position &amp; shape functions<div class="math notranslate nohighlight">&#92;[\mathbf{x}_{c}(t),\quad \mathbf{N}_{c}(t)&#92;]</div></li>
+<li>Compute contact response<div class="math notranslate nohighlight">&#92;[\mathbf{U}_{c} = \mathbf{N}_{c}\mathbf{U}_{b} + \mathbf{I}_{c}&#92;]</div></li>
+<li>Solve the system of equations of vehicle<div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \ddot{\mathbf{U}}_{v} \\ \ddot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{C}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \dot{\mathbf{U}}_{v} \\ \dot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}_{vv} &amp; \mathbf{K}_{vc} \\ \mathbf{K}_{cv} &amp; \mathbf{K}_{cc} \end{bmatrix}\begin{Bmatrix} \mathbf{U}_{v} \\ \mathbf{U}_{c} \end{Bmatrix} = \begin{Bmatrix} \mathbf{P}_{v} \\ \mathbf{P}_{c} \end{Bmatrix} + \begin{Bmatrix} 0 \\ \mathbf{F}_{c} \end{Bmatrix}&#92;]</div></li>
+<li>Compute interaction force on bridge<div class="math notranslate nohighlight">&#92;[\mathbf{F}_{b}(t) = -\mathbf{N}_{c}(t)^{T}\mathbf{F}_{c}(t)&#92;]</div></li>
+<li>Solve the equations of motion of bridge<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}\ddot{\mathbf{U}}_{b} + \mathbf{C}_{b}\dot{\mathbf{U}}_{b} + \mathbf{K}_{b}\mathbf{U}_{b} = \mathbf{P}_{b} + \mathbf{F}_{b}&#92;]</div></li>
+<li>If <span class="math notranslate nohighlight">&#92;(U_{b} \approx {U_{b}}^{0}&#92;)</span>, go to next time increment<br>Else, update <span class="math notranslate nohighlight">&#92;({\mathbf{U}_{b}}^{0} \leftarrow \mathbf{U}_{b}&#92;)</span>, then return to step 2.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 25.7</strong> Algorithm of Sprung Vehicle-Bridge Interaction</p>
+</section>
+<section id="modal-analysis-of-the-bridge">
+<span id="2544-modal-analysis-of-the-bridge"></span><h3>25.4.4 Modal analysis of the bridge<a class="headerlink" href="#modal-analysis-of-the-bridge" title="Link to this heading"></a></h3>
+<p>The bridge can be represented modally in the interaction analysis. Rewrite the governing equations (25.101) and (25.102) as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{M}_b\ddot{\mathbf{U}}_b+\mathbf{C}_b\dot{\mathbf{U}}_b+\mathbf{K}_b\mathbf{U}_b=\mathbf{P}_b+\mathbf{F}_b&#92;)</span></td>
+<td class="equation-number">(25.109)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{U}}_v\\\ddot{\mathbf{U}}_c\end{Bmatrix}+\begin{bmatrix}\mathbf{C}_{vv}&amp;\mathbf{C}_{vc}\\\mathbf{C}_{cv}&amp;\mathbf{C}_{cc}\end{bmatrix}\begin{Bmatrix}\dot{\mathbf{U}}_v\\\dot{\mathbf{U}}_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}\mathbf{K}_{vv}&amp;\mathbf{K}_{vc}\\\mathbf{K}_{cv}&amp;\mathbf{K}_{cc}\end{bmatrix}\begin{Bmatrix}\mathbf{U}_v\\\mathbf{U}_c\end{Bmatrix}=\begin{Bmatrix}\mathbf{P}_v\\\mathbf{P}_c\end{Bmatrix}+\begin{Bmatrix}\mathbf{0}\\\mathbf{F}_c\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.110)</td>
+</tr>
+</table>
+</div><p>Solve the undamped eigenproblem for the bridge in Eq. (25.109). Modal decomposition then approximates its motion as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{M}_b^*\ddot{\mathbf{U}}_b^*+\mathbf{C}_b^*\dot{\mathbf{U}}_b^*+\mathbf{K}_b^*\mathbf{U}_b^*=\mathbf{P}_b^*+\mathbf{F}_b^*&#92;)</span></td>
+<td class="equation-number">(25.111)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}_b^*=\boldsymbol{\Phi}^T\mathbf{M}_b\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{C}_b^*=\boldsymbol{\Phi}^T\mathbf{C}_b\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{K}_b^*=\boldsymbol{\Phi}^T\mathbf{K}_b\boldsymbol{\Phi}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_b=\boldsymbol{\Phi}\mathbf{U}_b^*&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{P}_b^*=\boldsymbol{\Phi}^T\mathbf{P}_b&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{F}_b^*=\boldsymbol{\Phi}^T\mathbf{F}_b&#92;)</span></td>
+<td class="equation-number">(25.112)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\Phi\)</span> is the eigenvector matrix with columns <span class="math notranslate nohighlight">\(\varphi_{\alpha}\)</span> and dimensions <span class="math notranslate nohighlight">\(m \times n\)</span>. The number of bridge DOFs is <span class="math notranslate nohighlight">\(m\)</span> and the number of retained modes is <span class="math notranslate nohighlight">\(n\)</span>. The generalized modal coordinate vector <span class="math notranslate nohighlight">\({U_{b}}^{*}\)</span> has size <span class="math notranslate nohighlight">\(n \times 1\)</span>. The modal mass, damping, and stiffness matrices <span class="math notranslate nohighlight">\({M_{b}}^{*}\)</span>, <span class="math notranslate nohighlight">\({C_{b}}^{*}\)</span>, and <span class="math notranslate nohighlight">\({K_{b}}^{*}\)</span> have size <span class="math notranslate nohighlight">\(n \times n\)</span>. Both <span class="math notranslate nohighlight">\({M_{b}}^{*}\)</span> and <span class="math notranslate nohighlight">\({K_{b}}^{*}\)</span> are diagonal; classical damping also diagonalizes <span class="math notranslate nohighlight">\({C_{b}}^{*}\)</span>. In generalized coordinates compatibility and equilibrium are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_c(t)=\mathbf{N}_c(t)\boldsymbol{\Phi}\mathbf{U}_b^*(t)+\mathbf{I}_c(t)=\mathbf{N}_c^*(t)\mathbf{U}_b^*(t)+\mathbf{I}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.113)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}_b^*(t)=-\mathbf{N}_c^*(t)^T\mathbf{F}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.114)</td>
+</tr>
+</table>
+</div><p>Combine the modal bridge equation (25.111) and vehicle equation (25.110) through Eqs. (25.113) and (25.114) to obtain the coupled equations</p>
+<p><span class="math notranslate nohighlight">\(\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} {\mathbf{U}_{b}}^{*} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} {\mathbf{M}_{b}}^{*} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} {\mathbf{C}_{b}}^{*} &amp; 0 \\ 0 &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} {\mathbf{K}_{b}}^{*} + {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{K}_{cc}{\mathbf{N}_{c}}^{*} &amp; {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}{\mathbf{N}_{c}}^{*} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} {\mathbf{P}_{b}}^{*} + {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{P}_{c} - {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{K}_{cc}\mathbf{I}_{c} \\ \mathbf{P}_{v} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}\)</span></p>
+<p>where,</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{N}_c^*(t)=\mathbf{N}_c(t)\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\dot{\mathbf{N}}_c^*(t)=\dot{\mathbf{N}}_c(t)\boldsymbol{\Phi}\)</span>,</p>
+<p><strong class="tm-ref">Figure 25.8</strong> illustrates the iterative algorithm.</p>
+<p>With a modal bridge approximation, compute the bridge modes and shapes in advance. Interaction can then use modal results from an existing finite element program without implementing a new structural finite element solver. The method also readily accommodates specified modal damping ratios.</p>
+<div class="tm-algorithm">
+<ol start="0">
+<li>Eigenvalue analysis<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}^{*},\quad \mathbf{C}_{b}^{*},\quad \mathbf{K}_{b}^{*},\quad \mathbf{P}_{b}^{*}&#92;]</div></li>
+<li>Loop over ( <span class="math notranslate nohighlight">&#92;(t = t_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n = 1,2,...&#92;)</span>) (Time increment loop)
+<ol>
+<li>Assume the response of bridge, <span class="math notranslate nohighlight">&#92;(U_{b} = {U_{b}}^{0}&#92;)</span></li>
+<li>Compute vehicle position &amp; shape functions<div class="math notranslate nohighlight">&#92;[\mathbf{x}_{c}(t),\quad \mathbf{N}_{c}(t),\quad \dot{\mathbf{N}}_{c}(t),\quad \ddot{\mathbf{N}}_{c}(t),\quad \mathbf{N}_{c}^{*}(t),\quad \dot{\mathbf{N}}_{c}^{*}(t),\quad \ddot{\mathbf{N}}_{c}^{*}(t)&#92;]</div></li>
+<li>Compute contact response<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{U}_{c} &amp;= \mathbf{N}_{c}^{*}\mathbf{U}_{b}^{*} + \mathbf{I}_{c} \\ \dot{\mathbf{U}}_{c} &amp;= \dot{\mathbf{N}}_{c}^{*}\mathbf{U}_{b}^{*} + \mathbf{N}_{c}^{*}\dot{\mathbf{U}}_{b}^{*} + \dot{\mathbf{I}}_{c} \\ \ddot{\mathbf{U}}_{c} &amp;= \ddot{\mathbf{N}}_{c}^{*}\mathbf{U}_{b}^{*} + 2\dot{\mathbf{N}}_{c}^{*}\dot{\mathbf{U}}_{b}^{*} + \mathbf{N}_{c}^{*}\ddot{\mathbf{U}}_{b}^{*} + \ddot{\mathbf{I}}_{c} \end{aligned}&#92;]</div></li>
+<li>Solve the system of equations of vehicle<div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \ddot{\mathbf{U}}_{v} \\ \ddot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{C}_{vv} &amp; \mathbf{C}_{vc} \\ \mathbf{C}_{cv} &amp; \mathbf{C}_{cc} \end{bmatrix}\begin{Bmatrix} \dot{\mathbf{U}}_{v} \\ \dot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}_{vv} &amp; \mathbf{K}_{vc} \\ \mathbf{K}_{cv} &amp; \mathbf{K}_{cc} \end{bmatrix}\begin{Bmatrix} \mathbf{U}_{v} \\ \mathbf{U}_{c} \end{Bmatrix} = \begin{Bmatrix} \mathbf{P}_{v} \\ \mathbf{P}_{c} \end{Bmatrix} + \begin{Bmatrix} 0 \\ \mathbf{F}_{c} \end{Bmatrix}&#92;]</div></li>
+<li>Compute interaction force on bridge<div class="math notranslate nohighlight">&#92;[\mathbf{F}_{b}^{*}(t) = -\mathbf{N}_{c}^{*}(t)^{T}\mathbf{F}_{c}(t)&#92;]</div></li>
+<li>Solve the equations of motion of bridge<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}^{*}\ddot{\mathbf{U}}_{b}^{*} + \mathbf{C}_{b}^{*}\dot{\mathbf{U}}_{b}^{*} + \mathbf{K}_{b}^{*}\mathbf{U}_{b}^{*} = \mathbf{P}_{b}^{*} + \mathbf{F}_{b}^{*}&#92;]</div>... can be solved SDF system of equation in case of classical damping</li>
+<li>If <span class="math notranslate nohighlight">&#92;(U_{b} \approx {U_{b}}^{0}&#92;)</span>, go to next time increment<br>Else, update <span class="math notranslate nohighlight">&#92;({\mathbf{U}_{b}}^{0} \leftarrow \mathbf{U}_{b}&#92;)</span>, then return to step 2.</li>
+</ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 25.8</strong> Iterative algorithm using modal analysis</p>
+</section>
+<section id="rail-roughness">
+<span id="2545-rail-roughness"></span><h3>25.4.5 Rail roughness<a class="headerlink" href="#rail-roughness" title="Link to this heading"></a></h3>
+<p>Rail wear, wheel flats, and imperfect welds introduce irregularities at wheel–rail contact. Relative motion induced by these irregularities generates inertial interaction forces.</p>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-9-model.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+f_w+f_r=0,\qquad f_r=k_H(y_w-y_1-y_{w/r})
+\]</div>
+<p class="caption-below"><strong>Figure 25.9</strong> Interaction model for roughness</p>
+<p>Separate the vehicle and supporting rail, compute their respective responses, and impose compatibility and equilibrium at contact to obtain the coupled equations.</p>
+<p>The roughness component y<sub>w/r</sub> drives interaction. It is modeled as a random process and commonly specified by a power spectrum. Definitions vary in their factors of <span class="math notranslate nohighlight">\(2\pi\)</span>, so the convention used here is given below.</p>
+<p><span class="math notranslate nohighlight">\(S(\omega) = \frac{1}{2\pi}\int_{- \infty}^{\infty}\ R(\tau)e^{- i\omega\,\,\tau}d\tau\)</span></p>
+<p>Here <span class="math notranslate nohighlight">\(S(\omega)\)</span> is the power spectrum and <span class="math notranslate nohighlight">\(R(\tau)\)</span> the autocorrelation function.</p>
+<p>The y<sub>w/r</sub> used here is Kraemer’s reconstruction of roughness measured by Pollard.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\langle{\widehat{y}}_{r/w}(\omega) \geqq 10^{L_{v}/10}V{\,_{ref}}^{2}/\omega^{2}
+
+\]</div><span class="equation-number">(25.115)</span></div>
+<p>Time-domain analysis requires a synthetic history generated from the specified spectrum. Approximate a stationary random process <span class="math notranslate nohighlight">\(z(t)\)</span> by the periodic function</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+z(t) = \sum_{i = 1}^{n}A_{i}sin(\omega_{i}t + \varphi_{i})
+
+\]</div><span class="equation-number">(25.116)</span></div>
+<p>The phases φᵢ are independent and uniform on [0, 2π), and Aᵢ is the corresponding component amplitude. The mean square of z(t) is related to its autocorrelation R(τ) and spectrum S(ω) by</p>
+<p><span class="math notranslate nohighlight">\(E\lbrack{z(t)}^{2}\rbrack = R(0) = \int_{- \infty}^{\infty}{S(\omega)d\omega}\)</span></p>
+<p>Substituting Eq. (25.116) into the mean-power relation gives</p>
+<p><span class="math notranslate nohighlight">\(\frac{1}{2}\sum_{i = 1}^{n}A_{i}\,^{2} = \int_{- \infty}^{\infty}\ S(\omega)d\omega\)</span></p>
+<p>Here S(ω) is the two-sided angular-frequency power spectral density normalized by <span class="math notranslate nohighlight">\(\int S(\omega)\,d\omega=E[z^2]\)</span>. Approximate the integral over a finite band with spacing Δω. The amplitudes of the positive-frequency components are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{2}A_{n}\,^{2} = 2S(\omega)\Delta\omega
+
+\]</div><span class="equation-number">(25.117)</span></div>
+<p>The synthetic roughness history is therefore generated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+z(t)=\sum_{i=1}^n\sqrt{4S(\omega)\Delta\omega}\sin(\omega_it+\phi_i)
+
+\]</div><span class="equation-number">(25.117a)</span></div>
+<div class="tm-algorithm">
+<p>(1) INPUT</p>
+<p><span class="math notranslate nohighlight">&#92;(t_{s}&#92;)</span>, dt, ntime : starting time, time increment, no. of time</p>
+<p>Use positive frequency samples with fl &gt; 0, df &gt; 0, and count nfrq. To avoid aliasing require <span class="math notranslate nohighlight">&#92;(f_{\max}=fl+(nfrq-1)df&lt;1/(2dt)&#92;)</span>.</p>
+<p><span class="math notranslate nohighlight">&#92;(S(\omega)&#92;)</span> : Power spectrum function</p>
+<p>OUTPUT : z(ntime) : z(1) = z(ts), z(2) = z(ts+dt), ...</p>
+<p>(2) Computing</p>
+<ol>
+<li>initialize every z(j) = 0, j=1,...,ntime</li>
+<li>dw = 2*pi*df</li>
+<li>for i=1,nfrq<ol><li>w = 2*pi*(fl+(i-1)*df); draw independent phase_i uniformly in [0,2*pi)</li><li>A = sqrt(4*S(w)*dw)</li><li>for j=1,ntime<ol><li>t = ts + (j-1)*dt</li><li>z(j) = z(j) + A*sin(w*t+phase_i)</li></ol>end</li></ol>end</li>
+</ol>
+</div>
+</section>
+<section id="vehicle-elements">
+<span id="2546-vehicle-elements"></span><h3>25.4.6 Vehicle elements<a class="headerlink" href="#vehicle-elements" title="Link to this heading"></a></h3>
+<p>SurfaceVehicle travels over a surface and LineVehicle along a line. Assemble the vehicle from rigid bodies, springs, and dampers, using motions relative to the travel surface or line as DOFs. The running surface or line is generally assumed flat. For the present derivation, gravity acts along global −Z and the travel plane or line has constant z. SurfaceVehicle and LineVehicle use the following assumptions.</p>
+<ul class="simple">
+<li><p>The running line or surface is perpendicular to gravity (−Z). Shell or frame elements along the path must lie in this plane. A small lane irregularity may be superposed.</p></li>
+<li><p>Vehicle DOFs are displacements relative to the running line or lane.</p></li>
+</ul>
+<section id="linevehicle">
+<span id="1-linevehicle"></span><h4>(1) LineVehicle<a class="headerlink" href="#linevehicle" title="Link to this heading"></a></h4>
+<p>A line vehicle travels on a rail modeled by beams, as on a railway bridge. For convenience, the beam path coordinate system is aligned with global X, Y, and Z as shown in <strong class="tm-ref">Figure 25.10</strong>, with travel along global X.</p>
+<figure class="align-center" id="id3">
+<img alt="../_images/image171.png" src="../../Theory/media/TM-25/image171.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 25.10</strong> Line vehicle moving over beam elements of a bridge</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>(1) 2D</p>
+<p>For a beam element,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{N}}(\mathbf{x}_c(t))=\frac{d\mathbf{N}}{dx}\frac{dx}{dt}=v\frac{d\mathbf{N}}{dx}
+
+\]</div><span class="equation-number">(25.117b)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\ddot{\mathbf{N}}(\mathbf{x}_c(t))=\frac{d^2\mathbf{N}}{dx^2}\left(\frac{dx}{dt}\right)^2+\frac{d\mathbf{N}}{dx}\frac{d^2x}{dt^2}=v^2\frac{d^2\mathbf{N}}{dx^2}
+
+\]</div><span class="equation-number">(25.117c)</span></div>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}v=\begin{bmatrix}1-\frac{3x^2}{L^2}+\frac{2x^3}{L^3}&amp;x-\frac{2x^2}{L}+\frac{x^3}{L^2}&amp;\frac{3x^2}{L^2}-\frac{2x^3}{L^3}&amp;-\frac{x^2}{L}+\frac{x^3}{L^2}\end{bmatrix}\begin{Bmatrix}v_1\\\theta_1\\v_2\\\theta_2\end{Bmatrix}=\mathbf{N}(x)\mathbf{U}\end{split}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{d\mathbf{N}}{dx}=\begin{bmatrix}\frac{6x}{L^2}+\frac{6x^2}{L^3}&amp;1-\frac{4x}{L}+\frac{3x^2}{L^2}&amp;\frac{6x}{L^2}-\frac{6x^2}{L^3}&amp;-\frac{2x}{L}+\frac{3x^2}{L^2}\end{bmatrix}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{d^2\mathbf{N}}{dx^2}=\begin{bmatrix}\frac{6}{L^2}+\frac{12x}{L^3}&amp;\frac{4x}{L}+\frac{6x}{L^2}&amp;\frac{6}{L^2}-\frac{12x}{L^3}&amp;-\frac{2}{L}+\frac{6x}{L^2}\end{bmatrix}
+\]</div>
+<p>(4) Sherman-Morrison-Wodbury update formula (Experimental)</p>
+<p>Assume spring contact for vertical, longitudinal, and transverse interaction to retain symmetric matrices. This simplifies the formulation and permits efficient Sherman–Morrison–Woodbury updates. The coupled equations are derived again below in a form suitable for that update.</p>
+<p>The Sherman–Morrison–Woodbury formula is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{A}+\mathbf{U}\mathbf{V})^{-1}=\mathbf{A}^{-1}-\mathbf{A}^{-1}\mathbf{U}(\mathbf{I}+\mathbf{V}\mathbf{A}^{-1}\mathbf{U})^{-1}\mathbf{V}\mathbf{A}^{-1}
+
+\]</div><span class="equation-number">(25.117d)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(A\)</span> has dimensions <span class="math notranslate nohighlight">\(n \times n\)</span>, <span class="math notranslate nohighlight">\(U\)</span> has dimensions <span class="math notranslate nohighlight">\(n \times p\)</span>, <span class="math notranslate nohighlight">\(V\)</span> has dimensions <span class="math notranslate nohighlight">\(p \times n\)</span>, and <span class="math notranslate nohighlight">\(p \leq n\)</span>. The formula applies when the inverse of <span class="math notranslate nohighlight">\(A\)</span> is available and the changing part can be represented by <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span>.</p>
+<p>The complete vehicle–bridge equations of motion are</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}\overset{¨}{\mathbf{u}} + \mathbf{C}\overset{˙}{\mathbf{u}} + \mathbf{Ku} = \mathbf{P} - \mathbf{F}_{c}\)</span></p>
+<p>where</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}=\begin{bmatrix}\mathbf{M}_b&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{M}_v\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{C}=\begin{bmatrix}\mathbf{C}_b&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{C}_v\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{K}=\begin{bmatrix}\mathbf{K}_b&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{K}_v\end{bmatrix}\)</span></p>
+<p>At time <span class="math notranslate nohighlight">\(t\)</span> the deformation and force of Hertzian spring <span class="math notranslate nohighlight">\(i\)</span> are</p>
+<p><span class="math notranslate nohighlight">\(\Delta_{i} = u_{wi} - \mathbf{N}_{i}\mathbf{U}_{bi} = \begin{bmatrix} 1 &amp; - \mathbf{N}_{i} \end{bmatrix}\left\lbrack \begin{array}{r} u_{wi} \\ \mathbf{U}_{bi} \end{array} \right\rbrack\)</span></p>
+<div class="math notranslate nohighlight">
+\[
+f_{ci}=k_{ci}\Delta_{ci}=k_{ci}(U_{vi}-\mathbf{N}_i\mathbf{U}_{bi})
+\]</div>
+<p>The internal force from Hertzian spring <span class="math notranslate nohighlight">\(i\)</span> enters the global system as</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{F}_{ci}=\begin{Bmatrix}1\\-\mathbf{N}_i^T\end{Bmatrix}f_{ci}\end{split}
+\]</div>
+<p>and hence</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{F}_{ci}=\begin{Bmatrix}1\\-\mathbf{N}_i^T\end{Bmatrix}k_{ci}\begin{bmatrix}1&amp;-\mathbf{N}_i\end{bmatrix}\begin{Bmatrix}U_{vi}\\\mathbf{U}_{bi}\end{Bmatrix}=\mathbf{k}_{ci}\begin{Bmatrix}U_{vi}\\\mathbf{U}_{bi}\end{Bmatrix}\end{split}
+\]</div>
+<p>The final equations of motion are therefore</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}\overset{¨}{\mathbf{u}} + \mathbf{C}\overset{˙}{\mathbf{u}} + (\mathbf{K} + \mathbf{K}^{*}(t))\mathbf{u} = \mathbf{P}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{K}^{*}(t) = \sum_{i}^{\text{contacts}}{{\mathbf{B}_{i}}^{T}k_{ci}\mathbf{B}_{i}}\)</span> Here B_i extracts the relative deformation of spring i from the full displacement vector.</p>
+<p>Only displacement compatibility is needed. The compatibility and equilibrium conditions are</p>
+<p><span class="math notranslate nohighlight">\(\begin{array}{r} \mathbf{u}_{c} = \sum_{I}^{\text{nodes}}{N_{I}\mathbf{R}\mathbf{u}_{I}} \\ \mathbf{R} = \begin{bmatrix} g_{1x} &amp; g_{1y} &amp; 0 \\ g_{2x} &amp; g_{2y} &amp; 0 \\ 0 &amp; 0 &amp; - 1 \end{bmatrix} \end{array}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{f}_{I} = - N_{I}\mathbf{R}^{T}\mathbf{f}_{c}\)</span> Here N_I is the scalar shape function of node I. The force transformation uses the transpose of the direction matrix, preserving virtual work.</p>
+<p>The coupled equations reduce to the following symmetric system:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} \mathbf{M}_{b} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} \mathbf{C}_{b} &amp; 0 \\ 0 &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} \mathbf{K}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{N}_{c} &amp; {\mathbf{N}_{c}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}\mathbf{N}_{c} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} \mathbf{P}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{P}_{c} - {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{I}_{c} \\ \mathbf{P}_{v} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(25.118)</span></div>
+<p>Sherman–Morrison–Woodbury updates account for the moving contact terms without rebuilding the full time-dependent system matrix. Applying a time integrator such as Newmark to Eq. (25.118) gives</p>
+<p><span class="math notranslate nohighlight">\((\mathbf{K}_{0} + \mathbf{K}^{*}(t))\mathbf{u} = \mathbf{F}\)</span></p>
+<p>K₀ is the time-invariant effective stiffness. With contact deformation δ = B(t)u, contact stiffness is Bᵀk_cB. The simplification K_cv = K_vc = −K_cc applies only for coincident contact and vehicle coordinates. In general K_cv = K_vcᵀ and the blocks retain their respective dimensions.</p>
+<p>Factor the time-varying effective stiffness as the rank-p product K*(t) = L(t)U(t), where L is n × p and U is p × n. Uppercase U denotes an update factor and lowercase u the displacement vector.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{K}^{*} = \mathbf{LU},\mathbf{L} \in \mathbb{R}^{n \times p},\mathbf{U} \in \mathbb{R}^{p \times n}\)</span></p>
+<p>The Woodbury formula applies if K₀ and I + U K₀⁻¹L are nonsingular.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{K}_0+\mathbf{L}\mathbf{U})^{-1}=\mathbf{K}_0^{-1}-\mathbf{K}_0^{-1}\mathbf{L}(\mathbf{I}+\mathbf{U}\mathbf{K}_0^{-1}\mathbf{L})^{-1}\mathbf{U}\mathbf{K}_0^{-1}
+
+\]</div><span class="equation-number">(25.118a)</span></div>
+<p>The solution of (K₀ + LU)u = F is then</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{u} = {\mathbf{K}_{0}}^{- 1}\mathbf{F} - {\mathbf{K}_{0}}^{- 1}\mathbf{L}{(\mathbf{I} + \mathbf{U}{\mathbf{K}_{0}}^{- 1}\mathbf{L})}^{- 1}\mathbf{U}{\mathbf{K}_{0}}^{- 1}\mathbf{F}\)</span></p>
+<p>giving the following procedure.</p>
+<div class="tm-algorithm">
+<ol class="tm-steps">
+<li>1. Factor K* = L U.</li>
+<li>2. Reuse a factorization of K0.</li>
+<li>3. Solve (K0 + L U) u = F as follows.<ol class="tm-steps"><li>3.1 Solve K0 Y = F.</li><li>3.2 Solve K0 H = L and form D = I + U H (p-by-p).</li><li>3.3 Compute Z = U Y.</li><li>3.4 Solve D X = Z.</li><li>3.5 Compute Q = L X.</li><li>3.6 Solve K0 W = Q.</li><li>3.7 Compute u = Y - W.</li></ol></li>
+</ol>
+</div>
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{A}+\mathbf{U}\mathbf{V})^{-1}=\mathbf{A}^{-1}-\mathbf{A}^{-1}\mathbf{U}(\mathbf{I}+\mathbf{V}\mathbf{A}^{-1}\mathbf{U})^{-1}\mathbf{V}\mathbf{A}^{-1}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{A}+\mathbf{U}\mathbf{V}^T)^{-1}=\mathbf{A}^{-1}-\mathbf{A}^{-1}\mathbf{U}(\mathbf{I}+\mathbf{V}^T\mathbf{A}^{-1}\mathbf{U})^{-1}\mathbf{V}^T\mathbf{A}^{-1}
+\]</div>
+</section>
+</section>
+</section>
+<section id="vehicle-modeling">
+<span id="255-vehicle-modeling"></span><h2>25.5 Vehicle Modeling<a class="headerlink" href="#vehicle-modeling" title="Link to this heading"></a></h2>
+<p>The vehicle models below provide properties for the preceding vehicle elements. Each is a sprung vehicle with a spring between wheel and contact point.</p>
+<p>Roll, yaw, and pitch</p>
+<p>With X along travel, Z the vertical axis, and Y transverse, rotations Rx, Ry, and Rz correspond to roll, pitch, and yaw, respectively.</p>
+<p><a class="reference external" href="http://en.wikipedia.org/wiki/File:Flight_dynamics_with_text.png"><img alt="" src="../../Theory/media/TM-25/image186.png" /></a></p>
+<p class="caption-below"><strong>Figure 25.11</strong> Vehicle roll, pitch and yaw axes</p>
+<section id="sprung-model-sprungvehiclesection">
+<span id="2551-sprung-model-sprungvehiclesection"></span><h3>25.5.1 Sprung Model (SprungVehicleSection)<a class="headerlink" href="#sprung-model-sprungvehiclesection" title="Link to this heading"></a></h3>
+<p>The simplest vehicle model is shown in the figure.</p>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-12-model.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\begin{aligned}&amp;\begin{bmatrix}m_v&amp;0\\0&amp;m_c\end{bmatrix}\begin{Bmatrix}\ddot w_v\\\ddot w_c\end{Bmatrix}+\begin{bmatrix}c_v&amp;-c_v\\-c_v&amp;c_v\end{bmatrix}\begin{Bmatrix}\dot w_v\\\dot w_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}k_v&amp;-k_v\\-k_v&amp;k_v\end{bmatrix}\begin{Bmatrix}w_v\\w_c\end{Bmatrix}=\begin{Bmatrix}-m_vg\\-m_cg\end{Bmatrix}+\begin{Bmatrix}0\\F_c\end{Bmatrix}\end{aligned}\end{split}
+\]</div>
+<p class="caption-below"><strong>Figure 25.12</strong> Mass and support system of the sprung vehicle model</p>
+<section id="verification">
+<span id="1-verification"></span><h4>(1) Verification<a class="headerlink" href="#verification" title="Link to this heading"></a></h4>
+<p>Bridge properties</p>
+<p>Span L = 40 m</p>
+<p>Elastic modulus E = 2.87 GPa</p>
+<p>Poisson’s ratio <span class="math notranslate nohighlight">\(v\)</span> = 0.2</p>
+<p>Second moment of area I = 2.90 <span class="math notranslate nohighlight">\(m^{4}\)</span></p>
+<p>Mass per unit length <span class="math notranslate nohighlight">\(m\)</span> = 2303 kg/m</p>
+<p>Vehicle properties</p>
+<p>Sprung mass <span class="math notranslate nohighlight">\(M_{v}\)</span>=5750 kg</p>
+<p>Suspension stiffness <span class="math notranslate nohighlight">\(k_{v}\)</span>=1595 kN/m</p>
+<p>Analysis example</p>
+<p>Analysis example</p>
+<p>The bridges analyzed are Farm Road Bridge No. 5 and Samseong No. 1 Bridge, with properties from [4].</p>
+<p>Samseong No. 1 Bridge properties</p>
+<p>Span L = 40 m</p>
+<p>Weight per unit length = 9.704 tonf/m, corresponding to mass per unit length 9704 kg/m</p>
+<p>Flexural rigidity EI = 1.05 × 10⁸ kN·m² = 1.05 × 10¹¹ N·m²</p>
+<p>Damping ratio <span class="math notranslate nohighlight">\(\xi_{b}\)</span> = 0.01</p>
+<p>Vehicle properties</p>
+<p>Speed v = 60 km/h = 16.667 m/s</p>
+<p>Vehicle weight = 22.8 tonf, corresponding to vehicle mass mv = 22,800 kg</p>
+<p>Spring stiffness kv = 7287.2 kN/m = 7,287,200 N/m</p>
+<p>Damping ratio <span class="math notranslate nohighlight">\(\xi_{v}\)</span> = 0%, 10%, and 30% (parametric study)</p>
+<p>c_v = 0, 81,522.55, 244,567.65 N·s/m</p>
+<p>Note.</p>
+<p><span class="math notranslate nohighlight">\(c_{v} = 2\xi_{v}\sqrt{k_{v}m_{v}}\)</span></p>
+<p>NOTE.</p>
+<p>Beam model properties</p>
+<p>E=1, I=1.05E11, A=1,</p>
+<p>Shell model properties</p>
+<ul class="simple">
+<li><p>h = 2m, b = 1m, <span class="math notranslate nohighlight">\(\rho\)</span>=4852.0 kg/m3, E=157.5E9</p></li>
+</ul>
+<p>Marked incorrect in the source.</p>
+<p>Results and discussion</p>
+<p><strong class="tm-ref">Figure 25.13</strong>–<strong class="tm-ref">Figure 25.15</strong> compare static moving loads, dynamic moving loads, and interaction for different vehicle damping ratios. For this bridge, the static and dynamic moving-load responses are close, with an even smaller difference as <span class="math notranslate nohighlight">\(\xi_{v}\)</span> increases. With interaction, displacement depends strongly on vehicle damping and approaches the uncoupled response as damping increases. Vehicle damping ratios <span class="math notranslate nohighlight">\(\xi_{b}\)</span> are typically 10% or more. Even at such damping, the coupled dynamic response can differ appreciably from either moving-load response.</p>
+<p><img alt="" src="../../Theory/media/TM-25/image188.png" /></p>
+<p class="caption-below"><strong>Figure 25.13</strong> Response for <span class="math notranslate nohighlight">\(\xi_{v} = 0\)</span></p>
+<p><img alt="" src="../../Theory/media/TM-25/image189.png" /></p>
+<p class="caption-below"><strong>Figure 25.14</strong> Response for <span class="math notranslate nohighlight">\(\xi_{v} = 10\%\)</span></p>
+<p><img alt="" src="../../Theory/media/TM-25/image190.png" /></p>
+<p class="caption-below"><strong>Figure 25.15</strong> Response for <span class="math notranslate nohighlight">\(\xi_{v} = 30\%\)</span></p>
+</section>
+</section>
+<section id="ktx-model">
+<span id="2552-ktx-model"></span><h3>25.5.2 KTX model<a class="headerlink" href="#ktx-model" title="Link to this heading"></a></h3>
+<section id="id2">
+<span id="1-overview"></span><h4>(1) Overview<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>A KTX consist generally has a power car (P) and motorized trailer (T) at each end, with passenger cars (R) between. Bogies beneath the car bodies each have two wheelsets. The illustrated 20-car configuration P+T+16R+T+P has three bogie types (<strong class="tm-ref">Figure 25.17</strong>).</p>
+<figure class="align-center" id="id4">
+<img alt="../_images/image191.png" src="../../Theory/media/TM-25/image191.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 25.16</strong> Power cars, passenger cars and bogies in the KTX consist</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><img alt="" src="../../Theory/media/TM-25/image192.png" /></p>
+<p class="caption-below"><strong>Figure 25.17</strong> KTX consist and bogies</p>
+<p>A distinguishing KTX feature is the articulated bogie shared by a motorized trailer and a passenger car or by two passenger cars. Vehicle–bridge models must represent this articulation appropriately.</p>
+<p>As with other rail and road vehicles, model KTX car bodies, bogies, and wheelsets as rigid bodies connected by springs and dampers. Kim (2000) included articulated bogies and represented bodies and bogies with three translations and three rotations (roll, pitch, and yaw). Park (1999) used 17 DOFs for the power car, whose high weight significantly affects response. XFINAS includes the vehicle models of Nguyen et al. (2009) with nonlinear wheel–rail contact for trains from several countries.</p>
+<p>The present model idealizes the articulated bogies according to their physical connections and uses Hertzian springs for nonlinear wheel–rail contact. Individual vehicle springs and dampers use the joint elements described above, including their nonlinear behavior.</p>
+</section>
+<section id="joint-elements-connecting-rigid-bodies">
+<span id="2-joint-elements-connecting-rigid-bodies"></span><h4>(2) Joint elements connecting rigid bodies<a class="headerlink" href="#joint-elements-connecting-rigid-bodies" title="Link to this heading"></a></h4>
+<p>Represent each spring or damper by its attachment points offset from the reference points of two rigid bodies. Each body has six reference DOFs. For small displacements and spring or damper action in six attachment directions, the formulation is shown in the figure.</p>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-18-model.png" /></p>
+<p>Position vector of connection points</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}_i=[x_i\quad y_i\quad z_i]^T,\quad i=1,2
+\]</div>
+<p>Degrees of freedom at the reference points</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_i=[u_i\quad v_i\quad w_i\quad\theta_{xi}\quad\theta_{yi}\quad\theta_{zi}]^T,\quad i=1,2
+\]</div>
+<p>Degrees of freedom at the connection points</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_i^c=[u_i^c\quad v_i^c\quad w_i^c\quad\theta_{xi}^c\quad\theta_{yi}^c\quad\theta_{zi}^c]^T,\quad i=1,2
+\]</div>
+<p>Spring deformations and rates</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\delta}=[\delta_x\quad\delta_y\quad\delta_z\quad\varphi_x\quad\varphi_y\quad\varphi_z]^T,\quad\dot{\boldsymbol{\delta}}
+\]</div>
+<p>Spring forces</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=[f_x\quad f_y\quad f_z\quad m_x\quad m_y\quad m_z]^T
+\]</div>
+<p>Small-displacement kinematics</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{u}_i^c=\begin{bmatrix}1&amp;0&amp;0&amp;0&amp;z_i&amp;-y_i\\0&amp;1&amp;0&amp;-z_i&amp;0&amp;x_i\\0&amp;0&amp;1&amp;y_i&amp;-x_i&amp;0\\0&amp;0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;0&amp;1\end{bmatrix}\mathbf{u}_i=\begin{bmatrix}\mathbf{I}&amp;\mathbf{R}(\mathbf{x}_i)\\\mathbf{0}&amp;\mathbf{I}\end{bmatrix}\mathbf{u}_i\end{split}
+\]</div>
+<p>Spring deformations</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\boldsymbol{\delta}=\mathbf{u}_2^c-\mathbf{u}_1^c=\begin{bmatrix}-\mathbf{I}&amp;-\mathbf{R}(\mathbf{x}_1)&amp;\mathbf{I}&amp;\mathbf{R}(\mathbf{x}_2)\\\mathbf{0}&amp;-\mathbf{I}&amp;\mathbf{0}&amp;\mathbf{I}\end{bmatrix}\begin{Bmatrix}\mathbf{u}_1\\\mathbf{u}_2\end{Bmatrix}=\mathbf{T}\begin{Bmatrix}\mathbf{u}_1\\\mathbf{u}_2\end{Bmatrix}\end{split}
+\]</div>
+<p>Spring constitutive relation</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=\mathbf{f}(\boldsymbol{\delta})
+\]</div>
+<p class="caption-below"><strong>Figure 25.18</strong> Joint Element</p>
+<p>Evaluate the connecting element by the following procedure.</p>
+<ol class="arabic simple">
+<li><p>Construct transformation matrix T.</p></li>
+<li><p>Compute deformation.</p></li>
+<li><p>Determine the spring or damper state.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=\mathbf{f}(\boldsymbol{\delta}),\qquad \mathbf{k}=\partial \mathbf{f}/\partial\boldsymbol{\delta}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=\mathbf{f}(\dot{\boldsymbol{\delta}}),\qquad \mathbf{c}=\partial \mathbf{f}/\partial\dot{\boldsymbol{\delta}}
+\]</div>
+<ol class="arabic simple" start="4">
+<li><p>Compute the element matrices and force.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}=\mathbf{T}^T\mathbf{k}\mathbf{T},\qquad \mathbf{C}=\mathbf{T}^T\mathbf{c}\mathbf{T},\qquad \mathbf{F}=\mathbf{T}^T\mathbf{f}
+\]</div>
+<p class="caption-below"><strong>Figure 25.19</strong> Joint Element</p>
+</section>
+<section id="mass-matrix-about-a-rigid-body-reference-point">
+<span id="3-mass-matrix-about-a-rigid-body-reference-point"></span><h4>(3) Mass matrix about a rigid-body reference point<a class="headerlink" href="#mass-matrix-about-a-rigid-body-reference-point" title="Link to this heading"></a></h4>
+<p>Rigid-body motion can be represented by six DOFs at a reference point. Mass <span class="math notranslate nohighlight">\(m\)</span> and mass moments of inertia <span class="math notranslate nohighlight">\(I_{x}\)</span>, <span class="math notranslate nohighlight">\(I_{y}\)</span>, and <span class="math notranslate nohighlight">\(I_{z}\)</span> are generally given at the center of mass. The mass matrix may be diagonal there, but a different reference point may be needed for modeling. In that case construct the mass matrix using</p>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-20-model.png" /></p>
+<p>Degrees of freedom at the mass center</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^c=[u^c\quad v^c\quad w^c\quad\theta_x^c\quad\theta_y^c\quad\theta_z^c]^T
+\]</div>
+<p>Degrees of freedom at the reference point</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}=[u\quad v\quad w\quad\theta_x\quad\theta_y\quad\theta_z]^T
+\]</div>
+<p>Vector from reference point to mass center</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}=[x\quad y\quad z]^T
+\]</div>
+<p>Kinematic relations</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{u}^c=\begin{bmatrix}1&amp;0&amp;0&amp;0&amp;z&amp;-y\\0&amp;1&amp;0&amp;-z&amp;0&amp;x\\0&amp;0&amp;1&amp;y&amp;-x&amp;0\\0&amp;0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;0&amp;1\end{bmatrix}\mathbf{u}=\begin{bmatrix}\mathbf{I}&amp;\mathbf{R}\\\mathbf{0}&amp;\mathbf{I}\end{bmatrix}\mathbf{u}=\mathbf{T}\mathbf{u}\end{split}
+\]</div>
+<p>Mass matrix at the mass center</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{M}^c=\begin{bmatrix}m\mathbf{I}&amp;0\\0&amp;\mathbf{m}_R\end{bmatrix}=\operatorname{diag}(m,m,m,I_x,I_y,I_z)\end{split}
+\]</div>
+<p>Mass matrix at the reference point</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{M}=\mathbf{T}^T\mathbf{M}^c\mathbf{T}=\begin{bmatrix}m\mathbf{I}&amp;m\mathbf{R}\\m\mathbf{R}^T&amp;m\mathbf{R}^T\mathbf{R}+\mathbf{m}_R\end{bmatrix}\end{split}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{R}^T\mathbf{R}=\begin{bmatrix}y^2+z^2&amp;-xy&amp;-xz\\-xy&amp;x^2+z^2&amp;-yz\\-xz&amp;-yz&amp;x^2+y^2\end{bmatrix}\end{split}
+\]</div>
+<p>Equality of kinetic energy</p>
+<div class="math notranslate nohighlight">
+\[
+T=\frac12\dot{\mathbf{u}}^T\mathbf{M}\dot{\mathbf{u}}=\frac12(\dot{\mathbf{u}}^c)^T\mathbf{M}^c\dot{\mathbf{u}}^c
+\]</div>
+<p class="caption-below"><strong>Figure 25.20</strong> Mass and inertia about a rigid-body reference point</p>
+<p>Gravity Load</p>
+<p><span class="math notranslate nohighlight">\(M\lbrack gxgygz000\rbrack\)</span></p>
+<p>Refer to the current element command help for rigid mass and joint inputs. This section focuses on the mass matrix about an offset reference point and the vehicle’s physical model.</p>
+</section>
+<section id="vehicle-assembly">
+<span id="4-vehicle-assembly"></span><h4>(4) Vehicle assembly<a class="headerlink" href="#vehicle-assembly" title="Link to this heading"></a></h4>
+<p>Assign a six-DOF reference point at the center of mass of each rigid car body, bogie, and wheelset, then connect these mass DOFs with spring and damper joint elements. An articulated bogie adds massless DOFs at the car body–bogie–car body connection shown. Separate DOFs represent wheel–rail contact points.</p>
+<p><img alt="" src="../../Theory/media/TM-25/image196.png" /></p>
+<p class="caption-below"><strong>Figure 25.21</strong> KTX vehicle model</p>
+<p>With <span class="math notranslate nohighlight">\(n\)</span> intermediate passenger cars, the P+T+16R+T+P consist has <span class="math notranslate nohighlight">\(n=16\)</span>. Superscript <span class="math notranslate nohighlight">\(i\)</span> numbers each type of node. Each bottom symbol in the diagram represents the left and right contacts of wheelset <span class="math notranslate nohighlight">\(i\)</span>, with two DOFs per contact.</p>
+<p><img alt="" src="../../Theory/media/TM-25/figure25-22-model.png" /></p>
+<p>Car body</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_r=[u_r\quad v_r\quad w_r\quad\theta_{xr}\quad\theta_{yr}\quad\theta_{zr}]
+\]</div>
+<p>Articulated bogie connection point</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_a=[u_a\quad v_a\quad w_a\quad\theta_{xa}\quad\theta_{ya}\quad\theta_{za}]
+\]</div>
+<p>Bogie</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_b=[u_b\quad v_b\quad w_b\quad\theta_{xb}\quad\theta_{yb}\quad\theta_{zb}]
+\]</div>
+<p>Wheel axle</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_w=[u_w\quad v_w\quad w_w\quad\theta_{xw}\quad\theta_{yw}\quad\theta_{zw}]
+\]</div>
+<p>Contact point</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c,s}^{i}=[u_{c,s,1}^{i}\quad u_{c,s,2}^{i}],\qquad s\in\{L,R\}
+\]</div>
+<p>Profile of DOFs vector</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_r^1,\ldots,\mathbf{u}_r^{n+4}\qquad 6(n+4)=6n+24
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_a^1,\ldots,\mathbf{u}_a^{n+1}\qquad 6(n+1)=6n+6
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_b^1,\ldots,\mathbf{u}_b^{n+7}\qquad 6(n+7)=6n+42
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_w^1,\ldots,\mathbf{u}_w^{2n+14}\qquad 6(2n+14)=12n+84
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c,L}^{i},\ \mathbf{u}_{c,R}^{i}\quad(i=1,\ldots,2n+14)\qquad 2(4n+28)=8n+56
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{Vehicle nodal DOFs}=30n+156,\qquad\text{Contact DOFs}=8n+56
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{Total nodal DOFs}=(30n+156)+(8n+56)=38n+212
+\]</div>
+<p class="caption-below"><strong>Figure 25.22</strong> Nodes and degrees of freedom in the assembled KTX model</p>
+<p>For the 20-car KTX model, the node and DOF counts are</p>
+<ul class="simple">
+<li><p>Car body reference points: 20; mass DOFs: 20 × 6 = 120</p></li>
+<li><p>Bogie reference points: 2 + 1 + 17 + 1 + 2 = 23; mass DOFs: 23 × 6 = 138</p></li>
+<li><p>Articulated bogie rotational connection points: 17; massless DOFs: 17 × 6 = 102</p></li>
+<li><p>Wheelset reference points: 23 × 2 = 46; mass DOFs: 46 × 6 = 276</p></li>
+<li><p>Wheel–rail contact points: 46 × 2 = 92; contact DOFs: 92 × 2 = 184</p></li>
+</ul>
+<p>The vehicle model has 198 nodes (20 + 23 + 17 + 46 + 92), 636 vehicle nodal DOFs (120 + 138 + 102 + 276), and 184 contact DOFs.</p>
+</section>
+</section>
+</section>
+<section id="references">
+<span id="256-references"></span><h2>25.6 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>J. M. Biggs (1964), Introduction to Structural Dynamics, McGraw-Hill.</p></li>
+<li><p>M. F. Green, D. Cebon (1994), Dynamic response of highway bridges to heavy vehicle loads: theory and experimental validation, Journal of Sound and Vibration, 170(1), 51–78.</p></li>
+<li><p>V. Mangulis (1965), Handbook of Series for Scientists and Engineers, Academic Press.</p></li>
+<li><p>T.-C. Pan, J. Li (2002), Dynamic vehicle element method for transient response of coupled vehicle-structure systems, Journal of Structural Engineering, 128(2), 214–223.</p></li>
+<li><p>F. Yang, G. A. Fonder (1996), An iterative solution method for dynamic response of bridge-vehicles systems, Earthquake Engineering &amp; Structural Dynamics, 25(2), 195–215.</p></li>
+<li><p>Y.-B. Yang, B.-H. Lin (1995), Vehicle-bridge interaction analysis by dynamic condensation method, Journal of Structural Engineering, 121(11), 1636–1643.</p></li>
+<li><p>Y.-B. Yang, J.-D. Yau (1997), Vehicle-bridge interaction element for dynamic analysis, Journal of Structural Engineering, 123(11), 1512–1518.</p></li>
+<li><p>A. Yoshimura, M. Miwa, Y. Kawasaki (2008), Study on numerical simulation methods of the railway vehicle-track dynamic interaction, Proceedings in Applied Mathematics and Mechanics, 8(1), 10833–10834.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-24.html" class="btn btn-neutral float-left" title="TM-24 Load" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-26.html" class="btn btn-neutral float-right" title="TM-26 Fluid-Structure Interaction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

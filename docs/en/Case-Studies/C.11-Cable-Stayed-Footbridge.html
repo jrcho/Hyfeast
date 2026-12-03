@@ -1,0 +1,421 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.11 Walking and Jumping on a Cable-Stayed Footbridge with Tuned Mass Dampers &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.11-Cable-Stayed-Footbridge.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.12 Seismic Response of the JRC Reinforced Concrete Office Building" href="C.12-JRC-EC8-Building.html" />
+    <link rel="prev" title="C.10 Convergence and Efficiency of Steady Unsaturated Seepage Analysis" href="C.10-Steady-Unsaturated-Seepage.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.11-Cable-Stayed-Footbridge.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.11-Cable-Stayed-Footbridge.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.11 Cable-Stayed Footbridge</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#bridge-and-finite-element-model">1 Bridge and finite element model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#natural-frequencies">2 Natural frequencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#walking-load">3 Walking load</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#walking-load-used-in-the-analysis">3.1 Walking load used in the analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bridge-response-during-walking">3.2 Bridge response during walking</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jumping-load">4 Jumping load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-execution">5 Input files and execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">6 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.11 Walking and Jumping on a Cable-Stayed Footbridge with Tuned Mass Dampers</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-11-walking-and-jumping-on-a-cable-stayed-footbridge-with-tuned-mass-dampers">
+<span id="c11-walking-and-jumping-on-a-cable-stayed-footbridge-with-tuned-mass-dampers"></span><h1>C.11 Walking and Jumping on a Cable-Stayed Footbridge with Tuned Mass Dampers<a class="headerlink" href="#c-11-walking-and-jumping-on-a-cable-stayed-footbridge-with-tuned-mass-dampers" title="Link to this heading"></a></h1>
+<p><strong>Application.</strong> This case examines the vibration of Super Bridge 1, a hybrid cable-stayed footbridge at the Korea Institute of Civil Engineering and Building Technology, under a single pedestrian walking or jumping once in place. The first natural frequency of the bridge before installation of the tuned mass dampers (TMDs) is compared with a field measurement. The same loads are then applied to the models with and without TMDs to compare vertical displacement and acceleration at the end of the loaded deck wing.</p>
+<section id="bridge-and-finite-element-model">
+<h2>1 Bridge and finite element model<a class="headerlink" href="#bridge-and-finite-element-model" title="Link to this heading"></a></h2>
+<p>A central tower and stay cables support three deck wings. Figure C.11.1(a) shows the supplied model in hfStudio. The two long wings extending to the left and right have ultra-high-performance concrete (UHPC) decks. The short wing in the foreground has a normal-concrete deck. A single pedestrian loads the left UHPC wing. The global <span class="math notranslate nohighlight">\(Z\)</span> axis is vertical, with upward motion positive.</p>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.1.png"><img alt="../_images/C.11.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.1.png" style="width: 38.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.1</strong> Super Bridge 1 in hfStudio (a) and Load, Observation and TMD Locations at the Loaded Wing Tip (b)</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Panel (b) is a plan detail of the tip of the left wing. Walking starts at the midpoint of the end edge and progresses toward the tower. The response is recorded at <strong>node 1001</strong>, at the corner of the end edge. For jumping, the load acts at <strong>node 1302</strong>, about 0.7 m in from the tip, and the response is recorded at adjacent <strong>node 1301</strong> on the end edge. Squares mark the deck connections of the two TMDs on this wing. Two further TMDs occupy symmetric positions on the opposite UHPC wing.</p>
+<p class="caption-above"><strong>Table C.11.3</strong> Finite element representation of the footbridge components</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Supplied model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Deck</p></td>
+<td><p>Four-node <code class="docutils literal notranslate"><span class="pre">S4F</span></code> shells. The UHPC deck is 70 mm thick with an elastic modulus of 45 GPa. The normal-concrete wing is 750 mm thick with a modulus of 28.57 GPa.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Girders and crossbeams</p></td>
+<td><p>Rectangular girders (0.31 m × 0.35 m) run along both edges of each UHPC wing and are connected by crossbeams (0.40 m × 0.35 m).</p></td>
+</tr>
+<tr class="row-even"><td><p>Tower and cables</p></td>
+<td><p>The tower and cables use <code class="docutils literal notranslate"><span class="pre">B3D2H</span></code> spatial beam elements. Each of the 26 cables has an area of 237 mm² and an elastic modulus of 150 GPa. All six degrees of freedom are fixed at foundation node 6100.</p></td>
+</tr>
+<tr class="row-odd"><td><p>TMDs</p></td>
+<td><p>Four point masses of 264 kg each attach to the edges of the two UHPC wings at nodes 1006, 1706, 2006 and 2706. Each connects to the deck through a vertical spring (44,800 N/m) and a viscous damper (0.1 N·s/m).</p></td>
+</tr>
+</tbody>
+</table>
+<p>The earlier model used truss elements for the cables. Table C.11.1 compares its frequencies with those of the current beam-element model.</p>
+</section>
+<section id="natural-frequencies">
+<h2>2 Natural frequencies<a class="headerlink" href="#natural-frequencies" title="Link to this heading"></a></h2>
+<p>Each TMD consists of an auxiliary mass connected to the deck by a spring and a damper. As the deck vibrates, relative motion between the mass and the deck produces a force at the connection. The frequency analysis first establishes how the coupled bridge and auxiliary masses vibrate. The loaded analyses then quantify the change in deck response.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">FRQ</span></code> step activates the bridge alone. The <code class="docutils literal notranslate"><span class="pre">TMD-FRQ</span></code> step also activates the dampers. Each extracts the ten lowest frequencies. Table C.11.1 compares the first two with the field measurement and the earlier model results. Modes are listed in ascending frequency for each configuration. Matching row numbers across configurations do not establish that the mode shapes correspond.</p>
+<p class="caption-above"><strong>Table C.11.1</strong> Lowest Natural Frequencies of the Bridge (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>TMDs</p></th>
+<th class="head text-right"><p>Mode</p></th>
+<th class="head text-right"><p>Measured</p></th>
+<th class="head text-right"><p>Earlier model</p></th>
+<th class="head text-right"><p>Current model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Without</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1.91</p></td>
+<td class="text-right"><p>1.94</p></td>
+<td class="text-right"><p>1.906</p></td>
+</tr>
+<tr class="row-odd"><td><p>Without</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>2.46</p></td>
+<td class="text-right"><p>2.258</p></td>
+</tr>
+<tr class="row-even"><td><p>With</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1.76</p></td>
+<td class="text-right"><p>1.734</p></td>
+</tr>
+<tr class="row-odd"><td><p>With</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1.96</p></td>
+<td class="text-right"><p>1.915</p></td>
+</tr>
+</tbody>
+</table>
+<p>Before installation, the computed first frequency rounds to the measured value of 1.91 Hz. Dashes indicate unreported measurements. The natural frequency of an individual TMD, <span class="math notranslate nohighlight">\(\sqrt{k/m}/(2\pi)=2.07\)</span> Hz, is close to the 2 Hz footfall rate used below.</p>
+</section>
+<section id="walking-load">
+<h2>3 Walking load<a class="headerlink" href="#walking-load" title="Link to this heading"></a></h2>
+<p>As a foot lands, the downward contact force on the deck rises. When the foot lifts, its force returns to zero. In Figure C.11.2(a), the vertical axis gives the contact force of one foot divided by the pedestrian’s static weight <span class="math notranslate nohighlight">\(W\)</span>. The normal-walk curve has two peaks, one during weight acceptance and another during push-off. The dashed line shows the onset of the next footfall. Running produces a force several times the static weight over a shorter contact period.</p>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.2.png"><img alt="../_images/C.11.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.2.png" style="width: 29em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.2(a)</strong> Single-Foot Contact Forces for Walking, Jogging and Running (<a class="reference external" href="#wheeler-1982">Wheeler, 1982</a>)</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Alternating the single-foot curves between the left and right feet produces the load sequences in panel (b). In the running example on the left, there is an airborne interval between contacts. In the walking example on the right, the force under the next foot builds before the preceding foot lifts.</p>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.2b.png"><img alt="../_images/C.11.2b.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.2b.png" style="width: 26.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.2(b)</strong> Successive Left and Right Footfalls in Running and Walking (<a class="reference external" href="#wheeler-1982">Wheeler, 1982</a>)</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Panel (c) relates the gait parameters to step frequency. The upper chart plots step length against steps per second, with thin curves joining points of equal speed (m/s). At the same frequency, the lower chart gives peak force divided by body weight on the left axis and contact time per foot on the right. Faster stepping generally gives shorter contact and a larger peak force.</p>
+<figure class="align-center" id="id4">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.2c.png"><img alt="../_images/C.11.2c.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.2c.png" style="width: 21.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.2(c)</strong> Step Length, Speed, Peak Force and Contact Time versus Step Frequency (<a class="reference external" href="#wheeler-1982">Wheeler, 1982</a>)</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="walking-load-used-in-the-analysis">
+<h3>3.1 Walking load used in the analysis<a class="headerlink" href="#walking-load-used-in-the-analysis" title="Link to this heading"></a></h3>
+<p>The walking model represents the force under each foot with <strong>one half-sine pulse</strong>. A pedestrian weighing <span class="math notranslate nohighlight">\(W=700\)</span> N walks from the end of a UHPC wing toward the tower. A, B and C in the figure below mark three successive landing points on the deck. Each force stays at its landing point and varies in magnitude while that foot is in contact. The next foot lands 0.7 m farther along, 0.5 s later. This gives two footfalls per second and an average speed of 1.4 m/s.</p>
+<figure class="align-center" id="id5">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.3.png"><img alt="../_images/C.11.3.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.3.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.3</strong> Successive Footfall Locations and Half-Sine Forces Applied in the Walking Analysis</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Foot A lands at 0 s, reaches its peak downward force of 1,400 N (twice the static weight) at 0.30 s and lifts at 0.60 s. Foot B has already landed at 0.50 s. During the shaded interval from 0.50 to 0.60 s in panel (b), <strong>two forces act simultaneously at points 0.7 m apart</strong>. At 0.55 s, the falling force at A and the rising force at B are both about 362 N. The two arrows in panel (a) show this instant. Foot C lands at 1.00 s and repeats the cycle.</p>
+<p>For the <code class="docutils literal notranslate"><span class="pre">PedestrianMoving</span></code> load in <code class="docutils literal notranslate"><span class="pre">moving.inp</span></code>, let <span class="math notranslate nohighlight">\(\tau\)</span> be the elapsed time since a foot landed. The plot shows the <strong>magnitude</strong> of the downward force. In the model, upward is positive and the vertical force applied by that foot is</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}F_z(\tau)=
+\begin{cases}
+-1400\sin\!\left(\pi\tau/0.60\right)\;\mathrm{N}, &amp; 0\le\tau\le0.60\;\mathrm{s},\\
+0, &amp; \text{otherwise}.
+\end{cases}\end{split}
+\]</div>
+<p>The solver uses the shape functions of the deck shell containing each landing point to distribute that force to the element nodes. When two feet are in contact, the loads from both positions contribute to the bridge response. The next figure compares that response at node 1001.</p>
+</section>
+<section id="bridge-response-during-walking">
+<h3>3.2 Bridge response during walking<a class="headerlink" href="#bridge-response-during-walking" title="Link to this heading"></a></h3>
+<p>Both the walking and jumping analyses use a 0.01 s time step and a duration of 10 s. Rayleigh damping gives 0.7% damping at the first two natural frequencies of each configuration. The peaks below are the maximum absolute vertical components recorded at the specified node over those 10 s.</p>
+<p>In Figure C.11.4, the upper plot shows displacement and the lower plot shows acceleration. Negative displacement denotes downward deflection. The blue curve represents the bridge alone and the orange curve includes all four TMDs under the same walking load. For example, the reduction in peak acceleration uses the maximum absolute value of each curve.</p>
+<div class="math notranslate nohighlight">
+\[
+\left(1-\frac{0.23574}{0.56387}\right)\times100=58.2\%.
+\]</div>
+<figure class="align-center" id="id6">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.4.png"><img alt="../_images/C.11.4.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.4.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.4</strong> Vertical Displacement and Acceleration at Node 1001 During Walking</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Without TMDs, repeated footfalls build up the response at wing-tip node 1001. Acceleration peaks at 0.564 m/s² at 4.03 s. The TMDs reduce peak acceleration to 0.236 m/s² (58.2%) and peak displacement from 4.124 mm to 2.894 mm (29.8%).</p>
+</section>
+</section>
+<section id="jumping-load">
+<h2>4 Jumping load<a class="headerlink" href="#jumping-load" title="Link to this heading"></a></h2>
+<p>A single vertical pulse acts at node 1302 near the tip of the same wing. The response is recorded at adjacent node 1301. The pulse begins at 0.025 s, peaks at 0.150 s and ends at 0.275 s. The input samples a sine-squared pulse at 0.0125 s intervals over the 0.25 s duration and interpolates linearly between samples. The peak load is the pedestrian weight of 700 N multiplied by the load factor <span class="math notranslate nohighlight">\(K_p\)</span>.</p>
+<p>The vertical jump force as a fraction of body weight <span class="math notranslate nohighlight">\(W\)</span> is given below. Here <span class="math notranslate nohighlight">\(\tau\)</span> is the time since contact, <span class="math notranslate nohighlight">\(t_d\)</span> is the contact duration and <span class="math notranslate nohighlight">\(K_p=F_{\max}/W\)</span> is the ratio of peak force to body weight.</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{|F_z(\tau)|}{W}=K_p\sin^2\!\left(\frac{\pi\tau}{t_d}\right),\qquad 0\le\tau\le t_d.
+\]</div>
+<figure class="align-center" id="id7">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.5.png"><img alt="../_images/C.11.5.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.5.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.5</strong> Single Jump Pulses Applied at Node 1302 for Four Peak Load Factors</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The four curves in Figure C.11.5 are the inputs to four separate load cases. Each acts once at the same location. For example, the red curve reaches 2,800 N at 0.150 s and ends at 0.275 s. The oscillations in Figure C.11.6 after that time are the bridge response after the load has been removed.</p>
+<p class="caption-above"><strong>Table C.11.2</strong> Peak Absolute Vertical Response at Node 1301 After a Single Jump</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><span class="math notranslate nohighlight">\(K_p\)</span></p></th>
+<th class="head text-right"><p>Peak load (N)</p></th>
+<th class="head text-right"><p>Displ. without TMDs (mm)</p></th>
+<th class="head text-right"><p>Displ. with TMDs (mm)</p></th>
+<th class="head text-right"><p>Accel. without TMDs (m/s²)</p></th>
+<th class="head text-right"><p>Accel. with TMDs (m/s²)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>700</p></td>
+<td class="text-right"><p>0.999</p></td>
+<td class="text-right"><p>0.974</p></td>
+<td class="text-right"><p>0.193</p></td>
+<td class="text-right"><p>0.154</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1,400</p></td>
+<td class="text-right"><p>1.997</p></td>
+<td class="text-right"><p>1.947</p></td>
+<td class="text-right"><p>0.386</p></td>
+<td class="text-right"><p>0.308</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>2,100</p></td>
+<td class="text-right"><p>2.996</p></td>
+<td class="text-right"><p>2.921</p></td>
+<td class="text-right"><p>0.578</p></td>
+<td class="text-right"><p>0.462</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>2,800</p></td>
+<td class="text-right"><p>3.994</p></td>
+<td class="text-right"><p>3.895</p></td>
+<td class="text-right"><p>0.771</p></td>
+<td class="text-right"><p>0.615</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.11.6.png"><img alt="../_images/C.11.6.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.11.6.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.11.6</strong> Vertical Response at Node 1301 to a Single 2,800 N Jump Pulse</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Doubling the jump load doubles displacement and acceleration in this linear model. At <span class="math notranslate nohighlight">\(K_p=4\)</span>, the TMDs reduce peak displacement by 2.5% and peak acceleration by 20.2%. In both configurations, peak acceleration occurs after the pulse ends, at 0.73 s without TMDs and at 0.47 s with TMDs. These reductions refer to a single jump at observation node 1301. The walking reductions refer to repeated footfalls observed at node 1001.</p>
+<p>The first natural frequency before TMD installation is the quantity that can be compared directly with a field measurement. The reductions for walking and jumping compare two models for the specified pedestrian weight, pulse shape, damping and observation point. The bridge continues to vibrate after a single jump pulse ends, so the comparison uses the full response history, including the loading interval.</p>
+</section>
+<section id="input-files-and-execution">
+<h2>5 Input files and execution<a class="headerlink" href="#input-files-and-execution" title="Link to this heading"></a></h2>
+<p>Copy <code class="docutils literal notranslate"><span class="pre">Examples/C.11</span> <span class="pre">Cable-Stayed</span> <span class="pre">Footbridge/</span></code> from the installation folder into a working folder. Keep the three inputs together and run the following commands from the copy as described in <a class="reference external" href="../hfAnalyzer/3.1-Running.html">Running hfAnalyzer</a>. Use <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code> to run them all.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer FootBridge.inp
+hfAnalyzer moving.inp
+hfAnalyzer jumping.inp
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FootBridge.inp</span></code> defines the shared bridge model and frequency steps. Both dynamic inputs include it, so either can be run on its own. Compare the frequencies in <code class="docutils literal notranslate"><span class="pre">FootBridge.log</span></code> with <code class="docutils literal notranslate"><span class="pre">Result/frequencies.csv</span></code>.</p>
+<p class="caption-above"><strong>Table C.11.4</strong> History files and output columns for responses with and without TMDs</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Figure</p></th>
+<th class="head"><p>History without TMDs</p></th>
+<th class="head"><p>History with TMDs</p></th>
+<th class="head"><p>Columns to plot</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C.11.4 Walking</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Moving.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MovingTMD.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D.Z&#64;1001</span></code>, <code class="docutils literal notranslate"><span class="pre">A.Z&#64;1001</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C.11.6 Jumping (<span class="math notranslate nohighlight">\(K_p=4\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Jump-Sine-4-0.25.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JumpTMD-Sine-4-0.25.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D.Z&#64;1301</span></code>, <code class="docutils literal notranslate"><span class="pre">A.Z&#64;1301</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code class="docutils literal notranslate"><span class="pre">STime</span></code> (s) on the horizontal axis. Multiply displacement in m by 1,000 to obtain the plotted mm. Acceleration is in m/s². Compare the maximum absolute value of each column with the corresponding row of <code class="docutils literal notranslate"><span class="pre">Result/peak-response.csv</span></code>. For the other jumps in Table C.11.2, replace the factor 4 in both filenames with 1, 2 or 3.</p>
+<p>The historical calculation sheets record responses for walking, jumping and individual load factors. <code class="docutils literal notranslate"><span class="pre">Moving.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">Jumping.csv</span></code> contain the Z responses with and without TMDs. The four files from <code class="docutils literal notranslate"><span class="pre">Sine-1-0.25.csv</span></code> through <code class="docutils literal notranslate"><span class="pre">Sine-4-0.25.csv</span></code> record Y displacement, velocity and acceleration at nodes 1301 and 1706 in a separate analysis. Each contains 1,000 samples from 0.01 s through 10 s. For example, the maximum absolute value in the <code class="docutils literal notranslate"><span class="pre">N1301-A-Y</span></code> column of <code class="docutils literal notranslate"><span class="pre">Sine-1-0.25.csv</span></code> is 0.2418. The historical tables retain their original axis labels. The current jump analysis reports <code class="docutils literal notranslate"><span class="pre">A.Z&#64;1301</span></code>.</p>
+</section>
+<section id="references">
+<h2>6 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Korea Institute of Civil Engineering and Building Technology (2009), 하이브리드 사장교 통합 기술 개발 (in Korean).</p></li>
+<li><p>DM Engineering (2007), 초고성능콘트리트 보도교 설계 용역 보고서 (in Korean).</p></li>
+<li><p>Wheeler, J. E. (1982), Prediction and Control of Pedestrian-Induced Vibration in Footbridges, <em>Journal of the Structural Division</em>, ASCE.
+<span id="wheeler-1982"></span></p></li>
+<li><p>Sim, J., et al. (2008), Statistical Model of Crowd Jumping Loads, <em>Journal of Structural Engineering</em>, ASCE.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.10-Steady-Unsaturated-Seepage.html" class="btn btn-neutral float-left" title="C.10 Convergence and Efficiency of Steady Unsaturated Seepage Analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.12-JRC-EC8-Building.html" class="btn btn-neutral float-right" title="C.12 Seismic Response of the JRC Reinforced Concrete Office Building" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

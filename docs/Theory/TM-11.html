@@ -1,0 +1,790 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-11 경계면 요소 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-11.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-12 EmbeddedLine 요소" href="TM-12.html" />
+    <link rel="prev" title="TM-10 스프링, 질량 요소" href="TM-10.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-11.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-11.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-11 Interface Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">11.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">11.2 2차원 및 축대칭 경계면 요소</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">11.3 3차원 경계면 요소</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">11.4 구성 관계식</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uncoupled-constitutive-relation">11.4.1 Uncoupled Constitutive Relation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cohesive-zone-model">11.4.2 Cohesive Zone Model</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">11.5 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-11 경계면 요소</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-11">
+<h1>TM-11 경계면 요소<a class="headerlink" href="#tm-11" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-11 Interface element.docx | LastWriteTimeUtc: 2026-12-03T05:22:08.479653Z -->
+<section id="id1">
+<span id="111"></span><h2>11.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>경계면 요소는 경계면의 거동을 traction과 이에 대응하는 상대변위로 기술하는 일종의 연속된 스프링 요소이다. Hyfeast에서는 그림과 같은 2차원, 축대칭, 3차원 경계면 요소들을 제공한다. 경계면 요소는 I2D#, IAX#, I3D# 형태이고, I는 경계면 요소임을, 2D, AX, 3D는 2차원, 축대칭, 3차원을, 마지막 #은 연결 절점 개수이다. 경계면요소는 형상을 중심으로 정의되기 때문에 2차원 조건을 평면변형, 평면응력 등과 같은 응력조건에 따른 구분은 무의미하다.</p>
+<p><img alt="" src="media/TM-11/image001.png" /></p>
+<p class="caption-below"><strong>Figure 11.1</strong> Interface elements</p>
+<p>경계면 요소는 두께가 없거나 얇은 경계면에서 정의해야 한다. 따라서 마주보는 두면은 일치하거나 동일한 두께로 이격되어 있어야 한다. 한편 현재 Hyfeast에서 고려하는 경계면 요소는 모두 선형 보간 함수를 사용한다. 따라서 2차원 요소는 직선이고, 3차원 요소 중 I3D6는 평면이다. I3D8은 평면내에 존재하지 않고 일부 왜곡이 발생할 수 있지만 거의 편평하다고 가정하기로 한다. 일정한 두께, 직선 또는 편평 조건 등은 일정 허용오차내에서 만족한다고 가정하기로 한다. 이를 통해 두면의 중앙면을 기준으로 형상을 정의하기로 하며 Isoparametric formulation을 도입한다.</p>
+<p>정식화 과정에서 경계면 요소는 질량을 가지지 않고, 별도의 요소 하중이 작용하지 않는 것으로 가정하였다.</p>
+</section>
+<section id="id2">
+<span id="112-2"></span><h2>11.2 2차원 및 축대칭 경계면 요소<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>중립면에서의 좌표는 다음과 같이 보간할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(r) = \mathbf{N}_{I}(r)\mathbf{x}_{I},\ \ where\mathbf{\ }\mathbf{x}_{I} = \frac{\mathbf{x}_{I}^{1} + \mathbf{x}_{I}^{2}}{2}
+
+\]</div><span class="equation-number">(11.1)</span></div>
+<p>위에서 위 첨자는 면 번호이고, <span class="math notranslate nohighlight">\(I = 1,2\)</span>이다. 상하 면의 변위는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{1}(r) = N_{I}(r)\mathbf{u}_{I}^{1}&#92;)</span></td>
+<td class="equation-number">(11.2a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{2}(r) = N_{I}(r)\mathbf{u}_{I}^{2}&#92;)</span></td>
+<td class="equation-number">(11.2b)</td>
+</tr>
+</table>
+</div><p>따라서 r 위치에서의 상대변위는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}_{GCS}(r) = \mathbf{u}^{2}(r) - \mathbf{u}^{1}(r) = - N_{I}(r)\mathbf{u}_{I}^{1} + N_{I}(r)\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.3)</span></div>
+<p>상대변위의 성분은 GCS로 표현되어 있다. 따라서 요소의 국부좌표계 ECS로 변환이 필요하다. 임의의 벡터 v에 대해 GCS와 ECS의 변환은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}_{ECS} = \mathbf{R}\mathbf{v}_{GCS}\mathbf{=}\begin{bmatrix} \mathbf{e}_{a}^{T} \rightarrow \\ \mathbf{e}_{n}^{T} \rightarrow  \end{bmatrix}\mathbf{v}_{GCS}
+
+\]</div><span class="equation-number">(11.4)</span></div>
+<p>여기에서 접선 방향 및 연직 방향 단위벡터 <span class="math notranslate nohighlight">\(\mathbf{e}_{a}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{e}_{n}\)</span>은 다음으로 계산된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{r} = \frac{d\mathbf{x}}{dr} = \frac{d\mathbf{N}_{I}(r)}{dr}\mathbf{x}_{I}&#92;)</span></td>
+<td class="equation-number">(11.5a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = \frac{\mathbf{g}_{r}}{\left\| \mathbf{g}_{r} \right\|} = \begin{bmatrix} \widehat{x} &amp; \widehat{y} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(11.5b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n} = \begin{bmatrix}  - \widehat{y} &amp; \widehat{x} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(11.5c)</td>
+</tr>
+</table>
+</div><p>이제 ECS에서의 상대변위 <span class="math notranslate nohighlight">\(\mathbf{\delta =}\begin{bmatrix} \delta_{a} &amp; \delta_{n} \end{bmatrix}^{T}\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r) = - N_{I}\mathbf{R}\mathbf{u}_{I}^{1} + N_{I}\mathbf{R}\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.6)</span></div>
+<p>이 식은 절점 변위와 행렬식으로 표현할 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r) = \begin{bmatrix}  - N_{1}\mathbf{R} &amp; - N_{2}\mathbf{R} &amp; N_{1}\mathbf{R} &amp; N_{2}\mathbf{R} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \end{bmatrix}\mathbf{=}\mathbf{Bd}
+
+\]</div><span class="equation-number">(11.7)</span></div>
+<p>위에서 절점 변위에서 상하면을 구분하지 않고 표현한다면 다음과 같다는 점에 유의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d =}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \end{bmatrix} = \begin{bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \\ \mathbf{u}_{3} \\ \mathbf{u}_{4} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.8)</span></div>
+<p>경계면에서의 구성방정식은 경계면응력(traction)과 상대변위 <span class="math notranslate nohighlight">\(\mathbf{\delta}\)</span>의 관계식으로 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t} = \mathbf{t}\left( \mathbf{\delta} \right)
+
+\]</div><span class="equation-number">(11.9)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{t =}\begin{bmatrix} t_{a} &amp; t_{n} \end{bmatrix}^{T}\)</span>이고, <span class="math notranslate nohighlight">\(t_{a}\)</span>는 경계면에서의 전단응력, <span class="math notranslate nohighlight">\(t_{n}\)</span>는 경계면에서의 연직응력이다. 만약 구성관계를 접선방향과 연직방향을 독립거동한다고 가정한다면 증분 관계는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \Delta t_{a} \\ \Delta t_{n} \end{bmatrix} = \begin{bmatrix} E_{a} &amp; 0 \\ 0 &amp; E_{n} \end{bmatrix}\begin{bmatrix} \Delta\delta_{a} \\ \Delta\delta_{n} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.10)</span></div>
+<p>만약 방향별로 연계되었다면 비대각성분은 0이 아니다.</p>
+<p>요소 정식화를 위해 가상일을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{L}^{}{\delta\mathbf{\delta}^{T}\mathbf{t}bds} = \delta\mathbf{d}^{T}\mathbf{f}
+
+\]</div><span class="equation-number">(11.11)</span></div>
+<p>위에서 s는 길이방향을 의미하며, b는 transverse 방향의 두께이다. 따라서 절점하중벡터는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{t}bds}
+
+\]</div><span class="equation-number">(11.12)</span></div>
+<p>따라서 접선강성행렬은 다음과 같이 하중벡터의 미분으로부터 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{k =}\frac{\partial\mathbf{f}}{\partial\mathbf{d}} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{E}\mathbf{B}bds}
+
+\]</div><span class="equation-number">(11.13)</span></div>
+<p>수치적분식은 다음과 같으며, 적분점 2개, Gauss-Legendre 적분을 적용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f} = \sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{t}\left( r_{i} \right)J_{S}(r_{i})b}&#92;)</span></td>
+<td class="equation-number">(11.14a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{k =}\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{E}(r_{i})\mathbf{B}{\left( r_{i} \right)J}_{S}(r_{i})b}&#92;)</span></td>
+<td class="equation-number">(11.14b)</td>
+</tr>
+</table>
+</div><p>위에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{s} = \left\| \mathbf{g}_{r} \right\| = \left\| \frac{d\mathbf{x}}{dr} \right\|
+
+\]</div><span class="equation-number">(11.15)</span></div>
+<p>축대칭 요소의 경우 transverse 방향의 두께 b를 적용하지 않고 대칭축으로부터의 길이 x를 고려하여 다음과 같이 수정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f} = 2\pi\int_{L}^{}{\mathbf{B}^{T}\mathbf{t}xds}
+
+\]</div><span class="equation-number">(11.16)</span></div>
+<p>따라서 접선강성행렬은 다음과 같이 하중벡터의 미분으로부터 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{k =}2\pi\int_{L}^{}{\mathbf{B}^{T}\mathbf{E}\mathbf{B}xds}
+
+\]</div><span class="equation-number">(11.17)</span></div>
+<p>수치 적분식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f} = 2\pi\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{t}\left( r_{i} \right)J_{S}(r_{i})x(r_{i})}&#92;)</span></td>
+<td class="equation-number">(11.18a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{k =}2\pi\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{E}(r_{i})\mathbf{B}{\left( r_{i} \right)J}_{S}(r_{i})x(r_{i})}&#92;)</span></td>
+<td class="equation-number">(11.18b)</td>
+</tr>
+</table>
+</div></section>
+<section id="id3">
+<span id="113-3"></span><h2>11.3 3차원 경계면 요소<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>중립면에서의 좌표는 다음과 같이 보간할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(r,s) = \mathbf{N}_{I}(r,s)\mathbf{x}_{I},\ \ where\mathbf{\ }\mathbf{x}_{I} = \frac{\mathbf{x}_{I}^{1} + \mathbf{x}_{I}^{2}}{2}
+
+\]</div><span class="equation-number">(11.19)</span></div>
+<p>위에서 위 첨자는 면 번호이고, <span class="math notranslate nohighlight">\(I = 1,2\)</span>이다. 상하 면의 변위는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{1}(r,s) = N_{I}(r,s)\mathbf{u}_{I}^{1}&#92;)</span></td>
+<td class="equation-number">(11.20a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{2}(r,s) = N_{I}(r,s)\mathbf{u}_{I}^{2}&#92;)</span></td>
+<td class="equation-number">(11.20b)</td>
+</tr>
+</table>
+</div><p>따라서 (r,s) 위치에서의 상대변위는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}_{GCS}(r,s) = \mathbf{u}^{2}(r,s) - \mathbf{u}^{1}(r,s) = - N_{I}(r,s)\mathbf{u}_{I}^{1} + N_{I}(r,s)\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.21)</span></div>
+<p>상대변위의 성분은 GCS로 표현되어 있다. 따라서 요소의 국부좌표계 LCS로 변환이 필요하다. 임의의 벡터 v에 대해 GCS와 LCS의 변환은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}_{ECS} = \mathbf{R}\mathbf{v}_{GCS}\mathbf{=}\begin{bmatrix} \mathbf{e}_{a}^{T} \rightarrow \\ \mathbf{e}_{b}^{T} \rightarrow \\ \mathbf{e}_{n}^{T} \rightarrow  \end{bmatrix}\mathbf{v}_{GCS}
+
+\]</div><span class="equation-number">(11.22)</span></div>
+<p>여기에서 접선 방향 및 연직 방향 단위벡터 <span class="math notranslate nohighlight">\(\mathbf{e}_{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{e}_{b}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{e}_{n}\)</span>은 다음으로 계산된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{r} = \frac{d\mathbf{x}}{dr} = \frac{d\mathbf{N}_{I}(r,s)}{dr}\mathbf{x}_{I}&#92;)</span></td>
+<td class="equation-number">(11.23a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{s} = \frac{d\mathbf{x}}{ds} = \frac{d\mathbf{N}_{I}(r,s)}{ds}\mathbf{x}_{I}&#92;)</span></td>
+<td class="equation-number">(11.23b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n} = \frac{\mathbf{g}_{r} \times \mathbf{g}_{s}}{\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\|}&#92;)</span></td>
+<td class="equation-number">(11.23c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = \mathbf{e}_{y}^{GCS} \times \mathbf{e}_{n}&#92;)</span></td>
+<td class="equation-number">(11.23d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{b} = \mathbf{e}_{n} \times \mathbf{e}_{a}&#92;)</span></td>
+<td class="equation-number">(11.23e)</td>
+</tr>
+</table>
+</div><p>만약 <span class="math notranslate nohighlight">\(\mathbf{e}_{n}\)</span>이 GCS의 Y축(<span class="math notranslate nohighlight">\(\mathbf{e}_{y}^{GCS}\)</span>)과 평행하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = \mathbf{e}_{z}^{GCS},\ \ \mathbf{e}_{b} = \mathbf{e}_{x}^{GCS},\ \ when\ \mathbf{e}_{n} = + \mathbf{e}_{y}^{GCS}&#92;)</span></td>
+<td class="equation-number">(11.24a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = - \mathbf{e}_{z}^{GCS},\ \ \mathbf{e}_{b} = \mathbf{e}_{x}^{GCS},\ \ \ \ \ \ when\ \mathbf{e}_{n} = - \mathbf{e}_{y}^{GCS}&#92;)</span></td>
+<td class="equation-number">(11.24b)</td>
+</tr>
+</table>
+</div><p>I3D6는 항상 평면이다. 따라서 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span>는 어느 위치에서 계산해도 동일하다. I3D8은 거의 편평하다고 가정하지만 일부 왜곡을 허용하고 있다. 따라서 각 재료점에서 LCS가 미세하게 차이날 수 있다. 다만 GCS 상의 Y축과 비교할 때 허용값(5도)을 두어 요소내에서 국부좌표계가 극단적으로 바뀌지 않도록 하였다. 이제 ECS에서의 상대변위 <span class="math notranslate nohighlight">\(\mathbf{\delta =}\begin{bmatrix} \delta_{a} &amp; \delta_{b} &amp; \delta_{n} \end{bmatrix}^{T}\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r,s) = - N_{I}\mathbf{R}\mathbf{u}_{I}^{1} + N_{I}\mathbf{R}\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.25)</span></div>
+<p>이 식은 절점 변위와 행렬식으로 표현할 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r) = \begin{bmatrix}  - N_{1}\mathbf{R} &amp; - N_{2}\mathbf{R} &amp; \cdots &amp; N_{1}\mathbf{R} &amp; N_{2}\mathbf{R} &amp; \cdots \end{bmatrix}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\  \vdots \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \\  \vdots  \end{bmatrix}\mathbf{=}\mathbf{Bd}
+
+\]</div><span class="equation-number">(11.26)</span></div>
+<p>위에서 절점 변위에서 상하면을 구분하지 않고 표현한다면 다음과 같다는 점에 유의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d =}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\  \vdots \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \\  \vdots  \end{bmatrix} = \begin{bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \\  \vdots \\  \vdots \\  \vdots \\  \vdots  \end{bmatrix}
+
+\]</div><span class="equation-number">(11.27)</span></div>
+<p>경계면에서의 구성방정식은 경계면응력(traction)과 상대변위 <span class="math notranslate nohighlight">\(\mathbf{\delta}\)</span>의 관계식으로 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t} = \mathbf{t}\left( \mathbf{\delta} \right)
+
+\]</div><span class="equation-number">(11.28)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{t =}\begin{bmatrix} t_{a} &amp; t_{b} &amp; t_{n} \end{bmatrix}^{T}\)</span>이고, <span class="math notranslate nohighlight">\(t_{a}\)</span>, <span class="math notranslate nohighlight">\(t_{b}\)</span>는 경계면에서의 전단응력, <span class="math notranslate nohighlight">\(t_{n}\)</span>는 경계면에서의 연직응력이다. 만약 구성관계를 접선방향과 연직방향을 독립거동한다고 가정한다면 증분 관계는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \Delta t_{a} \\ \Delta t_{b} \\ \Delta t_{n} \end{bmatrix} = \begin{bmatrix} E_{a} &amp; 0 &amp; 0 \\ 0 &amp; E_{b} &amp; 0 \\ 0 &amp; 0 &amp; E_{n} \end{bmatrix}\begin{bmatrix} \Delta\delta_{a} \\ \Delta\delta_{b} \\ \Delta\delta_{n} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.29)</span></div>
+<p>만약 방향별로 연계되었다면 비대각성분은 0이 아니다.</p>
+<p>요소 정식화를 위해 가상일을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{A}^{}{\delta\mathbf{\delta}^{T}\mathbf{t}d\Omega} = \delta\mathbf{d}^{T}\mathbf{f}
+
+\]</div><span class="equation-number">(11.30)</span></div>
+<p>따라서 절점하중벡터는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f} = \int_{A}^{}{\mathbf{B}^{T}\mathbf{t}d\Omega}
+
+\]</div><span class="equation-number">(11.31)</span></div>
+<p>따라서 접선강성행렬은 다음과 같이 하중벡터의 미분으로부터 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{k =}\frac{\partial\mathbf{f}}{\partial\mathbf{d}} = \int_{A}^{}{\mathbf{B}^{T}\mathbf{E}\mathbf{B}d\Omega}
+
+\]</div><span class="equation-number">(11.32)</span></div>
+<p>수치적분식은 다음과 같으며, 사각형(I3D8)은 적분점 2x2개, Gauss-Legendre 적분을 적용하고 삼각형요소(I3D6)는 적분점 3개를 적용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f} = \sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i}{,s_{i})}^{T}\mathbf{t}\left( r_{i},\ s_{i} \right)\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\| b}&#92;)</span></td>
+<td class="equation-number">(11.33a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{k =}\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i}{,s_{i})}^{T}\mathbf{E}(r_{i})\mathbf{B}(r_{i},s_{i})\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\|}&#92;)</span></td>
+<td class="equation-number">(11.33b)</td>
+</tr>
+</table>
+</div></section>
+<section id="id4">
+<span id="114"></span><h2>11.4 구성 관계식<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="uncoupled-constitutive-relation">
+<span id="1141-uncoupled-constitutive-relation"></span><h3>11.4.1 Uncoupled Constitutive Relation<a class="headerlink" href="#uncoupled-constitutive-relation" title="Link to this heading"></a></h3>
+<p>경계면 요소에 사용되는 재료모델로는 국부좌표계의 방향별로 독립적인 경계면응력(traction)-상대변위 관계를 적용할 수 있다. 3차원에서의 구성관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+t_{a}\mathbf{=}t_{a}\left( \delta_{a} \right)\mathbf{,}\mathbf{\ }t_{a}\mathbf{=}t_{b}\left( \delta_{b} \right)\mathbf{,}t_{n}\mathbf{=}t_{n}\left( \delta_{n} \right)
+
+\]</div><span class="equation-number">(11.34)</span></div>
+<p>따라서, 증분관계식은 (11.29)와 같다. Hyfeast에서는 이 구성관계식을 일축재료모델을 차용하여 사용한다.</p>
+</section>
+<section id="cohesive-zone-model">
+<span id="1142-cohesive-zone-model"></span><h3>11.4.2 Cohesive Zone Model<a class="headerlink" href="#cohesive-zone-model" title="Link to this heading"></a></h3>
+<section id="id5">
+<span id="1"></span><h4>(1) 이론<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>경계면 요소 전용의 재료 모델로는 Cohesive Zone Model(이하 CZM)을 지원한다. CZM은 재료의 분리, 균열 전파 등에 사용되는 소성손상모델이다. CZM은 일축소성손상모델을 경계면응력(traction)의 복합응력상태(combined stress state 또는 mixed fracture mode)로 일반화한 것이다.</p>
+<p>이론 전개에 앞서 필요한 물리량을 먼저 정의하기로 한다. 복합응력상태를 고려하기 위해 다음과 같은 유효상대변위(effective separation or effective relative displacement)를 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta = \sqrt{\delta_{a}^{2} + \delta_{b}^{2} + \left\langle \delta_{n} \right\rangle^{2}\ }
+
+\]</div><span class="equation-number">(11.35)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\left\langle * \right\rangle\)</span>는 양수이면 그 값을, 아니면 0을 만드는 램프(ramp) 함수(Macaulay function)이다.</p>
+<p>CZM에서 사용하는 구성관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} t_{a} \\ t_{b} \\ t_{n} \end{bmatrix} = \begin{bmatrix} (1 - D){\overline{t}}_{a} \\ (1 - D){\overline{t}}_{b} \\ \left( 1 - D \bullet H\left( {\overline{t}}_{n} \right) \right){\overline{t}}_{n} \end{bmatrix},\ \ where\ \begin{bmatrix} {\overline{t}}_{a} \\ {\overline{t}}_{b} \\ {\overline{t}}_{n} \end{bmatrix} = \begin{bmatrix} E_{aa} &amp; E_{ab} &amp; E_{an} \\  &amp; E_{bb} &amp; E_{bn} \\ sym. &amp; &amp; E_{nn} \end{bmatrix}\begin{bmatrix} \delta_{a} \\ \delta_{b} \\ \delta_{n} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.36)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(E_{aa},\ E_{bb},E_{nn},E_{ab},E_{bn},E_{an}\)</span>은 탄성상태를 나타내는 상수이다. <span class="math notranslate nohighlight">\(D\)</span>는 손상지수(damage evolution index)로 현재의 응력 이력에 따라 결정되어야 할 값으로 재료가 경험한 최대유효상대변위(maximum effective relative displacement) <span class="math notranslate nohighlight">\(\delta^{m}\)</span>에 의존하는 값이다. <span class="math notranslate nohighlight">\(\delta^{m}\)</span>은 식 (11.35)의 유효상대변위가 지금까지 도달한 최댓값이다. 텐서 형태로 쓰는 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t} = \mathbf{D}\overline{\mathbf{t}}\mathbf{= DE\delta}
+
+\]</div><span class="equation-number">(11.37)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{D =}\begin{bmatrix} 1 - D(\delta^{m}) &amp; 0 &amp; 0 \\ 0 &amp; 1 - D(\delta^{m}) &amp; 0 \\ 0 &amp; 0 &amp; 1 - D(\delta^{m}) \bullet H\left( {\overline{t}}_{n} \right) \end{bmatrix}\mathbf{,\ \ E} = \begin{bmatrix} E_{aa} &amp; E_{ab} &amp; E_{an} \\  &amp; E_{bb} &amp; E_{bn} \\ sym. &amp; &amp; E_{nn} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.38)</span></div>
+<p>CZM에서는 손상발생(damage initiation)을 정의하기 위해 재료 정수로 각 방향별 독립 모드에 대한 손상발생시의 상대변위 <span class="math notranslate nohighlight">\(\delta_{a0}\mathbf{,\ }\delta_{b0}\mathbf{,}\delta_{n0}\)</span>을 지정한다. 손상발생 여부는 다음 네 조건 중 하나를 선택적으로 사용한다.</p>
+<p>Maximum nominal stress criterion (MaxStress)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\max{\{\begin{matrix} \frac{\left| t_{a} \right|}{t_{a0}} &amp; \frac{\left| t_{b} \right|}{t_{b0}} &amp; \frac{\left\langle t_{n} \right\rangle}{t_{n0}} \end{matrix}\}} = 1
+
+\]</div><span class="equation-number">(11.39)</span></div>
+<p>Maximum nominal relative displacement criterion (MaxRelativeDisplacement)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\max{\{\begin{matrix} \frac{\left| \delta_{a} \right|}{\delta_{a0}} &amp; \frac{\left| \delta_{b} \right|}{\delta_{b0}} &amp; \frac{\left\langle \delta_{n} \right\rangle}{\delta_{n0}} \end{matrix}\}} = 1
+
+\]</div><span class="equation-number">(11.40)</span></div>
+<p>Quadratic nominal stress criterion (QuadStress)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \frac{t_{a}}{t_{a0}} \right)^{2} + \left( \frac{t_{b}}{t_{b0}} \right)^{2} + \left( \frac{\left\langle t_{n} \right\rangle}{t_{n0}} \right)^{2} = 1
+
+\]</div><span class="equation-number">(11.41)</span></div>
+<p>Quadratic nominal relative displacement criterion (QuadRelativeDisplacement)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \frac{\delta_{a}}{\delta_{a0}} \right)^{2} + \left( \frac{\delta_{b}}{\delta_{b0}} \right)^{2} + \left( \frac{\left\langle \delta_{n} \right\rangle}{\delta_{n0}} \right)^{2} = 1
+
+\]</div><span class="equation-number">(11.42)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(t_{a0}\mathbf{,\ }t_{b0}\mathbf{,}t_{n0}\)</span>는 식 (11.36)에서 <span class="math notranslate nohighlight">\(D = 0\)</span>을 적용하여 구할 수 있다. 손상 개시 조건을 지정하지 않으면 손상이 발생하지 않으므로 <span class="math notranslate nohighlight">\(D = 0\)</span>이고 계면은 탄성 상태로 남는다. 손상이 개시된 뒤 <span class="math notranslate nohighlight">\(\delta^{m}\)</span>이 증가하면 손상은 <strong class="tm-ref">Figure 11.2</strong>와 같이 선형 또는 지수 연화곡선을 따라 진행된다. 점성완화를 쓰지 않으면 제하와 재재하는 현재 손상지수에 해당하는 원점 통과 직선을 따른다.</p>
+<p><img alt="" src="media/TM-11/image002.png" /></p>
+<p class="caption-below"><strong>Figure 11.2</strong> Damage Evolution of CZM</p>
+<p>선형 softening 함수를 적용할 때 손상지수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = \frac{\delta^{f}}{\delta^{m}}\frac{\delta^{m} - \delta^{0}}{\delta^{f} - \delta^{0}}
+
+\]</div><span class="equation-number">(11.43)</span></div>
+<p>지수 softening 함수인 경우는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = 1 - \frac{\delta^{0}}{\delta^{m}}\left\lbrack 1 - \frac{1 - \exp\left( - \alpha\frac{\delta^{m} - \delta^{0}}{\delta^{f} - \delta^{0}} \right)}{1 - exp( - \alpha)} \right\rbrack
+
+\]</div><span class="equation-number">(11.44)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\delta^{0}\)</span>는 손상이 시작된 시점에서 유효상대변위이고, <span class="math notranslate nohighlight">\(\delta^{m}\)</span>는 경험했던 최대유효상대변위, <span class="math notranslate nohighlight">\(\delta^{f}\)</span>는 파괴시의 유효상대변위이다. <span class="math notranslate nohighlight">\(\delta^{0}\)</span>는 손상 시점 검토시 계산된 값이고, <span class="math notranslate nohighlight">\(\delta^{m}\)</span>는 내부변수이다. 식 (11.43)과 식 (11.44)는 <span class="math notranslate nohighlight">\(\delta^{0} &lt; \delta^{m} &lt; \delta^{f}\)</span>에서 만족하는 식이고, <span class="math notranslate nohighlight">\(\delta^{m} \geq \delta^{f}\)</span>이면 <span class="math notranslate nohighlight">\(D = 1\)</span>이다.</p>
+<p>또 다른 손상의 진전을 에너지를 기준으로 정의할 수 있고 이를 energy-based damage evolution이라고 한다. 본 연구에서는 이를 지원하지 않는다.</p>
+</section>
+<section id="consistent-tangent-matrix">
+<span id="2-consistent-tangent-matrix"></span><h4>(2) Consistent tangent matrix<a class="headerlink" href="#consistent-tangent-matrix" title="Link to this heading"></a></h4>
+<p>일관접선행렬은 다음 식에서 계산해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{n\mathbf{+ 1}} = \frac{\partial\mathbf{t}_{n + 1\ }}{\partial\mathbf{\delta}_{n + 1}}\mathbf{=}\mathbf{D}_{n\mathbf{+ 1}}\mathbf{E +}\frac{\partial\mathbf{D}_{n + 1\ }}{\partial\delta_{n + 1}^{m}}\mathbf{\cdot}\left\lbrack {\overline{\mathbf{t}}}_{n + 1}\mathbf{\otimes}\frac{\partial\delta_{n + 1}^{m}}{\partial\mathbf{\delta}_{n + 1}} \right\rbrack
+
+\]</div><span class="equation-number">(11.45)</span></div>
+<p>위 식에서 두번째 항은 loading 조건(<span class="math notranslate nohighlight">\(\delta_{n + 1}^{m} &gt; \delta_{n}^{m}\)</span>)에서 유효한 값이고, 각 항은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{D}_{n + 1\ }}{\partial\delta_{n + 1}^{m}}\mathbf{=}\begin{bmatrix}  - \frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} &amp; 0 &amp; 0 \\ 0 &amp; - \frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} &amp; 0 \\ 0 &amp; 0 &amp; - \frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} \bullet H\left( {\overline{t}}_{n} \right) \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(11.46)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\delta_{n + 1}^{m}}{\partial\mathbf{\delta}_{n + 1}} = \frac{1}{\delta_{n + 1}^{m}}\begin{bmatrix} \delta_{a} \\ \delta_{b} \\ \left\langle \delta_{n} \right\rangle \end{bmatrix}_{n + 1},\ \ \ \ if\ \ \delta_{n + 1}^{m} &gt; \delta_{n}^{m}&#92;)</span></td>
+<td class="equation-number">(11.47)</td>
+</tr>
+</table>
+</div><p>여기에서 선형 softening이면</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} = \frac{\delta^{f}\left( \delta^{0}\delta^{f} - \left( \delta^{0} \right)^{2} \right)}{\left\lbrack \delta^{m}\left( \delta^{f} - \delta^{0} \right) \right\rbrack^{2}}
+
+\]</div><span class="equation-number">(11.48)</span></div>
+<p>이고, exponential 이면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} = \frac{\delta^{0}}{\left( \delta^{m} \right)^{2}\left( 1 - e^{- \alpha} \right)} \cdot \left\lbrack \left( 1 + \frac{\alpha\delta^{m}}{\delta^{f} - \delta^{0}} \right) \cdot \exp\left( - \alpha\frac{\delta^{m} - \delta^{0}}{\delta^{f} - \delta^{0}} \right) - e^{- \alpha} \right\rbrack
+
+\]</div><span class="equation-number">(11.49)</span></div>
+<p>식 (11.45)의 둘째 항은 두 벡터 <span class="math notranslate nohighlight">\((\partial\mathbf{D}/\partial\delta^{m})\overline{\mathbf{t}}\)</span>와 <span class="math notranslate nohighlight">\(\partial\delta^{m}/\partial\mathbf{\delta}\)</span>의 텐서곱이므로, 두 벡터가 평행하지 않는 한 대칭이 아니다. 따라서 손상이 진전하는 동안 일관접선행렬은 비대칭 행렬이다. 제하나 재재하 중에는 둘째 항이 없어 <span class="math notranslate nohighlight">\(\mathbf{K} = \mathbf{DE}\)</span>이다. 이때도 법선 방향이 압축이면(<span class="math notranslate nohighlight">\(H({\overline{t}}_{n}) = 0\)</span>) <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>의 대각 성분이 서로 달라지므로, 결합항 <span class="math notranslate nohighlight">\(E_{an},\ E_{bn}\)</span>이 있으면 <span class="math notranslate nohighlight">\(\mathbf{DE}\)</span>는 비대칭이다. 손상이 시작되기 전에는 <span class="math notranslate nohighlight">\(\mathbf{K} = \mathbf{E}\)</span>로 대칭이다. 완전히 손상되면(<span class="math notranslate nohighlight">\(D\  = \ 1\)</span>) 전단 방향과 법선 인장 방향의 접선은 0이 되고, 법선 압축 강성은 그대로 남는다. 점성완화를 쓰는 경우에는 목표 손상지수가 1에 도달해도 접선을 현재 손상지수로 계산한다.</p>
+</section>
+<section id="id6">
+<span id="3"></span><h4>(3) 점성완화<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>손상이 발생하면 접선 강성이 음수가 되면서 해석이 불안정하거나 수렴이 안될 수 있다. 이를 해결하는 방법으로 점성완화(viscous regularization)를 사용할 수 있다. 수학적으로 다음식으로 구한 손상지수를 구하는 것이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dD}{dt} = \frac{1}{\tau}(D^{target} - D)
+
+\]</div><span class="equation-number">(11.50a)</span></div>
+<p><span class="math notranslate nohighlight">\(D^{target}은\ 최대\ 유효상대변위\ \delta^{m}\)</span>에서 연화곡선으로 구한 손상지수이고, <span class="math notranslate nohighlight">\(\tau\)</span>는 점성시간상수이다. <span class="math notranslate nohighlight">\(\tau\  = \ 0\)</span>이면 점성완화를 쓰지 않고 목표 손상지수를 즉시 적용한다. <span class="math notranslate nohighlight">\(\tau\  &gt; \ 0\)</span>이면 현재 손상지수 <span class="math notranslate nohighlight">\(D\)</span>가 시간이 흐르면서 목표값에 점차 접근한다. 이 접근은 상대변위를 유지하거나 줄이는 동안에도 계속된다. 시간증분 <span class="math notranslate nohighlight">\(\Delta t\)</span>는 물리 시간증분이다. Static, Quasi 스텝과 Dynamic 스텝은 물리 시간을 사용하지만, 일반 Static 스텝에서는 <span class="math notranslate nohighlight">\(\Delta t\  = \ 0\)</span>이다. 따라서 일반 Static 스텝에서 <span class="math notranslate nohighlight">\(\tau\  &gt; \ 0\)</span>이면 하중을 늘려도 손상지수가 이전 값에 머문다. <span class="math notranslate nohighlight">\(\tau\)</span>는 <span class="math notranslate nohighlight">\(\Delta t\)</span>와 같은 시간 단위로 지정하며, 하중이 변하는 시간에 비해 <span class="math notranslate nohighlight">\(\tau\)</span>가 크면 손상 응답이 그만큼 늦어진다. 수치적분식으로 표현하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{D_{n + 1} - D_{n}}{\Delta t} = \frac{1}{\tau}(D_{n + 1}^{target}\  - D_{n + 1})
+
+\]</div><span class="equation-number">(11.50b)</span></div>
+<p>정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{n + 1} = \frac{D_{n} + {\frac{\Delta t}{\tau}D}_{n + 1}^{target}}{1 + \frac{\Delta t}{\tau}}
+
+\]</div><span class="equation-number">(11.50c)</span></div>
+<p>점성완화를 쓰는 경우 일관접선행렬을 계산할 때는 식 (11.48), (11.49)에서 계산된 식 <span class="math notranslate nohighlight">\(\frac{\partial D^{target}\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}}\)</span>을 다음과 같이 변경하여야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} = \frac{\frac{\Delta t}{\tau}}{1 + \frac{\Delta t}{\tau}}\frac{\partial D^{target}\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}}
+
+\]</div><span class="equation-number">(11.50d)</span></div>
+</section>
+<section id="id7">
+<span id="4"></span><h4>(4) 구현<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>다음은 CZM 구현에 필요한 입력 물성치와 내부 변수를 정리한 것이고, <strong class="tm-ref">Figure 11.3</strong>은 재료모델의 수치적분알고리즘을 정리한 것이다.</p>
+<p>Input parameters:</p>
+<ul class="simple">
+<li><p>Tangent modulus: <span class="math notranslate nohighlight">\(E_{aa},\ E_{bb},E_{nn},E_{ab},E_{bn},E_{an}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\delta_{a0}\mathbf{,\ }\delta_{b0}\mathbf{,}\delta_{n0}\)</span>: Directional damage initiation relative displacement</p></li>
+<li><p>Damage initiation criteria: MaxStress, MaxRelativeDisplacement, QuadStress, QuadRelativeDisplacement</p></li>
+<li><p>Damage evolution envelope: Linear/Exponential [<span class="math notranslate nohighlight">\(\alpha\)</span> for Exponential]</p></li>
+<li><p>Damage evolution criteria: <span class="math notranslate nohighlight">\(d_{f}\)</span></p></li>
+<li><p>Viscosity parameter: <span class="math notranslate nohighlight">\(\tau\)</span></p></li>
+</ul>
+<p>State variables:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{t} = \begin{bmatrix} t_{a} &amp; t_{b} &amp; t_{n} \end{bmatrix}^{T}\)</span>: Tractions</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{a} &amp; \delta_{b} &amp; \delta_{n} \end{bmatrix}^{T}\)</span>: Relative displacements</p></li>
+<li><p><span class="math notranslate nohighlight">\(\delta^{0}\)</span>: Effective relative displacements at the onset of damage</p></li>
+<li><p><span class="math notranslate nohighlight">\(\delta^{m}\)</span>: Maximum effective relative displacements after damage occurs</p></li>
+<li><p><span class="math notranslate nohighlight">\(D\)</span>: Damage evolution index (output only)</p></li>
+</ul>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\delta},\ \Delta t&#92;)</span></p>
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\delta} = \mathbf{\delta} + \Delta\mathbf{\delta}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\overline{\mathbf{t}} = \mathbf{E}\mathbf{\delta}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\delta&#92;)</span> using (11.35)</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\delta^{0} = 0&#92;)</span> (damage is not already initiated)<br>&emsp;If damage is initiated now … (11.39)–(11.42) are used<br>&emsp;&emsp;Set <span class="math notranslate nohighlight">&#92;(\delta^{0}&#92;)</span><br>&emsp;else<br>&emsp;&emsp;Set <span class="math notranslate nohighlight">&#92;(\mathbf{t} = \overline{\mathbf{t}}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{E}&#92;)</span><br>&emsp;&emsp;Return</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\delta \leq \delta^{m}&#92;)</span>, keep <span class="math notranslate nohighlight">&#92;(\delta^{m}&#92;)</span> fixed. For <span class="math notranslate nohighlight">&#92;(\tau &gt; 0&#92;)</span>, update <span class="math notranslate nohighlight">&#92;(D&#92;)</span> using (11.50c).<br>&emsp;Compute <span class="math notranslate nohighlight">&#92;(\mathbf{t} = \mathbf{D}\overline{\mathbf{t}}&#92;)</span><br>&emsp;Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{DE}&#92;)</span><br>&emsp;Return</li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\delta^{m} = \delta&#92;)</span>.</li>
+<li>Update <span class="math notranslate nohighlight">&#92;(D&#92;)</span> using (11.43) or (11.44)</li>
+<li>For <span class="math notranslate nohighlight">&#92;(\tau &gt; 0&#92;)</span>, update <span class="math notranslate nohighlight">&#92;(D&#92;)</span> using (11.50c).</li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{t} = \mathbf{D}\overline{\mathbf{t}}&#92;)</span></li>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\mathbf{K} = \mathbf{DE} + \frac{\partial\mathbf{D}}{\partial\delta_{n + 1}^{m}} \cdot \left\lbrack \overline{\mathbf{t}} \otimes \frac{\partial\delta^{m}}{\partial\mathbf{\delta}} \right\rbrack&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 11.3</strong> Numerical Integration Algorithm for CZM</p>
+</section>
+<section id="energy-based-damage-evolution-unsupported-underdocumented">
+<span id="5-energy-based-damage-evolution-unsupportedunderdocumented"></span><h4>(5) Energy-based Damage Evolution – Unsupported/Underdocumented<a class="headerlink" href="#energy-based-damage-evolution-unsupported-underdocumented" title="Link to this heading"></a></h4>
+<p>또 다른 손상의 진전을 에너지를 기준으로 정의할 수 있다. 이를 Energy-based damage evolution이라고 한다. 정식화를 위해 다음과 같이 유효접촉응력(effective traction)을 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+t = \sqrt{t_{a}^{2} + t_{b}^{2} + \left\langle t_{n} \right\rangle^{2}\ }
+
+\]</div><span class="equation-number">(11.51)</span></div>
+<p>손상 진전을 위해서 복합 상태에 손상 발생 시점의 에너지(탄성에너지) <span class="math notranslate nohighlight">\(G^{0}\)</span>와 파괴시점의 에너지 <span class="math notranslate nohighlight">\(G^{f}\)</span>를 정의한다면 다음과 같이 손상 지수를 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = \int_{\delta^{0}}^{\delta^{m}}\frac{t(\delta)}{G^{f} - G^{0}}d\delta
+
+\]</div><span class="equation-number">(11.52)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(t(\delta)\)</span>는 유효상대변위-유효접촉응력 관계식으로 softening 곡선을 의미한다. <span class="math notranslate nohighlight">\(G^{0}\)</span>는 손상이 발생한 시점의 에너지로 여기에서는 <span class="math notranslate nohighlight">\(G^{0} = (1/2)t^{0}\delta^{0}\)</span>로 계산할 수 있으며, <span class="math notranslate nohighlight">\(G^{f}\)</span>는 아래에서 설명할 두 가지 방법에 따라 결정된다. 만약 softening curve가 선형이라면, <span class="math notranslate nohighlight">\(\delta^{f} = 2G_{f}/t^{0}\)</span>를 사용하고 식 (11.43)을 적용할 수 있다.</p>
+<p>복합 상태(mode mix)에서 파괴시 에너지 <span class="math notranslate nohighlight">\(G^{f}\)</span>를 산정하기 위해 방향별 전체 누적 에너지 <span class="math notranslate nohighlight">\(G_{a},\ G_{b},G_{n}^{+}\)</span>를 정의할 필요가 있다. 전단방향은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G_{i} = \int_{\mathcal{L}_{i}}^{}{t_{i}{\dot{\delta}}_{i}}d\tau,\ \ i = a,b
+
+\]</div><span class="equation-number">(11.53)</span></div>
+<p>여기에서,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}_{i} = \left\{ \tau \in \lbrack 0,t\rbrack|t_{i}(\tau) \cdot {\dot{\delta}}_{i}(\tau) &gt; 0 \right\},,\ \ i = a,b
+
+\]</div><span class="equation-number">(11.54)</span></div>
+<p>전단성분에 대해서는 자신이 경험한 절대 최대 상대변위까지의 누적에너지이다. 수직방향은 압축상태를 무시하고 다음과 같이 인장 상태에 대한 누적에너지로 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G_{n}^{+} = \int_{\mathcal{L}_{i}}^{}{t_{n}{\dot{\delta}}_{n}}d\tau
+
+\]</div><span class="equation-number">(11.55)</span></div>
+<p>여기에서,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}_{n} = \left\{ \tau \in \lbrack 0,t\rbrack|t_{n}(\tau) &gt; 0,\ {\dot{\delta}}_{n}(\tau) &gt; 0 \right\}
+
+\]</div><span class="equation-number">(11.56)</span></div>
+<p>이제 복합 상태(mixed mode)에 대한 에너지는 다음과 같이 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G = G_{a} + G_{b} + G_{n}^{+}
+
+\]</div><span class="equation-number">(11.57)</span></div>
+<p>복합 상태(mode mix)에서 파괴시 에너지 <span class="math notranslate nohighlight">\(G^{f}\)</span>를 산정하는 데는 두가지 방법을 적용할 수 있다. Power law form에서는 파괴시 다음 조건을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \frac{G_{a}}{G_{af}} \right)^{\eta} + \left( \frac{G_{b}}{G_{bf}} \right)^{\eta} + \left( \frac{G_{n}^{+}}{G_{nf}} \right)^{\eta} = 1
+
+\]</div><span class="equation-number">(11.58)</span></div>
+<p>식 (11.58)에서 <span class="math notranslate nohighlight">\(G_{af},\ G_{bf},G_{nf}\)</span>는 각 방향별 파괴시의 전체 에너지로 입력 물성치이다. <span class="math notranslate nohighlight">\(\eta\)</span> 역시 입력 물성치로 재료 상수이다. <span class="math notranslate nohighlight">\(G^{f}\)</span>는 식 (11.58)을 만족할 때 <span class="math notranslate nohighlight">\(G = G_{a} + G_{b} + G_{n}^{+}\)</span> 이다. 경계면응력의 하중경로(loading path)가 일정하다고 가정(즉, 현재의 모드 믹스를 가정)하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G^{f} = (G_{a} + G_{b} + G_{n}^{+})\left\lbrack \left( \frac{G_{a}}{G_{af}} \right)^{\eta} + \left( \frac{G_{b}}{G_{bf}} \right)^{\eta} + \left( \frac{G_{n}^{+}}{G_{nf}} \right)^{\eta} \right\rbrack^{- 1/\eta}
+
+\]</div><span class="equation-number">(11.59)</span></div>
+<p>Benzeggagh-Kenane(BK) form을 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G^{f} = G_{nf} + \left( G_{af} - G_{bf} \right)\left( \frac{G_{a} + G_{b}}{G_{a} + G_{b} + G_{n}^{+}} \right)^{\eta}
+
+\]</div><span class="equation-number">(11.60)</span></div>
+<p>BK form을 적용하기 위해서는 두 전단방향의 파괴에너지가 동일해야 한다(<span class="math notranslate nohighlight">\(G_{af} = G_{bf}\)</span>).</p>
+<p>Energy-based damage evolution을 적용할 때 주의할 점은 <span class="math notranslate nohighlight">\(G^{0}\)</span>를 손상발생시 방향별 에너지의 합산이 아니라 <span class="math notranslate nohighlight">\(G^{0} = (1/2)t^{0}\delta^{0}\)</span>를 사용한다는 점이다. 이는 손상 발생 이후 유효접촉응력-유효상대변위 관계를 파괴포락선으로 사용하기 위해서이다. 또한 파괴시 <span class="math notranslate nohighlight">\(G^{f}\)</span>를 산정할 때 주의해야 한다. Power-law나 BK form을 사용할 때 현상태의 에너지 계산이 필요한데, 이를 위해서는 현상태의 접촉면응력을 구해야 하고, 이를 위해 손상지수가 필요하므로 정확하게 계산하기 위해서는 비선형 문제를 구성하게 된다. 하지만 본 연구에선 손상이 발생한 시점에서 <span class="math notranslate nohighlight">\(G^{f}\)</span>를 산정하였다. 이는 <span class="math notranslate nohighlight">\(G^{f}\)</span>가 하중조건(loading condition)에 의존하는 추정치이고, 이후 하중 조건이 계속 유지될 거라고 기대하기 때문이다. 이를 통해 간략한 수치적분이 가능하다.</p>
+</section>
+</section>
+</section>
+<section id="id8">
+<span id="115"></span><h2>11.5 참고 문헌<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2016), Abaqus Analysis User’s Guide, Dassault Systèmes.</p></li>
+<li><p>M. L. Benzeggagh, M. Kenane (1996), Measurement of mixed-mode delamination fracture toughness of unidirectional glass/epoxy composites with mixed-mode bending apparatus, Composites Science and Technology, 56(4), 439–449.</p></li>
+<li><p>P. P. Camanho, C. G. Dávila (2002), Mixed-Mode Decohesion Finite Elements for the Simulation of Delamination in Composite Materials, NASA/TM-2002-211737, NASA Langley Research Center.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-10.html" class="btn btn-neutral float-left" title="TM-10 스프링, 질량 요소" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-12.html" class="btn btn-neutral float-right" title="TM-12 EmbeddedLine 요소" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

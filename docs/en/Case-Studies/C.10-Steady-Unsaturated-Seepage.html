@@ -1,0 +1,404 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.10 Convergence and Efficiency of Steady Unsaturated Seepage Analysis &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.10-Steady-Unsaturated-Seepage.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.11 Walking and Jumping on a Cable-Stayed Footbridge with Tuned Mass Dampers" href="C.11-Cable-Stayed-Footbridge.html" />
+    <link rel="prev" title="C.9 Earthquake Response of a Rectangular Liquid Storage Tank on Flexible Soil" href="C.9-FSSI-Rectangular-Tank.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.10-Steady-Unsaturated-Seepage.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.10-Steady-Unsaturated-Seepage.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.10 Steady Unsaturated Seepage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-and-materials">1 Model and Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#comparison-conditions">2 Comparison Conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#paper-reference-results">3 Paper Reference Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#representative-final-pressure-fields">4 Representative Final Pressure Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-execution">5 Input Files and Execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preserved-results">6 Preserved Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">7 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.10 Convergence and Efficiency of Steady Unsaturated Seepage Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-10-convergence-and-efficiency-of-steady-unsaturated-seepage-analysis">
+<span id="c10-convergence-and-efficiency-of-steady-unsaturated-seepage-analysis"></span><h1>C.10 Convergence and Efficiency of Steady Unsaturated Seepage Analysis<a class="headerlink" href="#c-10-convergence-and-efficiency-of-steady-unsaturated-seepage-analysis" title="Link to this heading"></a></h1>
+<p><strong>Application.</strong> This case compares tangent treatment, step-size control and increment strategies for reaching a steady unsaturated seepage solution. It follows the final manuscript by Jeoung-Rae Cho, Dongchan Kim and Du Han Lee, <em>Convergence and Computational Efficiency of Nonlinear Solution Strategies for Steady Unsaturated Seepage Analysis</em>, and the merged results finalized on 2026-09-14. It is not an experimental comparison. The full-matrix figures below are historical paper results obtained with the executables and hardware used for that study.</p>
+<section id="model-and-materials">
+<h2>1 Model and Materials<a class="headerlink" href="#model-and-materials" title="Link to this heading"></a></h2>
+<p>A 100 m square is modeled based on the problem of Paniconi and Putti (1994). The left boundary has a prescribed total head of 100 m, the top and bottom have no flow, and the right boundary is a potential seepage face (PSF). The rightmost 10 m uses the same water-retention curve as the main region and C times its saturated hydraulic conductivity.</p>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.10.1.png"><img alt="../_images/C.10.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.10.1.png" style="width: 27.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.1</strong> Geometry and Boundary Conditions of the Steady Seepage Benchmark</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.10.1</strong> Geometry, materials and boundary conditions of the steady seepage model</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Conditions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Element</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SC2D4</span></code>, thickness 1 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mesh factor M</p></td>
+<td><p>1: <span class="math notranslate nohighlight">\(10\times10\)</span> elements; 5: <span class="math notranslate nohighlight">\(50\times50\)</span> elements</p></td>
+</tr>
+<tr class="row-even"><td><p>Saturated-conductivity ratio C</p></td>
+<td><p>1, 1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Main-region saturated conductivity</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-6}\)</span> m/s</p></td>
+</tr>
+<tr class="row-even"><td><p>Unit weight of water</p></td>
+<td><p>9810 N/m³</p></td>
+</tr>
+<tr class="row-odd"><td><p>Residual and saturated water contents</p></td>
+<td><p>0.05, 0.40</p></td>
+</tr>
+<tr class="row-even"><td><p>VGM <span class="math notranslate nohighlight">\(\alpha\)</span></p></td>
+<td><p>0.5, 1, 2, 5, 10 m⁻¹</p></td>
+</tr>
+<tr class="row-odd"><td><p>VGM n</p></td>
+<td><p>1.3, 1.5, 1.8, 2.2, 2.8</p></td>
+</tr>
+</tbody>
+</table>
+<p>The input parameter <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;</span></code> is the head-based <span class="math notranslate nohighlight">\(\alpha\)</span>. It is supplied as <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;/9810</span></code> to the pressure-based material model. <code class="docutils literal notranslate"><span class="pre">AirEntry=Relative,0.05</span></code> applies when <span class="math notranslate nohighlight">\(n\le2\)</span>; the original VGM relationship is used for <span class="math notranslate nohighlight">\(n&gt;2\)</span>. Geometry and boundary conditions remain the same when M and C change. A storage coefficient is specified in the material, but no storage term enters the steady-state equilibrium equation.</p>
+</section>
+<section id="comparison-conditions">
+<h2>2 Comparison Conditions<a class="headerlink" href="#comparison-conditions" title="Link to this heading"></a></h2>
+<p>Two meshes, two conductivity ratios and 25 VGM combinations give 100 model conditions. Nine tangent–step-control combinations and four increment strategies are applied to each condition, totaling 3,600 runs.</p>
+<p class="caption-above"><strong>Table C.10.2</strong> Combinations of tangent treatment and step-size control</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tangent treatment</p></th>
+<th class="head"><p>Step-size control</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Picard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Adaptive HNewton</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Newton</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code>, <code class="docutils literal notranslate"><span class="pre">ArmijoBack</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Adaptive HNewton is entered as <code class="docutils literal notranslate"><span class="pre">HNewton,0,0.2,0.3,0.1,1000</span></code>. The parameters are <code class="docutils literal notranslate"><span class="pre">0.01,0.65,10</span></code> for <code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code> and <code class="docutils literal notranslate"><span class="pre">35,1E-9,1,0.5</span></code> for <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code>. Newton with <code class="docutils literal notranslate"><span class="pre">ArmijoBack</span></code> used the defaults at the time of the study.</p>
+<p class="caption-above"><strong>Table C.10.3</strong> Steady-step input by increment strategy</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Strategy</p></th>
+<th class="head"><p>Steady-state Step dataline</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One: single-increment direct analysis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,1,1,1,1,1000,Path=Load,OutFreq=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Load: load continuation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,0.1,1,0.01,0.1,1000,Path=Load,OutFreq=0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Auto-PTC: pseudo-transient continuation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,0.1,1,0.01,0.1,1000,Path=PTC,OutFreq=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Material: material continuation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,0.1,1,0.01,0.1,1000,Path=Material,OutFreq=0</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The steady-state progress value is not physical time. All strategies solve the same steady-state problem at the final progress value of 1. One fixes the minimum and maximum increments at 1, preventing cutback to a smaller increment.</p>
+<p>The paper matrix used PARDISO, four parallel processes and four threads per process. The wall-time limit was 180 s per case, with at most 1,000 equilibrium iterations per increment. The pressure-correction tolerance was fixed at 10 Pa, and convergence-trend checks were deferred for the first 100 iterations. Flow balance was accepted when</p>
+<div class="math notranslate nohighlight">
+\[
+e_Q=\frac{|Q_{out}-Q_{in}|}{\max(Q_{in},Q_{out})}\le10^{-4}.
+\]</div>
+<p>For a PSF 2-cycle, nodal inflow and positive-pressure violations are checked in addition to global flow balance. Ten affected cases were rerun on 2026-09-14 and incorporated into the final table.</p>
+</section>
+<section id="paper-reference-results">
+<h2>3 Paper Reference Results<a class="headerlink" href="#paper-reference-results" title="Link to this heading"></a></h2>
+<p>Of 3,600 runs, 1,029 succeeded, 2,456 failed and 115 timed out. Each tangent–step-control combination contains the same 400 attempts.</p>
+<p class="caption-above"><strong>Table C.10.4</strong> Converged runs by tangent treatment and line search</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tangent treatment</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">ArmijoBack</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Picard</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>340</p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Adaptive HNewton</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>288</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>77</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.10.2.png"><img alt="../_images/C.10.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.10.2.png" style="width: 54em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.2</strong> Converged Cases for the Nine Tangent and Step-Control Combinations</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Timing is compared only for conditions where <strong>both</strong> Picard+SchedRelax and the other combination converged. Adaptive HNewton+SchedRelax has a cumulative time ratio of 1.145 over 277 common cases; Newton+RelaxBack has a ratio of 11.556 over 103 common cases. Each comparison uses a different common-success set. These are not ratios of total run times including failures and timeouts.</p>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.10.3.png"><img alt="../_images/C.10.3.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.10.3.png" style="width: 35em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.3</strong> Cumulative Wall-Time Ratios on the Common-Success Sets</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>With Picard+SchedRelax, the success counts for the increment strategies are:</p>
+<p class="caption-above"><strong>Table C.10.5</strong> Converged runs by increment strategy</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>One</p></th>
+<th class="head text-right"><p>Auto-Load</p></th>
+<th class="head text-right"><p>Auto-PTC</p></th>
+<th class="head text-right"><p>Auto-Material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>74/100</p></td>
+<td class="text-right"><p>90/100</p></td>
+<td class="text-right"><p>77/100</p></td>
+<td class="text-right"><p>99/100</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id4">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.10.4.png"><img alt="../_images/C.10.4.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.10.4.png" style="width: 34.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.4</strong> Coverage of the Four Increment Strategies with Picard and Scheduled Relaxation</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>PSF active sets matched in the 448 mutually converged strategy pairs using Picard+SchedRelax. Detailed pressure-field and through-flow comparisons are preserved in <code class="docutils literal notranslate"><span class="pre">Result/results-endpoint-pair-summary.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">Result/results-endpoint-pair-outliers.csv</span></code>. These files also include other tangent treatments; select rows with <code class="docutils literal notranslate"><span class="pre">TanReg=0</span></code> and <code class="docutils literal notranslate"><span class="pre">StepCtrl=SchedRelax</span></code> for the paper comparison. Small differences should be distinguished from evidence of different steady solutions.</p>
+</section>
+<section id="representative-final-pressure-fields">
+<h2>4 Representative Final Pressure Fields<a class="headerlink" href="#representative-final-pressure-fields" title="Link to this heading"></a></h2>
+<p>These are the four <span class="math notranslate nohighlight">\((M,C)\)</span> combinations with <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;=2</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;=1.8</span></code>, Auto-Material and Picard+SchedRelax. The black contour is zero pressure head; dots on the right mark pressure-pinned PSF nodes. The plots are drawn directly from final nodal values obtained with the pressure-based material model.</p>
+<figure class="align-center" id="id5">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.10.5.png"><img alt="../_images/C.10.5.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.10.5.png" style="width: 51.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.5</strong> Representative Pressure-Head Fields and Active Seepage-Face Nodes</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>For this problem family, Picard+SchedRelax was an effective default comparison, and Material continuation helped difficult conditions converge. This conclusion applies to the tested material, mesh and boundary conditions.</p>
+</section>
+<section id="input-files-and-execution">
+<h2>5 Input Files and Execution<a class="headerlink" href="#input-files-and-execution" title="Link to this heading"></a></h2>
+<p>Inputs are in <code class="docutils literal notranslate"><span class="pre">Examples/C.10</span> <span class="pre">Steady</span> <span class="pre">Unsaturated</span> <span class="pre">Seepage/</span></code> in the installation folder. Copy them to a separate working folder before running <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span></code>. Configure PATH as described in <a class="reference external" href="../hfAnalyzer/3.1-Running.html">Running hfAnalyzer</a>.</p>
+<p class="caption-above"><strong>Table C.10.6</strong> Example input files by increment strategy and tangent method</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Strategy</p></th>
+<th class="head"><p>Picard</p></th>
+<th class="head"><p>Adaptive HNewton</p></th>
+<th class="head"><p>Newton</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-newton.inp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load-newton.inp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Auto-PTC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ptc-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ptc-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ptc-newton.inp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Material</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material-newton.inp</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>All 12 inputs run independently. Their default condition is <code class="docutils literal notranslate"><span class="pre">&lt;M&gt;=1</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;C&gt;=1</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;=0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;=1.5</span></code>. Picard and HNewton default to SchedRelax; Newton defaults to RelaxBack. Use parameter overrides for the representative pressure-field conditions.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer material-picard.inp
+hfAnalyzer material-picard.inp -p <span class="s2">"&lt;M&gt;=5,&lt;C&gt;=1000,&lt;aVG&gt;=2,&lt;n&gt;=1.8"</span> -o representative-M5-C1000
+hfAnalyzer load-newton.inp -p <span class="s2">"&lt;StepCtrl&gt;={ArmijoBack}"</span>
+</pre></div>
+</div>
+<p>Use a separate working folder for each material or solver run. <code class="docutils literal notranslate"><span class="pre">*Print</span></code> writes a nodal CSV named for the input into the working folder; rerunning the same input there overwrites that CSV. <code class="docutils literal notranslate"><span class="pre">-o</span></code> changes names of HDB and related results, but not the name explicitly supplied to <code class="docutils literal notranslate"><span class="pre">*Print,</span> <span class="pre">File=...</span></code>.</p>
+</section>
+<section id="preserved-results">
+<h2>6 Preserved Results<a class="headerlink" href="#preserved-results" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Result/seepage-final-results.xlsx</span></code> contains overall summaries, the 3,600-case table, strategy-pair comparisons and nodal results for the four representative conditions. <code class="docutils literal notranslate"><span class="pre">Result/case-results.csv</span></code> preserves the original merged table unchanged; <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code> records run provenance and hashes. The 144 SVG files under <code class="docutils literal notranslate"><span class="pre">Result/grids/</span></code> show success, failure and timeout for each 25-material group.</p>
+<p>The example retains no <code class="docutils literal notranslate"><span class="pre">hdb/rst/chk/log</span></code> or full raw pressure-field files. The <code class="docutils literal notranslate"><span class="pre">field_file</span></code> and <code class="docutils literal notranslate"><span class="pre">output</span></code> columns identify historical artifacts and are not current file links. Representative pressure plots can be rebuilt from <code class="docutils literal notranslate"><span class="pre">representative-fields.csv</span></code>; recalculating all strategy-pair pressure comparisons requires rerunning the analyses. Compare current executable results and timings separately from the preserved paper results.</p>
+</section>
+<section id="references">
+<h2>7 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Kim, D., Lee, D.H., <em>Convergence and Computational Efficiency of Nonlinear Solution Strategies for Steady Unsaturated Seepage Analysis</em>, final manuscript. Preserved-results date: 2026-09-14.</p></li>
+<li><p>Paniconi, C., Putti, M. (1994), A Comparison of Picard and Newton Iteration in the Numerical Solution of Multidimensional Variably Saturated Flow Problems, Water Resources Research, 30(12), 3357–3374.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.9-FSSI-Rectangular-Tank.html" class="btn btn-neutral float-left" title="C.9 Earthquake Response of a Rectangular Liquid Storage Tank on Flexible Soil" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.11-Cable-Stayed-Footbridge.html" class="btn btn-neutral float-right" title="C.11 Walking and Jumping on a Cable-Stayed Footbridge with Tuned Mass Dampers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

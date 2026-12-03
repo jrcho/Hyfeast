@@ -1,0 +1,789 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-11 Interface Elements &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-11.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-12 EmbeddedLine Elements" href="TM-12.html" />
+    <link rel="prev" title="TM-10 Spring and Mass Elements" href="TM-10.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-11.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-11.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-11 Interface Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">11.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#two-dimensional-and-axisymmetric-interface-elements">11.2 Two-Dimensional and Axisymmetric Interface Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#three-dimensional-interface-elements">11.3 Three-Dimensional Interface Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#constitutive-relations">11.4 Constitutive Relations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uncoupled-constitutive-relation">11.4.1 Uncoupled Constitutive Relation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cohesive-zone-model">11.4.2 Cohesive Zone Model</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">11.5 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-11 Interface Elements</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-11-interface-elements">
+<h1>TM-11 Interface Elements<a class="headerlink" href="#tm-11-interface-elements" title="Link to this heading"></a></h1>
+<!-- Source: TM-11.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T05:22:08.479653Z -->
+<section id="overview">
+<span id="111-overview"></span><h2>11.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>An interface element is a continuous spring that relates interface traction to relative displacement. HYFEAST provides the two-dimensional, axisymmetric, and three-dimensional elements shown in the figure. In I2D#, IAX#, and I3D#, I denotes an interface, 2D, AX, and 3D identify the geometry, and # is the number of connected nodes. Because the interface is defined geometrically, two-dimensional interfaces need no distinction between plane strain and plane stress.</p>
+<p><img alt="" src="../../Theory/media/TM-11/image001.png" /></p>
+<p class="caption-below"><strong>Figure 11.1</strong> Interface elements</p>
+<p>Define an interface element on a thin or zero-thickness interface. The opposing faces must coincide or have uniform spacing. All current HYFEAST interface elements use linear interpolation. A two-dimensional interface is straight, and I3D6 is planar. I3D8 may be slightly warped but is assumed nearly flat. Uniform thickness, straightness, and flatness are required within tolerance. The isoparametric geometry is defined on the midsurface between the faces.</p>
+<p>The formulation assumes a massless interface with no separately applied element loads.</p>
+</section>
+<section id="two-dimensional-and-axisymmetric-interface-elements">
+<span id="112-two-dimensional-and-axisymmetric-interface-elements"></span><h2>11.2 Two-Dimensional and Axisymmetric Interface Elements<a class="headerlink" href="#two-dimensional-and-axisymmetric-interface-elements" title="Link to this heading"></a></h2>
+<p>The midsurface coordinates are interpolated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(r) = \mathbf{N}_{I}(r)\mathbf{x}_{I},\ \ where\mathbf{\ }\mathbf{x}_{I} = \frac{\mathbf{x}_{I}^{1} + \mathbf{x}_{I}^{2}}{2}
+
+\]</div><span class="equation-number">(11.1)</span></div>
+<p>The superscript identifies the face, and <span class="math notranslate nohighlight">\(I = 1,2\)</span>. The displacements on the upper and lower faces are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{1}(r) = N_{I}(r)\mathbf{u}_{I}^{1}&#92;)</span></td>
+<td class="equation-number">(11.2a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{2}(r) = N_{I}(r)\mathbf{u}_{I}^{2}&#92;)</span></td>
+<td class="equation-number">(11.2b)</td>
+</tr>
+</table>
+</div><p>The relative displacement at r is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}_{GCS}(r) = \mathbf{u}^{2}(r) - \mathbf{u}^{1}(r) = - N_{I}(r)\mathbf{u}_{I}^{1} + N_{I}(r)\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.3)</span></div>
+<p>The relative displacement components are in the global coordinate system (GCS). For any vector v, the following transformation gives its components in the element coordinate system (ECS).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}_{ECS} = \mathbf{R}\mathbf{v}_{GCS}\mathbf{=}\begin{bmatrix} \mathbf{e}_{a}^{T} \rightarrow \\ \mathbf{e}_{n}^{T} \rightarrow  \end{bmatrix}\mathbf{v}_{GCS}
+
+\]</div><span class="equation-number">(11.4)</span></div>
+<p>The unit tangent <span class="math notranslate nohighlight">\(\mathbf{e}_{a}\)</span> and normal <span class="math notranslate nohighlight">\(\mathbf{e}_{n}\)</span> are calculated as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{r} = \frac{d\mathbf{x}}{dr} = \frac{d\mathbf{N}_{I}(r)}{dr}\mathbf{x}_{I}&#92;)</span></td>
+<td class="equation-number">(11.5a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = \frac{\mathbf{g}_{r}}{\left\| \mathbf{g}_{r} \right\|} = \begin{bmatrix} \widehat{x} &amp; \widehat{y} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(11.5b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n} = \begin{bmatrix}  - \widehat{y} &amp; \widehat{x} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(11.5c)</td>
+</tr>
+</table>
+</div><p>The relative displacement <span class="math notranslate nohighlight">\(\mathbf{\delta =}\begin{bmatrix} \delta_{a} &amp; \delta_{n} \end{bmatrix}^{T}\)</span> in the ECS is now</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r) = - N_{I}\mathbf{R}\mathbf{u}_{I}^{1} + N_{I}\mathbf{R}\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.6)</span></div>
+<p>In matrix form, in terms of the nodal displacements, this becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r) = \begin{bmatrix}  - N_{1}\mathbf{R} &amp; - N_{2}\mathbf{R} &amp; N_{1}\mathbf{R} &amp; N_{2}\mathbf{R} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \end{bmatrix}\mathbf{=}\mathbf{Bd}
+
+\]</div><span class="equation-number">(11.7)</span></div>
+<p>When the nodal displacements are collected without distinguishing upper and lower faces, the expression is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d =}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \end{bmatrix} = \begin{bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \\ \mathbf{u}_{3} \\ \mathbf{u}_{4} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.8)</span></div>
+<p>The interface constitutive relation links traction to the relative displacement <span class="math notranslate nohighlight">\(\mathbf{\delta}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t} = \mathbf{t}\left( \mathbf{\delta} \right)
+
+\]</div><span class="equation-number">(11.9)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{t =}\begin{bmatrix} t_{a} &amp; t_{n} \end{bmatrix}^{T}\)</span>, with shear traction <span class="math notranslate nohighlight">\(t_{a}\)</span> and normal traction <span class="math notranslate nohighlight">\(t_{n}\)</span>. If the tangential and normal responses are independent, the incremental relation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \Delta t_{a} \\ \Delta t_{n} \end{bmatrix} = \begin{bmatrix} E_{a} &amp; 0 \\ 0 &amp; E_{n} \end{bmatrix}\begin{bmatrix} \Delta\delta_{a} \\ \Delta\delta_{n} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.10)</span></div>
+<p>Coupling between directions gives nonzero off-diagonal terms.</p>
+<p>Apply virtual work to derive the element equations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{L}^{}{\delta\mathbf{\delta}^{T}\mathbf{t}bds} = \delta\mathbf{d}^{T}\mathbf{f}
+
+\]</div><span class="equation-number">(11.11)</span></div>
+<p>Here s is the longitudinal coordinate and b is the transverse thickness. The nodal force vector is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{t}bds}
+
+\]</div><span class="equation-number">(11.12)</span></div>
+<p>Differentiating the nodal force vector gives the tangent stiffness matrix.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{k =}\frac{\partial\mathbf{f}}{\partial\mathbf{d}} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{E}\mathbf{B}bds}
+
+\]</div><span class="equation-number">(11.13)</span></div>
+<p>Use the following numerical integration formula with two-point Gauss–Legendre quadrature.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f} = \sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{t}\left( r_{i} \right)J_{S}(r_{i})b}&#92;)</span></td>
+<td class="equation-number">(11.14a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{k =}\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{E}(r_{i})\mathbf{B}{\left( r_{i} \right)J}_{S}(r_{i})b}&#92;)</span></td>
+<td class="equation-number">(11.14b)</td>
+</tr>
+</table>
+</div><p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{s} = \left\| \mathbf{g}_{r} \right\| = \left\| \frac{d\mathbf{x}}{dr} \right\|
+
+\]</div><span class="equation-number">(11.15)</span></div>
+<p>For an axisymmetric element, replace the transverse thickness b by the circumferential factor based on distance x from the axis of symmetry, as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f} = 2\pi\int_{L}^{}{\mathbf{B}^{T}\mathbf{t}xds}
+
+\]</div><span class="equation-number">(11.16)</span></div>
+<p>Differentiating the nodal force vector gives the tangent stiffness matrix.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{k =}2\pi\int_{L}^{}{\mathbf{B}^{T}\mathbf{E}\mathbf{B}xds}
+
+\]</div><span class="equation-number">(11.17)</span></div>
+<p>The numerical integration formula is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f} = 2\pi\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{t}\left( r_{i} \right)J_{S}(r_{i})x(r_{i})}&#92;)</span></td>
+<td class="equation-number">(11.18a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{k =}2\pi\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i})^{T}\mathbf{E}(r_{i})\mathbf{B}{\left( r_{i} \right)J}_{S}(r_{i})x(r_{i})}&#92;)</span></td>
+<td class="equation-number">(11.18b)</td>
+</tr>
+</table>
+</div></section>
+<section id="three-dimensional-interface-elements">
+<span id="113-three-dimensional-interface-elements"></span><h2>11.3 Three-Dimensional Interface Elements<a class="headerlink" href="#three-dimensional-interface-elements" title="Link to this heading"></a></h2>
+<p>The midsurface coordinates are interpolated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(r,s) = \mathbf{N}_{I}(r,s)\mathbf{x}_{I},\ \ where\mathbf{\ }\mathbf{x}_{I} = \frac{\mathbf{x}_{I}^{1} + \mathbf{x}_{I}^{2}}{2}
+
+\]</div><span class="equation-number">(11.19)</span></div>
+<p>The superscript identifies the face, and <span class="math notranslate nohighlight">\(I = 1,2\)</span>. The displacements on the upper and lower faces are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{1}(r,s) = N_{I}(r,s)\mathbf{u}_{I}^{1}&#92;)</span></td>
+<td class="equation-number">(11.20a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}^{2}(r,s) = N_{I}(r,s)\mathbf{u}_{I}^{2}&#92;)</span></td>
+<td class="equation-number">(11.20b)</td>
+</tr>
+</table>
+</div><p>The relative displacement at (r, s) is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}_{GCS}(r,s) = \mathbf{u}^{2}(r,s) - \mathbf{u}^{1}(r,s) = - N_{I}(r,s)\mathbf{u}_{I}^{1} + N_{I}(r,s)\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.21)</span></div>
+<p>The relative displacement components are in the GCS. For any vector v, the transformation to the local coordinate system (LCS) is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}_{ECS} = \mathbf{R}\mathbf{v}_{GCS}\mathbf{=}\begin{bmatrix} \mathbf{e}_{a}^{T} \rightarrow \\ \mathbf{e}_{b}^{T} \rightarrow \\ \mathbf{e}_{n}^{T} \rightarrow  \end{bmatrix}\mathbf{v}_{GCS}
+
+\]</div><span class="equation-number">(11.22)</span></div>
+<p>The tangential and normal unit vectors <span class="math notranslate nohighlight">\(\mathbf{e}_{a}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{e}_{b}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{e}_{n}\)</span> are calculated as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{r} = \frac{d\mathbf{x}}{dr} = \frac{d\mathbf{N}_{I}(r,s)}{dr}\mathbf{x}_{I}&#92;)</span></td>
+<td class="equation-number">(11.23a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{g}_{s} = \frac{d\mathbf{x}}{ds} = \frac{d\mathbf{N}_{I}(r,s)}{ds}\mathbf{x}_{I}&#92;)</span></td>
+<td class="equation-number">(11.23b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n} = \frac{\mathbf{g}_{r} \times \mathbf{g}_{s}}{\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\|}&#92;)</span></td>
+<td class="equation-number">(11.23c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = \mathbf{e}_{y}^{GCS} \times \mathbf{e}_{n}&#92;)</span></td>
+<td class="equation-number">(11.23d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{b} = \mathbf{e}_{n} \times \mathbf{e}_{a}&#92;)</span></td>
+<td class="equation-number">(11.23e)</td>
+</tr>
+</table>
+</div><p>If <span class="math notranslate nohighlight">\(\mathbf{e}_{n}\)</span> is parallel to the global Y axis (<span class="math notranslate nohighlight">\(\mathbf{e}_{y}^{GCS}\)</span>), use</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = \mathbf{e}_{z}^{GCS},\ \ \mathbf{e}_{b} = \mathbf{e}_{x}^{GCS},\ \ when\ \mathbf{e}_{n} = + \mathbf{e}_{y}^{GCS}&#92;)</span></td>
+<td class="equation-number">(11.24a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{e}_{a} = - \mathbf{e}_{z}^{GCS},\ \ \mathbf{e}_{b} = \mathbf{e}_{x}^{GCS},\ \ \ \ \ \ when\ \mathbf{e}_{n} = - \mathbf{e}_{y}^{GCS}&#92;)</span></td>
+<td class="equation-number">(11.24b)</td>
+</tr>
+</table>
+</div><p>I3D6 is planar, so <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> are independent of position. I3D8 is nearly flat but permits slight warping, so its LCS can vary slightly between material points. A five-degree tolerance in the comparison with the global Y axis prevents abrupt changes of local orientation within an element. The relative displacement <span class="math notranslate nohighlight">\(\mathbf{\delta =}\begin{bmatrix} \delta_{a} &amp; \delta_{b} &amp; \delta_{n} \end{bmatrix}^{T}\)</span> in the ECS is then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r,s) = - N_{I}\mathbf{R}\mathbf{u}_{I}^{1} + N_{I}\mathbf{R}\mathbf{u}_{I}^{2}
+
+\]</div><span class="equation-number">(11.25)</span></div>
+<p>In matrix form, in terms of the nodal displacements, this becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(r) = \begin{bmatrix}  - N_{1}\mathbf{R} &amp; - N_{2}\mathbf{R} &amp; \cdots &amp; N_{1}\mathbf{R} &amp; N_{2}\mathbf{R} &amp; \cdots \end{bmatrix}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\  \vdots \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \\  \vdots  \end{bmatrix}\mathbf{=}\mathbf{Bd}
+
+\]</div><span class="equation-number">(11.26)</span></div>
+<p>When the nodal displacements are collected without distinguishing upper and lower faces, the expression is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d =}\begin{bmatrix} \mathbf{u}_{1}^{1} \\ \mathbf{u}_{2}^{1} \\  \vdots \\ \mathbf{u}_{1}^{2} \\ \mathbf{u}_{2}^{2} \\  \vdots  \end{bmatrix} = \begin{bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \\  \vdots \\  \vdots \\  \vdots \\  \vdots  \end{bmatrix}
+
+\]</div><span class="equation-number">(11.27)</span></div>
+<p>The interface constitutive relation links traction to the relative displacement <span class="math notranslate nohighlight">\(\mathbf{\delta}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t} = \mathbf{t}\left( \mathbf{\delta} \right)
+
+\]</div><span class="equation-number">(11.28)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{t =}\begin{bmatrix} t_{a} &amp; t_{b} &amp; t_{n} \end{bmatrix}^{T}\)</span>. The shear tractions are <span class="math notranslate nohighlight">\(t_{a}\)</span> and <span class="math notranslate nohighlight">\(t_{b}\)</span>, and the normal traction is <span class="math notranslate nohighlight">\(t_{n}\)</span>. For independent tangential and normal responses, the incremental relation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \Delta t_{a} \\ \Delta t_{b} \\ \Delta t_{n} \end{bmatrix} = \begin{bmatrix} E_{a} &amp; 0 &amp; 0 \\ 0 &amp; E_{b} &amp; 0 \\ 0 &amp; 0 &amp; E_{n} \end{bmatrix}\begin{bmatrix} \Delta\delta_{a} \\ \Delta\delta_{b} \\ \Delta\delta_{n} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.29)</span></div>
+<p>Coupling between directions gives nonzero off-diagonal terms.</p>
+<p>Apply virtual work to derive the element equations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{A}^{}{\delta\mathbf{\delta}^{T}\mathbf{t}d\Omega} = \delta\mathbf{d}^{T}\mathbf{f}
+
+\]</div><span class="equation-number">(11.30)</span></div>
+<p>The nodal force vector is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f} = \int_{A}^{}{\mathbf{B}^{T}\mathbf{t}d\Omega}
+
+\]</div><span class="equation-number">(11.31)</span></div>
+<p>Differentiating the nodal force vector gives the tangent stiffness matrix.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{k =}\frac{\partial\mathbf{f}}{\partial\mathbf{d}} = \int_{A}^{}{\mathbf{B}^{T}\mathbf{E}\mathbf{B}d\Omega}
+
+\]</div><span class="equation-number">(11.32)</span></div>
+<p>Use the numerical integration formula below. The quadrilateral I3D8 uses a 2 × 2 Gauss–Legendre rule, and the triangular I3D6 uses three integration points.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f} = \sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i}{,s_{i})}^{T}\mathbf{t}\left( r_{i},\ s_{i} \right)\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\| b}&#92;)</span></td>
+<td class="equation-number">(11.33a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{k =}\sum_{i = 1}^{ngauss}{w_{i}\mathbf{B}(r_{i}{,s_{i})}^{T}\mathbf{E}(r_{i})\mathbf{B}(r_{i},s_{i})\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\|}&#92;)</span></td>
+<td class="equation-number">(11.33b)</td>
+</tr>
+</table>
+</div></section>
+<section id="constitutive-relations">
+<span id="114-constitutive-relations"></span><h2>11.4 Constitutive Relations<a class="headerlink" href="#constitutive-relations" title="Link to this heading"></a></h2>
+<section id="uncoupled-constitutive-relation">
+<span id="1141-uncoupled-constitutive-relation"></span><h3>11.4.1 Uncoupled Constitutive Relation<a class="headerlink" href="#uncoupled-constitutive-relation" title="Link to this heading"></a></h3>
+<p>An interface material can have an independent traction–relative displacement relation in each local direction. In three dimensions the resulting constitutive relation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+t_{a}\mathbf{=}t_{a}\left( \delta_{a} \right)\mathbf{,}\mathbf{\ }t_{a}\mathbf{=}t_{b}\left( \delta_{b} \right)\mathbf{,}t_{n}\mathbf{=}t_{n}\left( \delta_{n} \right)
+
+\]</div><span class="equation-number">(11.34)</span></div>
+<p>The incremental relation is therefore Eq. (11.29). HYFEAST uses uniaxial material models to implement this relation.</p>
+</section>
+<section id="cohesive-zone-model">
+<span id="1142-cohesive-zone-model"></span><h3>11.4.2 Cohesive Zone Model<a class="headerlink" href="#cohesive-zone-model" title="Link to this heading"></a></h3>
+<section id="theory">
+<span id="1-theory"></span><h4>(1) Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h4>
+<p>The cohesive zone model (CZM) is a material model specifically for interface elements. This plastic damage model represents separation and crack propagation. It generalizes uniaxial plastic damage to combined interface tractions, also called mixed-mode fracture.</p>
+<p>To describe the combined traction state, first define the effective separation, or effective relative displacement, as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta = \sqrt{\delta_{a}^{2} + \delta_{b}^{2} + \left\langle \delta_{n} \right\rangle^{2}\ }
+
+\]</div><span class="equation-number">(11.35)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\left\langle * \right\rangle\)</span> is the ramp (Macaulay) function. It returns its argument if positive and zero otherwise.</p>
+<p>The constitutive relation for the CZM is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} t_{a} \\ t_{b} \\ t_{n} \end{bmatrix} = \begin{bmatrix} (1 - D){\overline{t}}_{a} \\ (1 - D){\overline{t}}_{b} \\ \left( 1 - D \bullet H\left( {\overline{t}}_{n} \right) \right){\overline{t}}_{n} \end{bmatrix},\ \ where\ \begin{bmatrix} {\overline{t}}_{a} \\ {\overline{t}}_{b} \\ {\overline{t}}_{n} \end{bmatrix} = \begin{bmatrix} E_{aa} &amp; E_{ab} &amp; E_{an} \\  &amp; E_{bb} &amp; E_{bn} \\ sym. &amp; &amp; E_{nn} \end{bmatrix}\begin{bmatrix} \delta_{a} \\ \delta_{b} \\ \delta_{n} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.36)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(E_{aa},\ E_{bb},E_{nn},E_{ab},E_{bn},E_{an}\)</span> is an elastic constant. The damage index <span class="math notranslate nohighlight">\(D\)</span> depends on the loading history through the largest effective separation <span class="math notranslate nohighlight">\(\delta^{m}\)</span> experienced by the material. The quantity <span class="math notranslate nohighlight">\(\delta^{m}\)</span> is the greatest value reached by the effective separation in Eq. (11.35). The tensor form is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t} = \mathbf{D}\overline{\mathbf{t}}\mathbf{= DE\delta}
+
+\]</div><span class="equation-number">(11.37)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{D =}\begin{bmatrix} 1 - D(\delta^{m}) &amp; 0 &amp; 0 \\ 0 &amp; 1 - D(\delta^{m}) &amp; 0 \\ 0 &amp; 0 &amp; 1 - D(\delta^{m}) \bullet H\left( {\overline{t}}_{n} \right) \end{bmatrix}\mathbf{,\ \ E} = \begin{bmatrix} E_{aa} &amp; E_{ab} &amp; E_{an} \\  &amp; E_{bb} &amp; E_{bn} \\ sym. &amp; &amp; E_{nn} \end{bmatrix}
+
+\]</div><span class="equation-number">(11.38)</span></div>
+<p>Specify the damage-initiation separation <span class="math notranslate nohighlight">\(\delta_{a0}\mathbf{,\ }\delta_{b0}\mathbf{,}\delta_{n0}\)</span> for each independent mode as a material parameter. Select one of the following four initiation criteria.</p>
+<p>Maximum nominal stress criterion (MaxStress)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\max{\{\begin{matrix} \frac{\left| t_{a} \right|}{t_{a0}} &amp; \frac{\left| t_{b} \right|}{t_{b0}} &amp; \frac{\left\langle t_{n} \right\rangle}{t_{n0}} \end{matrix}\}} = 1
+
+\]</div><span class="equation-number">(11.39)</span></div>
+<p>Maximum nominal relative displacement criterion (MaxRelativeDisplacement)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\max{\{\begin{matrix} \frac{\left| \delta_{a} \right|}{\delta_{a0}} &amp; \frac{\left| \delta_{b} \right|}{\delta_{b0}} &amp; \frac{\left\langle \delta_{n} \right\rangle}{\delta_{n0}} \end{matrix}\}} = 1
+
+\]</div><span class="equation-number">(11.40)</span></div>
+<p>Quadratic nominal stress criterion (QuadStress)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \frac{t_{a}}{t_{a0}} \right)^{2} + \left( \frac{t_{b}}{t_{b0}} \right)^{2} + \left( \frac{\left\langle t_{n} \right\rangle}{t_{n0}} \right)^{2} = 1
+
+\]</div><span class="equation-number">(11.41)</span></div>
+<p>Quadratic nominal relative displacement criterion (QuadRelativeDisplacement)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \frac{\delta_{a}}{\delta_{a0}} \right)^{2} + \left( \frac{\delta_{b}}{\delta_{b0}} \right)^{2} + \left( \frac{\left\langle \delta_{n} \right\rangle}{\delta_{n0}} \right)^{2} = 1
+
+\]</div><span class="equation-number">(11.42)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(t_{a0}\mathbf{,\ }t_{b0}\mathbf{,}t_{n0}\)</span> follows from Eq. (11.36) with <span class="math notranslate nohighlight">\(D = 0\)</span>. Without an initiation criterion, damage does not develop, <span class="math notranslate nohighlight">\(D = 0\)</span>, and the interface remains elastic. After initiation, increasing <span class="math notranslate nohighlight">\(\delta^{m}\)</span> produces linear or exponential softening as shown in <strong class="tm-ref">Figure 11.2</strong>. Without viscous regularization, unloading and reloading follow the line through the origin corresponding to the current damage index.</p>
+<p><img alt="" src="../../Theory/media/TM-11/image002.png" /></p>
+<p class="caption-below"><strong>Figure 11.2</strong> Damage Evolution of CZM</p>
+<p>For linear softening, the damage index is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = \frac{\delta^{f}}{\delta^{m}}\frac{\delta^{m} - \delta^{0}}{\delta^{f} - \delta^{0}}
+
+\]</div><span class="equation-number">(11.43)</span></div>
+<p>For exponential softening, it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = 1 - \frac{\delta^{0}}{\delta^{m}}\left\lbrack 1 - \frac{1 - \exp\left( - \alpha\frac{\delta^{m} - \delta^{0}}{\delta^{f} - \delta^{0}} \right)}{1 - exp( - \alpha)} \right\rbrack
+
+\]</div><span class="equation-number">(11.44)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\delta^{0}\)</span> is the effective separation at initiation, <span class="math notranslate nohighlight">\(\delta^{m}\)</span> the maximum separation experienced, and <span class="math notranslate nohighlight">\(\delta^{f}\)</span> the effective separation at failure. The quantity <span class="math notranslate nohighlight">\(\delta^{0}\)</span> is evaluated when damage initiates, and <span class="math notranslate nohighlight">\(\delta^{m}\)</span> is an internal variable. Equations (11.43) and (11.44) apply for <span class="math notranslate nohighlight">\(\delta^{0} &lt; \delta^{m} &lt; \delta^{f}\)</span>. When <span class="math notranslate nohighlight">\(\delta^{m} \geq \delta^{f}\)</span>, <span class="math notranslate nohighlight">\(D = 1\)</span>.</p>
+<p>Damage evolution can also be specified in terms of energy. This energy-based option is unsupported in the present implementation.</p>
+</section>
+<section id="consistent-tangent-matrix">
+<span id="2-consistent-tangent-matrix"></span><h4>(2) Consistent tangent matrix<a class="headerlink" href="#consistent-tangent-matrix" title="Link to this heading"></a></h4>
+<p>Calculate the consistent tangent matrix from</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{n\mathbf{+ 1}} = \frac{\partial\mathbf{t}_{n + 1\ }}{\partial\mathbf{\delta}_{n + 1}}\mathbf{=}\mathbf{D}_{n\mathbf{+ 1}}\mathbf{E +}\frac{\partial\mathbf{D}_{n + 1\ }}{\partial\delta_{n + 1}^{m}}\mathbf{\cdot}\left\lbrack {\overline{\mathbf{t}}}_{n + 1}\mathbf{\otimes}\frac{\partial\delta_{n + 1}^{m}}{\partial\mathbf{\delta}_{n + 1}} \right\rbrack
+
+\]</div><span class="equation-number">(11.45)</span></div>
+<p>The second term applies under loading (<span class="math notranslate nohighlight">\(\delta_{n + 1}^{m} &gt; \delta_{n}^{m}\)</span>). Its components are given below.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{D}_{n + 1\ }}{\partial\delta_{n + 1}^{m}}\mathbf{=}\begin{bmatrix}  - \frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} &amp; 0 &amp; 0 \\ 0 &amp; - \frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} &amp; 0 \\ 0 &amp; 0 &amp; - \frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} \bullet H\left( {\overline{t}}_{n} \right) \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(11.46)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\delta_{n + 1}^{m}}{\partial\mathbf{\delta}_{n + 1}} = \frac{1}{\delta_{n + 1}^{m}}\begin{bmatrix} \delta_{a} \\ \delta_{b} \\ \left\langle \delta_{n} \right\rangle \end{bmatrix}_{n + 1},\ \ \ \ if\ \ \delta_{n + 1}^{m} &gt; \delta_{n}^{m}&#92;)</span></td>
+<td class="equation-number">(11.47)</td>
+</tr>
+</table>
+</div><p>For linear softening,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} = \frac{\delta^{f}\left( \delta^{0}\delta^{f} - \left( \delta^{0} \right)^{2} \right)}{\left\lbrack \delta^{m}\left( \delta^{f} - \delta^{0} \right) \right\rbrack^{2}}
+
+\]</div><span class="equation-number">(11.48)</span></div>
+<p>and for exponential softening,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} = \frac{\delta^{0}}{\left( \delta^{m} \right)^{2}\left( 1 - e^{- \alpha} \right)} \cdot \left\lbrack \left( 1 + \frac{\alpha\delta^{m}}{\delta^{f} - \delta^{0}} \right) \cdot \exp\left( - \alpha\frac{\delta^{m} - \delta^{0}}{\delta^{f} - \delta^{0}} \right) - e^{- \alpha} \right\rbrack
+
+\]</div><span class="equation-number">(11.49)</span></div>
+<p>The second term of Eq. (11.45) is the tensor product of <span class="math notranslate nohighlight">\((\partial\mathbf{D}/\partial\delta^{m})\overline{\mathbf{t}}\)</span> and <span class="math notranslate nohighlight">\(\partial\delta^{m}/\partial\mathbf{\delta}\)</span>. Unless the vectors are parallel, the consistent tangent is nonsymmetric during damage evolution. The second term vanishes on unloading and reloading, giving <span class="math notranslate nohighlight">\(\mathbf{K} = \mathbf{DE}\)</span>. Even then, normal compression (<span class="math notranslate nohighlight">\(H({\overline{t}}_{n}) = 0\)</span>) gives unequal diagonal entries in <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>. If the coupling term <span class="math notranslate nohighlight">\(E_{an},\ E_{bn}\)</span> is present, <span class="math notranslate nohighlight">\(\mathbf{DE}\)</span> is nonsymmetric. Before damage initiation, <span class="math notranslate nohighlight">\(\mathbf{K} = \mathbf{E}\)</span> is symmetric. At complete damage (<span class="math notranslate nohighlight">\(D\  = \ 1\)</span>), the shear and normal tensile tangents vanish, while the normal compressive stiffness remains. With viscous regularization, the tangent uses the current damage index even when the target reaches one.</p>
+</section>
+<section id="viscous-regularization">
+<span id="3-viscous-regularization"></span><h4>(3) Viscous regularization<a class="headerlink" href="#viscous-regularization" title="Link to this heading"></a></h4>
+<p>Negative tangent stiffness after damage initiation can cause instability or loss of convergence. Viscous regularization addresses this by obtaining the damage index from the following evolution equation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dD}{dt} = \frac{1}{\tau}(D^{target} - D)
+
+\]</div><span class="equation-number">(11.50a)</span></div>
+<p>The target damage index <span class="math notranslate nohighlight">\(D^{target}\)</span> is read from the softening curve at the maximum effective relative displacement <span class="math notranslate nohighlight">\(\delta^{m}\)</span>, and <span class="math notranslate nohighlight">\(\tau\)</span> is the viscous time constant. For <span class="math notranslate nohighlight">\(\tau\  = \ 0\)</span>, the target is applied immediately without regularization. For <span class="math notranslate nohighlight">\(\tau\  &gt; \ 0\)</span>, the current index <span class="math notranslate nohighlight">\(D\)</span> approaches the target over time, even while the separation is held fixed or reduced. The increment <span class="math notranslate nohighlight">\(\Delta t\)</span> is physical time. Static, Quasi and Dynamic steps use physical time, whereas an ordinary Static step has <span class="math notranslate nohighlight">\(\Delta t\  = \ 0\)</span>. Thus, in an ordinary Static step with <span class="math notranslate nohighlight">\(\tau\  &gt; \ 0\)</span>, damage stays at its previous value as load increases. Specify <span class="math notranslate nohighlight">\(\tau\)</span> in the same time units as <span class="math notranslate nohighlight">\(\Delta t\)</span>. The larger <span class="math notranslate nohighlight">\(\tau\)</span> is relative to the loading time, the more the damage response lags. Numerical integration gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{D_{n + 1} - D_{n}}{\Delta t} = \frac{1}{\tau}(D_{n + 1}^{target}\  - D_{n + 1})
+
+\]</div><span class="equation-number">(11.50b)</span></div>
+<p>Collecting the terms gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{n + 1} = \frac{D_{n} + {\frac{\Delta t}{\tau}D}_{n + 1}^{target}}{1 + \frac{\Delta t}{\tau}}
+
+\]</div><span class="equation-number">(11.50c)</span></div>
+<p>With viscous regularization, modify the expression <span class="math notranslate nohighlight">\(\frac{\partial D^{target}\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}}\)</span> from Eqs. (11.48) and (11.49) when calculating the consistent tangent, as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}} = \frac{\frac{\Delta t}{\tau}}{1 + \frac{\Delta t}{\tau}}\frac{\partial D^{target}\left( \delta_{n + 1}^{m} \right)}{\partial\delta_{n + 1}^{m}}
+
+\]</div><span class="equation-number">(11.50d)</span></div>
+</section>
+<section id="implementation">
+<span id="4-implementation"></span><h4>(4) Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h4>
+<p>The following list gives the input material properties and internal variables required by the CZM. <strong class="tm-ref">Figure 11.3</strong> summarizes the material integration algorithm.</p>
+<p>Input parameters:</p>
+<ul class="simple">
+<li><p>Tangent modulus: <span class="math notranslate nohighlight">\(E_{aa},\ E_{bb},E_{nn},E_{ab},E_{bn},E_{an}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\delta_{a0}\mathbf{,\ }\delta_{b0}\mathbf{,}\delta_{n0}\)</span>: Directional damage initiation relative displacement</p></li>
+<li><p>Damage initiation criteria: MaxStress, MaxRelativeDisplacement, QuadStress, QuadRelativeDisplacement</p></li>
+<li><p>Damage evolution envelope: Linear/Exponential [<span class="math notranslate nohighlight">\(\alpha\)</span> for Exponential]</p></li>
+<li><p>Damage evolution criteria: <span class="math notranslate nohighlight">\(d_{f}\)</span></p></li>
+<li><p>Viscosity parameter: <span class="math notranslate nohighlight">\(\tau\)</span></p></li>
+</ul>
+<p>State variables:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{t} = \begin{bmatrix} t_{a} &amp; t_{b} &amp; t_{n} \end{bmatrix}^{T}\)</span>: Tractions</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{a} &amp; \delta_{b} &amp; \delta_{n} \end{bmatrix}^{T}\)</span>: Relative displacements</p></li>
+<li><p><span class="math notranslate nohighlight">\(\delta^{0}\)</span>: Effective relative displacements at the onset of damage</p></li>
+<li><p><span class="math notranslate nohighlight">\(\delta^{m}\)</span>: Maximum effective relative displacements after damage occurs</p></li>
+<li><p><span class="math notranslate nohighlight">\(D\)</span>: Damage evolution index (output only)</p></li>
+</ul>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\delta},\ \Delta t&#92;)</span></p>
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\delta} = \mathbf{\delta} + \Delta\mathbf{\delta}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\overline{\mathbf{t}} = \mathbf{E}\mathbf{\delta}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\delta&#92;)</span> using (11.35)</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\delta^{0} = 0&#92;)</span> (damage is not already initiated)<br>&emsp;If damage is initiated now … (11.39)–(11.42) are used<br>&emsp;&emsp;Set <span class="math notranslate nohighlight">&#92;(\delta^{0}&#92;)</span><br>&emsp;else<br>&emsp;&emsp;Set <span class="math notranslate nohighlight">&#92;(\mathbf{t} = \overline{\mathbf{t}}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{E}&#92;)</span><br>&emsp;&emsp;Return</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\delta \leq \delta^{m}&#92;)</span>, keep <span class="math notranslate nohighlight">&#92;(\delta^{m}&#92;)</span> fixed. For <span class="math notranslate nohighlight">&#92;(\tau &gt; 0&#92;)</span>, update <span class="math notranslate nohighlight">&#92;(D&#92;)</span> using (11.50c).<br>&emsp;Compute <span class="math notranslate nohighlight">&#92;(\mathbf{t} = \mathbf{D}\overline{\mathbf{t}}&#92;)</span><br>&emsp;Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{DE}&#92;)</span><br>&emsp;Return</li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\delta^{m} = \delta&#92;)</span>.</li>
+<li>Update <span class="math notranslate nohighlight">&#92;(D&#92;)</span> using (11.43) or (11.44)</li>
+<li>For <span class="math notranslate nohighlight">&#92;(\tau &gt; 0&#92;)</span>, update <span class="math notranslate nohighlight">&#92;(D&#92;)</span> using (11.50c).</li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{t} = \mathbf{D}\overline{\mathbf{t}}&#92;)</span></li>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\mathbf{K} = \mathbf{DE} + \frac{\partial\mathbf{D}}{\partial\delta_{n + 1}^{m}} \cdot \left\lbrack \overline{\mathbf{t}} \otimes \frac{\partial\delta^{m}}{\partial\mathbf{\delta}} \right\rbrack&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 11.3</strong> Numerical Integration Algorithm for CZM</p>
+</section>
+<section id="energy-based-damage-evolution-unsupported-underdocumented">
+<span id="5-energy-based-damage-evolution-unsupportedunderdocumented"></span><h4>(5) Energy-based Damage Evolution – Unsupported/Underdocumented<a class="headerlink" href="#energy-based-damage-evolution-unsupported-underdocumented" title="Link to this heading"></a></h4>
+<p>An alternative is energy-based damage evolution. For its formulation, define the effective traction as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+t = \sqrt{t_{a}^{2} + t_{b}^{2} + \left\langle t_{n} \right\rangle^{2}\ }
+
+\]</div><span class="equation-number">(11.51)</span></div>
+<p>Given the mixed-mode energy at initiation (elastic energy) <span class="math notranslate nohighlight">\(G^{0}\)</span> and the energy at failure <span class="math notranslate nohighlight">\(G^{f}\)</span>, the damage index is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = \int_{\delta^{0}}^{\delta^{m}}\frac{t(\delta)}{G^{f} - G^{0}}d\delta
+
+\]</div><span class="equation-number">(11.52)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(t(\delta)\)</span> is the softening curve relating effective separation to effective traction. The energy at initiation <span class="math notranslate nohighlight">\(G^{0}\)</span> is calculated here as <span class="math notranslate nohighlight">\(G^{0} = (1/2)t^{0}\delta^{0}\)</span>. The energy <span class="math notranslate nohighlight">\(G^{f}\)</span> is obtained by one of the two methods below. For a linear softening curve, use <span class="math notranslate nohighlight">\(\delta^{f} = 2G_{f}/t^{0}\)</span> and apply Eq. (11.43).</p>
+<p>To obtain the mixed-mode failure energy <span class="math notranslate nohighlight">\(G^{f}\)</span>, define cumulative energy <span class="math notranslate nohighlight">\(G_{a},\ G_{b},G_{n}^{+}\)</span> in each direction. In shear it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G_{i} = \int_{\mathcal{L}_{i}}^{}{t_{i}{\dot{\delta}}_{i}}d\tau,\ \ i = a,b
+
+\]</div><span class="equation-number">(11.53)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}_{i} = \left\{ \tau \in \lbrack 0,t\rbrack|t_{i}(\tau) \cdot {\dot{\delta}}_{i}(\tau) &gt; 0 \right\},,\ \ i = a,b
+
+\]</div><span class="equation-number">(11.54)</span></div>
+<p>For each shear component, accumulate the energy up to the maximum absolute relative displacement reached. For the normal component, exclude compression and accumulate only tensile energy as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G_{n}^{+} = \int_{\mathcal{L}_{i}}^{}{t_{n}{\dot{\delta}}_{n}}d\tau
+
+\]</div><span class="equation-number">(11.55)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}_{n} = \left\{ \tau \in \lbrack 0,t\rbrack|t_{n}(\tau) &gt; 0,\ {\dot{\delta}}_{n}(\tau) &gt; 0 \right\}
+
+\]</div><span class="equation-number">(11.56)</span></div>
+<p>The mixed-mode energy is then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G = G_{a} + G_{b} + G_{n}^{+}
+
+\]</div><span class="equation-number">(11.57)</span></div>
+<p>Two methods give the mixed-mode energy at failure <span class="math notranslate nohighlight">\(G^{f}\)</span>. The power law imposes the following failure condition.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \frac{G_{a}}{G_{af}} \right)^{\eta} + \left( \frac{G_{b}}{G_{bf}} \right)^{\eta} + \left( \frac{G_{n}^{+}}{G_{nf}} \right)^{\eta} = 1
+
+\]</div><span class="equation-number">(11.58)</span></div>
+<p>In Eq. (11.58), <span class="math notranslate nohighlight">\(G_{af},\ G_{bf},G_{nf}\)</span> gives the input failure energies in the individual directions, and <span class="math notranslate nohighlight">\(\eta\)</span> is an input material constant. The value of <span class="math notranslate nohighlight">\(G^{f}\)</span> is <span class="math notranslate nohighlight">\(G = G_{a} + G_{b} + G_{n}^{+}\)</span> when Eq. (11.58) is satisfied. Assuming a proportional traction path that preserves the current mode mix gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G^{f} = (G_{a} + G_{b} + G_{n}^{+})\left\lbrack \left( \frac{G_{a}}{G_{af}} \right)^{\eta} + \left( \frac{G_{b}}{G_{bf}} \right)^{\eta} + \left( \frac{G_{n}^{+}}{G_{nf}} \right)^{\eta} \right\rbrack^{- 1/\eta}
+
+\]</div><span class="equation-number">(11.59)</span></div>
+<p>The Benzeggagh–Kenane (BK) form gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G^{f} = G_{nf} + \left( G_{af} - G_{bf} \right)\left( \frac{G_{a} + G_{b}}{G_{a} + G_{b} + G_{n}^{+}} \right)^{\eta}
+
+\]</div><span class="equation-number">(11.60)</span></div>
+<p>The BK form requires equal fracture energies in the two shear directions (<span class="math notranslate nohighlight">\(G_{af} = G_{bf}\)</span>).</p>
+<p>For energy-based evolution, evaluate <span class="math notranslate nohighlight">\(G^{0}\)</span> using <span class="math notranslate nohighlight">\(G^{0} = (1/2)t^{0}\delta^{0}\)</span> instead of summing the directional energies at initiation. This choice makes the effective traction–separation curve the failure envelope after initiation. Determining <span class="math notranslate nohighlight">\(G^{f}\)</span> at failure also requires care. Both the power law and BK form require the current energy, which depends on the current interface traction and hence on damage. Exact evaluation would require a nonlinear solution. Here <span class="math notranslate nohighlight">\(G^{f}\)</span> is evaluated at damage initiation. The quantity <span class="math notranslate nohighlight">\(G^{f}\)</span> is an estimate for the loading condition at that instant, and the formulation assumes the loading condition persists. This simplifies numerical integration.</p>
+</section>
+</section>
+</section>
+<section id="references">
+<span id="115-references"></span><h2>11.5 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2016), Abaqus Analysis User’s Guide, Dassault Systèmes.</p></li>
+<li><p>M. L. Benzeggagh, M. Kenane (1996), Measurement of mixed-mode delamination fracture toughness of unidirectional glass/epoxy composites with mixed-mode bending apparatus, Composites Science and Technology, 56(4), 439–449.</p></li>
+<li><p>P. P. Camanho, C. G. Dávila (2002), Mixed-Mode Decohesion Finite Elements for the Simulation of Delamination in Composite Materials, NASA/TM-2002-211737, NASA Langley Research Center.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-10.html" class="btn btn-neutral float-left" title="TM-10 Spring and Mass Elements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-12.html" class="btn btn-neutral float-right" title="TM-12 EmbeddedLine Elements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

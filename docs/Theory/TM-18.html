@@ -1,0 +1,1215 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-18 Drucker-Prager 재료 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-18.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-19 콘크리트 소성 손상 재료" href="TM-19.html" />
+    <link rel="prev" title="TM-17 Mohr Coulomb 재료" href="TM-17.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-18.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-18.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-18 Drucker–Prager Material Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">18.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">18.2 경화함수</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">18.3 수치적분</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">18.3.1 일반 영역에서의 회귀매핑</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">18.3.2 꼭지점 영역의 회귀매핑</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selection-of-return-mapping">18.3.3 Selection of return mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">18.3.4 3차원응력조건, 축대칭조건, 평면변형조건에서의 구현</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">18.3.5 쉘 조건 및 평면응력 조건에서의 구현</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cppm">18.3.6 CPPM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">18.4 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-18 Drucker-Prager 재료</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-18-drucker-prager">
+<h1>TM-18 Drucker-Prager 재료<a class="headerlink" href="#tm-18-drucker-prager" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-18 Drucker-Prager.docx | LastWriteTimeUtc: 2026-12-03T10:53:12.079412Z -->
+<section id="id1">
+<span id="181"></span><h2>18.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Drucker-Prager 모델(1952)은 토사의 구성방정식으로 널리 사용된다. Drucker-Prager 항복조건은 Mohr-Coulomb 항복곡면을 보다 부드럽게 처리하기 위하여 다음과 같이 수정한 식을 사용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F\left( \mathbf{\sigma},\kappa \right) = \left| \left| \mathbf{s} \right| \right| + \alpha(\kappa)I_{1} - \beta c(\kappa)
+
+\]</div><span class="equation-number">(18.1)</span></div>
+<p>위에서, <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span>는 응력, <span class="math notranslate nohighlight">\(\kappa\)</span>는 내부변수이고, <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span>는 내부마찰각으로 표현가능한 함수이고, <span class="math notranslate nohighlight">\(\beta\)</span>는 상수로서 초기내부마찰각의 함수로 표현된다. <span class="math notranslate nohighlight">\(c(\kappa)\)</span>는 점착력이다. 식 (18.1)은 식 (14.46)을 수치적분에 편리하도록 변형한 식이다.</p>
+<p>흐름법칙(flow rule)으로는 보다 일반적인 경우인 비연관소성흐름법칙(non-associated flow rule)을 적용할 수 있는데, 이때의 소성포텐셜(plastic potential)은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G(\mathbf{\sigma},\kappa) = ||\mathbf{s}|| + \alpha_{p}(\kappa)I_{1}
+
+\]</div><span class="equation-number">(18.2)</span></div>
+<p>따라서 흐름법칙은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\frac{\partial G}{\partial\mathbf{\sigma}} = \dot{\lambda}\left\lbrack \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha_{p}(\kappa)\mathbf{1} \right\rbrack
+
+\]</div><span class="equation-number">(18.3)</span></div>
+<p>만약 연관소성흐름법칙(associated flow rule)을 적용하는 경우에는 내부팽창각 <span class="math notranslate nohighlight">\(\psi\)</span>의 정의는 무의미하며 <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa)\)</span>대신 <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span>를 사용하면 된다(<strong class="tm-ref">Figure 18.1(a)</strong> 참조). <strong class="tm-ref">Figure 18.1(b)</strong>와 같이 미분불능인 꼭지점에서는 약미분(subdifferential) 개념을 적용해 꼭지점에서 출발하는 여러 벡터의 조합으로 표시가능하다. 이 경우 <span class="math notranslate nohighlight">\(s = 0\)</span> 이므로 체적소성변형률에 대한 식으로 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\varepsilon}}_{v}^{p} = {\dot{\varepsilon}}_{1}^{p} + {\dot{\varepsilon}}_{2}^{p} + {\dot{\varepsilon}}_{3}^{p} = 3\alpha_{p}(\kappa)\dot{\lambda}
+
+\]</div><span class="equation-number">(18.4)</span></div>
+<p>등방경화법칙(isotropic hardening)으로는 변형경화(strain hardening)과 연관등방경화(associative istropic hardening)을 적용할 수 있다. 인장 압축의 항복값이 다르므로 일경화(work hardening)은 정의하지 않는다.</p>
+<p>변형경화(strain hardening)에서는 다음의 가정을 통해 유도된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \sqrt{\frac{2}{3}}||{\dot{\mathbf{\varepsilon}}}^{p}||
+
+\]</div><span class="equation-number">(18.5)</span></div>
+<p><img alt="" src="media/TM-18/image001.png" /></p>
+<p class="caption-below"><strong>Figure 18.1</strong> Flow rule for the Drucker-Prager model</p>
+<p>식 (18.3)을 대입하면 smooth 영역에서는 다음과 같은 내부변수에 대한 진전방정식(evolution equation)을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \dot{\lambda}\sqrt{\frac{2}{3}}\sqrt{1 + 3\lbrack\alpha_{p}(\kappa)\rbrack^{2}}
+
+\]</div><span class="equation-number">(18.6)</span></div>
+<p>Apex 영역에서는 식 (18.5)를 직접 적용해야 한다.</p>
+<p>Associative isotropic hardening rule은 경화가 점착력 <span class="math notranslate nohighlight">\(c(\kappa)\)</span>만 내부변수에 의존할 때 적용가능하다(<span class="math notranslate nohighlight">\(\alpha(\kappa) = const.\)</span>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = - \dot{\lambda}\frac{\partial F}{\partial c} = \beta\dot{\lambda}\ \ \ \ (associative\ isotropic\ hardening)
+
+\]</div><span class="equation-number">(18.7)</span></div>
+<p>식 (18.4)를 도입해 소성계수를 체적소성변형률로 소거하면, <span class="math notranslate nohighlight">\(\alpha_{p} \neq 0\)</span>일 때 꼭지점 영역에 대한 식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \frac{\beta}{3\alpha_{p}}{\dot{\varepsilon}}_{v}^{p}\ \ (associative\ isotropic\ hardening\ –\ apex)
+
+\]</div><span class="equation-number">(18.8)</span></div>
+</section>
+<section id="id2">
+<span id="182"></span><h2>18.2 경화함수<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Drucker-Prager 모델을 Mohr-Coulomb 모델의 근사로 사용하는 경우 Mohr-Coulomb 모델의 내부마찰각 <span class="math notranslate nohighlight">\(\varphi(\kappa)\)</span>, 점착력 <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, 팽창각 <span class="math notranslate nohighlight">\(\psi(\kappa)\)</span> 등으로 표현할 수 있다.</p>
+<p>(1) Fitting by compression meridian of Mohr-Coulomb model</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\varphi(\kappa)}}{3 - \sin{\varphi(\kappa)}},\ \alpha_{p}(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\psi(\kappa)}}{3 - \sin{\psi(\kappa)}},\beta = 2\sqrt{6}\frac{\cos\varphi_{0}}{3 - \sin\varphi_{0}}
+
+\]</div><span class="equation-number">(18.9)</span></div>
+<p>(2) Fitting by tension meridian of Mohr-Coulomb model</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\varphi(\kappa)}}{3 + \sin{\varphi(\kappa)}},\alpha_{p}(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\psi(\kappa)}}{3 + \sin{\psi(\kappa)}},\beta = 2\sqrt{6}\frac{\cos\varphi_{0}}{3 + \sin\varphi_{0}}
+
+\]</div><span class="equation-number">(18.10)</span></div>
+<p>(3) Fitting by plane strain condition of Mohr-Coulomb model</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(\kappa) = \frac{\sqrt{2}\tan{\varphi(\kappa)}}{\sqrt{9 + 12\tan^{2}{\varphi(\kappa)}}},\alpha_{p}(\kappa) = \frac{\sqrt{2}\tan{\psi(\kappa)}}{\sqrt{9 + 12\tan^{2}{\psi(\kappa)}}},\beta = \frac{3\sqrt{2}}{\sqrt{9 + 12\tan^{2}\varphi_{0}}}
+
+\]</div><span class="equation-number">(18.11)</span></div>
+<p>위 식들에서 <span class="math notranslate nohighlight">\(\varphi_{0} = \varphi(\kappa = 0)\)</span> 이다. 연관흐름법칙의 경우 <span class="math notranslate nohighlight">\(\psi(\kappa) = \varphi(\kappa)\)</span> 이다.</p>
+<p>한편, 일축 또는 이축강도로 나타내면 다음과 같다.</p>
+<p>(4) Fitting by uniaxial strengths</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = \sqrt{\frac{2}{3}}\sin{\varphi(\kappa)} = \sqrt{\frac{2}{3}}\frac{f_{c}(\kappa) - f_{t}(\kappa)}{f_{c}(\kappa) + f_{t}(\kappa)},\beta = 2\sqrt{\frac{2}{3}}{\cos\varphi_{0}} = 4\sqrt{\frac{2}{3}}\frac{\sqrt{f_{c}(0)f_{t}(0)}}{f_{c}(0) + f_{t}(0)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(c(\kappa) = \frac{2}{\beta}\sqrt{\frac{2}{3}}\frac{f_{c}(\kappa)f_{t}(\kappa)}{f_{c}(\kappa) + f_{t}(\kappa)}&#92;)</span></td>
+<td class="equation-number">(18.12)</td>
+</tr>
+</table>
+</div><p>(5) Fitting by biaxial strengths</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = \frac{1}{\sqrt{6}}\sin{\varphi(\kappa)} = \frac{1}{\sqrt{6}}\frac{f_{bc}(\kappa) - f_{bt}(\kappa)}{f_{bc}(\kappa) + f_{bt}(\kappa)},\beta = 2\sqrt{\frac{2}{3}}{cos\varphi}_{0} = 4\sqrt{\frac{2}{3}}\frac{\sqrt{f_{bc}(0)f_{bt}(0)}}{f_{bc}(0) + f_{bt}(0)}&#92;)</span><span class="math notranslate nohighlight">&#92;(c(\kappa) = \frac{2}{\beta}\sqrt{\frac{2}{3}}\frac{f_{bc}(\kappa)f_{bt}(\kappa)}{f_{bc}(\kappa) + f_{bt}(\kappa)}&#92;)</span></td>
+<td class="equation-number">(18.13)</td>
+</tr>
+</table>
+</div><p>내부변수 <span class="math notranslate nohighlight">\(\kappa\)</span>는 더 이상 일축응력상태의 소성변형률과 일치하지 않는다. 다음은 일축압축조건, <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = \alpha_{p0}\)</span> 이고, strain hardening을 적용할 경우 소성변형률 <span class="math notranslate nohighlight">\({\varepsilon_{3}}^{p}\)</span>과의 관계식의 유도과정을 예시로 나타낸 것이다.</p>
+<p>주응력 공간에서 응력 및 deviatoric stress는 다음과 같다</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ \mathbf{\sigma} \end{Bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} = \frac{1}{3}\begin{Bmatrix}  - \sigma_{3} \\  - \sigma_{3} \\ 2\sigma_{3} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.14)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(\sigma_{3} &lt; 0\)</span>을 만족한다. 따라서 소성변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix} = \dot{\lambda}\left\lbrack \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha_{p}(\kappa)\mathbf{1} \right\rbrack = \dot{\lambda}\begin{bmatrix} \frac{1}{\sqrt{6}} + \alpha_{p} \\ \frac{1}{\sqrt{6}} + \alpha_{p} \\  - \frac{2}{\sqrt{6}} + \alpha_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(18.15)</span></div>
+<p>식 (18.6), (18.7)을 이용하면 다음과 같이 관계식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \frac{\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p0}^{2}}}{- \sqrt{\frac{2}{3}} + \alpha_{p0}}{\dot{\varepsilon}}_{3}^{p}
+
+\]</div><span class="equation-number">(18.16)</span></div>
+<div class="tm-remark">
+<p><strong>Remark.</strong> 현재 지원되는 재료상수는 다음과 같은 형태로 한정한다.</p>
+<p><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = \alpha_{0}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\beta(\kappa) = \beta_{0} + H_{k}\kappa&#92;)</span> where, <span class="math notranslate nohighlight">&#92;(\beta(\kappa) = qc(\kappa)&#92;)</span></p>
+<p>입력 물성치는 다음과 같이 2가지가 가능하다.</p>
+<p>Case 1 : <span class="math notranslate nohighlight">&#92;(\alpha_{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\beta_{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(H_{k}&#92;)</span> form : 위 식에서의 세 상수</p>
+<p>Case 2 : <span class="math notranslate nohighlight">&#92;(f_{c0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{t0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(k_{f}(\kappa) = 1 + H_{f}\kappa&#92;)</span></p>
+<p><span class="math notranslate nohighlight">&#92;(\alpha_{0} = \sqrt{\frac{2}{3}}\frac{f_{c0} - f_{t0}}{f_{c0} + f_{t0}}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\beta(\kappa) = \frac{2f_{c0}f_{t0}}{f_{t0} + f_{c0}}(1 + H_{f}\kappa)&#92;)</span></p>
+</div>
+</section>
+<section id="id3">
+<span id="183"></span><h2>18.3 수치적분<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>회귀매핑은 smooth 영역과 apex 영역으로 나누어 수행한다. 수치적분은 <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = const.\)</span> 의 여부에 따라 구분된다. 한편 변형경화는 <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa)\)</span>이고, 연관등방경화는 <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\alpha(\kappa) = const.\)</span> , <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = const.\)</span> 이다.</p>
+<section id="id4">
+<span id="1831"></span><h3>18.3.1 일반 영역에서의 회귀매핑<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>역방향 오일러법(backward Euler method)을 이용하면 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{n + 1} = \mathbf{\varepsilon}_{n} + \Delta\mathbf{\varepsilon}_{n + 1}\)</span> 에 대해 다음과 같은 방정식을 구성할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{p})&#92;)</span></td>
+<td class="equation-number">(18.17)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda\left\lbrack \frac{\mathbf{s}_{n + 1}}{||\mathbf{s}_{n + 1}||} + \alpha_{p}\mathbf{1} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(18.18)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}(\kappa_{n + 1})}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.19a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \beta\Delta\lambda&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(18.19b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = ||\mathbf{s}_{n + 1}|| + \alpha(\kappa_{n + 1})I_{1,n + 1} - \beta c(\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.20)</td>
+</tr>
+</table>
+</div><p>위에서 탄성계수텐서는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(18.21)</span></div>
+<p>소성흐름이 없다고 가정할 경우(<span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span> )의 시도응력은 다음과 같이 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma}_{n + 1}^{tr} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})
+
+\]</div><span class="equation-number">(18.22)</span></div>
+<p>시도응력에서의 만약 <span class="math notranslate nohighlight">\({F_{n + 1}}^{tr}: = F({\mathbf{\sigma}_{n + 1}}^{tr}) \leqq 0\)</span> 이면 응력이 탄성 상태에 있으며, 소성변형률과 내부변수에는 변화가 없으며 계산이 종료된다(탄성 시도 단계 . elastic predictor phase). <span class="math notranslate nohighlight">\({F_{n + 1}}^{tr}\rangle 0\)</span>이면 <span class="math notranslate nohighlight">\(F_{n + 1} = 0\)</span> 이며 식 (18.17), (18.18), (18.19a)과 <span class="math notranslate nohighlight">\(F_{n + 1} = 0\)</span>을 만족하는 방정식의 해 <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 를 계산해야 한다(소성 정정 단계 . plastic corrector phase). 이후 식은 첨자 <span class="math notranslate nohighlight">\(n + 1\)</span>은 생략하고, <span class="math notranslate nohighlight">\(n\)</span>은 0으로 표시하기로 한다. 식 (18.17)과 (18.18)를 조합하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \mathbf{\sigma}^{tr} - \Delta\lambda\mathbf{C}:\left\lbrack \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha_{p}\mathbf{1} \right\rbrack = \mathbf{\sigma}^{tr} - \Delta\lambda\left\lbrack 2G\frac{\mathbf{s}}{||\mathbf{s}||} + 3K\alpha_{p}\mathbf{1} \right\rbrack
+
+\]</div><span class="equation-number">(18.23)</span></div>
+<p>식 (18.23)을 비체적성분과 체적성분으로 분해하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \mathbf{s}^{tr} - 2G\Delta\lambda\frac{\mathbf{s}}{||\mathbf{s}||}&#92;)</span></td>
+<td class="equation-number">(18.24)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(I_{1} = I_{1}^{tr} - 9\Delta\lambda K\alpha_{p}&#92;)</span></td>
+<td class="equation-number">(18.25)</td>
+</tr>
+</table>
+</div><p>식 (18.24)로부터 다음과 같은 2개의 항등식을 구성할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(||\mathbf{s}|| = ||\mathbf{s}^{tr}|| - 2G\Delta\lambda&#92;)</span> ;</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\mathbf{s}}{||\mathbf{s}||} = \frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(18.26)</td>
+</tr>
+</table>
+</div><p>따라서 식 (18.26)은 다음과 같이 표현된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \mathbf{\sigma}^{tr} - \Delta\lambda\left\lbrack 2G\frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||} + 3K\alpha_{p}\mathbf{1} \right\rbrack
+
+\]</div><span class="equation-number">(18.27)</span></div>
+<p>식 (18.25), (18.26)을 <span class="math notranslate nohighlight">\(F = 0\)</span> 에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F = ||\mathbf{s}^{tr}|| + \alpha(\kappa)I_{1}^{tr} - \beta c(\kappa) - 2G\Delta\lambda - 9K\alpha(\kappa)\alpha_{p}(\kappa)\Delta\lambda = 0
+
+\]</div><span class="equation-number">(18.28)</span></div>
+<p>식 (18.19a)과 식 (18.28)는 <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 변수로 동시에 만족해야 하는 식이다.</p>
+<section id="non-constant-dilatancy">
+<span id="1-non-constant-dilatancy"></span><h4>(1) Non-constant dilatancy<a class="headerlink" href="#non-constant-dilatancy" title="Link to this heading"></a></h4>
+<p>내부팽창각의 척도인 <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa)\)</span>가 내부변수의 함수이고, 변형경화를 적용하는 경우에는 식 (18.19a)와 식 (18.28)를 대상으로 <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 을 변수로 하는 Newton 법을 적용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix} = - \begin{Bmatrix} R \\ F \end{Bmatrix}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \kappa \\ \Delta\lambda \end{Bmatrix} = \begin{Bmatrix} \kappa \\ \Delta\lambda \end{Bmatrix} + \begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.29)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = \kappa - \kappa_{0} - \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}(\kappa)} = 0&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.30)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix} = \begin{bmatrix} \frac{\partial R}{\partial\kappa} &amp; \frac{\partial R}{\partial\Delta\lambda_{1}} \\ \frac{\partial F_{1}}{\partial\kappa} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.31)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(J\)</span>의 각항은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{11} = \frac{\partial R}{\partial\kappa} = 1 - \Delta\lambda\sqrt{\frac{2}{3}}\frac{3\alpha_{p}}{\sqrt{1 + 3\alpha_{p}^{2}}}\frac{d\alpha_{p}}{d\kappa}&#92;)</span></td>
+<td class="equation-number">(18.32a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{12} = \frac{\partial R}{\partial(\Delta\lambda)} = - \sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span></td>
+<td class="equation-number">(18.32b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{21} = \frac{\partial F}{\partial\kappa} = I_{1}^{tr}\frac{d\alpha}{d\kappa} - \beta\frac{dc}{d\kappa} - 9K(\frac{d\alpha}{d\kappa}\alpha_{p} + \alpha\frac{d\alpha_{p}}{d\kappa})\Delta\lambda&#92;)</span></td>
+<td class="equation-number">(18.32c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{22} = \frac{\partial F}{\partial(\Delta\lambda)} = - 2G - 9K\alpha\alpha_{p}&#92;)</span></td>
+<td class="equation-number">(18.32d)</td>
+</tr>
+</table>
+</div><p>일관탄소성계수(consistent tangent modulus)는 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>을 변수로 취급하고 이산화된 지배방정식의 미분식으로부터 유도가능하다. 유도과정에서 사용되는 각종 미분식을 미리 정리하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{s}^{tr}}{\partial\mathbf{\varepsilon}} = 2G\frac{\partial\mathbf{e}}{\partial\mathbf{\varepsilon}} = 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(18.33a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{s}^{tr}} = \frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||} = \mathbf{n}&#92;)</span></td>
+<td class="equation-number">(18.33b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{n}}{\partial\mathbf{s}^{tr}} = \frac{\partial}{\partial\mathbf{s}^{tr}}(\frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||}) = \frac{\mathbf{I}}{||\mathbf{s}^{tr}||} - \frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||^{2}} \otimes \frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{s}^{tr}} = \frac{1}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n})&#92;)</span></td>
+<td class="equation-number">(18.33c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{n}}{\partial\mathbf{\varepsilon}} = \frac{\partial\mathbf{n}}{\partial\mathbf{s}^{tr}}:\frac{\partial\mathbf{s}^{tr}}{\partial\mathbf{\varepsilon}} = \frac{2G}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n}):(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) = \frac{2G}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(18.33d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{\varepsilon}} = \frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{s}^{tr}}:\frac{\partial\mathbf{s}^{tr}}{\partial\mathbf{\varepsilon}} = 2G\mathbf{n}:(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) = 2G\mathbf{n}&#92;)</span></td>
+<td class="equation-number">(18.33e)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial I_{1}^{tr}}{\partial\mathbf{\varepsilon}} = \frac{\partial I_{1}^{tr}}{\partial\mathbf{\sigma}^{tr}}:\frac{\partial\mathbf{\sigma}^{tr}}{\partial\mathbf{\varepsilon}} = \mathbf{1}:\mathbf{C} = 3K\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.33f)</td>
+</tr>
+</table>
+</div><p>일관탄소성계수(consistent tangent modulus)를 유도하기 위해 식 (18.27)을 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{C}:d\mathbf{\varepsilon} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon} - 3K\frac{d\alpha_{p}}{d\kappa}\Delta\lambda\mathbf{1}d\kappa - \left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack d(\Delta\lambda)
+
+\]</div><span class="equation-number">(18.34)</span></div>
+<p>수렴된 값을 기준으로 <span class="math notranslate nohighlight">\(dR = dF = 0\)</span> 을 만족하므로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dR \\ dF \end{Bmatrix} = \begin{Bmatrix} \frac{\partial R}{\partial\mathbf{\varepsilon}}: \\ \frac{\partial F}{\partial\mathbf{\varepsilon}}: \end{Bmatrix}d\mathbf{\varepsilon} + \mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(18.35)</span></div>
+<p><span class="math notranslate nohighlight">\(R\)</span>과 <span class="math notranslate nohighlight">\(F\)</span>의 미분은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial R}{\partial\mathbf{\varepsilon}} = \mathbf{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\varepsilon}} = 2G\mathbf{n} + 3K\alpha\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.36)</td>
+</tr>
+</table>
+</div><p>따라서 식 (18.35)는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix} = \begin{Bmatrix}  - J_{12}^{- 1}(2G\mathbf{n} + 3K\alpha\mathbf{1}):d\mathbf{\varepsilon} \\  - J_{22}^{- 1}(2G\mathbf{n} + 3K\alpha\mathbf{1}):d\mathbf{\varepsilon} \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.37)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\({J_{12}}^{- 1}\)</span>, <span class="math notranslate nohighlight">\({J_{22}}^{- 1}\)</span> 은 다음과 같이 자코비언 역행렬의 성분이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}^{- 1} = \begin{bmatrix} J_{11}^{- 1} &amp; J_{12}^{- 1} \\ J_{21}^{- 1} &amp; J_{22}^{- 1} \end{bmatrix}
+
+\]</div><span class="equation-number">(18.38)</span></div>
+<p>식 (18.37)을 식 (18.34)에 대입하여 정리하면 일관탄소성계수를 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma} = \mathbf{C}^{ep}:d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(18.39)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \mathbf{C} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 3J_{12}^{- 1}K\frac{d\alpha_{p}}{d\kappa}\Delta\lambda\mathbf{1} \otimes \lbrack 2G\mathbf{n} + 3K\alpha\mathbf{1}\rbrack + J_{22}^{- 1}\left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack \otimes \left\lbrack 2G\mathbf{n} + 3K\alpha\mathbf{1} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(18.40)</td>
+</tr>
+</table>
+</div><p>위에서 탄성계수에 대한 식 (18.21)를 대입하여 정리하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \left\lbrack 4G^{2}J_{22}^{- 1} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + 9\alpha\alpha_{p}K^{2}J_{22}^{- 1} + 9K^{2}\alpha\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1} \right\rbrack\mathbf{1} \otimes \mathbf{1}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 6\alpha KGJ_{22}^{- 1}\mathbf{n} \otimes \mathbf{1} + (6\alpha_{p}KGJ_{22}^{- 1} + 6KG\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1})\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I}&#92;)</span></td>
+<td class="equation-number">(18.41)</td>
+</tr>
+</table>
+</div><p>위 식에서 <span class="math notranslate nohighlight">\(\varphi = \psi\)</span> , 즉 associative flow rule을 적용하면 <span class="math notranslate nohighlight">\(H_{\psi} = H_{\varphi}\)</span> 이지만, <span class="math notranslate nohighlight">\(J\)</span>는 대칭이 아닐 수 있다. 따라서 일관탄소성계수는 비대칭이다.</p>
+</section>
+<section id="constant-dilatancy">
+<span id="2-constant-dilatancy"></span><h4>(2) Constant dilatancy<a class="headerlink" href="#constant-dilatancy" title="Link to this heading"></a></h4>
+<p>내부팽창각의 척도가 상수(<span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = const.\)</span>)인 변형경화에서 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 가 주어진 경우 <span class="math notranslate nohighlight">\(\kappa\)</span> 값을 구해낼 수 있다. Associative isotropic hardening 역시 <span class="math notranslate nohighlight">\(d\varphi/d\kappa = d\psi/d\kappa = 0\)</span> 이므로 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 가 주어진 경우 <span class="math notranslate nohighlight">\(\kappa\)</span> 값을 구해낼 수 있다. 따라서 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 만을 변수로 갖는 Newton 법의 적용이 가능하다. 식 (18.28)에서 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 변수로 Newton 법을 적용하면 해를 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span></td>
+<td class="equation-number">(18.42)</td>
+</tr>
+<tr>
+<td></td>
+<td>with <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span>,</td>
+<td class="equation-number">(18.43)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.44a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \beta\Delta\lambda&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(18.45b)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J: = \frac{dF}{d(\Delta\lambda)} = - 2G - 9\alpha\alpha_{p}K + \left\lbrack \frac{d\alpha}{d\kappa}I_{1}^{tr} - \beta\frac{dc}{d\kappa} - 9K\frac{d\alpha}{d\kappa}\alpha_{p}\Delta\lambda \right\rbrack\frac{d\kappa}{d\Delta\lambda}
+
+\]</div><span class="equation-number">(18.46)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(d\kappa/d\Delta\lambda\)</span> 는 식 (18.46)의 미분으로부터 다음과 같이 유도가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d\Delta\lambda} = \sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.47a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d\Delta\lambda} = \beta&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(18.47b)</td>
+</tr>
+</table>
+</div><p>참고로, associative isotropic hardening의 경우 <span class="math notranslate nohighlight">\(d\alpha/d\kappa = d\alpha_{p}/d\kappa = 0\)</span> 이다.</p>
+<p>일관탄소성계수(consistent tangent modulus)는 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>을 변수로 취급하고 이산화된 지배방정식의 미분식으로부터 유도가능하다. 일관탄소성계수(consistent tangent modulus)를 유도하기 위해 식 (18.27)을 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{C}:d\mathbf{\varepsilon}_{n + 1} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon} - \left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack d(\Delta\lambda)
+
+\]</div><span class="equation-number">(18.48)</span></div>
+<p><span class="math notranslate nohighlight">\(\Delta\lambda\)</span>의 미분값은 <span class="math notranslate nohighlight">\(dF = 0\)</span> 으로부터 계산된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = \frac{\partial F}{\partial\mathbf{\varepsilon}}:d\mathbf{\varepsilon} + Jd(\Delta\lambda) = 0
+
+\]</div><span class="equation-number">(18.49)</span></div>
+<p>따라서 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda) = - \frac{1}{J}\frac{\partial F}{\partial\mathbf{\varepsilon}}:d\mathbf{\varepsilon} = - \frac{1}{J}(2G\mathbf{n} + 3K\alpha\mathbf{1}):d\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(18.50)</span></div>
+<p>식 (18.50)를 식 (18.48)에 대입하면 다음과 같이 일관탄소성계수를 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma} = \mathbf{C}^{ep}:d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(18.51)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \mathbf{C} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) + \frac{1}{J}\left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack \otimes \left\lbrack 2G\mathbf{n} + 3K\alpha\mathbf{1} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(18.52)</td>
+</tr>
+</table>
+</div><p>위에서 탄성계수에 대한 식 (18.21)를 대입하여 정리하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \left\lbrack \frac{4G^{2}}{J} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + \frac{9\alpha\alpha_{p}K^{2}}{J} \right\rbrack\mathbf{1} \otimes \mathbf{1}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ \frac{6\alpha KG}{J}\mathbf{n} \otimes \mathbf{1} + \frac{6\alpha_{p}KG}{J}\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I}&#92;)</span></td>
+<td class="equation-number">(18.53)</td>
+</tr>
+</table>
+</div><p>일관탄소성계수(consistent elastoplastic modulus)는 비연관흐름법칙(non-associated flow rule)을 사용할 경우 비대칭 이지만 연관흐름법칙(associated flow rule)을 적용하면(<span class="math notranslate nohighlight">\(\alpha = \alpha_{p}\)</span> ) 경화법칙(hardening)에 유형과 무관하게 대칭이다.</p>
+</section>
+</section>
+<section id="id5">
+<span id="1832"></span><h3>18.3.2 꼭지점 영역의 회귀매핑<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>꼭지점에서는 편차응력이 0이다. 변형경화에서는 체적소성변형률 증분 <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p}\)</span>를, 연관등방경화(입력의 IsotropicHardening)에서는 소성계수 증분 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 미지수로 쓴다. 탄성관계를 체적 성분과 편차 성분으로 나누면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p = p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p}&#92;)</span></td>
+<td class="equation-number">(18.54a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \mathbf{s}^{tr} - 2G\Delta\mathbf{e}^{p}&#92;)</span>,</td>
+<td class="equation-number">(18.54b)</td>
+</tr>
+</table>
+</div><p>위에서 응력은 <span class="math notranslate nohighlight">\(\sigma = p1 + s\)</span> 이고, 변형률은 <span class="math notranslate nohighlight">\(\varepsilon = (\mathbf{\varepsilon}_{v}/3)1 + e\)</span> 관계를 만족한다. <span class="math notranslate nohighlight">\(s = 0\)</span> 이므로, 식 (18.54b)는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\mathbf{e}^{p} = \frac{1}{2G}\mathbf{s}^{tr}
+
+\]</div><span class="equation-number">(18.55)</span></div>
+<p>따라서 소성변형률 증분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\mathbf{\varepsilon}^{p} = \Delta\mathbf{e}^{p} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1} = \frac{1}{2G}\mathbf{s}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1}
+
+\]</div><span class="equation-number">(18.56)</span></div>
+<p>Strain hardening에 대한 이산화된 지배방정식은 식 (18.56)을 이용하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \sqrt{\frac{2}{3}}||\Delta\mathbf{\varepsilon}^{p}|| = \kappa_{0} + \sqrt{\frac{2}{3}}\sqrt{\frac{||\mathbf{s}^{tr}||^{2}}{4G^{2}} + \frac{1}{3}(\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.57)</td>
+</tr>
+</table>
+</div><p>Associative isotropic hardening은 <span class="math notranslate nohighlight">\(\alpha_{p} \neq 0\)</span>일 때 식 (18.8)에서 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{\beta}{3\alpha_{p}}\Delta\mathbf{\varepsilon}_{v}^{p}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(18.58)</td>
+</tr>
+</table>
+</div><p>항복조건은 다음과 같이 <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span> 의 식으로 정리가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F = 3\alpha(\kappa)(p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p}) - \beta c(\kappa) = 0
+
+\]</div><span class="equation-number">(18.59)</span></div>
+<p>식 (18.59)에서 <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span> 를 변수로 Newton 법을 적용하면 해를 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\mathbf{\varepsilon}_{v}^{p}) = - F&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{v}^{p} = \Delta\mathbf{\varepsilon}_{v}^{p} + d(\Delta\mathbf{\varepsilon}_{v}^{p})&#92;)</span></td>
+<td class="equation-number">(18.60)</td>
+</tr>
+</table>
+</div><p>위에서 자코비언(jacobian)을 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J: = \frac{dF}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \left\lbrack 3(p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p})\frac{d\alpha}{d\kappa} - \beta\frac{dc}{d\kappa} \right\rbrack\frac{d\kappa}{d\Delta\mathbf{\varepsilon}_{v}^{p}} - 3\alpha K
+
+\]</div><span class="equation-number">(18.61)</span></div>
+<p>식 (18.57), (18.58)에서 <span class="math notranslate nohighlight">\(d\kappa/d(\Delta{\mathbf{\varepsilon}_{v}}^{p})\)</span>는 다음과 같이 유도가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{1}{3}\sqrt{\frac{2}{3}}\frac{\Delta\mathbf{\varepsilon}_{v}^{p}}{\sqrt{\frac{||\mathbf{s}^{tr}||^{2}}{4G^{2}} + \frac{1}{3}(\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.62a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{\beta}{3\alpha_{p}}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(18.62b)</td>
+</tr>
+</table>
+</div><p>참고로, associative isotropic hardening의 경우 <span class="math notranslate nohighlight">\(d\alpha/d\kappa = d\alpha_{p}/d\kappa = 0\)</span> 이다. <span class="math notranslate nohighlight">\(\mathbf{s}^{tr} = 0\)</span> 이고, 첫 번째 반복단계(<span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p} = 0\)</span> )에서는 다음식을 적용해야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{\sqrt{2}}{3}&#92;)</span> (strain hardening, <span class="math notranslate nohighlight">&#92;(\mathbf{s}^{tr} = 0&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\Delta{\mathbf{\varepsilon}_{v}}^{p} = 0&#92;)</span> 인 경우)</td>
+<td class="equation-number">(18.63c)</td>
+</tr>
+</table>
+</div><p>식 (18.58)은 <span class="math notranslate nohighlight">\(\alpha_{p}\)</span>로 나누므로 <span class="math notranslate nohighlight">\(\alpha_{p} = 0\)</span>이면 쓸 수 없다. 따라서 연관등방경화에서는 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 미지수로 쓴다. <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p} = 3\alpha_{p}\Delta\lambda\)</span>, <span class="math notranslate nohighlight">\(\Delta\kappa = \beta\Delta\lambda\)</span>를 식 (18.59)에 대입하고 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>에 대한 Newton 법을 적용한다. 이때 자코비언은 <span class="math notranslate nohighlight">\(J_{\lambda} = dF/d\Delta\lambda = - \beta^{2}c^{'} - 9\alpha\alpha_{p}K\)</span>이고, <span class="math notranslate nohighlight">\(J_{\lambda} \neq 0\)</span>이면 일관탄소성계수는 <span class="math notranslate nohighlight">\(\mathbf{C}^{ep} = (K + 9\alpha\alpha_{p}K^{2}/J_{\lambda})\,\mathbf{1} \otimes \mathbf{1}\)</span>이다. 여기서 <span class="math notranslate nohighlight">\(c^{'} = dc/d\kappa\)</span>이다. <span class="math notranslate nohighlight">\(\alpha_{p} = 0\)</span>이면 <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p} = 0\)</span>이므로 압력은 시도 압력과 같고, 점착력이 경화할 때는 항복조건 식 (18.59)에서 경화량을 구한다.</p>
+<p>계산이 종료된 후 응력과 소성변형률의 다음 식에서 갱신한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = p\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.64)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\mathbf{s}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.65)</td>
+</tr>
+</table>
+</div><p>일관탄소성계수는 <span class="math notranslate nohighlight">\(\sigma = s + p1\)</span> 의 관계로부터 <span class="math notranslate nohighlight">\(s = 0\)</span> 이므로 <span class="math notranslate nohighlight">\(d\sigma = dp1\)</span> 으로 표시될 수 있다는 점과 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>을 변수로 취급하고 이산화된 지배방정식의 미분식으로부터 유도가능하다. 식 (18.54a)에서 체적변형률 도는 시도체적탄성변형률을 변수로 미분식을 유도하면 다음과 같다(<span class="math notranslate nohighlight">\(d\mathbf{\varepsilon}_{v} = d{\mathbf{\varepsilon}_{v}}^{e,tr}\)</span> ).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp = Kd\mathbf{\varepsilon}_{v} - Kd(\Delta\mathbf{\varepsilon}_{v}^{p})
+
+\]</div><span class="equation-number">(18.66)</span></div>
+<p>항복함수의 미분식에도 체적변형률을 변수로 <span class="math notranslate nohighlight">\(dF = 0\)</span> 이도록 유도하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = 3\alpha Kd\mathbf{\varepsilon}_{v} + Jd(\Delta\mathbf{\varepsilon}_{v}^{p}) = 0
+
+\]</div><span class="equation-number">(18.67)</span></div>
+<p>따라서 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\mathbf{\varepsilon}_{v}^{p}) = - \frac{3\alpha K}{J}d\mathbf{\varepsilon}_{v}
+
+\]</div><span class="equation-number">(18.68)</span></div>
+<p>식 (18.68)을 식 (18.66)에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp = (K + \frac{3\alpha K^{2}}{J})d\mathbf{\varepsilon}_{v}
+
+\]</div><span class="equation-number">(18.69)</span></div>
+<p>이제 <span class="math notranslate nohighlight">\(d\sigma = dp1\)</span> , <span class="math notranslate nohighlight">\(d\mathbf{\varepsilon}_{v} = 1:d\varepsilon\)</span> 의 관계를 식 (18.69)에 대입하면 다음과 같이 일관탄소성계수를 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{C}^{ep}:d\mathbf{\varepsilon} = (K + \frac{3\alpha K^{2}}{J})\mathbf{1} \otimes \mathbf{1}:d\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(18.70)</span></div>
+<p>식에서 탄소성계수는 singular 함을 알 수 있다. 따라서 전체 모델에서 apex 영역의 재료점이 계산될 경우 수렴성이 나빠지며, 여러 개 존재할 경우 전체 시스템 행렬이 singular 해질 수 있다.</p>
+<p>식 (18.67)–(18.70)은 시도 편차변형률을 고정하고 체적변형률만 변화시킨 미분이다. 변형경화의 경화변수는 식 (18.57)을 통해 편차 소성변형률 <span class="math notranslate nohighlight">\(\Delta\mathbf{e}^{p} = \mathbf{s}^{tr}/(2G)\)</span>(식 (18.55))에도 의존하므로, 편차변형률도 함께 변하는 혼합 하중에서 <span class="math notranslate nohighlight">\(\Delta\kappa &gt; 0\)</span>이면 식 (18.69)의 우변에 <span class="math notranslate nohighlight">\((KF_{\kappa}/J)\,\lbrack 2/(3\Delta\kappa)\rbrack\,\Delta\mathbf{e}^{p}:d\mathbf{e}\)</span>를 더한다. 여기서 <span class="math notranslate nohighlight">\(J\)</span>는 식 (18.61)의 자코비언이고, <span class="math notranslate nohighlight">\(F_{\kappa} = 3p\alpha^{'} - \beta c^{'}\)</span>는 항복함수의 <span class="math notranslate nohighlight">\(\kappa\)</span>에 대한 편미분이다. 프라임(′)은 <span class="math notranslate nohighlight">\(\kappa\)</span>에 대한 미분이고, <span class="math notranslate nohighlight">\(p\)</span>는 식 (18.54a)의 압력이며, <span class="math notranslate nohighlight">\(d\mathbf{e}\)</span>는 전체 변형률 변화의 편차 성분이다. 이 항 때문에 꼭지점에서도 혼합 하중의 접선은 비대칭일 수 있다.</p>
+</section>
+<section id="selection-of-return-mapping">
+<span id="1833-selection-of-return-mapping"></span><h3>18.3.3 Selection of return mapping<a class="headerlink" href="#selection-of-return-mapping" title="Link to this heading"></a></h3>
+<p>만약 <span class="math notranslate nohighlight">\(||\mathbf{s}^{tr}|| = 0\)</span> 인 경우는 smooth 영역에 대한 회귀매핑을 수행하기 전에 검토하여 apex 영역에 대한 회귀매핑을 수행한다. 이후 smooth 영역에 대해 회귀매핑을 수행한 후, 수렴된 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> 값을 기준으로 다음 식으로 유효성을 검사한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+||\mathbf{s}^{tr}|| - 2G\Delta\lambda \geq 0
+
+\]</div><span class="equation-number">(18.71)</span></div>
+<p>만약, 식 (18.71)을 만족하지 않으면, apex 영역에 대한 회귀매핑을 수행하도록 한다. <strong class="tm-ref">Figure 18.2</strong>는 smooth 영역과 apex 영역의 회귀매핑을 도식적으로 나타낸 것이다. 시도응력이 smooth 영역의 A에 있는 경우 B점으로 회귀매핑된다. 반면에 C점에 있는 경우 smooth 영역으로 가정하여 문제를 풀 경우 D점으로 회귀매핑된다. 이때 식 (18.71)을 만족하지 않게 된다. 따라서 F점으로 회귀매핑을 수행하게 된다. 절차를 정리하면 <strong class="tm-ref">Figure 18.3</strong>과 같다.</p>
+<p><img alt="" src="media/TM-18/image002.png" /></p>
+<p class="caption-below"><strong>Figure 18.2</strong> Return mapping to the apex of the Drucker-Prager yield surface</p>
+<div class="tm-algorithm">
+<ol>
+<li>If <span class="math notranslate nohighlight">&#92;(\|\mathbf{s}^{tr}\| = 0&#92;)</span>, go to step 4.</li>
+<li>Return mapping to the smooth region - GOTO <strong class="tm-ref">Figure 18.5</strong></li>
+<li>If <span class="math notranslate nohighlight">&#92;(\|\mathbf{s}^{tr}\| - 2G\Delta\lambda \geq 0&#92;)</span>, return.</li>
+<li>Return mapping to the apex - GOTO <strong class="tm-ref">Figure 18.6</strong></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.3</strong> Selection of return mapping</p>
+</section>
+<section id="id6">
+<span id="1834-3"></span><h3>18.3.4 3차원응력조건, 축대칭조건, 평면변형조건에서의 구현<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>실제 구현은 행렬표기법이 사용된다. <strong class="tm-ref">Table 18.1</strong>은 행렬표기법에 대한 응력, 변형률 등 주요 텐서의 표기법을 나타낸 것이고, <strong class="tm-ref">Table 18.2</strong>는 주요 행렬 연산의 행렬 표기법을 나타낸 것이다. <strong class="tm-ref">Table 18.3</strong>은 일관탄소성계수에 사용되는 텐서항을 정리한 것이다.</p>
+<p class="caption-above"><strong>Table 18.1</strong> Matrix notation for different stress conditions</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>응력조건</th>
+<th>행렬표기법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3차원</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{23} &amp; \sigma_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{bmatrix} s_{11} &amp; s_{22} &amp; s_{33} &amp; s_{12} &amp; s_{23} &amp; s_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \mathbf{s}/||\mathbf{s}|| = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; 2\varepsilon_{12} &amp; 2\varepsilon_{23} &amp; 2\varepsilon_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \varepsilon_{11}^{p} &amp; \varepsilon_{22}^{p} &amp; \varepsilon_{33}^{p} &amp; 2\varepsilon_{12}^{p} &amp; 2\varepsilon_{23}^{p} &amp; 2\varepsilon_{31}^{p} \end{bmatrix}^{T}&#92;)</span></td>
+</tr>
+<tr>
+<td>축대칭 및 평면변형</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{12} &amp; \sigma_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{bmatrix} s_{11} &amp; s_{22} &amp; s_{12} &amp; s_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \mathbf{s}/||\mathbf{s}|| = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; 2\varepsilon_{12} &amp; \varepsilon_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \varepsilon_{11}^{p} &amp; \varepsilon_{22}^{p} &amp; 2\varepsilon_{12}^{p} &amp; \varepsilon_{33}^{p} \end{bmatrix}^{T}&#92;)</span><br>Noting that <span class="math notranslate nohighlight">&#92;(\varepsilon_{33} = 0&#92;)</span> for plane strain</td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 18.2</strong> Principal operations in matrix notation</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td colspan="2">텐서표기법</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda(\mathbf{n}_{n + 1} + \alpha_{p}\mathbf{1})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\mathbf{s}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1}&#92;)</span></td>
+</tr>
+<tr>
+<td rowspan="2">행렬<br>표기법</td>
+<td>3차원</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda(\begin{Bmatrix} n_{11} \\ n_{22} \\ n_{33} \\ 2n_{12} \\ 2n_{23} \\ 2n_{31} \end{Bmatrix} + \alpha_{p}\begin{Bmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{Bmatrix})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\begin{Bmatrix} s_{11}^{tr} \\ s_{22}^{tr} \\ s_{33}^{tr} \\ 2s_{12}^{tr} \\ 2s_{23}^{tr} \\ 2s_{31}^{tr} \end{Bmatrix} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\begin{Bmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{Bmatrix}&#92;)</span></td>
+</tr>
+<tr>
+<td>축대칭 및<br>평면변형</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda(\begin{Bmatrix} n_{11} \\ n_{22} \\ 2n_{12} \\ n_{33} \end{Bmatrix} + \alpha_{p}\begin{Bmatrix} 1 \\ 1 \\ 0 \\ 1 \end{Bmatrix})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\begin{Bmatrix} s_{11}^{tr} \\ s_{22}^{tr} \\ 2s_{12}^{tr} \\ s_{33}^{tr} \end{Bmatrix} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\begin{Bmatrix} 1 \\ 1 \\ 0 \\ 1 \end{Bmatrix}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 18.3</strong> Matrix representation of tensor operations</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td colspan="2">텐서<br>표기법</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} \otimes \mathbf{n}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{1}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} \otimes \mathbf{1}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{n}&#92;)</span></td>
+</tr>
+<tr>
+<td rowspan="3">행렬<br>표기법</td>
+<td>수식</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}\mathbf{n}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1}\mathbf{1}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}\mathbf{1}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1}\mathbf{n}^{T}&#92;)</span></td>
+</tr>
+<tr>
+<td>3차원</td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11}n_{11} &amp; n_{11}n_{22} &amp; n_{11}n_{33} &amp; n_{11}n_{12} &amp; n_{11}n_{23} &amp; n_{11}n_{31} \\ n_{22}n_{11} &amp; n_{22}n_{22} &amp; n_{22}n_{33} &amp; n_{22}n_{12} &amp; n_{22}n_{23} &amp; n_{22}n_{31} \\ n_{33}n_{11} &amp; n_{33}n_{22} &amp; n_{33}n_{33} &amp; n_{33}n_{12} &amp; n_{33}n_{23} &amp; n_{33}n_{31} \\ n_{12}n_{11} &amp; n_{12}n_{22} &amp; n_{12}n_{33} &amp; n_{12}n_{12} &amp; n_{12}n_{23} &amp; n_{12}n_{31} \\ n_{23}n_{11} &amp; n_{23}n_{22} &amp; n_{23}n_{33} &amp; n_{23}n_{12} &amp; n_{23}n_{23} &amp; n_{23}n_{31} \\ n_{31}n_{11} &amp; n_{31}n_{22} &amp; n_{31}n_{33} &amp; n_{31}n_{12} &amp; n_{31}n_{23} &amp; n_{31}n_{31} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{11} &amp; n_{11} &amp; 0 &amp; 0 &amp; 0 \\ n_{22} &amp; n_{22} &amp; n_{22} &amp; 0 &amp; 0 &amp; 0 \\ n_{33} &amp; n_{33} &amp; n_{33} &amp; 0 &amp; 0 &amp; 0 \\ n_{12} &amp; n_{12} &amp; n_{12} &amp; 0 &amp; 0 &amp; 0 \\ n_{23} &amp; n_{23} &amp; n_{23} &amp; 0 &amp; 0 &amp; 0 \\ n_{31} &amp; n_{31} &amp; n_{31} &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \\ n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \\ n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+</tr>
+<tr>
+<td>축대칭<br>/<br>평면변형</td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11}n_{11} &amp; n_{11}n_{22} &amp; n_{11}n_{12} &amp; n_{11}n_{33} \\ n_{22}n_{11} &amp; n_{22}n_{22} &amp; n_{22}n_{12} &amp; n_{22}n_{33} \\ n_{12}n_{11} &amp; n_{12}n_{22} &amp; n_{12}n_{12} &amp; n_{12}n_{33} \\ n_{33}n_{11} &amp; n_{33}n_{22} &amp; n_{33}n_{12} &amp; n_{33}n_{33} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{11} &amp; 0 &amp; n_{11} \\ n_{22} &amp; n_{22} &amp; 0 &amp; n_{22} \\ n_{12} &amp; n_{12} &amp; 0 &amp; n_{12} \\ n_{33} &amp; n_{33} &amp; 0 &amp; n_{33} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \\ n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \end{bmatrix}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong class="tm-ref">Figure 18.4</strong> ~ <strong class="tm-ref">Figure 18.6</strong>은 알고리즘을 정리한 것이다. <span class="math notranslate nohighlight">\(||\mathbf{s}^{tr}|| = 0\)</span> 인 경우 계산에 주의해야 한다.</p>
+<p>탄성 판정은 <span class="math notranslate nohighlight">\(F \leq \varepsilon S_{ref}\)</span>, 회귀매핑의 항복잔차 조건은 <span class="math notranslate nohighlight">\(|F| \leq \varepsilon S_{ref}\)</span>이며 <span class="math notranslate nohighlight">\(\varepsilon = 10^{- 10}\)</span>이다. 팽창계수가 변하는 smooth 영역 회귀매핑에서는 경화잔차 조건 <span class="math notranslate nohighlight">\(|R| &lt; \varepsilon\max(\kappa_{0},0.001)\)</span>도 만족해야 한다. 꼭지점 영역의 회귀매핑도 같은 항복잔차 조건을 쓴다. 기준응력 <span class="math notranslate nohighlight">\(S_{ref}\)</span>는 증분 시작 시의 점착력 <span class="math notranslate nohighlight">\(c(\kappa_{0})\)</span>이다. 점착력이 0이면 시도 편차응력의 노름 <span class="math notranslate nohighlight">\(\|\mathbf{s}^{tr}\|\)</span>와 시도 압력의 절댓값 <span class="math notranslate nohighlight">\(|I_{1}^{tr}|/3\)</span> 중 큰 값을 쓴다.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{n + 1}&#92;)</span>; Database: <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span><br>Computing <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C}_{n + 1}&#92;)</span> and updating database</p>
+<ol>
+<li>시도응력 계산 (Use followings instead of <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}^{tr} = \mathbf{C}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span>)<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\varepsilon} = \mathbf{\varepsilon} + \Delta\mathbf{\varepsilon} \\ &amp;\mathbf{e} = \mathbf{\varepsilon} - \frac{1}{3}tr\lbrack\mathbf{\varepsilon}\rbrack\mathbf{1},\quad \mathbf{e}^{p} = \mathbf{\varepsilon}^{p} - \frac{1}{3}tr\lbrack\mathbf{\varepsilon}^{p}\rbrack\mathbf{1},\quad \mathbf{\varepsilon}_{v}^{p} = tr\lbrack\mathbf{\varepsilon}^{p}\rbrack \\ &amp;\mathbf{s}^{tr} = 2G(\mathbf{e} - \mathbf{e}^{p}),\quad I_{1}^{tr} = 3K(tr\lbrack\mathbf{\varepsilon}\rbrack - \varepsilon_{v}^{p}) \\ &amp;\mathbf{\sigma}^{tr} = \frac{1}{3}I_{1}^{tr}\mathbf{1} + \mathbf{s}^{tr} \end{aligned}&#92;]</div>* Use <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}^{tr} = \mathbf{C}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span></li>
+<li>항복조건 검토<div class="math notranslate nohighlight">&#92;[F = ||\mathbf{s}^{tr}|| + \alpha(\kappa)I_{1}^{tr} - \beta c(\kappa)&#92;]</div>If <span class="math notranslate nohighlight">&#92;(F \leq \varepsilon S_{ref}&#92;)</span>, <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span></li>
+<li>회귀매핑<br>(a) Return to smooth region - GOTO <strong class="tm-ref">Figure 18.5</strong><br>(b) If <span class="math notranslate nohighlight">&#92;(||\mathbf{s}^{tr}|| - 2G\Delta\lambda \geq 0&#92;)</span>, return<br>(c) Return to apex region - GOTO <strong class="tm-ref">Figure 18.6</strong></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.4</strong> Drucker-Prager return mapping algorithm</p>
+<div class="tm-algorithm">
+<ol>
+<li>Initial guess<div class="math notranslate nohighlight">&#92;[\Delta\lambda = 0,\quad \kappa_{0} = \kappa&#92;]</div></li>
+<li>Newton iteration (nonconstant dilatancy)<br>2.1 Compute <span class="math notranslate nohighlight">&#92;(R = \lbrack R\ F\,\rbrack^{T}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>2.2 IF <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span>, break<br>2.3 Compute <span class="math notranslate nohighlight">&#92;(dx = \lbrack d\kappa\ d(\Delta\lambda)\,\rbrack^{T}&#92;)</span> using <span class="math notranslate nohighlight">&#92;(Jx = - R&#92;)</span><br>2.4 Update <span class="math notranslate nohighlight">&#92;(x = x + dx&#92;)</span>, where <span class="math notranslate nohighlight">&#92;(x = \lbrack\kappa\ \Delta\lambda\,\rbrack^{T}&#92;)</span><br>Newton iteration (constant dilatancy)<br>2.1 Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>2.2 IF <span class="math notranslate nohighlight">&#92;(F \rightarrow 0&#92;)</span>, break<br>2.3 Compute <span class="math notranslate nohighlight">&#92;(d(\Delta\lambda)&#92;)</span> using <span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span><br>2.4 Update <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span>, and compute<div class="math notranslate nohighlight">&#92;[\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}\quad \text{or}\quad \kappa = \kappa_{0} + \beta\Delta\lambda&#92;]</div></li>
+<li>Update plastic strain and stress<div class="math notranslate nohighlight">&#92;[\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}^{p} + \Delta\lambda(\mathbf{n} + \alpha_{p}\mathbf{1}),\quad \mathbf{\sigma} = \mathbf{\sigma}^{tr} - \Delta\lambda(2G\mathbf{n} + 3\alpha_{p}K\mathbf{1})&#92;]</div></li>
+<li>Compute consistent tangent modulus<br>&lt;Nonconstant dilatancy&gt;<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{C}^{ep} = {} &amp; \left\lbrack 4G^{2}J_{22}^{- 1} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} \\ &amp; + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + 9\alpha\alpha_{p}K^{2}J_{22}^{- 1} + 9K^{2}\alpha\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1} \right\rbrack\mathbf{1} \otimes \mathbf{1} \\ &amp; + 6\alpha KGJ_{22}^{- 1}\mathbf{n} \otimes \mathbf{1} + (6\alpha_{p}KGJ_{22}^{- 1} + 6KG\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1})\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I} \end{aligned}&#92;]</div>&lt;Constant dilatancy&gt;<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{C}^{ep} = {} &amp; \left\lbrack \frac{4G^{2}}{J} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + \frac{9\alpha\alpha_{p}K^{2}}{J} \right\rbrack\mathbf{1} \otimes \mathbf{1} \\ &amp; + \frac{6\alpha KG}{J}\mathbf{n} \otimes \mathbf{1} + \frac{6\alpha_{p}KG}{J}\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.5</strong> Return mapping to the smooth region</p>
+<div class="tm-algorithm">
+<ol>
+<li>Initial guess<br>Reset <span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span> to <span class="math notranslate nohighlight">&#92;(\kappa_{0}&#92;)</span>, its value at the start of the increment (discard any <span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span> updated in <strong class="tm-ref">Figure 18.5</strong>), and set <span class="math notranslate nohighlight">&#92;(x = 0&#92;)</span>, where <span class="math notranslate nohighlight">&#92;(x = \Delta\varepsilon_{v}^{p}&#92;)</span> for strain hardening and <span class="math notranslate nohighlight">&#92;(x = \Delta\lambda&#92;)</span> for isotropic hardening.</li>
+<li>Newton iteration<br>2.1 Strain hardening: set <span class="math notranslate nohighlight">&#92;({\Delta\varepsilon}_{v}^{p}\  = \ x&#92;)</span>, compute <span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span> from (18.57) and use <span class="math notranslate nohighlight">&#92;(r\  = \ 1&#92;)</span>.<br>Isotropic hardening: set <span class="math notranslate nohighlight">&#92;(r\  = \ 3\alpha_{p}&#92;)</span>, <span class="math notranslate nohighlight">&#92;({\Delta\varepsilon}_{v}^{p}\  = \ r\ x&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\kappa\  = \ \kappa_{0}\  + \ \beta x&#92;)</span>.<br>2.2 Evaluate <span class="math notranslate nohighlight">&#92;(F&#92;)</span> from (18.59) and <span class="math notranslate nohighlight">&#92;(J_{x}\  = \ dF/dx&#92;)</span>. Use (18.61) for strain hardening or <span class="math notranslate nohighlight">&#92;(J_{x}\  = \  - \beta^{2}\ dc/d\kappa\  - \ 9\alpha\alpha_{p}K&#92;)</span> for isotropic hardening.<br>2.3 If converged, go to step 3. For isotropic hardening, reject a negative <span class="math notranslate nohighlight">&#92;(x&#92;)</span>.<br>2.4 Otherwise, fail if <span class="math notranslate nohighlight">&#92;(J_{x}\  = \ 0&#92;)</span>. Else solve <span class="math notranslate nohighlight">&#92;(J_{x}\ dx\  = \  - F&#92;)</span>, update <span class="math notranslate nohighlight">&#92;(x\  \leftarrow \ x\  + \ dx&#92;)</span> and repeat from 2.1.</li>
+<li>Update plastic strain and stress<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}^{p} + \Delta\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}^{p} + \frac{1}{2G}\mathbf{s}^{tr} + \frac{\Delta\mathbf{\varepsilon}_{v}^{p}}{3}\mathbf{1} \\ &amp;\mathbf{\sigma} = p\mathbf{1} = (p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p})\mathbf{1} \end{aligned}&#92;]</div></li>
+<li>Compute consistent tangent modulus<br>For <span class="math notranslate nohighlight">&#92;(J_{x}\  \neq \ 0&#92;)</span>, set <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}\  = \ (K\  + \ 3\alpha K^{2}r/J_{x})\ \mathbf{1}\  \otimes \ \mathbf{1}&#92;)</span>. For strain hardening with <span class="math notranslate nohighlight">&#92;(\Delta\kappa\  &gt; \ 0&#92;)</span>, add <span class="math notranslate nohighlight">&#92;(\lbrack KF_{\kappa}/(3G\ \Delta\kappa\ J_{x})\rbrack\ \mathbf{1}\  \otimes \ \mathbf{s}^{tr}&#92;)</span>.<br>If <span class="math notranslate nohighlight">&#92;(J_{x}\  = \ 0&#92;)</span> at convergence (allowed only for isotropic hardening with <span class="math notranslate nohighlight">&#92;(r\  = \ 0&#92;)</span>; otherwise the return fails), set <span class="math notranslate nohighlight">&#92;(\kappa\  = \ \kappa_{0}\  + \ \beta\| s^{tr}\|/(2G)&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}\  = \ K\ \mathbf{1}\  \otimes \ \mathbf{1}&#92;)</span>.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.6</strong> Return mapping to the apex</p>
+</section>
+<section id="id7">
+<span id="1835"></span><h3>18.3.5 쉘 조건 및 평면응력 조건에서의 구현<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>실제 구현은 행렬표기법이 사용된다. <strong class="tm-ref">Table 18.1</strong>은 행렬표기법에 대한 응력, 변형률 등 주요 텐서의 표기법을 나타낸 것이고, <strong class="tm-ref">Table 18.2</strong>는 주요 행렬 연산의 행렬 표기법을 나타낸 것이다. <strong class="tm-ref">Table 18.3</strong>은 일관탄소성계수에 사용되는 텐서항을 정리한 것이다.</p>
+</section>
+<section id="cppm">
+<span id="1836-cppm"></span><h3>18.3.6 CPPM<a class="headerlink" href="#cppm" title="Link to this heading"></a></h3>
+<p>지금까지 유도된 회귀매핑은 수식의 변형을 통해 Newton 법에 적용되는 변수를 최소화하여 유도한 것이다. 여기에서는 수식 변형없이 응력, 내부변수, 소성계수를 변수하는 CPPM(Closest Point Projection Method)을 기술한다. CPPM을 통해 수치적분에 대한 통찰력을 높일 수 있다.</p>
+<p>일반영역(smooth region)에 대해 소성정정단계(plastic corrector phase)에서 만족해야 할 세 방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \mathbf{\sigma}_{n + 1}^{tr} - \Delta\lambda\mathbf{C}:\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \Delta\lambda h(\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.73)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = ||\mathbf{s}_{n + 1}|| + \alpha(\kappa_{n + 1})I_{1} - \beta c(\kappa_{n + 1}) = 0&#92;)</span></td>
+<td class="equation-number">(18.74)</td>
+</tr>
+</table>
+</div><p>위에서,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}^{trial} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})&#92;)</span></td>
+<td class="equation-number">(18.75)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(h(\kappa_{n + 1}) = \sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span></td>
+<td class="equation-number">(18.76)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) = \frac{\mathbf{s}_{n + 1}}{||\mathbf{s}_{n + 1}||} + \alpha_{p}(\kappa_{n + 1})\mathbf{1}&#92;)</span>,</td>
+<td class="equation-number">(18.77)</td>
+</tr>
+</table>
+</div><p>소성변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1})
+
+\]</div><span class="equation-number">(18.78)</span></div>
+<p>식 (18.72), (18.73), (18.74)을 만족하는 잔차식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} \mathbf{C}^{- 1}{:\mathbf{\sigma}}_{n + 1} - \mathbf{C}^{- 1}{:\mathbf{\sigma}}_{n + 1}^{trial} + \Delta\lambda\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) \\ \kappa_{n + 1} - \kappa_{n} - \Delta\lambda h(\kappa_{n + 1}) \\ F(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) \end{Bmatrix} = \begin{Bmatrix} \mathbf{0} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.79)</span></div>
+<p>where, <span class="math notranslate nohighlight">\(x = \{\mathbf{\sigma}_{n + 1},\kappa_{n + 1},\Delta\lambda\}\)</span></p>
+<p>Newton 법을 도입하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span></td>
+<td class="equation-number">(18.80)</td>
+</tr>
+</table>
+</div><p>여기에서 잔차의 미분 <span class="math notranslate nohighlight">\(J\)</span>은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}(\mathbf{x}) = \frac{\partial\mathbf{R}}{\partial\mathbf{x}} = \begin{bmatrix} (\mathbf{C}^{- 1} + \Delta\lambda\frac{\partial\mathbf{m}}{\partial\mathbf{\sigma}}) &amp; \Delta\lambda\frac{\partial\mathbf{m}}{\partial\kappa} &amp; \mathbf{m} \\ \mathbf{0} &amp; 1 - \Delta\lambda\frac{\partial h}{\partial\kappa} &amp; - h \\ \frac{\partial F}{\partial\mathbf{\sigma}} &amp; \frac{\partial F}{\partial\kappa} &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(18.81)</span></div>
+<p>위 수식에서 첨자 <span class="math notranslate nohighlight">\(n + 1\)</span>은 편의상 생략되었으며 . 기호는 텐서임을 강조하기 위해 사용되었다. 잔차식에서 <span class="math notranslate nohighlight">\(\mathbf{C}^{- 1}\)</span>를 양변에 곱한 것은 수렴 검토를 위한 허용한계를 무차원량으로 하기 위해서이다. 반복계산의 초기값은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}^{(0)} = \begin{bmatrix} \mathbf{\sigma}_{n + 1}^{trial} &amp; \kappa_{n} &amp; 0 \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(18.82)</span></div>
+<p>식 (18.81)에 포함된 각 항들은 텐서표기법으로 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\frac{\partial I_{1}}{\partial\mathbf{\sigma}} = \mathbf{1}\)</span> , <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{s}}{\partial\mathbf{\sigma}} = \mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}\)</span> , <span class="math notranslate nohighlight">\(\frac{\partial||\mathbf{s}||}{\partial\mathbf{\sigma}} = \frac{\mathbf{s}}{||\mathbf{s}||}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{m}}{\partial\mathbf{\sigma}} = \frac{\partial}{\partial\mathbf{\sigma}}(\frac{\mathbf{s}}{||\mathbf{s}||}) = \frac{1}{||\mathbf{s}||}(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1} - \mathbf{n} \otimes \mathbf{n})&#92;)</span></td>
+<td class="equation-number">(18.83)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{m}}{\partial\kappa} = \frac{\partial\alpha_{p}}{\partial\kappa}\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.84)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial h}{\partial\kappa} = \sqrt{\frac{2}{3}}\frac{3\alpha_{p}}{\sqrt{1 + 3\alpha_{p}^{2}}}\frac{\partial\alpha_{p}}{\partial\kappa}&#92;)</span></td>
+<td class="equation-number">(18.85)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\sigma}} = \frac{\partial||\mathbf{s}||}{\partial\mathbf{\sigma}} + \alpha(\kappa_{n + 1})\frac{\partial I_{1}}{\partial\mathbf{\sigma}} = \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.86)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\kappa} = \frac{\partial\alpha}{\partial\kappa}I_{1} - \beta\frac{\partial c}{\partial\kappa}&#92;)</span></td>
+<td class="equation-number">(18.87)</td>
+</tr>
+</table>
+</div><p>위에서 유도된 값들을 식 (18.81)에 적용하기 위해서는 적절하게 행렬 표기법으로 변경되어야 한다. 일관탄소성계수(Consistent tangent modulus)는 최종 수렴시의 <span class="math notranslate nohighlight">\(J\)</span>로부터 다음의 관계식으로부터 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} d\mathbf{\sigma}_{n + 1} \\ d\kappa_{n + 1} \\ d\lambda_{n + 1} \end{Bmatrix} = \begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.88)</span></div>
+<p>따라서 <span class="math notranslate nohighlight">\(\mathbf{C}^{ep}\)</span>는 다음과 같이 <span class="math notranslate nohighlight">\(J^{- 1}\)</span>의 좌측상단값에서 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\mathbf{\sigma}_{n + 1} \\ d\kappa_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} \mathbf{C}^{ep} &amp; * &amp; * \\ * &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.89)</span></div>
+<p>응력과 변형률 성분으로 6개의 성분을 갖는 벡터로 표기하는 행렬표기법에서는 식 (18.79), (18.81), (18.89)를 적용할 때 전단변형률에 2가 곱해지는 것을 주의하여 표현해야 한다. 다음은 행렬표기법에서의 주요 성분을 나열한 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{23} &amp; \sigma_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(18.90)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; 2\varepsilon_{12} &amp; 2\varepsilon_{23} &amp; 2\varepsilon_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(18.91)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{- 1} = \begin{bmatrix} \frac{1}{E} &amp; - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; \frac{1}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; \frac{1}{E} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.92)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(18.93)</td>
+</tr>
+</table>
+</div><div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{m} = \begin{bmatrix} m_{11} &amp; m_{22} &amp; m_{33} &amp; 2m_{12} &amp; 2m_{23} &amp; 2m_{31} \end{bmatrix}^{T}  = \begin{bmatrix} n_{11} + \alpha_{p} &amp; n_{22} + \alpha_{p} &amp; n_{33} + \alpha_{p} &amp; 2n_{12} &amp; 2n_{23} &amp; 2n_{31} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(18.94)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{m}}{\partial\mathbf{\sigma}} = \begin{bmatrix} \frac{\partial m_{11}}{\partial\sigma_{11}} &amp; \frac{\partial m_{11}}{\partial\sigma_{22}} &amp; \frac{\partial m_{11}}{\partial\sigma_{33}} &amp; 2\frac{\partial m_{11}}{\partial\sigma_{12}} &amp; 2\frac{\partial m_{11}}{\partial\sigma_{23}} &amp; 2\frac{\partial m_{11}}{\partial\sigma_{31}} \\ \frac{\partial m_{22}}{\partial\sigma_{11}} &amp; \frac{\partial m_{22}}{\partial\sigma_{22}} &amp; \frac{\partial m_{22}}{\partial\sigma_{33}} &amp; 2\frac{\partial m_{22}}{\partial\sigma_{12}} &amp; 2\frac{\partial m_{22}}{\partial\sigma_{23}} &amp; 2\frac{\partial m_{22}}{\partial\sigma_{31}} \\ \frac{\partial m_{33}}{\partial\sigma_{11}} &amp; \frac{\partial m_{33}}{\partial\sigma_{22}} &amp; \frac{\partial m_{33}}{\partial\sigma_{33}} &amp; 2\frac{\partial m_{33}}{\partial\sigma_{12}} &amp; 2\frac{\partial m_{33}}{\partial\sigma_{23}} &amp; 2\frac{\partial m_{33}}{\partial\sigma_{31}} \\ 2\frac{\partial m_{12}}{\partial\sigma_{11}} &amp; 2\frac{\partial m_{12}}{\partial\sigma_{22}} &amp; 2\frac{\partial m_{12}}{\partial\sigma_{33}} &amp; 4\frac{\partial m_{12}}{\partial\sigma_{12}} &amp; 4\frac{\partial m_{12}}{\partial\sigma_{23}} &amp; 4\frac{\partial m_{12}}{\partial\sigma_{31}} \\ 2\frac{\partial m_{23}}{\partial\sigma_{11}} &amp; 2\frac{\partial m_{23}}{\partial\sigma_{22}} &amp; 2\frac{\partial m_{23}}{\partial\sigma_{33}} &amp; 4\frac{\partial m_{23}}{\partial\sigma_{12}} &amp; 4\frac{\partial m_{23}}{\partial\sigma_{23}} &amp; 4\frac{\partial m_{23}}{\partial\sigma_{31}} \\ 2\frac{\partial m_{31}}{\partial\sigma_{11}} &amp; 2\frac{\partial m_{31}}{\partial\sigma_{22}} &amp; 2\frac{\partial m_{31}}{\partial\sigma_{33}} &amp; 4\frac{\partial m_{31}}{\partial\sigma_{12}} &amp; 4\frac{\partial m_{31}}{\partial\sigma_{23}} &amp; 4\frac{\partial m_{31}}{\partial\sigma_{31}} \end{bmatrix}  = \frac{1}{||\mathbf{s}||}\begin{bmatrix} \frac{2}{3} - n_{11}n_{11} &amp; - \frac{1}{3} - n_{11}n_{22} &amp; - \frac{1}{3} - n_{11}n_{33} &amp; - 2n_{11}n_{12} &amp; - 2n_{11}n_{23} &amp; - 2n_{11}n_{13} \\  - \frac{1}{3} - n_{22}n_{11} &amp; \frac{2}{3} - n_{22}n_{22} &amp; - \frac{1}{3} - n_{22}n_{33} &amp; - 2n_{22}n_{12} &amp; - 2n_{22}n_{23} &amp; - 2n_{22}n_{13} \\  - \frac{1}{3} - n_{33}n_{11} &amp; - \frac{1}{3} - n_{33}n_{22} &amp; \frac{2}{3} - n_{33}n_{33} &amp; - 2n_{33}n_{12} &amp; - 2n_{33}n_{23} &amp; - 2n_{33}n_{13} \\  - 2n_{12}n_{11} &amp; - 2n_{12}n_{22} &amp; - 2n_{12}n_{33} &amp; 2 - 4n_{12}n_{12} &amp; - 2n_{12}n_{23} &amp; - 2n_{12}n_{13} \\  - 2n_{23}n_{11} &amp; - 2n_{23}n_{22} &amp; - 2n_{23}n_{33} &amp; - 4n_{23}n_{12} &amp; 2 - 4n_{23}n_{23} &amp; - 2n_{23}n_{13} \\  - 2n_{31}n_{11} &amp; - 2n_{31}n_{22} &amp; - 2n_{31}n_{33} &amp; - 4n_{31}n_{12} &amp; - 2n_{31}n_{23} &amp; 2 - 4n_{31}n_{13} \end{bmatrix}
+
+\]</div><span class="equation-number">(18.95)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\sigma}} = \begin{bmatrix} \frac{\partial F}{\partial\sigma_{11}} &amp; \frac{\partial F}{\partial\sigma_{22}} &amp; \frac{\partial F}{\partial\sigma_{33}} &amp; 2\frac{\partial F}{\partial\sigma_{12}} &amp; 2\frac{\partial F}{\partial\sigma_{23}} &amp; 2\frac{\partial F}{\partial\sigma_{31}} \end{bmatrix}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \begin{bmatrix} n_{11} + \alpha &amp; n_{22} + \alpha &amp; n_{33} + \alpha &amp; 2n_{12} &amp; 2n_{23} &amp; 2n_{31} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.96)</td>
+</tr>
+</table>
+</div><p>꼭지점 영역은 항상 꼭지점으로 회귀가 일어나도록 하는데 이것은 위에서 제시한 비선형잔차식에 <span class="math notranslate nohighlight">\(\mathbf{s}_{n + 1} = 0\)</span>을 구속조건으로 부과하는 것을 의미한다. <span class="math notranslate nohighlight">\(\mathbf{s}_{n + 1} = 0\)</span> 을 만족하므로 하도록 다음과 같은 잔차식을 만족하도록 방정식을 구성할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = p_{n + 1}\mathbf{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{s}_{n + 1} = \mathbf{0}&#92;)</span></td>
+<td class="equation-number">(18.97)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{v,n + 1}^{p} = \mathbf{\varepsilon}_{v,n}^{p} + 3\alpha_{p}\Delta\lambda&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n + 1}^{p} = \mathbf{e}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(18.98)</td>
+</tr>
+</table>
+</div><p>따라서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p_{n + 1} = K(\mathbf{\varepsilon}_{v,n + 1} - \mathbf{\varepsilon}_{v,n + 1}^{p}) = K(\mathbf{\varepsilon}_{v,n + 1} - \mathbf{\varepsilon}_{v,n}^{p}) - 3K\alpha_{p}\Delta\lambda = p_{n + 1}^{trial} - 3K\alpha_{p}\Delta\lambda
+
+\]</div><span class="equation-number">(18.99)</span></div>
+<p>따라서 잔차식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} p_{n + 1} - p_{n + 1}^{trial} + 3K\alpha_{p}\Delta\lambda \\ \kappa_{n + 1} - \kappa_{n} - \Delta\lambda h(\kappa_{n + 1}) \\ F(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.100)</span></div>
+<p>where, <span class="math notranslate nohighlight">\(x = (p_{n + 1},\kappa_{n + 1},\Delta\lambda)\)</span></p>
+<p>식 (18.100)에 대한 Newton 법의 <span class="math notranslate nohighlight">\(J\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}(\mathbf{x}) = \frac{\partial\mathbf{R}}{\partial\mathbf{x}} = \begin{bmatrix} 1 &amp; 3K\Delta\lambda\frac{\partial\alpha_{p}}{\partial\kappa} &amp; 3K\alpha_{p} \\ 0 &amp; 1 - \Delta\lambda\frac{\partial h}{\partial\kappa} &amp; - h \\ \frac{\partial F}{\partial p} &amp; \frac{\partial F}{\partial\kappa} &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(18.101)</span></div>
+<p>꼭지점 영역의 항복함수와 그 편미분은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = \alpha(\kappa_{n + 1})I_{1} - \beta c(\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.102)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial p} = \alpha(\kappa_{n + 1})\frac{\partial I_{1}}{\partial p} = 3\alpha&#92;)</span></td>
+<td class="equation-number">(18.103)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\kappa} = \frac{\partial\alpha}{\partial\kappa}I_{1} - \beta\frac{\partial c}{\partial\kappa}&#92;)</span></td>
+<td class="equation-number">(18.104)</td>
+</tr>
+</table>
+</div><p>소성변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n + 1} - \frac{p_{n + 1}}{3K}\mathbf{1}
+
+\]</div><span class="equation-number">(18.105)</span></div>
+<p>일관탄소성계수를 유도하기 위해서 최종 수렴된 <span class="math notranslate nohighlight">\(J\)</span>에 대해 성립하는 식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} dp_{n + 1} \\ d\kappa_{n + 1} \\ d\lambda_{n + 1} \end{Bmatrix} = \begin{Bmatrix} Kd\mathbf{\varepsilon}_{v,n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.106)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dp_{n + 1} \\ d\kappa_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} Kd\mathbf{\varepsilon}_{v,n + 1} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} K^{ep} &amp; * &amp; * \\ * &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} Kd\mathbf{\varepsilon}_{v,n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.107)</span></div>
+<p>이므로</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp_{n + 1} = K^{ep}Kd\mathbf{\varepsilon}_{v,n + 1}
+
+\]</div><span class="equation-number">(18.108)</span></div>
+<p>이다. 한편</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma}_{n + 1} = dp_{n + 1}\mathbf{1} = K^{ep}Kd\mathbf{\varepsilon}_{v,n + 1}\mathbf{1} = (K^{ep}K\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon}_{n + 1}
+
+\]</div><span class="equation-number">(18.109)</span></div>
+<p>이므로 꼭지점영역의 일관탄소성계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}^{ep} = K^{ep}K\mathbf{1} \otimes \mathbf{1}
+
+\]</div><span class="equation-number">(18.110)</span></div>
+<p>이전 절의 스칼라 회귀매핑에서는 <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 계산한 후 아래의 식을 만족하는 지 검토하여 꼭지점 영역의 회귀매핑을 수행하였다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+||\mathbf{s}_{n + 1}|| = ||\mathbf{s}_{n + 1}^{trial}|| - 2G\Delta\lambda &lt; 0
+
+\]</div><span class="equation-number">(18.111)</span></div>
+<p>CPPM에서는 꼭지점 영역에 시도응력이 존재할 경우 일반영역의 회귀매핑으로부터 수렴된 해를 구할 수 없기 때문에 식 (18.111)를 일반영역의 회귀매핑 도중에 검토하도록 해야 한다. CPPM의 계산 절차는 <strong class="tm-ref">Figure 18.7</strong>과 같다.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{n + 1}&#92;)</span>; Database: <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span><br>Computing <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C}_{n + 1}&#92;)</span> and updating database</p>
+<ol>
+<li>시도응력 계산<div class="math notranslate nohighlight">&#92;[\mathbf{\varepsilon}_{n + 1} = \mathbf{\varepsilon}_{n} + \Delta\mathbf{\varepsilon}_{n + 1},\quad \mathbf{\sigma}_{n + 1}^{trial} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p}),\quad I_{1,n + 1}^{trial} = tr(\mathbf{\sigma}_{n + 1}^{trial})&#92;]</div></li>
+<li>항복조건 검토<div class="math notranslate nohighlight">&#92;[F_{n + 1}^{trial} = ||\mathbf{s}_{n + 1}^{trial}|| + \alpha(\kappa_{n})I_{1,n + 1}^{trial} - \beta c(\kappa_{n})&#92;]</div>If <span class="math notranslate nohighlight">&#92;(F_{n + 1}^{trial} \leq 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;((*)_{n + 1} = (*)_{n + 1}^{trial}&#92;)</span> EXIT</li>
+<li>회귀매핑<br>(a) 일반영역 회귀매핑<br>DO UNTIL <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span><br>(1) Compute <span class="math notranslate nohighlight">&#92;(R&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>(2) Check convergency. If <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span>, Compute <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n + 1}}^{p}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}&#92;)</span> and return<br>(3) Update <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span> where, <span class="math notranslate nohighlight">&#92;(x = \{\mathbf{\sigma}_{n + 1},\kappa_{n + 1},\Delta\lambda\}&#92;)</span><br>If <span class="math notranslate nohighlight">&#92;(||\mathbf{s}_{n + 1}^{trial}|| - 2G\Delta\lambda &lt; 0&#92;)</span>, GOTO apex return mapping(3.(b))<br>(b) 꼭지점 영역 회귀매핑<br>DO UNTIL <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span><br>Compute <span class="math notranslate nohighlight">&#92;(R&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>Check convergency. If <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span>, Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n + 1}}^{p}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}&#92;)</span> and return<br>Update <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span> where, <span class="math notranslate nohighlight">&#92;(x = \{ p_{n + 1},\kappa_{n + 1},\Delta\lambda\}&#92;)</span></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.7</strong> CPPM return mapping for the Drucker-Prager model</p>
+</section>
+</section>
+<section id="id8">
+<span id="184"></span><h2>18.4 참고 문헌<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>W. F. Chen (1994), Constitutive Equations for Engineering Materials, Vol. 2: Plasticity and Modeling, Elsevier.</p></li>
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+<li><p>DIANA, DIANA User’s Manual, Release 8.3, TNO.</p></li>
+<li><p>D. C. Drucker, W. Prager (1952), Soil mechanics and plastic analysis or limit design, Quarterly of Applied Mathematics, 10(2), 157–165.</p></li>
+<li><p>G. Hofstetter, R. L. Taylor (1991), Treatment of the corner region for Drucker–Prager type plasticity, ZAMM – Zeitschrift für Angewandte Mathematik und Mechanik, 71, 589–591.</p></li>
+<li><p>L. Sanavia, F. Pesavento, B. A. Schrefler (2006), Finite element analysis of non-isothermal multiphase geomaterials with application to strain localization simulation, Computational Mechanics, 37(4), 331–348.</p></li>
+<li><p>J. C. Simo, T. J. R. Hughes (1998), Computational Inelasticity, Springer.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-17.html" class="btn btn-neutral float-left" title="TM-17 Mohr Coulomb 재료" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-19.html" class="btn btn-neutral float-right" title="TM-19 콘크리트 소성 손상 재료" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

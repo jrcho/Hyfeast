@@ -1,0 +1,617 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-07 탄성현수선 요소 Elastic Catenary &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-07.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-08 Shell Element" href="TM-08.html" />
+    <link rel="prev" title="TM-06 Beam Element" href="TM-06.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-07.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-07.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-07 Elastic Catenary Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">7.1 개요</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">7.1.1 케이블의 모델링</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ernst">7.1.2 Ernst의 등가 트러스 요소</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">7.2 탄성현수선 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">7.2.1 탄성현수선의 정해</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">7.2.2 요소 내력과 접선강성</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">7.2.3 적합조건의 반복해법</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">7.3 동적 해석의 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id8">7.3.1 요소 질량행렬</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">7.3.2 구조 운동방정식과 시간이력 적분</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">7.4 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-07 탄성현수선 요소 Elastic Catenary</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-07-elastic-catenary">
+<h1>TM-07 탄성현수선 요소 Elastic Catenary<a class="headerlink" href="#tm-07-elastic-catenary" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-07 탄성현수선 요소.docx | LastWriteTimeUtc: 2026-11-29T03:00:53.985972Z -->
+<section id="id1">
+<span id="71"></span><h2>7.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>탄성현수선 요소는 자중과 축방향 탄성변형을 고려하여 케이블의 처짐 형상, 절점 내력 및 접선강성을 계산하는 2절점 요소이다. 이 장에서는 케이블의 등가 트러스 근사, 자중을 받는 탄성현수선의 정해, 적합조건식에 기초한 요소 정식화와 반복해법을 설명한다. 탄성현수선의 정해에는 균일한 온도변화를 포함하며, 동적 해석을 위한 요소 질량행렬도 제시한다.</p>
+<p>케이블은 휨·전단·비틀림 강성을 갖지 않고 인장력만 전달한다고 가정한다. 탄성현수선의 유도에는 일정한 무응력 기준 단면적과 탄성계수, 무응력길이당 일정한 자중을 사용한다. 온도변화는 케이블 전체에 균일하다고 가정한다. 큰 처짐과 회전은 허용하되 축방향 재료 변형률에는 선형탄성 공학변형률을 적용한다.</p>
+<section id="id2">
+<span id="711"></span><h3>7.1.1 케이블의 모델링<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>케이블은 인장력 만을 전달할 수 있으며, 자중에 의해 현수곡선을 이루는 기하비선형 거동을 하게 된다. 케이블을 수치적으로 모델링하는 방법은 (1) 기하비선형 트러스 요소 (2) Ernst (1965)의 등가 트러스 (3) 탄성현수선(Elastic Catenary) 요소 등이 있다(김문영 등, 1998). 한편, 이 요소들은 모두 인장력만을 전달하도록 해야 한다.</p>
+<p><img alt="" src="media/TM-07/image001.png" /></p>
+<p class="caption-below"><strong>Figure 7.1</strong> Typical cable modelling approaches</p>
+</section>
+<section id="ernst">
+<span id="712-ernst"></span><h3>7.1.2 Ernst의 등가 트러스 요소<a class="headerlink" href="#ernst" title="Link to this heading"></a></h3>
+<p>Ernst (1965)가 유도한 등가탄성계수 <span class="math notranslate nohighlight">\(E_{eq}\)</span>는 다음과 같다;</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{eq} = \frac{E}{1 + \frac{(\gamma H)^{2}E}{12\sigma^{3}}}
+
+\]</div><span class="equation-number">(7.1)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(E\)</span>는 탄성계수, <span class="math notranslate nohighlight">\(\gamma = \rho g\)</span>는 단위체적당 중량, <span class="math notranslate nohighlight">\(H\)</span>는 수평 투영길이, <span class="math notranslate nohighlight">\(\sigma &gt; 0\)</span>는 기준 인장응력이다. Ernst 식은 작은 처짐을 가정하여 처짐에 따른 유연성을 등가 탄성계수에 반영하는 근사식이다. 압축 또는 장력이 소실된 상태에는 이 식을 적용하지 않으며 인장 전용 조건을 별도로 만족시켜야 한다.</p>
+<p>장력 <span class="math notranslate nohighlight">\(T = \sigma A\)</span>와 단위길이당 자중 <span class="math notranslate nohighlight">\(w = \gamma A\)</span>를 사용하면 등가 축강성도 <span class="math notranslate nohighlight">\(D_{eq} = E_{eq}A\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{eq} = \frac{EA}{1 + \frac{(wH)^{2}EA}{12T^{3}}}
+
+\]</div><span class="equation-number">(7.2)</span></div>
+<p><span class="math notranslate nohighlight">\(D_{eq}\)</span>의 단위는 힘이며, 기준 부재 길이 <span class="math notranslate nohighlight">\(L_{c}\)</span>에 대한 축방향 스프링 강성은 <span class="math notranslate nohighlight">\(k_{eq} = D_{eq}/L_{c}\)</span>이다. 등가 축강성도와 힘/길이 단위의 요소 강성을 구분한다.</p>
+</section>
+</section>
+<section id="id3">
+<span id="72"></span><h2>7.2 탄성현수선 정식화<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>탄성현수선(Elastic Catenary Cable, 또는 ECC) 요소는 자중을 받는 상태를 기준으로 유도되는 정해에 기반한 요소이다. 먼저 변형후 형상에 대한 정해를 유도하고 유한요소 프레임워크에 포함시키는 작업을 수행하도록 한다.</p>
+<section id="id4">
+<span id="721"></span><h3>7.2.1 탄성현수선의 정해<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 7.2</strong>는 무응력 상태와 자중을 받는 상태의 케이블 형상을 나타낸다. 이 절의 국부좌표계에서는 중력방향을 <span class="math notranslate nohighlight">\(+ z\)</span>로 둔다. 무응력길이는 <span class="math notranslate nohighlight">\(L_{0}\)</span>이며, <span class="math notranslate nohighlight">\(s\)</span>는 무응력 상태의 호길이 좌표, <span class="math notranslate nohighlight">\(p(s)\)</span>는 변형 후 호길이이다. <span class="math notranslate nohighlight">\(w = \rho gA\)</span>는 무응력길이당 자중이므로 전체 자중은 <span class="math notranslate nohighlight">\(wL_{0}\)</span>이다. 무응력길이는 기준 온도 <span class="math notranslate nohighlight">\(\vartheta_{0}\)</span>에서 정의한다.</p>
+<p><img alt="" src="media/TM-07/image002.png" /></p>
+<p class="caption-below"><strong>Figure 7.2</strong> Reference and deformed cable configurations</p>
+<p>변형후의 p에서의 좌표를 <span class="math notranslate nohighlight">\((x,y,z)\)</span>라고 하면 p의 미소변량은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp^{2} = dx^{2} + dy^{2} + dz^{2}
+
+\]</div><span class="equation-number">(7.3)</span></div>
+<p>변형 후 호길이는 국부좌표의 미분으로부터 다음과 같이 계산한다. 인장 상태에서는 <span class="math notranslate nohighlight">\(dp/ds &gt; 0\)</span>이므로 물질점의 대응관계가 유지된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(s) = \int_{0}^{s}{\frac{dp}{d\xi}d\xi} = \int_{0}^{s}{\sqrt{\left( \frac{dx}{d\xi} \right)^{2} + \left( \frac{dy}{d\xi} \right)^{2} + \left( \frac{dz}{d\xi} \right)^{2}}d\xi}
+
+\]</div><span class="equation-number">(7.4)</span></div>
+<p>현재 길이는 <span class="math notranslate nohighlight">\(L = p(L_{0})\)</span>이다. 절단면에서의 인장력 벡터를 <span class="math notranslate nohighlight">\(\mathbf{F}(s)\)</span>로 정의하면, 장력 <span class="math notranslate nohighlight">\(T(s) = \left\| \mathbf{F}(s) \right\|\)</span>와 케이블 접선방향 사이에는 다음 관계가 성립한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} F_{x} = T\frac{dx}{dp} \\ F_{y} = T\frac{dy}{dp} \\ F_{z} = T\frac{dz}{dp} \end{array}
+
+\]</div><span class="equation-number">(7.5)</span></div>
+<p>시점 절점력은 <span class="math notranslate nohighlight">\(\mathbf{Q} = \begin{bmatrix} Q_{x} &amp; Q_{y} &amp; Q_{z} \end{bmatrix}^{T}\)</span>로 둔다. <strong class="tm-ref">Figure 7.3</strong>의 세그먼트 평형에 따라 절단면력은 <span class="math notranslate nohighlight">\(\mathbf{F}(s) = - \mathbf{Q} - ws\mathbf{e}_{z}\)</span>이며, 시점의 절단면력은 <span class="math notranslate nohighlight">\(\mathbf{F}(0) = - \mathbf{Q}\)</span>이다. 끝단 장력은 <span class="math notranslate nohighlight">\(T_{1} = \left\| \mathbf{Q} \right\|\)</span>, <span class="math notranslate nohighlight">\(T_{2} = \left\| \mathbf{Q} + wL_{0}\mathbf{e}_{z} \right\|\)</span>로 정의한다. 절점력과 절단면력의 부호를 구분한다.</p>
+<p><img alt="" src="media/TM-07/image003.png" /></p>
+<p class="caption-below"><strong>Figure 7.3</strong> Free-body diagram of a cable segment</p>
+<p>케이블 세그먼트의 자유물체도에서 만족하는 평형방정식은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} F_{x} + Q_{x} = 0 \\ F_{y} + Q_{y} = 0 \\ F_{z} + Q_{z} + ws = 0 \end{array}
+
+\]</div><span class="equation-number">(7.6)</span></div>
+<p>또는</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} T\frac{dx}{dp} + Q_{x} = 0 \\ T\frac{dy}{dp} + Q_{y} = 0 \\ T\frac{dz}{dp} + Q_{z} + ws = 0 \end{array}
+
+\]</div><span class="equation-number">(7.7)</span></div>
+<p>평형식에서 국부 <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>방향 단면력은 일정하며, 중력축인 <span class="math notranslate nohighlight">\(z\)</span>방향 성분만 <span class="math notranslate nohighlight">\(s\)</span>에 따라 변한다. 장력을 시점 절점력 성분으로 표현하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+T(s) = \sqrt{Q_{x}^{2} + Q_{y}^{2} + (Q_{z} + ws)^{2}}
+
+\]</div><span class="equation-number">(7.8)</span></div>
+<p>케이블의 변형률은 다음과 같이 Green 변형률 또는 engineering 변형률 등으로 정의할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \varepsilon_{G} = \frac{dp^{2} - ds^{2}}{2ds^{2}} \\ \varepsilon_{E} = \frac{dp - ds}{ds} = \frac{dp}{ds} - 1 \end{array}
+
+\]</div><span class="equation-number">(7.9)</span></div>
+<p>이하에서는 축방향 공학변형률 <span class="math notranslate nohighlight">\(\varepsilon = dp/ds - 1\)</span>과 선형탄성 구성관계를 사용한다. 이는 작은 축방향 재료 변형률의 가정이며, 케이블 형상의 큰 변위·회전을 제한하지 않는다. 케이블 전체에 동일한 온도증분 <span class="math notranslate nohighlight">\(\Delta\vartheta = \vartheta - \vartheta_{0}\)</span>가 작용하면 자유 열변형률은 <span class="math notranslate nohighlight">\(\varepsilon_{T} = \alpha_{T}\Delta\vartheta\)</span>이고, 장력은 총변형률에서 자유 열변형률을 뺀 기계적 변형률에 비례한다(Salehi Ahmad Abad et al., 2013, 식 (3)). <span class="math notranslate nohighlight">\(\alpha_{T}\)</span>는 선팽창계수이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+T = EA(\varepsilon - \varepsilon_{T}) = EA(\frac{dp}{ds} - 1 - \varepsilon_{T})
+
+\]</div><span class="equation-number">(7.10)</span></div>
+<p>케이블의 형상은 변형후의 좌표 <span class="math notranslate nohighlight">\((x,y,z)\)</span>로 표현가능한데 다음과 같은 적분식으로 유도가능하다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} x(s) = \int_{0}^{s}{\frac{dx}{dp}\frac{dp}{ds}ds} + x_{1} \\ y(s) = \int_{0}^{s}{\frac{dy}{dp}\frac{dp}{ds}ds} + y_{1} \\ z(s) = \int_{0}^{s}{\frac{dz}{dp}\frac{dp}{ds}ds} + z_{1} \end{array}
+
+\]</div><span class="equation-number">(7.11)</span></div>
+<p><span class="math notranslate nohighlight">\(x_{1}\)</span>, <span class="math notranslate nohighlight">\(y_{1}\)</span>, <span class="math notranslate nohighlight">\(z_{1}\)</span>은 시점의 현재 좌표이다. 평형식 (7.7)과 구성식 (7.10)에서 다음을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \frac{dx}{dp} = - \frac{Q_{x}}{T(s)} \\ \frac{dy}{dp} = - \frac{Q_{y}}{T(s)} \\ \frac{dz}{dp} = - \frac{Q_{z} + ws}{T(s)} \end{array}
+
+\]</div><span class="equation-number">(7.12)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dp}{ds} = \frac{T(s)}{EA} + 1 + \varepsilon_{T}
+
+\]</div><span class="equation-number">(7.13)</span></div>
+<p>이를 좌표 적분식 (7.11)에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} x(s) = - \int_{0}^{s}{\left\lbrack \frac{Q_{x}}{EA} + \frac{(1 + \varepsilon_{T})Q_{x}}{T(s)} \right\rbrack ds} + x_{1} \\ y(s) = - \int_{0}^{s}{\left\lbrack \frac{Q_{y}}{EA} + \frac{(1 + \varepsilon_{T})Q_{y}}{T(s)} \right\rbrack ds} + y_{1} \\ z(s) = - \int_{0}^{s}{\left\lbrack \frac{Q_{z} + ws}{EA} + \frac{(1 + \varepsilon_{T})(Q_{z} + ws)}{T(s)} \right\rbrack ds} + z_{1} \end{array}
+
+\]</div><span class="equation-number">(7.14)</span></div>
+<p>적분 결과는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} x(s) = x_{1} - \frac{Q_{x}s}{EA} - \frac{(1 + \varepsilon_{T})Q_{x}}{w}\ln(\frac{Q_{z} + ws + T(s)}{Q_{z} + T_{1}}) \\ y(s) = y_{1} - \frac{Q_{y}s}{EA} - \frac{(1 + \varepsilon_{T})Q_{y}}{w}\ln(\frac{Q_{z} + ws + T(s)}{Q_{z} + T_{1}}) \\ z(s) = z_{1} - \frac{Q_{z}s}{EA} - \frac{ws^{2}}{2EA} - \frac{1 + \varepsilon_{T}}{w}(T(s) - T_{1}) \end{array}
+
+\]</div><span class="equation-number">(7.15)</span></div>
+<p>따라서 변형 후 양단 사이의 투영길이 벡터 <span class="math notranslate nohighlight">\(\mathbf{q} = \begin{bmatrix} q_{x} &amp; q_{y} &amp; q_{z} \end{bmatrix}^{T}\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} q_{x} = x_{2} - x_{1} = - \frac{Q_{x}L_{0}}{EA} - \frac{(1 + \varepsilon_{T})Q_{x}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ q_{y} = y_{2} - y_{1} = - \frac{Q_{y}L_{0}}{EA} - \frac{(1 + \varepsilon_{T})Q_{y}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ q_{z} = z_{2} - z_{1} = - \frac{Q_{z}}{EA}L_{0} - \frac{wL_{0}^{2}}{2EA} - \frac{1 + \varepsilon_{T}}{w}(T_{2} - T_{1}) \end{array}
+
+\]</div><span class="equation-number">(7.16)</span></div>
+<p>(7.16)은 <span class="math notranslate nohighlight">\(\mathbf{q} = \mathbf{q}(\mathbf{Q},L_{0})\)</span> 형태의 적합조건식이다. 온도증분은 <span class="math notranslate nohighlight">\(\varepsilon_{T}\)</span>를 통해 주어진 값으로 들어간다. 절점 위치로부터 <span class="math notranslate nohighlight">\(\mathbf{q}\)</span>와 <span class="math notranslate nohighlight">\(L_{0}\)</span>가 주어지면 이 조건을 만족하는 <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>를 비선형 반복계산으로 구한다. 온도변화가 없을 때의 세 투영길이와 단부력의 관계는 김문영 등 (1998)의 식 (12)–(13)에 제시되어 있으며, 이들은 상세 유도에 안상섭 (1991)을 인용한다. 온도항을 포함한 투영길이는 Salehi Ahmad Abad et al. (2013)의 식 (7)에서 분포하중을 중력축 방향으로만 둔 경우와 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Remark. 적분에 사용한 항등식은 다음과 같다. 적분상수는 끝점 차를 취할 때 소거된다.<br><span class="math notranslate nohighlight">&#92;(\int_{}^{}{\frac{1}{\sqrt{a^{2} + (x + b)^{2}}}dx} = \ln\left( x + b + \sqrt{a^{2} + (x + b)^{2}} \right) + C&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\int_{}^{}{\frac{bx + c}{\sqrt{a^{2} + (bx + c)^{2}}}dx} = \frac{1}{b}\sqrt{a^{2} + (bx + c)^{2}} + C&#92;)</span><br>첫 식은 <span class="math notranslate nohighlight">&#92;(a &gt; 0&#92;)</span>, 둘째 식은 <span class="math notranslate nohighlight">&#92;(b \neq 0&#92;)</span>에서 사용한다. <span class="math notranslate nohighlight">&#92;(\mathbf{Q}&#92;)</span>와 <span class="math notranslate nohighlight">&#92;(\mathbf{q}&#92;)</span>의 성분은 중력축을 포함하는 국부좌표계로 정의한다.</td>
+</tr>
+</table>
+</div><p>로그 형태의 정해는 수평 장력 성분이 존재하는 일반적인 케이블 배치에 사용한다. 수직 배치에서는 로그식의 분자·분모가 0이 되는 표현이 나타날 수 있으므로, 좌표 적분식 (7.14)의 수직 극한을 사용해야 한다. 장력이 0이 되는 점은 이 정식화의 정칙 인장 상태에서 제외한다.</p>
+<p>탄성현수선 요소는 자중이 작용하는 상태를 전제로 한다. 자중이 없으면 식 (7.16)의 닫힌식이 성립하지 않으므로, 자중을 고려하지 않는 직선 인장재는 트러스 요소로 모델링한다(TM-05).</p>
+</section>
+<section id="id5">
+<span id="722"></span><h3>7.2.2 요소 내력과 접선강성<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>국부좌표계의 <span class="math notranslate nohighlight">\(\mathbf{q}(\mathbf{Q},L_{0})\)</span>를 절점변위 기반의 유한요소 식에 연결한다. 중력벡터 <span class="math notranslate nohighlight">\(\mathbf{g}\)</span>가 0이 아닐 때 국부 기저는 다음과 같이 정한다. <span class="math notranslate nohighlight">\(\mathbf{e}_{x}\)</span>는 전체좌표계의 단위벡터이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{z} = \frac{\mathbf{g}}{\left\| \mathbf{g} \right\|},\quad\mathbf{g}_{y} = \frac{\mathbf{g}_{z} \times \mathbf{e}_{x}}{\left\| \mathbf{g}_{z} \times \mathbf{e}_{x} \right\|},\quad\mathbf{g}_{x} = \mathbf{g}_{y} \times \mathbf{g}_{z}
+
+\]</div><span class="equation-number">(7.17)</span></div>
+<p>위 구성은 <span class="math notranslate nohighlight">\(\mathbf{g}_{z}\)</span>가 <span class="math notranslate nohighlight">\(\mathbf{e}_{x}\)</span>와 평행하지 않을 때 적용한다. 각 기저를 단위벡터로 정규화해야 회전행렬이 직교성을 만족한다. 평행한 경우에는 다음의 기저를 선택할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{x} = \lbrack 0\ \ 1\ \ 0\rbrack^{T},\quad\mathbf{g}_{y} = \lbrack 0\ \ 0\ \ 1\rbrack^{T},\quad\mathbf{g}_{z} = \lbrack 1\ \ 0\ \ 0\rbrack^{T} = + \mathbf{e}_{x}
+
+\]</div><span class="equation-number">(7.18)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{x} = \lbrack 0\ \ 0\ \ 1\rbrack^{T},\quad\mathbf{g}_{y} = \lbrack 0\ \ 1\ \ 0\rbrack^{T},\quad\mathbf{g}_{z} = \lbrack - 1\ \ 0\ \ 0\rbrack^{T} = - \mathbf{e}_{x}
+
+\]</div><span class="equation-number">(7.19)</span></div>
+<p>따라서 전체좌표계로부터 국부좌표계로의 변환행렬 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}_{L} = \mathbf{R}\mathbf{x}_{G} = \begin{bmatrix} \mathbf{g}_{x}^{T} \\ \mathbf{g}_{y}^{T} \\ \mathbf{g}_{z}^{T} \end{bmatrix}\mathbf{x}_{G}
+
+\]</div><span class="equation-number">(7.20)</span></div>
+<p>아래첨자 L과 G는 국부·전체좌표계의 성분을 뜻한다. <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>의 행은 각 국부 단위기저의 전치이므로 <span class="math notranslate nohighlight">\(\mathbf{R}\mathbf{R}^{T} = \mathbf{R}^{T}\mathbf{R} = \mathbf{I}_{3}\)</span>이다. 중력이 전체 <span class="math notranslate nohighlight">\(+ z\)</span>방향이면 위 일반 기저 구성에서 <span class="math notranslate nohighlight">\(\mathbf{R} = \mathbf{I}_{3}\)</span>이 된다. 현재 절점 위치 <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathbf{I}} = \mathbf{X}_{\mathbf{I}} + \mathbf{U}_{\mathbf{I}}\)</span>로부터 목표 투영길이를 계산한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{q}_{e} = \mathbf{R}(\mathbf{x}_{2} - \mathbf{x}_{1}) = \mathbf{R}(\mathbf{X}_{2} + \mathbf{U}_{2} - (\mathbf{X}_{1} + \mathbf{U}_{1}))
+
+\]</div><span class="equation-number">(7.21)</span></div>
+<p>국부 자중벡터를 <span class="math notranslate nohighlight">\(\mathbf{w} = \begin{bmatrix} 0 &amp; 0 &amp; w \end{bmatrix}^{T}\)</span>로 두면 전체좌표계의 요소 절점 내력은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \begin{Bmatrix} \mathbf{F}_{1} \\ \mathbf{F}_{2} \end{Bmatrix} = \begin{Bmatrix} \mathbf{R}^{T}\mathbf{Q} \\ \mathbf{R}^{T}\left( - \mathbf{Q} - \mathbf{w}L_{0} \right) \end{Bmatrix}
+
+\]</div><span class="equation-number">(7.22)</span></div>
+<p>적합조건을 만족하는 <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>는 다음 잔차벡터를 0으로 만드는 값이다. 회전행렬 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>과 구분하기 위해 잔차는 소문자 <span class="math notranslate nohighlight">\(\mathbf{r}\)</span>로 표시한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{q}_{e} - \mathbf{q}(\mathbf{Q},L_{0}) = \mathbf{0}
+
+\]</div><span class="equation-number">(7.23)</span></div>
+<p>Newton 선형화와 증분 방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{(k + 1)} \approx \mathbf{r}^{(k)} + \frac{\partial\mathbf{r}}{\partial\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}^{(k)} - \mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q}
+
+\]</div><span class="equation-number">(7.24)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{Q}^{(k + 1)} = \mathbf{Q}^{(k)} + \Delta\mathbf{Q},\quad\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}^{(k)}
+
+\]</div><span class="equation-number">(7.25)</span></div>
+<p>위에서 유연도행렬 <span class="math notranslate nohighlight">\(\mathbf{f}_{\mathbf{Q}}\)</span>는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}_{\mathbf{Q}} = \frac{\partial\mathbf{q}}{\partial\mathbf{Q}} = \begin{bmatrix} \frac{\partial q_{x}}{\partial Q_{x}} &amp; \frac{\partial q_{x}}{\partial Q_{y}} &amp; \frac{\partial q_{x}}{\partial Q_{z}} \\ \frac{\partial q_{y}}{\partial Q_{x}} &amp; \frac{\partial q_{y}}{\partial Q_{y}} &amp; \frac{\partial q_{y}}{\partial Q_{z}} \\ \frac{\partial q_{z}}{\partial Q_{x}} &amp; \frac{\partial q_{z}}{\partial Q_{y}} &amp; \frac{\partial q_{z}}{\partial Q_{z}} \end{bmatrix}
+
+\]</div><span class="equation-number">(7.26)</span></div>
+<p>각 독립 성분은 다음과 같다. 이 유연도행렬은 대칭이며, 여기서 채택한 절점력 부호에 따라 정칙 인장 상태에서 음의 정부호이다. 온도항을 포함한 유연도의 일반식은 Salehi Ahmad Abad et al. (2013)의 식 (10)–(11)에 제시되어 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{x}}{\partial Q_{x}} = - \frac{L_{0}}{EA} - \frac{1 + \varepsilon_{T}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) - \frac{(1 + \varepsilon_{T})Q_{x}^{2}}{w}\left\lbrack \frac{1}{T_{2}(Q_{z} + wL_{0} + T_{2})} - \frac{1}{T_{1}(Q_{z} + T_{1})} \right\rbrack
+
+\]</div><span class="equation-number">(7.27)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{x}}{\partial Q_{y}} = \frac{\partial q_{y}}{\partial Q_{x}} = - \frac{(1 + \varepsilon_{T})Q_{x}Q_{y}}{w}\left\lbrack \frac{1}{T_{2}(Q_{z} + wL_{0} + T_{2})} - \frac{1}{T_{1}(Q_{z} + T_{1})} \right\rbrack
+
+\]</div><span class="equation-number">(7.28)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{x}}{\partial Q_{z}} = \frac{\partial q_{z}}{\partial Q_{x}} = - \frac{(1 + \varepsilon_{T})Q_{x}}{w}\left\lbrack \frac{1}{T_{2}} - \frac{1}{T_{1}} \right\rbrack
+
+\]</div><span class="equation-number">(7.29)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{y}}{\partial Q_{y}} = - \frac{L_{0}}{EA} - \frac{1 + \varepsilon_{T}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) - \frac{(1 + \varepsilon_{T})Q_{y}^{2}}{w}\left\lbrack \frac{1}{T_{2}(Q_{z} + wL_{0} + T_{2})} - \frac{1}{T_{1}(Q_{z} + T_{1})} \right\rbrack
+
+\]</div><span class="equation-number">(7.30)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{y}}{\partial Q_{z}} = \frac{\partial q_{z}}{\partial Q_{y}} = - \frac{(1 + \varepsilon_{T})Q_{y}}{w}\left\lbrack \frac{1}{T_{2}} - \frac{1}{T_{1}} \right\rbrack
+
+\]</div><span class="equation-number">(7.31)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{z}}{\partial Q_{z}} = - \frac{L_{0}}{EA} - \frac{1 + \varepsilon_{T}}{w}\left\lbrack \frac{Q_{z} + wL_{0}}{T_{2}} - \frac{Q_{z}}{T_{1}} \right\rbrack
+
+\]</div><span class="equation-number">(7.32)</span></div>
+<p>케이블요소의 강성행렬은 내력 <span class="math notranslate nohighlight">\(\mathbf{F}\)</span>에 대한 1차 선형식으로부터 계산가능하다(김문영 등, 1998, 식 (14)–(17); Salehi Ahmad Abad et al., 2013, 식 (12)–(13)).</p>
+<p>무응력길이 <span class="math notranslate nohighlight">\(L_{0}\)</span>가 고정된 경우</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{F} = \frac{\partial\mathbf{F}}{\partial\mathbf{U}}d\mathbf{U} = \mathbf{K}_{\mathbf{Q}}d\mathbf{U}
+
+\]</div><span class="equation-number">(7.33)</span></div>
+<p>무응력길이도 미지수인 경우</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{F} = \frac{\partial\mathbf{F}}{\partial\mathbf{U}}d\mathbf{U} + \frac{\partial\mathbf{F}}{\partial L_{0}}dL_{0} = \mathbf{K}_{\mathbf{Q}}d\mathbf{U} + \mathbf{K}_{L}dL_{0}
+
+\]</div><span class="equation-number">(7.34)</span></div>
+<p>일반적인 해석에서는 <span class="math notranslate nohighlight">\(L_{0}\)</span>를 고정된 요소 속성으로 사용한다. TCUD(Target Configuration Under Deadload)와 같이 <span class="math notranslate nohighlight">\(L_{0}\)</span>도 미지수로 다루는 정식화에서는 내력의 무응력길이 미분 <span class="math notranslate nohighlight">\(\mathbf{K}_{L}\)</span>이 추가로 필요하다. 이 벡터는 변위 접선강성 <span class="math notranslate nohighlight">\(\mathbf{K}_{\mathbf{Q}}\)</span>와 차원이 다르다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\mathbf{Q}} = \frac{\partial\mathbf{F}}{\partial\mathbf{U}} = \begin{bmatrix}  - \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} &amp; \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} \\ \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} &amp; - \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} \end{bmatrix}
+
+\]</div><span class="equation-number">(7.35)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{L} = \frac{\partial\mathbf{F}}{\partial L_{0}} = \begin{Bmatrix} \mathbf{R}^{T}\mathbf{k}_{L} \\  - \mathbf{R}^{T}\left( \mathbf{k}_{L} + \mathbf{w} \right) \end{Bmatrix}
+
+\]</div><span class="equation-number">(7.36)</span></div>
+<p>수렴된 적합조건식을 미분하면 다음 관계를 얻는다. 중력, 온도와 단면·재료 특성은 이 미분에서 고정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{q}_{e} = \frac{\partial\mathbf{q}}{\partial\mathbf{Q}}d\mathbf{Q} + \frac{\partial\mathbf{q}}{\partial L_{0}}dL_{0}
+
+\]</div><span class="equation-number">(7.37)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{Q} = \mathbf{k}_{\mathbf{Q}}d\mathbf{q}_{e} + \mathbf{k}_{L}dL_{0}
+
+\]</div><span class="equation-number">(7.38)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \mathbf{k}_{\mathbf{Q}} = {\mathbf{f}_{\mathbf{Q}}}^{- 1} \\ \mathbf{k}_{L} = - {\mathbf{f}_{\mathbf{Q}}}^{- 1}\frac{\partial\mathbf{q}}{\partial L_{0}} \end{array}
+
+\]</div><span class="equation-number">(7.39)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \frac{\partial q_{x}}{\partial L_{0}} = - \frac{Q_{x}}{EA} - \frac{(1 + \varepsilon_{T})Q_{x}}{T_{2}} \\ \frac{\partial q_{y}}{\partial L_{0}} = - \frac{Q_{y}}{EA} - \frac{(1 + \varepsilon_{T})Q_{y}}{T_{2}} \\ \frac{\partial q_{z}}{\partial L_{0}} = - (Q_{z} + wL_{0})\left\lbrack \frac{1}{EA} + \frac{1 + \varepsilon_{T}}{T_{2}} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(7.40)</span></div>
+<p>양단 위치와 무응력길이를 고정하고 온도만 바꾸면 적합조건식 (7.23)의 전미분에서 시점 절점력의 온도 민감도를 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\frac{\partial\mathbf{Q}}{\partial\Delta\vartheta}|}_{\mathbf{q}_{e},L_{0}} = - \mathbf{k}_{\mathbf{Q}}\frac{\partial\mathbf{q}}{\partial\Delta\vartheta}
+
+\]</div><span class="equation-number">(7.41)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \frac{\partial q_{x}}{\partial\Delta\vartheta} = - \alpha_{T}\frac{Q_{x}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ \frac{\partial q_{y}}{\partial\Delta\vartheta} = - \alpha_{T}\frac{Q_{y}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ \frac{\partial q_{z}}{\partial\Delta\vartheta} = - \frac{\alpha_{T}}{w}(T_{2} - T_{1}) \end{array}
+
+\]</div><span class="equation-number">(7.42)</span></div>
+</section>
+<section id="id6">
+<span id="723"></span><h3>7.2.3 적합조건의 반복해법<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>요소 내력의 계산은 <strong class="tm-ref">Figure 7.4</strong>의 Newton 반복으로 수행한다. 수렴성은 초기 추정과 장력 상태에 영향을 받으며, 반복 횟수 제한과 잔차 수렴 기준을 함께 확인해야 한다.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(\mathbf{X}_{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{X}_{2}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{U}_{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{U}_{2}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(L_{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Delta\vartheta&#92;)</span></p>
+<ol>
+<li>Compute the target projection: <span class="math notranslate nohighlight">&#92;(\mathbf{q}_{e} = \mathbf{R}\left( \mathbf{x}_{2} - \mathbf{x}_{1} \right)&#92;)</span></li>
+<li>Choose a nonzero initial end-force vector <span class="math notranslate nohighlight">&#92;(\mathbf{Q}^{(0)}&#92;)</span> consistent with tension.</li>
+<li>Evaluate <span class="math notranslate nohighlight">&#92;(\mathbf{q}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{f}_{\mathbf{Q}}&#92;)</span>; compute <span class="math notranslate nohighlight">&#92;(\mathbf{r} = \mathbf{q}_{e} - \mathbf{q}&#92;)</span>.</li>
+<li>Check the compatibility residual; stop when the tolerance is satisfied.</li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}&#92;)</span> and update <span class="math notranslate nohighlight">&#92;(\mathbf{Q} \leftarrow \mathbf{Q} + \Delta\mathbf{Q}&#92;)</span>. Repeat from step 3.</li>
+<li>At convergence, compute the nodal internal forces and consistent tangent.</li>
+</ol>
+<p>Include the length sensitivity only when <span class="math notranslate nohighlight">&#92;(L_{0}&#92;)</span> is an unknown.</p>
+</div>
+<p class="caption-below"><strong>Figure 7.4</strong> Newton iteration for an elastic catenary element</p>
+<p>Remark. 수직 케이블에서 장력이 전 구간에 걸쳐 양수이고 형상이 단조인 경우 현재 양단 거리는 자유 열팽창 길이 <span class="math notranslate nohighlight">\(L_{0}(1 + \varepsilon_{T})\)</span>보다 길어야 한다. 이 조건만으로 반복해의 수렴이 보장되지는 않는다. 수직 배치의 로그식 특이성과 장력 소실 여부도 함께 확인해야 한다.</p>
+<p>초기 추정이 해에서 멀면 Newton 전증분이 잔차를 증가시킬 수 있다. 이 경우 <strong class="tm-ref">Figure 7.5</strong>의 backtracking line search로 증분 크기를 조절한다.</p>
+<div class="tm-algorithm">
+<p>Given: current <span class="math notranslate nohighlight">&#92;(\mathbf{Q}&#92;)</span> and Newton increment <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{Q}&#92;)</span>.</p>
+<ol>
+<li>Fix the base point <span class="math notranslate nohighlight">&#92;(\mathbf{Q}_{\mathbf{k}} = \mathbf{Q}&#92;)</span> and set <span class="math notranslate nohighlight">&#92;(\alpha = 1&#92;)</span>.</li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\varphi_{0} = \frac{1}{2}\left\| \mathbf{r} \right\|^{2}&#92;)</span>.</li>
+<li>Evaluate the trial point <span class="math notranslate nohighlight">&#92;(\mathbf{Q}_{trial} = \mathbf{Q}_{\mathbf{k}} + \alpha\Delta\mathbf{Q}&#92;)</span>.</li>
+<li>Accept the trial if it is admissible and satisfies the sufficient-decrease condition.</li>
+<li>Otherwise set <span class="math notranslate nohighlight">&#92;(\alpha \leftarrow \alpha/2&#92;)</span> and repeat from step 3.</li>
+<li>Update <span class="math notranslate nohighlight">&#92;(\mathbf{Q} \leftarrow \mathbf{Q}_{trial}&#92;)</span> once, then recompute the Newton direction.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 7.5</strong> Backtracking line search for the compatibility equations</p>
+<p>잔차의 merit function과 그 기울기는 다음과 같다. <span class="math notranslate nohighlight">\(\varphi\)</span>의 단위는 길이의 제곱이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi(\mathbf{Q}) = \frac{1}{2}\left\| \mathbf{q}_{e} - \mathbf{q}(\mathbf{Q},L_{0}) \right\|^{2} = \frac{1}{2}\left\| \mathbf{r} \right\|^{2}
+
+\]</div><span class="equation-number">(7.43)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla\varphi = - \mathbf{f}_{\mathbf{Q}}^{T}\mathbf{r}
+
+\]</div><span class="equation-number">(7.44)</span></div>
+<p>Newton 방향은 <span class="math notranslate nohighlight">\(\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}\)</span>를 만족한다. <span class="math notranslate nohighlight">\(\psi(\alpha) = \varphi(\mathbf{Q} + \alpha\Delta\mathbf{Q})\)</span>로 두면, 이 방향을 따른 스칼라 미분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\psi'(0) = (\nabla\varphi)^{T}\Delta\mathbf{Q} = - \mathbf{r}^{T}\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = - \left\| \mathbf{r} \right\|^{2}
+
+\]</div><span class="equation-number">(7.45)</span></div>
+<p>충분 감소 조건은 다음과 같다. <span class="math notranslate nohighlight">\(0 &lt; \mu &lt; 1\)</span>이며, 시행점에서 정해가 정의되고 장력이 양수인 조건도 확인한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi(\mathbf{Q} + \alpha\Delta\mathbf{Q}) \leq \varphi(\mathbf{Q}) - \mu\alpha\left\| \mathbf{r} \right\|^{2}
+
+\]</div><span class="equation-number">(7.46)</span></div>
+<p>시행점은 매번 고정된 기준점에서 계산하며, 수락한 후에만 절점력 벡터를 한 번 갱신한다. 줄 탐색은 잔차 감소를 돕지만 장력 소실이나 특이한 적합조건을 제거하지는 않는다.</p>
+</section>
+</section>
+<section id="id7">
+<span id="73"></span><h2>7.3 동적 해석의 정식화<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id8">
+<span id="731"></span><h3>7.3.1 요소 질량행렬<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>양단의 세 병진 자유도에 케이블의 관성력을 배분한다. <span class="math notranslate nohighlight">\(\rho_{\mathcal{l}}\)</span>은 기준 무응력길이당 질량으로, 균일 밀도에서는 <span class="math notranslate nohighlight">\(\rho_{\mathcal{l}} = \rho A\)</span>이다. 총질량 <span class="math notranslate nohighlight">\(m_{e} = \rho_{\mathcal{l}}L_{0}\)</span>의 절반을 각 절점에 모으면 운동에너지는 <span class="math notranslate nohighlight">\(\mathcal{T}_{e} = (m_{e}/4)({\dot{\mathbf{u}}}_{1}^{\mathsf{T}}{\dot{\mathbf{u}}}_{1} + {\dot{\mathbf{u}}}_{2}^{\mathsf{T}}{\dot{\mathbf{u}}}_{2})\)</span>이다. 이 에너지의 속도 이차항으로부터 김문영 등 (1998)의 183쪽 식 (18)에 제시된 탄성현수선 요소 집중질량행렬을 얻는다. <span class="math notranslate nohighlight">\({\ddot{\mathbf{d}}}_{e}\)</span>는 양단 병진 가속도 벡터이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{e} = \frac{\rho_{\mathcal{l}}L_{0}}{2}\begin{bmatrix} \mathbf{I}_{3} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{I}_{3} \end{bmatrix},\quad\mathbf{f}_{in,e} = \mathbf{M}_{e}{\ddot{\mathbf{d}}}_{e}
+
+\]</div><span class="equation-number">(7.47)</span></div>
+<p>두 절점에 같은 가속도를 주면 각 병진 방향에서 관성력의 합은 총질량에 그 가속도를 곱한 값이다. 각 블록이 단위행렬에 비례하므로 국부계와 전역계의 행렬이 같다. 질량은 기준 형상에서 계산하고 변형이나 온도변화에 따라 갱신하지 않는다. 김문영 등 (1998)은 이 질량행렬을 동적이완법으로 초기 정적 평형을 구하는 데 사용했다.</p>
+</section>
+<section id="id9">
+<span id="732"></span><h3>7.3.2 구조 운동방정식과 시간이력 적분<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>요소 질량을 구조 질량행렬 <span class="math notranslate nohighlight">\(\mathbf{M}\)</span>에 조립한다. <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>는 구조의 변위벡터, <span class="math notranslate nohighlight">\(\mathbf{C}\)</span>는 감쇠행렬이다. 자중을 포함한 초기 평형상태에서 해석을 시작한다. 각 반복의 변위에서 현수선 적합식을 풀어 내력 <span class="math notranslate nohighlight">\(\mathbf{f}_{int}\)</span>를 갱신한다. 요소 내부의 형상은 각 시점의 양단 위치에 대한 정적 현수선으로 계산하므로, 경간에 분포하는 관성력은 절점에 모은 질량으로만 반영된다. 온도이력이 주어진 경우에는 해당 시점의 온도를 적합식에 넣는다. <span class="math notranslate nohighlight">\(\mathbf{f}_{ext}\)</span>는 외력이며, 케이블 자중이 현수선 절점력에 이미 포함되어 있으면 같은 자중을 외력에 다시 더하지 않는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}\ddot{\mathbf{d}} + \mathbf{C}\dot{\mathbf{d}} + \mathbf{f}_{int}(\mathbf{d}) = \mathbf{f}_{ext}(t)
+
+\]</div><span class="equation-number">(7.48)</span></div>
+<p>Thai와 Kim (2011)은 4절의 식 (23)–(28)에서 구조계에 Rayleigh 감쇠와 평균가속도 Newmark법을 적용하고 각 시간증분에서 Newton 반복으로 평형을 만족시킨다. Newmark 매개변수는 <span class="math notranslate nohighlight">\(\beta = 1/4\)</span>, <span class="math notranslate nohighlight">\(\gamma = 1/2\)</span>이다. 시간증분 <span class="math notranslate nohighlight">\(\Delta t\)</span> 동안 질량과 감쇠행렬을 고정하면, 변위 증분에 대한 가속도의 미분은 <span class="math notranslate nohighlight">\(4/\Delta t^{2}\)</span>, 속도의 미분은 <span class="math notranslate nohighlight">\(2/\Delta t\)</span>이다. 따라서 변위 접선 <span class="math notranslate nohighlight">\(\mathbf{K}_{t}\)</span>에 관성과 감쇠의 기여를 더한 유효 접선은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{K}} = \mathbf{K}_{t} + \frac{2}{\Delta t}\mathbf{C} + \frac{4}{\Delta t^{2}}\mathbf{M}
+
+\]</div><span class="equation-number">(7.49)</span></div>
+<p>Thai와 Kim (2011)의 예제 6(243쪽)은 케이블망의 각 절점에 <span class="math notranslate nohighlight">\(8.76\ N \cdot s^{2}/mm\)</span>를 지정한다. 식 (7.47)은 선질량과 무응력길이에서 요소 자체의 질량을 계산한다. 절점 부가질량과 요소질량을 함께 조립할 때에는 각각이 나타내는 실제 질량을 확인해 중복을 피한다. 양단을 모두 고정한 단일 요소에는 내부 진동 자유도가 없으므로, 경간 자체의 횡진동을 구할 때는 케이블을 여러 요소로 나누어 내부 절점을 둔다.</p>
+</section>
+</section>
+<section id="id10">
+<span id="74"></span><h2>7.4 참고 문헌<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>김문영, 김남일, 안상섭 (1998), 3차원 케이블망의 초기평형상태 결정 및 정적 비선형 유한요소해석, 한국전산구조공학회 논문집, 11(1), 179–190.</p></li>
+<li><p>김우종 (1990), 시공단계를 고려한 프리스트레스드 콘크리트 교량의 정적 및 동적 삼차원 거동에 대한 연구, 서울대학교 대학원 토목공학과 박사학위논문.</p></li>
+<li><p>안상섭 (1991), 탄성현수선 케이블요소를 이용한 3차원 케이블망의 정적 및 동적비선형 해석, 서울대학교 대학원 토목공학과 석사학위논문.</p></li>
+<li><p>H.-J. Ernst (1965), Der E-Modul von Seilen unter Berücksichtigung des Durchhanges, Der Bauingenieur, 40(2), 52–55.</p></li>
+<li><p>M. Salehi Ahmad Abad, A. Shooshtari, V. Esmaeili, A. Naghavi Riabi (2013), Nonlinear analysis of cable structures under general loadings, Finite Elements in Analysis and Design, 73, 11–19.</p></li>
+<li><p>H.-T. Thai, S.-E. Kim (2011), Nonlinear static and dynamic analysis of cable structures, Finite Elements in Analysis and Design, 47(3), 237–246.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-06.html" class="btn btn-neutral float-left" title="TM-06 Beam Element" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-08.html" class="btn btn-neutral float-right" title="TM-08 Shell Element" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

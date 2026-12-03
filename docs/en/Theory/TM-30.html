@@ -1,0 +1,1733 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-30 Coupled Flow-Stress Analysis &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-30.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-31 Numerical Solvers" href="TM-31.html" />
+    <link rel="prev" title="TM-29 Seepage" href="TM-29.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-30.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-30.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-30 Coupled Flow–Stress Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#theoretical-background">30.1 Theoretical background</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#from-solid-mechanics-to-coupled-soil-analysis">30.1.1 From solid mechanics to coupled soil analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#grains-skeleton-and-pore-fluid">30.1.2 Grains, skeleton and pore fluid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#physical-meaning-of-effective-stress">30.1.3 Physical meaning of effective stress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#signs-and-notation">30.1.4 Signs and notation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#poroelasticity-of-saturated-soil">30.2 Poroelasticity of saturated soil</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#biot-coefficient-and-skeleton-elasticity">30.2.1 Biot coefficient and skeleton elasticity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#darcy-flux-and-pressure">30.2.2 Darcy flux and pressure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#phase-mass-balances-and-storage">30.2.3 Phase mass balances and storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#equilibrium-and-fluid-continuity">30.2.4 Equilibrium and fluid continuity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#drainage-and-consolidation">30.2.5 Drainage and consolidation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#coupled-behavior-of-unsaturated-soil">30.3 Coupled behavior of unsaturated soil</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#saturation-and-hydraulic-constitutive-laws">30.3.1 Saturation and hydraulic constitutive laws</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#behavior-near-saturation">30.3.2 Behavior near saturation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bishop-effective-stress">30.3.3 Bishop effective stress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#water-mass-balance">30.3.4 Water mass balance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#strong-form-and-limiting-cases">30.3.5 Strong form and limiting cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mixed-displacementpressure-finite-elements">30.4 Mixed displacement–pressure finite elements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#weak-form-and-residuals">30.4.1 Weak form and residuals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#time-discretization-and-saturation-increments">30.4.2 Time discretization and saturation increments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#block-structure-of-the-saturated-system">30.4.3 Block structure of the saturated system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#consistent-linearization-of-the-unsaturated-residual">30.4.4 Consistent linearization of the unsaturated residual</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#element-residuals-and-jacobian">30.4.5 Element residuals and Jacobian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mixed-element-stability-and-pressure-stabilization">30.4.6 Mixed-element stability and pressure stabilization</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#constitutive-integration-of-the-skeleton">30.5 Constitutive integration of the skeleton</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#terms-affected-by-the-constitutive-update">30.5.1 Terms affected by the constitutive update</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#yield-functions-flow-rules-and-return-mapping">30.5.2 Yield functions, flow rules and return mapping</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#solution-procedure-and-numerical-considerations">30.6 Solution procedure and numerical considerations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#degrees-of-freedom-and-stored-states">30.6.1 Degrees of freedom and stored states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#initial-equilibrium-and-undrained-loading">30.6.2 Initial equilibrium and undrained loading</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#integration-point-evaluation-and-assembly">30.6.3 Integration-point evaluation and assembly</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dirichlet-conditions-and-seepage-faces">30.6.4 Dirichlet conditions and seepage faces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nonlinear-iteration-and-linear-solvers">30.6.5 Nonlinear iteration and linear solvers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#water-balance-and-output">30.6.6 Water balance and output</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#coupled-analysis-of-an-embankment">30.7 Coupled analysis of an embankment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#comparing-abaqus-and-plaxis-sign-conventions">30.8 Comparing Abaqus and PLAXIS sign conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-reference-implementation-and-material-point-verification">30.9 Python reference implementation and material-point verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#proposed-hyfeast-implementation">30.10 Proposed Hyfeast implementation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#connections-to-existing-hyfeast-features">30.10.1 Connections to existing Hyfeast features</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#benchmarks-and-diagnostic-checks">30.11 Benchmarks and diagnostic checks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#finite-difference-check-of-the-element-jacobian">30.11.1 Finite-difference check of the element Jacobian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#terzaghi-one-dimensional-consolidation">30.11.2 Terzaghi one-dimensional consolidation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#multidimensional-consolidation-of-a-cryer-sphere">30.11.3 Multidimensional consolidation of a Cryer sphere</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unsaturated-drainage-of-a-liakopoulos-column">30.11.4 Unsaturated drainage of a Liakopoulos column</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#diagnostic-checks">30.11.5 Diagnostic checks</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#glossary">30.12 Glossary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">30.13 References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#appendix-a-equations-for-implementation">30.14 Appendix A. Equations for implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#appendix-b-sign-convention-examples">30.15 Appendix B. Sign-convention examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#appendix-c-alternative-pressure-and-boundary-conventions">30.16 Appendix C. Alternative pressure and boundary conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-30 Coupled Flow-Stress Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-30-coupled-flow-stress-analysis">
+<h1>TM-30 Coupled Flow-Stress Analysis<a class="headerlink" href="#tm-30-coupled-flow-stress-analysis" title="Link to this heading"></a></h1>
+<!-- Source: TM-30.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T05:22:11.313312Z -->
+<section id="theoretical-background">
+<span id="301-theoretical-background"></span><h2>30.1 Theoretical background<a class="headerlink" href="#theoretical-background" title="Link to this heading"></a></h2>
+<section id="from-solid-mechanics-to-coupled-soil-analysis">
+<span id="3011-from-solid-mechanics-to-coupled-soil-analysis"></span><h3>30.1.1 From solid mechanics to coupled soil analysis<a class="headerlink" href="#from-solid-mechanics-to-coupled-soil-analysis" title="Link to this heading"></a></h3>
+<p>A single-phase solid analysis solves for displacement, obtains strain from the displacement gradient and evaluates stress with a constitutive law. In soil, solid particles, water and air share the same bulk volume. Pore pressure and, in unsaturated soil, suction and saturation affect the stress carried by the skeleton. Applying the total mixture stress directly to a skeleton model can therefore give incorrect deformations and strengths.</p>
+<p>Coupled analysis solves for skeleton displacement and pore-water pressure. Linear Biot poroelasticity provides the saturated starting point. Unsaturated conditions require a retention curve and a hydraulic conductivity function. Effective-stress models such as Mohr–Coulomb, Drucker–Prager, Hardening Soil and Modified Cam-Clay extend the description to nonlinear skeleton behavior.</p>
+<p class="caption-above"><strong>Table 30.1</strong> Primary unknowns for each type of porous-medium analysis</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Analysis</p></th>
+<th class="head"><p>Primary unknowns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Single-phase solid</p></td>
+<td><p>Displacement u</p></td>
+</tr>
+<tr class="row-odd"><td><p>Seepage</p></td>
+<td><p>Pore pressure p (pressure formulation)</p></td>
+</tr>
+<tr class="row-even"><td><p>Coupled flow and stress</p></td>
+<td><p>Displacement u and pressure p. Saturation S(p) follows from the retention curve.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Saturation follows from the retention curve at the current pressure. Displacement and pressure are independent unknowns, while saturation is a dependent material quantity.</p>
+<p>Coupling acts in both directions. Pressure changes alter the effective stress required for total-stress equilibrium. Skeleton volume changes alter water storage and drive flow. Rapid unloading during excavation, for example, can produce negative excess pressure before water enters. A rigid-skeleton seepage calculation or a one-way transfer of steady pressures cannot reproduce that transient.</p>
+<p>A representative elementary volume contains enough grains and pores to define averaged fields (<strong class="tm-ref">Figure 30.1</strong>). Porosity <span class="math notranslate nohighlight">\(\phi\)</span>, water saturation <span class="math notranslate nohighlight">\(S\)</span> and volumetric water content <span class="math notranslate nohighlight">\(\theta = \phi S\)</span> describe the phase fractions. Skeleton displacement and water pressure are independent continuum fields.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image001.png"><img alt="" src="../../Theory/media/TM-30/image001.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.1</strong> Representative volume and phase volume fractions</p>
+<p>The formulation assumes small strains, isothermal conditions and quasistatic equilibrium. Inertia and interphase mass transfer are neglected. In the unsaturated model, grains and water are incompressible, air pressure remains atmospheric and the retention curve has no hysteresis. The air can move while its pressure remains prescribed.</p>
+</section>
+<section id="grains-skeleton-and-pore-fluid">
+<span id="3012-grains-skeleton-and-pore-fluid"></span><h3>30.1.2 Grains, skeleton and pore fluid<a class="headerlink" href="#grains-skeleton-and-pore-fluid" title="Link to this heading"></a></h3>
+<p>A grain is an individual particle. The skeleton is the macroscopic network through which the contacting particles carry load.</p>
+<p>Individual quartz grains have elastic moduli on the order of tens of GPa, whereas the modulus of a sand deposit may be tens to hundreds of MPa. Grain rearrangement, rotation, sliding and deformation at contacts account for much of the difference.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image002.png"><img alt="" src="../../Theory/media/TM-30/image002.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.2</strong> Individual grains and the load-bearing skeleton</p>
+<p class="caption-above"><strong>Table 30.2</strong> Grains, skeleton and pore fluid</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constituent</p></th>
+<th class="head"><p>Definition</p></th>
+<th class="head"><p>Structural analogy</p></th>
+<th class="head"><p>Role in the model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grain</p></td>
+<td><p>Individual solid particle</p></td>
+<td><p>Single brick</p></td>
+<td><p>Grain bulk modulus contributes to the Biot coefficient.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Skeleton</p></td>
+<td><p>Network of contacting grains</p></td>
+<td><p>Masonry or truss</p></td>
+<td><p>Carries effective stress and governs stiffness and yielding.</p></td>
+</tr>
+<tr class="row-even"><td><p>Pore fluid</p></td>
+<td><p>Water in the voids</p></td>
+<td><p>Internal pressure field</p></td>
+<td><p>Transmits pore pressure and contributes to Darcy flow and storage.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Soil stiffness parameters describe the skeleton. Examples include the secant and unloading moduli in Hardening Soil and the compression and swelling indices in Cam-Clay. Confinement, density, drainage, saturation and stress history can change the measured stiffness.</p>
+</section>
+<section id="physical-meaning-of-effective-stress">
+<span id="3013-physical-meaning-of-effective-stress"></span><h3>30.1.3 Physical meaning of effective stress<a class="headerlink" href="#physical-meaning-of-effective-stress" title="Link to this heading"></a></h3>
+<p>Total stress enters mixture equilibrium. Effective stress is the stress used to update the skeleton constitutive law. In a saturated medium the pore-pressure contribution is isotropic.</p>
+<p>At fixed total stress, increasing positive pore pressure reduces the effective normal compression. A lower effective confinement can reduce frictional resistance. Stiffness and stability then depend on the material model, stress path and boundary conditions.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image003.png"><img alt="" src="../../Theory/media/TM-30/image003.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.3</strong> Partition of total compressive stress</p>
+<p>For a saturated soil with unit Biot coefficient, 100 kPa of total compression and 40 kPa of pore pressure leave 60 kPa of effective compression. The physical partition is the same with either tensor sign convention.</p>
+<p>With compression-positive normal stresses, the effective compression is <span class="math notranslate nohighlight">\(100-40=60\)</span> kPa.</p>
+<p>Cyclic loading of susceptible saturated soils can build excess pore pressure and greatly reduce effective confinement and shear resistance. Predicting cyclic liquefaction requires a constitutive description of the associated stress and strain history.</p>
+</section>
+<section id="signs-and-notation">
+<span id="3014-signs-and-notation"></span><h3>30.1.4 Signs and notation<a class="headerlink" href="#signs-and-notation" title="Link to this heading"></a></h3>
+<p>Stress and strain are positive in tension, while pore pressure is positive in compression. Under this convention the saturated Biot effective-stress relation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\sigma} = \boldsymbol{\sigma}' - bp\mathbf{I},\quad\boldsymbol{\sigma}' = \boldsymbol{\sigma} + bp\mathbf{I}
+
+\]</div><span class="equation-number">(30.1)</span></div>
+<p>Here the two stress tensors are total Cauchy stress and skeleton effective stress, respectively. The scalar pore pressure is positive in compression and the identity tensor makes its stress contribution isotropic. A unit Biot coefficient recovers Terzaghi’s principle. In a compression-positive normal-stress convention one subtracts pressure from total compression. Convert external output to a common convention before comparison.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image004.png"><img alt="" src="../../Theory/media/TM-30/image004.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.4</strong> Effective stress with tension-positive stress and compression-positive water pressure</p>
+<p>The notation follows the Python core. <strong class="tm-ref">Table 30.3</strong> and <strong class="tm-ref">Table 30.4</strong> distinguish the symbols used here from those in TM-29 and the earlier TM-30. In particular, the VG exponents, Biot coefficient, porosity, pressure storage and residual saturation denote different properties.</p>
+<p class="caption-above"><strong>Table 30.3</strong> Symbols and dimensions</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Dimension</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{u},\boldsymbol{\varepsilon},\varepsilon_{v}\)</span></p></td>
+<td><p>L, –, –</p></td>
+<td><p>Skeleton displacement, small strain and volumetric strain <span class="math notranslate nohighlight">\(\varepsilon_{v} = tr\boldsymbol{\varepsilon} = \nabla \cdot \mathbf{u}\)</span>. Tension and expansion are positive.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\boldsymbol{\sigma},\boldsymbol{\sigma}'\)</span></p></td>
+<td><p>ML⁻¹T⁻²</p></td>
+<td><p>Total and effective stress. Tension is positive.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(p,s\)</span></p></td>
+<td><p>ML⁻¹T⁻²</p></td>
+<td><p>Gauge pore pressure (positive in compression) and suction <span class="math notranslate nohighlight">\(s = - p\)</span> at atmospheric air pressure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\phi,S,S_{e},S_{r}\)</span></p></td>
+<td><p>–</p></td>
+<td><p>Porosity, actual saturation, effective saturation and residual saturation.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{K}_{h},\mathbf{k},\boldsymbol{\kappa}\)</span></p></td>
+<td><p>LT⁻¹, L², M⁻¹L³T</p></td>
+<td><p>Hydraulic conductivity, intrinsic permeability and hydraulic mobility <span class="math notranslate nohighlight">\(\boldsymbol{\kappa} = k_{r}\mathbf{k}/\mu_{w}\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(b,m\)</span></p></td>
+<td><p>–, M⁻¹LT²</p></td>
+<td><p>Biot coefficient and pressure storage at fixed strain.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(K_{d},G,M\)</span></p></td>
+<td><p>ML⁻¹T⁻²</p></td>
+<td><p>Drained bulk modulus, shear modulus and constrained modulus <span class="math notranslate nohighlight">\(M = K_{d} + 4G/3\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S_{p},(k_{r})_{p}\)</span></p></td>
+<td><p>M⁻¹LT²</p></td>
+<td><p><span class="math notranslate nohighlight">\(dS/dp\)</span>, <span class="math notranslate nohighlight">\(dk_{r}/dp\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta,\delta\)</span></p></td>
+<td><p>Operators</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta\)</span> denotes a time-step increment. <span class="math notranslate nohighlight">\(\delta\)</span> denotes a Newton correction or directional variation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 30.4</strong> Notation across manuals and the Python reference</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Earlier TM-30</p></th>
+<th class="head"><p>TM-29</p></th>
+<th class="head"><p>This volume</p></th>
+<th class="head"><p>Python core</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Biot coefficient</p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha\)</span></p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(b\)</span></p></td>
+<td><p>b</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pressure storage</p></td>
+<td><p><span class="math notranslate nohighlight">\(1/M\)</span> (M is the Biot modulus)</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(m\)</span></p></td>
+<td><p>m</p></td>
+</tr>
+<tr class="row-even"><td><p>Constrained modulus</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(M\)</span></p></td>
+<td><p>M (example)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Porosity</p></td>
+<td><p><span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\phi\)</span></p></td>
+<td><p>phi0</p></td>
+</tr>
+<tr class="row-even"><td><p>Actual saturation</p></td>
+<td><p><span class="math notranslate nohighlight">\(S_{r}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(S_{r}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(S\)</span></p></td>
+<td><p>S</p></td>
+</tr>
+<tr class="row-odd"><td><p>Residual saturation</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(\theta_{r}/\theta_{s}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(S_{r}\)</span></p></td>
+<td><p>Sr</p></td>
+</tr>
+<tr class="row-even"><td><p>Pore pressure</p></td>
+<td><p><span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(u_{w}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>p</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hydraulic conductivity</p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{K}_{h}\)</span></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>Intrinsic permeability</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p>K</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{k}\)</span></p></td>
+<td><p>intrinsic_k</p></td>
+</tr>
+<tr class="row-odd"><td><p>VG pressure scale</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha\)</span> (= <span class="math notranslate nohighlight">\(1/s_{\alpha}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(s_{\alpha}\)</span></p></td>
+<td><p>pressure_scale</p></td>
+</tr>
+<tr class="row-even"><td><p>VG exponents</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(n,m\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n_{v},m_{v}\)</span></p></td>
+<td><p>n, m (internal)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean effective stress</p></td>
+<td><p><span class="math notranslate nohighlight">\(p'\)</span> (compression positive)</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(p'\)</span> (tension positive)</p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="poroelasticity-of-saturated-soil">
+<span id="302-poroelasticity-of-saturated-soil"></span><h2>30.2 Poroelasticity of saturated soil<a class="headerlink" href="#poroelasticity-of-saturated-soil" title="Link to this heading"></a></h2>
+<section id="biot-coefficient-and-skeleton-elasticity">
+<span id="3021-biot-coefficient-and-skeleton-elasticity"></span><h3>30.2.1 Biot coefficient and skeleton elasticity<a class="headerlink" href="#biot-coefficient-and-skeleton-elasticity" title="Link to this heading"></a></h3>
+<p>Terzaghi’s relation takes the Biot coefficient as one. In a saturated Biot medium the coefficient can be less than one because the grains themselves are compressible.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+b = 1 - \frac{K_{d}}{K_{s}}
+
+\]</div><span class="equation-number">(30.2)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(K_{d}\)</span> is the drained skeleton bulk modulus and <span class="math notranslate nohighlight">\(K_{s}\)</span> is the grain bulk modulus. For many soils <span class="math notranslate nohighlight">\(K_{d} \ll K_{s}\)</span>, so <span class="math notranslate nohighlight">\(b \approx 1\)</span>. In stiff rock the ratio may be appreciable.</p>
+<p class="caption-above"><strong>Table 30.5</strong> Biot coefficient and relative skeleton stiffness</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Material</p></th>
+<th class="head"><p>Relative compressibility</p></th>
+<th class="head"><p>Expected Biot coefficient</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Loose sand or clay</p></td>
+<td><p>Skeleton much softer than grains</p></td>
+<td><p>b close to 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Soft or porous rock</p></td>
+<td><p>Stiffer skeleton</p></td>
+<td><p>b may fall below 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Dense crystalline rock</p></td>
+<td><p>Drained skeleton stiffness may approach grain stiffness</p></td>
+<td><p>b can be appreciably below 1</p></td>
+</tr>
+</tbody>
+</table>
+<p>Relative to an equilibrated reference state <span class="math notranslate nohighlight">\((\mathbf{u}_{0},p_{0},{\boldsymbol{\sigma}'}_{0})\)</span>, the effective-stress increment of an isotropic linear elastic skeleton is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\sigma}' = {\boldsymbol{\sigma}'}_{0} + \mathbf{C}_{e}:\left\lbrack \boldsymbol{\varepsilon}(\mathbf{u}) - \boldsymbol{\varepsilon}(\mathbf{u}_{0}) \right\rbrack,\quad\mathbf{C}_{e}:\boldsymbol{\varepsilon} = 2G\boldsymbol{\varepsilon} + \lambda tr(\boldsymbol{\varepsilon})\mathbf{I},\quad\lambda = K_{d} - \frac{2G}{3}
+
+\]</div><span class="equation-number">(30.3)</span></div>
+<p>The material routine updates effective stress. The equilibrium equation includes the pressure contribution. The elasticity relations <span class="math notranslate nohighlight">\(G = E/\lbrack 2(1 + \nu)\rbrack\)</span> and <span class="math notranslate nohighlight">\(K_{d} = E/\lbrack 3(1 - 2\nu)\rbrack\)</span> use drained Young’s modulus and Poisson’s ratio.</p>
+<blockquote>
+<div><p><strong>Drained skeleton stiffness</strong></p>
+<p>Incompressible grains can rearrange as pore space contracts, giving a finite drained bulk modulus. Water mass balance and the pressure degree of freedom supply the undrained volume constraint. Use the drained skeleton Poisson ratio.</p>
+</div></blockquote>
+</section>
+<section id="darcy-flux-and-pressure">
+<span id="3022-darcy-flux-and-pressure"></span><h3>30.2.2 Darcy flux and pressure<a class="headerlink" href="#darcy-flux-and-pressure" title="Link to this heading"></a></h3>
+<p>Darcy flux is water discharge relative to the skeleton per unit bulk cross-sectional area. The pore-scale relative velocity uses the water-filled area instead. The pressure and head forms of Darcy’s law are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{q} = - \frac{\mathbf{k}}{\mu_{w}} \cdot \left( \nabla p - \rho_{w}\mathbf{g} \right) = - \mathbf{K}_{h} \cdot \nabla\left( \frac{p}{\gamma_{w}} + z \right),\quad\gamma_{w} = \rho_{w}g,\quad\mathbf{g} = - g\mathbf{e}_{z}
+
+\]</div><span class="equation-number">(30.4)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{h} = \frac{\gamma_{w}}{\mu_{w}}\mathbf{k},\quad\frac{\mathbf{k}}{\mu_{w}} = \frac{\mathbf{K}_{h}}{\gamma_{w}}
+
+\]</div><span class="equation-number">(30.5)</span></div>
+<p>Hydraulic conductivity <span class="math notranslate nohighlight">\(\mathbf{K}_{h}\)</span> has dimensions of length per time and intrinsic permeability <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> has dimensions of area. The seepage material inputs hydraulic conductivity and water unit weight, giving mobility <span class="math notranslate nohighlight">\(\boldsymbol{\kappa} = k_{r}\mathbf{K}_{h}/\gamma_{w}\)</span>. Hydrostatic balance <span class="math notranslate nohighlight">\(\nabla p = \rho_{w}\mathbf{g}\)</span> gives zero Darcy flux.</p>
+</section>
+<section id="phase-mass-balances-and-storage">
+<span id="3023-phase-mass-balances-and-storage"></span><h3>30.2.3 Phase mass balances and storage<a class="headerlink" href="#phase-mass-balances-and-storage" title="Link to this heading"></a></h3>
+<p>Solid and water mass per unit mixture volume are <span class="math notranslate nohighlight">\((1 - \phi)\rho_{s}\)</span> and <span class="math notranslate nohighlight">\(\phi\rho_{w}\)</span>. Following the skeleton and using <span class="math notranslate nohighlight">\(\mathbf{v}_{s} = \dot{\mathbf{u}}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{q} = \phi(\mathbf{v}_{w} - \mathbf{v}_{s})\)</span> gives the two phase balances below.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(1 - \phi){\dot{\rho}}_{s} - \dot{\phi}\rho_{s} + (1 - \phi)\rho_{s}\nabla \cdot \dot{\mathbf{u}} = 0
+
+\]</div><span class="equation-number">(30.6)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\phi}\rho_{w} + \phi{\dot{\rho}}_{w} + \phi\rho_{w}\nabla \cdot \dot{\mathbf{u}} + \nabla \cdot (\rho_{w}\mathbf{q}) = 0
+
+\]</div><span class="equation-number">(30.7)</span></div>
+<p>For incompressible grains and water, Eq. (30.6) gives <span class="math notranslate nohighlight">\(\dot{\phi} = (1 - \phi)\nabla \cdot \dot{\mathbf{u}}\)</span>. Substitution into Eq. (30.7) combines porosity change and advection with the skeleton.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla \cdot \dot{\mathbf{u}} + \nabla \cdot \mathbf{q} = 0
+
+\]</div><span class="equation-number">(30.8)</span></div>
+<p>Water can leave as the skeleton contracts even when neither constituent is compressible. The skeleton volume change supplies the storage contribution and Eq. (30.2) gives a unit Biot coefficient.</p>
+<p>In saturated linear Biot theory, both volumetric strain and pore pressure contribute to the change in fluid content. Including constituent compressibility and the linear poroelastic constitutive relations gives the following rate law.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\zeta} = b{\dot{\varepsilon}}_{v} + m\dot{p}
+
+\]</div><span class="equation-number">(30.9)</span></div>
+<p>Volumetric strain controls the first contribution. Pressure storage at fixed strain is the reciprocal of the Biot modulus and describes the contribution from grain and water compressibility.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+m = \frac{b - \phi}{K_{s}} + \frac{\phi}{K_{w}}
+
+\]</div><span class="equation-number">(30.10)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\phi\)</span> is porosity and <span class="math notranslate nohighlight">\(K_{w}\)</span> is the water bulk modulus. The high bulk modulus of water means a small volumetric strain under locally undrained loading can produce a substantial pressure change.</p>
+</section>
+<section id="equilibrium-and-fluid-continuity">
+<span id="3024-equilibrium-and-fluid-continuity"></span><h3>30.2.4 Equilibrium and fluid continuity<a class="headerlink" href="#equilibrium-and-fluid-continuity" title="Link to this heading"></a></h3>
+<p>Mechanical equilibrium and water mass balance are coupled through effective stress and fluid storage.</p>
+<p>Combine <span class="math notranslate nohighlight">\(\nabla \cdot \boldsymbol{\sigma} + \rho\mathbf{g} = \mathbf{0}\)</span> and <span class="math notranslate nohighlight">\(\dot{\zeta} + \nabla \cdot \mathbf{q} = 0\)</span> with Darcy’s law, Eq. (30.4). The driving force can be written using total head or pressure and gravity. A fluid source contributes to the right-hand side of mass balance. Rigid-skeleton seepage omits the volumetric strain-rate term.</p>
+<p>For a saturated linear material without a fluid source, these relations give</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla \cdot \left( \boldsymbol{\sigma}' - bp\mathbf{I} \right) + \rho\mathbf{g} = \mathbf{0},\quad\rho = (1 - \phi)\rho_{s} + \phi\rho_{w}
+
+\]</div><span class="equation-number">(30.11)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+m\dot{p} + b\nabla \cdot \dot{\mathbf{u}} - \nabla \cdot \left\lbrack \frac{\mathbf{k}}{\mu_{w}} \cdot \left( \nabla p - \rho_{w}\mathbf{g} \right) \right\rbrack = 0
+
+\]</div><span class="equation-number">(30.12)</span></div>
+<p>Pressure enters mechanical equilibrium through the total stress, while the skeleton volumetric strain rate enters fluid mass balance.</p>
+<p>Prescribe the initial state <span class="math notranslate nohighlight">\((\mathbf{u}_{0},p_{0})\)</span>. Partition the mechanical and hydraulic boundaries separately and take outward water flux as positive.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u} = \widehat{\mathbf{u}}\ on\ \Gamma_{u},\quad\boldsymbol{\sigma} \cdot \mathbf{n} = \widehat{\mathbf{t}}\ on\ \Gamma_{t},\quad p = \widehat{p}\ on\ \Gamma_{p},\quad\mathbf{q} \cdot \mathbf{n} = \widehat{q}\ on\ \Gamma_{q}
+
+\]</div><span class="equation-number">(30.13)</span></div>
+<p>A mechanical condition and a hydraulic condition can share a face. Select either flux or pressure for each hydraulic boundary degree of freedom. On an exposed submerged face, impose <span class="math notranslate nohighlight">\(p = p_{ext}\)</span> and the external total traction <span class="math notranslate nohighlight">\(\widehat{\mathbf{t}} = - p_{ext}\mathbf{n}\)</span>. With a unit Biot coefficient, the corresponding effective traction vanishes.</p>
+</section>
+<section id="drainage-and-consolidation">
+<span id="3025-drainage-and-consolidation"></span><h3>30.2.5 Drainage and consolidation<a class="headerlink" href="#drainage-and-consolidation" title="Link to this heading"></a></h3>
+<p>Under drained loading, excess pore pressure has time to dissipate and the long-term response follows the drained skeleton stiffness. Under locally undrained loading, a volume change creates a pressure response.</p>
+<p>Undrained loading can increase the apparent bulk stiffness of the mixture while elevated pore pressure reduces effective confinement and frictional strength. The two effects describe different mechanical quantities.</p>
+<p class="caption-above"><strong>Table 30.6</strong> Response under different drainage conditions</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p>Water movement</p></th>
+<th class="head"><p>Pressure response</p></th>
+<th class="head"><p>Mechanical response</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Drained</p></td>
+<td><p>Water can leave or enter</p></td>
+<td><p>Excess pressure dissipates</p></td>
+<td><p>Long-term deformation follows the drained skeleton response.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undrained</p></td>
+<td><p>Negligible local fluid exchange</p></td>
+<td><p>A load increment can generate excess pressure.</p></td>
+<td><p>The mixture can appear stiffer in bulk compression.</p></td>
+</tr>
+<tr class="row-even"><td><p>Partially drained</p></td>
+<td><p>Partial drainage during loading</p></td>
+<td><p>Time-dependent consolidation</p></td>
+<td><p>Response depends on conductivity, drainage length and loading time.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Terzaghi consolidation follows for saturated, small-strain, laterally confined linear elasticity and constant permeability. Once the axial total stress is held constant, <span class="math notranslate nohighlight">\({\dot{\varepsilon}}_{v} = (b/M)\dot{p}\)</span>. Eliminating the displacement from Eq. (30.12) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( m + \frac{b^{2}}{M} \right)\dot{p} - \frac{k}{\mu_{w}}\frac{\partial^{2}p}{\partial y^{2}} = 0,\quad c_{v} = \frac{k/\mu_{w}}{m + b^{2}/M}
+
+\]</div><span class="equation-number">(30.14)</span></div>
+<p>With <span class="math notranslate nohighlight">\(b = 1\)</span> and <span class="math notranslate nohighlight">\(m = 0\)</span>, <span class="math notranslate nohighlight">\(c_{v} = Mk/\mu_{w}\)</span>. The effective storage term <span class="math notranslate nohighlight">\(b^{2}/M\)</span> results from eliminating displacement. The mixed equations already contain this effect through skeleton deformation. Using a seepage storage coefficient that also includes skeleton compressibility would count it twice.</p>
+<blockquote>
+<div><p><strong>Specific storage and coupled storage</strong></p>
+<p>The seepage input Ss can include skeleton compressibility. The pressure storage in Eq. (30.10) is evaluated at fixed strain. Unit conversion alone cannot relate the two. An impervious boundary prevents external flux but allows water to redistribute within the enclosed region.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="coupled-behavior-of-unsaturated-soil">
+<span id="303-coupled-behavior-of-unsaturated-soil"></span><h2>30.3 Coupled behavior of unsaturated soil<a class="headerlink" href="#coupled-behavior-of-unsaturated-soil" title="Link to this heading"></a></h2>
+<p>Water and air share the pores. Saturation influences storage and effective stress. The following model assumes <span class="math notranslate nohighlight">\(b = 1\)</span>, <span class="math notranslate nohighlight">\(m = 0\)</span> and atmospheric gauge air pressure <span class="math notranslate nohighlight">\(p_{a} = 0\)</span>.</p>
+<section id="saturation-and-hydraulic-constitutive-laws">
+<span id="3031-saturation-and-hydraulic-constitutive-laws"></span><h3>30.3.1 Saturation and hydraulic constitutive laws<a class="headerlink" href="#saturation-and-hydraulic-constitutive-laws" title="Link to this heading"></a></h3>
+<p>The van Genuchten–Mualem relations below apply for <span class="math notranslate nohighlight">\(p &lt; 0\)</span> with pressure scale <span class="math notranslate nohighlight">\(s_{\alpha}\)</span>. On the saturated branch <span class="math notranslate nohighlight">\(p \geq 0\)</span>, <span class="math notranslate nohighlight">\(S = k_{r} = 1\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+S_{e}(p) = \left\lbrack 1 + \left( \frac{- p}{s_{\alpha}} \right)^{n_{v}} \right\rbrack^{- m_{v}},\quad m_{v} = 1 - \frac{1}{n_{v}}
+
+\]</div><span class="equation-number">(30.15)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+S(p) = S_{r} + (1 - S_{r})S_{e}(p),\quad k_{r}(p) = S_{e}^{1/2}\left\lbrack 1 - \left( 1 - S_{e}^{1/m_{v}} \right)^{m_{v}} \right\rbrack^{2}
+
+\]</div><span class="equation-number">(30.16)</span></div>
+<p>Coupling uses actual saturation, not its normalized effective value. From TM-29 water contents use <span class="math notranslate nohighlight">\(\phi = \theta_{s}\)</span>, <span class="math notranslate nohighlight">\(S = \theta/\theta_{s}\)</span> and <span class="math notranslate nohighlight">\(S_{r} = \theta_{r}/\theta_{s}\)</span>. The pressure-based scale is <span class="math notranslate nohighlight">\(s_{\alpha} = 1/a_{VG}\)</span>. For a head-based parameter <span class="math notranslate nohighlight">\(\alpha_{h}\)</span>, use <span class="math notranslate nohighlight">\(s_{\alpha} = \gamma_{w}/\alpha_{h}\)</span>. Apply the same unit conversion to the pressure derivative.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+S_{p} = \frac{dS}{dp} = - \frac{dS}{ds} = \frac{(1 - S_{r})m_{v}n_{v}}{s_{\alpha}}\left( \frac{- p}{s_{\alpha}} \right)^{n_{v} - 1}\left\lbrack 1 + \left( \frac{- p}{s_{\alpha}} \right)^{n_{v}} \right\rbrack^{- m_{v} - 1} \geq 0
+
+\]</div><span class="equation-number">(30.17)</span></div>
+</section>
+<section id="behavior-near-saturation">
+<span id="3032-behavior-near-saturation"></span><h3>30.3.2 Behavior near saturation<a class="headerlink" href="#behavior-near-saturation" title="Link to this heading"></a></h3>
+<p>On the saturated branch of the unmodified law, saturation and relative conductivity equal one and their pressure derivatives vanish. For the default VG exponent relation, the conductivity slope diverges from the dry side for <span class="math notranslate nohighlight">\(1&lt;n_v&lt;2\)</span>. At <span class="math notranslate nohighlight">\(n_v=2\)</span> it has a finite one-sided jump. TM-29 describes the air-entry treatment. Compare its corrected values and derivatives on the same branch. The Python reference uses the unmodified law. Hyfeast applies the relative air-entry correction for <span class="math notranslate nohighlight">\(n_v\le2\)</span> (default 0.05). On the resulting saturated branch <span class="math notranslate nohighlight">\(p\ge -s_E\)</span>, take <span class="math notranslate nohighlight">\(S=k_r=1\)</span> with zero pressure derivatives. Discard the seepage capacity and water content above saturation arising from specific storage. On the unsaturated branch divide the water-content slope by saturated water content.</p>
+<p>After clipping or regularization, differentiate the function actually used. Test derivatives by centered differences inside a smooth branch and separately by one-sided limits at branch boundaries.</p>
+</section>
+<section id="bishop-effective-stress">
+<span id="3033-bishop-effective-stress"></span><h3>30.3.3 Bishop effective stress<a class="headerlink" href="#bishop-effective-stress" title="Link to this heading"></a></h3>
+<p>With unit Biot coefficient, Bishop’s relation is <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}' = \boldsymbol{\sigma} + p_{a}\mathbf{I} - \chi(p_{a} - p)\mathbf{I}\)</span>. Taking the volume-weighted pore pressure <span class="math notranslate nohighlight">\(\overline{p} = Sp + (1 - S)p_{a}\)</span> gives <span class="math notranslate nohighlight">\(\chi = S\)</span>, and atmospheric gauge air pressure gives the following expression.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\sigma} = \boldsymbol{\sigma}' - S(p)p\mathbf{I},\quad\frac{d(Sp)}{dp} = S + pS_{p}
+
+\]</div><span class="equation-number">(30.18)</span></div>
+<p>The choice <span class="math notranslate nohighlight">\(\chi = S\)</span> is a constitutive assumption. The pressure contribution is nonlinear even for constant elastic moduli. Its tangent must include the derivative of the product of saturation and pressure. Evaluate retention at the actual gauge water pressure.</p>
+<p>At constant mean total stress and with self-weight changes neglected, linear elasticity gives <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v} = \Delta(Sp)/K_{d}\)</span>. A wetting path with <span class="math notranslate nohighlight">\(\Delta(Sp) &gt; 0\)</span> predicts elastic expansion. Irreversible wetting collapse requires additional constitutive behavior.</p>
+</section>
+<section id="water-mass-balance">
+<span id="3034-water-mass-balance"></span><h3>30.3.4 Water mass balance<a class="headerlink" href="#water-mass-balance" title="Link to this heading"></a></h3>
+<p>For incompressible water at partial saturation the balance becomes <span class="math notranslate nohighlight">\(d(\phi S)/dt + \phi S\nabla \cdot \dot{\mathbf{u}} + \nabla \cdot \mathbf{q} = 0\)</span>. Expand the product and substitute <span class="math notranslate nohighlight">\(\dot{\phi} = (1 - \phi)\nabla \cdot \dot{\mathbf{u}}\)</span> to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi\dot{S} + S\nabla \cdot \dot{\mathbf{u}} + \nabla \cdot \mathbf{q} = 0
+
+\]</div><span class="equation-number">(30.19)</span></div>
+<p>The term <span class="math notranslate nohighlight">\(S\nabla \cdot \dot{\mathbf{u}}\)</span> represents water storage due to skeleton volume change. Adding pressure storage to a rigid-skeleton seepage balance alone omits this term.</p>
+</section>
+<section id="strong-form-and-limiting-cases">
+<span id="3035-strong-form-and-limiting-cases"></span><h3>30.3.5 Strong form and limiting cases<a class="headerlink" href="#strong-form-and-limiting-cases" title="Link to this heading"></a></h3>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla \cdot \left\lbrack \boldsymbol{\sigma}'(\mathbf{u}) - S(p)p\mathbf{I} \right\rbrack + \rho(p)\mathbf{g} = \mathbf{0},\quad\rho(p) = (1 - \phi)\rho_{s} + \phi S(p)\rho_{w}
+
+\]</div><span class="equation-number">(30.20)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi\dot{S}(p) + S(p)\nabla \cdot \dot{\mathbf{u}} - \nabla \cdot \left\lbrack \boldsymbol{\kappa}(p) \cdot \left( \nabla p - \rho_{w}\mathbf{g} \right) \right\rbrack = 0,\quad\boldsymbol{\kappa}(p) = \frac{k_{r}(p)}{\mu_{w}}\mathbf{k}
+
+\]</div><span class="equation-number">(30.21)</span></div>
+<p>At complete saturation with unit relative permeability and zero saturation slope, the equations recover saturated Biot theory with incompressible constituents. Fixing displacement gives a Richards-type pressure formulation, comparable to TM-29 with matching hydraulic and storage laws. Integrate over the reference region and use initial porosity in coefficients while retaining the volumetric strain rate. Set the seepage input Ss to zero in this comparison. Nonzero Ss adds saturated storage that the incompressible coupled model omits.</p>
+<p>At steady state the saturation and skeleton displacement rates vanish. If hydraulic properties and boundaries are independent of deformation, solve steady seepage first and equilibrium second. Transient coupling matters during changes in load or water level.</p>
+</section>
+</section>
+<section id="mixed-displacementpressure-finite-elements">
+<span id="304-mixed-displacementpressure-finite-elements"></span><h2>30.4 Mixed displacement–pressure finite elements<a class="headerlink" href="#mixed-displacementpressure-finite-elements" title="Link to this heading"></a></h2>
+<p>Interpolate displacement and pore pressure independently. A mixed element carries mechanical and hydraulic degrees of freedom.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image005.png"><img alt="" src="../../Theory/media/TM-30/image005.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.5</strong> Coupling between displacement and pore pressure</p>
+<section id="weak-form-and-residuals">
+<span id="3041-weak-form-and-residuals"></span><h3>30.4.1 Weak form and residuals<a class="headerlink" href="#weak-form-and-residuals" title="Link to this heading"></a></h3>
+<p>Assemble mechanical equilibrium with total stress. The material routine supplies effective stress, so the internal work separates into skeleton and pressure contributions. Let <span class="math notranslate nohighlight">\(\boldsymbol{\eta}\)</span> be the displacement test function and <span class="math notranslate nohighlight">\(w\)</span> the pressure test function.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{u}(\boldsymbol{\eta}) = \int_{\Omega}{\boldsymbol{\varepsilon}(\boldsymbol{\eta}):\boldsymbol{\sigma}' dV} - \int_{\Omega}{(\nabla \cdot \boldsymbol{\eta})SpdV} - \int_{\Omega}{\boldsymbol{\eta} \cdot \rho\mathbf{g}dV} - \int_{\Gamma_{t}}{\boldsymbol{\eta} \cdot \widehat{\mathbf{t}}dA} = 0
+
+\]</div><span class="equation-number">(30.22)</span></div>
+<p>The flow residual includes storage and deformation, Darcy flow and boundary discharge. Integration by parts gives a positive boundary term for an outward-positive prescribed flux.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{p}(w) = \int_{\Omega}{w\left( \phi_{0}\dot{S} + S\nabla \cdot \dot{\mathbf{u}} \right)dV} + \int_{\Omega}{\nabla w \cdot \boldsymbol{\kappa} \cdot \left( \nabla p - \rho_{w}\mathbf{g} \right)dV} + \int_{\Gamma_{q}}{w\widehat{q}dA} = 0
+
+\]</div><span class="equation-number">(30.23)</span></div>
+<p>The second term of Eq. (30.22) already includes the internal pressure contribution. When using total-stress equilibrium, adding a separate seepage body force would duplicate it. External water traction remains a distinct boundary load.</p>
+</section>
+<section id="time-discretization-and-saturation-increments">
+<span id="3042-time-discretization-and-saturation-increments"></span><h3>30.4.2 Time discretization and saturation increments<a class="headerlink" href="#time-discretization-and-saturation-increments" title="Link to this heading"></a></h3>
+<p>Apply backward Euler from the last converged state and multiply the flow residual by the time increment. Previous saturation and displacement remain fixed during Newton iterations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{p}^{n + 1}(w) = \int_{\Omega}{w\left\lbrack \phi_{0}(S_{n + 1} - S_{n}) + S_{n + 1}\Delta\varepsilon_{v} \right\rbrack dV} + \Delta t\int_{\Omega}{\nabla w \cdot \boldsymbol{\kappa}_{n + 1} \cdot \left( \nabla p_{n + 1} - \rho_{w}\mathbf{g} \right)dV} + \Delta t\int_{\Gamma_{q}}{w{\widehat{q}}_{n + 1}dA}
+
+\]</div><span class="equation-number">(30.24)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon_{v} = \nabla \cdot (\mathbf{u}_{n + 1} - \mathbf{u}_{n}),\quad S(p_{n + 1}) - S(p_{n}) \neq S_{p}(p_{n + 1})(p_{n + 1} - p_{n})
+
+\]</div><span class="equation-number">(30.25)</span></div>
+<p>Use the actual saturation difference in the residual and use <span class="math notranslate nohighlight">\(\delta S = S_{p}\delta p\)</span> only in its linearization. At constant reference porosity the water-content difference equals the storage difference used by a mixed-form Richards scheme (Celia et al., 1990). The end-point saturation multiplying the volumetric strain increment must also be retained. Replacing it with the increment of the product changes the discrete balance.</p>
+<p>Pseudo-time in a steady solve is a continuation parameter. Transient calculations require a physical loading history and time-step refinement. Backward Euler is first-order accurate. A stable step may still be inaccurate or exhibit spatial pressure oscillations.</p>
+</section>
+<section id="block-structure-of-the-saturated-system">
+<span id="3043-block-structure-of-the-saturated-system"></span><h3>30.4.3 Block structure of the saturated system<a class="headerlink" href="#block-structure-of-the-saturated-system" title="Link to this heading"></a></h3>
+<p>Using <span class="math notranslate nohighlight">\(\mathbf{u}^{h} = \mathbf{N}_{u}\mathbf{d}\)</span>, <span class="math notranslate nohighlight">\(p^{h} = \mathbf{N}_{p}\mathbf{P}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{D}_{v} = \mathbf{\iota}^{T}\mathbf{B}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{\iota} = (1,1,1,0,0,0)^{T}\)</span> gives the following block operators for saturated linear elasticity.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{gathered}
+\mathbf{K} = \int_{}{\mathbf{B}^{T}\mathbf{D}_{e}\mathbf{B}dV},\quad\mathbf{G} = \int_{}{\mathbf{D}_{v}^{T}b\mathbf{N}_{p}dV} \\
+\mathbf{C}_{p} = \int_{}{\mathbf{N}_{p}^{T}m\mathbf{N}_{p}dV},\quad\mathbf{H} = \int_{}{(\nabla\mathbf{N}_{p})^{T}\frac{\mathbf{k}}{\mu_{w}}(\nabla\mathbf{N}_{p})dV}
+\end{gathered}
+
+\]</div><span class="equation-number">(30.26)</span></div>
+<p>Absorb initial stress terms into the mechanical load vector. The unconstrained residuals and Newton correction then have the following form. The hydraulic load terms contain prescribed boundary flux and gravity.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}_{u} = \mathbf{K}\mathbf{d} - \mathbf{G}\mathbf{P} - \mathbf{f}_{u},\quad\mathbf{R}_{p} = \mathbf{G}^{T}(\mathbf{d} - \mathbf{d}_{n}) + \mathbf{C}_{p}(\mathbf{P} - \mathbf{P}_{n}) + \Delta t(\mathbf{H}\mathbf{P} + \mathbf{f}_{q} - \mathbf{f}_{g})
+
+\]</div><span class="equation-number">(30.27)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix}
+\mathbf{K} &amp; - \mathbf{G} \\
+\mathbf{G}^{T} &amp; \mathbf{C}_{p} + \Delta t\mathbf{H}
+\end{bmatrix}\begin{bmatrix}
+\delta\mathbf{d} \\
+\delta\mathbf{P}
+\end{bmatrix} = - \begin{bmatrix}
+\mathbf{R}_{u} \\
+\mathbf{R}_{p}
+\end{bmatrix}
+
+\]</div><span class="equation-number">(30.28)</span></div>
+<p class="caption-above"><strong>Table 30.7</strong> Blocks of the saturated displacement–pressure system</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Block</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{J}_{uu} = \mathbf{K}\)</span></p></td>
+<td><p>Skeleton tangent stiffness</p></td>
+<td><p>Derivative of the effective internal force with respect to displacement</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathbf{J}_{up} = - \mathbf{G}\)</span></p></td>
+<td><p>Pressure effect on equilibrium</p></td>
+<td><p>Derivative of the equivalent nodal pressure load, with residual sign</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{J}_{pu} = \mathbf{G}^{T}\)</span></p></td>
+<td><p>Volumetric strain in fluid balance</p></td>
+<td><p>Deformation contribution to storage</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathbf{J}_{pp} = \mathbf{C}_{p} + \Delta t\mathbf{H}\)</span></p></td>
+<td><p>Pressure storage and hydraulic conduction</p></td>
+<td><p>Diffusion and consolidation operator</p></td>
+</tr>
+</tbody>
+</table>
+<p>As pressure storage and time-scaled permeability both become small, pressure acts as a multiplier enforcing a volume constraint. The resulting saddle-point limit requires compatible displacement and pressure spaces.</p>
+<p>The off-diagonal signs in Eq. (30.28) make the displayed matrix nonsymmetric. Reversing the hydraulic row gives a symmetric indefinite matrix for the linear elastic problem with the usual constraints. Its indefiniteness rules out ordinary Cholesky or conjugate gradients. Unsaturated constitutive coupling introduces further asymmetry.</p>
+<p>Eliminating displacement after the mechanical constraints remove rigid-body modes gives the pressure Schur complement.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S}_{p} = \mathbf{C}_{p} + \Delta t\mathbf{H} + \mathbf{G}^{T}\mathbf{K}^{- 1}\mathbf{G}
+
+\]</div><span class="equation-number">(30.29)</span></div>
+<p>The final term is skeleton storage. Pressure therefore retains a time-dependent response even at zero fluid storage, just as in Eq. (30.14).</p>
+</section>
+<section id="consistent-linearization-of-the-unsaturated-residual">
+<span id="3044-consistent-linearization-of-the-unsaturated-residual"></span><h3>30.4.4 Consistent linearization of the unsaturated residual<a class="headerlink" href="#consistent-linearization-of-the-unsaturated-residual" title="Link to this heading"></a></h3>
+<p>Differentiate the discrete residual. Omitting the current time index, take <span class="math notranslate nohighlight">\(\rho_{p} = \phi_{0}\rho_{w}S_{p}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{\kappa}_{p} = \mathbf{k}(k_{r})_{p}/\mu_{w}\)</span>. The four directional derivatives are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{u}R_{u}(\boldsymbol{\eta})\lbrack\delta\mathbf{u}\rbrack = \int_{\Omega}{\boldsymbol{\varepsilon}(\boldsymbol{\eta}):\mathbf{C}_{e}:\boldsymbol{\varepsilon}(\delta\mathbf{u})dV}
+
+\]</div><span class="equation-number">(30.30)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{p}R_{u}(\boldsymbol{\eta})\lbrack\delta p\rbrack = - \int_{\Omega}{(\nabla \cdot \boldsymbol{\eta})(S + pS_{p})\delta pdV} - \int_{\Omega}{\boldsymbol{\eta} \cdot \mathbf{g}\rho_{p}\delta pdV}
+
+\]</div><span class="equation-number">(30.31)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{u}R_{p}(w)\lbrack\delta\mathbf{u}\rbrack = \int_{\Omega}{wS\nabla \cdot \delta\mathbf{u}dV}
+
+\]</div><span class="equation-number">(30.32)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{p}R_{p}(w)\lbrack\delta p\rbrack = \int_{\Omega}{wS_{p}(\phi_{0} + \Delta\varepsilon_{v})\delta pdV} + \Delta t\int_{\Omega}{\nabla w \cdot \left\lbrack \boldsymbol{\kappa} \cdot \nabla\delta p + \boldsymbol{\kappa}_{p} \cdot \left( \nabla p - \rho_{w}\mathbf{g} \right)\delta p \right\rbrack dV}
+
+\]</div><span class="equation-number">(30.33)</span></div>
+<p>The pressure derivative of the deformation term includes <span class="math notranslate nohighlight">\(S_{p}\Delta\varepsilon_{v}\)</span> even in elasticity. No second derivative of saturation is required. Mechanical–hydraulic coupling involves the derivative of saturation times pressure, whereas hydraulic–mechanical coupling uses saturation itself. If self-weight is frozen, freeze density in both the residual and the tangent.</p>
+</section>
+<section id="element-residuals-and-jacobian">
+<span id="3045-element-residuals-and-jacobian"></span><h3>30.4.5 Element residuals and Jacobian<a class="headerlink" href="#element-residuals-and-jacobian" title="Link to this heading"></a></h3>
+<p>For displacement and pressure basis functions <span class="math notranslate nohighlight">\(\mathbf{N}_{a}^{u}\)</span> and <span class="math notranslate nohighlight">\(N_{i}^{p}\)</span>, define <span class="math notranslate nohighlight">\(\mathbf{B}_{a} = \nabla^{s}\mathbf{N}_{a}^{u}\)</span>, <span class="math notranslate nohighlight">\(D_{a} = \nabla \cdot \mathbf{N}_{a}^{u}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{i} = \nabla N_{i}^{p}\)</span>. The flow residual already includes the time-step factor. Do not multiply its storage or deformation terms by time again.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(R_{u})_{a} = \int_{\Omega_{e}}{\left\lbrack \mathbf{B}_{a}:\boldsymbol{\sigma}' - D_{a}Sp - \mathbf{N}_{a}^{u} \cdot \rho\mathbf{g} \right\rbrack dV} - \int_{\Gamma_{t} \cap \partial\Omega_{e}}{\mathbf{N}_{a}^{u} \cdot \widehat{\mathbf{t}}dA}
+
+\]</div><span class="equation-number">(30.34)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(R_{p})_{i} = \int_{\Omega_{e}}{N_{i}^{p}\left\lbrack \phi_{0}(S - S_{n}) + S\Delta\varepsilon_{v} \right\rbrack dV} + \Delta t\int_{\Omega_{e}}{\mathbf{g}_{i} \cdot \boldsymbol{\kappa} \cdot \left( \nabla p - \rho_{w}\mathbf{g} \right)dV} + \Delta t\int_{\Gamma_{q} \cap \partial\Omega_{e}}{N_{i}^{p}\widehat{q}dA}
+
+\]</div><span class="equation-number">(30.35)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(J_{uu})_{ab} = \int_{\Omega_{e}}{\mathbf{B}_{a}:\mathbf{C}_{e}:\mathbf{B}_{b}dV},\quad(J_{pu})_{ib} = \int_{\Omega_{e}}{N_{i}^{p}SD_{b}dV}
+
+\]</div><span class="equation-number">(30.36)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(J_{up})_{aj} = - \int_{\Omega_{e}}{\left\lbrack D_{a}(S + pS_{p}) + \mathbf{N}_{a}^{u} \cdot \mathbf{g}\rho_{p} \right\rbrack N_{j}^{p}dV}
+
+\]</div><span class="equation-number">(30.37)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(J_{pp})_{ij} = \int_{\Omega_{e}}{N_{i}^{p}S_{p}(\phi_{0} + \Delta\varepsilon_{v})N_{j}^{p}dV} + \Delta t\int_{\Omega_{e}}{\mathbf{g}_{i} \cdot \left\lbrack \boldsymbol{\kappa} \cdot \mathbf{g}_{j} + \left( \boldsymbol{\kappa}_{p} \cdot (\nabla p - \rho_{w}\mathbf{g}) \right)N_{j}^{p} \right\rbrack dV}
+
+\]</div><span class="equation-number">(30.38)</span></div>
+<p>In plane strain, apply <span class="math notranslate nohighlight">\(\varepsilon_{33} = 0\)</span> to three-dimensional elasticity. Although <span class="math notranslate nohighlight">\(\varepsilon_{v} = \varepsilon_{11} + \varepsilon_{22}\)</span>, the out-of-plane effective stress generally remains nonzero. Prescribed solution-independent boundary data contribute no tangent. Differentiate pressure-dependent fluxes and penalties. Match the Hyfeast two-dimensional Voigt order [11, 22, 12, 33] and engineering shear convention in the strain, tangent and divergence operators. In axisymmetry include the hoop strain <span class="math notranslate nohighlight">\(u_r/r\)</span> in the volume strain and use the integration weight <span class="math notranslate nohighlight">\(2\pi r\)</span>.</p>
+</section>
+<section id="mixed-element-stability-and-pressure-stabilization">
+<span id="3046-mixed-element-stability-and-pressure-stabilization"></span><h3>30.4.6 Mixed-element stability and pressure stabilization<a class="headerlink" href="#mixed-element-stability-and-pressure-stabilization" title="Link to this heading"></a></h3>
+<p>As pressure storage and time-scaled mobility approach zero, pressure enforces an incompressibility constraint. Ordinary low-order equal interpolation may violate the inf–sup condition and produce checkerboard pressure modes or locking.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image006.png"><img alt="" src="../../Theory/media/TM-30/image006.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.6</strong> Displacement and pressure interpolation spaces</p>
+<p><strong class="tm-ref">Figure 30.6</strong> shows full biquadratic–bilinear and quadratic–linear Taylor–Hood pairs, alongside equal-order interpolation. A low-order equal-order element generally needs stabilization in the undrained limit. Polynomial pressure projection (PPP) controls the incremental pressure fluctuation about the element mean <span class="math notranslate nohighlight">\(\Pi_{e}p = |\Omega_{e}|^{- 1}\int_{\Omega_{e}}{pdV}\)</span> (White and Borja, 2008).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{p,stab}(w) = \sum_{e}{\int_{\Omega_{e}}{\tau_{e}(w - \Pi_{e}w)\left\lbrack \Delta p - \Pi_{e}\Delta p \right\rbrack dV}},\quad\tau_{e} = \frac{c_{\tau}}{2G_{e}},\quad c_{\tau} &gt; 0
+
+\]</div><span class="equation-number">(30.39)</span></div>
+<p>Add the pressure derivative of the stabilization to the pressure block. The step-scaled residual requires no additional time factor here. Partition of unity gives a zero net contribution to global water balance. PPP suppresses spurious pressure modes but does not enforce elementwise conservation or a monotone wetting front.</p>
+</section>
+</section>
+<section id="constitutive-integration-of-the-skeleton">
+<span id="305-constitutive-integration-of-the-skeleton"></span><h2>30.5 Constitutive integration of the skeleton<a class="headerlink" href="#constitutive-integration-of-the-skeleton" title="Link to this heading"></a></h2>
+<p>Evaluate the yield functions of Mohr–Coulomb, Drucker–Prager, Hardening Soil and Modified Cam-Clay using effective stress.</p>
+<p>An existing return-mapping routine can update the skeleton if supplied with effective stress and appropriate state variables. Reconstruct total stress when assembling the element internal force.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Calculate strain from element displacement.</li>
+<li>Update the skeleton from its last committed state using the total strain increment.</li>
+<li>Obtain effective stress and the consistent material tangent.</li>
+<li>Reconstruct total stress using the saturated Biot term or the unsaturated saturation-weighted pressure.</li>
+<li>Include pressure coupling in the mechanical residual and tangent.</li>
+<li>Include volumetric deformation and pressure-dependent storage in the flow residual.</li>
+</ol>
+</div>
+<p>The von Mises yield criterion is independent of hydrostatic stress. Mohr–Coulomb and Drucker–Prager respond to effective confinement. At given total stress, a pressure change can therefore change the yield decision and plastic flow.</p>
+<p class="caption-above"><strong>Table 30.8</strong> Constitutive models for the skeleton</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Typical material</p></th>
+<th class="head"><p>Stress dependence</p></th>
+<th class="head"><p>Use in coupled analysis</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>von Mises</p></td>
+<td><p>Metals</p></td>
+<td><p>Second deviatoric invariant, independent of mean stress</p></td>
+<td><p>Comparison model or metallic structural component</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mohr–Coulomb</p></td>
+<td><p>Soil and rock</p></td>
+<td><p>Mean stress and Lode angle</p></td>
+<td><p>Evaluate in effective stress space and handle corners.</p></td>
+</tr>
+<tr class="row-even"><td><p>Drucker–Prager</p></td>
+<td><p>Soil and rock</p></td>
+<td><p>Smooth pressure-dependent cone away from the apex</p></td>
+<td><p>Smooth return may simplify iteration. Check apex return.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardening Soil</p></td>
+<td><p>Engineering soils</p></td>
+<td><p>Effective-stress-dependent stiffness and hardening</p></td>
+<td><p>Models loading and unloading stiffness along an effective stress path. Conceptual model in this comparison.</p></td>
+</tr>
+<tr class="row-even"><td><p>Modified Cam-Clay</p></td>
+<td><p>Normally or overconsolidated clay</p></td>
+<td><p>Mean effective stress and preconsolidation pressure</p></td>
+<td><p>Models consolidation and undrained clay response. Conceptual model in this comparison.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Soil stiffness depends on effective stress level, void ratio and stress history. Constant Young’s modulus in a simple Mohr–Coulomb model is a first approximation. Predicting embankment deformation may require stress-dependent stiffness.</p>
+<section id="terms-affected-by-the-constitutive-update">
+<span id="3051-terms-affected-by-the-constitutive-update"></span><h3>30.5.1 Terms affected by the constitutive update<a class="headerlink" href="#terms-affected-by-the-constitutive-update" title="Link to this heading"></a></h3>
+<p>Supply the previous committed state <span class="math notranslate nohighlight">\(({\boldsymbol{\sigma}'}_{n},\boldsymbol{\varepsilon}_{n}^{p},\xi_{n})\)</span> and the full strain increment <span class="math notranslate nohighlight">\(\Delta\boldsymbol{\varepsilon}\)</span>. Return updated effective stress, internal variables and the algorithmic tangent <span class="math notranslate nohighlight">\(\mathbf{C}_{e}^{alg} = \partial{\boldsymbol{\sigma}'}_{n + 1}/\partial\boldsymbol{\varepsilon}_{n + 1}\)</span>. Evaluate the trial state from the committed state on each Newton iteration.</p>
+<p>In Eqs. (30.34) and (30.36), replace the effective stress and the elastic tangent by their updated elastoplastic counterparts. If pressure enters total stress only through the explicit pressure term, the other three Jacobian blocks and the hydraulic residual retain their forms. Nonassociated flow can make the mechanical tangent nonsymmetric, invalidating the saturated elastic symmetry argument.</p>
+<blockquote>
+<div><p><strong>Effective stress at yield</strong></p>
+<p>Evaluate yield with skeleton effective stress. At fixed total stress, wetting changes both saturation and pressure. Its effect on yielding depends on the path of their product and the yield criterion.</p>
+</div></blockquote>
+</section>
+<section id="yield-functions-flow-rules-and-return-mapping">
+<span id="3052-yield-functions-flow-rules-and-return-mapping"></span><h3>30.5.2 Yield functions, flow rules and return mapping<a class="headerlink" href="#yield-functions-flow-rules-and-return-mapping" title="Link to this heading"></a></h3>
+<p>See TM-14, TM-17 and TM-18 for the constitutive details. Use tension-positive mean effective stress <span class="math notranslate nohighlight">\(p' = tr\boldsymbol{\sigma}'/3\)</span>, deviatoric stress <span class="math notranslate nohighlight">\(\mathbf{s} = \boldsymbol{\sigma}' - p'\mathbf{I}\)</span> and ordered principal stresses <span class="math notranslate nohighlight">\({\sigma\prime}_{1} \geq {\sigma\prime}_{2} \geq {\sigma\prime}_{3}\)</span>. The Mohr–Coulomb surface and the Drucker–Prager cone fitted to the triaxial compression meridian are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{MC} = ({\sigma\prime}_{1} - {\sigma\prime}_{3}) + ({\sigma\prime}_{1} + {\sigma\prime}_{3})\sin\varphi - 2c\cos\varphi
+
+\]</div><span class="equation-number">(30.40)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{DP} = \|\mathbf{s}\| + Bp' - A,\quad A = \frac{2\sqrt{6}c\cos\varphi}{3 - \sin\varphi},\quad B = \frac{2\sqrt{6}\sin\varphi}{3 - \sin\varphi}
+
+\]</div><span class="equation-number">(30.41)</span></div>
+<p>Check the reference meridian and the sign of mean effective stress when transferring coefficients. For a nonassociated potential with dilation angle not exceeding the friction angle, the flow direction is <span class="math notranslate nohighlight">\(\partial G/\partial\boldsymbol{\sigma}' = \mathbf{s}/\|\mathbf{s}\| + (B_{\psi}/3)\mathbf{I}\)</span>. Positive dilation increases plastic volume. Under slow drainage, dilative shear tends to lower pore pressure and contractive shear tends to raise it. For perfectly plastic Drucker–Prager with constant elastic moduli the smooth return is explicit.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\lambda = \frac{F^{tr}}{2G + KBB_{\psi}},\quad{\boldsymbol{\sigma}'}_{n + 1} = {\boldsymbol{\sigma}'}_{tr} - \Delta\lambda\left( 2G\frac{\mathbf{s}_{tr}}{\|\mathbf{s}_{tr}\|} + KB_{\psi}\mathbf{I} \right)
+
+\]</div><span class="equation-number">(30.42)</span></div>
+<p>If <span class="math notranslate nohighlight">\(\|\mathbf{s}_{tr}\| &lt; 2G\Delta\lambda\)</span>, return to the apex instead. Local quadratic Newton convergence in a smooth region requires the derivative of the discrete stress update. Softening requires a regularization strategy before interpreting mesh-dependent results.</p>
+</section>
+</section>
+<section id="solution-procedure-and-numerical-considerations">
+<span id="306-solution-procedure-and-numerical-considerations"></span><h2>30.6 Solution procedure and numerical considerations<a class="headerlink" href="#solution-procedure-and-numerical-considerations" title="Link to this heading"></a></h2>
+<p><strong class="tm-ref">Figure 30.7</strong> shows one time step. Keep the previous converged state fixed during iteration and commit the trial state only after the entire step converges.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image007.png"><img alt="" src="../../Theory/media/TM-30/image007.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.7</strong> Monolithic solution of one time step</p>
+<section id="degrees-of-freedom-and-stored-states">
+<span id="3061-degrees-of-freedom-and-stored-states"></span><h3>30.6.1 Degrees of freedom and stored states<a class="headerlink" href="#degrees-of-freedom-and-stored-states" title="Link to this heading"></a></h3>
+<p>The global unknown is <span class="math notranslate nohighlight">\(\mathbf{x} = (\mathbf{d},\mathbf{P})^{T}\)</span>. Different interpolation orders may give different node sets, so maintain a separate degree-of-freedom map for each space. Store previous displacement and pressure at nodes and effective stress and internal variables at integration points. Recompute previous saturation for a history-independent retention law. Keep trial states separate during line searches.</p>
+</section>
+<section id="initial-equilibrium-and-undrained-loading">
+<span id="3062-initial-equilibrium-and-undrained-loading"></span><h3>30.6.2 Initial equilibrium and undrained loading<a class="headerlink" href="#initial-equilibrium-and-undrained-loading" title="Link to this heading"></a></h3>
+<p>First establish the hydraulic state, then solve for the effective stress that balances self-weight and external traction at the prescribed initial pressure and saturation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla \cdot \left( {\boldsymbol{\sigma}'}_{0} - S_{0}p_{0}\mathbf{I} \right) + \rho_{0}\mathbf{g} = \mathbf{0}
+
+\]</div><span class="equation-number">(30.43)</span></div>
+<p>For an initially steady hydraulic field, solve seepage first, then solve equilibrium with those pressures prescribed. Zeroing the coupling blocks alone does not constrain pressure. Zero displacement refers to the selected reference configuration and can coexist with nonzero stress. Include self-weight consistently with the initial stress balance.</p>
+<p>Immediately after an undrained load increment, equilibrium and the fluid-content constraint hold simultaneously. Applying a drained preload gives different initial conditions for subsequent consolidation.</p>
+</section>
+<section id="integration-point-evaluation-and-assembly">
+<span id="3063-integration-point-evaluation-and-assembly"></span><h3>30.6.3 Integration-point evaluation and assembly<a class="headerlink" href="#integration-point-evaluation-and-assembly" title="Link to this heading"></a></h3>
+<p>Interpolate current and previously converged values with the same basis. The pseudocode implements the volume terms in Eqs. (30.34)–(30.38) at one integration point. Wq includes the quadrature weight and mapping Jacobian.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Interpolate the current and the last converged state</span>
+<span class="n">p</span><span class="p">,</span> <span class="n">pn</span>   <span class="o">=</span> <span class="n">Np</span> <span class="o">@</span> <span class="n">P</span><span class="p">,</span> <span class="n">Np</span> <span class="o">@</span> <span class="n">Pn</span>
+<span class="n">gradp</span>   <span class="o">=</span> <span class="n">Gp</span> <span class="o">@</span> <span class="n">P</span>
+<span class="n">de</span>      <span class="o">=</span> <span class="n">B</span> <span class="o">@</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">dn</span><span class="p">)</span>            <span class="c1"># whole increment, not the Newton correction</span>
+<span class="n">dev</span>     <span class="o">=</span> <span class="n">Dv</span> <span class="o">@</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">dn</span><span class="p">)</span>
+
+<span class="n">S</span><span class="p">,</span> <span class="n">Sp</span><span class="p">,</span> <span class="n">kr</span><span class="p">,</span> <span class="n">krp</span> <span class="o">=</span> <span class="n">hydraulic</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>     <span class="c1"># value and derivative from the same branch</span>
+<span class="n">Sn</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span>    <span class="o">=</span> <span class="n">hydraulic</span><span class="p">(</span><span class="n">pn</span><span class="p">)</span>
+<span class="n">sig_eff</span><span class="p">,</span> <span class="n">D_alg</span> <span class="o">=</span> <span class="n">skeleton_trial</span><span class="p">(</span><span class="n">committed</span><span class="p">[</span><span class="n">q</span><span class="p">],</span> <span class="n">de</span><span class="p">)</span>  <span class="c1"># Voigt stress and tangent</span>
+
+<span class="n">kappa</span><span class="p">,</span> <span class="n">kappa_p</span> <span class="o">=</span> <span class="n">kr</span> <span class="o">*</span> <span class="n">mobility</span><span class="p">,</span> <span class="n">krp</span> <span class="o">*</span> <span class="n">mobility</span>    <span class="c1"># mobility = K_h / gamma_w</span>
+<span class="n">rho</span><span class="p">,</span> <span class="n">rho_p</span>     <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">phi0</span><span class="p">)</span><span class="o">*</span><span class="n">rho_s</span> <span class="o">+</span> <span class="n">phi0</span><span class="o">*</span><span class="n">S</span><span class="o">*</span><span class="n">rho_w</span><span class="p">,</span> <span class="n">phi0</span><span class="o">*</span><span class="n">Sp</span><span class="o">*</span><span class="n">rho_w</span>
+<span class="n">head_grad</span>      <span class="o">=</span> <span class="n">gradp</span> <span class="o">-</span> <span class="n">rho_w</span> <span class="o">*</span> <span class="n">g</span>
+
+<span class="c1"># Quadrature contribution (add boundary and stabilization terms afterwards)</span>
+<span class="n">Ru</span>  <span class="o">+=</span> <span class="n">Wq</span> <span class="o">*</span> <span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">sig_eff</span> <span class="o">-</span> <span class="n">Dv</span> <span class="o">*</span> <span class="n">S</span> <span class="o">*</span> <span class="n">p</span> <span class="o">-</span> <span class="n">Nu</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">rho</span> <span class="o">*</span> <span class="n">g</span><span class="p">))</span>
+<span class="n">Rp</span>  <span class="o">+=</span> <span class="n">Wq</span> <span class="o">*</span> <span class="p">(</span><span class="n">Np</span> <span class="o">*</span> <span class="p">(</span><span class="n">phi0</span> <span class="o">*</span> <span class="p">(</span><span class="n">S</span> <span class="o">-</span> <span class="n">Sn</span><span class="p">)</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">dev</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">Gp</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">kappa</span> <span class="o">@</span> <span class="n">head_grad</span><span class="p">))</span>
+<span class="n">Juu</span> <span class="o">+=</span> <span class="n">Wq</span> <span class="o">*</span> <span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">D_alg</span> <span class="o">@</span> <span class="n">B</span><span class="p">)</span>
+<span class="n">Jup</span> <span class="o">-=</span> <span class="n">Wq</span> <span class="o">*</span> <span class="n">outer</span><span class="p">(</span><span class="n">Dv</span> <span class="o">*</span> <span class="p">(</span><span class="n">S</span> <span class="o">+</span> <span class="n">p</span> <span class="o">*</span> <span class="n">Sp</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">Nu</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">g</span><span class="p">)</span> <span class="o">*</span> <span class="n">rho_p</span><span class="p">,</span> <span class="n">Np</span><span class="p">)</span>
+<span class="n">Jpu</span> <span class="o">+=</span> <span class="n">Wq</span> <span class="o">*</span> <span class="n">outer</span><span class="p">(</span><span class="n">Np</span> <span class="o">*</span> <span class="n">S</span><span class="p">,</span> <span class="n">Dv</span><span class="p">)</span>
+<span class="n">Jpp</span> <span class="o">+=</span> <span class="n">Wq</span> <span class="o">*</span> <span class="p">(</span><span class="n">outer</span><span class="p">(</span><span class="n">Np</span><span class="p">,</span> <span class="n">Np</span><span class="p">)</span> <span class="o">*</span> <span class="n">Sp</span> <span class="o">*</span> <span class="p">(</span><span class="n">phi0</span> <span class="o">+</span> <span class="n">dev</span><span class="p">)</span>
+             <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">Gp</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">kappa</span> <span class="o">@</span> <span class="n">Gp</span>
+             <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">outer</span><span class="p">(</span><span class="n">Gp</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">kappa_p</span> <span class="o">@</span> <span class="n">head_grad</span><span class="p">),</span> <span class="n">Np</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Add boundary integrals and stabilization before global assembly. Include <span class="math notranslate nohighlight">\(- \int_{}{\mathbf{N}_{u}^{T}\widehat{\mathbf{t}}dA}\)</span> on traction boundaries and <span class="math notranslate nohighlight">\(\Delta t\int_{}{\mathbf{N}_{p}^{T}\widehat{q}dA}\)</span> on flux boundaries. Use a consistent thickness for all terms in two-dimensional unit-width models.</p>
+</section>
+<section id="dirichlet-conditions-and-seepage-faces">
+<span id="3064-dirichlet-conditions-and-seepage-faces"></span><h3>30.6.4 Dirichlet conditions and seepage faces<a class="headerlink" href="#dirichlet-conditions-and-seepage-faces" title="Link to this heading"></a></h3>
+<p>Apply prescribed values to the current Newton state. Split free and constrained degrees of freedom, take <span class="math notranslate nohighlight">\(\delta\mathbf{x}_{c} = \mathbf{0}\)</span> and solve <span class="math notranslate nohighlight">\(\mathbf{J}_{ff}\delta\mathbf{x}_{f} = - \mathbf{R}_{f}\)</span> on the free set. Save the unreplaced hydraulic residual on pressure boundaries. With the time-scaled residual the outward reaction discharge is <span class="math notranslate nohighlight">\(Q_{D,i} = - R_{p,i}/\Delta t\)</span>. This reaction is outward-positive.</p>
+<p>During drawdown, pore pressure can lag behind the external level. The active seepage face and pressure or flux segments can change in time. Use the potential seepage-face procedure of TM-29 and check the mechanical traction when the hydraulic boundary changes state.</p>
+</section>
+<section id="nonlinear-iteration-and-linear-solvers">
+<span id="3065-nonlinear-iteration-and-linear-solvers"></span><h3>30.6.5 Nonlinear iteration and linear solvers<a class="headerlink" href="#nonlinear-iteration-and-linear-solvers" title="Link to this heading"></a></h3>
+<p>Newton iteration solves <span class="math notranslate nohighlight">\(\mathbf{J}^{(k)}\delta\mathbf{x} = - \mathbf{R}^{(k)}\)</span> and updates <span class="math notranslate nohighlight">\(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \omega_{k}\delta\mathbf{x}\)</span>. Picard, L-scheme and hybrid methods use approximate linearizations but should preserve the governing residual. Coupling introduces the saturation–pressure, volumetric strain and density derivatives in addition to the mobility derivative. Verify the exact Jacobian by directional differences and compare approximations at the same time step and tolerances.</p>
+<p>A direct nonsymmetric solver suits small problems. For larger systems, GMRES or BiCGStab may use a block preconditioner. The pressure Schur complement is <span class="math notranslate nohighlight">\(\mathbf{S} = \mathbf{J}_{pp} - \mathbf{J}_{pu}\mathbf{J}_{uu}^{- 1}\mathbf{J}_{up}\)</span>. A saturated fixed-stress approximation replaces the mechanical storage contribution by <span class="math notranslate nohighlight">\((b^{2}/K_{d})\int_{}{\mathbf{N}_{p}^{T}\mathbf{N}_{p}dV}\)</span> in the preconditioner only.</p>
+<p class="caption-above"><strong>Table 30.9</strong> Numerical difficulties in coupled analysis</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Problem</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Symptom</p></th>
+<th class="head"><p>Remedy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pressure oscillations</p></td>
+<td><p>Unstable displacement–pressure pair</p></td>
+<td><p>Alternating nodal pressures</p></td>
+<td><p>Use a stable mixed pair or verified pressure stabilization.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Volumetric locking</p></td>
+<td><p>Overconstrained near-incompressible response</p></td>
+<td><p>Displacements too small</p></td>
+<td><p>Use a mixed formulation or suitably verified selective integration.</p></td>
+</tr>
+<tr class="row-even"><td><p>Poor Newton convergence</p></td>
+<td><p>Nonlinear mobility, plasticity or a switching seepage face</p></td>
+<td><p>Residual stalls or grows</p></td>
+<td><p>Use line search, an appropriate tangent or a smaller time step.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ill-conditioning</p></td>
+<td><p>Low permeability or storage, large stiffness contrast</p></td>
+<td><p>Linear solver stalls</p></td>
+<td><p>Scale the blocks, check units and use a preconditioner.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Backward Euler and generalized theta schemes are common for diffusion and consolidation. Backward Euler is first order and damps high-frequency components. Crank–Nicolson is second order for smooth solutions but can show oscillations. Check time resolution at load changes and near sharp pressure fronts.</p>
+<p>A monolithic solver updates both fields together. A staggered solver alternates between flow and mechanics. A suitable iterative split, such as fixed stress, converges to the same discrete coupled solution if both field equations are satisfied (White et al., 2016). The iteration cost and robustness depend on the coupling and on the split.</p>
+<p class="caption-above"><strong>Table 30.10</strong> Monolithic and staggered solution methods</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Advantage</p></th>
+<th class="head"><p>Limitation</p></th>
+<th class="head"><p>Application</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Monolithic</p></td>
+<td><p>Solves both fields with one consistent tangent</p></td>
+<td><p>Larger system, often nonsymmetric</p></td>
+<td><p>Consolidation, rapid drawdown and strongly coupled transients</p></td>
+</tr>
+<tr class="row-odd"><td><p>Staggered</p></td>
+<td><p>Reuses separate flow and mechanical solvers</p></td>
+<td><p>Iteration cost and convergence depend on the split</p></td>
+<td><p>Sequential analysis with coupling iterations to convergence</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="water-balance-and-output">
+<span id="3066-water-balance-and-output"></span><h3>30.6.6 Water balance and output<a class="headerlink" href="#water-balance-and-output" title="Link to this heading"></a></h3>
+<p>At each converged step, compare storage and skeleton deformation with boundary discharge. With constant water density, use water volume units.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta V_{alg} = \int_{\Omega}{\left\lbrack \phi_{0}(S_{n + 1} - S_{n}) + S_{n + 1}\Delta\varepsilon_{v} \right\rbrack dV},\quad\Delta V_{alg} + \Delta t\left( Q_{out} - Q_{in} \right) \simeq 0
+
+\]</div><span class="equation-number">(30.44)</span></div>
+<p>Include reactions on prescribed-pressure boundaries. A saturation-only storage calculation omits skeleton volume change. Provide an absolute tolerance for nearly zero flow. This global algebraic check establishes neither time accuracy nor elementwise conservation. The balance measures the small-strain discrete content increment.</p>
+<p>Record pressure, saturation, flux, displacement, effective and total stress, boundary rates and cumulative discharge. A comparison with fixed displacement under the same hydraulic history isolates deformation coupling. An elastic coupled solution does not directly supply a factor of safety or failure load.</p>
+</section>
+</section>
+<section id="coupled-analysis-of-an-embankment">
+<span id="307-coupled-analysis-of-an-embankment"></span><h2>30.7 Coupled analysis of an embankment<a class="headerlink" href="#coupled-analysis-of-an-embankment" title="Link to this heading"></a></h2>
+<p>Water-level changes, rainfall, drainage, seepage faces, saturation changes, settlement and slope stability can interact. A seepage-only analysis gives pressure and flux. Two-way coupling also accounts for the effects of skeleton deformation on storage and of pressure on equilibrium.</p>
+<p>At a given total stress, increasing water pressure lowers the effective normal compression and can reduce frictional strength. An upward hydraulic gradient near an exit can promote heave. Assess piping and internal erosion separately using the relevant soil and transport criteria.</p>
+<p>Steady seepage gives long-term pressures and hydraulic gradients.</p>
+<p>During rapid drawdown external water support can disappear before internal excess pressure dissipates.</p>
+<p>During rainfall infiltration the wetting front moves and changes in suction may reduce apparent strength.</p>
+<p>Drainage measures can control pore pressure and help maintain effective confinement.</p>
+<p>Cracking or large deformation may alter permeability. The present small-strain model prescribes its hydraulic law.</p>
+<p>A staged implementation can start with saturated linear Biot theory, then add unsaturated coupling and permeability laws depending on stress or plastic deformation.</p>
+</section>
+<section id="comparing-abaqus-and-plaxis-sign-conventions">
+<span id="308-comparing-abaqus-and-plaxis-sign-conventions"></span><h2>30.8 Comparing Abaqus and PLAXIS sign conventions<a class="headerlink" href="#comparing-abaqus-and-plaxis-sign-conventions" title="Link to this heading"></a></h2>
+<p>Identify the output variable before comparing programs. Abaqus structural stress components normally use tension-positive signs. Check whether the selected stress is total or effective and verify the sign of pore pressure for the selected procedure and output.</p>
+<p>PLAXIS output can display compressive pore-water pressure with a negative sign. Check the version, the output quantity and its reference pressure. A one-dimensional comparison in the same physical state exposes a sign reversal.</p>
+<p class="caption-above"><strong>Table 30.11</strong> Stress and pressure signs in program comparisons</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>TM-30</p></th>
+<th class="head"><p>Abaqus comparison</p></th>
+<th class="head"><p>PLAXIS comparison</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Stress tensor</p></td>
+<td><p>Tension positive</p></td>
+<td><p>Identify the reported stress measure.</p></td>
+<td><p>Check effective and total stress variables separately.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Water pressure</p></td>
+<td><p>Compression positive</p></td>
+<td><p>Check the pore-pressure output definition.</p></td>
+<td><p>Check whether compressive water pressure is reported as negative.</p></td>
+</tr>
+<tr class="row-even"><td><p>Effective stress</p></td>
+<td><p>σ = σ′ − bpI</p></td>
+<td><p>Use the same constitutive assumptions.</p></td>
+<td><p>Convert signs before comparing.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Single-component check</p></td>
+<td><p>σ = −100, p = +40 gives σ′ = −60 (b = 1).</p></td>
+<td><p>Reproduce the same physical state.</p></td>
+<td><p>A water pressure reported as −40 converts to +40 under this convention.</p></td>
+</tr>
+</tbody>
+</table>
+<p>State the stress and pressure conventions explicitly and convert imported values once before comparing them.</p>
+</section>
+<section id="python-reference-implementation-and-material-point-verification">
+<span id="309-python-reference-implementation-and-material-point-verification"></span><h2>30.9 Python reference implementation and material-point verification<a class="headerlink" href="#python-reference-implementation-and-material-point-verification" title="Link to this heading"></a></h2>
+<p>The accompanying Python reference implements material updates and integration-point volume terms. Mesh assembly, boundary conditions, global Newton iterations and stabilization are outside its scope. Compare identical local inputs against the routines in <strong class="tm-ref">Table 30.12</strong> during implementation.</p>
+<p class="caption-above"><strong>Table 30.12</strong> Python reference functions and corresponding equations</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Computed quantities</p></th>
+<th class="head"><p>Equations</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LinearElastic.update</p></td>
+<td><p>Trial effective stress and strain from the committed state</p></td>
+<td><p>Eq. (30.3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>VanGenuchten.evaluate</p></td>
+<td><p><span class="math notranslate nohighlight">\(S,S_{p},k_{r},(k_{r})_{p}\)</span></p></td>
+<td><p>Eqs. (30.15)–(30.17)</p></td>
+</tr>
+<tr class="row-even"><td><p>SaturatedBiot.terms</p></td>
+<td><p><span class="math notranslate nohighlight">\(bp\)</span>, <span class="math notranslate nohighlight">\(b\Delta\varepsilon_{v} + m\Delta p\)</span> and their derivatives</p></td>
+<td><p>Eqs. (30.1), (30.9)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unsaturated.terms</p></td>
+<td><p><span class="math notranslate nohighlight">\(Sp\)</span>, <span class="math notranslate nohighlight">\(\phi_{0}(S - S_{n}) + S\Delta\varepsilon_{v}\)</span> and their derivatives</p></td>
+<td><p>Eqs. (30.18), (30.24)</p></td>
+</tr>
+<tr class="row-even"><td><p>material_response</p></td>
+<td><p>Total stress, elastic tangent, pressure derivative and content increment</p></td>
+<td><p>Eqs. (30.1), (30.18), (30.24)</p></td>
+</tr>
+<tr class="row-odd"><td><p>point_kernel</p></td>
+<td><p>Two volume residuals and four Jacobian blocks</p></td>
+<td><p>Eqs. (30.34)–(30.38)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The point kernel orders unknowns as displacement followed by pressure. Its Voigt order is xx, yy, zz, xy, yz, xz. The strain increment spans the entire step from the last converged state. The caller commits the returned trial state only after convergence.</p>
+<p>The laterally constrained material point carries 10 kPa total compression, with <span class="math notranslate nohighlight">\(E = 10\)</span> MPa and <span class="math notranslate nohighlight">\(\nu = 0.25\)</span>. The constrained modulus is 12 MPa. Solve the axial stress relation and the no-fluid-exchange condition together for the undrained solution. The coefficients in <strong class="tm-ref">Table 30.13</strong> are arithmetic test inputs.</p>
+<p class="caption-above"><strong>Table 30.13</strong> Saturated material-point results</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\varepsilon_{zz}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(p\)</span> [kPa]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Drained (<span class="math notranslate nohighlight">\(b = 0.8\)</span>)</p></td>
+<td><p>−8.333333 × 10⁻⁴</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undrained (<span class="math notranslate nohighlight">\(b = 0.8\)</span>, <span class="math notranslate nohighlight">\(m = 10^{- 8}\)</span> Pa⁻¹)</p></td>
+<td><p>−1.315789 × 10⁻⁴</p></td>
+<td><p>10.526316</p></td>
+</tr>
+<tr class="row-even"><td><p>Undrained (<span class="math notranslate nohighlight">\(b = 1\)</span>, <span class="math notranslate nohighlight">\(m = 0\)</span>)</p></td>
+<td><p>0</p></td>
+<td><p>10.000000</p></td>
+</tr>
+</tbody>
+</table>
+<p>All ten reference tests passed. They cover elastic solutions, hydraulic derivatives, the saturated limit, actual saturation, tensor–Voigt conversion, committed-state preservation and centered differences of all four volume Jacobian blocks. The blockwise tolerance is <span class="math notranslate nohighlight">\(2\times10^{-5}\)</span>. On the unsaturated material path at a fixed mean total stress of −20 kPa and water pressure from 0 to −50 kPa, the maximum mean-stress error was <span class="math notranslate nohighlight">\(1.5\times10^{-11}\)</span> Pa. These are local checks. Global convergence, mixed stability and spatial flow require separate tests.</p>
+</section>
+<section id="proposed-hyfeast-implementation">
+<span id="3010-proposed-hyfeast-implementation"></span><h2>30.10 Proposed Hyfeast implementation<a class="headerlink" href="#proposed-hyfeast-implementation" title="Link to this heading"></a></h2>
+<p>Hyfeast provides structural Newton solvers, line searches, automatic increments, Mohr–Coulomb and Drucker–Prager materials, and a separate saturated or unsaturated seepage step. The following items describe proposed coupled-element work.</p>
+<ol class="arabic simple">
+<li><p>Activate the existing pressure degree of freedom alongside displacement in the solid element.</p></li>
+<li><p>Define the pressure interpolation and its gradient.</p></li>
+<li><p>Assemble Darcy conductivity and pressure storage.</p></li>
+<li><p>Add the internal pressure term of Eq. (30.34) to mechanical equilibrium.</p></li>
+<li><p>Add the storage and deformation terms of Eq. (30.35) to water balance.</p></li>
+<li><p>Retain the skeleton material update in effective stress space.</p></li>
+<li><p>Assemble the three pressure-related blocks of the monolithic Newton tangent.</p></li>
+<li><p>Implement backward Euler for the initial transient formulation.</p></li>
+<li><p>Initialize pressure and effective stress in equilibrium.</p></li>
+<li><p>Verify a hydrostatic patch, the Terzaghi column and the Cryer sphere. Compare the Liakopoulos column with measured drainage.</p></li>
+</ol>
+<p class="caption-above"><strong>Table 30.14</strong> Proposed coupled-element implementation</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Proposed change</p></th>
+<th class="head"><p>Connection to existing functionality</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Element</p></td>
+<td><p>Combine displacement and pressure interpolation, gradients and coupling blocks.</p></td>
+<td><p>Extend the solid element formulation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Material</p></td>
+<td><p>Use effective stress as the skeleton stress.</p></td>
+<td><p>Reuse MC/DP stress integration.</p></td>
+</tr>
+<tr class="row-even"><td><p>Solver</p></td>
+<td><p>Assemble the displacement–pressure blocks.</p></td>
+<td><p>Extend the Newton system.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time integration</p></td>
+<td><p>Integrate pressure storage and flow.</p></td>
+<td><p>Use a backward Euler transient step.</p></td>
+</tr>
+<tr class="row-even"><td><p>Boundary conditions</p></td>
+<td><p>Apply pressure, head, flux and seepage-face conditions.</p></td>
+<td><p>Combine hydraulic constraints with total traction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Postprocessing</p></td>
+<td><p>Report total stress, effective stress and pore pressure separately.</p></td>
+<td><p>Document sign conventions.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Start with isotropic saturated linear elasticity at small strain and constant coefficients. Use the unit Biot coefficient as a first case, then test nonunit coupling and finite storage. Extend to effective-stress plasticity and unsaturated retention, conductivity and nonlinear storage in subsequent stages.</p>
+<section id="connections-to-existing-hyfeast-features">
+<span id="30101-connections-to-existing-hyfeast-features"></span><h3>30.10.1 Connections to existing Hyfeast features<a class="headerlink" href="#connections-to-existing-hyfeast-features" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Table 30.15</strong> relates inputs and existing code to a future coupled element. In particular, distinguish hydraulic conductivity, intrinsic permeability and specific storage.</p>
+<p class="caption-above"><strong>Table 30.15</strong> Existing Hyfeast features and conditions for reuse</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Existing feature</p></th>
+<th class="head"><p>Use in a coupled formulation</p></th>
+<th class="head"><p>Conditions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>*Material, Type=Seepage: k, gamma</p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol{\kappa} = k_{r}\mathbf{K}_{h}/\gamma_{w}\)</span></p></td>
+<td><p>Use Eq. (30.5) and the correct time basis for hydraulic conductivity.</p></td>
+</tr>
+<tr class="row-odd"><td><p>VGM: thetaR, thetaS, air, n</p></td>
+<td><p><span class="math notranslate nohighlight">\(\phi_{0} = \theta_{s}\)</span>, <span class="math notranslate nohighlight">\(S = \theta/\theta_{s}\)</span>, <span class="math notranslate nohighlight">\(S_{r} = \theta_{r}/\theta_{s}\)</span>, <span class="math notranslate nohighlight">\(s_{\alpha} = 1/a_{VG}\)</span></p></td>
+<td><p>On the unsaturated branch use (dθ/dp)/θs. On the saturated branch use S = 1 and zero slope, excluding Ss/γw.</p></td>
+</tr>
+<tr class="row-even"><td><p>AirEntry=Relative</p></td>
+<td><p>Saturated-end slope of relative conductivity in Eq. (30.16)</p></td>
+<td><p>Use consistent corrected saturation, relative conductivity and derivatives.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ss</p></td>
+<td><p>Specific storage in the seepage equation</p></td>
+<td><p>Do not duplicate skeleton storage (Section 30.2.5).</p></td>
+</tr>
+<tr class="row-even"><td><p>SeepageFlux, SeepageWaterLevel, PSF</p></td>
+<td><p>Inward-positive prescribed flux or prescribed pressure</p></td>
+<td><p>For SeepageFlux, outward flux = −input flux. Include external traction on submerged faces.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SeepageFlowRate sensor</p></td>
+<td><p>Boundary-flow comparison</p></td>
+<td><p>Include the deformation contribution in Eq. (30.44).</p></td>
+</tr>
+<tr class="row-even"><td><p>hfMohrCoulomb, hfDruckerPrager</p></td>
+<td><p>Effective stress update and algorithmic tangent</p></td>
+<td><p>Check Voigt order and engineering shear strain.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPE3/4, CAX3/4, C3D4/6/8 and SC*</p></td>
+<td><p>Existing low-order displacement or scalar interpolation</p></td>
+<td><p>A coupled element needs its own displacement and pressure spaces. A full Q2 quadrilateral has nine displacement nodes.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The six-node quadratic triangle and the nine-node biquadratic quadrilateral can carry lower-order corner pressures. An eight-node serendipity quadrilateral uses a different displacement space and needs its own stability check. An equal-order four-node implementation with PPP is another candidate. Verify stabilization sensitivity and wetting-front behavior for the chosen element. The warning in TM-29 concerns unstabilized low-order interpolation. None of these combinations names an existing coupled element.</p>
+<p>Use each stage as a reference for the next.</p>
+<ul class="simple">
+<li><p>Compare saturated linear elastic integration-point residuals and Jacobians with the Python point kernel.</p></li>
+<li><p>Verify hydrostatic equilibrium, drained and undrained material response, Terzaghi consolidation and the Cryer sphere.</p></li>
+<li><p>For unsaturated coupling, check the fixed-displacement seepage limit before prescribed-pressure deformation and column drainage.</p></li>
+<li><p>Add effective-stress Mohr–Coulomb and Drucker–Prager updates and check dilation in undrained shear.</p></li>
+<li><p>Combine the seepage face and changing water level in an embankment example.</p></li>
+</ul>
+</section>
+</section>
+<section id="benchmarks-and-diagnostic-checks">
+<span id="3011-benchmarks-and-diagnostic-checks"></span><h2>30.11 Benchmarks and diagnostic checks<a class="headerlink" href="#benchmarks-and-diagnostic-checks" title="Link to this heading"></a></h2>
+<p>Use small benchmarks to isolate pressure signs and coupling terms before analyzing an embankment.</p>
+<p>Comparison with an analytical solution verifies the numerical implementation. Comparison with measurements tests the model for the observed quantities. Each benchmark exercises only part of the formulation.</p>
+<p class="caption-above"><strong>Table 30.16</strong> Benchmarks and quantities to check</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Benchmark</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Effective-stress patch</p></td>
+<td><p>Stress decomposition and signs</p></td>
+<td><p>With b = 1, σ = −100 and p = 40 give σ′ = −60 in the chosen units.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terzaghi column</p></td>
+<td><p>One-dimensional dissipation</p></td>
+<td><p>Compare excess pressure and settlement against the series solution.</p></td>
+</tr>
+<tr class="row-even"><td><p>Cryer sphere</p></td>
+<td><p>Multidimensional poroelastic coupling</p></td>
+<td><p>Resolve the transient rise of center pressure in 3D or axisymmetry.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drained compression</p></td>
+<td><p>Effective stress update</p></td>
+<td><p>With no excess pressure, recover the drained skeleton response.</p></td>
+</tr>
+<tr class="row-even"><td><p>Undrained compression</p></td>
+<td><p>Storage and coupling</p></td>
+<td><p>Check pore pressure and the volumetric strain constraint.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Seepage face</p></td>
+<td><p>Boundary switching</p></td>
+<td><p>Check the active region and atmospheric water pressure.</p></td>
+</tr>
+<tr class="row-even"><td><p>Element residual and Jacobian</p></td>
+<td><p>Derivatives of four volume blocks and any added stabilization</p></td>
+<td><p>Compare with Eq. (30.45). Check global stability separately.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rigid unsaturated drainage</p></td>
+<td><p>Richards limit and water balance</p></td>
+<td><p>Match TM-29 with Ss = 0, the same hydraulic functions and the same boundary data.</p></td>
+</tr>
+<tr class="row-even"><td><p>Liakopoulos column</p></td>
+<td><p>Unsaturated drainage</p></td>
+<td><p>Compare pressure and discharge with measurements. Separate data are needed for stress and displacement.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="finite-difference-check-of-the-element-jacobian">
+<span id="30111-finite-difference-check-of-the-element-jacobian"></span><h3>30.11.1 Finite-difference check of the element Jacobian<a class="headerlink" href="#finite-difference-check-of-the-element-jacobian" title="Link to this heading"></a></h3>
+<p>Choose a state and a scaled perturbation direction in a smooth region. The state need not be in equilibrium. Normalize the mechanical and hydraulic row blocks separately because their units and magnitudes differ.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}(\mathbf{x})\mathbf{v} \simeq \frac{\mathbf{R}(\mathbf{x} + h\mathbf{v}) - \mathbf{R}(\mathbf{x} - h\mathbf{v})}{2h}
+
+\]</div><span class="equation-number">(30.45)</span></div>
+</section>
+<section id="terzaghi-one-dimensional-consolidation">
+<span id="30112-terzaghi-one-dimensional-consolidation"></span><h3>30.11.2 Terzaghi one-dimensional consolidation<a class="headerlink" href="#terzaghi-one-dimensional-consolidation" title="Link to this heading"></a></h3>
+<p>Let the vertical coordinate increase downward from the drained top of a laterally constrained column of height <span class="math notranslate nohighlight">\(H\)</span>. Apply compressive pressure <span class="math notranslate nohighlight">\(W\)</span> at the top. Fix vertical displacement and impose no flow at the base (<strong class="tm-ref">Figure 30.8</strong>). For an increment about self-weight equilibrium with incompressible constituents, the initial interior excess pressure equals <span class="math notranslate nohighlight">\(W\)</span>. The axial relation is <span class="math notranslate nohighlight">\(M\partial u_{y}/\partial y - p_{e} = - W\)</span> and the consolidation coefficient is <span class="math notranslate nohighlight">\(c_{v} = Mk/\mu_{w}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{p_{e}(y,t)}{W} = \frac{4}{\pi}\sum_{j = 0}^{\infty}{\frac{1}{2j + 1}\sin\left( \frac{(2j + 1)\pi y}{2H} \right)\exp\left\lbrack - \frac{(2j + 1)^{2}\pi^{2}}{4}T_{v} \right\rbrack},\quad T_{v} = \frac{c_{v}t}{H^{2}}
+
+\]</div><span class="equation-number">(30.46)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{s(t)}{s_{\infty}} = U(T_{v}) = 1 - \frac{8}{\pi^{2}}\sum_{j = 0}^{\infty}{\frac{1}{(2j + 1)^{2}}\exp\left\lbrack - \frac{(2j + 1)^{2}\pi^{2}}{4}T_{v} \right\rbrack},\quad s_{\infty} = \frac{WH}{M}
+
+\]</div><span class="equation-number">(30.47)</span></div>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image008.png"><img alt="" src="../../Theory/media/TM-30/image008.png" style="width: 39em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.8</strong> Terzaghi column and average degree of consolidation from Eq. (30.47)</p>
+<p class="caption-above"><strong>Table 30.17</strong> Average consolidation from Eq. (30.47)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(T_{v}\)</span></p></th>
+<th class="head"><p>0.01</p></th>
+<th class="head"><p>0.05</p></th>
+<th class="head"><p>0.10</p></th>
+<th class="head"><p>0.20</p></th>
+<th class="head"><p>0.50</p></th>
+<th class="head"><p>1.00</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(U\)</span></p></td>
+<td><p>0.112838</p></td>
+<td><p>0.252313</p></td>
+<td><p>0.356823</p></td>
+<td><p>0.504088</p></td>
+<td><p>0.763950</p></td>
+<td><p>0.931260</p></td>
+</tr>
+</tbody>
+</table>
+<p>Compare pressure profiles, settlement and cumulative drainage while independently refining the mesh and time step. The discontinuity at the drained top at the instant of loading affects early-time error. Because the column reduces to scalar diffusion, it cannot verify general multidimensional coupling on its own.</p>
+</section>
+<section id="multidimensional-consolidation-of-a-cryer-sphere">
+<span id="30113-multidimensional-consolidation-of-a-cryer-sphere"></span><h3>30.11.3 Multidimensional consolidation of a Cryer sphere<a class="headerlink" href="#multidimensional-consolidation-of-a-cryer-sphere" title="Link to this heading"></a></h3>
+<p>Apply uniform compressive traction and zero excess pressure on the surface of a saturated sphere. Surface drainage and contraction change the interior stress path, producing a transient rise in center pressure (the Mandel–Cryer effect). Distinguish this physical increase from mesh-scale pressure oscillations. For incompressible constituents use the dimensionless time and consolidation coefficient below. Here <span class="math notranslate nohighlight">\(T=c_v t/R^2\)</span> and <span class="math notranslate nohighlight">\(c_v=3K_d(1-\nu)k/[(1+\nu)\mu_w]\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{p_{e}(0,T)}{W} = c_{1}\sum_{j = 1}^{\infty}\frac{\left( \sin\sqrt{x_{j}} - \sqrt{x_{j}} \right)e^{- x_{j}T}}{\left( c_{2} - c_{3}x_{j} \right)\sin\sqrt{x_{j}}}
+
+\]</div><span class="equation-number">(30.48)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+c_{1} = 4(1 - 2\nu)(1 - \nu),\quad c_{2} = 2(1 - 2\nu)(1 + \nu),\quad c_{3} = (1 - \nu)^{2}
+
+\]</div><span class="equation-number">(30.49)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\lbrack 2(1 - 2\nu) - (1 - \nu)y^{2} \right\rbrack\sin y - 2(1 - 2\nu)y\cos y = 0,\quad y_{j} = \sqrt{x_{j}},\quad\left( j - \frac{1}{2} \right)\pi &lt; y_{j} &lt; j\pi
+
+\]</div><span class="equation-number">(30.50)</span></div>
+<p>The sine–cosine root equation avoids mistaking tangent poles for roots. <strong class="tm-ref">Table 30.18</strong> and <strong class="tm-ref">Figure 30.9</strong> evaluate the series at Poisson’s ratio 0.25. For a drained bulk modulus of 1000 kPa, intrinsic permeability <span class="math notranslate nohighlight">\(10^{-12}\)</span> m², viscosity <span class="math notranslate nohighlight">\(10^{-3}\)</span> Pa·s and radius 1 m, the consolidation coefficient is 0.0018 m²/s. A dimensionless step of 0.005 corresponds to about 2.78 s.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image009.png"><img alt="" src="../../Theory/media/TM-30/image009.png" style="width: 39em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.9</strong> Cryer sphere and normalized center pressure at Poisson’s ratio 0.25</p>
+<p class="caption-above"><strong>Table 30.18</strong> Normalized center pressure from Eq. (30.48) at Poisson’s ratio 0.25</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(T\)</span></p></th>
+<th class="head"><p>0.005</p></th>
+<th class="head"><p>0.010</p></th>
+<th class="head"><p>0.020</p></th>
+<th class="head"><p>0.050</p></th>
+<th class="head"><p>0.100</p></th>
+<th class="head"><p>0.200</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(p_{e}(0,T)/W\)</span></p></td>
+<td><p>1.108264</p></td>
+<td><p>1.153891</p></td>
+<td><p>1.218650</p></td>
+<td><p>1.307501</p></td>
+<td><p>1.117879</p></td>
+<td><p>0.606629</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="unsaturated-drainage-of-a-liakopoulos-column">
+<span id="30114-unsaturated-drainage-of-a-liakopoulos-column"></span><h3>30.11.4 Unsaturated drainage of a Liakopoulos column<a class="headerlink" href="#unsaturated-drainage-of-a-liakopoulos-column" title="Link to this heading"></a></h3>
+<p>Initially the saturated column carries steady unit-gradient flow under a top supply, with zero gauge water pressure throughout. Shut off the supply to initiate gravity drainage. An initially saturated column drains under gravity and desaturates from the top (Schrefler and Scotta, 2001). In the model shown, height is 1.0 m and width is 0.1 m. Water cannot cross the top or sides, base gauge pressure is zero and the air remains at atmospheric pressure. Compare measured pressure profiles, discharge and cumulative outflow. A fixed-displacement calculation isolates the effect of skeleton deformation. Agreement in pressure alone does not validate stress or displacement.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-30/image010.png"><img alt="" src="../../Theory/media/TM-30/image010.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 30.10</strong> Liakopoulos column and hydraulic boundary conditions</p>
+<blockquote>
+<div><p><strong>Material data for reproduction</strong></p>
+<p>The 2026 report does not provide a complete set of material properties and hydraulic curves for this benchmark. Obtain the elastic moduli, porosity, permeability, retention curve and relative conductivity from the experimental or benchmark source. Tabulated curves can be supplied with the User, SWCC and RelHCF seepage material options.</p>
+</div></blockquote>
+</section>
+<section id="diagnostic-checks">
+<span id="30115-diagnostic-checks"></span><h3>30.11.5 Diagnostic checks<a class="headerlink" href="#diagnostic-checks" title="Link to this heading"></a></h3>
+<p>Check the following quantities and limits in order.</p>
+<ul class="simple">
+<li><p>Do material update, element equilibrium and output use the same tensor signs?</p></li>
+<li><p>Is water pressure positive in compression throughout?</p></li>
+<li><p>Can total stress and effective stress be inspected independently?</p></li>
+<li><p>At uniform pressure in a saturated homogeneous medium, is the effective-stress offset present even though the pressure gradient vanishes?</p></li>
+<li><p>Under a pressure gradient, is the hydraulic driving force oriented correctly?</p></li>
+<li><p>Does the drained limit reproduce the effective-stress skeleton response?</p></li>
+<li><p>Is the undrained limit free of spurious pressure modes and locking?</p></li>
+<li><p>Does the transient response converge under time-step refinement?</p></li>
+<li><p>Have external output signs been converted to the same convention?</p></li>
+<li><p>Does retention use actual pore pressure and does the mechanical pressure tangent include the derivative of the saturation–pressure product?</p></li>
+<li><p>Does storage use the saturation difference and include the skeleton deformation term?</p></li>
+<li><p>Is trial strain measured from the committed state, and is that state preserved throughout iteration?</p></li>
+<li><p>Are seepage forces and skeleton storage counted only once?</p></li>
+<li><p>Does Eq. (30.44) close when reactions at pressure boundaries are included?</p></li>
+</ul>
+</section>
+</section>
+<section id="glossary">
+<span id="3012-glossary"></span><h2>30.12 Glossary<a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table 30.19</strong> Glossary of poromechanics terms</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total stress σ</p></td>
+<td><p>Mixture stress in the equilibrium equation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Effective stress σ′</p></td>
+<td><p>Skeleton stress used in its constitutive law.</p></td>
+</tr>
+<tr class="row-even"><td><p>Pore pressure p</p></td>
+<td><p>Water pressure relative to atmospheric pressure, positive in compression.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grain</p></td>
+<td><p>Individual solid particle.</p></td>
+</tr>
+<tr class="row-even"><td><p>Skeleton</p></td>
+<td><p>Macroscopic network of contacting grains.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Biot coefficient b</p></td>
+<td><p>Weights pore pressure in the saturated stress decomposition. It is often close to one in soils.</p></td>
+</tr>
+<tr class="row-even"><td><p>Pressure storage m</p></td>
+<td><p>Change in fluid content per unit pressure at fixed strain, the reciprocal of the Biot modulus.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Darcy flux q</p></td>
+<td><p>Water discharge relative to the skeleton per unit bulk cross-sectional area.</p></td>
+</tr>
+<tr class="row-even"><td><p>Drained</p></td>
+<td><p>Water exchange permits excess pore pressure to dissipate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undrained</p></td>
+<td><p>Local fluid exchange is negligible during loading.</p></td>
+</tr>
+<tr class="row-even"><td><p>Seepage force</p></td>
+<td><p>Force associated with a hydraulic gradient. Its pressure contribution is already included in total-stress equilibrium.</p></td>
+</tr>
+<tr class="row-odd"><td><p>u–p formulation</p></td>
+<td><p>Mixed formulation with independent displacement and pore-pressure fields.</p></td>
+</tr>
+<tr class="row-even"><td><p>Saturation S</p></td>
+<td><p>Fraction of pore volume occupied by water. Coupling uses actual saturation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mobility κ</p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol{\kappa} = k_{r}\mathbf{k}/\mu_{w}\)</span> converts the pressure driving force to Darcy flux.</p></td>
+</tr>
+<tr class="row-even"><td><p>Hydraulic conductivity <span class="math notranslate nohighlight">\(\mathbf{K}_{h}\)</span></p></td>
+<td><p>Head-based conductivity related to intrinsic permeability by <span class="math notranslate nohighlight">\(\mathbf{K}_{h} = (\gamma_{w}/\mu_{w})\mathbf{k}\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Algorithmic tangent</p></td>
+<td><p>Derivative of the discrete stress update, used for local quadratic Newton convergence in a smooth regime.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references">
+<span id="3013-references"></span><h2>30.13 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>J. Choo (2026), Introduction to coupled flow–deformation analysis of saturated and unsaturated soils: basic theory, finite element formulation and computational methods, Interim report, Department of Civil and Environmental Engineering, Seoul National University (in Korean).</p></li>
+<li><p>Abaqus (2016), Abaqus Analysis User’s Guide, Dassault Systèmes.</p></li>
+<li><p>M. A. Biot (1941), General theory of three-dimensional consolidation, Journal of Applied Physics, 12(2), 155–164.</p></li>
+<li><p>M. A. Biot (1955), Theory of elasticity and consolidation for a porous anisotropic solid, Journal of Applied Physics, 26(2), 182–185.</p></li>
+<li><p>R. I. Borja (2006), On the mechanical energy and effective stress in saturated and unsaturated porous continua, International Journal of Solids and Structures, 43(6), 1764–1786.</p></li>
+<li><p>R. I. Borja, J. A. White (2010), Conservation laws for coupled hydro-mechanical processes in unsaturated porous media: theory and implementation, in L. Laloui (ed.), Mechanics of Unsaturated Geomaterials, Wiley-ISTE, 185–208.</p></li>
+<li><p>M. A. Celia, E. T. Bouloutas, R. L. Zarba (1990), A general mass-conservative numerical solution for the unsaturated flow equation, Water Resources Research, 26(7), 1483–1496.</p></li>
+<li><p>O. Coussy (2004), Poromechanics, Wiley.</p></li>
+<li><p>C. W. Cryer (1963), A comparison of the three-dimensional consolidation theories of Biot and Terzaghi, Quarterly Journal of Mechanics and Applied Mathematics, 16(4), 401–412.</p></li>
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+<li><p>D. G. Fredlund, H. Rahardjo, M. D. Fredlund (2012), Unsaturated Soil Mechanics in Engineering Practice, Wiley.</p></li>
+<li><p>Itasca Consulting Group, FLAC3D and 3DEC Documentation.</p></li>
+<li><p>Y. Mualem (1976), A new model for predicting the hydraulic conductivity of unsaturated porous media, Water Resources Research, 12(3), 513–522.</p></li>
+<li><p>PLAXIS, PLAXIS Reference Manual and Scientific Manual, Bentley Systems.</p></li>
+<li><p>L. A. Richards (1931), Capillary conduction of liquids through porous mediums, Physics, 1(5), 318–333.</p></li>
+<li><p>B. A. Schrefler, R. Scotta (2001), A fully coupled dynamic model for two-phase fluid flow in deformable porous media, Computer Methods in Applied Mechanics and Engineering, 190(24–25), 3223–3246.</p></li>
+<li><p>J. C. Simo, T. J. R. Hughes (1998), Computational Inelasticity, Springer.</p></li>
+<li><p>K. Terzaghi (1923), Die Berechnung der Durchlässigkeitsziffer des Tones aus dem Verlauf der hydrodynamischen Spannungserscheinungen, Sitzungsberichte der Akademie der Wissenschaften in Wien, Mathematisch-naturwissenschaftliche Klasse, Abteilung IIa, 132, 125–138.</p></li>
+<li><p>K. Terzaghi (1936), The shearing resistance of saturated soils and the angle between the planes of shear, Proceedings of the 1st International Conference on Soil Mechanics and Foundation Engineering, Cambridge, MA, 1, 54–56.</p></li>
+<li><p>M. T. van Genuchten (1980), A closed-form equation for predicting the hydraulic conductivity of unsaturated soils, Soil Science Society of America Journal, 44(5), 892–898.</p></li>
+<li><p>A. Verruijt (2013), Theory and Problems of Poroelasticity, Delft University of Technology.</p></li>
+<li><p>J. A. White, R. I. Borja (2008), Stabilized low-order finite elements for coupled solid-deformation/fluid-diffusion and their application to fault zone transients, Computer Methods in Applied Mechanics and Engineering, 197(49–50), 4353–4366.</p></li>
+<li><p>J. A. White, R. I. Borja (2011), Block-preconditioned Newton–Krylov solvers for fully coupled flow and geomechanics, Computational Geosciences, 15(4), 647–659.</p></li>
+<li><p>J. A. White, N. Castelletto, H. A. Tchelepi (2016), Block-partitioned solvers for coupled poromechanics: a unified framework, Computer Methods in Applied Mechanics and Engineering, 303, 55–74.</p></li>
+<li><p>O. C. Zienkiewicz, R. L. Taylor, J. Z. Zhu (2013), The Finite Element Method: Its Basis and Fundamentals, 7th ed., Butterworth-Heinemann.</p></li>
+</ol>
+<p>The saturated and unsaturated equations, solution procedure and benchmarks follow Choo (2026). The analytical values tabulated below the corresponding equations are reference values for verification.</p>
+<p>Related theory manuals: TM-03 Analysis Methods, TM-14 General Plasticity, TM-17 Mohr–Coulomb Material, TM-18 Drucker–Prager Material, TM-29 Seepage.</p>
+<p>Material and integration-point calculations can be checked in the accompanying Python reference code (core.py, examples.py and test_core.py).</p>
+</section>
+<section id="appendix-a-equations-for-implementation">
+<span id="3014-appendix-a-equations-for-implementation"></span><h2>30.14 Appendix A. Equations for implementation<a class="headerlink" href="#appendix-a-equations-for-implementation" title="Link to this heading"></a></h2>
+<p><strong class="tm-ref">Table 30.20</strong> uses tension-positive stress tensors and compression-positive pore pressure.</p>
+<p class="caption-above"><strong>Table 30.20</strong> Equations for implementation</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Expression</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Saturated stress decomposition</p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol{\sigma} = \boldsymbol{\sigma}' - bp\mathbf{I}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Effective stress</p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol{\sigma}' = \boldsymbol{\sigma} + bp\mathbf{I}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Biot coefficient</p></td>
+<td><p><span class="math notranslate nohighlight">\(b = 1 - K_{d}/K_{s}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fluid content increment from reference</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dot{\zeta} = b{\dot{\varepsilon}}_{v} + m\dot{p}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Pressure storage</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = (b - \phi)/K_{s} + \phi/K_{w}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Equilibrium</p></td>
+<td><p><span class="math notranslate nohighlight">\(\nabla \cdot (\boldsymbol{\sigma}' - bp\mathbf{I}) + \rho\mathbf{g} = \mathbf{0}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Mass conservation</p></td>
+<td><p><span class="math notranslate nohighlight">\(b{\dot{\varepsilon}}_{v} + m\dot{p} + \nabla \cdot \mathbf{q} = 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Darcy law</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{q} = - \mathbf{K}_{h} \cdot \nabla h = - (\mathbf{k}/\mu_{w}) \cdot (\nabla p - \rho_{w}\mathbf{g})\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Mean effective stress (tension positive)</p></td>
+<td><p><span class="math notranslate nohighlight">\(p' = tr(\boldsymbol{\sigma}')/3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Unsaturated stress decomposition</p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol{\sigma} = \boldsymbol{\sigma}' - S(p)p\mathbf{I}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Storage and deformation in the hydraulic residual</p></td>
+<td><p><span class="math notranslate nohighlight">\(\phi_{0}(S - S_{n}) + S\Delta\varepsilon_{v}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Mechanical–pressure tangent integrand</p></td>
+<td><p><span class="math notranslate nohighlight">\(- D_{a}(S + pS_{p})N_{j}^{p} - (\mathbf{N}_{a}^{u} \cdot \mathbf{g})\rho_{p}N_{j}^{p}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Flow–displacement tangent integrand</p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{i}^{p}SD_{b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Water balance</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta V_{alg} + \Delta t(Q_{out} - Q_{in}) \simeq 0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Pore pressure and mean effective stress represent different physical quantities. Distinct variable names, such as porePressure and meanEffStress, prevent accidental substitution.</p>
+</section>
+<section id="appendix-b-sign-convention-examples">
+<span id="3015-appendix-b-sign-convention-examples"></span><h2>30.15 Appendix B. Sign-convention examples<a class="headerlink" href="#appendix-b-sign-convention-examples" title="Link to this heading"></a></h2>
+<p><strong class="tm-ref">Table 30.21</strong> uses a unit Biot coefficient. Compressive total stress is negative and compressive water pressure is positive.</p>
+<p class="caption-above"><strong>Table 30.21</strong> Normal-stress examples for a unit Biot coefficient</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>State (b = 1)</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Calculation</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Compressive total stress</p></td>
+<td><p>σ = −100 kPa, p = 40 kPa</p></td>
+<td><p>σ′ = −100 + 40 = −60 kPa</p></td>
+<td><p>Of 100 kPa compression, water carries 40 kPa and the skeleton 60 kPa.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tensile total stress</p></td>
+<td><p>σ = +100 kPa, p = 40 kPa</p></td>
+<td><p>σ′ = +100 + 40 = +140 kPa</p></td>
+<td><p>Effective tension is larger than total tension in this algebraic example.</p></td>
+</tr>
+<tr class="row-even"><td><p>Zero water pressure</p></td>
+<td><p>σ = −100 kPa, p = 0</p></td>
+<td><p>σ′ = −100 kPa</p></td>
+<td><p>Total and effective stress are equal at zero gauge pressure.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Zero effective normal stress</p></td>
+<td><p>σ = −100 kPa, p = 100 kPa</p></td>
+<td><p>σ′ = 0 kPa</p></td>
+<td><p>The effective normal component vanishes. This scalar check alone does not establish liquefaction.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="appendix-c-alternative-pressure-and-boundary-conventions">
+<span id="3016-appendix-c-alternative-pressure-and-boundary-conventions"></span><h2>30.16 Appendix C. Alternative pressure and boundary conventions<a class="headerlink" href="#appendix-c-alternative-pressure-and-boundary-conventions" title="Link to this heading"></a></h2>
+<p>Excess pore pressure. With hydrostatic reference pressure <span class="math notranslate nohighlight">\(p_{h}\)</span> satisfying <span class="math notranslate nohighlight">\(\nabla p_{h} = \rho_{w}\mathbf{g}\)</span>, write <span class="math notranslate nohighlight">\(p = p_{h} + p_{e}\)</span>. For the saturated case <span class="math notranslate nohighlight">\(b = 1\)</span> this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{q} = - \frac{\mathbf{k}}{\mu_{w}} \cdot \nabla p_{e},\quad\nabla \cdot \boldsymbol{\sigma}' - \nabla p_{e} + (\rho - \rho_{w})\mathbf{g} = \mathbf{0}
+
+\]</div><span class="equation-number">(30.51)</span></div>
+<p>Transform the traction consistently. With <span class="math notranslate nohighlight">\(\widetilde{\boldsymbol{\sigma}} = \boldsymbol{\sigma}' - p_{e}\mathbf{I}\)</span> the corresponding boundary condition is <span class="math notranslate nohighlight">\(\widetilde{\boldsymbol{\sigma}} \cdot \mathbf{n} = \widehat{\mathbf{t}} + p_{h}\mathbf{n}\)</span>. Applying the same decomposition in the unsaturated case introduces a saturation-gradient term.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla \cdot \boldsymbol{\sigma}' - \nabla(Sp_{e}) + (\rho - S\rho_{w})\mathbf{g} - p_{h}\nabla S = \mathbf{0},\quad S = S(p_{h} + p_{e})
+
+\]</div><span class="equation-number">(30.52)</span></div>
+<p>Retain <span class="math notranslate nohighlight">\(- p_{h}\nabla S\)</span> and evaluate saturation at the actual pressure to recover the original equilibrium equation. An arbitrary steady seepage field need not be hydrostatic.</p>
+<p>Flux signs. Here outward water flux is positive. A code prescribing inward flow uses the opposite sign. Negating both the residual and its Jacobian leaves the Newton correction unchanged. Use the corresponding residual convention when recovering the physical boundary discharge. Hyfeast SeepageFlux and the equivalent nodal load in Eq. (29.125) of TM-29 are positive inward. The prescribed outward flux is minus the input flux, and Eq. (30.35) uses minus the time step times the boundary contribution to that load.</p>
+<p>Compressible unsaturated constituents. Including grain and water compressibility requires consistent phase density, porosity and effective-stress relations. Adding a saturated storage coefficient alone does not supply those relations.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-29.html" class="btn btn-neutral float-left" title="TM-29 Seepage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-31.html" class="btn btn-neutral float-right" title="TM-31 Numerical Solvers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,548 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-21 Uniaxial Steel Models &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-21.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-22 Other Uniaxial Material Models" href="TM-22.html" />
+    <link rel="prev" title="TM-20 Uniaxial Concrete" href="TM-20.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-21.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-21.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-21 Uniaxial Steel Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">21.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#menegottopinto-model">21.2 Menegotto–Pinto Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modified-mp-model">21.3 Modified MP Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#material-parameters">21.4 Material Parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reinforcing-steel">21.4.1 Reinforcing steel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prestressing-steel">21.4.2 Prestressing steel</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#relaxation-of-prestressing-steel">21.5 Relaxation of Prestressing Steel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">21.6 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-21 Uniaxial Steel Models</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-21-uniaxial-steel-models">
+<h1>TM-21 Uniaxial Steel Models<a class="headerlink" href="#tm-21-uniaxial-steel-models" title="Link to this heading"></a></h1>
+<!-- Source: TM-21.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T10:53:12.441824Z -->
+<section id="overview">
+<span id="211-overview"></span><h2>21.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The Menegotto–Pinto (1973) model represents one-dimensional steel members such as reinforcing bars and tendons. One smooth expression joins the two linear branches and represents kinematic hardening. The original model lacks isotropic hardening and can overestimate stress on reloading after partial unloading. Several authors have addressed these limitations. This chapter presents a modified model with isotropic hardening and partial reloading.</p>
+</section>
+<section id="menegottopinto-model">
+<span id="212-menegottopinto-model"></span><h2>21.2 Menegotto–Pinto Model<a class="headerlink" href="#menegottopinto-model" title="Link to this heading"></a></h2>
+<p>Since Ramberg and Osgood (1943) introduced a smooth bilinear model for steel bars and tendons, several related expressions have been proposed. Menegotto–Pinto (1973), abbreviated MP, is widely used.</p>
+<p>A single MP expression describes the elastic branch, transition region, and plastic branch and accommodates cyclic loading.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma^{*} = b\varepsilon^{*} + \frac{(1 - b)\varepsilon^{*}}{\left( 1 + \left| \varepsilon^{*} \right|^{R} \right)^{\frac{1}{R}}}
+
+\]</div><span class="equation-number">(21.1)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma^{*} = \frac{\sigma - \sigma_{r}}{\sigma_{0} - \sigma_{r}}&#92;)</span></td>
+<td class="equation-number">(21.2)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon^{*} = \frac{\varepsilon - \varepsilon_{r}}{\varepsilon_{0} - \varepsilon_{r}}&#92;)</span></td>
+<td class="equation-number">(21.3)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = R_{0} - \frac{a_{1}\xi}{a_{2} + \xi} &gt; 0&#92;)</span></td>
+<td class="equation-number">(21.4)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\xi = \left\{ \begin{matrix} \frac{|\varepsilon_{t,\max} - \varepsilon_{0}|}{\varepsilon_{y}},\text{  for }\dot{\varepsilon} &gt; 0\text{  }(\text{positive loading}) \\ \frac{|\varepsilon_{c,\max} - \varepsilon_{0}|}{\varepsilon_{y}},\text{  for }\dot{\varepsilon} &lt; 0\text{  }(\text{negative loading}) \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(21.5)</td>
+</tr>
+</table>
+</div><p>The normalized stress <span class="math notranslate nohighlight">\(\sigma^{*}\)</span> and strain <span class="math notranslate nohighlight">\(\varepsilon^{*}\)</span> use the reversal point (<span class="math notranslate nohighlight">\(\varepsilon_{r}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{r}\)</span>) and the intersection of the asymptotes (<span class="math notranslate nohighlight">\(\varepsilon_{0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{0}\)</span>). The stiffness ratio <span class="math notranslate nohighlight">\(b\)</span> is the post-yield modulus divided by the initial modulus (<span class="math notranslate nohighlight">\(b = E_{1}/E_{0}\)</span>). The curvature parameter <span class="math notranslate nohighlight">\(R\)</span> depends on <span class="math notranslate nohighlight">\(\xi\)</span>; smaller values give a smoother transition. The strains <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span> are the largest reversal strain magnitudes reached in tension and compression, initially <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span> and <span class="math notranslate nohighlight">\(- \varepsilon_{y}\)</span>, respectively. In the definition of <span class="math notranslate nohighlight">\(\xi\)</span>, choose <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span> or <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span> according to the loading direction. The constants <span class="math notranslate nohighlight">\(R_{0}\)</span>, <span class="math notranslate nohighlight">\(a_{1}\)</span>, and <span class="math notranslate nohighlight">\(a_{2}\)</span> are calibrated experimentally. Equation (21.1) gives the tangent modulus</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{t} = \frac{d\sigma}{d\varepsilon} = \frac{\sigma_{0} - \sigma_{r}}{\varepsilon_{0} - \varepsilon_{r}}\left( b + \frac{1 - b}{\left( 1 + \left| \varepsilon^{*} \right|^{R} \right)^{1 + \frac{1}{R}}} \right)
+
+\]</div><span class="equation-number">(21.6)</span></div>
+<p>Differentiate along one loading branch while holding its reversal point, asymptote intersection, and curvature parameter R fixed. The absolute value in the power term ensures a real result for noninteger R. It gives the original expression when the strain normalized along the branch is positive.</p>
+<p><strong class="tm-ref">Figure 21.1</strong> shows an MP stress–strain history. For initial positive tensile loading from the origin, the initial values are <span class="math notranslate nohighlight">\(\varepsilon_{r} = \sigma_{r} = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{0} = \sigma_{y}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{0} = \varepsilon_{y}\)</span>, and <span class="math notranslate nohighlight">\(R = R_{0}\)</span>, with normalized stress and strain <span class="math notranslate nohighlight">\(\sigma* = \sigma/\sigma_{y}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon* = \varepsilon/\varepsilon_{y}\)</span>. The resulting curve is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\sigma}{\sigma_{y}} = b\frac{\varepsilon}{\varepsilon_{y}} + \frac{(1 - b)\frac{\varepsilon}{\varepsilon_{y}}}{(1 + (\frac{\varepsilon}{\varepsilon_{y}})^{R_{0}})^{1/R_{0}}}
+
+\]</div><span class="equation-number">(21.7)</span></div>
+<p>Rearranging gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma = E_{0}\varepsilon\left\lbrack b + \frac{(1 - b)}{\lbrack 1 + (\frac{E_{0}}{\sigma_{y}}\varepsilon)^{R_{0}}\rbrack^{1/R_{0}}} \right\rbrack
+
+\]</div><span class="equation-number">(21.8)</span></div>
+<p>The first unloading point becomes the reversal point (<span class="math notranslate nohighlight">\(({\varepsilon_{r}}^{1}\)</span>, <span class="math notranslate nohighlight">\({\sigma_{r}}^{1}\)</span>). Intersect the line of slope <span class="math notranslate nohighlight">\(E_{0}\)</span> with the lower post-yield asymptote to obtain <span class="math notranslate nohighlight">\(({\varepsilon_{0}}^{1},{\sigma_{0}}^{1})\)</span>. Calculate <span class="math notranslate nohighlight">\(\xi\)</span> from Eq. (21.5), using initial values <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span> and <span class="math notranslate nohighlight">\(- \varepsilon_{y}\)</span> for <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span>. Find <span class="math notranslate nohighlight">\(R(\xi)\)</span> from Eq. (21.4) and update <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span> to <span class="math notranslate nohighlight">\({\varepsilon_{r}}^{1}\)</span> for the next evaluation of <span class="math notranslate nohighlight">\(\xi\)</span>. Use Eq. (21.1) up to the next unloading, then repeat. <strong class="tm-ref">Figure 21.2</strong> illustrates <span class="math notranslate nohighlight">\(\xi\)</span> and <span class="math notranslate nohighlight">\(R(\xi)\)</span> in the stress–strain plane normalized for <span class="math notranslate nohighlight">\(\sigma_{y}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span>.</p>
+<p><strong class="tm-ref">Figure 21.3</strong> shows the normalized curves for varying <span class="math notranslate nohighlight">\(R\)</span>. Larger <span class="math notranslate nohighlight">\(R\)</span> follows the asymptotes more closely, while smaller values give a smoother transition further from them.</p>
+<p><img alt="" src="../../Theory/media/TM-21/image001.png" /></p>
+<p class="caption-below"><strong>Figure 21.1</strong> Menegotto-Pinto model</p>
+<p><img alt="" src="../../Theory/media/TM-21/image002.png" /></p>
+<p class="caption-below"><strong>Figure 21.2</strong> Normalized stress-strain coordinates and definition of the excursion parameter</p>
+<p><img alt="" src="../../Theory/media/TM-21/image003.png" /></p>
+<p class="caption-below"><strong>Figure 21.3</strong> Influence of R on the normalized stress-strain curve</p>
+<p>The original MP model lacks isotropic hardening and overpredicts stress during partial reloading (Filippou et al., 1983). To represent isotropic hardening, Filippou et al. shift the upper and lower asymptotes outward as plastic deformation progresses (<strong class="tm-ref">Figure 21.4</strong>):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\sigma_{st}}{\sigma_{y}} = \max\left\lbrack 0,\ a_{3}\left( \frac{\varepsilon_{\max}}{\varepsilon_{y}} - a_{4} \right) \right\rbrack
+
+\]</div><span class="equation-number">(21.9)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon_{\max} = \max(|\varepsilon_{c,\max}|,|\varepsilon_{t,\max}|)\)</span>.</p>
+<p>The increase in yield stress due to isotropic hardening is <span class="math notranslate nohighlight">\(\sigma_{st}\)</span>. Determine <span class="math notranslate nohighlight">\(a_{3}\)</span> and <span class="math notranslate nohighlight">\(a_{4}\)</span> experimentally. <strong class="tm-ref">Figure 21.5</strong> compares cyclic results with and without Eq. (21.9).</p>
+<p>Bound the isotropic hardening increment below by zero. The shift factor for the entire yield asymptote is <span class="math notranslate nohighlight">\(1 + \frac{\sigma_{st}}{\sigma_{y}}\)</span>.</p>
+<p><img alt="" src="../../Theory/media/TM-21/image004.png" /></p>
+<p class="caption-below"><strong>Figure 21.4</strong> Yield stress shift due to isotropic hardening</p>
+<p><img alt="" src="../../Theory/media/TM-21/image005.png" /></p>
+<p class="caption-below"><strong>Figure 21.5</strong> Effect of isotropic hardening</p>
+<p>Filippou et al. (1983) identified stress overprediction during partial reloading (<strong class="tm-ref">Figure 21.6</strong>). Sakai et al. (2003), Bosco et al. (2014), and others proposed corrections. <strong class="tm-ref">Figure 21.7</strong> shows an example using the present modification of the Sakai procedure.</p>
+<p><img alt="" src="../../Theory/media/TM-21/image006.png" /></p>
+<p class="caption-below"><strong>Figure 21.6</strong> Partial reloading problem in the Menegotto-Pinto model</p>
+<p><img alt="" src="../../Theory/media/TM-21/image007.png" /></p>
+<p class="caption-below"><strong>Figure 21.7</strong> Modified Menegotto-Pinto model for partial reloading</p>
+</section>
+<section id="modified-mp-model">
+<span id="213-modified-mp-model"></span><h2>21.3 Modified MP Model<a class="headerlink" href="#modified-mp-model" title="Link to this heading"></a></h2>
+<p>The modified model uses the isotropic hardening of Filippou et al. (1983) and adapts the partial-reloading procedure of Sakai et al. (2003). The changes are given below.</p>
+<p>(1) Isotropic hardening</p>
+<p>Use Eq. (21.9) from Filippou et al. (1983).</p>
+<p>(2) Definition of <span class="math notranslate nohighlight">\(\varepsilon_{t,max}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{c,max}\)</span></p>
+<p>Earlier formulations use the largest reversal strain magnitudes in tension and compression, with initial values <span class="math notranslate nohighlight">\(\varepsilon_{y}\)</span> and <span class="math notranslate nohighlight">\(- \varepsilon_{y}\)</span>. This definition can be inconsistent when unloading precedes initial yield. The present model uses projections onto the upper and lower yield asymptotes.</p>
+<p>(3) Partial reloading</p>
+<p>Modify the Sakai et al. (2003) test for partial reloading using the line through the origin with slope equal to the post-yield stiffness.</p>
+</section>
+<section id="material-parameters">
+<span id="214-material-parameters"></span><h2>21.4 Material Parameters<a class="headerlink" href="#material-parameters" title="Link to this heading"></a></h2>
+<section id="reinforcing-steel">
+<span id="2141-reinforcing-steel"></span><h3>21.4.1 Reinforcing steel<a class="headerlink" href="#reinforcing-steel" title="Link to this heading"></a></h3>
+<p>Filippou et al. (1983) propose the following values from tests.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{0}&#92;)</span>=20, <span class="math notranslate nohighlight">&#92;(a_{1}&#92;)</span>=18.5, <span class="math notranslate nohighlight">&#92;(a_{2}&#92;)</span>=0.15, <span class="math notranslate nohighlight">&#92;(a_{3}&#92;)</span>=0.01, <span class="math notranslate nohighlight">&#92;(a_{4}&#92;)</span>=7</td>
+<td class="equation-number">(21.10)</td>
+</tr>
+</table>
+</div><p>The remaining material constants are <span class="math notranslate nohighlight">\(E_{0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{y}\)</span>, and <span class="math notranslate nohighlight">\(b\)</span>. Use <span class="math notranslate nohighlight">\(E_{0}\)</span> = 200,000 MPa for the initial steel modulus and <span class="math notranslate nohighlight">\(\sigma_{y}\)</span> for the yield strength of the bar grade. There is no single prescribed post-yield ratio <span class="math notranslate nohighlight">\(b\)</span>. Use zero to neglect post-yield stiffness. The suggested values here are 0.01282 for ordinary SD40 bars and 0.00586 for weldable bars. These may overestimate stress immediately after yield on the plateau. Approximate ultimate strains are 0.08 for ordinary SD40 and 0.13 for weldable bars.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># 400 MPa rebar without hardening
+*MATERIAL, TYPE=USteel, Name=SD40
+ 200000, 400, 0, 20, 18.5, 0.15, 0.01, 7, 0.08
+
+# 400 MPa weldable rebar without hardening
+*MATERIAL, TYPE=USteel, Name=SD40W
+ 200000, 400, 0, 20, 18.5, 0.15, 0.01, 7, 0.13
+
+# 400 MPa rebar with hardening
+*MATERIAL, TYPE=USteel, Name=SD40-U
+ 200000, 400, 0.01282*200000, 20, 18.5, 0.15, 0.01, 7, 0.08
+
+# 400 MPa weldable rebar with hardening
+*MATERIAL, TYPE=USteel, Name=SD40W-U
+ 200000, 400, 0.00586*200000, 20, 18.5, 0.15, 0.01, 7, 0.13
+</pre></div>
+</div>
+<p><strong class="tm-ref">Figure 21.8</strong> and <strong class="tm-ref">Figure 21.9</strong> compare the ordinary and weldable bar curves with Response 2000. The latter retains a yield plateau before strain hardening begins.</p>
+<p><img alt="" src="../../Theory/media/TM-21/image008.png" /></p>
+<p class="caption-below"><strong>Figure 21.8</strong> Stress-strain curve of 400 MPa rebar</p>
+<p><img alt="" src="../../Theory/media/TM-21/image009.png" /></p>
+<p class="caption-below"><strong>Figure 21.9</strong> Stress-strain curve of 400 MPa weldable rebar</p>
+</section>
+<section id="prestressing-steel">
+<span id="2142-prestressing-steel"></span><h3>21.4.2 Prestressing steel<a class="headerlink" href="#prestressing-steel" title="Link to this heading"></a></h3>
+<p>Mattock (1979) proposed the following Menegotto–Pinto-based stress–strain curve for prestressing steel.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{p} = E_{p}\varepsilon_{ps}\left\lbrack A + \frac{1 - A}{\left( 1 + \left( B\varepsilon_{ps} \right)^{C} \right)^{\frac{1}{C}}} \right\rbrack,\ \ f_{p} \leq f_{pu}
+
+\]</div><span class="equation-number">(21.11)</span></div>
+<p>This tensile tendon envelope applies within the reference tensile strength and specified ultimate strain. Use exponent 1/C with C = 6 for stress-relieved strand and C = 10 for low-relaxation strand.</p>
+<p>Comparison with Eq. (21.8) shows the MP form. Mattock (1979) also proposed a curve for 1860 MPa strand based on tests.</p>
+<p>For stress-relieved 7-wire strand</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{p} = 200000\varepsilon_{ps}\left\lbrack 0.03 + \frac{1 - 0.03}{\left( 1 + \left( 121\varepsilon_{ps} \right)^{6} \right)^{\frac{1}{6}}} \right\rbrack,\ \ f_{p} \leq f_{pu}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{0}&#92;)</span>=200,000 MPa, <span class="math notranslate nohighlight">&#92;(E_{1}&#92;)</span>=0.03*200,000, <span class="math notranslate nohighlight">&#92;(\sigma_{Y}&#92;)</span>=1652.891 MPa , <span class="math notranslate nohighlight">&#92;(R_{0}&#92;)</span>=6, <span class="math notranslate nohighlight">&#92;(\varepsilon_{u}&#92;)</span>=0.0428</td>
+<td class="equation-number">(21.12)</td>
+</tr>
+</table>
+</div><p>For low-relaxation 7-wire strand</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{p} = 200000\varepsilon_{ps}\left\lbrack 0.025 + \frac{1 - 0.025}{\left( 1 + \left( 118\varepsilon_{ps} \right)^{10} \right)^{\frac{1}{10}}} \right\rbrack,\ \ f_{p} \leq f_{pu}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{0}&#92;)</span>=200,000 MPa, <span class="math notranslate nohighlight">&#92;(E_{1}&#92;)</span>=0.025*200,000,<span class="math notranslate nohighlight">&#92;(\sigma_{Y}&#92;)</span>=1694.915MPa, <span class="math notranslate nohighlight">&#92;(R_{0}&#92;)</span>=10, <span class="math notranslate nohighlight">&#92;(\varepsilon_{u}&#92;)</span>=0.0415</td>
+<td class="equation-number">(21.13)</td>
+</tr>
+</table>
+</div><p>Data on cyclic curvature changes and isotropic hardening of tendons were unavailable for this formulation. Omit <span class="math notranslate nohighlight">\(a_{1}\)</span>, <span class="math notranslate nohighlight">\(a_{2}\)</span>, <span class="math notranslate nohighlight">\(a_{3}\)</span>, and <span class="math notranslate nohighlight">\(a_{4}\)</span> (<span class="math notranslate nohighlight">\(a_{1}\)</span> = 0, <span class="math notranslate nohighlight">\(a_{2} = 0\)</span>, <span class="math notranslate nohighlight">\(a_{3}\)</span> = 0, <span class="math notranslate nohighlight">\(a_{4}\)</span> = 1).</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Stress-relieved 7-wire strand with ultimate strength 1860 MPa
+*MATERIAL, TYPE=USteel, Name=STendon
+ 200000, 1652.891, 200000*0.03, 6, 0, 0, 0, 1, 0.0428
+
+# Low relaxation 7-wire strand with ultimate strength 1860 MPa
+*MATERIAL, TYPE=USteel, Name=RTendon
+ 200000, 1694.915, 200000*0.025, 10, 0, 0, 0, 1, 0.0415
+</pre></div>
+</div>
+<p><strong class="tm-ref">Figure 21.10</strong> compares the curve for 1860 MPa seven-wire strand with bilinear curves joining yield and ultimate points from KS specifications and tests.</p>
+<p><img alt="" src="../../Theory/media/TM-21/image010.png" /></p>
+<p class="caption-below"><strong>Figure 21.10</strong> Stress-strain curves of 1860 MPa seven-wire strands</p>
+<p><img alt="" src="../../Theory/media/TM-21/image011.png" /></p>
+<p class="caption-below"><strong>Figure 21.11</strong> Cyclic response of a seven-wire strand</p>
+<p>Reference data: KS provisions for seven-wire strand</p>
+<p class="caption-above"><strong>Table 21.1</strong> Nominal geometry of a 15.2 mm seven-wire strand</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th rowspan="2">KS specification</th>
+<th>Nominal area</th>
+<th>Nominal diameter</th>
+<th>Minimum diameter difference</th>
+<th>Center-wire diameter</th>
+<th>Outer-wire diameter</th>
+<th>Lay length</th>
+</tr>
+<tr>
+<th>(mm²)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+<th>(mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15.2mm</td>
+<td>138.70</td>
+<td>15.20</td>
+<td>0.08</td>
+<td>5.18</td>
+<td>5.04</td>
+<td>182.4~273.6</td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 21.2</strong> Reference strength properties of a 15.2 mm seven-wire strand</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th rowspan="2">KS specification<br>(15.2mm)</th>
+<th>Reference strength</th>
+<th>Load at 0.2% permanent elongation</th>
+<th>Tensile load</th>
+<th>Elongation</th>
+<th>Elastic modulus</th>
+<th>Poisson’s ratio</th>
+</tr>
+<tr>
+<th>(MPa)</th>
+<th>(kN)</th>
+<th>(kN)</th>
+<th>(%)</th>
+<th>(GPa)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class A</td>
+<td>1,720</td>
+<td>204</td>
+<td>240</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Class B</td>
+<td>1,860</td>
+<td>222</td>
+<td>261</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Class C</td>
+<td>2,160</td>
+<td>255</td>
+<td>300</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Class D</td>
+<td>2,400</td>
+<td>283</td>
+<td>333</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="relaxation-of-prestressing-steel">
+<span id="215-relaxation-of-prestressing-steel"></span><h2>21.5 Relaxation of Prestressing Steel<a class="headerlink" href="#relaxation-of-prestressing-steel" title="Link to this heading"></a></h2>
+<p>Relaxation is the decrease in prestress over time at nearly constant tendon strain. It is a time-dependent loss in the steel, distinct from concrete creep and shrinkage losses. The stress-relieved and low-relaxation seven-wire strand envelopes above describe instantaneous behavior. Even for low-relaxation strand, a separate time-dependent law is needed to calculate relaxation loss.</p>
+<p>Define the relaxation loss ratio as the stress reduction <span class="math notranslate nohighlight">\(\Delta f_{pr}\)</span> divided by initial prestress <span class="math notranslate nohighlight">\(f_{pi}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+L(t) = \frac{\Delta f_{pr}(t)}{f_{pi}}
+
+\]</div><span class="equation-number">(21.14)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(L(t)\)</span> is the dimensionless cumulative loss ratio relative to the initial reference stress. The following Class 1–3 expressions use common symbols and units.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L(t) = 5.39\rho_{1000}e^{6.7\mu}\left( \frac{t}{1000} \right)^{0.75(1 - \mu)}10^{- 5}\ \ \ (Class\ 1)&#92;)</span></td>
+<td class="equation-number">(21.15)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L(t) = 0.66\rho_{1000}e^{9.1\mu}\left( \frac{t}{1000} \right)^{0.75(1 - \mu)}10^{- 5}\ \ \ (Class\ 2)&#92;)</span></td>
+<td class="equation-number">(21.16)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L(t) = 1.98\rho_{1000}e^{8.0\mu}\left( \frac{t}{1000} \right)^{0.75(1 - \mu)}10^{- 5}\ \ \ (Class\ 3)&#92;)</span></td>
+<td class="equation-number">(21.17)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mu = \frac{f_{pi}}{f_{pu}}&#92;)</span></td>
+<td class="equation-number">(21.18)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(f_{pi}\)</span> is the initial reference prestress, <span class="math notranslate nohighlight">\(f_{pu}\)</span> the reference tensile strength, <span class="math notranslate nohighlight">\(t\)</span> the hours elapsed since stressing, and <span class="math notranslate nohighlight">\(\rho_{1000}\)</span> the numerical percentage loss after 1000 hours at a mean temperature of 20 °C. Enter 2.5 for 2.5%. The calculated L(t) is a fraction, so its percentage is 100L(t).</p>
+<p>The simplified incremental model keeps initial reference stress <span class="math notranslate nohighlight">\(f_{pi}\)</span> fixed and evaluates <span class="math notranslate nohighlight">\(L(t)\)</span> as a prescribed time function independent of current strain. It applies for <span class="math notranslate nohighlight">\(0 &lt; f_{pi} &lt; f_{pu},\ \ t \geq 0\)</span>. Calculate cumulative loss and the additional loss over one increment separately as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta f_{pr,n + 1} = f_{pi}\left\lbrack L\left( t_{n + 1} \right) - L\left( t_{n} \right) \right\rbrack
+
+\]</div><span class="equation-number">(21.19)</span></div>
+<p>Correct the prestressing steel stress for relaxation by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{p,n + 1} = f_{p,n + 1}^{mech} - f_{pi}L\left( t_{n + 1} \right)
+
+\]</div><span class="equation-number">(21.20)</span></div>
+<p>where <span class="math notranslate nohighlight">\(f_{p,n + 1}^{mech}\)</span> is the stress from the time-independent steel model. Subtract the loss <span class="math notranslate nohighlight">\(f_{pi}L\left( t_{n + 1} \right)\)</span> accumulated since the start, including all earlier increments.</p>
+<p>To store relaxation as nonmechanical strain in the material, convert the stress loss to an equivalent relaxation strain increment.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Delta\varepsilon_{pr,n + 1} = \frac{\Delta f_{pr,n + 1}}{E_{p}}&#92;)</span></td>
+<td class="equation-number">(21.21)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{p,n + 1}^{mech} = \varepsilon_{p,n + 1} - \varepsilon_{pr,n + 1}&#92;)</span></td>
+<td class="equation-number">(21.22)</td>
+</tr>
+</table>
+</div><p>In the equivalent-strain method, accumulate loss strain with <span class="math notranslate nohighlight">\(\varepsilon_{pr,n + 1} = \varepsilon_{pr,n} + \Delta\varepsilon_{pr,n + 1}\)</span> and use initial elastic modulus <span class="math notranslate nohighlight">\(E_{p} = E_{0}\)</span>. Direct stress correction and nonmechanical strain correction are alternative implementations. Apply the loss only once. Their complete histories can differ for nonlinear steel.</p>
+<p>Apply relaxation loss to prestressing steel under sustained tension. The ordinary cyclic reinforcement model omits it by default. Relaxation is temperature sensitive; conditions outside the temperature range of the standard require a separate correction or experimental validation.</p>
+<p>To apply a code law when the stress level varies, additional rules must update the reference stress and the equivalent time corresponding to previous losses. The algorithmic tangent <span class="math notranslate nohighlight">\(D_{n + 1} = \frac{\partial\sigma_{s}}{\partial\varepsilon}\)</span> in <strong class="tm-ref">Figure 21.12</strong> assumes the loss function is independent of current strain. Calculate stress, tangent, and trial internal state together in the uniaxial update, then commit the state after global convergence.</p>
+<div class="tm-algorithm">
+<p>Input: <span class="math notranslate nohighlight">&#92;(\Delta\varepsilon_{n + 1},\ \Delta t,\ f_{pi},\ \mathbf{q}_{n}&#92;)</span></p>
+<ol>
+<li><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1} = \varepsilon_{n} + \Delta\varepsilon_{n + 1},\ \ t_{n + 1} = t_{n} + \Delta t&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(L_{n} = L\left( t_{n} \right),\ \ L_{n + 1} = L\left( t_{n + 1} \right)&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\Delta\sigma_{pr,n + 1} = f_{pi}\left\lbrack L_{n + 1} - L_{n} \right\rbrack&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\sigma_{pr,n + 1} = \sigma_{pr,n} + \Delta\sigma_{pr,n + 1} = f_{pi}L_{n + 1}&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\sigma_{mech,n + 1} = \sigma_{s}\left( \varepsilon_{n + 1},\ \mathbf{q}_{n} \right)&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = \sigma_{mech,n + 1} - \sigma_{pr,n + 1}&#92;)</span></li>
+<li><span class="math notranslate nohighlight">&#92;(D_{n + 1} = \frac{\partial\sigma_{s}}{\partial\varepsilon}&#92;)</span></li>
+<li>Commit the following state only after convergence is confirmed.<div><span class="math notranslate nohighlight">&#92;(\varepsilon_{n} \leftarrow \varepsilon_{n + 1},\ \ \sigma_{pr,n} \leftarrow \sigma_{pr,n + 1},\ \ \mathbf{q}_{n} \leftarrow \mathbf{q}_{n + 1},\ \ t_{n} \leftarrow t_{n + 1}&#92;)</span></div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 21.12</strong> Incremental relaxation algorithm for the fixed reference stress loss model</p>
+</section>
+<section id="references">
+<span id="216-references"></span><h2>21.6 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>M. Bosco, E. Ferrara, A. Ghersi, E. M. Marino, P. P. Rossi (2014), Improvement of the model proposed by Menegotto and Pinto for steel, Second European Conference on Earthquake Engineering and Seismology, Istanbul.</p></li>
+<li><p>F. C. Filippou, E. P. Popov, V. V. Bertero (1983), Effects of bond deterioration on hysteretic behavior of reinforced concrete joints, Report UCB/EERC-83/19, Earthquake Engineering Research Center, University of California, Berkeley.</p></li>
+<li><p>K. Kolozvari, K. Orakcal, J. W. Wallace (2015), Shear-flexure interaction modeling of reinforced concrete structural walls and columns under reversed cyclic loading, PEER Report 2015/12, Pacific Earthquake Engineering Research Center, University of California, Berkeley.</p></li>
+<li><p>A. H. Mattock (1979), Flexural strength of prestressed concrete sections by programmable calculator, PCI Journal, 24(1), 32–54.</p></li>
+<li><p>M. Menegotto, P. E. Pinto (1973), Method of analysis for cyclically loaded R.C. plane frames including changes in geometry and non-elastic behaviour of elements under combined normal force and bending, IABSE Symposium on Resistance and Ultimate Deformability of Structures Acted on by Well Defined Repeated Loads, Preliminary Report, IABSE Reports, 13, 15–22.</p></li>
+<li><p>Response-2000, University of Toronto, http://www.ecf.utoronto.ca/~bentz/r2k.htm.</p></li>
+<li><p>J. Sakai, K. Kawashima (2003), Modification of the Giuffrè, Menegotto and Pinto model for unloading and reloading paths with small strain variations, Doboku Gakkai Ronbunshu (Journal of JSCE), 738, 159–169.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-20.html" class="btn btn-neutral float-left" title="TM-20 Uniaxial Concrete" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-22.html" class="btn btn-neutral float-right" title="TM-22 Other Uniaxial Material Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

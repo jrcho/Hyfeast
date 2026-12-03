@@ -1,0 +1,1458 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-19 콘크리트 소성 손상 재료 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-19.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-20 일축 콘크리트" href="TM-20.html" />
+    <link rel="prev" title="TM-18 Drucker-Prager 재료" href="TM-18.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-19.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-19.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-19 Concrete Plastic Damage Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">19.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">19.2 콘크리트 소성 손상 모델</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">19.2.1 지배방정식 일반</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#barcelona-model">19.2.2 항복함수 - Barcelona model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#flow-rule">19.2.3 흐름법칙(Flow rule)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">19.2.4 내부변수와 구성관계식</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">19.3 수치적분</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6">19.3.1 내부변수</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">19.3.2 수치적분식</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">19.3.3 탄성상태에 대한 계산</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hyperbolic-drucker-prager-potential">19.3.4 Hyperbolic Drucker-Prager Potential</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#calibration">19.3.5 캘리브레이션(Calibration)</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id10">19.3.6 점소성 정규화</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">19.4 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-19 콘크리트 소성 손상 재료</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-19">
+<h1>TM-19 콘크리트 소성 손상 재료<a class="headerlink" href="#tm-19" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-19 콘크리트 소성 손상 모델.docx | LastWriteTimeUtc: 2026-12-03T10:53:12.095819Z -->
+<section id="id1">
+<span id="191"></span><h2>19.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>취성재료로 이루어진 구조물의 균열해석을 위한 모형은 균열을 구조체의 새로운 경계면으로 직접 나타내는 파괴역학모형과, 연속체를 유지하며 변형연화(strain softening) 등의 재료물성의 변화를 통해 간접적으로 표현하는 연속균열모형(continuum crack model)으로 분류할 수 있다(ABAQUS, 2006). 균열의 선단을 중심으로 응력집중과 균열거동을 해석하는 파괴역학모형은 균열의 진전해석과 관련된 문제에서 성공적으로 적용되나 균열의 열림과 닫힘을 함께 표현해야 하는 반복하중 및 지진하중 문제에서는 추가적으로 균열면 접촉해석이 요구되어 복잡성이 증가한다. 또한 파괴역학모형은 미세균열(microcrack)의 발생과 미세균열에서 균열로의 진전 메커니즘을 표현하는데 취약하다.</p>
+<p>연속균열모형의 한 형태로 제시되는 소성손상모형(plastic-damage model)은 연속손상역학(continuum damage mechanics) 모형을 확장하여 소성론과 결합시킨 비탄성 재료모형이다(Lee 등, 1998; Lubliner 등, 1989; Mazars 등, 1989; Simo 등, 1987). 일반적인 연속손상역학모형이 균열발생에 따른 손상을 강성도저하만으로 표현하는데 비해 소성손상모형에서는 강도에 대응하는 응력을 강성도 손상 부분과 유효응력(effective stress) 부분으로 나누며, 유효응력은 전체 변형률에서 균열발생에 따른 손상변형을 나타내는 소성변형률을 제외한 값의 함수가 된다. 이러한 두 가지 형태의 손상, 즉 강성도손상과 손상변형은 공통의 상태변수를 통하여 서로 연관되어 복잡한 형태의 하중을 받는 구조물의 균열손상거동을 효과적으로 나타내어 준다.</p>
+<p>현재 프로그램은 기본 소성손상모형의 수치적분과 3차원 점소성 정규화를 구현한다.</p>
+</section>
+<section id="id2">
+<span id="192"></span><h2>19.2 콘크리트 소성 손상 모델<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="1921"></span><h3>19.2.1 지배방정식 일반<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Lee &amp; Fenves (1998)는 반복하중을 받는 콘크리트, 암반 등과 같은 취성재료의 균열거동을 모델링할 수 있도록 Lubliner 등(1989)의 모형을 확장한 콘크리트소성손상모델을 제안하였다(이하 Lee &amp; Fenves 모델). 최근 ABAQUS에서는 Lee &amp; Fenves (1998)의 콘크리트소성손상모델을 일부 수정하여 도입하였다(이하 ABAQUS 모델).</p>
+<p>콘크리트 소성손상 모뎋에서는 응력을 강성도저하(stiffness degradation) 부분과 유효응력(effective stress)으로 표현한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = (1 - D(\mathbf{\kappa}))\bar{\mathbf{\sigma}} = (1 - D)\mathbf{E}_{0}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})
+
+\]</div><span class="equation-number">(19.1)</span></div>
+<p>위에서, <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span>는 응력, <span class="math notranslate nohighlight">\(E_{0}\)</span>은 손상되지않은 초기 탄성계수텐서(undamged elastic tensor), <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{p}\)</span>는 변형률과 소성변형률 텐서이다. <span class="math notranslate nohighlight">\(0 \leqq D(\kappa)\langle 1\)</span>은 강성도 저하를 표현하는 스칼라값으로 내부변수의 집합 <span class="math notranslate nohighlight">\(\mathbf{\kappa}\)</span>의 함수이다. 내부변수 <span class="math notranslate nohighlight">\(\mathbf{\kappa}\)</span>는 인장과 압축에 대한 다음과 2개의 성분을 갖는 벡터이다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\kappa} = \begin{bmatrix} \kappa_{t} &amp; \kappa_{c} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(19.2)</span></div>
+<p>소성변형률 및 손상변수의 진전방정식(evolution equation)은 유효응력공간(effective stress space)에서 다음과 같이 형태로 표현할 수 있다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\mathbf{m}(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \dot{\lambda}\frac{\partial\Phi(\bar{\mathbf{\sigma}},\mathbf{\kappa})}{\partial\bar{\mathbf{\sigma}}}&#92;)</span></td>
+<td class="equation-number">(19.3)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\mathbf{\kappa}} = \dot{\lambda}\mathbf{h}(\bar{\mathbf{\sigma}},\mathbf{\kappa})&#92;)</span></td>
+<td class="equation-number">(19.4)</td>
+</tr>
+</table>
+</div><p>여기서 <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span>는 소성파라미터(plastic consistency parameter), <span class="math notranslate nohighlight">\(\Phi\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{m}\)</span>은 소성포텐셜(plastic potential)과 소성흐름벡터(plastic flow vector), <span class="math notranslate nohighlight">\(\mathbf{h}\)</span>는 소성계수벡터(plastic modulus)이다. 소성파라미터 <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span>는 loading-unloading conditon을 만족하도록 결정된다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\lambda} \geq 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) \leq 0&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\dot{\lambda}F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) \leq 0&#92;)</span></td>
+<td class="equation-number">(19.5)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(F(\overline{\mathbf{\sigma}},\kappa)\)</span> 는 유효응력공간에서 정의되는 항복함수이다.</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>소성손상이론(plastic damage theory)에서는 다음과 같이 강성도 저하를 4차 텐서 <span class="math notranslate nohighlight">\(D\)</span>를 도입하여 표현한다:</p></li>
+</ol>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\bar{\mathbf{\sigma}} = \mathbf{D}:\mathbf{\sigma}
+
+\]</div><span class="equation-number">(19.6)</span></div>
+<p>식 (19.1)은 스칼라 <span class="math notranslate nohighlight">\(D\)</span>를 도입한 것으로 <span class="math notranslate nohighlight">\(D = 1/(1 - D)I\)</span> 에 해당하며 이를 스칼라손상모델이라 한다.</p>
+</section>
+<section id="barcelona-model">
+<span id="1922-barcelona-model"></span><h3>19.2.2 항복함수 - Barcelona model<a class="headerlink" href="#barcelona-model" title="Link to this heading"></a></h3>
+<p>콘크리트 소성손상 모델에서는 Lubliner 등(1989)의 파괴포락면식(또는 Barcelona model)을 사용한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack\alpha{\bar{\mathbf{I}}}_{1} + \sqrt{3{\bar{J}}_{2}} + \beta(\mathbf{\kappa})\left\langle {\bar{\sigma}}_{\max} \right\rangle - \gamma\left\langle - {\bar{\sigma}}_{\max} \right\rangle\rbrack - c(\mathbf{\kappa})
+
+\]</div><span class="equation-number">(19.7)</span></div>
+<p>여기서, <span class="math notranslate nohighlight">\({\overline{\mathbf{I}}}_{1}\)</span>, <span class="math notranslate nohighlight">\({\overline{J}}_{2}\)</span>는 각각 유효응력의 첫째와 해당 비체적성분의 둘째 불변치(invariants), <span class="math notranslate nohighlight">\(\overline{\mathbf{\sigma}}\,_{\max}\)</span>는 최대주응력값, &lt;&gt;는 Ramp 함수이다. <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\gamma\)</span>, <span class="math notranslate nohighlight">\(c(\kappa)\)</span>는 파손포락면의 형상과 관련된 파라미터이로 1축 인장․압축, 2축(biaxial) 압축 상태, 3축 압축 상태를 고려하여 결정할 수 있다. Lee &amp; Fenves 모델에서은 <span class="math notranslate nohighlight">\(\gamma\)</span>를 무시하였으며 ABAQUS에서는 <span class="math notranslate nohighlight">\(\gamma\)</span>를 고려하였다. 다음은 <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\gamma\)</span>, <span class="math notranslate nohighlight">\(c(\kappa)\)</span>를 실험데이터로부터 결정하는 방법을 기술한 것이다.</p>
+<ul class="simple">
+<li><p>1축압축상태(<span class="math notranslate nohighlight">\(\sigma_{1} = - {\overline{f}}_{c}(\kappa_{c})\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2} = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{3} = 0\)</span>)에서</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack - \alpha{\bar{f}}_{c}(\kappa) + {\bar{f}}_{c}(\kappa)\rbrack - c(\kappa_{c}) = 0
+
+\]</div><span class="equation-number">(19.8)</span></div>
+<p>이므로 <span class="math notranslate nohighlight">\(c(\kappa)\)</span>는 유효압축강도이다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+c(\mathbf{\kappa}) = {\bar{f}}_{c}(\kappa_{c})
+
+\]</div><span class="equation-number">(19.9)</span></div>
+<ul class="simple">
+<li><p>1축인장상태(<span class="math notranslate nohighlight">\(\sigma_{1} = {\overline{f}}_{t}(\kappa_{t})\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2} = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{3} = 0\)</span>)에서</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack\alpha{\bar{f}}_{t}(\kappa_{t}) + {\bar{f}}_{t}(\kappa_{t}) + \beta{\bar{f}}_{t}(\kappa_{t})\rbrack - {\bar{f}}_{c}(\kappa_{c}) = 0
+
+\]</div><span class="equation-number">(19.10)</span></div>
+<p>이므로 <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span>는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(\mathbf{\kappa}) = \frac{{\bar{f}}_{c}(\kappa_{c})}{{\bar{f}}_{t}(\kappa_{t})}(1 - \alpha) - (1 + \alpha)
+
+\]</div><span class="equation-number">(19.11)</span></div>
+<p><span class="math notranslate nohighlight">\(\alpha\)</span>는 2축압축실험(equi-biaxial compression test)로 결정할 수 있는 데, Lee &amp; Fenves (1998)에서는 상수로 가정하여 2축압축상태의 초기항복을 기준으로 결정한다:</p>
+<ul class="simple">
+<li><p>2축압축상태(<span class="math notranslate nohighlight">\(\sigma_{1} = - f_{b0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2} = - f_{b0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{3} = 0\)</span>)에서</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack - 2\alpha f_{b0} + f_{b0}\rbrack - f_{c0} = 0
+
+\]</div><span class="equation-number">(19.12)</span></div>
+<p>이므로 상수 <span class="math notranslate nohighlight">\(\alpha\)</span>는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = \frac{f_{b0} - f_{c0}}{2f_{b0} - f_{c0}}
+
+\]</div><span class="equation-number">(19.13)</span></div>
+<p>보통 <span class="math notranslate nohighlight">\(f_{b0}/f_{c0}\)</span>의 1.10~1.16 (전형적인 값은 1.14)이므로 <span class="math notranslate nohighlight">\(\alpha\)</span>는 0.08 ~ 0.12의 범위에 있다(Lubliner 등, 1989). 한편, CEB-FIB Model Code 90은 <span class="math notranslate nohighlight">\(f_{b0}/f_{c0}\)</span>=1.2로 제안하고 있으며, 대응하는 <span class="math notranslate nohighlight">\(\alpha = 0.14\)</span> 이다.</p>
+<ul class="simple">
+<li><p>3축압축상태(<span class="math notranslate nohighlight">\(0\rangle\sigma_{1}\rangle\sigma_{2}\rangle\sigma_{3}\)</span> )에서</p></li>
+</ul>
+<p>&lt;추가 설명 &gt;</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\gamma = \frac{3(1 - K_{c})}{2K_{c} - 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(0.5\langle K_{c} \leqq 1.0&#92;)</span></td>
+<td class="equation-number">(19.14)</td>
+</tr>
+</table>
+</div><p>디폴트 값은 <span class="math notranslate nohighlight">\(K_{c} = 2/3\)</span> 이고, <span class="math notranslate nohighlight">\(K_{c} = 1.\)</span>이면 Lee &amp; Fenves 모델과 동일하다.</p>
+<p><img alt="" src="media/TM-19/image001.png" /></p>
+<p class="caption-below"><strong>Figure 19.1</strong> Comparison of the Drucker–Prager and Lubliner expressions</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>식 (19.13)를 유도할 때 유효응력이 아닌 전체응력 개념을 사용하였다. 그 이유는 초기항복상태에서는 손상이 없어 <span class="math notranslate nohighlight">\({\overline{f}}_{b0} = f_{b0}\)</span> 이기 때문이다.</p></li>
+<li><p><span class="math notranslate nohighlight">\(f_{c0} \geqq f_{t0}\)</span>여야 한다.</p></li>
+</ol>
+</section>
+<section id="flow-rule">
+<span id="1923-flow-rule"></span><h3>19.2.3 흐름법칙(Flow rule)<a class="headerlink" href="#flow-rule" title="Link to this heading"></a></h3>
+<p>Lee &amp; Fenves 모델에서는 비연관소성법칙(non-associated flow rule)을 사용하는데 이를 위해서 소성포텐셜(plastic potential) <span class="math notranslate nohighlight">\(\Phi\)</span>로 Drucker-Prager 식을 사용하고 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Phi(\bar{\mathbf{\sigma}}) = ||\bar{\mathbf{s}}|| + \alpha_{p}{\bar{\mathbf{I}}}_{1} = \sqrt{2{\bar{J}}_{2}} + \alpha_{p}{\bar{\mathbf{I}}}_{1}
+
+\]</div><span class="equation-number">(19.15)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\overline{\mathbf{s}}\)</span>는 유효응력텐서의 비체적성분(deviatoric stress tensor)이고 <span class="math notranslate nohighlight">\(\alpha_{p}\)</span>는 Drucker-Prager 식의 파라미터이다. 식 (19.15)에서 정의된 Drucker-Prager 소성포텐셜은 꼭지점 영역에서 미분불능구역이 존재한다. 이를 피하기 위해 ABAQUS에서는 다음과 같이 hyperbolic Drucker-Prager 소성포텐셜을 사용한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Phi(\bar{\mathbf{\sigma}}) = \sqrt{\frac{2}{3}(\rho f_{t0}\tan\psi)^{2} + 2{\bar{J}}_{2}} + (\sqrt{\frac{2}{3}}\frac{\tan\psi}{3}){\bar{\mathbf{I}}}_{1}
+
+\]</div><span class="equation-number">(19.16)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\rho\)</span>는 편심파라미터(eccentricity parameter, ABAQUS 디폴트는 0.1)로 만약 <span class="math notranslate nohighlight">\(\rho = 0\)</span>이면 식 (19.16)은 원래의 Drucker-Prager 식으로 변경된다. <span class="math notranslate nohighlight">\(f_{t0}\)</span>는 초기인장강도, <span class="math notranslate nohighlight">\(\psi\)</span>는 내부팽창각이다. <span class="math notranslate nohighlight">\(\alpha_{p}\)</span>와 <span class="math notranslate nohighlight">\(\psi\)</span>의 관계는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha_{p} = \sqrt{\frac{2}{3}}\frac{\tan\psi}{3}
+
+\]</div><span class="equation-number">(19.17)</span></div>
+<p>콘크리트의 경우 일반적인 값은 <span class="math notranslate nohighlight">\(\alpha_{p} = 0.2\)</span> (<span class="math notranslate nohighlight">\(\psi = 36{^\circ}\)</span>)이다.</p>
+<p>식 (19.3)의 진전방정식은 다음과 같이 다시 쓸 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\mathbf{m}(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \dot{\lambda}\frac{\partial\Phi(\bar{\mathbf{\sigma}}(\mathbf{\kappa}))}{\partial\bar{\mathbf{\sigma}}}
+
+\]</div><span class="equation-number">(19.18)</span></div>
+<p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}(\bar{\mathbf{\sigma}}) = \frac{\bar{\mathbf{s}}}{||\bar{\mathbf{s}}||} + \alpha_{p}\mathbf{1}&#92;)</span> for linear Drucker-Prager flow potential</td>
+<td class="equation-number">(19.19)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}(\bar{\mathbf{\sigma}}) = \frac{\bar{\mathbf{s}}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||\bar{\mathbf{s}}||^{2}}} + \alpha_{p}\mathbf{1}&#92;)</span> (hyperbolic Drucker-Prager flow potential)</td>
+<td class="equation-number">(19.20)</td>
+</tr>
+</table>
+</div><p>여기에서 <span class="math notranslate nohighlight">\(1\)</span>은 2차 단위텐서(2nd order identity tensor)이다.</p>
+</section>
+<section id="id4">
+<span id="1924"></span><h3>19.2.4 내부변수와 구성관계식<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>(1) 내부변수와 1축 구성관계식</p>
+<p>Lee &amp; Fenves 모델에서는 인장과 압축 거동 특성이 다른 콘크리트를 표현하기 위해 인장과 압축측을 분리하여 내부변수를 정의하고 있다. 또한, 인장과 압축에 대해 서로 독립적으로 1축 응력 강도(uniaxial strength)를 각각 인장 및 압축 내부변수의 함수로 정의한다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{t} = f_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{c} = f_{c}(\kappa_{c})&#92;)</span></td>
+<td class="equation-number">(19.21)</td>
+</tr>
+</table>
+</div><p>따라서 1축 비손상 강도 <span class="math notranslate nohighlight">\(\overline{f}\,_{t}\)</span>, <span class="math notranslate nohighlight">\(\overline{f}\,_{c}\)</span>와 일축 강성도 저하계수 <span class="math notranslate nohighlight">\(D_{t}\)</span>, <span class="math notranslate nohighlight">\(D_{c}\)</span>를 도입할 경우 다음과 같이 표현할 수 있다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{t} = (1 - D_{t}(\kappa_{t})){\bar{f}}_{t}(\kappa_{t}) = (1 - D_{t}(\kappa_{t}))E_{0}(\varepsilon - \varepsilon_{t}^{p})&#92;)</span></td>
+<td class="equation-number">(19.22)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = (1 - D_{c}(\kappa_{c})){\bar{f}}_{c}(\kappa_{c}) = (1 - D_{c}(\kappa_{c}))E_{0}(\varepsilon - \varepsilon_{c}^{p})&#92;)</span></td>
+<td class="equation-number">(19.23)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\({\varepsilon_{t}}^{p}\)</span>, <span class="math notranslate nohighlight">\({\varepsilon_{c}}^{p}\)</span>는 각각 인장과 압축소성변형률로 내부변수 <span class="math notranslate nohighlight">\(\kappa_{t}\)</span>와 <span class="math notranslate nohighlight">\(\kappa_{c}\)</span>에 일대일로 대응된다. 일반적으로 <span class="math notranslate nohighlight">\(f_{t}\)</span>, <span class="math notranslate nohighlight">\(f_{c}\)</span>, <span class="math notranslate nohighlight">\(D_{t}\)</span>, <span class="math notranslate nohighlight">\(D_{c}\)</span>는 실험데이터 등으로 부터 조정(calibration)을 통해 내부변수 <span class="math notranslate nohighlight">\(\kappa_{t}\)</span>, <span class="math notranslate nohighlight">\(\kappa_{c}\)</span>의 함수로 사용자로부터 주어져야 한다.</p>
+<p>Lee &amp; Fenves 모델에서는 내부변수 <span class="math notranslate nohighlight">\(\kappa_{t}\)</span>, <span class="math notranslate nohighlight">\(\kappa_{c}\)</span>로 단위체적의 파괴에너지(specific fracture energy)가 비탄성 변형으로 소산된 비율로 정의하고 이를 손상변수(damage variable)이라 정의하였다(Lubliner 등, 1989):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa_{\aleph} = \frac{1}{g_{\aleph}}\int_{0}^{\infty}{\sigma_{\aleph}d\varepsilon_{\aleph}^{p}}
+
+\]</div><span class="equation-number">(19.24)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\aleph = \{ t,c\}\)</span>이고, <span class="math notranslate nohighlight">\(g_{t}\)</span>, <span class="math notranslate nohighlight">\(g_{c}\)</span>는 단위체적당 파괴에너지로서 균열폭(crack bandwidth)과 연관된 특성길이(characteristic length) 개념(Oliver, 1989)을 이용한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+g_{\aleph} = \frac{G_{\aleph}}{l_{\aleph}}
+
+\]</div><span class="equation-number">(19.25)</span></div>
+<p>Lee &amp; Fenves 모델을 근거로 ABAQUS에 포함된 콘크리트 소성손상모델(이하 ABAQUS 모델)에서는 식 (19.24)로 정의되는 손상변수가 아닌 <span class="math notranslate nohighlight">\({\varepsilon_{t}}^{pl}\)</span>과 <span class="math notranslate nohighlight">\({\varepsilon_{c}}^{pl}\)</span>을 내부변수로 사용하고 있다. 두 방식은 서로 동등하다. <strong class="tm-ref">Figure 19.2</strong>는 1축 응력-변형률 곡선과 내부변수를 나타내고 있다.</p>
+<p><img alt="" src="media/TM-19/image002.png" /></p>
+<p class="caption-below"><strong>Figure 19.2</strong> Uniaxial stress–strain relations and internal variables</p>
+<p>(2) 다축상태의 진전방정식</p>
+<p>Lee &amp; Fenves 모델에서는 다축 상태의 경우 1축 인장 및 압축 소성변형률은 다음의 관계식을 만족하는 것으로 가정한다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\varepsilon}}_{t}^{p} = r(\bar{\mathbf{\sigma}}){\dot{\varepsilon}}_{\max}^{p}&#92;)</span></td>
+<td class="equation-number">(19.26)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\varepsilon}}_{c}^{p} = - (1 - r(\bar{\mathbf{\sigma}})){\dot{\varepsilon}}_{\min}^{p}&#92;)</span></td>
+<td class="equation-number">(19.27)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\({{\overset{˙}{\varepsilon}}_{\max}}^{p}\)</span>와 <span class="math notranslate nohighlight">\({{\overset{˙}{\varepsilon}}_{\min}}^{p}\)</span>은 다축 상태의 소성변형률 텐서의 최대, 최소 고유치의 시간변화율(즉, 최대 및 최소 principal plastic strain rate)이고, <span class="math notranslate nohighlight">\(r\)</span>은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+r(\widehat{\bar{\mathbf{\sigma}}}) = \left\{ \begin{matrix} \frac{\sum_{i = 1}^{3}\left\langle {\widehat{\bar{\sigma}}}_{i} \right\rangle}{\sum_{i = 1}^{3}\left| {\widehat{\bar{\sigma}}}_{i} \right|}\text{       if }\sum_{i = 1}^{3}\left| {\widehat{\bar{\sigma}}}_{i} \right| \neq 0 \\ 0\text{             if }\sum_{i = 1}^{3}\left| {\widehat{\bar{\sigma}}}_{i} \right| = 0 \end{matrix} \right.
+
+\]</div><span class="equation-number">(19.28)</span></div>
+<p>위식에서 Macauley bracket <span class="math notranslate nohighlight">\(\langle*\rangle\)</span>은 <span class="math notranslate nohighlight">\(\langle\mathbf{x}\rangle\, = \, 0.5(|x| + x)\)</span>로 정의된다. <span class="math notranslate nohighlight">\(r\)</span>은 응력상태를 고려한 0 ~ 1사이의 가중치로서 모든 주응력이 양수이면 1이고, 반대로 음수이면 0이다.</p>
+<p>식 (19.27)으로부터 내부변수에 대한 진전방정식을 유도할 수 있다. 1축 소성변형률을 내부변수로 선택한 경우(ABAQUS 모델)에는 식 (19.27)을 행렬식으로 다시 쓰면 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} {\dot{\varepsilon}}_{t}^{p} \\ {\dot{\varepsilon}}_{c}^{p} \end{Bmatrix} = \begin{bmatrix} r(\bar{\mathbf{\sigma}}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}})) \end{bmatrix}\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix} = \dot{\lambda}\begin{bmatrix} r(\bar{\mathbf{\sigma}}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}})) \end{bmatrix}\frac{\partial\Phi}{\partial\widehat{\bar{\mathbf{\sigma}}}}
+
+\]</div><span class="equation-number">(19.29)</span></div>
+<p>위식에서 <span class="math notranslate nohighlight">\({\overset{˙}{\widehat{\mathbf{\varepsilon}}}}^{p} = \lbrack{{\overset{˙}{\varepsilon}}_{1}}^{p}\ \,\,{{\overset{˙}{\varepsilon}}_{2}}^{p}\ \,\,{{\overset{˙}{\varepsilon}}_{3}}^{p}\rbrack^{T}\)</span>는 주축방향 소성변형도(principal plastic strain rate)를 의미한다.</p>
+<p>손상변수를 내부변수로 선택한 경우에는 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} {\dot{\kappa}}_{t} \\ {\dot{\kappa}}_{c} \end{Bmatrix} = \begin{bmatrix} r(\bar{\mathbf{\sigma}})f_{t}(\kappa_{t})/g_{t} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}}))f_{c}(\kappa_{c})/g_{c} \end{bmatrix}\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \dot{\lambda}\begin{bmatrix} r(\bar{\mathbf{\sigma}})f_{t}(\kappa_{t})/g_{t} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}}))f_{c}(\kappa_{c})/g_{c} \end{bmatrix}\frac{\partial\Phi}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span></td>
+<td class="equation-number">(19.30)</td>
+</tr>
+</table>
+</div><p>식 (19.30)를 유도하는 데는 다음의 관계식이 사용되었다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\kappa}}_{\aleph} = \frac{1}{g_{\aleph}}f_{\aleph}(\kappa_{\aleph}){\dot{\varepsilon}}_{\aleph}^{p}
+
+\]</div><span class="equation-number">(19.31)</span></div>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>위에서 흐름포텐셜을 유효응력의 주응력에 미분한 값은 다음과 같은 벡터이다:</p></li>
+</ol>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\Phi(\bar{\mathbf{\sigma}})}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \frac{\widehat{\mathbf{s}}}{||\widehat{\mathbf{s}}||} + \alpha_{p}\mathbf{1} = \frac{1}{||\widehat{\mathbf{s}}||}\begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} + \alpha_{p}\begin{Bmatrix} 1 \\ 1 \\ 1 \end{Bmatrix}
+
+\]</div><span class="equation-number">(19.32)</span></div>
+<p>(3) 강성도저하계수(Elastic degration in mutiaxial case)</p>
+<p>다축상태의 구성방정식인 식 (19.1)에서 강성도 저하계수 <span class="math notranslate nohighlight">\(D\)</span>는 다음과 같이 1축 강성도 저하계수의 조합으로 표현된다(ABAQUS):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = 1 - (1 - s_{t}(\bar{\mathbf{\sigma}})D_{c}(\kappa_{c}))(1 - s_{c}(\bar{\mathbf{\sigma}})D_{t}(\kappa_{t}))
+
+\]</div><span class="equation-number">(19.33)</span></div>
+<p>식 (19.33)에서 <span class="math notranslate nohighlight">\(s_{t}\)</span>와 <span class="math notranslate nohighlight">\(s_{c}\)</span>는 반복하중상태에서 강성의 일부가 회복되는 현상(stiffness recovery)을 고려하기 위해 도입된 값으로 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(s_{t}(\bar{\mathbf{\sigma}}) = 1 - w_{t}r(\bar{\mathbf{\sigma}})&#92;)</span></td>
+<td class="equation-number">(19.34)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(s_{c}(\bar{\mathbf{\sigma}}) = 1 - w_{c}(1 - r(\bar{\mathbf{\sigma}}))&#92;)</span></td>
+<td class="equation-number">(19.35)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(w_{t}\)</span>와 <span class="math notranslate nohighlight">\(w_{c}\)</span>는 0 - 1 사이의 상수이다. <span class="math notranslate nohighlight">\(s_{t}\)</span>와 <span class="math notranslate nohighlight">\(w_{t}\)</span>는 압축 상태에서 인장 상태로 변경될 때, <span class="math notranslate nohighlight">\(s_{c}\)</span>와 <span class="math notranslate nohighlight">\(w_{c}\)</span>는 인장 상태에서 압축상태로 변경될 때의 강성 회복을 표현하는 데 각각 사용된다. 콘크리트 재료의 반복하중 실험에서 일반적으로 관찰되는 현상은 인장 상태에서 압축 상태로 변경될 때 미소균열이 닫히게 됨에 따라 강성이 회복되지만, 그 반대는 그렇지 않다. 따라서 <span class="math notranslate nohighlight">\(w_{c} = 1\)</span>, <span class="math notranslate nohighlight">\(w_{t} = 0\)</span>이 보통 사용된다. <strong class="tm-ref">Figure 19.3</strong>은 1축 반복하중 하에서 <span class="math notranslate nohighlight">\(w_{c} = 1\)</span>, <span class="math notranslate nohighlight">\(w_{t} = 0\)</span>인 경우에 대한 응력-변형률 곡선이다.</p>
+<p><img alt="" src="media/TM-19/image003.png" /></p>
+<p class="caption-below"><strong>Figure 19.3</strong> Stiffness recovery under uniaxial cyclic loading (<span class="math notranslate nohighlight">\(w_{c} = 1\)</span>, <span class="math notranslate nohighlight">\(w_{t} = 0\)</span>)</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>Lee &amp; Fenves 모델에서는 압축 상태에서 인장 상태로 변경되는 경우 강성회복을 고려하지 않고 있다. 즉, <span class="math notranslate nohighlight">\(s_{t}\)</span>를 정식화에 반영하지 않았는데, 이는 <span class="math notranslate nohighlight">\(w_{t} = 0\)</span> , <span class="math notranslate nohighlight">\(s_{t} = 1\)</span> 에 해당한다.</p></li>
+</ol>
+</section>
+</section>
+<section id="id5">
+<span id="193"></span><h2>19.3 수치적분<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<span id="1931"></span><h3>19.3.1 내부변수<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>본 연구에서는 Lee &amp; Fenves 모델과 달리 내부변수로 ABAQUS에서 사용된 1축 소성변형률을 사용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\kappa} = \begin{bmatrix} \kappa_{t} &amp; \kappa_{c} \end{bmatrix}^{T}: = \begin{bmatrix} \varepsilon_{t}^{p} &amp; \varepsilon_{c}^{p} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(19.36)</span></div>
+<p>위와 같이 내부변수를 설정하면 내부변수에 대한 진전방정식을 보다 간단하게 표기할 수 있어 정식화과정이 간단해 지는 장점이 있다. 재료 모델의 입력 물성치로는 식 (19.36)의 인장 및 압축 소성변형률의 함수형태로 손상강도 <span class="math notranslate nohighlight">\(f_{t}(\kappa_{t})\)</span> 와 <span class="math notranslate nohighlight">\(f_{c}(\kappa_{c})\)</span>와 손상계수 <span class="math notranslate nohighlight">\(D_{t}(\kappa_{t})\)</span>, <span class="math notranslate nohighlight">\(D_{c}(\kappa_{c})\)</span>를 입력받는 것으로 가정하였다. 수치적분 중 필요한 비손상 강도 <span class="math notranslate nohighlight">\({\overline{f}}_{t}\)</span>, <span class="math notranslate nohighlight">\({\overline{f}}_{c}\)</span>와 그 미분값은 다음의 관계식으로부터 계산된다.</p>
+<p>Hyfeast의 적분점 출력 DAMAGET와 DAMAGEC는 각각 식 (20.33)의 인장·압축 손상 이력이고, DAMAGE는 두 값에 식 (20.28)의 응력 가중치와 식 (20.34)–(20.35)의 강성 회복을 반영한 전체 강성도저하계수이다. 손상 전 유효응력에 실제로 적용하는 값은 DAMAGE이다. 두 회복계수의 입력 기본값은 모두 1이므로 순수 인장·압축에서 DAMAGE는 각각 DAMAGET·DAMAGEC와 같다.</p>
+<p>압축 내부변수의 진전에는 최소 주축 소성변형률 증분의 압축 성분만 사용한다. 최소 주축에서도 소성변형률 증분이 인장 방향이면 압축 내부변수의 증가량을 0으로 둔다. 이는 내부변수가 감소하지 않도록 식 (20.27)을 적용한 것으로, 여섯 변수의 잔차식과 미분 및 소성승수 기반 축소식에 동일하게 반영한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\bar{f}}_{\aleph}(\kappa_{\aleph}) = \frac{f_{\aleph}(\kappa_{\aleph})}{1 - D_{\aleph}(\kappa_{\aleph})}&#92;)</span></td>
+<td class="equation-number">(19.37)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d{\bar{f}}_{\aleph}}{d\kappa_{\aleph}} = \frac{f_{\aleph}&#x27;(1 - D_{\aleph}) + f_{\aleph}D_{\aleph}&#x27;}{(1 - D_{\aleph})^{2}}&#92;)</span></td>
+<td class="equation-number">(19.38)</td>
+</tr>
+</table>
+</div><p>수치적 불안정을 줄이기 위해 인장 손상강도가 초기 인장강도의 1%보다 작으면 계산에는 초기값의 1%를 사용한다. 이 하한을 적용한 뒤 식 (19.37)과(19.38)에 따라 비손상 인장강도와 그 미분을 계산하므로, 하한 구간에서도 손상계수의 변화가 미분에 반영된다.</p>
+<p>옵션사항으로 cracking displacement <span class="math notranslate nohighlight">\(w_{\aleph}\)</span>의 함수로 손상강도와 손상계수를 입력받도록 하였으며 이때 내부변수와의 변환은 다음은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{\aleph}^{p} = \frac{w_{\aleph}}{l_{\aleph}}
+
+\]</div><span class="equation-number">(19.39)</span></div>
+<div class="tm-algorithm">
+<p>Given : <span class="math notranslate nohighlight">&#92;(f_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{t}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{c}&#92;)</span><br><span class="math notranslate nohighlight">&#92;({\bar{f}}_{\aleph}(\kappa_{\aleph}) = \frac{f_{\aleph}(\kappa_{\aleph})}{1 - D_{\aleph}(\kappa_{\aleph})}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{d{\bar{f}}_{\aleph}}{d\kappa_{\aleph}} = \frac{f_{\aleph}&#x27;(1 - D_{\aleph}) + f_{\aleph}D_{\aleph}&#x27;}{(1 - D_{\aleph})^{2}}&#92;)</span></p>
+</div>
+<p class="caption-below"><strong>Figure 19.4</strong> Effective strength and its derivative</p>
+</section>
+<section id="id7">
+<span id="1932"></span><h3>19.3.2 수치적분식<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>콘크리트 소성손상모델은 유효응력공간에서 회귀매핑을 수행한 후 손상계수를 독립적으로 구성할 수 있다. 또한 스칼라 손상계수와 등방탄성(isotropic elasticity)를 가정하고, 흐름포텐셜이 유효응력의 불변값들(invariants)로 표현되는 스칼라등방텐서함수(Isotropic scalar-valued symmetric tensor function)이기 때문에 <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\sigma}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({{\overline{\mathbf{\sigma}}}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{n + 1}}^{e}\)</span>, <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{n + 1}}^{p} = {\mathbf{\varepsilon}_{n + 1}}^{p} - {\mathbf{\varepsilon}_{n}}^{p}\)</span> 의 고유벡터가 서로 같게 되고, 유효응력의 주응력공간에서 회귀매핑을 수행할 수 있다.</p>
+<p>다음은 콘크리트 소성손상모델에서 만족해야 하는 관계식을 역방향 오일러법으로 나열한 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n})){\bar{\mathbf{\sigma}}}_{n + 1}&#92;)</span> 또는 <span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\sigma}}}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n})){\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.40)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = {\bar{\mathbf{\sigma}}}_{n + 1}^{tr} - \Delta\lambda\mathbf{E}_{0}:\mathbf{m}({\bar{\mathbf{\sigma}}}_{n + 1})&#92;)</span> 또는 <span class="math notranslate nohighlight">&#92;({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} = {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} - \Delta\lambda{\widehat{\mathbf{E}}}_{0}\widehat{\mathbf{m}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.41)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\kappa}_{n + 1} = \mathbf{\kappa}_{n} + \Delta\lambda\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.42)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = \alpha{\bar{\mathbf{I}}}_{1,n + 1} + \sqrt{\frac{3}{2}}||{\bar{\mathbf{s}}}_{n + 1}|| + \beta(\mathbf{\kappa}_{n + 1})\left\langle {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - \gamma\left\langle - {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - (1 - \alpha)c(\mathbf{\kappa}_{n + 1}) = 0&#92;)</span></td>
+<td class="equation-number">(19.43)</td>
+</tr>
+</table>
+</div><p>위에서,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})
+
+\]</div><span class="equation-number">(19.44)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} = \begin{bmatrix} {\bar{\sigma}}_{1}^{tr} &amp; {\bar{\sigma}}_{2}^{tr} &amp; {\bar{\sigma}}_{3}^{tr} \end{bmatrix}_{n + 1}&#92;)</span></td>
+<td>, where</td>
+<td><span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \sum_{\alpha = 1}^{3}{{\bar{\mathbf{\sigma}}}_{\alpha,n + 1}^{tr}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span></td>
+<td class="equation-number">(19.45)</td>
+</tr>
+</table>
+</div><div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{m}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \frac{\partial\Phi}{\partial\widehat{\bar{\mathbf{\sigma}}}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \frac{{\widehat{\bar{\mathbf{s}}}}_{n + 1}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}||^{2}}} + \alpha_{p}\widehat{\mathbf{1}}&#92;)</span></td>
+<td class="equation-number">(19.46)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \begin{bmatrix} r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})) \end{bmatrix}\widehat{\mathbf{m}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.47)</td>
+</tr>
+</table>
+</div><p>위 식들에서 <span class="math notranslate nohighlight">\(\widehat{}\)</span>은 주응력공간을, <span class="math notranslate nohighlight">\(\overline{}\)</span>는 유효응력공간을 의미하고, 식 (19.40)와 (19.41)은 응력공간과 주응력공간에서 만족하는 식을 병기하였다. 식 (19.45)은 시도응력에 대한 고유치분해(spectral decomposition)을 나타낸 것이다. <span class="math notranslate nohighlight">\(n^{\alpha}\)</span>는 고유벡터이고 이 고유벡터는 <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\sigma}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({{\overline{\mathbf{\sigma}}}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{n + 1}}^{e}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{n + 1}}^{e,tr}\)</span>, <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{n + 1}}^{p} = {\mathbf{\varepsilon}_{n + 1}}^{p} - {\mathbf{\varepsilon}_{n}}^{p}\)</span> 등이 서로 공유한다.</p>
+<p>구성방정식의 계산은 먼저 식 (19.44)로부터 유효응력의 시도값을 계산한 후 식 (19.45)의 고유치분해를 실시한 후, <span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span>으로 가정된 경우(즉, 시도값에 대해) 항복함수 <span class="math notranslate nohighlight">\(F_{n + 1} \leqq 0\)</span>인지를 검토한다(탄성시도단계 : Elastic Predictor Phase). 탄성상태(<span class="math notranslate nohighlight">\(F_{n + 1} \leqq 0\)</span>)이면 시도유효응력이 유효응력이고 내부변수와 소성변형률에는 변화가 없다. 소성상태이면(<span class="math notranslate nohighlight">\(F_{n + 1}\rangle 0\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda\rangle 0\)</span>이므로 식 (19.41), (19.42), (19.43)를 만족하는 유효응력, 내부변수, <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>를 계산하게 된다(소성정정단계 : Plastic Corrector Phase). 유효응력공간에서의 탄성 및 소성상태의 계산이 종료된 이후 소성계수를 계산하는 단계(Damage Corrector Step)을 통해 식 (19.40)을 통해 전응력을 계산하게 된다. 즉 구성방정식을 계산은 유효응력을 계산하는 단계와 손상변수를 계산하는 2단계로 구성되게 된다. 탄성상태라 하더라도 소성계수가 응력의 함수로 표시되기 때문에 일관되게 탄성계수를 계산해야 한다. 소성정정단계에서는 유효주응력공간에서 회귀매핑을 수행하는 것이 효율적이다. <strong class="tm-ref">Figure 19.5</strong>는 콘크리트 소성손상 모델의 수치적분과정을 정리한 것이다.</p>
+<p>흐름포텐셜은 hyperbolic Drucker-Prager 식을 사용하였다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{m}(\bar{\mathbf{\sigma}}) = \frac{\bar{\mathbf{s}}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||\bar{\mathbf{s}}||^{2}}} + \alpha_{p}\mathbf{1}
+
+\]</div><span class="equation-number">(19.48)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\rho = 0\)</span>이면 Lee-Fenves 모델의 linear Drucker-Prager 식이 된다.</p>
+<p>수치적분은 주응력공간에서 수행하였다(spectal return mapping). 그 이유는 등방탄성(isotropic elasticity)을 가정하고 항복함수(yield function)와 흐름포텐셜(flow potential)이 유효응력의 불변값들(invariants)로 표현되어 있으며 내부변수의 진전방정식이 주응력공간에서 정의되기 때문이다.</p>
+<p><span class="math notranslate nohighlight">\(\rho = 0\)</span> 인 경우(linear Drucker-Prager 흐름 포텐셜) 꼭지점에서 미분불능이므로 일반영역(smooth region)과 꼭지점영역(apex)를 구분하여 회귀매핑을 수행해야 한다. 이 경우 Drucker-Prager 흐름포텐셜의 특수한 성질을 이용해 회귀매핑에 참여하는 변수의 개수를 줄일 수 있다. 반면에 <span class="math notranslate nohighlight">\(\rho \neq 0\)</span>인 hyperbolic Drucker-Prager 흐름 포텐셜을 적용할 경우 미분불능구역은 존재하지 않으며, 6변수(3개의 주응력, 2개의 내부변수, 1개의 소성계수)가 참여하는 CPPM(Closest Point Projection Method)를 적용할 수 있다. 이 경우 꼭지점 영역에서 급격하게 곡률이 변화되기 때문에 변형률 증분이 클 경우 수렴이 되지 않기 때문에 단계분할법(substepping)을 도입하였다.</p>
+<div class="tm-algorithm">
+<p>Properties: <span class="math notranslate nohighlight">&#92;(E&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\nu&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha_{p}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{t}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{c}&#92;)</span><br>State variables (database in Gauss points):</p>
+<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\sigma}_{n} = \lbrack\sigma_{11}\ \,\sigma_{22}\ \,\sigma_{33}\ \,\sigma_{12}\ \,\sigma_{23}\ \,\sigma_{31}\rbrack^{T} \\ &amp;{\mathbf{\varepsilon}_{n}}^{e} = \lbrack{\varepsilon_{11}}^{e}\ \,{\varepsilon_{22}}^{e}\ \,{\varepsilon_{33}}^{e}\ \, 2{\varepsilon_{12}}^{e}\ \, 2{\varepsilon_{23}}^{e}\ \, 2{\varepsilon_{31}}^{e}\rbrack^{T},\quad {\mathbf{\varepsilon}_{n}}^{p} = \lbrack{\varepsilon_{11}}^{p}\ \,{\varepsilon_{22}}^{p}\ \,{\varepsilon_{33}}^{p}\ \, 2{\varepsilon_{12}}^{p}\ \, 2{\varepsilon_{23}}^{p}\ \, 2{\varepsilon_{31}}^{p}\rbrack^{T} \\ &amp;\mathbf{\kappa}_{n} = \lbrack\kappa_{t}\ \,\kappa_{c}\rbrack^{T} \end{aligned}&#92;]</div>
+<p>Remark. One of <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n}}^{e}&#92;)</span> and <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n}}^{p}&#92;)</span> can be taken alternatively.<br>Given: <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}&#92;)</span></p>
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[{\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;({{\widehat{\overline{\mathbf{\sigma}}}}_{n + 1}}^{tr} = \lbrack{\overline{\sigma}}_{1}\ \,{\overline{\sigma}}_{2}\ \,{\overline{\sigma}}_{3}\rbrack^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n^{\alpha}&#92;)</span> by spectral decomposition,<div class="math notranslate nohighlight">&#92;[{\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \sum_{\alpha = 1}^{3}{{\bar{\mathbf{\sigma}}}_{\alpha,n + 1}^{tr}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F \leqq 0&#92;)</span>, GO TO <strong class="tm-ref">Figure 19.6</strong>.<br>ELSE, GO TO <strong class="tm-ref">Figure 19.8</strong>.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 19.5</strong> Algorithm for Concrete Damage Plasticity</p>
+</section>
+<section id="id8">
+<span id="1933"></span><h3>19.3.3 탄성상태에 대한 계산<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>유효응력이 탄성상태에 있을 때(<span class="math notranslate nohighlight">\(F_{n + 1} \leqq 0\)</span> ) 응력은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D({\bar{\mathbf{\sigma}}}_{n + 1},\mathbf{\kappa}_{n})){\bar{\mathbf{\sigma}}}_{n + 1}&#92;)</span>where <span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = {\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})&#92;)</span></td>
+<td class="equation-number">(19.49)</td>
+</tr>
+</table>
+</div><p>위 식에서 손상계수 <span class="math notranslate nohighlight">\(D\)</span>는 응력과 내부변수에 의존하기 때문에 접선탄성계수는 다음과 같이 일관되게 구성해야 한다(consistent tangent modulus)</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma}_{n + 1} = (1 - D)d{\bar{\mathbf{\sigma}}}_{n + 1} - {\bar{\mathbf{\sigma}}}_{n + 1}dD = (1 - D)\mathbf{E}_{0}:d\mathbf{\varepsilon}_{n + 1} - \left\lbrack {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{:\mathbf{E}}_{0}) \right\rbrack:d\mathbf{\varepsilon}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.50)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = (1 - D)\mathbf{E}_{0} - {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{:\mathbf{E}}_{0}) = \left\lbrack (1 - D)\mathbf{I} - ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}) \right\rbrack{:\mathbf{E}}_{0}{}&#92;)</span></td>
+<td class="equation-number">(19.51)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(D\)</span>는 <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>의 고유치의 함수이므로 식 (19.51)에서 <span class="math notranslate nohighlight">\(D\)</span>의 미분항을 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \sum_{i = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\mathbf{n}^{\alpha} \otimes}\mathbf{n}^{\alpha}
+
+\]</div><span class="equation-number">(19.52)</span></div>
+<p>where, <span class="math notranslate nohighlight">\({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} = \left\lbrack {\bar{\mathbf{\sigma}}}_{\alpha = 1,2,3} \right\rbrack\)</span></p>
+<p>식 (19.51)과 식 (19.52)은 행렬표기법으로 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\lbrack ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0}{} \right\rbrack_{ijkl} = {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{11}}E_{11kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{22}}E_{22kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{33}}E_{33kl}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{12}}E_{12kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{23}}E_{23kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{31}}E_{31kl}&#92;)</span></td>
+<td class="equation-number">(19.53)</td>
+</tr>
+</table>
+</div><p>이므로,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0} = {\bar{\mathbf{\sigma}}}_{n + 1}\left\lbrack \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} \right\rbrack^{T}\mathbf{E}_{0}&#92;)</span></td>
+<td class="equation-number">(19.54)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \begin{bmatrix} \partial D/\partial{\bar{\sigma}}_{11} \\ \partial D/\partial{\bar{\sigma}}_{22} \\ \partial D/\partial{\bar{\sigma}}_{33} \\ \partial D/\partial{\bar{\sigma}}_{12} \\ \partial D/\partial{\bar{\sigma}}_{13} \\ \partial D/\partial{\bar{\sigma}}_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span>, and <span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = \begin{bmatrix} {\bar{\sigma}}_{11} \\ {\bar{\sigma}}_{22} \\ {\bar{\sigma}}_{33} \\ {\bar{\sigma}}_{12} \\ {\bar{\sigma}}_{13} \\ {\bar{\sigma}}_{31} \end{bmatrix}&#92;)</span>and <span class="math notranslate nohighlight">&#92;(\mathbf{E}_{0}&#92;)</span> is matrix form</td>
+<td class="equation-number">(19.55)</td>
+</tr>
+</table>
+</div><p><strong class="tm-ref">Figure 19.6</strong>은 탄성상태의 계산과정을 요약한 것이다.</p>
+<p>Remark. D의 미분은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} \cdot \frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \frac{\partial D}{\partial{\bar{\sigma}}_{1}}\frac{\partial{\bar{\sigma}}_{1}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} + \frac{\partial D}{\partial{\bar{\sigma}}_{2}}\frac{\partial{\bar{\sigma}}_{2}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} + \frac{\partial D}{\partial{\bar{\sigma}}_{3}}\frac{\partial{\bar{\sigma}}_{3}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}
+
+\]</div><span class="equation-number">(19.56)</span></div>
+<p>위 식에서 고유치에 대한 대한 미분은 다음과 같다( Itskov (2009), Carlson and Hoger(1986) ) :</p>
+<div class="theory-table"><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial{\bar{\sigma}}_{i}}{\partial\bar{\mathbf{\sigma}}} = \mathbf{m}^{i} = \sum_{k = 1}^{r^{(i)}}{\mathbf{n}^{k} \otimes \mathbf{n}^{k}}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(i = 1,...,s&#92;)</span>, and <span class="math notranslate nohighlight">&#92;(k = 1,...,r^{i}&#92;)</span></td>
+<td class="equation-number">(19.57)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(s\)</span>는 중복되지 않는 고유치(distinct eigenvalue)의 개수이고, <span class="math notranslate nohighlight">\(\mathbf{m}^{i}\)</span>는 고유행렬(eigenprojection), <span class="math notranslate nohighlight">\(r^{(i)}\)</span>고 대응하는 고유치가 중복될 때 중복된 고유벡터의 개수(multiple number)이다. 고유벡터로 표현할 경우 고유치의 중복성여부과 상관없이 식 (19.57)는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \frac{\partial D}{\partial{\bar{\sigma}}_{1}}\mathbf{n}^{1} \otimes \mathbf{n}^{1} + \frac{\partial D}{\partial{\bar{\sigma}}_{2}}\mathbf{n}^{2} \otimes \mathbf{n}^{2} + \frac{\partial D}{\partial{\bar{\sigma}}_{3}}\mathbf{n}^{3} \otimes \mathbf{n}^{3}
+
+\]</div><span class="equation-number">(19.58)</span></div>
+<div class="tm-algorithm">
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[{\bar{\mathbf{\sigma}}}_{n + 1} = {\bar{\mathbf{\sigma}}}_{n + 1}^{tr}&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(D,\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}&#92;)</span> by <strong class="tm-ref">Figure 19.7</strong>.</li>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\sigma}_{n + 1} = (1 - D({\bar{\mathbf{\sigma}}}_{n + 1},\mathbf{\kappa}_{n})){\bar{\mathbf{\sigma}}}_{n + 1} \\ &amp;\mathbf{\varepsilon}_{n + 1}^{e} = \mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p},\quad \mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p},\quad \mathbf{\kappa}_{n + 1} = \mathbf{\kappa}_{n} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{C}^{ep} = \frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = (1 - D)\mathbf{E}_{0} - {\bar{\mathbf{\sigma}}}_{n + 1}(\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}})^{T}\mathbf{E}_{0}&#92;]</div>(matrix notation and unsymmetric)</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 19.6</strong> Computation in elastic phase</p>
+<div class="tm-algorithm">
+<p><span class="math notranslate nohighlight">&#92;(D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) = 1 - (1 - s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{c}(\kappa_{c}))(1 - s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{t}(\kappa_{t}))&#92;)</span><br>where, <span class="math notranslate nohighlight">&#92;(s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{t}r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{c}(1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}))&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \left\lbrack - w_{t}D_{c}(1 - s_{c}D_{t}) + (1 - s_{t}D_{c})w_{c}D_{t} \right\rbrack\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\mathbf{\kappa}} = \begin{Bmatrix} \frac{\partial D}{\partial\kappa_{t}} \\ \frac{\partial D}{\partial\kappa_{c}} \end{Bmatrix} = \begin{Bmatrix} s_{t}\frac{\partial D_{c}}{\partial\kappa_{c}}(1 - s_{c}D_{t}) \\ (1 - s_{t}D_{c})s_{c}\frac{\partial D_{t}}{\partial\kappa_{t}} \end{Bmatrix}&#92;)</span></p>
+</div>
+<p class="caption-below"><strong>Figure 19.7</strong> Computation of damage variable and its derivatives</p>
+</section>
+<section id="hyperbolic-drucker-prager-potential">
+<span id="1934-hyperbolic-drucker-prager-potential"></span><h3>19.3.4 Hyperbolic Drucker-Prager Potential<a class="headerlink" href="#hyperbolic-drucker-prager-potential" title="Link to this heading"></a></h3>
+<p>여기에서는 유효응력에 대한 소성정정단계 중 식 (19.41), (19.42), (19.43)를 만족하는 일반영역(smooth region)에 대해서 6개의 변수를 사용하는 방식을 소개한다. 식 (19.41), (19.42), (19.43)를 이용하여 잔차식을 구성하면 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} - {{\widehat{\mathbf{E}}}_{0}}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} + \Delta\lambda\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ \mathbf{\kappa}_{n + 1} - \mathbf{\kappa}_{n} - \Delta\lambda\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ F({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(19.59)</span></div>
+<p>위에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} &amp; \mathbf{\kappa}_{n + 1} &amp; \Delta\lambda \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.60)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \frac{{\widehat{\bar{\mathbf{s}}}}_{n + 1}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}||^{2}}} + \alpha_{p}\widehat{\mathbf{1}}&#92;)</span></td>
+<td class="equation-number">(19.61)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \begin{bmatrix} r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})) \end{bmatrix}\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.62)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) = \alpha{\bar{\mathbf{I}}}_{1,n + 1} + \sqrt{\frac{3}{2}}||{\bar{\mathbf{s}}}_{n + 1}|| + \beta(\mathbf{\kappa}_{n + 1})\left\langle {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - \gamma\left\langle - {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - (1 - \alpha)c(\mathbf{\kappa}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.63)</td>
+</tr>
+</table>
+</div><p>Newton 법을 도입하면 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span></td>
+<td class="equation-number">(19.64)</td>
+</tr>
+</table>
+</div><p>여기에서 잔차의 미분 <span class="math notranslate nohighlight">\(\mathbf{J}\)</span>은 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \begin{bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1} + \Delta\lambda\frac{\partial\mathbf{m}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{0} &amp; \mathbf{m} \\  - \Delta\lambda\frac{\partial\mathbf{h}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{I}_{\mathbf{\kappa}} &amp; - \mathbf{h} \\ (\frac{\partial F}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T} &amp; (\frac{\partial F}{\partial\mathbf{\kappa}_{n + 1}})^{T} &amp; \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(19.65)</span></div>
+<p>식 (19.59)과 (19.65)는 스케일링 전의 잔차와 Jacobian이다. 수치 계산에서는 응력 차원의 항복식 잔차와 Jacobian의 마지막 행을 모두 초기 탄성계수로 나눠 여섯 잔차를 변형률 척도로 맞춘다. 이 행 스케일링은 평형해와 Newton 보정을 유지하지만, 잔차 노름에 따른 수렴 판정과 보정 크기 선택에는 영향을 준다.</p>
+<p>식 (19.65)의 각 항은 다음과 같다(편의상 <span class="math notranslate nohighlight">\(n + 1\)</span> 아래첨자를 생략):</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\widehat{\bar{\mathbf{s}}}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = {\widehat{\mathbf{I}}}^{dev} = \frac{1}{3}\begin{bmatrix} 2 &amp; - 1 &amp; - 1 \\  - 1 &amp; 2 &amp; - 1 \\  - 1 &amp; - 1 &amp; 2 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.66)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial||\widehat{\bar{\mathbf{s}}}||}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \frac{\widehat{\bar{\mathbf{s}}}}{||\widehat{\bar{\mathbf{s}}}||}&#92;)</span></td>
+<td class="equation-number">(19.67)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m} = \begin{bmatrix} m_{1} \\ m_{2} \\ m_{3} \end{bmatrix} = \frac{1}{A}\begin{bmatrix} {\bar{s}}_{1} \\ {\bar{s}}_{2} \\ {\bar{s}}_{3} \end{bmatrix} + \begin{bmatrix} \alpha_{p} \\ \alpha_{p} \\ \alpha_{p} \end{bmatrix}\text{    for  }A \neq 0&#92;)</span></td>
+<td class="equation-number">(19.68)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{m}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \frac{1}{A}({\widehat{\mathbf{I}}}^{dev} - \frac{\widehat{\bar{\mathbf{s}}}}{A}(\frac{\widehat{\bar{\mathbf{s}}}}{A})^{T})&#92;)</span></td>
+<td class="equation-number">(19.69)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(A = \sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}||^{2}}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(r = \left\{ \begin{matrix} 0\text{                               if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| = 0 \\ \frac{1}{2}\frac{{\bar{\sigma}}_{1} + {\bar{\sigma}}_{2} + {\bar{\sigma}}_{3}}{|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}|} + \frac{1}{2}\text{          if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| \neq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.70)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial r}{\partial{\bar{\sigma}}_{i}} = \left\{ \begin{matrix} 0\text{                                               if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| = 0 \\ \frac{1}{2}\frac{(|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}|) - ({\bar{\sigma}}_{1} + {\bar{\sigma}}_{2} + {\bar{\sigma}}_{3}){sgn}({\bar{\sigma}}_{i})}{(|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}|)^{2}}\text{         if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| \neq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.71)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \left\lbrack \frac{\partial r}{\partial{\bar{\sigma}}_{i}} \right\rbrack_{3 \times 1}&#92;)</span></td>
+<td class="equation-number">(19.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \begin{bmatrix} r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})) \end{bmatrix}\mathbf{m} = \begin{bmatrix} rm_{1} \\  - (1 - r)m_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.73)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{h}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \begin{bmatrix} r &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r) \end{bmatrix}\frac{\partial\mathbf{m}}{\partial\widehat{\bar{\mathbf{\sigma}}}} + \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\mathbf{m}(\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}})^{T}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \begin{bmatrix} r\frac{\partial m_{1}}{\partial{\bar{\sigma}}_{1}} + \frac{\partial r}{\partial{\bar{\sigma}}_{1}}m_{1} &amp; r\frac{\partial m_{1}}{\partial{\bar{\sigma}}_{2}} + \frac{\partial r}{\partial{\bar{\sigma}}_{2}}m_{1} &amp; r\frac{\partial m_{1}}{\partial{\bar{\sigma}}_{3}} + \frac{\partial r}{\partial{\bar{\sigma}}_{3}}m_{1} \\  - (1 - r)\frac{\partial m_{3}}{\partial{\bar{\sigma}}_{1}} + \frac{dr}{\partial{\bar{\sigma}}_{1}}m_{3} &amp; - (1 - r)\frac{\partial m_{3}}{\partial{\bar{\sigma}}_{2}} + \frac{dr}{\partial{\bar{\sigma}}_{2}}m_{3} &amp; - (1 - r)\frac{\partial m_{3}}{\partial{\bar{\sigma}}_{3}} + \frac{\partial r}{\partial{\bar{\sigma}}_{3}}m_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.74)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}_{\mathbf{\kappa}} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.75)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(c = {\bar{f}}_{c}(\kappa_{c})&#92;)</span></td>
+<td class="equation-number">(19.76)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\beta(\mathbf{\kappa}) = \frac{{\bar{f}}_{c}(\kappa_{c})}{{\bar{f}}_{t}(\kappa_{t})}(1 - \alpha) - (1 + \alpha)&#92;)</span></td>
+<td class="equation-number">(19.77)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial c}{\partial\mathbf{\kappa}} = \begin{bmatrix} 0 \\ {\bar{f}}_{c}&#x27; \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.78)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\beta}{\partial\mathbf{\kappa}} = \begin{bmatrix} \frac{\partial\beta}{\partial\kappa_{t}} \\ \frac{\partial\beta}{\partial\kappa_{c}} \end{bmatrix} = \begin{bmatrix}  - \frac{{\bar{f}}_{c}{\bar{f}}_{t}&#x27;}{({\bar{f}}_{t})^{2}}(1 - \alpha) \\ \frac{{\bar{f}}_{c}&#x27;}{{\bar{f}}_{t}}(1 - \alpha) \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.79)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{I}_{1}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \widehat{\mathbf{1}} = \begin{bmatrix} 1 &amp; 1 &amp; 1 \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.80)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\langle {\bar{\sigma}}_{1} \right\rangle = \left\{ \begin{matrix} {\bar{\sigma}}_{1}\text{if }{\bar{\sigma}}_{1} &gt; 0 \\ 0\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\left\langle - {\bar{\sigma}}_{1} \right\rangle = \left\{ \begin{matrix} 0\text{if }{\bar{\sigma}}_{1} &gt; 0 \\  - {\bar{\sigma}}_{1}\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.81)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} = \left\{ \begin{matrix} 1\text{if }{\bar{\sigma}}_{1} &gt; 0 \\ 0\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} = \left\{ \begin{matrix} 0\text{if }{\bar{\sigma}}_{1} &gt; 0 \\  - 1\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.82)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\mathbf{\sigma}}} = \begin{bmatrix} \frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} &amp; 0 &amp; 0 \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\mathbf{\sigma}}} = \begin{bmatrix} \frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} &amp; 0 &amp; 0 \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.83)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \alpha\widehat{\mathbf{1}} + \sqrt{\frac{3}{2}}\frac{\widehat{\bar{\mathbf{s}}}}{||\widehat{\bar{\mathbf{s}}}||} + \beta\frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\bar{\mathbf{\sigma}}}} - \gamma\frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span></td>
+<td class="equation-number">(19.84)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\kappa}} = \frac{\partial\beta}{\partial\mathbf{\kappa}}\left\langle {\bar{\sigma}}_{1} \right\rangle - (1 - \alpha)\frac{\partial c}{\partial\mathbf{\kappa}}&#92;)</span></td>
+<td class="equation-number">(19.85)</td>
+</tr>
+</table>
+</div><p>식 (19.64)의 Newton 보정을 모두 적용하면 여섯 잔차의 노름이 증가할 수 있다. 따라서 국부 평형반복에서는 보정 방향을 유지하고 보정 크기 η를 조절한다. 여기서 x는 세 유효 주응력, 두 내부변수 및 소성승수를 모은 미지수 벡터이고, Rₛ는 식 (19.59)의 여섯 잔차 중 항복식 성분을 초기 탄성계수 E로 나눈 계산용 잔차벡터이다.</p>
+<p>η=1에서 시작하여 η를 절반씩 줄인 최대 24개 후보를 순서대로 시험한다. 각 후보에서 계산용 잔차벡터를 다시 계산하고, 다음 조건을 처음 만족하는 보정을 채택한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\| \mathbf{R}ₛ\left( \mathbf{x}^{k} + \eta\Delta\mathbf{x}^{k} \right) \right\|_{2} \leq \left( 1 - 10^{- 4} \cdot \eta \right)\left\| \mathbf{R}ₛ\left( \mathbf{x}^{k} \right) \right\|_{2}
+
+\]</div><span class="equation-number">(19.86)</span></div>
+<p>Newton 선형화에 따르면 보정 크기를 줄일 때 잔차도 일차적으로 줄어들 것으로 기대된다. 위 조건은 그 예측 감소의 일부를 실제 계산된 잔차에서 확인하는 Armijo 역추적이다. 후보의 잔차를 계산할 수 없거나 모든 후보가 조건을 만족하지 못하면 결합 Newton 반복을 중단하고, 같은 후방 Euler 적분식에서 음이 아닌 소성승수를 구하는 스칼라 해법을 시도한다. 수렴한 상태에서는 주응력 순서, 내부변수의 비감소 및 소성승수의 비음수 조건을 확인한다.</p>
+<p>소성승수 기반 스칼라 회귀매핑(Plastic-Multiplier-Based Scalar Return Mapping)은 식 (19.59)의 여섯 식을 다른 순서로 푼다. 음이 아닌 소성승수의 시험값을 정하면 평균 유효 주응력이 결정되고, 편차응력의 크기는 0부터 탄성시도 크기까지의 구간에서 한 변수 방정식으로 구한다. 그 값으로 세 유효 주응력과 두 내부변수를 계산한 뒤 식 (19.63)의 항복함수를 소성승수의 함수로 평가한다. 따라서 바깥쪽에서는 항복식의 근을 찾고, 소성승수 후보를 평가할 때마다 안쪽의 편차응력 크기를 다시 구한다.</p>
+<p>첫 양의 소성승수 후보는 증분 시작 유효압축강도/E와 탄성시도 주변형률 노름 중 큰 값의 1/64로 둔다. 항복함수가 0 이하가 될 때까지 후보를 두 배씩 늘려 최대 40회 구간을 탐색한다. 확보한 구간의 소성승수는 Brent법으로, 각 후보의 편차응력 크기는 구간을 유지하는 Newton법으로 푼다. 최종 상태에서는 여섯 잔차, 주응력의 순서, 내부변수의 비감소와 소성승수의 비음수를 다시 확인한다. 두 국부 해법이 모두 실패하면 증분 시작 상태를 복원하고 재료점 substepping을 수행하며, 각 부분 증분에도 같은 풀이 순서를 적용한다.</p>
+<p>유효 주응력 공간에서의 회귀매핑 후 다음과 같은 손상정정단계(Damage Corrector Step)에서 손상변수를 독립적으로 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) = 1 - (1 - s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{c}(\kappa_{c}))(1 - s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{t}(\kappa_{t}))&#92;)</span></td>
+<td class="equation-number">(19.87)</td>
+</tr>
+<tr>
+<td></td>
+<td>위에서, <span class="math notranslate nohighlight">&#92;(s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{t}r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{c}(1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}))&#92;)</span></td>
+<td class="equation-number">(19.88)</td>
+</tr>
+</table>
+</div><p>한편 소성손상계수 <span class="math notranslate nohighlight">\(D\)</span>를 유효주응력 및 내부변수로 미분한 값은 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \left\lbrack - w_{t}D_{c}(1 - s_{c}D_{t}) + (1 - s_{t}D_{c})w_{c}D_{t} \right\rbrack\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span></td>
+<td class="equation-number">(19.89)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\mathbf{\kappa}} = \begin{Bmatrix} \frac{\partial D}{\partial\kappa_{t}} \\ \frac{\partial D}{\partial\kappa_{c}} \end{Bmatrix} = \begin{Bmatrix} (1 - s_{t}D_{c})s_{c}\frac{\partial D_{t}}{\partial\kappa_{t}} \\ s_{t}\frac{\partial D_{c}}{\partial\kappa_{c}}(1 - s_{c}D_{t}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.90)</td>
+</tr>
+</table>
+</div><p>주응력공간에서 응력은 유효응력에 대한 소성정정단계와 손상정정단계로부터 다음과 같이 계산된다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{\sigma}}}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1})){\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}
+
+\]</div><span class="equation-number">(19.91)</span></div>
+<p>일관탄소성계수는 주응력공간에서 유도한 후 원래의 응력공간으로 변환하게 된다. 주응력공간에서의 일관탄소성계수는 유효응력와 내부변수의 미분값을 유도한 후 식 (19.59)을 선형화여 유도된다. 먼저 식 (19.59)의 잔차식을 <span class="math notranslate nohighlight">\({{\widehat{\mathbf{\varepsilon}}}_{n + 1}}^{e,tr}\)</span>을 포함하여 선형화하면 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} \\ d\mathbf{\kappa}_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} \mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}} &amp; * &amp; * \\ \mathbf{C}_{\mathbf{\kappa}\widehat{\mathbf{\varepsilon}}} &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(19.92)</span></div>
+<p>식 (19.92)로부터 유효응력 및 내부변수에 대한 미분을 구할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} = \mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}};{}\frac{\partial\mathbf{\kappa}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} = \mathbf{C}_{\mathbf{\kappa}\widehat{\mathbf{\varepsilon}}}
+
+\]</div><span class="equation-number">(19.93)</span></div>
+<p>일관 탄소성계수를 유도하는 방법은 식 (19.92)의 결과를 이용하여 주응력공간에서의 일관탄소성계수를 유도하여 응력공간으로 바꾸는 방법과 식 (19.92)을 유효응력공간으로 변환하여 계산는 방법이 있다. 만약 substepping을 적용하기 위해서는 후자의 방법을 사용해야 한다.</p>
+<p>METHOD 1 : 주응력공간에서 일관탄소성계수를 구한 후 응력공간으로 변환</p>
+<p>식 (19.91)을 선형화하면 다음과 같이 주응력공간에서의 일관탄소성계수를 유도할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d{\widehat{\mathbf{\sigma}}}_{n + 1} = \left\lbrack (1 - D)\frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T}\frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}})^{T}\frac{\partial\mathbf{\kappa}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} \right\rbrack d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} = {\widehat{\mathbf{C}}}^{ep}d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}
+
+\]</div><span class="equation-number">(19.94)</span></div>
+<p>따라서 주응력공간에서의 일관탄소성계수는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{C}} = \frac{\partial{\widehat{\mathbf{\sigma}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} = (1 - D)\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T}\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}})^{T}\mathbf{C}_{\mathbf{\kappa}\widehat{\mathbf{\varepsilon}}}
+
+\]</div><span class="equation-number">(19.95)</span></div>
+<p>주응력공간에서 계산된 응력과 일관탄소성계수는 원래의 응력공간으로 변환해야 한다. 응력은 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \sum_{\alpha = 1}^{3}{\sigma_{\alpha}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span>where <span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\sigma}}}_{n + 1} = \left\lbrack \sigma_{\alpha} \right\rbrack_{\alpha = 1,2,3}&#92;)</span></td>
+<td class="equation-number">(19.96)</td>
+</tr>
+</table>
+</div><p>탄성변형률은 다음의 절차를 통해 계산할 수 있다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}&#92;)</span>, where <span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = \begin{bmatrix} \varepsilon_{1}^{e} &amp; \varepsilon_{2}^{e} &amp; \varepsilon_{3}^{e} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.97)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{e} = \sum_{\alpha = 1}^{3}{\varepsilon_{\alpha}^{e}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span></td>
+<td class="equation-number">(19.98)</td>
+</tr>
+</table>
+</div><p>식 (19.95)에서 계산된 주응력공간의 일관탄소성계수는 원래의 응력공간으로 다음과 같이 변환된다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \sum_{a = 1}^{3}{\sum_{\beta = 1}^{3}\frac{\partial\sigma_{\alpha}}{\partial\varepsilon_{\beta}^{e,tr}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ \frac{1}{2}\sum_{\alpha = 1}^{3}{\sum_{\beta \neq \alpha}^{}\frac{\sigma_{\beta} - \sigma_{\alpha}}{\varepsilon_{\beta}^{e,tr} - \varepsilon_{\alpha}^{e,tr}}(\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} + \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha})}&#92;)</span></td>
+<td class="equation-number">(19.99)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\sigma}}}_{n + 1} = \left\lbrack \sigma_{\alpha} \right\rbrack_{\alpha = 1,2,3}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial} = \left\lbrack \varepsilon_{\alpha}^{e,tr} \right\rbrack_{\alpha = 1,2,3} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr}\)</span>,</p>
+<p>식 (19.99)에서 고유치가 중복될 경우 우측 두 번째 항은 다음으로 대체한다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\sigma_{\beta} - \sigma_{\alpha}}{\varepsilon_{\beta}^{e,tr} - \varepsilon_{\alpha}^{e,tr}} \rightarrow \frac{\partial(\sigma_{\beta} - \sigma_{\alpha})}{\partial\varepsilon_{\beta}^{e,tr}}&#92;)</span>if <span class="math notranslate nohighlight">&#92;({\varepsilon_{\alpha}}^{e,tr} = {\varepsilon_{\beta}}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(19.100)</td>
+</tr>
+</table>
+</div><p>수치 구현에서는 시도 탄성변형률의 두 주값 차이를 변형률 규모에 대한 상대 허용치와 비교한다. 그 차이가 충분히 크면 식 (19.99)를, 허용치 이하면 중복 주값에 대한 식 (19.100)의 극한을 사용한다.</p>
+<p>식 (19.96), (19.98), (19.99)에 대한 행렬 표기법은 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\sigma_{\alpha}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span>,<span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{e} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ 2\varepsilon_{12} \\ 2\varepsilon_{23} \\ 2\varepsilon_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\varepsilon_{\alpha}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span></td>
+<td class="equation-number">(19.101)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}\frac{\partial\sigma_{a}}{\partial\varepsilon_{b}^{e,tr}}\mathbf{m}^{a}(\mathbf{m}^{b})^{T}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{\sigma_{b} - \sigma_{a}}{\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr}}(\mathbf{m}^{ab}(\mathbf{m}^{ab})^{T} + \mathbf{m}^{ab}(\mathbf{m}^{ba})^{T})}&#92;)</span></td>
+<td class="equation-number">(19.102)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(\mathbf{m}^{\alpha} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}^{T}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{m}^{\alpha\beta} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\beta} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(19.103)</span></div>
+<p>METHOD 2. Substepping method</p>
+<p>단계분할법을 적용하기 위해서는 주응력공간에서 유도된 관계식 대신 전응력공간에서의 수식이 필요하다. 즉 다음과 같이 유효응력공간에서 만족하는 식을 유도해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d{\bar{\mathbf{\sigma}}}_{n + 1} \\ d\mathbf{\kappa}_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \begin{bmatrix} \mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} &amp; \mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}} &amp; * \\ \mathbf{C}_{\mathbf{\kappa\varepsilon}} &amp; \mathbf{C}_{\mathbf{\kappa\kappa}} &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1}^{e,tr} \\ d\mathbf{\kappa}_{n + 1} \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(19.104)</span></div>
+<p>위에서, 각 행렬은 다음과 같이 유도된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} = \sum_{a = 1}^{3}{\sum_{\beta = 1}^{3}\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\varepsilon_{\beta}^{e,tr}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta}}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ \frac{1}{2}\sum_{\alpha = 1}^{3}{\sum_{\beta \neq \alpha}^{}\frac{{\bar{\sigma}}_{\beta} - {\bar{\sigma}}_{\alpha}}{\varepsilon_{\beta}^{e,tr} - \varepsilon_{\alpha}^{e,tr}}(\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} + \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha})}&#92;)</span></td>
+<td class="equation-number">(19.105)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}} = \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\mathbf{\kappa}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}} = \begin{bmatrix} \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{t}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}} &amp; \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{c}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.106)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\mathbf{\kappa\varepsilon}} = \sum_{\beta = 1}^{3}{\frac{\partial\mathbf{\kappa}}{\partial\varepsilon_{\beta}^{e,tr}}\mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta}}&#92;)</span></td>
+<td class="equation-number">(19.107)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\({\bar{\mathbf{\sigma}}}_{n + 1} = \left\lbrack {\bar{\sigma}}_{\alpha} \right\rbrack_{\alpha = 1,2,3}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tri} = \left\lbrack \varepsilon_{\alpha}^{e,tr} \right\rbrack_{\alpha = 1,2,3} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr}\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\varepsilon_{\beta}^{e,tr}} = (\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\mathbf{\varepsilon}})_{\alpha\beta}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\mathbf{\kappa}} = \alpha\text{-th row vector of }\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\mathbf{\kappa}}&#92;)</span></td>
+<td class="equation-number">(19.108)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{\kappa}}{\partial\varepsilon_{\beta}^{e,tr}} = \beta\text{-th column vector of }\mathbf{C}_{\mathbf{\kappa}\bar{\mathbf{\varepsilon}}}&#92;)</span></td>
+<td class="equation-number">(19.109)</td>
+</tr>
+</table>
+</div><p>행렬표기법</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}\frac{\partial{\bar{\sigma}}_{a}}{\partial\varepsilon_{b}^{e,tr}}\mathbf{m}^{a}(\mathbf{m}^{b})^{T}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{{\bar{\sigma}}_{b} - {\bar{\sigma}}_{a}}{\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr}}(\mathbf{m}^{ab}(\mathbf{m}^{ab})^{T} + \mathbf{m}^{ab}(\mathbf{m}^{ba})^{T})}&#92;)</span></td>
+<td class="equation-number">(19.110)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}} = \begin{bmatrix} \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{t}}\mathbf{m}^{a}} &amp; \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{c}}\mathbf{m}^{a}} \end{bmatrix}_{(6 \times 2)}&#92;)</span></td>
+<td class="equation-number">(19.111)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\mathbf{\kappa\varepsilon}} = \begin{bmatrix} \sum_{\alpha = 1}^{3}{\frac{\partial\kappa_{t}}{\partial\varepsilon_{\beta}^{e,tr}}(\mathbf{m}_{\mathbf{\varepsilon}}^{\alpha})^{T}} \\ \sum_{\alpha = 1}^{3}{\frac{\partial\kappa_{t}}{\partial\varepsilon_{\beta}^{e,tr}}(\mathbf{m}_{\mathbf{\varepsilon}}^{\alpha})^{T}} \end{bmatrix}_{(2 \times 6)}&#92;)</span></td>
+<td class="equation-number">(19.112)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(\mathbf{m}^{\alpha} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}^{T}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}_{\mathbf{\varepsilon}}^{\alpha} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.113)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}^{\alpha\beta} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\beta} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.114)</td>
+</tr>
+</table>
+</div><p>Substepping이 끝난 후의 일관탄소성계수는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D({\bar{\mathbf{\sigma}}}_{n + 1},\mathbf{\kappa}_{n + 1})){\bar{\mathbf{\sigma}}}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.115)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma}_{n + 1} = (1 - D)d{\bar{\mathbf{\sigma}}}_{n + 1} - {\bar{\mathbf{\sigma}}}_{n + 1}dD&#92;)</span><span class="math notranslate nohighlight">&#92;(= (1 - D)\mathbf{E}_{0}:d\mathbf{\varepsilon}_{n + 1} - \left\lbrack {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}:\mathbf{C}) \right\rbrack:d\mathbf{\varepsilon}_{n + 1} - {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}}\frac{\partial\mathbf{\kappa}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}):d\mathbf{\varepsilon}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.116)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = \left\lbrack (1 - D)\mathbf{I} - ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}) \right\rbrack{:C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} - \left\lbrack {\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}} \right\rbrack\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}}&#92;)</span></td>
+<td class="equation-number">(19.117)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(D\)</span>는 <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>의 고유치의 함수이므로 식 (19.117)에서 <span class="math notranslate nohighlight">\(D\)</span>의 미분항을 다음과 같다(See Remark):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \sum_{i = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\mathbf{n}^{\alpha} \otimes}\mathbf{n}^{\alpha}
+
+\]</div><span class="equation-number">(19.118)</span></div>
+<p>where, <span class="math notranslate nohighlight">\({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} = \left\lbrack {\bar{\mathbf{\sigma}}}_{\alpha = 1,2,3} \right\rbrack\)</span></p>
+<p>식 (19.117)과 식 (19.118)은 행렬표기법으로 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\lbrack ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0}{} \right\rbrack_{ijkl} = {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{11}}E_{11kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{22}}E_{22kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{33}}E_{33kl}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{12}}E_{12kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{23}}E_{23kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{31}}E_{31kl}&#92;)</span></td>
+<td class="equation-number">(19.119)</td>
+</tr>
+</table>
+</div><p>이므로,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0} = {\bar{\mathbf{\sigma}}}_{n + 1}\left\lbrack \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} \right\rbrack^{T}\mathbf{E}_{0}&#92;)</span></td>
+<td class="equation-number">(19.120)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \begin{bmatrix} \partial D/\partial{\bar{\sigma}}_{11} \\ \partial D/\partial{\bar{\sigma}}_{22} \\ \partial D/\partial{\bar{\sigma}}_{33} \\ \partial D/\partial{\bar{\sigma}}_{12} \\ \partial D/\partial{\bar{\sigma}}_{13} \\ \partial D/\partial{\bar{\sigma}}_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span>, and <span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = \begin{bmatrix} {\bar{\sigma}}_{11} \\ {\bar{\sigma}}_{22} \\ {\bar{\sigma}}_{33} \\ {\bar{\sigma}}_{12} \\ {\bar{\sigma}}_{13} \\ {\bar{\sigma}}_{31} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.121)</td>
+</tr>
+</table>
+</div><p>and <span class="math notranslate nohighlight">\(\mathbf{E}_{0}\)</span> is matrix form</p>
+<p><strong class="tm-ref">Figure 19.8</strong>은 유효 주응력공간에서 6변수 회귀매핑에 대한 알고리즘을 정리한 것이다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;({{\widehat{\mathbf{E}}}_{0}}^{- 1}&#92;)</span> and<div class="math notranslate nohighlight">&#92;[{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr},\quad \text{where}\quad {\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} = \begin{bmatrix} \varepsilon_{1}^{e,tr} &amp; \varepsilon_{2}^{e,tr} &amp; \varepsilon_{3}^{e,tr} \end{bmatrix}^{T}&#92;]</div></li>
+<li>Initialize <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} &amp; \mathbf{\kappa}_{n} &amp; \Delta\lambda \end{bmatrix}^{T}&#92;)</span></li>
+<li>Loop<br>3.1 IF <span class="math notranslate nohighlight">&#92;(||{\widehat{\bar{\mathbf{s}}}}_{n + 1}|| = ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}^{tr}|| - 2G\Delta\lambda &lt; 0&#92;)</span>, GO TO apex return<br>3.2 Compute<div class="math notranslate nohighlight">&#92;[\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} - {\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} + \Delta\lambda\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ \mathbf{\kappa}_{n + 1} - \mathbf{\kappa}_{n} - \Delta\lambda\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ F({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) \end{Bmatrix}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{J} = \begin{bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1} + \Delta\lambda\frac{\partial\mathbf{m}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{0} &amp; \mathbf{m} \\  - \Delta\lambda\frac{\partial\mathbf{h}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{I}_{\mathbf{\kappa}} &amp; - \mathbf{h} \\ (\frac{\partial F}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T} &amp; (\frac{\partial F}{\partial\mathbf{\kappa}_{n + 1}})^{T} &amp; \mathbf{0} \end{bmatrix}&#92;]</div>where, <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} &amp; \mathbf{\kappa}_{n + 1} &amp; \Delta\lambda \end{bmatrix}^{T}&#92;)</span><br>3.3 IF <span class="math notranslate nohighlight">&#92;(R = 0&#92;)</span>, GOTO 3<br>3.4 Update <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}\mathbf{R}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \mathbf{x} + \Delta\mathbf{x}&#92;)</span></li>
+<li>Compute stress and tangent in principal stress space<div class="math notranslate nohighlight">&#92;[\begin{Bmatrix} d{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} \\ d\mathbf{\kappa}_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} {\widehat{\mathbf{C}}}_{\mathbf{\sigma}}^{ep} &amp; * &amp; * \\ {\widehat{\mathbf{C}}}_{\mathbf{\kappa}}^{ep} &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial} \\ 0 \\ 0 \end{Bmatrix}&#92;]</div>Compute <span class="math notranslate nohighlight">&#92;(D,\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}},\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}}&#92;)</span> by <strong class="tm-ref">Figure 19.7</strong>.<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\quad \text{where}\quad {\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = \begin{bmatrix} \varepsilon_{1}^{e} &amp; \varepsilon_{2}^{e} &amp; \varepsilon_{3}^{e} \end{bmatrix}^{T} \\ &amp;{\widehat{\mathbf{\sigma}}}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1})){\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} \\ &amp;{\widehat{\mathbf{C}}}^{ep} = \frac{\partial{\widehat{\mathbf{\sigma}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial}} = (1 - D){\widehat{\mathbf{C}}}_{\mathbf{\sigma}}^{ep} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T}{\widehat{\mathbf{C}}}_{\mathbf{\sigma}}^{ep} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}})^{T}{\widehat{\mathbf{C}}}_{\mathbf{\kappa}}^{ep} \end{aligned}&#92;]</div></li>
+<li>Compute stress and tangent modulus<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma}_{n + 1} = \sum_{\alpha = 1}^{3}{\sigma_{\alpha}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}},\quad \mathbf{\varepsilon}_{n + 1}^{e} = \sum_{\alpha = 1}^{3}{\varepsilon_{\alpha}^{e}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}},\quad \mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{p}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{C}^{ep} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}\frac{\partial\sigma_{a}}{\partial\varepsilon_{b}^{e,tr}}\mathbf{m}^{a}(\mathbf{m}^{b})^{T}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{\sigma_{b} - \sigma_{a}}{\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr}}(\mathbf{m}^{ab}(\mathbf{m}^{ab})^{T} + \mathbf{m}^{ab}(\mathbf{m}^{ba})^{T})}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 19.8</strong> CPPM of concrete damage model</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\({\varepsilon_{\alpha}}^{e,tr} = {\varepsilon_{\beta}}^{e,tr}\)</span> 의 판별은 상대오차 1E-5로 바운드되도록 설정하였다. 실제 구현은 fcmp()함수를 통해 검토한다.</p></li>
+<li><p>항복여부의 판단(<span class="math notranslate nohighlight">\(F \leqq 0\)</span>)은 다음과 같다:</p></li>
+</ol>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F/\mathbf{\sigma}_{c0}\langle 1E - 10
+
+\]</div><span class="equation-number">(19.122)</span></div>
+<ol class="arabic simple" start="3">
+<li><p>CPPM의 convergency는 다음과 같다:</p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(||R||/\sigma_{c}\langle 1E - 10\)</span>… <span class="math notranslate nohighlight">\(\sigma_{c}\)</span>는 current 값.</p>
+<p>NOTE.</p>
+<ol class="arabic simple">
+<li><p>분모가 0이 되는 것의 판별은? - 두군데…</p></li>
+<li><p>입력에서 가로축은 손상상태를 기준으로 할 것인가 비손상상태를 기준으로 할 것인가?</p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{p}\)</span> or <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{i}\)</span></p>
+<ol class="arabic simple" start="3">
+<li><p>Fracture energy는 어떤식으로 고려할 것인가?</p></li>
+<li><p>|x|의 미분은?</p></li>
+</ol>
+<p>→ <span class="math notranslate nohighlight">\(r\)</span>을 계산할 때 <span class="math notranslate nohighlight">\(\sigma_{1} = 0\)</span>인 경우는?</p>
+</section>
+<section id="calibration">
+<span id="1935-calibration"></span><h3>19.3.5 캘리브레이션(Calibration)<a class="headerlink" href="#calibration" title="Link to this heading"></a></h3>
+<section id="id9">
+<span id="1-1-"></span><h4>(1) 지수함수 형태의 1축 응력-변형률 곡선<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>Lee &amp; Fenves 모델에서는 Lubliner 등(1989)의 연구를 기반으로 다음과 같이 지수함수 형태의 1축 응력-변형률 곡선과 강성도저하계수 곡선식을 사용한다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{\aleph}(\varepsilon_{\aleph}^{p}) = f_{\aleph 0}\left\lbrack (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) - a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.123)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(D_{\aleph}(\varepsilon_{\aleph}^{p}) = 1 - \exp( - d_{\aleph}\varepsilon_{\aleph}^{p})&#92;)</span></td>
+<td class="equation-number">(19.124)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(a_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(b_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(d_{\aleph}\)</span>는 실험데이터의 조정(calibration)을 통해 결정할 수 있는 상수이다. 식 (19.123), (19.124)는 내부변수로 <span class="math notranslate nohighlight">\({\varepsilon_{t}}^{p}\)</span>, <span class="math notranslate nohighlight">\({\varepsilon_{c}}^{p}\)</span>를 사용할 경우 직접 적용해 사용할 수 있다. 식 (19.123)에 대한 적분과 미분을 수행하면 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(g_{\aleph} = \int_{0}^{\infty}{f_{\aleph}(\varepsilon_{\aleph}^{p})d\varepsilon_{\aleph}^{p}} = \frac{f_{\aleph 0}}{b_{\aleph}}(1 + \frac{a_{\aleph}}{2})&#92;)</span></td>
+<td class="equation-number">(19.125)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}}(\varepsilon_{\aleph}^{p}) = f_{\aleph 0}b_{\aleph}\left\lbrack - (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) + 2a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.126)</td>
+</tr>
+</table>
+</div><p>소성변형률이 커짐에 따라 응력 및 손상변수는 0으로 접근해야 하므로 <span class="math notranslate nohighlight">\(b_{\aleph}\rangle 0\)</span>, <span class="math notranslate nohighlight">\(d_{\aleph} \geqq 0\)</span>이고, <span class="math notranslate nohighlight">\(g_{\aleph}\rangle 0\)</span>이므로 <span class="math notranslate nohighlight">\(a_{\aleph}\rangle - 2\)</span>이다. <span class="math notranslate nohighlight">\(d_{\aleph} = 0\)</span>이면 소상을 고려하지 않는 경우이다. 식 (19.126)에서 초기기울기는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}}(\varepsilon_{\aleph}^{p} = 0) = f_{\aleph 0}b_{\aleph}(a_{\aleph} - 1)
+
+\]</div><span class="equation-number">(19.127)</span></div>
+<p>식 (19.127)에서 <span class="math notranslate nohighlight">\(a_{\aleph}\rangle 1\)</span>이면 최초 항복후 경화(initial hardening)되고, <span class="math notranslate nohighlight">\(a_{\aleph}\langle 1\)</span>이면 연화(initial softening)이 된다.</p>
+<p>주로 실험데이터는 <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{p} - f_{\aleph}\)</span> 공간이 아닌 <span class="math notranslate nohighlight">\(\varepsilon_{\aleph} - f_{\aleph}\)</span> 또는 <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i} - f_{\aleph}\)</span> 등의 공간에서 주어진다. 여기에서 <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i}\)</span>는 손상을 없다고 가정할 때의 소성변형률이다. <strong class="tm-ref">Figure 19.9</strong>는 각 응력-변형률 공간에 대한 관계를 도시한 것이다. 그림에서 <span class="math notranslate nohighlight">\(w_{\aleph} - f_{\aleph}\)</span> 관계는 특히 인장 부분의 재료 실험으로 구할 수 있는 관계식이며, <span class="math notranslate nohighlight">\(w_{\aleph}\)</span>는 특성길이 <span class="math notranslate nohighlight">\(l_{\aleph}\)</span>로 나누면 <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i} - f_{\aleph}\)</span> 관계로 치환가능하다.</p>
+<p><img alt="" src="media/TM-19/image004.png" /></p>
+<p class="caption-below"><strong>Figure 19.9</strong> Stress–strain curves</p>
+<p>그림에서 임의점의 변형률은 다음과 같은 관계를 만족한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{\aleph} = \varepsilon_{\aleph}^{p} + \frac{f_{\aleph}}{(1 - D_{\aleph})E_{0}} = \varepsilon_{\aleph}^{i} + \frac{f_{\aleph}}{E_{0}}
+
+\]</div><span class="equation-number">(19.128)</span></div>
+<p>소성변형률에 대한 미분 <span class="math notranslate nohighlight">\({df}_{\aleph}/d{\varepsilon_{\aleph}}^{p}\)</span>는 <span class="math notranslate nohighlight">\(\varepsilon_{\aleph} - f_{\aleph}\)</span> 곡선에서의 기울기 <span class="math notranslate nohighlight">\(E_{T} \equiv {df}_{\aleph}/d\varepsilon_{\aleph}\)</span> 또는 또는 <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i} - f_{\aleph}\)</span> 곡선에서의 기울기 <span class="math notranslate nohighlight">\(K \equiv {df}_{\aleph}/d{\varepsilon_{\aleph}}^{i}\)</span>와 다음과 같은 관계를 만족하는 것을 연쇄법칙(chain rule)을 이용한 미분 연산과 식 (19.128)으로부터 유도할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}} = \frac{E_{T}\left\lbrack f_{\aleph}d_{\aleph} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack}{E_{T} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p})} = \frac{K\left\lbrack f_{\aleph}d_{\aleph} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack}{K - (E_{o} + K)\exp( - d_{\aleph}\varepsilon_{\aleph}^{p})}
+
+\]</div><span class="equation-number">(19.129)</span></div>
+<p>식 (19.129)에서 <span class="math notranslate nohighlight">\({df}_{\aleph}/d\varepsilon_{\aleph} = 0\)</span>, <span class="math notranslate nohighlight">\({df}_{\aleph}/d{\varepsilon_{\aleph}}^{i} = 0\)</span>, <span class="math notranslate nohighlight">\({df}_{\aleph}/d{\varepsilon_{\aleph}}^{p} = 0\)</span>는 서로 동등한 조건(필요충분조건)임을 알 수 있다. 식 (19.129)의 특수한 형태로 초기 항복 시(<span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{p} = {\varepsilon_{\aleph}}^{i} = 0\)</span>) 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left. \ \frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}} \right|_{0} = \frac{E_{T0}\left\lbrack f_{\aleph 0}d_{\aleph} - E_{0} \right\rbrack}{E_{T0} - E_{0}} = \frac{K\left\lbrack f_{\aleph 0}d_{\aleph} - E_{0} \right\rbrack}{- E_{0}}
+
+\]</div><span class="equation-number">(19.130)</span></div>
+<p>식 (19.129)는 항복시 기울기 <span class="math notranslate nohighlight">\(E_{T0} \equiv f_{\aleph 0}/d\varepsilon_{\aleph} = E_{0}\)</span> 이면(즉, <span class="math notranslate nohighlight">\(f_{\aleph}(\varepsilon_{\aleph})\)</span>가 연속함수이면) 성립하지 않는다.</p>
+<p>(1) 임의점에서의 <span class="math notranslate nohighlight">\(f_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{\aleph}\)</span>, <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{p}\)</span>, <span class="math notranslate nohighlight">\({df}_{\aleph}/d\varepsilon_{\aleph}\)</span>가 주어지는 경우</p>
+<p>이 방식은 인장 및 압축측 조정에 모두 적용할 수 있는 방법으로 식 (19.123), (19.127), (19.128)을 만족하는 <span class="math notranslate nohighlight">\(a_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(b_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(c_{\aleph}\)</span>를 결정할 수 있다. 이 경우 <span class="math notranslate nohighlight">\(a_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(b_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(c_{\aleph}\)</span>에 대한 비선형 식이 도출된다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R}(\mathbf{x}) = \begin{bmatrix} R_{1} &amp; R_{2} &amp; R_{3} \end{bmatrix}^{T} = \mathbf{0}&#92;)</span></td>
+<td class="equation-number">(19.131)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{1} = f_{\aleph} - f_{\aleph 0}\left\lbrack (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) - a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.132)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{2} = f_{\aleph} - \exp( - d_{\aleph}\varepsilon_{\aleph}^{p})E_{0}(\varepsilon_{\aleph} - \varepsilon_{\aleph}^{p})&#92;)</span></td>
+<td class="equation-number">(19.133)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{3} = f_{\aleph 0}b_{\aleph}\left\lbrack - (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) + 2a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack\left\lbrack E_{T} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span><span class="math notranslate nohighlight">&#92;(- E_{T}\left\lbrack f_{\aleph}d_{\aleph} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.134)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(x = \lbrack a_{\aleph}\,\ b_{\aleph}\,\ d_{\aleph}\rbrack^{T}\)</span>이고 Newton-Raphson 법으로 해를 찾을 경우</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}^{i + 1} = \mathbf{x}^{i} - \left\lbrack \frac{\partial\mathbf{R}}{\partial\mathbf{x}}(\mathbf{x}^{i}) \right\rbrack^{- 1}\mathbf{R}(\mathbf{x}^{i})
+
+\]</div><span class="equation-number">(19.135)</span></div>
+<p>의 과정을 <span class="math notranslate nohighlight">\(R \rightarrow 0\)</span> 일 때까지 반복한다.</p>
+<p>(2) 압축측 조정 - <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span> 등이 주어지는 경우</p>
+<p>보통 콘크리트의 압축측 응력-변형률 곡선은 <span class="math notranslate nohighlight">\(f_{c0}\)</span>에서 초기 항복 후 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span>에서 최대값 <span class="math notranslate nohighlight">\(f_{cm}\)</span>에서 이른후 연화구간을 갖게 된다. 이러한 가정하에서 <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{cm},f_{cm})\)</span>에서 <span class="math notranslate nohighlight">\(df/d{\varepsilon_{c}}^{p} = 0\)</span>을 이용해 쉽게 압축측에 대한 조정을 수행할 수 있다. 식 (19.123)과 식 (19.125)로부터 다음과 같은 식이 만족한다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{cm} = f_{c0}\left\lbrack (1 + a_{c})\exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) - a_{c}\exp( - 2b_{c}\mathbf{\varepsilon}_{cm}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.136)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(- (1 + a_{c})\exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) + 2a_{c}\exp( - 2b_{c}\mathbf{\varepsilon}_{cm}^{p}) = 0&#92;)</span></td>
+<td class="equation-number">(19.137)</td>
+</tr>
+</table>
+</div><p>두 식에서 <span class="math notranslate nohighlight">\(a_{c}\)</span>와 <span class="math notranslate nohighlight">\(b_{c}\)</span>는 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(a_{c} = 2\frac{f_{cm}}{f_{c0}} - 1 + 2\sqrt{(\frac{f_{cm}}{f_{c0}})^{2} - \frac{f_{cm}}{f_{c0}}};{}a_{c} &gt; 1&#92;)</span></td>
+<td class="equation-number">(19.138)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) = \frac{1 + a_{c}}{2a_{c}}&#92;)</span></td>
+<td class="equation-number">(19.139)</td>
+</tr>
+</table>
+</div><p>만약 <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{cm}}^{p}\)</span>이 주어지는 경우라면 식 (19.138), (19.139)과 다음식으로 <span class="math notranslate nohighlight">\(a_{c}\)</span>, <span class="math notranslate nohighlight">\(b_{c}\)</span>, <span class="math notranslate nohighlight">\(d_{c}\)</span>를 순차적으로 결정할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm} = (1 - D_{cm})E_{0}(\mathbf{\varepsilon}_{cm} - \mathbf{\varepsilon}_{cm}^{p}) = \exp( - d_{c}\mathbf{\varepsilon}_{cm}^{p})E_{0}(\mathbf{\varepsilon}_{cm} - \mathbf{\varepsilon}_{cm}^{p})
+
+\]</div><span class="equation-number">(19.140)</span></div>
+<p>만약 <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span>, <span class="math notranslate nohighlight">\(D_{cm}\)</span>이 주어진 경우 <span class="math notranslate nohighlight">\(a_{c}\)</span>는 식 (19.138)에서 바로 계산할 수 있지만, <span class="math notranslate nohighlight">\(b_{c}\)</span>와 <span class="math notranslate nohighlight">\(d_{c}\)</span>를 계산하기 위해서는 다음의 비선형식을 풀어야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} \exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) - \frac{1 + a_{c}}{2a_{c}} \\ (1 - D_{cm}) - \exp( - d_{c}\mathbf{\varepsilon}_{cm}^{p}) \\ f_{cm} - (1 - D_{cm})E_{0}(\mathbf{\varepsilon}_{cm} - \mathbf{\varepsilon}_{cm}^{p}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(19.141)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(x = \lbrack{\mathbf{\varepsilon}_{cm}}^{p}\,\ b_{c}\,\ d_{c}\rbrack^{T}\)</span>이다.</p>
+<p>만약 <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>와 <span class="math notranslate nohighlight">\(G_{c}\)</span>, <span class="math notranslate nohighlight">\(l_{c}\)</span>가 주어지는 경우에는 식 (19.138)로 <span class="math notranslate nohighlight">\(a_{c}\)</span>를 계산한 후 다음의 식으로부터 <span class="math notranslate nohighlight">\(b_{c}\)</span>를 계산할 수 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{G_{c}}{l_{c}} = \frac{f_{c0}}{b_{c}}(1 + \frac{a_{c}}{2})
+
+\]</div><span class="equation-number">(19.142)</span></div>
+<p>이 경우 <span class="math notranslate nohighlight">\(d_{c}\)</span>는 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span> 또는 <span class="math notranslate nohighlight">\(D_{cm}\)</span>이 추가적으로 주어지는 경우 계산할 수 있다. 그 과정은 식 (19.139)에서 <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{cm}}^{p}\)</span>를 계산한 후 식 (19.140)나 <span class="math notranslate nohighlight">\(D_{cm} = 1 - exp( - d_{c}{\mathbf{\varepsilon}_{cm}}^{p})\)</span> 관계를 이용하는 것이다. 파괴에너지가 주어는 경우에는 <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{cm}}^{p}\)</span>는 식 (19.139)에서 결정되므로 조정(calibration)을 위한 입력값이 아니다.</p>
+<p>(3) 인장측 조정</p>
+<p>콘크리트의 인장곡선은 일반적으로 파괴에너지 개념을 도입되며, <span class="math notranslate nohighlight">\(\sigma_{t} - w\)</span> 곡선을 이용하여 파라미터를 결정한다. 중요조건은 파괴에너지 조건(<span class="math notranslate nohighlight">\(G_{t}\)</span>, <span class="math notranslate nohighlight">\(l_{t}\)</span>)이다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{G_{t}}{l_{t}} = \frac{f_{t0}}{b_{t}}(1 + \frac{a_{t}}{2})
+
+\]</div><span class="equation-number">(19.143)</span></div>
+<p><span class="math notranslate nohighlight">\(G_{t}/l_{t}\)</span>와 임의점의 <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(w^{p}\)</span>, <span class="math notranslate nohighlight">\(f_{t}\)</span>를 아는 경우는 식 (19.143)와 다음식을 연계하여 <span class="math notranslate nohighlight">\(a_{t}\)</span>와 <span class="math notranslate nohighlight">\(b_{t}\)</span>를 계산한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{t} = f_{t0}\left\lbrack (1 + a_{t})\exp( - b_{t}w^{p}/l_{t}) - a_{t}\exp( - 2b_{t}w^{p}/l_{t}) \right\rbrack
+
+\]</div><span class="equation-number">(19.144)</span></div>
+<p><span class="math notranslate nohighlight">\(d_{t}\)</span>는 다음식에서 계산 가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{t} = \exp( - d_{t}w^{p}/l_{t})(w/l_{t} + f_{t}/E_{0} - w^{p}/l_{t})
+
+\]</div><span class="equation-number">(19.145)</span></div>
+<p>만약 초기기울기 <span class="math notranslate nohighlight">\({df}_{t}/dw(0)\)</span>를 조정에 반영하기 위해서는 임의점에서 <span class="math notranslate nohighlight">\(w^{p}\)</span>, <span class="math notranslate nohighlight">\(f_{t}\)</span>를 입력값으로 하여 결정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{K\left\lbrack f_{t0}d_{t} - E_{0} \right\rbrack}{- E_{0}} = f_{t0}b_{t}(a_{t} - 1)
+
+\]</div><span class="equation-number">(19.146)</span></div>
+<p>이때 <span class="math notranslate nohighlight">\(w\)</span>는 의존적인 값으로 조정에 참여하지 않는다.</p>
+<p>다중선형직선</p>
+<p><strong class="tm-ref">Figure 19.10</strong>(Lee 등, 1998)은 특성길이와 파괴에너지를 사용한 소성손상모형이 유한요소의 크기에 민감하지 않고 객관적 결과를 도출함을 보여준다.</p>
+<p>Hyfeast의 CDP 인장 입력은 Strain, Displacement, GFI 중 하나를 선택한다. Strain에서는 인장강도와 손상곡선의 가로축으로 인장 등가소성변형률을 사용한다. Displacement에서는 두 곡선을 균열개구변위에 대해 입력한다. GFI에서는 초기 인장강도와 단위 균열면적당 파괴에너지로 선형 인장 연화곡선을 만들고, 손상곡선을 지정하면 그 가로축은 균열개구변위로 해석한다.</p>
+<p>Displacement와 GFI의 재료 계산에는 요소 체적의 세제곱근을 특성길이로 사용한다. 입력된 균열개구변위는 손상에 따른 탄성변형률 차이를 반영하여 내부 인장 등가소성변형률과 연결하며, 강도와 손상곡선의 기울기도 같은 변환에 따라 계산한다. GFI는 Displacement의 선형 연화 입력을 간단히 지정하는 방식이고, 손상곡선을 생략하면 인장강성의 손상은 적용하지 않는다.</p>
+<p>현재 계산에서는 인장강도에 초기값의 1% 하한을 적용한다. GFI의 입력 파괴에너지는 이 하한을 적용하기 전 선형 강도–균열개구변위 곡선의 면적이다. 선형 곡선이 0에 도달한 뒤에도 계산에는 초기 인장강도의 1%가 남으므로, 개구변위가 계속 증가하면 계산에 사용되는 강도곡선의 면적도 계속 증가한다. 이 하한은 국부 회귀매핑에서 인장강도로 나누는 식의 0 나눗셈을 피하기 위한 수치적 안전장치이며, 전체 소산 에너지가 입력값과 같음을 보장하지 않는다.</p>
+<p>또한 식 (19.1)의 강성도저하계수 <span class="math notranslate nohighlight">\(D(\kappa)\)</span>는 다음과 같이 정의하고 있다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = 1 - (1 - D_{c}(\mathbf{\kappa}))(1 - \mathbf{s}D_{t}(\mathbf{\kappa}))
+
+\]</div><span class="equation-number">(19.147)</span></div>
+<p>위 식에서 s는 균열의 닫힘을 표현하는 식으로 다음과 같은 유효응력의 가중치함수이다.</p>
+<p><img alt="" src="media/TM-19/image005.png" /></p>
+<p class="caption-below"><strong>Figure 19.10</strong> Sensitivity of the plastic damage response to element size</p>
+</section>
+</section>
+<section id="id10">
+<span id="1936"></span><h3>19.3.6 점소성 정규화<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>일반적인 소성모형 및 손상역학모형과 같이 시간변화율에 비의존적인 모형(rate-independent model)으로 변형연화를 표현할 경우 구성방정식 해의 유일성이 보장되지 않으며 이러한 모형에 기초한 유한요소해석은 수렴성을 잃거나 강한 요소망 의존성을 보인다(Needleman, 1988). 정규화 되지 못한 연속균열모형의 불안정성은 근본적으로 구성방정식에서 필요한 중요변수 중의 하나인 균열폭(crack bandwidth)에 해당하는 길이변수가 구성방정식에 포함되지 않아서 발생하는 것이다. 이러한 점을 해결하기 위하여 균열 선단의 유한요소의 크기와 연관된 균열폭을 미리 계산한 특성길이(characteristic length) 값을 재료의 물성으로 가정하여 구성방정식에서 사용하는 방법이 제안되었으며, 3절에서 기술한 소성손상모형에서도 이러한 특성길이를 기반으로 단위체적의 파괴에너지를 계산한다.</p>
+<p>그러나 미리 계산된 균열폭의 고정값을 사용하는 방법은 일축 반복하중해석과 같이 준정적 상태의 간단한 하중상태의 응력해석에서는 효과적으로 사용될 수 있으나 복잡한 반복하중, 또는 동하중 상태에서는 근본적인 해결 방법이 될 수 없음이 알려졌다. 이러한 불안정성을 해결하기 위해서는 정규화 과정이 필요하며, 본 연구에서는 인위적인 점소성(viscoplasticity)을 도입하여 소성손상모형을 확장하는 정규화 방법을 사용한다.</p>
+<p>Duvaut-Lions(1976)의 점소성모형에서는 비탄성변형률 <span class="math notranslate nohighlight">\(\varepsilon{}^{vp}\)</span>과 응력을 다음과 같이 정의된다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{vp} = \frac{1}{\mu}\mathbf{E}^{- 1}:(\mathbf{\sigma} - \mathbf{\sigma}*)&#92;)</span></td>
+<td class="equation-number">(19.148)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{E}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{vp})&#92;)</span></td>
+<td class="equation-number">(19.149)</td>
+</tr>
+</table>
+</div><p>여기서 <span class="math notranslate nohighlight">\(\sigma*\)</span>는 점소성모형의 응력텐서가 항복포락선 또는 파괴포락선으로 투사된 값(projected value)이며 E는 탄성강성도텐서, <span class="math notranslate nohighlight">\(\mu\)</span>는 점성파라메터이다. Duvaut-Lions 모형을 이용하여 Lee-Fenves 소성손상모형의 정규화를 수행하기 위하여, 3절 소성손상모형의 응력을 <span class="math notranslate nohighlight">\(\widetilde{\mathbf{\sigma}}\)</span>로 설정하고, 식 (19.149)에 <span class="math notranslate nohighlight">\(E = (1 - D)\mathbf{E}_{0}\)</span> 를 대입하면 다음과 같은 비탄성변형률에 대한 상미분방정식이 얻어진다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{vp} = \frac{1}{\mu}(\mathbf{\varepsilon}^{p} - \mathbf{\varepsilon}^{vp})
+
+\]</div><span class="equation-number">(19.150)</span></div>
+<p>해의 안정성을 위하여는 식 (19.150)의 소성변형률에 대한 정규화와 아울러 강성도저하변수 D의 증가로 표현되는 손상식의 정규화가 요구된다. 본 연구에서는 식 (19.4)과 유사한 형식의 점성 진전방정식에 의한 정규화를 사용한다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{D}}^{v} = \frac{1}{\mu}(D - D^{v})
+
+\]</div><span class="equation-number">(19.151)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(D^{v}\)</span>는 정규화된 강성도저하 변수이다. 식 (19.1)과 같은 소성손상모형 응력식은 식 (19.149)으로부터 다음과 같이 정규화된다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = (1 - D^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{vp})
+
+\]</div><span class="equation-number">(19.152)</span></div>
+<p>식 (19.152)의 <span class="math notranslate nohighlight">\(\varepsilon{}^{i}\)</span>와 <span class="math notranslate nohighlight">\(D^{v}\)</span>는 3절에서 기술한 소성손상모형의 구성방정식으로부터 계산된 <span class="math notranslate nohighlight">\(D\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon{}^{p}\)</span>를 상미분방정식 (19.150)와 (19.151)의 비제차항으로 대입하여 산정한다.</p>
+<p>점소성 정규화는 시간척도를 도입하므로 국부화 폭과 망 의존성에 영향을 준다. 망 독립적인 응답을 얻으려면 충분히 조밀한 망과 점성계수의 검토가 필요하다. 현재 구현은 점성계수를 사용자가 입력하며, 망 크기에 따른 자동 보정이나 일반적인 망 독립성은 검증하지 않았다.</p>
+<p>정규화 모형의 응력계산을 위한 수치해석식을 구성하기 위하여 식 (19.150)와 (19.152) 계산식을 다음과 같이 이산화한다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D_{n + 1}^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{i})&#92;)</span></td>
+<td class="equation-number">(19.153)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{i} = \frac{\Delta t}{\mu + \Delta t}\mathbf{\varepsilon}_{n + 1}^{p} + \frac{\mu}{\mu + \Delta t}\mathbf{\varepsilon}_{n}^{i}&#92;)</span></td>
+<td class="equation-number">(19.154)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(D_{n + 1}^{v} = \frac{\Delta t}{\mu + \Delta t}D_{n + 1} + \frac{\mu}{\mu + \Delta t}D_{n}^{v}&#92;)</span></td>
+<td class="equation-number">(19.155)</td>
+</tr>
+</table>
+</div><p>식 (19.154)에서 소성변화율 <span class="math notranslate nohighlight">\({\varepsilon{}_{n + 1}}^{p}\)</span>은 3절의 소성손상모형에 대한 Return-mapping 알고리즘으로 계산된다. 응력의 계산과 아울러 비선형해석에서 필요한 탄젠트 매트릭스가 계산되어야 한다: 식 (19.153)을 변환하면 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma}_{n + 1} = \frac{\mu}{\mu + \Delta t}(1 - D_{n + 1}^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{i}) + \frac{\Delta t}{\mu + \Delta t}(1 - D_{n + 1}^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{p})
+
+\]</div><span class="equation-number">(19.156)</span></div>
+<p>따라서 일관탄소성계수는 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{\mu}{\mu + \Delta t}(1 - D_{n + 1}^{v})\mathbf{E}_{0} + \frac{\Delta t}{\mu + \Delta t}(1 - D_{n + 1}^{v})\frac{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}&#92;)</span><span class="math notranslate nohighlight">&#92;(- \left\lbrack \frac{\mu}{\mu + \Delta t}\mathbf{\sigma}_{n + 1}^{*} - \frac{\Delta t}{\mu + \Delta t}{\bar{\mathbf{\sigma}}}_{n + 1} \right\rbrack\frac{\partial D_{n + 1}^{v}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}\frac{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}&#92;)</span></td>
+<td class="equation-number">(19.157)</td>
+</tr>
+</table>
+</div><p>위에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widetilde{\mathbf{\sigma}} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{i})
+
+\]</div><span class="equation-number">(19.158)</span></div>
+<p>이다.</p>
+<p>구현</p>
+<p>Duvaut-Lions(1976)의 점소성정규화는 rate-independent 모델의 구성과 별도로 구성이 가능하다. 추가적으로 필요한 상태변수는 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{vp}\)</span>와 <span class="math notranslate nohighlight">\(D^{v}\)</span> 이다. Hyfeast는 비점성 회귀매핑의 소성변형률과 손상을 목표값으로 하여 식 (19.150)과 (19.151)을 후진 Euler법으로 적분하고, 식 (19.152)로 응력을 계산한다. Static과 Static, Arclength에는 단계 시간 증분을, Static, Quasi와 Dynamic에는 물리시간 증분을 사용한다. 점성계수가 0이면 비점성 해법으로 환원된다.</p>
+</section>
+</section>
+<section id="id11">
+<span id="194"></span><h2>19.4 참고 문헌<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2006), ABAQUS Theory Manual, ABAQUS Inc.</p></li>
+<li><p>A. J. Abbo, S. W. Sloan (1995), A smooth hyperbolic approximation to the Mohr–Coulomb yield criterion, Computers &amp; Structures, 54(3), 427–441.</p></li>
+<li><p>R. I. Borja, K. M. Sama, P. F. Sanz (2003), On the numerical integration of three-invariant elastoplastic constitutive models, Computer Methods in Applied Mechanics and Engineering, 192(9–10), 1227–1258.</p></li>
+<li><p>D. E. Carlson, A. Hoger (1986), The derivative of a tensor-valued function of a tensor, Quarterly of Applied Mathematics, 44(3), 409–423.</p></li>
+<li><p>A. K. Chopra, P. Chakrabarti (1973), The Koyna earthquake and the damage to Koyna Dam, Bulletin of the Seismological Society of America, 63(2), 381–397.</p></li>
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+<li><p>G. Hofstetter, R. L. Taylor (1991), Treatment of the corner region for Drucker–Prager type plasticity, ZAMM – Zeitschrift für Angewandte Mathematik und Mechanik, 71, 589–591.</p></li>
+<li><p>M. Itskov (2009), Tensor Algebra and Tensor Analysis for Engineers, 2nd ed., Springer.</p></li>
+<li><p>J. Lee, G. L. Fenves (1998), Plastic-damage model for cyclic loading of concrete structures, Journal of Engineering Mechanics, 124(8), 892–900.</p></li>
+<li><p>J. Lee, G. L. Fenves (1998), A plastic-damage concrete model for earthquake analysis of dams, Earthquake Engineering &amp; Structural Dynamics, 27(9), 937–956.</p></li>
+<li><p>J. Lee, G. L. Fenves (2001), A return-mapping algorithm for plastic-damage models: 3-D and plane stress formulation, International Journal for Numerical Methods in Engineering, 50(2), 487–506.</p></li>
+<li><p>J. Lubliner, J. Oliver, S. Oller, E. Oñate (1989), A plastic-damage model for concrete, International Journal of Solids and Structures, 25(3), 299–326.</p></li>
+<li><p>J. Mazars, G. Pijaudier-Cabot (1989), Continuum damage theory – application to concrete, Journal of Engineering Mechanics, 115(2), 345–365.</p></li>
+<li><p>J. Oliver (1989), A consistent characteristic length for smeared cracking models, International Journal for Numerical Methods in Engineering, 28(2), 461–474.</p></li>
+<li><p>L. Sanavia, F. Pesavento, B. A. Schrefler (2006), Finite element analysis of non-isothermal multiphase geomaterials with application to strain localization simulation, Computational Mechanics, 37(4), 331–348.</p></li>
+<li><p>J. C. Simo (1991), Nonlinear stability of the time-discrete variational problem of evolution in nonlinear heat conduction, plasticity and viscoplasticity, Computer Methods in Applied Mechanics and Engineering, 88(1), 111–131.</p></li>
+<li><p>J. C. Simo, J. W. Ju (1987), Strain- and stress-based continuum damage models – I. Formulation, International Journal of Solids and Structures, 23(7), 821–840.</p></li>
+<li><p>J. C. Simo, R. L. Taylor (1986), A return mapping algorithm for plane stress elastoplasticity, International Journal for Numerical Methods in Engineering, 22(3), 649–670.</p></li>
+<li><p>R. L. Taylor (1996–2008), FEAP: A Finite Element Analysis Program, University of California, Berkeley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-18.html" class="btn btn-neutral float-left" title="TM-18 Drucker-Prager 재료" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-20.html" class="btn btn-neutral float-right" title="TM-20 일축 콘크리트" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

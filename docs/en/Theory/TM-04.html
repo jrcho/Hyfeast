@@ -1,0 +1,840 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-04 Element Fundamentals &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-04.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-05 Truss Elements" href="TM-05.html" />
+    <link rel="prev" title="TM-03 Analysis Procedures" href="TM-03.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-04.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-04.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-04 Element Fundamentals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#element-library">4.1 Element library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#coordinate-systems-and-degrees-of-freedom">4.2 Coordinate systems and degrees of freedom</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#coordinate-systems">4.2.1 Coordinate systems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nodal-degrees-of-freedom">4.2.2 Nodal degrees of freedom</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#element-formulation">4.3 Element formulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#principle-of-virtual-work">4.3.1 Principle of virtual work</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpolation-and-element-matrices">4.3.2 Interpolation and element matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generalized-strains-and-stresses">4.3.3 Generalized strains and stresses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#assembly-of-the-global-system">4.3.4 Assembly of the global system</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#geometrically-nonlinear-formulations">4.4 Geometrically nonlinear formulations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tl-and-ul-formulations">4.4.1 TL and UL formulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cr-formulation">4.4.2 CR formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#load-stiffness-and-eigenvalue-buckling">4.4.3 Load stiffness and eigenvalue buckling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#numerical-integration">4.5 Numerical integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mass-matrices">4.6 Mass matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#element-loads">4.7 Element loads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sensors">4.8 Sensors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">4.9 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-04 Element Fundamentals</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-04-element-fundamentals">
+<h1>TM-04 Element Fundamentals<a class="headerlink" href="#tm-04-element-fundamentals" title="Link to this heading"></a></h1>
+<!-- Source: TM-04.ko.md | DOCX LastWriteTimeUtc: 2026-11-29T03:00:53.123475Z -->
+<p>A finite element represents part of the structural domain and interpolates the displacement field there from nodal degrees of freedom. It computes nodal internal forces, tangent stiffness, mass, and equivalent nodal loads from nodal displacements. The procedures in TM-03 assemble these quantities into the global equilibrium equations. The elements in TM-05 through TM-12 share the coordinate conventions, virtual work formulation, and notation defined here.</p>
+<section id="element-library">
+<span id="41-element-library"></span><h2>4.1 Element library<a class="headerlink" href="#element-library" title="Link to this heading"></a></h2>
+<p><strong class="tm-ref">Figure 4.1</strong> and <strong class="tm-ref">Table 4.1</strong> classify Hyfeast elements into five families according to the work-conjugate pair defining internal virtual work. Continuum elements integrate stress and strain at material points. Structural elements use kinematic assumptions across a section or thickness and work with strains on an element axis or reference surface and their conjugate stresses or section resultants. Discrete elements relate forces to relative displacements between nodes. Interface elements relate tractions to relative displacements between opposing faces. Embedded elements add internal force and stiffness to the degrees of freedom of the host element without introducing their own nodal degrees of freedom.</p>
+<p><img alt="" src="../../Theory/media/TM-04/image001.png" /></p>
+<p class="caption-below"><strong>Figure 4.1</strong> Element families</p>
+<p class="caption-above"><strong>Table 4.1</strong> Element library</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Family</th>
+<th>Element type</th>
+<th>Description</th>
+<th>Nodal degrees of freedom</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structural</td>
+<td>T3D2</td>
+<td>2-node truss</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-05</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>B2D2H, B2D2MH</td>
+<td>2-node plane beam (Bernoulli, Timoshenko)</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},\theta_{z}&#92;)</span></td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>B3D2H, B3D2MH</td>
+<td>2-node space beam (Bernoulli, Timoshenko)</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>Cable</td>
+<td>2-node elastic catenary cable</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-07</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>S3F, S4F</td>
+<td>3- and 4-node flat shell</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\alpha,\beta&#92;)</span></td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>S3, S4</td>
+<td>3- and 4-node general shell</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\alpha,\beta&#92;)</span></td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td>CS6, CS8</td>
+<td>6- and 8-node continuum shell</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>CPS3, CPS4</td>
+<td>Plane stress triangle and quadrilateral</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>CPE3, CPE4</td>
+<td>Plane strain triangle and quadrilateral</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>CAX3, CAX4</td>
+<td>Axisymmetric triangle and quadrilateral</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>C3D4, C3D6, C3D8, C3D8I</td>
+<td>Tetrahedron, wedge, hexahedron, hexahedron with incompatible modes</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>Spring</td>
+<td>2-node spring and damper</td>
+<td>Any of <span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>EarthSpring</td>
+<td>1-node spring and damper to the ground</td>
+<td>Any of <span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>PointMass</td>
+<td>1-node mass</td>
+<td>Any of <span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z},\theta_{x},\theta_{y},\theta_{z}&#92;)</span></td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>MovingSpring</td>
+<td>Spring and damper moving along a line or a surface</td>
+<td>Two translations normal to the path</td>
+<td>TM-10</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>I2D4, IAX4</td>
+<td>2+2-node plane and axisymmetric interface</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y}&#92;)</span></td>
+<td>TM-11</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>I3D6, I3D8</td>
+<td>3+3- and 4+4-node interface</td>
+<td><span class="math notranslate nohighlight">&#92;(u_{x},u_{y},u_{z}&#92;)</span></td>
+<td>TM-11</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>EmbeddedLine</td>
+<td>Rebar or tendon on a spline embedded in host elements</td>
+<td>Degrees of freedom of the host elements</td>
+<td>TM-12</td>
+</tr>
+<tr>
+<td colspan="5"><span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\beta&#92;)</span>: rotations about the two axes normal to the nodal director. Three global rotations are used at a node where the directors of the connected shells differ, or where a beam, a load or a constraint acts on a rotation (TM-08).</td>
+</tr>
+</tbody>
+</table>
+<p>Element names identify the family, spatial dimension or stress condition, and node count, in that order. The prefixes T, B, S, C, and I denote truss, beam, shell, continuum, and interface elements, respectively. CS denotes a continuum shell. The labels 2D and 3D indicate the dimension of the ambient space. PS, PE, and AX indicate plane stress, plane strain, and axisymmetry. The following number is the node count. Suffixes H and MH denote Hermite interpolation and modified Hermite interpolation including shear deformation, F denotes a flat shell, and I denotes incompatible modes.</p>
+<p>TM-26, TM-27, and TM-29 cover acoustic fluid, PMDL, and seepage elements that use other primary degrees of freedom or represent unbounded domains.</p>
+</section>
+<section id="coordinate-systems-and-degrees-of-freedom">
+<span id="42-coordinate-systems-and-degrees-of-freedom"></span><h2>4.2 Coordinate systems and degrees of freedom<a class="headerlink" href="#coordinate-systems-and-degrees-of-freedom" title="Link to this heading"></a></h2>
+<section id="coordinate-systems">
+<span id="421-coordinate-systems"></span><h3>4.2.1 Coordinate systems<a class="headerlink" href="#coordinate-systems" title="Link to this heading"></a></h3>
+<p>Element formulations use the three systems in <strong class="tm-ref">Figure 4.2</strong>. The global coordinate system (GCS) is the right-handed Cartesian system shared by the model. Nodal coordinates, nodal degrees of freedom, and assembled equations are expressed in its components. The element coordinate system (ECS) is a right-handed Cartesian system determined by element geometry. It provides the components for structural element strains and section resultants and for relative displacements of discrete and interface elements. The natural coordinate system uses dimensionless coordinates <span class="math notranslate nohighlight">\(\mathbf{r} = (r,s,t)\)</span> on a reference domain independent of element size and shape. Shape functions and quadrature points are specified in these coordinates.</p>
+<p><img alt="" src="../../Theory/media/TM-04/image002.png" /></p>
+<p class="caption-below"><strong>Figure 4.2</strong> Natural, global and element coordinate systems</p>
+<p>Write the three ECS unit basis vectors as row vectors <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{2}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{g}_{3}\)</span> in global components. The following rotation matrix converts the GCS components of vector <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> to ECS components, denoted by a hat.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{v}} = \mathbf{Rv},\quad\quad\mathbf{R} = \begin{bmatrix} \mathbf{g}_{1} \\ \mathbf{g}_{2} \\ \mathbf{g}_{3} \end{bmatrix},\quad\quad\mathbf{R}^{T}\mathbf{R} = \mathbf{I}_{3}
+
+\]</div><span class="equation-number">(4.1)</span></div>
+<p>Transform components of a second-order tensor using <span class="math notranslate nohighlight">\(\widehat{\mathbf{A}} = \mathbf{RA}\mathbf{R}^{T}\)</span>. The definition of the ECS depends on the element. Trusses and beams use the axis between their end nodes as the first axis. Shells use the reference surface normal and interface elements the interface normal as one axis. Springs use the input orientation. Continuum elements are formulated directly in the GCS.</p>
+<p>For quadrilaterals and hexahedra, the reference domain is a square or cube with each natural coordinate running from <span class="math notranslate nohighlight">\(- 1\)</span> to <span class="math notranslate nohighlight">\(1\)</span>. For triangles and tetrahedra it is the domain defined by <span class="math notranslate nohighlight">\(r,s,t \geq 0\)</span> and <span class="math notranslate nohighlight">\(r + s + t \leq 1\)</span>. Trusses use <span class="math notranslate nohighlight">\(0 \leq r \leq 1\)</span> (TM-05). Interpolating nodal coordinates <span class="math notranslate nohighlight">\(\mathbf{x}_{I}\)</span> with shape functions <span class="math notranslate nohighlight">\(N_{I}\)</span> maps each reference point to the element. A repeated node index <span class="math notranslate nohighlight">\(I\)</span> implies summation over all element nodes.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(\mathbf{r}) = N_{I}(\mathbf{r})\mathbf{x}_{I}
+
+\]</div><span class="equation-number">(4.2)</span></div>
+<p>The Jacobian matrix <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> of this mapping gives the spatial derivatives of the shape functions (TM-09).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \frac{\partial\mathbf{x}}{\partial\mathbf{r}} = \mathbf{x}_{I}\left( \frac{\partial N_{I}}{\partial\mathbf{r}} \right)^{T},\quad\quad\frac{\partial N_{I}}{\partial\mathbf{x}} = \mathbf{J}^{- T}\frac{\partial N_{I}}{\partial\mathbf{r}}
+
+\]</div><span class="equation-number">(4.3)</span></div>
+</section>
+<section id="nodal-degrees-of-freedom">
+<span id="422-nodal-degrees-of-freedom"></span><h3>4.2.2 Nodal degrees of freedom<a class="headerlink" href="#nodal-degrees-of-freedom" title="Link to this heading"></a></h3>
+<p>Nodal degrees of freedom comprise translations along the GCS directions and rotations about its axes. Write the translation and rotation at node <span class="math notranslate nohighlight">\(I\)</span> as follows. Let <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> collect the element degrees of freedom in node order and <span class="math notranslate nohighlight">\(\mathbf{f}\)</span> denote the corresponding nodal force vector.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{I} = \begin{bmatrix} u_{Ix} &amp; u_{Iy} &amp; u_{Iz} \end{bmatrix}^{T},\quad\quad\mathbf{\theta}_{I} = \begin{bmatrix} \theta_{Ix} &amp; \theta_{Iy} &amp; \theta_{Iz} \end{bmatrix}^{T},\quad\quad\mathbf{d} = \begin{bmatrix} \mathbf{u}_{1}^{T} &amp; \mathbf{\theta}_{1}^{T} &amp; \mathbf{u}_{2}^{T} &amp; \mathbf{\theta}_{2}^{T} &amp; \cdots \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(4.4)</span></div>
+<p>An element supplies stiffness and mass only to its degrees of freedom in <strong class="tm-ref">Table 4.1</strong>. The elements connected to a node determine its active degrees of freedom. General shell elements use two rotations <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> about axes normal to the nodal director. At nodes requiring all three global rotations, transform the element equations for assembly in those degrees of freedom (TM-08).</p>
+<p>An element formulated in the ECS transforms global <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> to local <span class="math notranslate nohighlight">\(\widehat{\mathbf{d}}\)</span> through the element transformation matrix <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>. Since virtual work is independent of the coordinate system, <span class="math notranslate nohighlight">\(\delta{\widehat{\mathbf{d}}}^{T}\widehat{\mathbf{f}} = \delta\mathbf{d}^{T}\mathbf{f}\)</span>, giving the following transformations for nodal forces and element matrices.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{d}} = \mathbf{Td},\quad\quad\mathbf{f} = \mathbf{T}^{T}\widehat{\mathbf{f}},\quad\quad\mathbf{K} = \mathbf{T}^{T}\widehat{\mathbf{K}}\mathbf{T},\quad\quad\mathbf{M} = \mathbf{T}^{T}\widehat{\mathbf{M}}\mathbf{T}
+
+\]</div><span class="equation-number">(4.5)</span></div>
+<p>When the transformation between the two sets of degrees of freedom is purely rotational, <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> is block diagonal, with <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> from Eq. (4.1) in each nodal translation and rotation block. For a beam section offset or a rigid arm on a spring or mass element, the node and reference point differ. The infinitesimal rigid-body rotation about the offset vector <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> then contributes to <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> (TM-06 and TM-10).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c} = \mathbf{u}_{I} + \mathbf{\theta}_{I} \times \mathbf{a}
+
+\]</div><span class="equation-number">(4.6)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{u}_{c}\)</span> is the reference-point displacement. Equation (4.5) still holds even though <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> is no longer orthogonal. Its stiffness transformation assumes linear geometry and <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> independent of nodal displacement.</p>
+</section>
+</section>
+<section id="element-formulation">
+<span id="43-element-formulation"></span><h2>4.3 Element formulation<a class="headerlink" href="#element-formulation" title="Link to this heading"></a></h2>
+<section id="principle-of-virtual-work">
+<span id="431-principle-of-virtual-work"></span><h3>4.3.1 Principle of virtual work<a class="headerlink" href="#principle-of-virtual-work" title="Link to this heading"></a></h3>
+<p>The element equations follow from virtual work, the weak form of momentum balance. For every virtual displacement <span class="math notranslate nohighlight">\(\delta\mathbf{u}\)</span> vanishing on the prescribed-displacement boundary, internal, external, and inertial virtual work satisfy the following relation (Bathe, 2014; Belytschko et al., 2014).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W^{int} - \delta W^{ext} + \delta W^{kin} = 0
+
+\]</div><span class="equation-number">(4.7)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \delta W^{int} = \int_{\Omega}^{}{\delta\mathbf{\varepsilon}^{T}\mathbf{\sigma}d\Omega,} \\ \delta W^{ext} = \int_{\Omega}^{}{\rho\delta\mathbf{u}^{T}\mathbf{b}d\Omega + \int_{\Gamma}^{}{\delta\mathbf{u}^{T}\overline{\mathbf{t}}d\Gamma,}} \\ \delta W^{kin} = \int_{\Omega}^{}{\rho\delta\mathbf{u}^{T}\ddot{\mathbf{u}}d\Omega} \end{array}
+
+\]</div><span class="equation-number">(4.8)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Omega\)</span> is the element domain, <span class="math notranslate nohighlight">\(\Gamma\)</span> the boundary with prescribed traction, <span class="math notranslate nohighlight">\(\rho\)</span> the density, <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> the body force per unit mass, and <span class="math notranslate nohighlight">\(\overline{\mathbf{t}}\)</span> the traction per unit area. Column vectors <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> collect the independent strain and stress components. Using engineering shear strains <span class="math notranslate nohighlight">\(\gamma_{ij} = 2\varepsilon_{ij}\)</span> makes <span class="math notranslate nohighlight">\(\delta\mathbf{\varepsilon}^{T}\mathbf{\sigma}\)</span> the virtual work per unit volume. Equation (4.8) assumes small displacements and rotations and enforces equilibrium in the initial geometry.</p>
+</section>
+<section id="interpolation-and-element-matrices">
+<span id="432-interpolation-and-element-matrices"></span><h3>4.3.2 Interpolation and element matrices<a class="headerlink" href="#interpolation-and-element-matrices" title="Link to this heading"></a></h3>
+<p>Interpolate displacements and virtual displacements from nodal values and differentiate according to the strain definition to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}(\mathbf{r},t) = N_{I}(\mathbf{r})\mathbf{u}_{I}(t) = \mathbf{N}(\mathbf{r})\mathbf{d}(t),\quad\quad\mathbf{\varepsilon} = \mathbf{Bd},\quad\quad\delta\mathbf{u} = \mathbf{N}\delta\mathbf{d},\quad\quad\delta\mathbf{\varepsilon} = \mathbf{B}\delta\mathbf{d}
+
+\]</div><span class="equation-number">(4.9)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{N}\)</span> arranges the shape functions by degree of freedom, and <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> is the strain–displacement matrix. For purely translational interpolation, each shape function is one at its own node and zero at the others. The functions sum to one throughout the element. Isoparametric elements interpolate coordinates with these same functions as in Eq. (4.2), reproducing rigid-body motion and constant strain exactly (TM-09). A beam with rotational degrees of freedom uses Hermite interpolation for deflection, so <span class="math notranslate nohighlight">\(\mathbf{N}\)</span> has entries multiplying the nodal rotations (TM-06).</p>
+<p>Substitute Eq. (4.9) into Eq. (4.8). The three virtual work terms become <span class="math notranslate nohighlight">\(\delta\mathbf{d}^{T}\mathbf{f}^{int}\)</span>, <span class="math notranslate nohighlight">\(\delta\mathbf{d}^{T}\mathbf{f}^{ext}\)</span>, and <span class="math notranslate nohighlight">\(\delta\mathbf{d}^{T}\mathbf{M}\ddot{\mathbf{d}}\)</span>, giving the following internal forces, external forces, and mass matrix.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{int} = \int_{\Omega}^{}{\mathbf{B}^{T}\mathbf{\sigma}d\Omega,}\quad\quad\mathbf{f}^{ext} = \int_{\Omega}^{}{\rho\mathbf{N}^{T}\mathbf{b}d\Omega + \int_{\Gamma}^{}{\mathbf{N}^{T}\overline{\mathbf{t}}d\Gamma,}}\quad\quad\mathbf{M} = \int_{\Omega}^{}{\rho\mathbf{N}^{T}\mathbf{N}d\Omega}
+
+\]</div><span class="equation-number">(4.10)</span></div>
+<p>Differentiating the nodal internal forces with respect to nodal displacements gives the tangent stiffness.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \frac{\partial\mathbf{f}^{int}}{\partial\mathbf{d}} = \int_{\Omega}^{}{\mathbf{B}^{T}\mathbf{CB}d\Omega,}\quad\quad\mathbf{C} = \frac{\partial\mathbf{\sigma}}{\partial\mathbf{\varepsilon}}
+
+\]</div><span class="equation-number">(4.11)</span></div>
+<p>The material tangent <span class="math notranslate nohighlight">\(\mathbf{C}\)</span> is evaluated at the current material state. For a linear-elastic material it equals the elastic matrix and <span class="math notranslate nohighlight">\(\mathbf{f}^{int} = \mathbf{Kd}\)</span> holds. The constitutive law evaluates stress and tangent from integration-point strain and material history (TM-13). The element passes strain to the material and integrates the returned stress and tangent.</p>
+<p>When temperature, creep, or drying shrinkage produces a nonmechanical strain <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{nm}\)</span>, supply the mechanical strain <span class="math notranslate nohighlight">\(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{nm}\)</span> to the constitutive law. Its effect enters equilibrium through the nodal internal forces. A prescribed stress <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{0}\)</span> is converted to a nodal force using the internal-force integral in Eq. (4.10) and added to the external forces (TM-03).</p>
+</section>
+<section id="generalized-strains-and-stresses">
+<span id="433-generalized-strains-and-stresses"></span><h3>4.3.3 Generalized strains and stresses<a class="headerlink" href="#generalized-strains-and-stresses" title="Link to this heading"></a></h3>
+<p>Structural, discrete, and interface elements use the generalized strains <span class="math notranslate nohighlight">\(\mathbf{e}\)</span> and generalized stresses <span class="math notranslate nohighlight">\(\mathbf{s}\)</span> of <strong class="tm-ref">Table 4.2</strong> in place of strain and stress in Eq. (4.8). They are work conjugate: <span class="math notranslate nohighlight">\(\delta\mathbf{e}^{T}\mathbf{s}\)</span> gives virtual work per unit axis length or unit reference surface area. Integrate over the corresponding axis or surface. For an element defined along axis <span class="math notranslate nohighlight">\(L\)</span> the equations are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \delta W^{int} = \int_{L}^{}{\delta\mathbf{e}^{T}\mathbf{s}dx,}\quad\quad\mathbf{e} = \mathbf{Bd}, \\ \mathbf{f}^{int} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{s}dx,}\quad\quad\mathbf{K} = \int_{L}^{}{\mathbf{B}^{T}\mathbf{k}^{s}\mathbf{B}dx,}\quad\quad\mathbf{k}^{s} = \frac{\partial\mathbf{s}}{\partial\mathbf{e}} \end{array}
+
+\]</div><span class="equation-number">(4.12)</span></div>
+<p>Beam and flat-shell section forces are resultants of stresses over the cross section or through the thickness. For an elastic section, section constants give tangent stiffness <span class="math notranslate nohighlight">\(\mathbf{k}^{s}\)</span> directly. For a materially nonlinear section, integrate the material tangent over section or thickness points (TM-06 and TM-08). Cable elements obtain nodal internal forces and tangent stiffness from the exact solution for an elastic catenary under self-weight (TM-07).</p>
+<p class="caption-above"><strong>Table 4.2</strong> Work-conjugate quantities of the element families</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element</th>
+<th>Generalized strain</th>
+<th>Generalized stress</th>
+<th>Integration domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truss</td>
+<td>Axial strain</td>
+<td>Axial stress</td>
+<td>Element axis with the section area</td>
+</tr>
+<tr>
+<td>Beam</td>
+<td>Axial strain, two curvatures, rate of twist and, in the Timoshenko beam, two transverse shear strains</td>
+<td>Axial force, two bending moments, torque and two shear forces</td>
+<td>Element axis</td>
+</tr>
+<tr>
+<td>Flat shell</td>
+<td>Membrane strains, curvatures and transverse shear strains</td>
+<td>Membrane forces, bending moments and transverse shear forces</td>
+<td>Reference surface</td>
+</tr>
+<tr>
+<td>General shell</td>
+<td>Strain in the local shell axes</td>
+<td>Stress with zero normal stress through the thickness</td>
+<td>Reference surface and thickness</td>
+</tr>
+<tr>
+<td>Continuum shell</td>
+<td>Three-dimensional strain</td>
+<td>Three-dimensional stress</td>
+<td>Volume</td>
+</tr>
+<tr>
+<td>Plane stress, plane strain</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{11},\varepsilon_{22},\gamma_{12}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{11},\sigma_{22},\sigma_{12}&#92;)</span></td>
+<td>Area with the thickness</td>
+</tr>
+<tr>
+<td>Axisymmetric</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{11},\varepsilon_{22},\gamma_{12},\varepsilon_{33}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{11},\sigma_{22},\sigma_{12},\sigma_{33}&#92;)</span></td>
+<td>Area with the circumference <span class="math notranslate nohighlight">&#92;(2\pi x&#92;)</span></td>
+</tr>
+<tr>
+<td>Solid</td>
+<td>Six strain components</td>
+<td>Six stress components</td>
+<td>Volume</td>
+</tr>
+<tr>
+<td>Spring</td>
+<td>Relative displacements and rotations in the ECS</td>
+<td>Forces and moments</td>
+<td>Single point</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Relative displacement across the interface</td>
+<td>Traction</td>
+<td>Interface surface</td>
+</tr>
+<tr>
+<td>Embedded line</td>
+<td>Axial strain of the host element along the line</td>
+<td>Axial stress</td>
+<td>Line axis with the section area</td>
+</tr>
+<tr>
+<td colspan="4"><span class="math notranslate nohighlight">&#92;(x&#92;)</span>: distance from the axis of symmetry. The subscript 3 of the axisymmetric element denotes the circumferential direction (TM-09).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="assembly-of-the-global-system">
+<span id="434-assembly-of-the-global-system"></span><h3>4.3.4 Assembly of the global system<a class="headerlink" href="#assembly-of-the-global-system" title="Link to this heading"></a></h3>
+<p>Let the Boolean matrix <span class="math notranslate nohighlight">\(\mathbf{L}_{e}\)</span> select the degrees of freedom of element <span class="math notranslate nohighlight">\(e\)</span> from the global nodal displacement vector <span class="math notranslate nohighlight">\(\mathbf{U}\)</span>. Assemble the element vectors and matrices as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d}_{e} = \mathbf{L}_{e}\mathbf{U},\quad\quad\mathbf{f} = \sum_{e}^{}{\mathbf{L}_{e}^{T}\mathbf{f}_{e}^{int},}\quad\quad\mathbf{K} = \sum_{e}^{}{\mathbf{L}_{e}^{T}\mathbf{K}_{e}\mathbf{L}_{e},}\quad\quad\mathbf{M} = \sum_{e}^{}{\mathbf{L}_{e}^{T}\mathbf{M}_{e}\mathbf{L}_{e}}
+
+\]</div><span class="equation-number">(4.13)</span></div>
+<p>The external force <span class="math notranslate nohighlight">\(\mathbf{p}\)</span> combines direct nodal loads with similarly assembled equivalent nodal loads <span class="math notranslate nohighlight">\(\mathbf{f}_{e}^{ext}\)</span>. The residual <span class="math notranslate nohighlight">\(\mathbf{r} = \mathbf{p} - \mathbf{f}\)</span> and tangent stiffness of TM-03 are the resulting assembled quantities. The vector <span class="math notranslate nohighlight">\(\mathbf{U}\)</span> is denoted by <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> in TM-03. Velocity-proportional element damping matrices, such as those of spring dashpots, are assembled in the same way to give the local damping contribution in TM-03 (see TM-10). Apply constraints to the assembled equations (TM-23).</p>
+</section>
+</section>
+<section id="geometrically-nonlinear-formulations">
+<span id="44-geometrically-nonlinear-formulations"></span><h2>4.4 Geometrically nonlinear formulations<a class="headerlink" href="#geometrically-nonlinear-formulations" title="Link to this heading"></a></h2>
+<p>A geometrically nonlinear formulation enforces equilibrium in the deformed configuration and retains nonlinear displacement terms in the strain. As displacements grow, internal force directions and points of application follow the deformation, making <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> in Eq. (4.10) a function of nodal displacement. <strong class="tm-ref">Figure 4.3</strong> distinguishes total Lagrangian (TL), updated Lagrangian (UL), and corotational (CR) formulations by the reference configuration for integration and the associated work-conjugate quantities.</p>
+<p><img alt="" src="../../Theory/media/TM-04/image003.png" /></p>
+<p class="caption-below"><strong>Figure 4.3</strong> Reference configurations of the TL, UL and CR formulations</p>
+<section id="tl-and-ul-formulations">
+<span id="441-tl-and-ul-formulations"></span><h3>4.4.1 TL and UL formulations<a class="headerlink" href="#tl-and-ul-formulations" title="Link to this heading"></a></h3>
+<p>For initial and current material point positions <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{X} + \mathbf{u}\)</span>, the deformation gradient and Green–Lagrange strain are as follows (TM-02).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \frac{\partial\mathbf{x}}{\partial\mathbf{X}},\quad\quad\mathbf{E} = \frac{1}{2}\left( \mathbf{F}^{T}\mathbf{F} - \mathbf{I} \right),\quad\quad J = \det\mathbf{F}
+
+\]</div><span class="equation-number">(4.14)</span></div>
+<p>TL uses Green–Lagrange strain and second Piola–Kirchhoff (PK2) stress <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> referred to the initial configuration <span class="math notranslate nohighlight">\(\Omega_{0}\)</span>. UL uses Cauchy stress <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> and the symmetric spatial gradient of virtual displacement <span class="math notranslate nohighlight">\(\delta\mathbf{e}\)</span> in the current configuration <span class="math notranslate nohighlight">\(\Omega\)</span>. Both pairs give the same internal virtual work.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W^{int} = \int_{\Omega_{0}}^{}{\delta\mathbf{E}:\mathbf{S}d\Omega_{0}} = \int_{\Omega}^{}{\delta\mathbf{e}:\mathbf{\sigma}d\Omega,}\quad\quad\mathbf{\sigma} = \frac{1}{J}\mathbf{FS}\mathbf{F}^{T},\quad\quad\delta\mathbf{e} = sym\left( \frac{\partial\delta\mathbf{u}}{\partial\mathbf{x}} \right)
+
+\]</div><span class="equation-number">(4.15)</span></div>
+<p>Arrange Green–Lagrange strains and PK2 stresses in column vectors and write the strain variation as <span class="math notranslate nohighlight">\(\delta\mathbf{E} = \overline{\mathbf{B}}\delta\mathbf{d}\)</span>. Then <span class="math notranslate nohighlight">\(\overline{\mathbf{B}}\)</span> depends on nodal displacements and the TL internal force is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{int} = \int_{\Omega_{0}}^{}{{\overline{\mathbf{B}}}^{T}\mathbf{S}d\Omega_{0}}
+
+\]</div><span class="equation-number">(4.16)</span></div>
+<p>Differentiating the internal force with respect to nodal displacement gives material stiffness from the change in stress and geometric stiffness from the change in <span class="math notranslate nohighlight">\(\overline{\mathbf{B}}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \mathbf{K} = \frac{\partial\mathbf{f}^{int}}{\partial\mathbf{d}} = \mathbf{K}^{mat} + \mathbf{K}^{geom}, \\ \mathbf{K}^{mat} = \int_{\Omega_{0}}^{}{{\overline{\mathbf{B}}}^{T}\mathbf{C}\overline{\mathbf{B}}d\Omega_{0},} \\ \mathbf{K}^{geom} = \int_{\Omega_{0}}^{}{\sum_{k}^{}{S_{k}\frac{\partial^{2}E_{k}}{\partial\mathbf{d}\partial\mathbf{d}^{T}}d\Omega_{0}}} \end{array}
+
+\]</div><span class="equation-number">(4.17)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{C} = \partial\mathbf{S}/\partial\mathbf{E}\)</span> is the material tangent for this work-conjugate pair, and <span class="math notranslate nohighlight">\(S_{k}\)</span> and <span class="math notranslate nohighlight">\(E_{k}\)</span> index column-vector components. Geometric stiffness is proportional to current stress and is independent of the material tangent. Consistently transforming the same material law between measures gives identical nodal internal forces and tangents in TL and UL. TL retains shape function derivatives in the initial configuration. UL recomputes derivatives with respect to current coordinates and integrates over the current volume (TM-05 and TM-09).</p>
+<p>By mass conservation <span class="math notranslate nohighlight">\(\rho d\Omega = \rho_{0}d\Omega_{0}\)</span>, the mass matrix can be evaluated using initial density <span class="math notranslate nohighlight">\(\rho_{0}\)</span> and initial geometry without updating it during deformation.</p>
+</section>
+<section id="cr-formulation">
+<span id="442-cr-formulation"></span><h3>4.4.2 CR formulation<a class="headerlink" href="#cr-formulation" title="Link to this heading"></a></h3>
+<p>A CR formulation removes rigid-body motion in a local frame that translates and rotates with the element, then applies geometrically linear element equations to the remaining local deformation. It is used for trusses and beams with large rotations and small local strains. Let <span class="math notranslate nohighlight">\(\mathbf{d}_{l}(\mathbf{d})\)</span> be the local deformation degrees of freedom after rigid motion is removed and <span class="math notranslate nohighlight">\(\mathbf{f}_{l}\)</span> their conjugate local nodal forces. The nodal internal force and tangent stiffness are as follows (Crisfield, 1991).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta\mathbf{d}_{l} = \mathbf{T}(\mathbf{d})\delta\mathbf{d},\quad\quad\mathbf{f}^{int} = \mathbf{T}^{T}\mathbf{f}_{l},\quad\quad\mathbf{K} = \mathbf{T}^{T}\mathbf{K}_{l}\mathbf{T} + \sum_{m}^{}{f_{lm}\frac{\partial^{2}d_{lm}}{\partial\mathbf{d}\partial\mathbf{d}^{T}},}\quad\quad\mathbf{K}_{l} = \frac{\partial\mathbf{f}_{l}}{\partial\mathbf{d}_{l}}
+
+\]</div><span class="equation-number">(4.18)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(f_{lm}\)</span> and <span class="math notranslate nohighlight">\(d_{lm}\)</span> are components of <span class="math notranslate nohighlight">\(\mathbf{f}_{l}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{d}_{l}\)</span>. The first term is the transformed local material tangent. The second is geometric stiffness arising from changes in the transformation with the local forces held fixed. This term is absent from Eq. (4.5), which assumes a constant transformation. A truss has a single local deformation, its change in length (TM-05). A plane beam has axial extension and relative rotations at its ends (TM-06).</p>
+<p><strong class="tm-ref">Table 4.3</strong> lists the geometrically nonlinear formulations and work-conjugate pairs by element.</p>
+<p class="caption-above"><strong>Table 4.3</strong> Geometrically nonlinear formulations of the elements</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element</th>
+<th>Formulation</th>
+<th>Work-conjugate measures</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truss</td>
+<td>TL, UL, CR</td>
+<td>Green–Lagrange strain and PK2 stress in the TL, Cauchy stress in the UL, and engineering strain along the corotated axis in the CR formulation</td>
+<td>TM-05</td>
+</tr>
+<tr>
+<td>Beam</td>
+<td>CR</td>
+<td>Section deformations of the geometrically linear beam in the corotated frame</td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Exact catenary</td>
+<td>Engineering strain on the unstressed length</td>
+<td>TM-07</td>
+</tr>
+<tr>
+<td>General shell, continuum shell</td>
+<td>TL</td>
+<td>Green–Lagrange strain and PK2 stress</td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Continuum</td>
+<td>TL, UL</td>
+<td>Green–Lagrange strain and PK2 stress in the TL, and Cauchy stress in the UL formulation</td>
+<td>TM-09</td>
+</tr>
+<tr>
+<td colspan="4">The flat shell is formulated for geometrically linear analysis (TM-08). The deformation of the spring is linear in the nodal displacements in a fixed ECS, so that its internal force gives no geometric stiffness (TM-10).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="load-stiffness-and-eigenvalue-buckling">
+<span id="443-load-stiffness-and-eigenvalue-buckling"></span><h3>4.4.3 Load stiffness and eigenvalue buckling<a class="headerlink" href="#load-stiffness-and-eigenvalue-buckling" title="Link to this heading"></a></h3>
+<p>For loads whose direction or loaded surface follows deformation, such as pressure, the external force depends on nodal displacement. Its derivative contributes load stiffness to the tangent (TM-03).</p>
+<p>Eigenvalue buckling analysis assembles element geometric stiffnesses evaluated with the reference-state stresses (TM-03). If the reference state comes from a geometrically linear analysis, evaluate the geometric stiffness of Eq. (4.17) in the initial configuration using stresses from that analysis. The buckling sections of TM-05, TM-06, TM-08, TM-09, TM-10, and TM-12 give the element-specific stiffnesses.</p>
+</section>
+</section>
+<section id="numerical-integration">
+<span id="45-numerical-integration"></span><h2>4.5 Numerical integration<a class="headerlink" href="#numerical-integration" title="Link to this heading"></a></h2>
+<p>Integrate element vectors and matrices as weighted sums of integrand values at quadrature points on the reference domain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{fd\Omega} = \int_{\Omega_{r}}^{}{f(\mathbf{r})\det\mathbf{J}d\Omega_{r}} \approx \sum_{i = 1}^{n}{w_{i}f(\mathbf{r}_{i})\det\mathbf{J}(\mathbf{r}_{i})}
+
+\]</div><span class="equation-number">(4.19)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Omega_{r}\)</span> is the reference domain, and <span class="math notranslate nohighlight">\(\mathbf{r}_{i}\)</span> and <span class="math notranslate nohighlight">\(w_{i}\)</span> are natural coordinates and weights of the integration points. For line and surface integrals, replace <span class="math notranslate nohighlight">\(\det\mathbf{J}\)</span> with the tangent length <span class="math notranslate nohighlight">\(\|\partial\mathbf{x}/\partial r\|\)</span> or the area element <span class="math notranslate nohighlight">\(\|\partial\mathbf{x}/\partial r \times \partial\mathbf{x}/\partial s\|\)</span> (TM-09). Integration points also store stresses and material histories. The quadrature rule therefore determines the locations of element results.</p>
+<p>An <span class="math notranslate nohighlight">\(n\)</span>-point Gauss–Legendre rule integrates polynomials through degree <span class="math notranslate nohighlight">\(2n - 1\)</span> exactly. Gauss–Lobatto quadrature includes both endpoints and is exact through degree <span class="math notranslate nohighlight">\(2n - 3\)</span>. Beam stiffness uses Gauss–Lobatto quadrature to obtain section forces directly at the two ends (TM-06). Shell thickness integration can use Gauss–Lobatto, Gauss–Legendre, or Newton–Cotes quadrature (TM-08). <strong class="tm-ref">Table 4.4</strong> lists the element rules.</p>
+<p class="caption-above"><strong>Table 4.4</strong> Integration rules of the elements</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element</th>
+<th>Stiffness and internal force</th>
+<th>Mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPS3, CPE3, CAX3</td>
+<td>Triangle rule, 1 point</td>
+<td>Triangle rule, 3 points</td>
+</tr>
+<tr>
+<td>CPS4, CPE4, CAX4</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span></td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>C3D4</td>
+<td>Tetrahedron rule, 1 point</td>
+<td>Tetrahedron rule, 4 points</td>
+</tr>
+<tr>
+<td>C3D6</td>
+<td>Triangle rule, 1 point, by Gauss–Legendre, 2 points</td>
+<td>Triangle rule, 3 points, by Gauss–Legendre, 2 points</td>
+</tr>
+<tr>
+<td>C3D8, C3D8I</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2 \times 2&#92;)</span></td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>S3F</td>
+<td>Triangle rule, 3 points</td>
+<td>Triangle rule, 3 points</td>
+</tr>
+<tr>
+<td>S4F</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span></td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>S3, CS6</td>
+<td>Triangle rule, 3 points, by the thickness rule</td>
+<td>Triangle rule, 3 points, by Gauss–Legendre, 3 points</td>
+</tr>
+<tr>
+<td>S4, CS8</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span>, by the thickness rule</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(3 \times 3 \times 3&#92;)</span></td>
+</tr>
+<tr>
+<td>T3D2, beam</td>
+<td>Gauss–Lobatto, 4 points</td>
+<td>Gauss–Legendre, 4 points</td>
+</tr>
+<tr>
+<td>I2D4, IAX4</td>
+<td>Gauss–Legendre, 2 points</td>
+<td>No mass</td>
+</tr>
+<tr>
+<td>I3D6</td>
+<td>Triangle rule, 3 points</td>
+<td>No mass</td>
+</tr>
+<tr>
+<td>I3D8</td>
+<td>Gauss–Legendre, <span class="math notranslate nohighlight">&#92;(2 \times 2&#92;)</span></td>
+<td>No mass</td>
+</tr>
+<tr>
+<td>EmbeddedLine</td>
+<td>Gauss–Legendre, 3 points on each segment cut by a host element</td>
+<td>No mass</td>
+</tr>
+<tr>
+<td colspan="3">The second rule of the C3D6 element acts along its axis, that of the S3 and CS6 elements through the thickness. Thickness rule: Gauss–Lobatto with 3 points, Gauss–Legendre with 2 points or Newton–Cotes with 3 points; 4, 3 and 5 points for a nonlinear material and for an elastic material with long-term concrete behaviour. The thickness rule, its number of points and the number of points of the embedded line can be changed in the input.</td>
+</tr>
+</tbody>
+</table>
+<p>Fully integrated low-order displacement elements can lock. In bending, spurious shear strain causes shear locking. For nearly incompressible materials, spurious volumetric strain causes volumetric locking. Both overestimate stiffness. Reduced integration alleviates locking but can introduce zero-energy modes. The methods in <strong class="tm-ref">Table 4.5</strong> instead modify strain interpolation while retaining the integration rule (Hughes, 2000).</p>
+<p class="caption-above"><strong>Table 4.5</strong> Element techniques against locking</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Technique</th>
+<th>Modification</th>
+<th>Element</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modified Hermitian interpolation</td>
+<td>The shear deformation is included in the interpolation of the deflection and the rotation</td>
+<td>B2D2MH, B3D2MH</td>
+<td>TM-06</td>
+</tr>
+<tr>
+<td>Assumed strain (MITC)</td>
+<td>The transverse shear strain is interpolated from its values at tying points</td>
+<td>S3F, S4F, S3, S4, CS6, CS8</td>
+<td>TM-08</td>
+</tr>
+<tr>
+<td>Enhanced assumed strain</td>
+<td>The strain is enriched by element-internal parameters that are condensed in the element</td>
+<td>C3D8I, CS6, CS8</td>
+<td>TM-08, TM-09</td>
+</tr>
+<tr>
+<td>B-bar</td>
+<td>The volumetric strain is replaced by its average over the element</td>
+<td>Low-order continuum elements</td>
+<td>TM-09</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mass-matrices">
+<span id="46-mass-matrices"></span><h2>4.6 Mass matrices<a class="headerlink" href="#mass-matrices" title="Link to this heading"></a></h2>
+<p>The consistent mass matrix integrates inertial virtual work with the displacement shape functions, as in <span class="math notranslate nohighlight">\(\mathbf{M}\)</span> in Eq. (4.10). A lumped mass matrix distributes element mass to diagonal nodal entries. If <span class="math notranslate nohighlight">\(m_{I}\)</span> is the translational mass assigned to node <span class="math notranslate nohighlight">\(I\)</span>, the nodal masses sum to the total element mass (Cook et al., 2002).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sum_{I}^{}m_{I} = \int_{\Omega}^{}{\rho d\Omega}
+
+\]</div><span class="equation-number">(4.20)</span></div>
+<p>For purely translational elements, each node-pair submatrix is a scalar multiple of an <span class="math notranslate nohighlight">\(3 \times 3\)</span> identity matrix, so the mass matrix is invariant under rotation of axes (TM-05 and TM-09). Consistent beam and shell mass matrices with rotational degrees of freedom include the rotary inertia of the section (TM-06 and TM-08). A PointMass element assigns mass and rotary inertia directly to a node (TM-10). Interface elements have no mass (TM-11).</p>
+</section>
+<section id="element-loads">
+<span id="47-element-loads"></span><h2>4.7 Element loads<a class="headerlink" href="#element-loads" title="Link to this heading"></a></h2>
+<p>Convert distributed element loads to equivalent nodal loads using <span class="math notranslate nohighlight">\(\mathbf{f}^{ext}\)</span> in Eq. (4.10). Using the virtual displacement shape functions ensures equal virtual work for the distributed and nodal loads. For self-weight, use gravitational acceleration <span class="math notranslate nohighlight">\(\mathbf{b} = \mathbf{g}\)</span> as the body force per unit mass with the same density and shape functions as the mass matrix. Integrate tractions and pressures on the loaded edges or faces, and point and distributed beam loads along the element axis (TM-06). TM-24 defines the load types.</p>
+<p>For a load defined in the ECS, transform its components with Eq. (4.1) before integration, or integrate locally and transform the resulting nodal forces with Eq. (4.5). Integrate follower loads in the current geometry.</p>
+</section>
+<section id="sensors">
+<span id="48-sensors"></span><h2>4.8 Sensors<a class="headerlink" href="#sensors" title="Link to this heading"></a></h2>
+<p>A sensor evaluates a directional displacement, velocity, acceleration, or strain along <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> at an arbitrary point <span class="math notranslate nohighlight">\(\mathbf{x}_{s}\)</span> within an element. Locate the containing element by hit testing and find the natural coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_{s}\)</span>, then interpolate using the shape functions at that point. Invert the mapping in Eq. (4.2) by Newton iteration, with <span class="math notranslate nohighlight">\(k\)</span> denoting the iteration number.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}(\mathbf{r}_{s}) = \mathbf{x}_{s},\quad\quad\mathbf{r}^{k + 1} = \mathbf{r}^{k} - \mathbf{J}^{- 1}(\mathbf{r}^{k})\left\lbrack \mathbf{x}(\mathbf{r}^{k}) - \mathbf{x}_{s} \right\rbrack
+
+\]</div><span class="equation-number">(4.21)</span></div>
+<p>The displacement and normal strain along <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} u_{n} = \mathbf{n}^{T}\mathbf{N}(\mathbf{r}_{s})\mathbf{d},\quad\quad\varepsilon_{n} = \mathbf{n}_{\varepsilon}^{T}\mathbf{\varepsilon} = \mathbf{n}_{\varepsilon}^{T}\mathbf{B}(\mathbf{r}_{s})\mathbf{d}, \\ \mathbf{n}_{\varepsilon} = \begin{bmatrix} n_{x}^{2} &amp; n_{y}^{2} &amp; n_{z}^{2} &amp; n_{x}n_{y} &amp; n_{y}n_{z} &amp; n_{z}n_{x} \end{bmatrix}^{T} \end{array}
+
+\]</div><span class="equation-number">(4.22)</span></div>
+<p>The entries of <span class="math notranslate nohighlight">\(\mathbf{n}_{\varepsilon}\)</span> follow the 3D strain component order <span class="math notranslate nohighlight">\((\varepsilon_{xx},\varepsilon_{yy},\varepsilon_{zz},\gamma_{xy},\gamma_{yz},\gamma_{zx})\)</span>. For velocity and acceleration use <span class="math notranslate nohighlight">\(\dot{\mathbf{d}}\)</span> and <span class="math notranslate nohighlight">\(\ddot{\mathbf{d}}\)</span> in place of <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>. For a structural element, first map the position and direction into the ECS, then account for the location in the cross section or thickness (TM-06 and TM-08). EmbeddedLine uses Eq. (4.22) in the same way to project host strain along its axis (TM-12).</p>
+</section>
+<section id="references">
+<span id="49-references"></span><h2>4.9 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>K. J. Bathe (2014), Finite Element Procedures, 2nd ed., K. J. Bathe, Watertown, MA.</p></li>
+<li><p>T. Belytschko, W. K. Liu, B. Moran, K. I. Elkhodary (2014), Nonlinear Finite Elements for Continua and Structures, 2nd ed., Wiley.</p></li>
+<li><p>R. D. Cook, D. S. Malkus, M. E. Plesha, R. J. Witt (2002), Concepts and Applications of Finite Element Analysis, 4th ed., Wiley.</p></li>
+<li><p>M. A. Crisfield (1991), Non-linear Finite Element Analysis of Solids and Structures, Volume 1: Essentials, Wiley.</p></li>
+<li><p>T. J. R. Hughes (2000), The Finite Element Method: Linear Static and Dynamic Finite Element Analysis, Dover.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-03.html" class="btn btn-neutral float-left" title="TM-03 Analysis Procedures" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-05.html" class="btn btn-neutral float-right" title="TM-05 Truss Elements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

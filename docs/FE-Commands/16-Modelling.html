@@ -1,0 +1,602 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16. 모델링 편의 명령 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/FE-Commands/16-Modelling.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="17. 기타 명령" href="17-Etc.html" />
+    <link rel="prev" title="15. 해석 단계 결과" href="15-Step-result.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/FE-Commands/16-Modelling.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/FE-Commands/16-Modelling.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="1-Introduction.html">FE Commands</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Introduction.html#id1">1. 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Node.html">2. 절점</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Element.html">3. 요소</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Element-Specification/4.1-Introduction.html">4. 요소 라이브러리</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-Constraint.html">5. *Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6-Load.html">6. *Load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7-Material.html">7. *Material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-Function.html">8. *Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9-Surface.html">9. *Surface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-Geometry.html">10. *Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-CoordinateSystem.html">11. *CoordinateSystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-Sensor.html">12. *Sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-ParametricModel.html">13. *ParametricModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-Step.html">14. 해석 단계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-Step-result.html">15. 해석 단계 결과</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">16. 모델링 편의 명령</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#include">16.1 *Include</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parameter">16.2 *Parameter</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#distribution">16.3 *Distribution</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-section">16.3.1 *Distribution, Type=Section</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-beamcs">16.3.2 *Distribution, Type=BeamCS</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-beamendrelease">16.3.3 *Distribution, Type=BeamEndRelease</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-embeddedlinespline">16.3.4 *Distribution, Type=EmbeddedLineSpline</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-embeddedlinehostelset">16.3.5 *Distribution, Type=EmbeddedLineHostElset</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-mckelementscalefactor">16.3.6 *Distribution, Type=MCKElementScaleFactor</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-mckelementcs">16.3.7 *Distribution, Type=MCKElementCS</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-movingspringinitialposition">16.3.8 *Distribution, Type=MovingSpringInitialPosition</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-shellthickness">16.3.9 *Distribution, Type=ShellThickness</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#restart">16.4 *Restart</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="17-Etc.html">17. 기타 명령</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-Special-step.html">18. 특수 해석 단계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-HDB-file-structure.html">19. HDB 파일 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="1-Introduction.html">FE Commands</a></li>
+      <li class="breadcrumb-item active">16. 모델링 편의 명령</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<span id="16-modelling"></span><h1>16. 모델링 편의 명령<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="include">
+<span id="161-include"></span><h2>16.1 *Include<a class="headerlink" href="#include" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">*INCLUDE</span></code>는 외부 텍스트 파일을 삽입하는 명령이다. 입력파일이 복잡해 질 경우 적절히 사용된다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Include, File=file, [P=parameters]
+</pre></div>
+</div>
+<p class="command-detail" id="id2"><span id="_1"></span><strong>키워드 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>File=file:</strong> file name</p></li>
+<li><p><strong>parameters:</strong> parameter expression. 이중따옴표(“)로 둘러싸여야 함. 생략 가능함.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id3"><span id="_2"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*INCLUDE, File=concrete.inp
+
+*INCLUDE, File=model.inp, P="&lt;S&gt;=100., &lt;T&gt;=15.3, &lt;Solver&gt;={A,10}"
+</pre></div>
+</div>
+<p class="command-detail" id="unitsystem"><strong>UnitSystem 주의사항</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*Include</span></code>는 포함 파일의 텍스트를 현재 입력 흐름에 삽입하는 방식이다.</p></li>
+<li><p>hfAnalyzer와 hfStudio는 <code class="docutils literal notranslate"><span class="pre">*Include</span></code>에 대해 같은 UnitSystem 해석 규칙을 사용한다.</p></li>
+<li><p>현재 입력 또는 host DB에 global <code class="docutils literal notranslate"><span class="pre">*Environment,</span> <span class="pre">Type=UnitSystem</span></code>이 있으면, 포함 파일 안의 global UnitSystem은 source unit으로 해석되고 입력값은 현재 global UnitSystem 기준으로 변환된다.</p></li>
+<li><p>현재 입력 또는 host DB에 global UnitSystem이 없으면, 포함 파일 안의 global UnitSystem은 자동으로 도입되지 않으며 값은 변환 없이 raw 숫자로 읽힌다.</p></li>
+<li><p>단면, 함수, 특수 section 등이 자기 단위를 함께 가져가야 하는 경우에는 각 명령의 local <code class="docutils literal notranslate"><span class="pre">UnitSystem</span></code> 또는 그에 해당하는 입력 필드를 사용한다.</p></li>
+<li><p>hfStudio의 <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Import</span> <span class="pre">File</span></code>, <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">From</span> <span class="pre">Clipboard</span></code>, <code class="docutils literal notranslate"><span class="pre">Inp</span> <span class="pre">Text</span> <span class="pre">&gt;</span> <span class="pre">Apply</span></code>도 같은 규칙을 따른다. 자세한 내용은 <a class="reference external" href="../hfStudio/2.2-File.html">GUI Guide - File</a>.</p></li>
+</ul>
+</section>
+<section id="parameter">
+<span id="162-parameter"></span><h2>16.2 *Parameter<a class="headerlink" href="#parameter" title="Link to this heading"></a></h2>
+<p>파라미터 표현식을 정의한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Parameter, Name=name, "key=val, ..." [,Default]
+</pre></div>
+</div>
+<p class="command-detail" id="id4"><span id="_3"></span><strong>키워드 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>Name=name:</strong> 파라미터 표현식 이름</p></li>
+<li><p><strong>“key=value, …”:</strong> 파라미터 표현식, “”로 둘러싸여야 함.</p></li>
+<li><p><strong>Default:</strong> 지정하는 경우 Default 파라미터 표현식으로 지정 (optional)</p></li>
+</ul>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> 표현식의 이름은 중복하여 지정할 수 없다. 여러개의 <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> 문이 있는 경우 <code class="docutils literal notranslate"><span class="pre">Default</span></code>는 한번만 사용할 수 있다. 또한 <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> 문은 최상위 입력파일에서만 사용가능하다(<code class="docutils literal notranslate"><span class="pre">*Include</span></code> 등으로 포함되는 경우 사용불가).</p>
+<p>파라미터 표현식은 반드시 <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>로 둘러싸여야 하며, <code class="docutils literal notranslate"><span class="pre">key=value,</span> <span class="pre">...</span></code> 형태로, 적용될 경우 <code class="docutils literal notranslate"><span class="pre">key</span></code>가 <code class="docutils literal notranslate"><span class="pre">value</span></code>로 치환되게 된다. 이때 <code class="docutils literal notranslate"><span class="pre">key</span></code>는 다른 문자열과 구분되어야 하기 때문에 <code class="docutils literal notranslate"><span class="pre">&lt;A&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">$A$</span></code> 등과 같이 일반적으로 잘 사용하지 않는 기호로 둘러싸는 것이 좋다. 예를 들어 <code class="docutils literal notranslate"><span class="pre">&quot;&lt;E&gt;=20E9,</span> <span class="pre">&lt;B&gt;=7.3&quot;</span></code> 와 같이 쓰면 <code class="docutils literal notranslate"><span class="pre">&lt;E&gt;</span></code>는 <code class="docutils literal notranslate"><span class="pre">20E9</span></code>로, <code class="docutils literal notranslate"><span class="pre">&lt;B&gt;</span></code>는 <code class="docutils literal notranslate"><span class="pre">7.3</span></code>으로 치환하게 된다. 한편 파라미터 표현식 내부에서 토큰은 <code class="docutils literal notranslate"><span class="pre">{}</span></code>로 묶을 수 있다. 예를 들어 <code class="docutils literal notranslate"><span class="pre">&quot;&lt;K&gt;={R,12.3},</span> <span class="pre">&lt;B&gt;=7.3&quot;</span></code> 등과 같이 쓰면  <code class="docutils literal notranslate"><span class="pre">&lt;K&gt;</span></code>는 <code class="docutils literal notranslate"><span class="pre">R,12.3</span></code>로 치환된다.</p>
+<p>파라미터 표현식 사용에 대한 자세한 사용법은 <a class="reference external" href="1-Introduction.html#parameter-input">개요</a> 부분을 참조한다.</p>
+<p class="command-detail" id="id5"><span id="_4"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Parameter, Name=VM, "&lt;E&gt;=2E9, &lt;nu&gt;=0.18", Default
+*Parameter, Name=CM, "&lt;E&gt;=2E9, &lt;nu&gt;=0.18"
+
+*Material, Type=IsoElasticity, Name=myMat
+ &lt;E&gt;, &lt;nu&gt;
+</pre></div>
+</div>
+</section>
+<section id="distribution">
+<span id="163-distribution"></span><h2>16.3 *Distribution<a class="headerlink" href="#distribution" title="Link to this heading"></a></h2>
+<p>요소 물성을 지정하거나 해제하거나 기본값으로 되돌린다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=type[, Remove]
+  target, ...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id6"><span id="_5"></span><strong>키워드 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>TYPE=type:</strong> 분포 물성 타입(required)</p>
+<ul>
+<li><p><strong>Section:</strong> 요소 단면 지정 또는 해제</p></li>
+<li><p><strong>BeamCS:</strong> 보 요소 ECS 지정 또는 해제</p></li>
+<li><p><strong>BeamEndRelease:</strong> 보 요소 end release 지정 또는 해제</p></li>
+<li><p><strong>EmbeddedLineSpline:</strong> EmbeddedLine 요소 spline 지정 또는 해제</p></li>
+<li><p><strong>EmbeddedLineHostElset:</strong> EmbeddedLine 요소 host elset 지정 또는 해제</p></li>
+<li><p><strong>MCKElementScaleFactor:</strong> Spring, EarthSpring, PointMass 요소의 ScaleFactor 지정 또는 기본값 복원</p></li>
+<li><p><strong>MCKElementCS:</strong> Spring, EarthSpring, PointMass 요소의 ECS 지정 또는 해제</p></li>
+<li><p><strong>MovingSpringInitialPosition:</strong> 이동스프링 초기위치 지정 또는 기본값 복원</p></li>
+<li><p><strong>ShellThickness:</strong> projection plane으로 쉘 절점 두께를 유도해 지정</p></li>
+</ul>
+</li>
+<li><p><strong>Remove:</strong> 선택 사항. 지정하면 각 data line에는 target만 적고, 해당 물성을 해제하거나 기본값으로 되돌린다.</p></li>
+</ul>
+</div>
+<p>공통 규칙:</p>
+<ul class="simple">
+<li><p>target에는 요소번호, 요소집합, <code class="docutils literal notranslate"><span class="pre">start:end[:spacing]</span></code> 형태의 요소번호패턴을 사용할 수 있다. 단, <code class="docutils literal notranslate"><span class="pre">Type=ShellThickness</span></code>는 절점을 대상으로 하며 target 규칙이 다르다(<a class="reference external" href="#1639-distribution-typeshellthickness">16.3.9</a> 참조).</p></li>
+<li><p>한 data line 안에서 target 중복은 허용되지 않는다.</p></li>
+<li><p>요소번호패턴에 존재하지 않는 요소가 포함되어 있으면 오류 없이 무시된다.</p></li>
+<li><p>해제나 기본값 복원은 반드시 keyword line의 <code class="docutils literal notranslate"><span class="pre">Remove</span></code>로 표현한다. 일반 data line에서 마지막 토큰을 생략하는 방식은 더 이상 clear 문법이 아니다.</p></li>
+</ul>
+<section id="distribution-type-section">
+<span id="1631-distribution-typesection"></span><h3>16.3.1 *Distribution, Type=Section<a class="headerlink" href="#distribution-type-section" title="Link to this heading"></a></h3>
+<p>요소의 단면을 지정하거나 해제한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=Section
+  target1,target2,..., section
+  ...
+
+*Distribution, Type=Section, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id7"><span id="_6"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>section:</strong> 단면 이름(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p>단면은 <code class="docutils literal notranslate"><span class="pre">*Element</span></code>에서 바로 지정할 수도 있고, 나중에 <code class="docutils literal notranslate"><span class="pre">*Distribution,</span> <span class="pre">Type=Section</span></code>으로 다시 지정하거나 해제할 수도 있다.</p>
+<p class="command-detail" id="id8"><span id="_7"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=Section
+ left, section1
+ right, middle, section2
+ 1,2,3,4, section3
+
+*Distribution, Type=Section, Remove
+ 2:10
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-beamcs">
+<span id="1632-distribution-typebeamcs"></span><h3>16.3.2 *Distribution, Type=BeamCS<a class="headerlink" href="#distribution-type-beamcs" title="Link to this heading"></a></h3>
+<p>3차원 보 요소의 ECS(Element Coordinate System)를 지정하거나 해제한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=BeamCS
+  target1,target2,..., beamcs
+  ...
+
+*Distribution, Type=BeamCS, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id9"><span id="_8"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> 3차원 보 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>beamcs:</strong> BeamCS 이름(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id10"><span id="_9"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*CoordinateSystem, Type=Beam, Name=beamcs
+ 90
+
+*Distribution, Type=BeamCS
+ 1, 2, 3, beamcs
+ beamSet, beamcs
+
+*Distribution, Type=BeamCS, Remove
+ beamSet2, beamSet3
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-beamendrelease">
+<span id="1633-distribution-typebeamendrelease"></span><h3>16.3.3 *Distribution, Type=BeamEndRelease<a class="headerlink" href="#distribution-type-beamendrelease" title="Link to this heading"></a></h3>
+<p>보 요소의 end release를 지정하거나 해제한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=BeamEndRelease
+  target1,target2,..., releaseCode
+  ...
+
+*Distribution, Type=BeamEndRelease, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id11"><span id="_10"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> 보 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>releaseCode:</strong> <code class="docutils literal notranslate"><span class="pre">Rx1</span></code>, <code class="docutils literal notranslate"><span class="pre">Ry1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rz1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rx2</span></code>, <code class="docutils literal notranslate"><span class="pre">Ry2</span></code>, <code class="docutils literal notranslate"><span class="pre">Rz2</span></code>의 조합 (<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required). 2차원 보 요소에서는 <code class="docutils literal notranslate"><span class="pre">Rz1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rz2</span></code>만 유효</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id12"><span id="_11"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=BeamEndRelease
+ 1, 2, 3, Rz1|Rz2
+ beamSet, Rx1|Ry1|Rz1
+
+*Distribution, Type=BeamEndRelease, Remove
+ 1:10
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-embeddedlinespline">
+<span id="1634-distribution-typeembeddedlinespline"></span><h3>16.3.4 *Distribution, Type=EmbeddedLineSpline<a class="headerlink" href="#distribution-type-embeddedlinespline" title="Link to this heading"></a></h3>
+<p>EmbeddedLine 요소의 spline을 지정하거나 해제한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineSpline
+  target1,target2,..., spline
+  ...
+
+*Distribution, Type=EmbeddedLineSpline, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id13"><span id="_12"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> EmbeddedLine 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>spline:</strong> spline 이름(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id14"><span id="_13"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineSpline
+ 1,2,3, curve1
+ tendonSet, curve2
+
+*Distribution, Type=EmbeddedLineSpline, Remove
+ tendonSet1,tendonSet2
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-embeddedlinehostelset">
+<span id="1635-distribution-typeembeddedlinehostelset"></span><h3>16.3.5 *Distribution, Type=EmbeddedLineHostElset<a class="headerlink" href="#distribution-type-embeddedlinehostelset" title="Link to this heading"></a></h3>
+<p>EmbeddedLine 요소의 host elset을 지정하거나 해제한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineHostElset
+  target1,target2,..., hostElset
+  ...
+
+*Distribution, Type=EmbeddedLineHostElset, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id15"><span id="_14"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> EmbeddedLine 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>hostElset:</strong> host elset 이름(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id16"><span id="_15"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineHostElset
+ 1,2,3, girder
+ tendonSet, crossbeam
+
+*Distribution, Type=EmbeddedLineHostElset, Remove
+ tendonSet1,tendonSet2
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-mckelementscalefactor">
+<span id="1636-distribution-typemckelementscalefactor"></span><h3>16.3.6 *Distribution, Type=MCKElementScaleFactor<a class="headerlink" href="#distribution-type-mckelementscalefactor" title="Link to this heading"></a></h3>
+<p>Spring, EarthSpring, PointMass 요소의 ScaleFactor를 지정하거나 기본값으로 되돌린다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MCKElementScaleFactor
+  target1,target2,..., sf
+  ...
+
+*Distribution, Type=MCKElementScaleFactor, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id17"><span id="_16"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Spring, EarthSpring, PointMass 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>sf:</strong> scale factor(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Remove</span></code>를 쓰면 ScaleFactor는 기본값 <code class="docutils literal notranslate"><span class="pre">1.0</span></code>으로 돌아간다.</p>
+<p class="command-detail" id="id18"><span id="_17"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MCKElementScaleFactor
+ 1, 2, 3, 2.5
+ wall, 2.5
+
+*Distribution, Type=MCKElementScaleFactor, Remove
+ wall
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-mckelementcs">
+<span id="1637-distribution-typemckelementcs"></span><h3>16.3.7 *Distribution, Type=MCKElementCS<a class="headerlink" href="#distribution-type-mckelementcs" title="Link to this heading"></a></h3>
+<p>Spring, EarthSpring, PointMass 요소의 ECS(Element Coordinate System)를 지정하거나 해제한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MCKElementCS
+  target1,target2,..., orientation
+  ...
+
+*Distribution, Type=MCKElementCS, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id19"><span id="_18"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Spring, EarthSpring, PointMass 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>orientation:</strong> <code class="docutils literal notranslate"><span class="pre">*CoordinateSystem,</span> <span class="pre">Type=Orientation</span></code>으로 정의한 좌표계 이름(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id20"><span id="_19"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*CoordinateSystem, Type=Orientation, Name=springCS
+ 1, 1, 0
+ 0, 1, 0
+
+*Distribution, Type=MCKElementCS
+ 1, 2, 3, springCS
+ springSet, springCS
+
+*Distribution, Type=MCKElementCS, Remove
+ springSet2, springSet3
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-movingspringinitialposition">
+<span id="1638-distribution-typemovingspringinitialposition"></span><h3>16.3.8 *Distribution, Type=MovingSpringInitialPosition<a class="headerlink" href="#distribution-type-movingspringinitialposition" title="Link to this heading"></a></h3>
+<p>MovingSpring 요소의 초기위치를 지정하거나 기본값으로 되돌린다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MovingSpringInitialPosition
+  target1,target2, ..., x, y
+  ...
+
+*Distribution, Type=MovingSpringInitialPosition, Remove
+  target1,target2, ...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id21"><span id="_20"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> MovingSpring 요소를 가리키는 요소번호, 요소집합, 또는 요소번호패턴(required)</p></li>
+<li><p><strong>x, y:</strong> 초기위치 값(<code class="docutils literal notranslate"><span class="pre">Remove</span></code>가 없을 때 required)</p></li>
+</ul>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Remove</span></code>를 쓰면 초기위치는 <code class="docutils literal notranslate"><span class="pre">0,0</span></code>으로 돌아간다. 보 요소를 대상으로 하는 이동스프링에서는 <code class="docutils literal notranslate"><span class="pre">x</span></code> 값만 참조한다.</p>
+<p class="command-detail" id="id22"><span id="_21"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MovingSpringInitialPosition
+ 100, -5, 0.
+
+*Distribution, Type=MovingSpringInitialPosition, Remove
+ 101:110
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-shellthickness">
+<span id="1639-distribution-typeshellthickness"></span><h3>16.3.9 *Distribution, Type=ShellThickness<a class="headerlink" href="#distribution-type-shellthickness" title="Link to this heading"></a></h3>
+<p>projection plane으로 쉘 요소(S3, S3F, S4, S4F)의 절점 두께를 유도해 지정한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=ShellThickness
+  target1,target2,...
+  n1, h1
+  n2, h2
+  n3, h3
+ [n4, h4]
+
+*Distribution, Type=ShellThickness
+  target1,target2,...
+  x1, y1, z1, h1
+  x2, y2, z2, h2
+  x3, y3, z3, h3
+ [x4, y4, z4, h4]
+</pre></div>
+</div>
+<p class="command-detail" id="id23"><span id="_22"></span><strong>데이터 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> 첫 data line. 두께를 적용할 절점번호, 절점번호패턴, 절점집합, 또는 surface(required). 절점번호패턴은 <code class="docutils literal notranslate"><span class="pre">start:end:spacing</span></code> 형태이고, spacing은 1인 경우 생략가능. Surface를 지정하면 Surface 내의 절점이 대상</p></li>
+<li><p><strong>n, h:</strong> 앵커 절점 번호와 그 위치의 두께(required) [L]</p></li>
+<li><p><strong>x, y, z, h:</strong> 앵커 위치 좌표 [L]와 그 위치의 두께(required) [L]</p></li>
+</ul>
+</div>
+<p>이 타입은 블록 구조다. 다른 <code class="docutils literal notranslate"><span class="pre">*Distribution</span></code> 타입은 data line 하나가 독립적인 지정이지만, 이 타입은 블록 하나가 projection 한 건이다. 첫 data line이 투영 대상이고, 이후 3~4줄의 앵커가 projection plane과 두께 분포를 정의한다. 각 target 절점 위치에서 평면을 평가한 두께가 절점별 값으로 확정 저장되며, export는 <code class="docutils literal notranslate"><span class="pre">*Nprop,</span> <span class="pre">Type=ShellThickness</span></code> 형식으로만 출력된다.</p>
+<ul class="simple">
+<li><p>앵커는 절점 형식(<code class="docutils literal notranslate"><span class="pre">n,</span> <span class="pre">h</span></code>)과 좌표 형식(<code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">h</span></code>) 중 하나로 통일해야 하며, 한 블록에서 혼용할 수 없다.</p></li>
+<li><p>각 앵커 두께는 <code class="docutils literal notranslate"><span class="pre">0</span></code> 이상이어야 하고, 계산된 절점 두께가 음수이면 오류다.</p></li>
+<li><p>앵커가 한 직선 위에 있으면(collinear) 오류다.</p></li>
+<li><p>target 절점의 수선의 발이 앵커가 정의하는 면 영역 안에 있어야 한다. 면 영역 밖이면 오류다. 외삽은 지원하지 않는다. 영역 밖으로 벗어난 정도가 자연좌표로 <code class="docutils literal notranslate"><span class="pre">BoundaryTolerance</span></code>(<a class="reference external" href="17-Etc.html#1713-environment-typecontrol">17.1.3</a>) 이내이면 경계 위의 점으로 옮긴다.</p></li>
+<li><p>블록의 target 절점 중 하나라도 오류이면 그 블록의 어느 절점 두께도 바뀌지 않는다.</p></li>
+<li><p>4개 앵커가 같은 평면 위에 있지 않으면(warped) 4개 앵커를 형상함수로 보간한 bilinear 곡면에 투영한다.</p></li>
+<li><p>평면이 여러 개 필요하면 블록을 여러 개 쓴다.</p></li>
+<li><p>이 타입에는 <code class="docutils literal notranslate"><span class="pre">Remove</span></code>를 쓸 수 없다. 절점 두께의 해제는 <code class="docutils literal notranslate"><span class="pre">*Nprop,</span> <span class="pre">Type=ShellThickness,</span> <span class="pre">Remove</span></code>를 사용한다(<a class="reference external" href="2-Node.html#261-nprop-typeshellthickness">2.6.1</a> 참조).</p></li>
+</ul>
+<p class="command-detail" id="id24"><span id="_23"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=ShellThickness
+ slab
+ 1, 0.1
+ 100, 0.2
+ 105, 0.3
+
+*Distribution, Type=ShellThickness
+ 1:200:5, wall
+ 0., 0., 0., 0.1
+ 10., 0., 0., 0.2
+ 10., 5., 0., 0.3
+ 0., 5., 0., 0.4
+</pre></div>
+</div>
+</section>
+</section>
+<section id="restart">
+<h2>16.4 *Restart<a class="headerlink" href="#restart" title="Link to this heading"></a></h2>
+<p>재시작 입력의 기준 HDB 파일을 지정한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=file.hdb
+</pre></div>
+</div>
+<p class="command-detail" id="id25"><span id="_24"></span><strong>키워드 행</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>File=file:</strong> 원본 실행 모델과 저장 상태를 읽을 HDB 파일. 상대 경로는 최상위 inp 폴더 기준이다.</p></li>
+</ul>
+</div>
+<p>입력의 첫 명령으로 사용한다. 원본 HDB 전체를 별도 HDB에 복사하고 새 Step·정의를 추가한다. 원래 정의는 변경할 수 없으며 새 이름은 중복될 수 없다. 각 새 Step의 시작 상태는 <a class="reference external" href="14-Step.html#restart-state"><code class="docutils literal notranslate"><span class="pre">Prev</span></code></a>로 선택한다.</p>
+<p class="command-detail" id="id26"><span id="_25"></span><strong>예시</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=A.hdb
+*Step, Type=Static, Name=C, Prev=0.4@B
+ Uniform, 0.1, 10
+</pre></div>
+</div>
+<p>선택한 부모의 상태 세대와 프레임 경계는 새 경로에 고정된다. 일반 Step 결과 목록과 명시한 PostStep·History의 대상 범위는 유지하며, C만 요청한 History에 조상 행을 자동 삽입하지 않는다. 과거 관측값이 필요한 새 요청은 저장 필드로 계산할 수 있는 PostHistory를 사용한다. 새 Restart는 원래 중단 경로를 자동으로 계속하지 않는다 (<a class="reference external" href="../hfAnalyzer/3.1-Running.html#new-step-restart">실행 절차</a>).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="15-Step-result.html" class="btn btn-neutral float-left" title="15. 해석 단계 결과" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="17-Etc.html" class="btn btn-neutral float-right" title="17. 기타 명령" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

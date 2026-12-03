@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 외부 모델 가져오기 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Tutorials/7-Import.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="8 ParaView 결과 애니메이션" href="8-ParaView-Animation.html" />
+    <link rel="prev" title="6 Restart" href="6-Restart.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Tutorials/7-Import.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Tutorials/7-Import.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Getting-Started.html">1. Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Beam-Cantilever.html">2. Beam Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Solid-Cantilever.html">3. Solid Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Automation.html">4. Automation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-AI-Agents.html">5. AI Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6-Restart.html">6. Restart</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">7. Import</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">7.1 예제 준비</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mgt">7.2 MGT 골조 가져오기</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#abaqus">7.3 Abaqus 요소망 가져오기</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">7.4 저장한 모델 확인</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">7.5 원격 명령으로 가져오기</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="8-ParaView-Animation.html">8. ParaView Animation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">튜토리얼</a></li>
+      <li class="breadcrumb-item active">7 외부 모델 가져오기</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<span id="import-model"></span><h1>7 외부 모델 가져오기<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>이 튜토리얼은 MIDAS Gen의 MGT 파일과 Abaqus 입력 파일을 hfStudio로 가져와 모델을 확인하고 HDB로 저장한다. 예제 파일은 설치 폴더의 <code class="docutils literal notranslate"><span class="pre">Examples/Tutorials/7-Import/</span></code>에 있다. 처음 프로그램을 사용한다면 <a class="reference external" href="1-Getting-Started.html">1 시작하기</a>에서 화면 조작과 저장 방법을 먼저 익힌다.</p>
+<section id="id2">
+<span id="prepare"></span><h2>7.1 예제 준비<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>다음 두 파일을 작업 폴더 <code class="docutils literal notranslate"><span class="pre">D:\Work\Import</span></code>에 복사한다. 작업 폴더는 미리 만들어 둔다.</p>
+<p class="caption-above"><strong>Table T.7.1</strong> 가져오기 예제의 파일 형식과 모델</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>파일</p></th>
+<th class="head"><p>가져올 형식</p></th>
+<th class="head"><p>모델</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SMF_16F_v0_Rev2-S.mgt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MGT</span></code></p></td>
+<td><p>16층 골조</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LNG_TY_CC_0.16.abaqus.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Abaqus</span></code></p></td>
+<td><p>원통형 탱크와 내부 유체의 요소망</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mgt">
+<h2>7.2 MGT 골조 가져오기<a class="headerlink" href="#mgt" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>hfStudio에서 <strong>File &gt; New</strong>로 빈 모델을 준비한다. 다른 모델을 작업 중이었다면 먼저 저장한다.</p></li>
+<li><p><strong>File &gt; Import from File</strong>을 누른다.</p></li>
+<li><p>파일 형식을 <strong>MGT</strong>로 고르고 <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\SMF_16F_v0_Rev2-S.mgt</span></code>를 선택한다.</p></li>
+<li><p><strong>Display &gt; View &gt; IsoZ</strong>, <strong>Fit</strong>으로 골조 전체를 본다. Model Tree에서 재료·단면·지점·Step을 확인한다.</p></li>
+<li><p><strong>File &gt; Save As</strong>로 <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\mgt-building.hdb</span></code>에 저장한다.</p></li>
+</ol>
+<figure class="align-center" id="id5">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="media/T.7.1.png"><img alt="../_images/T.7.1.png" class="tutorial-capture labelled-figure" src="media/T.7.1.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.7.1</strong> Imported MGT Frame Model</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table T.7.2</strong> MGT 프레임을 가져온 뒤의 모델 정보</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>가져온 값</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>절점</p></td>
+<td><p>1,313개</p></td>
+</tr>
+<tr class="row-odd"><td><p>요소</p></td>
+<td><p>2,768개</p></td>
+</tr>
+<tr class="row-even"><td><p>재료</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SC</span></code>, <code class="docutils literal notranslate"><span class="pre">SG</span></code>, <code class="docutils literal notranslate"><span class="pre">SB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>단면</p></td>
+<td><p>44개</p></td>
+</tr>
+<tr class="row-even"><td><p>보 좌표계</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BeamCS-90</span></code> (MGT의 <code class="docutils literal notranslate"><span class="pre">ANGLE</span></code>이 90인 보 256개)</p></td>
+</tr>
+<tr class="row-odd"><td><p>지점</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DefaultSupport</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DefaultFreqStep</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>가져온 모델의 하중 목록은 비어 있다. 해석을 진행하려면 단위계, 재료·단면 값, 지점과 하중, Step 조건을 검토하고 필요한 항목을 작성한다. 이 튜토리얼의 완료 지점은 가져온 모델을 확인하고 저장하는 데까지다.</p>
+</section>
+<section id="abaqus">
+<h2>7.3 Abaqus 요소망 가져오기<a class="headerlink" href="#abaqus" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>MGT 모델을 저장한 뒤 <strong>File &gt; New</strong>로 빈 모델을 준비한다. Import는 현재 모델에 데이터를 더하므로 예제마다 새 모델에서 시작한다.</p></li>
+<li><p><strong>File &gt; Import from File</strong>을 누른다.</p></li>
+<li><p>파일 형식을 <strong>Abaqus</strong>로 직접 고른 뒤 <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\LNG_TY_CC_0.16.abaqus.inp</span></code>를 선택한다. <code class="docutils literal notranslate"><span class="pre">.inp</span></code> 확장자는 Hyfeast 입력에도 쓰이므로 형식을 명시해야 한다.</p></li>
+<li><p><strong>Display &gt; View &gt; IsoZ</strong>, <strong>Fit</strong>으로 탱크 전체를 보고 Model Tree의 절점·요소 집합을 확인한다.</p></li>
+<li><p><strong>File &gt; Save As</strong>로 <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\abaqus-tank.hdb</span></code>에 저장한다.</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="media/T.7.2.png"><img alt="../_images/T.7.2.png" class="tutorial-capture labelled-figure" src="media/T.7.2.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.7.2</strong> Imported Abaqus Tank Mesh</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table T.7.3</strong> Abaqus 탱크 메시를 가져온 뒤의 모델 정보</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>가져온 값</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>절점</p></td>
+<td><p>109,387개</p></td>
+</tr>
+<tr class="row-odd"><td><p>요소</p></td>
+<td><p>217,620개</p></td>
+</tr>
+<tr class="row-even"><td><p>요소 집합 예</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FLUID</span></code>, <code class="docutils literal notranslate"><span class="pre">TANK</span></code>, <code class="docutils literal notranslate"><span class="pre">TANKROOF</span></code>, <code class="docutils literal notranslate"><span class="pre">INTERFACE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>절점 집합 예</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TANKBASE</span></code>, <code class="docutils literal notranslate"><span class="pre">TOPRING</span></code>, <code class="docutils literal notranslate"><span class="pre">TANKOUT</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>재료·단면·하중·Step</p></td>
+<td><p>없음</p></td>
+</tr>
+</tbody>
+</table>
+<p>이 파일에서는 절점·요소와 집합을 가져온다. 해석에 사용할 재료·단면·하중·경계조건·Step은 가져온 모델에 맞게 추가해야 한다. 원본에 있는 재료나 해석 정의의 처리 여부는 <strong>Output Window</strong>의 메시지와 Model Tree에서 함께 확인한다.</p>
+</section>
+<section id="id3">
+<span id="check"></span><h2>7.4 저장한 모델 확인<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><strong>File &gt; Open</strong>으로 저장한 HDB를 다시 연다. MGT 모델은 골조와 재료·단면·지점·Step 목록을, Abaqus 모델은 요소망과 집합 목록을 확인한다. 두 모델 모두 아직 해석 결과가 없으므로 전처리 모드로 열린다.</p>
+<p>예제마다 빈 모델에서 가져왔는지, Abaqus 형식을 직접 지정했는지 확인한다. 절점·요소 수와 집합 구성을 위의 표와 대조하고, 저장한 HDB를 다시 열어 같은 구성이 유지되는지 확인하면 연습을 마친다.</p>
+</section>
+<section id="id4">
+<span id="remote"></span><h2>7.5 원격 명령으로 가져오기<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>같은 작업을 <a class="reference external" href="../Remote-Control/1-Basics.html">Remote Control</a>로 실행할 수도 있다. hfStudio에서 빈 모델을 준비한 뒤 다음 명령을 실행한다. 작업 폴더는 실제 경로에 맞게 바꾼다.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">import</span> <span class="s2">"D:\Work\Import\SMF_16F_v0_Rev2-S.mgt"</span> <span class="p">-</span><span class="n">-type</span> <span class="n">MGT</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">model-info</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">save</span> <span class="s2">"D:\Work\Import\mgt-building.hdb"</span>
+</pre></div>
+</div>
+<p>Abaqus를 연습할 때는 앞의 모델을 저장하고 <strong>File &gt; New</strong>로 새 모델을 준비한 뒤 다음을 실행한다.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">import</span> <span class="s2">"D:\Work\Import\LNG_TY_CC_0.16.abaqus.inp"</span> <span class="p">-</span><span class="n">-type</span> <span class="n">Abaqus</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">model-info</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">save</span> <span class="s2">"D:\Work\Import\abaqus-tank.hdb"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">model-info</span></code>의 <code class="docutils literal notranslate"><span class="pre">nodeCount</span></code>, <code class="docutils literal notranslate"><span class="pre">elementCount</span></code>와 이름 목록으로 위의 표를 확인한다. 여러 hfStudio가 실행 중이면 각 명령의 <code class="docutils literal notranslate"><span class="pre">--remote</span></code> 뒤에 <code class="docutils literal notranslate"><span class="pre">--target</span> <span class="pre">&lt;id&gt;</span></code>를 붙여 같은 인스턴스를 지정한다. <code class="docutils literal notranslate"><span class="pre">import</span></code> 응답의 <code class="docutils literal notranslate"><span class="pre">partialFailure</span></code>가 <code class="docutils literal notranslate"><span class="pre">true</span></code>이면 <strong>Output Window</strong>에서 거부된 항목을 확인한다. 형식별 규칙은 <a class="reference external" href="../hfStudio/2.2-File.html#import-from-file-import-from-clipboard">Import from File</a>, 명령 문법은 <a class="reference external" href="../Remote-Control/hfStudio/2.4-File.html#import">import</a>를 참고한다.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="6-Restart.html" class="btn btn-neutral float-left" title="6 Restart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="8-ParaView-Animation.html" class="btn btn-neutral float-right" title="8 ParaView 결과 애니메이션" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

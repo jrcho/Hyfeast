@@ -1,0 +1,799 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-28 Model Updating &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-28.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-29 Seepage" href="TM-29.html" />
+    <link rel="prev" title="TM-27 Soil-Structure Interaction" href="TM-27.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-28.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-28.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-28 Model Updating</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#static-model-updating">28.1 Static Model Updating</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-updating-using-modal-measurement">28.2 Model Updating Using Modal Measurement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#theory">28.2.1 Theory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modal-pairing-scaling">28.2.2 Modal Pairing/Scaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#combining-different-sensor-types">28.2.3 Combining different sensor types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#design-variables-and-derivatives-of-system-matrices">28.2.4 Design variables and derivatives of system matrices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bayesian-model-updating-using-modal-measurement">28.3 Bayesian Model Updating Using Modal Measurement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bayes-theorem-and-probability-distributions">28.3.1 Bayes’ theorem and probability distributions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bayesian-model-updating">28.3.2 Bayesian Model Updating</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#deformed-shape-estimation">28.4 Deformed Shape Estimation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">28.5 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-28 Model Updating</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-28-model-updating">
+<h1>TM-28 Model Updating<a class="headerlink" href="#tm-28-model-updating" title="Link to this heading"></a></h1>
+<!-- Source: TM-28.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T06:51:35.396504Z -->
+<section id="static-model-updating">
+<span id="281-static-model-updating"></span><h2>28.1 Static Model Updating<a class="headerlink" href="#static-model-updating" title="Link to this heading"></a></h2>
+<p>Static measurements at selected points under known loads can identify the properties of a linear elastic system.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{z}^{\mathbf{*}} = \left( \mathbf{\epsilon}^{*},\mathbf{u}^{*} \right) \leftrightarrow \ \mathbf{z(\theta)} = (\mathbf{\epsilon(\theta)},\mathbf{u(\theta)})
+
+\]</div><span class="equation-number">(28.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{z}^{*}\)</span> contains the measured sensor quantities, and <span class="math notranslate nohighlight">\(\mathbf{\epsilon}^{*}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}^{*}\)</span> are measured strains and displacements, respectively. The model predictions <span class="math notranslate nohighlight">\(\mathbf{z = z(\theta)}\)</span> at the sensor locations depend on design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span> to be identified, such as elastic moduli and support spring constants. Assume the predicted quantities can be obtained by transforming model displacements according to sensor type.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{z}(\mathbf{\theta}) = \mathbf{Td}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.2)</span></div>
+<p>For example, use <span class="math notranslate nohighlight">\(\mathbf{\epsilon}(\mathbf{\theta}) = \mathbf{Bd}(\mathbf{\theta})\)</span> for a strain sensor and <span class="math notranslate nohighlight">\(\mathbf{u}(\mathbf{\theta}) = \mathbf{Nd}(\mathbf{\theta})\)</span> for a displacement sensor. Here <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> is the model displacement vector. The matrices <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> and N map degrees of freedom to strain and displacement at measurement points and are independent of the design variables.</p>
+<p>Determine the design variables by solving the minimization problem</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}) \right\|
+
+\]</div><span class="equation-number">(28.3)</span></div>
+<p>Define the residual for this minimization as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.4)</span></div>
+<p>Applying Newton’s method gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{k + 1}\mathbf{\ } = \mathbf{r}^{k}\mathbf{+}\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = 0} \rightarrow \frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = -}\mathbf{r}^{k} \rightarrow \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}d\mathbf{\theta =}\mathbf{r}^{k}
+
+\]</div><span class="equation-number">(28.5)</span></div>
+<p>The resulting solution procedure is</p>
+<div class="tm-algorithm">
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>compute r, <span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}&#92;)</span></li><li>solve <span class="math notranslate nohighlight">&#92;(\frac{d\mathbf{z}}{d\mathbf{\theta}}d\mathbf{\theta} = \mathbf{r}&#92;)</span> as least square sense</li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta\ }&#92;)</span>~ 0</li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta\  = \ \theta +}d\mathbf{\theta}&#92;)</span></li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Table 28.1</strong> Newton iteration for static model updating</p>
+<p>Newton’s method requires derivatives with respect to the design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>. Rewriting gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=}\mathbf{T}\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}
+
+\]</div><span class="equation-number">(28.6)</span></div>
+<p>The equilibrium equation of the linear system is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K(\theta)d(\theta)}\mathbf{=}\mathbf{R}
+
+\]</div><span class="equation-number">(28.7)</span></div>
+<p>and differentiation with respect to the design variables gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{K}}{\partial\mathbf{\theta}}\mathbf{d + K}\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}\mathbf{= 0}
+
+\]</div><span class="equation-number">(28.8)</span></div>
+<p>Hence</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}\mathbf{= -}\mathbf{K}^{- 1}\frac{\partial\mathbf{K}}{\partial\mathbf{\theta}}\mathbf{d}
+
+\]</div><span class="equation-number">(28.9)</span></div>
+<p>The derivatives with respect to the design variables are now available.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=}\mathbf{T}\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}\mathbf{= -}\mathbf{T}\mathbf{K}^{- 1}\frac{\partial\mathbf{K}}{\partial\mathbf{\theta}}\mathbf{d}
+
+\]</div><span class="equation-number">(28.10)</span></div>
+<p>or</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{z}}{\partial\theta_{j}}\mathbf{=}\mathbf{T}\frac{\partial\mathbf{d}}{\partial\theta_{j}}\mathbf{= -}\mathbf{T}\mathbf{K}^{- 1}\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{d}
+
+\]</div><span class="equation-number">(28.11)</span></div>
+<p>Select design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>, such as element elastic moduli, that preserve linear model assumptions. Ratios to reference properties are convenient for implementation, and physical properties must remain positive. This study uses the square root of the stiffness ratio as a design variable. For example, if design variable <span class="math notranslate nohighlight">\(\theta_{j}\)</span> at index <span class="math notranslate nohighlight">\(\ j\)</span> represents stiffness, <span class="math notranslate nohighlight">\(\theta_{j}^{2}E_{0}\)</span> gives the updated elastic modulus. For a mass ratio the corresponding expression is <span class="math notranslate nohighlight">\(\theta_{j}^{2}\rho_{0}\)</span>. Here <span class="math notranslate nohighlight">\(E_{0}\)</span> and <span class="math notranslate nohighlight">\(\rho_{0}\)</span> are the reference properties. Compute system matrix derivatives as in <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{=}2\theta_{j}\mathbf{K}_{0}\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span> is the stiffness matrix evaluated at <span class="math notranslate nohighlight">\(E_{0}\)</span>.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(z^{*} = \begin{bmatrix} \mathbf{\epsilon}^{*} &amp; \mathbf{u}^{*} \end{bmatrix}^{T}&#92;)</span></p>
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{1}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K},\ \mathbf{R},\ \frac{\partial\mathbf{K}}{\partial\theta_{j}}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{d}&#92;)</span> by solving the linear system <span class="math notranslate nohighlight">&#92;(\mathbf{Kd} = \mathbf{R}&#92;)</span></li><li>Compute<div class="math notranslate nohighlight">&#92;[\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}),\quad \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}} = -\mathbf{T}\mathbf{K}^{-1}\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{d}&#92;]</div></li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta},\ \mathbf{r} \sim 0&#92;)</span></li><li>solve <span class="math notranslate nohighlight">&#92;(\frac{d\mathbf{z}}{d\mathbf{\theta}}d\mathbf{\theta} = \mathbf{r}&#92;)</span></li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{\theta} + d\mathbf{\theta}&#92;)</span></li></ol>end do</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 28.1</strong> Model Updating Algorithm</p>
+<p>Use the following convergence check.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\left| \mathbf{\theta}^{i} - \mathbf{\theta}^{i - 1} \right|}{1 + |\mathbf{\theta}^{i - 1}|} &lt; \epsilon_{d},\ \ and\ \frac{\left| J^{i} - J^{i - 1} \right|}{1 + |J^{i - 1}|} &lt; \epsilon_{f},\ where\ J = ||\mathbf{r}||
+
+\]</div><span class="equation-number">(28.12)</span></div>
+<p>The default tolerances are <span class="math notranslate nohighlight">\(\epsilon_{d}\)</span> = <span class="math notranslate nohighlight">\(\epsilon_{f}\)</span> = 1E-8.</p>
+</section>
+<section id="model-updating-using-modal-measurement">
+<span id="282-model-updating-using-modal-measurement"></span><h2>28.2 Model Updating Using Modal Measurement<a class="headerlink" href="#model-updating-using-modal-measurement" title="Link to this heading"></a></h2>
+<section id="theory">
+<span id="2821-theory"></span><h3>28.2.1 Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h3>
+<p>When loads are unknown but modal identification results are available from dynamic measurements at selected points, these results can identify the properties of a linear elastic system.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \ \lambda_{i}^{*}\ ,\xi_{i}^{*},\mathbf{u}_{i}^{*} \right)\  \leftrightarrow \ \left( \ \lambda_{i}(\mathbf{\theta})\ ,\xi_{i}(\mathbf{\theta}),\mathbf{u}_{i}(\mathbf{\theta}) \right)
+
+\]</div><span class="equation-number">(28.13)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda_{i}\)</span> and <span class="math notranslate nohighlight">\(\xi_{i}\)</span> are the eigenvalue and equivalent damping ratio, and <span class="math notranslate nohighlight">\(\mathbf{u}_{i}\)</span> is the eigenvector for the quantities measured by the sensors. Subscript i denotes the mode number. A superscript * denotes measured quantities obtained by modal identification. Quantities without a superscript are determined by the analytical model. The design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span> include properties such as elastic modulus and density. Assume model eigenvectors can be transformed to sensor quantities according to sensor type as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{i}(\mathbf{\theta}) = \mathbf{T}\mathbf{\phi}_{i}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.14)</span></div>
+<p>For example, the strain-sensor transformation is <span class="math notranslate nohighlight">\(\mathbf{\epsilon}_{i}(\mathbf{\theta}) = \mathbf{B}\mathbf{\phi}_{i}(\mathbf{\theta})\)</span> and the acceleration-sensor transformation is <span class="math notranslate nohighlight">\(\mathbf{a}_{i}(\mathbf{\theta}) = \mathbf{N}\mathbf{\phi}_{i}(\mathbf{\theta})\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span> is the eigenvector for the model degrees of freedom.</p>
+<p>To identify the design variables, formulate the following minimization using eigenvalues and mode shapes, excluding damping ratios.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}) \right\|,\ where\ \ \mathbf{z =}\begin{bmatrix} \lambda_{i} \\ \mathbf{u}_{i} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.15)</span></div>
+<p>Define the residual for this minimization as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.16)</span></div>
+<p>Newton’s method gives the following equation at each iteration.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{k + 1}\mathbf{\ } = \mathbf{r}^{k}\mathbf{+}\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = 0} \rightarrow \frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = -}\mathbf{r}^{k} \rightarrow \mathbf{G}d\mathbf{\theta =}\mathbf{r}^{k}\mathbf{,}\ where\mathbf{\ }\mathbf{G} = \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}
+
+\]</div><span class="equation-number">(28.17)</span></div>
+<p>Expressions such as <span class="math notranslate nohighlight">\(\mathbf{G}d\mathbf{\theta =}\mathbf{r}^{k}\)</span> use least-squares notation. Written explicitly, they are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{G\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{r}}^{k}
+
+\]</div><span class="equation-number">(28.18)</span></div>
+<p>The resulting solution procedure is</p>
+<div class="tm-algorithm">
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>compute r, G</li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta\ }&#92;)</span>~ 0</li><li>solve <span class="math notranslate nohighlight">&#92;(\mathbf{G}d\mathbf{\theta} = \mathbf{r}&#92;)</span> as least square sense (i.e. <span class="math notranslate nohighlight">&#92;(\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{G\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{r}}^{k}\mathbf{)}&#92;)</span></li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta\  = \ \theta +}d\mathbf{\theta}&#92;)</span></li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Table 28.2</strong> Iteration for modal model updating</p>
+<p>Introducing weights modifies the minimization problem (28.15) as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}{f\left( \mathbf{\theta} \right)\mathbf{=}\mathbf{r}^{\mathbf{T}}\mathbf{Wr}},\ where\ \ \mathbf{r} = \mathbf{z}^{*} - \mathbf{z}\left( \mathbf{\theta} \right)
+
+\]</div><span class="equation-number">(28.19)</span></div>
+<p>The weight matrix is diagonal. If it is the identity the problem reduces to (28.15). At a minimum the first derivative must vanish.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial f}{\partial\mathbf{\theta}}\mathbf{=}\frac{\partial\mathbf{r}^{\mathbf{T}}}{\partial\mathbf{\theta}}\mathbf{Wr +}\mathbf{r}^{\mathbf{T}}\mathbf{W}\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}\mathbf{= 0\ }
+
+\]</div><span class="equation-number">(28.20)</span></div>
+<p>Since <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> is diagonal, introducing <span class="math notranslate nohighlight">\(\mathbf{G} = \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=} - \frac{\partial r}{\partial\mathbf{\theta}}\)</span> and rearranging gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}^{T}\mathbf{Wr = 0\ }
+
+\]</div><span class="equation-number">(28.21)</span></div>
+<p>Newton’s method gives the following iteration.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{WG\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{Wr}}^{k}
+
+\]</div><span class="equation-number">(28.22)</span></div>
+<p>To address convergence difficulties, introduce regularization as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{WG +}\lambda^{2}\mathbf{W}_{\theta}\mathbf{\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{Wr}}^{k}
+
+\]</div><span class="equation-number">(28.23)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda\)</span> and <span class="math notranslate nohighlight">\(\ \mathbf{W}_{\theta}\)</span> are the regularization penalty parameter and weight matrix. Recalculate <span class="math notranslate nohighlight">\(\mathbf{W}_{\theta}\)</span> at each iteration. Equation (28.23) is equivalent to solving the following minimization problem for that iteration.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}{f\left( \mathbf{\theta} \right)\mathbf{=}\mathbf{r}^{\mathbf{T}}\mathbf{Wr}} + \lambda^{2}d\mathbf{\theta}^{T}\mathbf{W}_{\theta}d\mathbf{\theta},\ where\ \ d\mathbf{\theta} = \mathbf{\theta -}\mathbf{\theta}^{k}
+
+\]</div><span class="equation-number">(28.24)</span></div>
+<p>The weight matrix <span class="math notranslate nohighlight">\(\mathbf{W =}diag\mathbf{\lbrack}\mathbf{W}_{\lambda_{i}}\mathbf{,}\mathbf{W}_{\mathbf{u}_{\mathbf{i}}}\mathbf{\rbrack}\)</span> can be determined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+W_{\lambda_{i}}\mathbf{=}\frac{1}{\lambda_{i}^{2}},\ \mathbf{W}_{\mathbf{u}_{\mathbf{i}}}\mathbf{=}\frac{c}{\mathbf{u}_{i}^{T}\mathbf{u}_{i}}\mathbf{I}
+
+\]</div><span class="equation-number">(28.25)</span></div>
+<p>With regularization, <span class="math notranslate nohighlight">\(\lambda\)</span> usually lies between 0 and 0.3. Determine <span class="math notranslate nohighlight">\(\mathbf{W}_{\theta}\)</span> as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{W}_{\theta} = \frac{mean\left( \mathbf{\Gamma} \right)}{mean\left( \mathbf{\Gamma}^{- 1} \right)}diag\left( \mathbf{\Gamma}^{- 1} \right)\mathbf{=}\frac{\sum_{}^{}\Gamma_{i}}{\sum_{}^{}{1\mathbf{/}\Gamma_{i}}}diag\left( \frac{1}{\Gamma_{i}} \right)
+
+\]</div><span class="equation-number">(28.26)</span></div>
+<p>The vector <span class="math notranslate nohighlight">\(\mathbf{\Gamma}\)</span> consists of the diagonal entries of matrix <span class="math notranslate nohighlight">\(\mathbf{G}^{T}\mathbf{WG}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\Gamma =}diag\mathbf{(}\mathbf{G}^{T}\mathbf{WG}\mathbf{)}
+
+\]</div><span class="equation-number">(28.27)</span></div>
+<p>Newton’s method requires derivatives with respect to design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>. Rewriting gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}\mathbf{=}\frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=}\begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \frac{\partial\mathbf{u}_{i}}{\partial\mathbf{\theta}} \end{bmatrix}\mathbf{=}\begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \mathbf{T}\frac{\partial\mathbf{\phi}_{i}}{\partial\mathbf{\theta}} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.28)</span></div>
+<p>Assume that left and right eigenvectors coincide (M and K are symmetric) and that <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span> is mass-normalized (<span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}^{T}\mathbf{M}\mathbf{\phi}_{j}^{T} = 1,\ iff\ i = j\)</span>). The derivatives then follow as shown below.</p>
+<p>The eigenvalue derivative is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\lambda_{i}}{\partial\theta_{j}}\mathbf{=}\mathbf{\phi}_{i}^{T}\left( \frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{-}\lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}} \right)\mathbf{\phi}_{i}
+
+\]</div><span class="equation-number">(28.29)</span></div>
+<p>The eigenvector derivative is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{\phi}_{i}}{\partial\theta_{j}}\mathbf{=}\mathbf{x}_{ij}\mathbf{+}c_{ij}\mathbf{\phi}_{i}
+
+\]</div><span class="equation-number">(28.30)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}_{i}\mathbf{x}_{ij}\mathbf{=}\mathbf{h}_{ij},\ where\ \ \mathbf{F}_{i} = \mathbf{K}\mathbf{-}\lambda_{i}\mathbf{M}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{h}_{ij}\mathbf{= -}\left\lbrack \frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{-}\lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{-}\frac{\partial\lambda_{i}}{\partial\theta_{j}}\mathbf{M} \right\rbrack\mathbf{\phi}_{i}&#92;)</span></td>
+<td class="equation-number">(28.31)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(c_{ij}\mathbf{= -}\mathbf{\phi}_{i}^{T}\mathbf{M}\mathbf{x}_{ij} - \frac{1}{2}\mathbf{\phi}_{i}^{T}\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{\phi}_{i}&#92;)</span></td>
+<td class="equation-number">(28.32)</td>
+</tr>
+</table>
+</div><p>The matrix <span class="math notranslate nohighlight">\(\mathbf{F}_{i}\)</span> is singular. Locate the largest absolute component of <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span> and constrain the corresponding component of <span class="math notranslate nohighlight">\(\mathbf{x}_{ij}\)</span> to zero. Imposing <span class="math notranslate nohighlight">\(x_{ij(2)}\mathbf{=}0\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{F}_{i(11)} &amp; \mathbf{0} &amp; \mathbf{F}_{i(13)} \\ \mathbf{0} &amp; 1 &amp; \mathbf{0} \\ \mathbf{F}_{i(31)} &amp; \mathbf{0} &amp; \mathbf{F}_{i(33)} \end{bmatrix}\begin{bmatrix} \mathbf{x}_{ij(1)} \\ x_{ij(2)} \\ \mathbf{x}_{ij(1)} \end{bmatrix}\mathbf{=}\begin{bmatrix} \mathbf{h}_{ij(1)} \\ 0 \\ \mathbf{h}_{ij(3)} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.33)</span></div>
+</section>
+<section id="modal-pairing-scaling">
+<span id="2822-modal-pairingscaling"></span><h3>28.2.2 Modal Pairing/Scaling<a class="headerlink" href="#modal-pairing-scaling" title="Link to this heading"></a></h3>
+<p>Model updating requires pairing measured modes with analytical modes and scaling their shapes. Use the modal scaling factor (MSF) and modal assurance criterion (MAC), defined below for real mode vectors <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span> and <span class="math notranslate nohighlight">\(,\mathbf{\phi}_{j}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+MSF\left( \mathbf{\phi}_{i},\mathbf{\phi}_{j} \right) = \frac{\mathbf{\phi}_{i}^{T}\mathbf{\phi}_{j}}{\mathbf{\phi}_{j}^{T}\mathbf{\phi}_{j}} = \frac{\left\| \mathbf{\phi}_{i} \right\|\cos\theta}{\left\| \mathbf{\phi}_{j} \right\|}
+
+\]</div><span class="equation-number">(28.34)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+MAC\left( \mathbf{\phi}_{i},\mathbf{\phi}_{j} \right) = \frac{\mathbf{\phi}_{i}^{T}\mathbf{\phi}_{j}}{\mathbf{\phi}_{j}^{T}\mathbf{\phi}_{j}} \cdot \frac{\mathbf{\phi}_{j}^{T}\mathbf{\phi}_{i}}{\mathbf{\phi}_{i}^{T}\mathbf{\phi}_{i}} = MSF\left( \mathbf{\phi}_{i},\mathbf{\phi}_{j} \right) \cdot MSF\left( \mathbf{\phi}_{j},\mathbf{\phi}_{i} \right) = \cos^{2}\theta
+
+\]</div><span class="equation-number">(28.35)</span></div>
+<p>The MSF gives the relative amplitude of one mode vector (<span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span>) projected onto the reference vector (<span class="math notranslate nohighlight">\(\mathbf{\phi}_{j}\)</span>), and is commonly used to scale modes. MAC measures their agreement, ranging from 0 to 1, with 1 denoting a match. MAC is useful for comparison because it remains real for complex modes, whereas MSF may be complex.</p>
+<p>Use MAC to select the analytical mode <span class="math notranslate nohighlight">\(\mathbf{u}_{i}(\mathbf{\theta})\)</span> corresponding to measured mode <span class="math notranslate nohighlight">\(\mathbf{u}_{i}^{*}\)</span>. For m measured and n analytical modes, the following algorithm performs modal pairing.</p>
+<div class="tm-algorithm">
+<ol>
+<li>do i = 1,…,m<ol><li>Compute <span class="math notranslate nohighlight">&#92;(MAC_{j} = MAC(\mathbf{u}_{j},\mathbf{u}_{i}^{*})&#92;)</span> for <span class="math notranslate nohighlight">&#92;(j = 1,\ldots,n&#92;)</span></li><li>Take <span class="math notranslate nohighlight">&#92;(\mathbf{u}_{i}&#92;)</span> for lowest i in range of maximum MAC within 1% tolerance, except already taken mode.</li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 28.2</strong> Mode Pairing Algorithm</p>
+<p>After pairing, use MSF to scale the analytical and measured modes relative to each other. Redefine the objective function as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r =}\mathbf{z}^{*} - \mathbf{z}\left( \mathbf{\theta} \right) = \begin{bmatrix} \lambda_{i}^{*} \\ {s_{i}\mathbf{u}}_{i}^{*} \end{bmatrix}\mathbf{-}\begin{bmatrix} \lambda_{i} \\ \mathbf{u}_{i} \end{bmatrix}\mathbf{,\ }where\mathbf{\ }s_{i} = MSF(\mathbf{u}_{i},\mathbf{u}_{i}^{*})
+
+\]</div><span class="equation-number">(28.36)</span></div>
+<figure class="align-center" id="id1">
+<img alt="../_images/image00125.png" src="../../Theory/media/TM-28/image001.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 28.3</strong> Modal pairing and scaling procedure</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The following algorithm summarizes the model-updating procedure.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;((\lambda_{i}^{*},\ \mathbf{u}_{i}^{*})&#92;)</span></p>
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{1}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{M},\ \mathbf{K},\ \frac{\partial\mathbf{M}}{\partial\theta_{j}},\ \frac{\partial\mathbf{K}}{\partial\theta_{j}}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;((\lambda_{i},\ \mathbf{\phi}_{i})&#92;)</span> by solving the eigensystem <span class="math notranslate nohighlight">&#92;((\mathbf{K} - \lambda\mathbf{M})\mathbf{\phi} = \mathbf{0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{u}_{i} = \mathbf{T}\mathbf{\phi}_{i}&#92;)</span></li><li>Modal Pairing <span class="math notranslate nohighlight">&#92;(\mathbf{u}_{i}^{*} \leftrightarrow \mathbf{u}_{i}(\mathbf{\theta})&#92;)</span> by <span class="math notranslate nohighlight">&#92;(MAC(\mathbf{u}_{j},\mathbf{u}_{i}^{*})&#92;)</span></li><li>Set scaling factor <span class="math notranslate nohighlight">&#92;(s_{i} = MSF(\mathbf{u}_{i},\mathbf{u}_{i}^{*})&#92;)</span></li><li>Compute<div class="math notranslate nohighlight">&#92;[\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}) = \begin{bmatrix} \lambda_{i}^{*} \\ s_{i}\mathbf{u}_{i}^{*} \end{bmatrix} - \begin{bmatrix} \lambda_{i} \\ \mathbf{u}_{i} \end{bmatrix},\quad \mathbf{G} = \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}} = \begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \frac{\partial\mathbf{u}_{i}}{\partial\mathbf{\theta}} \end{bmatrix} = \begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \mathbf{T}\frac{\partial\mathbf{\phi}_{i}}{\partial\mathbf{\theta}} \end{bmatrix}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \frac{\partial\lambda_{i}}{\partial\theta_{j}} = \mathbf{\phi}_{i}^{T}\left( \frac{\partial\mathbf{K}}{\partial\theta_{j}} - \lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}} \right)\mathbf{\phi}_{i},\quad \frac{\partial\mathbf{\phi}_{i}}{\partial\theta_{j}} = \mathbf{x}_{ij} + c_{ij}\mathbf{\phi}_{i}&#92;]</div><div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{x}_{ij}:\ \mathbf{F}_{i}\mathbf{x}_{ij} = \mathbf{h}_{ij},\quad \text{where}\quad \mathbf{F}_{i} = \mathbf{K} - \lambda_{i}\mathbf{M},\quad \mathbf{h}_{ij} = -\left[ \frac{\partial\mathbf{K}}{\partial\theta_{j}} - \lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}} - \frac{\partial\lambda_{i}}{\partial\theta_{j}}\mathbf{M} \right]\mathbf{\phi}_{i} \\ &amp;c_{ij}:\ c_{ij} = -\mathbf{\phi}_{i}^{T}\mathbf{M}\mathbf{x}_{ij} - \frac{1}{2}\mathbf{\phi}_{i}^{T}\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{\phi}_{i} \end{aligned}&#92;]</div></li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta},\ \mathbf{r} \sim 0&#92;)</span></li><li>solve<div class="math notranslate nohighlight">&#92;[\mathbf{G}d\mathbf{\theta} = \mathbf{r}\quad (\text{i.e.}\ [\mathbf{G}^{T}\mathbf{G}]d\mathbf{\theta} = \mathbf{G}^{T}\mathbf{r})\quad \text{or}\quad [\mathbf{G}^{T}\mathbf{W}\mathbf{G} + \lambda^{2}\mathbf{W}_{\theta}]d\mathbf{\theta} = \mathbf{G}^{T}\mathbf{W}\mathbf{r}&#92;]</div></li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{\theta} + d\mathbf{\theta}&#92;)</span></li></ol>end do</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 28.4</strong> Model Updating Algorithm</p>
+<p>Use the following convergence check.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\left| \mathbf{\theta}^{i} - \mathbf{\theta}^{i - 1} \right|}{1 + |\mathbf{\theta}^{i - 1}|} &lt; \epsilon_{d},\ \ and\ \frac{\left| J^{i} - J^{i - 1} \right|}{1 + |J^{i - 1}|} &lt; \epsilon_{f},\ where\ J = ||\mathbf{r}||
+
+\]</div><span class="equation-number">(28.37)</span></div>
+<p>The default tolerances are <span class="math notranslate nohighlight">\(\epsilon_{d}\)</span> = <span class="math notranslate nohighlight">\(\epsilon_{f}\)</span> = 1E-8.</p>
+</section>
+<section id="combining-different-sensor-types">
+<span id="2823-combining-different-sensor-types"></span><h3>28.2.3 Combining different sensor types<a class="headerlink" href="#combining-different-sensor-types" title="Link to this heading"></a></h3>
+<p>The algorithm above applies directly when measurements have the same time dimension, as with sensors of a single type or a mixture of strain and displacement sensors. Combining sensors with different time dimensions, such as strain and acceleration sensors, requires the additional treatment below. Method B is used here.</p>
+<figure class="align-center" id="id2">
+<img alt="../_images/image00223.png" src="../../Theory/media/TM-28/image002.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 28.5</strong> Combining measurements from different sensor types</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \ \lambda_{i}^{*}\ ,\xi_{i}^{*},\mathbf{u}_{i}^{*} \right)\  \leftrightarrow \ \left( \ \lambda_{i}(\mathbf{\theta})\ ,\xi_{i}(\mathbf{\theta}),\mathbf{u}_{i}(\mathbf{\theta}) \right)
+
+\]</div><span class="equation-number">(28.38)</span></div>
+</section>
+<section id="design-variables-and-derivatives-of-system-matrices">
+<span id="2824-design-variables-and-derivatives-of-system-matrices"></span><h3>28.2.4 Design variables and derivatives of system matrices<a class="headerlink" href="#design-variables-and-derivatives-of-system-matrices" title="Link to this heading"></a></h3>
+<p>Select design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>, such as element elastic modulus and density, that preserve the linear model assumptions. For implementation, use ratios to reference values and maintain positive physical properties. Here the design variable is the square root of a stiffness or mass ratio. If design variable <span class="math notranslate nohighlight">\(\theta_{j}\)</span> at index <span class="math notranslate nohighlight">\(\ j\)</span> represents stiffness, the updated modulus is <span class="math notranslate nohighlight">\(\theta_{j}^{2}E_{0}\)</span>. For mass the corresponding expression is <span class="math notranslate nohighlight">\(\theta_{j}^{2}\rho_{0}\)</span>. Here <span class="math notranslate nohighlight">\(E_{0}\)</span> and <span class="math notranslate nohighlight">\(\rho_{0}\)</span> are the reference elastic modulus and density.</p>
+<p>Calculate system matrix derivatives as in <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{=}2\theta_{j}\mathbf{K}_{0}\)</span> and <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{=}2\theta_{j}\mathbf{M}_{0}\)</span>. The matrices <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{M}_{0}\)</span> are the stiffness and mass matrices evaluated at the respective reference values <span class="math notranslate nohighlight">\(E_{0}\)</span> and <span class="math notranslate nohighlight">\(\rho_{0}\)</span>.</p>
+</section>
+</section>
+<section id="bayesian-model-updating-using-modal-measurement">
+<span id="283-bayesian-model-updating-using-modal-measurement"></span><h2>28.3 Bayesian Model Updating Using Modal Measurement<a class="headerlink" href="#bayesian-model-updating-using-modal-measurement" title="Link to this heading"></a></h2>
+<section id="bayes-theorem-and-probability-distributions">
+<span id="2831-bayes-theorem-and-probability-distributions"></span><h3>28.3.1 Bayes’ theorem and probability distributions<a class="headerlink" href="#bayes-theorem-and-probability-distributions" title="Link to this heading"></a></h3>
+<p>Conditional probability in Bayesian inference is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P\left( A \middle| B \right) = \frac{P(A \cap B)}{P(B)} = \frac{P(B|A)P(A)}{P(B)}
+
+\]</div><span class="equation-number">(28.39)</span></div>
+<p>Many engineering problems seek a cause C given an observed result R. In probabilistic terms this means calculating <span class="math notranslate nohighlight">\(P(C|R)\)</span>, the probability of C conditional on observing R. This posterior probability <span class="math notranslate nohighlight">\(P(C|R)\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P\left( C \middle| R \right) = \frac{P\left( R \middle| C \right)P(C)}{P(R)}
+
+\]</div><span class="equation-number">(28.40)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(P(R|C)\)</span> is the likelihood of result R given cause C. The prior <span class="math notranslate nohighlight">\(P(C)\)</span> is the probability assigned to the cause before observing R. The marginal probability <span class="math notranslate nohighlight">\(P(R)\)</span> (prior predictive probability) accounts for all possible causes of the result. For mutually exclusive causes,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(R) = \sum_{i = 1}^{n}{P\left( R \middle| C_{i} \right)P\left( C_{i} \right)},\ \ \ \ where\ \ C = C_{1} \cup \cdots \cup C_{n}
+
+\]</div><span class="equation-number">(28.41)</span></div>
+<p>In evaluating the posterior <span class="math notranslate nohighlight">\(P(C|R)\)</span>, the likelihood and prior are often readily available but the marginal probability is difficult to calculate. When only the maximum of <span class="math notranslate nohighlight">\(P(C|R)\)</span> is needed, the marginal probability can be treated as a constant.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P\left( C \middle| R \right) = \frac{P\left( R \middle| C \right)P(C)}{P(R)} = \kappa P\left( R \middle| C \right)P(C)
+
+\]</div><span class="equation-number">(28.42)</span></div>
+<p>The probability density function (PDF) of a multivariate normal (Gaussian) distribution <span class="math notranslate nohighlight">\(\mathbf{x}\,\, \in \mathbb{R}^{n}\,\, \sim N(\mathbf{\mu},\mathbf{\Sigma})\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{x}) = \frac{1}{\sqrt{|2\pi\mathbf{\Sigma}|}}\exp{\lbrack - \frac{1}{2}\left( \mathbf{x} - \mathbf{\mu})^{T}\mathbf{\Sigma}^{- 1}\left( \mathbf{x} - \mathbf{\mu} \right) \right\rbrack}
+
+\]</div><span class="equation-number">(28.43)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{\Sigma}\)</span> is the covariance matrix. The matrix <span class="math notranslate nohighlight">\(\mathbf{\Sigma}\)</span> is symmetric, with variances on the diagonal and covariances off the diagonal. For a matrix <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> of size <span class="math notranslate nohighlight">\(n \times n\)</span>, <span class="math notranslate nohighlight">\(|\alpha\mathbf{A}| = \alpha^{n}|\mathbf{A}|\)</span> and <span class="math notranslate nohighlight">\(1/\left| \mathbf{A} \right| = |\mathbf{A}^{- 1}|\)</span> give the following identity.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{\sqrt{|2\pi\mathbf{\Sigma}|}} = \frac{\left| \mathbf{\Sigma}^{- 1} \right|^{1/2}\ }{(2\pi)^{n/2}}
+
+\]</div><span class="equation-number">(28.44)</span></div>
+</section>
+<section id="bayesian-model-updating">
+<span id="2832-bayesian-model-updating"></span><h3>28.3.2 Bayesian Model Updating<a class="headerlink" href="#bayesian-model-updating" title="Link to this heading"></a></h3>
+<p>The model-updating method follows Yuen and Kuok (2011), with two extensions. Both mass and stiffness matrices may depend on design variables <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>, and measurements of different physical quantities at arbitrary locations can be used. Bayesian model updating dispenses with mode pairing, but each measured eigenvalue must be accompanied by its measured mode shape.</p>
+<p>Choose a linear dynamic system as model class C. Suppose <span class="math notranslate nohighlight">\(N_{o}\)</span> sensors identify <span class="math notranslate nohighlight">\(N_{m}\)</span> modes and the finite element model has <span class="math notranslate nohighlight">\(N_{d}\)</span> degrees of freedom. Denote measured eigenvalues and modes by <span class="math notranslate nohighlight">\(\left( {\widehat{\lambda}}^{(i)},{\widehat{\mathbf{\psi}}}^{(i)} \right),\ where\ i = 1,\ldots,N_{m}\)</span>. The measured mode <span class="math notranslate nohighlight">\({\widehat{\mathbf{\psi}}}^{(i)}\)</span> has dimension <span class="math notranslate nohighlight">\(N_{o} \times 1\)</span>. Denote the corresponding analytical quantities by <span class="math notranslate nohighlight">\(\left( \lambda^{(i)},\mathbf{\psi}^{(i)} \right)\)</span> and the full system eigenpairs by <span class="math notranslate nohighlight">\(\left( \lambda^{(i)},\mathbf{\phi}^{(i)} \right)\)</span>. Their eigenvalues coincide, but the system mode <span class="math notranslate nohighlight">\(\mathbf{\phi}^{(i)}\)</span> of dimension <span class="math notranslate nohighlight">\(N_{d} \times 1\)</span> requires a sensor-dependent transformation <span class="math notranslate nohighlight">\(\mathbf{\psi}^{(i)} = \mathbf{T}_{o}\mathbf{\phi}^{(i)}\)</span>. Introduce errors between the measured and predicted eigenpairs as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \widehat{\mathbf{\lambda}} \\ \widehat{\mathbf{\Psi}} \end{bmatrix} = \begin{bmatrix} \mathbf{\lambda} \\ \mathbf{T\Phi} \end{bmatrix} + \mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(28.45)</span></div>
+<p>Here</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{\lambda}}\mathbf{=}\begin{bmatrix} {\widehat{\lambda}}^{(1)} \\ \mathbf{\vdots} \\ {\widehat{\lambda}}^{(N_{m})} \end{bmatrix}\mathbf{,\ }\widehat{\mathbf{\Psi}}\mathbf{=}\begin{bmatrix} {\widehat{\mathbf{\psi}}}^{(1)} \\ \mathbf{\vdots} \\ {\widehat{\mathbf{\psi}}}^{(N_{m})} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\lambda =}\begin{bmatrix} \lambda^{(1)} \\ \mathbf{\vdots} \\ \lambda^{(N_{m})} \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\Phi =}\begin{bmatrix} \mathbf{\phi}^{(1)} \\ \mathbf{\vdots} \\ \mathbf{\phi}^{(N_{m})} \end{bmatrix}\mathbf{,\ T =}\begin{bmatrix} \mathbf{T}_{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{\ddots} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{T}_{0} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(28.46)</td>
+</tr>
+</table>
+</div><p>The dimension of <span class="math notranslate nohighlight">\(\mathbf{T}_{0}\)</span> is <span class="math notranslate nohighlight">\(N_{o} \times N_{d}\)</span> and that of <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> is <span class="math notranslate nohighlight">\(N_{o}N_{m} \times N_{d}N_{m}\)</span>. The transformation <span class="math notranslate nohighlight">\(\mathbf{T}_{0}\)</span> depends on the sensors. For a combination of sensor types,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{T}_{o} = \begin{bmatrix} {\widetilde{\mathbf{N}}}_{N_{od} \times N_{d}}\, \\ {\widetilde{\mathbf{B}}}_{N_{o\varepsilon} \times N_{d}} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.47)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\widetilde{\mathbf{N}}\)</span> and <span class="math notranslate nohighlight">\(\widetilde{\mathbf{B}}\)</span> are the displacement- and strain-sensor transformation matrices. For acceleration sensors divide the input modal components by <span class="math notranslate nohighlight">\(- \omega_{i}^{2}\)</span>. When constraints are present construct the transformation in constrained coordinates. If the constraint equation</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u} = \begin{bmatrix} \mathbf{u}_{m} \\ \mathbf{u}_{s} \end{bmatrix} = \begin{bmatrix} \mathbf{I} \\ \mathbf{C} \end{bmatrix}\mathbf{u}_{m}
+
+\]</div><span class="equation-number">(28.48)</span></div>
+<p>is imposed, then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{T}_{0}\mathbf{u}\mathbf{=}\begin{bmatrix} \mathbf{T}_{0}^{m} &amp; \mathbf{T}_{0}^{n} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{m} \\ \mathbf{u}_{s} \end{bmatrix} = \left( \mathbf{T}_{0}^{m}\mathbf{+}\mathbf{T}_{0}^{n}\mathbf{C} \right)\mathbf{u}_{m} = \mathbf{T}_{0}^{c}\mathbf{u}_{m}
+
+\]</div><span class="equation-number">(28.49)</span></div>
+<p>so use <span class="math notranslate nohighlight">\(\mathbf{T}_{0}^{c}\)</span>.</p>
+<p>The design vector <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span> combines the stiffness and mass design variables.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\theta} = \begin{bmatrix} \mathbf{\theta}^{M} \\ \mathbf{\theta}^{K} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.50)</span></div>
+<p>Define the stiffness and mass matrices as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}\left( \mathbf{\theta}^{K} \right) = \mathbf{K}_{0} + \sum_{l = 1}^{N_{\theta}^{K}}\theta_{l}^{K}\mathbf{K}_{l},\ \ \ \ \ \mathbf{M}\left( \mathbf{\theta}^{M} \right) = \mathbf{M}_{0} + \sum_{l = 1}^{N_{\theta}^{M}}\theta_{l}^{M}\mathbf{M}_{l}
+
+\]</div><span class="equation-number">(28.51)</span></div>
+<p>The total number of design variables is <span class="math notranslate nohighlight">\(N_{\ \theta}\)</span>. There are <span class="math notranslate nohighlight">\(N_{\theta}^{K}\)</span> stiffness variables and <span class="math notranslate nohighlight">\(N_{\theta}^{M}\)</span> mass variables, with <span class="math notranslate nohighlight">\(N_{\ \theta} = N_{\theta}^{K} + N_{\theta}^{M}\)</span>.</p>
+<p>For model class C, Bayesian updating conditions on measured sensor eigenvalues and mode shapes and defines the posterior <span class="math notranslate nohighlight">\(p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|\,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}},C)\)</span> for the analytical eigenvalues, mode shapes and design variables that produced them. Determine the unknowns (<span class="math notranslate nohighlight">\(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\)</span>) that maximize the posterior. The posterior PDF can be expanded as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p\left( \mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\, \middle| \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}},C \right) = \kappa p(\,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}}|\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,,C)p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|C)
+
+\]</div><span class="equation-number">(28.52)</span></div>
+<p>To obtain the likelihood PDF <span class="math notranslate nohighlight">\(p(\,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}}|\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,,C)\)</span> in (28.45), assume measured eigenvalues and shapes are normally distributed about the analytical eigenvalues and shapes (<span class="math notranslate nohighlight">\(\begin{bmatrix} {\widehat{\mathbf{\lambda}}}^{T} &amp; {\widehat{\mathbf{\Psi}}}^{T} \end{bmatrix}^{T}\sim N(\begin{bmatrix} \mathbf{\lambda}^{T} &amp; \mathbf{\Phi}^{T} \end{bmatrix}^{T},\ \mathbf{\Sigma}_{\varepsilon}\mathbf{)}\)</span>). Then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p\left( \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}} \middle| \mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,,C \right) = p\left( \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}} \middle| \mathbf{\lambda},\mathbf{\Phi} \right) = \frac{1}{\sqrt{|2\pi\mathbf{\Sigma}_{\varepsilon}|}}\exp\left\lbrack - J_{\varepsilon}(\mathbf{\lambda,\Phi)} \right\rbrack
+
+\]</div><span class="equation-number">(28.53)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{\varepsilon}(\mathbf{\lambda,\Phi)} = \frac{1}{2}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix}^{T}\mathbf{\Sigma}_{\varepsilon}^{- 1}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.54)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\varepsilon}\)</span> is the covariance matrix. The joint prior <span class="math notranslate nohighlight">\(p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|C)\)</span> is the product of two prior densities.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|C) = p(\mathbf{\lambda},\mathbf{\Phi}|\mathbf{\theta}\,,C)p(\mathbf{\theta}\,|C)
+
+\]</div><span class="equation-number">(28.55)</span></div>
+<p>The prior density <span class="math notranslate nohighlight">\(p(\mathbf{\lambda},\mathbf{\Phi}|\mathbf{\theta}\,,C)\)</span> represents uncertainty in the equation error:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p\left( \mathbf{\lambda},\mathbf{\Phi} \middle| \mathbf{\theta}\,,C \right) = \kappa_{8}\exp\left\lbrack - J_{g}(\mathbf{\lambda},\mathbf{\Phi;\theta)} \right\rbrack
+
+\]</div><span class="equation-number">(28.56)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\kappa_{8}\)</span> is a normalization constant,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{g}\left( \mathbf{\lambda},\mathbf{\Phi;\theta} \right) = \frac{1}{2}\begin{bmatrix} \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(1)} \\ \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(2)} \\  \vdots \\ {\left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{\left( N_{m} \right)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}}^{(N_{m})} \end{bmatrix}^{T}\mathbf{\Sigma}_{eq}^{- 1}\begin{bmatrix} \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(1)} \\ \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(2)} \\  \vdots \\ {\left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{\left( N_{m} \right)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}}^{(N_{m})} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.57)</span></div>
+<p>and <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{eq}\)</span> is the covariance matrix of the equation error. Assuming <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{eq}\mathbf{=}\sigma_{eq}^{2}\mathbf{I}_{N_{d}N_{m}}\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{g}\left( \mathbf{\lambda},\mathbf{\Phi;\theta} \right) = \frac{1}{2}\frac{1}{\sigma_{eq}^{2}}\sum_{m = 1}^{N_{m}}\left\| \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(m)} \right\|^{\mathbf{2}}
+
+\]</div><span class="equation-number">(28.58)</span></div>
+<p>Assuming a normal prior density <span class="math notranslate nohighlight">\(p(\mathbf{\theta}\,|C)\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{\theta}\,|C) = p\left( \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}} \middle| \mathbf{\lambda},\mathbf{\Phi} \right) = \frac{1}{\sqrt{|2\pi\mathbf{\Sigma}_{\mathbf{\theta}}|}}\exp\left\lbrack - J_{\theta}(\mathbf{\theta)} \right\rbrack
+
+\]</div><span class="equation-number">(28.59)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{\theta}(\mathbf{\theta)} = \frac{1}{2}\left( \mathbf{\theta} - \mathbf{\mu}_{\theta} \right)^{T}\mathbf{\Sigma}_{\mathbf{\theta}}^{- 1}(\mathbf{\theta} - \mathbf{\mu}_{\theta})
+
+\]</div><span class="equation-number">(28.60)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\ \mathbf{\mu}_{\theta}\)</span> is the mean and <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\theta}\)</span> is the covariance matrix (<span class="math notranslate nohighlight">\(\mathbf{\theta\sim}N\mathbf{(}\mathbf{\mu}_{\theta}\mathbf{\Sigma}_{\theta}\mathbf{))},\)</span>).</p>
+<p>Maximizing the posterior density <span class="math notranslate nohighlight">\(p\left( \mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\, \middle| \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}},C \right)\)</span> is equivalent to minimizing the following objective <span class="math notranslate nohighlight">\(J\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right)\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{matrix} J\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right) &amp; = &amp; J_{\varepsilon}\left( \mathbf{\lambda,\Phi} \right)\mathbf{+}J_{g}\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right)\mathbf{+}J_{\theta}\left( \mathbf{\theta} \right) \\  &amp; = &amp; \frac{1}{2}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix}^{T}\mathbf{\Sigma}_{\varepsilon}^{- 1}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix} \\  &amp; &amp; + \frac{1}{2}\frac{1}{\sigma_{eq}^{2}}\sum_{m = 1}^{N_{m}}\left\| \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(m)} \right\|^{\mathbf{2}} \\  &amp; &amp; + \frac{1}{2}\left( \mathbf{\theta} - \mathbf{\mu}_{\theta} \right)^{T}\mathbf{\Sigma}_{\mathbf{\theta}}^{- 1}\left( \mathbf{\theta} - \mathbf{\mu}_{\theta} \right) \end{matrix}
+
+\]</div><span class="equation-number">(28.61)</span></div>
+<p>To find its minimizer <span class="math notranslate nohighlight">\(\mathbf{\lambda},\mathbf{\Phi,\theta}\)</span>, update one of the three variables at a time while holding the other two fixed.</p>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{\lambda}},\ \widehat{\mathbf{\Psi}}&#92;)</span> (necessary), <span class="math notranslate nohighlight">&#92;(\sigma_{eq},\ \ \mathbf{\Sigma}_{\varepsilon},\ \ \mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{,\ \ }\mathbf{\mu}_{\theta}&#92;)</span> (optional)</p>
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K}_{0},\ \mathbf{K}_{1},\ldots,\mathbf{M}_{0},\ \mathbf{M}_{1},\ \ldots&#92;)</span></li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\mathbf{\mu}_{\theta}\mathbf{= 1}&#92;)</span> , if not given</li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}^{\mathbf{*}}\mathbf{=}\mathbf{\mu}_{\theta}\mathbf{,\ \ \ }\mathbf{\lambda}^{\mathbf{*}} = \widehat{\mathbf{\lambda}}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\mathbf{*}} = \mathbf{K}\left( \mathbf{\theta}^{*} \right),\ \ \mathbf{M}^{\mathbf{*}} = \mathbf{M}\left( \mathbf{\theta}^{*} \right)&#92;)</span></li>
+<li>Estimate <span class="math notranslate nohighlight">&#92;(\sigma_{eq},\ \ \mathbf{\Sigma}_{\varepsilon},\ \ \mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{,\ \ }\mathbf{\mu}_{\theta}&#92;)</span>, if not given</li>
+<li>Do iter = 1,maxIter<ol><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\Phi}^{\mathbf{*}}\mathbf{=}{argmin}{J\left( \mathbf{\lambda}^{\mathbf{*}},\mathbf{\Phi,}\mathbf{\theta}^{\mathbf{*}} \right)}\ \ from\ \frac{\partial J}{\partial\mathbf{\Phi}}\mathbf{= 0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\lambda}^{\mathbf{*}}\mathbf{=}{argmin}{J\left( \mathbf{\lambda},\mathbf{\Phi}^{\mathbf{*}}\mathbf{,}\mathbf{\theta}^{\mathbf{*}} \right)}\ \ from\ \frac{\partial J}{\partial\mathbf{\lambda}}\mathbf{= 0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}^{\mathbf{*}}\mathbf{=}{argmin}{J\left( \mathbf{\lambda}^{\mathbf{*}},\mathbf{\Phi}^{\mathbf{*}}\mathbf{,\theta} \right)}\ \ from\ \frac{\partial J}{\partial\mathbf{\theta}}\mathbf{= 0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\mathbf{*}} = \mathbf{K}\left( \mathbf{\theta}^{*} \right),\ \ \mathbf{M}^{\mathbf{*}} = \mathbf{M}\left( \mathbf{\theta}^{*} \right)&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(J = J_{\varepsilon}\left( \mathbf{\lambda}^{\mathbf{*}}\mathbf{,\Phi} \right)\mathbf{+}J_{g}\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right)\mathbf{+}J_{\theta}\left( \mathbf{\theta} \right)&#92;)</span></li><li>If iter &gt; 1, convergency check</li></ol></li>
+</ol>
+</div>
+<p>The associated equations are</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Phi}^{*} = \left\lbrack \sigma_{eq}^{- 2}\begin{bmatrix} ({\lambda^{(1)}}^{*}\mathbf{M}^{\mathbf{*}} - \mathbf{K}^{*})^{2} &amp; &amp; 0 \\  &amp; \ddots &amp; \\ 0 &amp; &amp; ({\lambda^{\left( N_{m} \right)}}^{*}\mathbf{M}^{\mathbf{*}} - \mathbf{K}^{*})^{2} \end{bmatrix} + \mathbf{T}^{T}{\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{22}\mathbf{T} \right\rbrack^{- 1} \times \mathbf{T}^{T}\lbrack{\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{21}(\widehat{\mathbf{\lambda}} - \mathbf{\lambda}^{*}) + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{22}\widehat{\mathbf{\Psi}}\rbrack\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\lambda}^{\mathbf{*}} = \left\lbrack \sigma_{eq}^{- 2}\begin{bmatrix} \mathbf{\phi}^{(1)*T}\mathbf{M}^{*2}\mathbf{\phi}^{(1)*} &amp; &amp; 0 \\  &amp; \ddots &amp; \\ 0 &amp; &amp; \mathbf{\phi}^{\left( N_{m} \right)*T}\mathbf{M}^{*2}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix} + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{11} \right\rbrack^{- 1} \times \left\{ \sigma_{eq}^{- 2}\begin{bmatrix} \mathbf{\phi}^{(1)*T}\mathbf{M}^{\mathbf{*}}\mathbf{K}^{\mathbf{*}}\mathbf{\phi}^{(1)*} \\  \vdots \\ \mathbf{\phi}^{\left( N_{m} \right)*T}\mathbf{M}^{\mathbf{*}}\mathbf{K}^{\mathbf{*}}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix} + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{11}\widehat{\mathbf{\lambda}} + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{12}(\widehat{\mathbf{\Psi}} - \mathbf{T}\mathbf{\Phi}^{\mathbf{*}}) \right\}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\theta}^{\mathbf{*}} = \left\lbrack \sigma_{eq}^{- 2}\mathbf{G}_{\theta}^{T}\mathbf{G}_{\theta} + \ \mathbf{\Sigma}_{\mathbf{\theta}}^{- 1} \right\rbrack^{- 1} \times \left\{ \sigma_{eq}^{- 2}\mathbf{G}_{\theta}^{T}\begin{bmatrix} (\lambda^{(1)*}\mathbf{M}_{0} - \mathbf{K}_{0})\mathbf{\phi}^{(1)*} \\  \vdots \\ (\lambda^{(N_{m})*}\mathbf{M}_{0} - \mathbf{K}_{0})\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix} + \ \mathbf{\Sigma}_{\mathbf{\theta}}^{- 1}\mathbf{\mu}_{\theta} \right\}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{G}_{\theta} = \begin{bmatrix} \mathbf{G}_{\theta^{M}}\  &amp; \ \mathbf{G}_{\theta^{K}} \end{bmatrix}_{N_{m}N_{d} \times N_{\theta}}\)</span></p>
+<p>where,</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{G}_{\theta^{M}} = \begin{bmatrix}  - \lambda^{(1)*}\mathbf{M}_{1}\mathbf{\phi}^{(1)*}\  &amp; \ \cdots\  &amp; - \lambda^{(1)*}\mathbf{M}_{N_{\theta}^{M}}\mathbf{\phi}^{(1)*} \\  \vdots \  &amp; \  \ddots \  &amp; \  \vdots \\  - \lambda^{\left( N_{m} \right)*}\mathbf{M}_{1}\mathbf{\phi}^{\left( N_{m} \right)*}\  &amp; \ \cdots\  &amp; - \lambda^{\left( N_{m} \right)*}\mathbf{M}_{N_{\theta}^{M}}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix}_{N_{m}N_{d} \times N_{\theta}^{M}}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{G}_{\theta^{K}} = \begin{bmatrix} \mathbf{K}_{1}\mathbf{\phi}^{(1)*}\  &amp; \ \cdots\  &amp; \ \mathbf{K}_{N_{\theta}^{K}}\mathbf{\phi}^{(1)*} \\  \vdots \  &amp; \  \ddots \  &amp; \  \vdots \\ \mathbf{K}_{1}\mathbf{\phi}^{\left( N_{m} \right)*}\  &amp; \ \cdots\  &amp; \ \mathbf{K}_{N_{\theta}^{K}}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix}_{N_{m}N_{d} \times N_{\theta}^{K}}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\varepsilon}^{- 1} = \begin{bmatrix} {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{11}\  &amp; {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{12} \\ {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{21} &amp; {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{22} \end{bmatrix}\)</span></p>
+<p>Assumption <span class="math notranslate nohighlight">\(\sigma_{eq},\ \ \mathbf{\Sigma}_{\varepsilon},\ \ \mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{,\ }\mathbf{\mu}_{\theta}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\mu}_{\theta} = \mathbf{1}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\sigma_{eq} = {mean}\left( \left\| \left( \widehat{\mathbf{K}}\mathbf{-}{\widehat{\lambda}}^{(k)}\widehat{\mathbf{M}} \right){\widehat{\mathbf{\psi}}}^{(k)} \right\| \right),\ where\ \widehat{\mathbf{K}}\mathbf{=}\mathbf{T}_{0}\mathbf{K}\mathbf{T}_{0}^{T}\mathbf{,\ \ \ }\widehat{\mathbf{M}}\mathbf{=}\mathbf{T}_{0}\mathbf{M}\mathbf{T}_{0}^{T},\ \ k = 1,\ldots,N_{m}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{=}\begin{bmatrix} a\mathbf{1}_{N_{\theta}^{M}\ } &amp; \mathbf{0} \\ \mathbf{0} &amp; b\mathbf{1}_{N_{\theta}^{K}\ } \end{bmatrix},\ \ where\ a = \ mean(diag\left( \mathbf{M} \right)),\ b = \ mean(diag\left( \mathbf{K} \right))\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\varepsilon} = \begin{bmatrix} \begin{matrix}  \ddots &amp; &amp; \\  &amp; \left( c{\widehat{\lambda}}^{(k)} \right)^{2} &amp; \\  &amp; &amp; \ddots  \end{matrix} &amp; \mathbf{0} \\ \mathbf{0} &amp; \begin{matrix}  \ddots &amp; &amp; \\  &amp; \left( c\left\| {\widehat{\mathbf{\psi}}}^{(k\mathbf{)}} \right\| \right)^{2}\mathbf{I} &amp; \\  &amp; &amp; \ddots  \end{matrix} \end{bmatrix}\)</span>, where c=0.01</p>
+<p>Use the following convergence check.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\left| \mathbf{\theta}^{i} - \mathbf{\theta}^{i - 1} \right|}{1 + |\mathbf{\theta}^{i - 1}|} &lt; \epsilon_{d},\ \ and\ \frac{\left| J^{i} - J^{i - 1} \right|}{1 + |J^{i - 1}|} &lt; \epsilon_{f}
+
+\]</div><span class="equation-number">(28.62)</span></div>
+<p>The default tolerances are <span class="math notranslate nohighlight">\(\epsilon_{d}\)</span> = <span class="math notranslate nohighlight">\(\epsilon_{f}\)</span> = 1E-8.</p>
+<p><span class="math notranslate nohighlight">\(\widehat{\mathbf{K}}\)</span> and <span class="math notranslate nohighlight">\(\widehat{\mathbf{M}}\)</span> are the stiffness and mass matrices transformed to the sensor degrees of freedom, of size <span class="math notranslate nohighlight">\(N_{o} \times N_{o}\)</span>; in general they are not diagonal.</p>
+</section>
+</section>
+<section id="deformed-shape-estimation">
+<span id="284-deformed-shape-estimation"></span><h2>28.4 Deformed Shape Estimation<a class="headerlink" href="#deformed-shape-estimation" title="Link to this heading"></a></h2>
+<p>Estimating the deformation of a model with many degrees of freedom from sparse sensors requires a small set of assumed shapes. The algorithm below uses vibration modes to reconstruct the instantaneous deformed shape from sensor measurements.</p>
+<p>At a given instant, the sensor measurements and their model predictions are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{z}^{\mathbf{*}}\mathbf{=}\begin{bmatrix} \mathbf{\epsilon}^{\mathbf{*}} \\ \mathbf{u}^{\mathbf{*}} \\ {\ddot{\mathbf{u}}}^{\mathbf{*}} \end{bmatrix} \leftrightarrow \mathbf{z(q)} = \begin{bmatrix} \mathbf{\epsilon} \\ \mathbf{u} \\ \ddot{\mathbf{u}} \end{bmatrix} = \begin{bmatrix} \mathbf{B\Phi} \\ \mathbf{N\Phi} \\ \mathbf{- N\Phi\Lambda} \end{bmatrix}\mathbf{q = \Psi q}
+
+\]</div><span class="equation-number">(28.63)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{z}^{*}\)</span> denotes the measured quantities and <span class="math notranslate nohighlight">\(\mathbf{\epsilon}^{*}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{u}^{*}\)</span> and <span class="math notranslate nohighlight">\({\ddot{\mathbf{u}}}^{\mathbf{*}}\)</span> denote the measured quantities including strains and displacements. The model quantities <span class="math notranslate nohighlight">\(\mathbf{z(q)}\)</span> correspond to the same sensor locations. The matrix <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> relates model degrees of freedom d to sensor strains as in <span class="math notranslate nohighlight">\(\mathbf{\epsilon} = \mathbf{Bd}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{N}\)</span> relates d to sensor displacements as in <span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{Nd}\)</span>. For acceleration sensors use <span class="math notranslate nohighlight">\(\ddot{\mathbf{u}} = \mathbf{N}\ddot{\mathbf{d}}\)</span>. The free vibration eigenvalues, vibration modes and generalized coordinates are <span class="math notranslate nohighlight">\(\mathbf{\Lambda,\ \Phi,\ q}\)</span>. The free vibration equation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}\ddot{\mathbf{d}}\mathbf{+ Kd = 0}
+
+\]</div><span class="equation-number">(28.64)</span></div>
+<p>Separating variables with <span class="math notranslate nohighlight">\(\mathbf{d = \phi}q\)</span> gives the eigenproblem</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \mathbf{-}\omega^{2}\mathbf{M + K} \right)\mathbf{\phi = 0}
+
+\]</div><span class="equation-number">(28.65)</span></div>
+<p>Its solution gives (<span class="math notranslate nohighlight">\(\omega_{i},\ \mathbf{\phi}_{i}\)</span>). The displacement degrees of freedom are represented by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{d = \Phi q}&#92;)</span><br>where,<br><span class="math notranslate nohighlight">&#92;(\mathbf{\Phi =}\begin{bmatrix} \mathbf{\phi}_{i} &amp; \mathbf{\cdots} &amp; \mathbf{\phi}_{n} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\Lambda =}diag\begin{bmatrix} \omega_{i}^{2} &amp; \mathbf{\cdots} &amp; \omega_{n}^{2} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(28.66)</td>
+</tr>
+</table>
+</div><p>Determine the generalized coordinates <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> by solving the minimization problem</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{z}(\mathbf{q}) \right\| = \min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{\Psi q} \right\|
+
+\]</div><span class="equation-number">(28.67)</span></div>
+<p>This is a least-squares problem for q.</p>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\mathbf{z}^{\mathbf{*}}&#92;)</span></p>
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\Psi}&#92;)</span></li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(\mathbf{\Psi q} = \mathbf{z}^{\mathbf{*}}&#92;)</span> as least square sense</li>
+<li>Compute deformed shape <span class="math notranslate nohighlight">&#92;(\mathbf{d = \Phi q}&#92;)</span></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Table 28.3</strong> Least-squares procedure for deformed shape estimation</p>
+</section>
+<section id="references">
+<span id="285-references"></span><h2>28.5 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>K.-V. Yuen, S.-C. Kuok (2011), Bayesian methods for updating dynamic models, Applied Mechanics Reviews, 64(1), 010802.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-27.html" class="btn btn-neutral float-left" title="TM-27 Soil-Structure Interaction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-29.html" class="btn btn-neutral float-right" title="TM-29 Seepage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

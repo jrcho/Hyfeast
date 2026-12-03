@@ -1,0 +1,565 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.7 Fluid-Structure Interface on Nonconformal Meshes &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.7-Nonconformal-FSI-Tank.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.8 Over-Constraint Handling in an FSSI Model" href="C.8-FSSI-Over-Constraint.html" />
+    <link rel="prev" title="C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction" href="C.6-Infinite-Reservoir-Dam.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.7-Nonconformal-FSI-Tank.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.7-Nonconformal-FSI-Tank.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.7 Nonconformal FSI Tank</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model">1 Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#natural-frequencies">2 Natural Frequencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#earthquake-response">3 Earthquake Response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-the-paper">4 Differences from the Paper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-running">5 Input Files and Running</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">6 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.7 Fluid-Structure Interface on Nonconformal Meshes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-7-fluid-structure-interface-on-nonconformal-meshes">
+<span id="c7-fluid-structure-interface-on-nonconformal-meshes"></span><h1>C.7 Fluid-Structure Interface on Nonconformal Meshes<a class="headerlink" href="#c-7-fluid-structure-interface-on-nonconformal-meshes" title="Link to this heading"></a></h1>
+<p><strong>Application.</strong> For the fluid-structure interaction system of a rectangular liquid storage tank, the two interface formulations for water and tank meshes that do not match are compared with a conformal reference model. The natural frequencies (Tables 2 to 5) and the earthquake response (Tables 6 and 7) of Cho et al. (2023) are recomputed with the current hfAnalyzer.</p>
+<section id="model">
+<h2>1 Model<a class="headerlink" href="#model" title="Link to this heading"></a></h2>
+<p>The water in the tank measures <span class="math notranslate nohighlight">\(19.6\times58.8\times11.2\,\mathrm{m}\)</span> in <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> and is meshed with 8-node acoustic elements AC3D8. The <span class="math notranslate nohighlight">\(1.2\,\mathrm{m}\)</span> thick tank is meshed with 4-node shells S4F and measures <span class="math notranslate nohighlight">\(20.8\times60\times14.3\,\mathrm{m}\)</span> at its mid-surface. The water has a density of <span class="math notranslate nohighlight">\(1000\,\mathrm{kg/m^3}\)</span> and a bulk modulus of <span class="math notranslate nohighlight">\(2.1904\,\mathrm{GPa}\)</span>; the tank has an elastic modulus of <span class="math notranslate nohighlight">\(20.776\,\mathrm{GPa}\)</span>, a Poisson’s ratio of 0.17 and a density of <span class="math notranslate nohighlight">\(2300\,\mathrm{kg/m^3}\)</span>. Sloshing is ignored and the dynamic pressure at the free surface is zero. The tank bottom is fixed.</p>
+<p>The outer faces of the water lie half a wall thickness inside the shell mid-surface. The two meshes are connected with the <code class="docutils literal notranslate"><span class="pre">acousticSurface,</span> <span class="pre">solidSurface,</span> <span class="pre">density,</span> <span class="pre">radius,</span> <span class="pre">formulation</span></code> form of <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=AcousticSolidLink</span></code>. A surface made of the side and bottom faces of the water is linked to the whole tank shell surface.</p>
+<p class="caption-above"><strong>Table C.7.5</strong> Formulations and coupling methods for nonconformal fluid–structure interfaces</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interface</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">formulation</span></code></p></th>
+<th class="head"><p>Method</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code></p></td>
+<td><p>Integrates the product of the shape functions of both meshes with a high order along the fluid element faces. No extra degrees of freedom.</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code></p></td>
+<td><p>Creates a normal displacement degree of freedom at each fluid boundary node and constrains it to the point of the tank surface met along the normal.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The integration order of <code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code> is <code class="docutils literal notranslate"><span class="pre">NonsmoothIntegrationLevel</span></code> of <code class="docutils literal notranslate"><span class="pre">*Environment,</span> <span class="pre">TYPE=Control</span></code> (default 3, precision 9).</p>
+<p>In the model names, S is the tank, F is the water, the number is the approximate element size [m] and R is the reference. The reference model SR-FR meshes the tank with about <span class="math notranslate nohighlight">\(1\,\mathrm{m}\)</span> elements but with a <span class="math notranslate nohighlight">\(0.6\,\mathrm{m}\)</span> corner strip, so the water boundary nodes coincide with the tank mesh nodes along the normal. On such a conformal mesh both surfaces have the same shape functions, and <code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code> builds the same matrix as the conventional conformal interface element. The other models divide the tank and the water uniformly, so the meshes do not match at the interface.</p>
+<p class="caption-above"><strong>Table C.7.1</strong> Models</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Tank element size</p></th>
+<th class="head"><p>Tank elements (<span class="math notranslate nohighlight">\(x\times y\times z\)</span>)</p></th>
+<th class="head"><p>Water element size</p></th>
+<th class="head"><p>Water elements (<span class="math notranslate nohighlight">\(x\times y\times z\)</span>)</p></th>
+<th class="head"><p>Mesh</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR-FR</p></td>
+<td><p>1 m</p></td>
+<td><p>3,716 (22×62×14)</p></td>
+<td><p>1 m</p></td>
+<td><p>13,200 (20×60×11)</p></td>
+<td><p>Conformal</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F1-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>1 m</p></td>
+<td><p>13,200 (20×60×11)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F2-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>2 m</p></td>
+<td><p>1,800 (10×30×6)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F3-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>3 m</p></td>
+<td><p>560 (7×20×4)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F4-I/C</p></td>
+<td><p>1 m</p></td>
+<td><p>3,528 (21×60×14)</p></td>
+<td><p>4 m</p></td>
+<td><p>225 (5×15×3)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F2-I/C</p></td>
+<td><p>2 m</p></td>
+<td><p>860 (10×30×7)</p></td>
+<td><p>2 m</p></td>
+<td><p>1,800 (10×30×6)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-even"><td><p>S2-F3-I/C</p></td>
+<td><p>2 m</p></td>
+<td><p>860 (10×30×7)</p></td>
+<td><p>3 m</p></td>
+<td><p>560 (7×20×4)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F4-I/C</p></td>
+<td><p>2 m</p></td>
+<td><p>860 (10×30×7)</p></td>
+<td><p>4 m</p></td>
+<td><p>225 (5×15×3)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-even"><td><p>S3-F3-I/C</p></td>
+<td><p>3 m</p></td>
+<td><p>410 (7×20×5)</p></td>
+<td><p>3 m</p></td>
+<td><p>560 (7×20×4)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3-F4-I/C</p></td>
+<td><p>3 m</p></td>
+<td><p>410 (7×20×5)</p></td>
+<td><p>4 m</p></td>
+<td><p>225 (5×15×3)</p></td>
+<td><p>Nonconformal</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.7.1.png"><img alt="../_images/C.7.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.7.1.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.7.1</strong> Tank Shell (Gray) and Water (Blue) Meshes of (a) SR-FR and (b) S3-F4</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="natural-frequencies">
+<h2>2 Natural Frequencies<a class="headerlink" href="#natural-frequencies" title="Link to this heading"></a></h2>
+<p>The eigenvalue analyses compute the lowest modes from the mass and stiffness matrices without damping. The frequencies below are from the current code and equal the values of Tables 2 to 5 of the paper for every model to the printed digits. The error is the relative error of the first frequency <span class="math notranslate nohighlight">\(f_1\)</span> to the reference model (SR, FR, SR-FR).</p>
+<p class="caption-above"><strong>Table C.7.2</strong> Natural Frequencies of the Tank and the Water Alone (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_3\)</span></p></th>
+<th class="head"><p>Error (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR</p></td>
+<td><p>3.404</p></td>
+<td><p>3.436</p></td>
+<td><p>4.814</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1</p></td>
+<td><p>3.404</p></td>
+<td><p>3.436</p></td>
+<td><p>4.815</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-even"><td><p>S2</p></td>
+<td><p>3.416</p></td>
+<td><p>3.447</p></td>
+<td><p>4.846</p></td>
+<td><p>0.35</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3</p></td>
+<td><p>3.426</p></td>
+<td><p>3.457</p></td>
+<td><p>4.877</p></td>
+<td><p>0.65</p></td>
+</tr>
+<tr class="row-even"><td><p>FR</p></td>
+<td><p>33.06</p></td>
+<td><p>35.38</p></td>
+<td><p>41.56</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>F1</p></td>
+<td><p>33.06</p></td>
+<td><p>35.38</p></td>
+<td><p>41.56</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-even"><td><p>F2</p></td>
+<td><p>33.13</p></td>
+<td><p>35.44</p></td>
+<td><p>41.63</p></td>
+<td><p>0.21</p></td>
+</tr>
+<tr class="row-odd"><td><p>F3</p></td>
+<td><p>33.25</p></td>
+<td><p>35.56</p></td>
+<td><p>41.76</p></td>
+<td><p>0.57</p></td>
+</tr>
+<tr class="row-even"><td><p>F4</p></td>
+<td><p>33.41</p></td>
+<td><p>35.71</p></td>
+<td><p>41.94</p></td>
+<td><p>1.06</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.7.3</strong> Natural Frequencies of the Coupled System (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>I <span class="math notranslate nohighlight">\(f_1\)</span></p></th>
+<th class="head"><p>I <span class="math notranslate nohighlight">\(f_2\)</span></p></th>
+<th class="head"><p>I <span class="math notranslate nohighlight">\(f_3\)</span></p></th>
+<th class="head"><p>I error (%)</p></th>
+<th class="head"><p>C <span class="math notranslate nohighlight">\(f_1\)</span></p></th>
+<th class="head"><p>C <span class="math notranslate nohighlight">\(f_2\)</span></p></th>
+<th class="head"><p>C <span class="math notranslate nohighlight">\(f_3\)</span></p></th>
+<th class="head"><p>C error (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR-FR</p></td>
+<td><p>2.791</p></td>
+<td><p>2.871</p></td>
+<td><p>3.979</p></td>
+<td><p>-</p></td>
+<td><p>2.791</p></td>
+<td><p>2.871</p></td>
+<td><p>3.979</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F1</p></td>
+<td><p>2.791</p></td>
+<td><p>2.870</p></td>
+<td><p>3.980</p></td>
+<td><p>0.00</p></td>
+<td><p>2.790</p></td>
+<td><p>2.869</p></td>
+<td><p>3.980</p></td>
+<td><p>-0.04</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F2</p></td>
+<td><p>2.812</p></td>
+<td><p>2.891</p></td>
+<td><p>4.009</p></td>
+<td><p>0.75</p></td>
+<td><p>2.808</p></td>
+<td><p>2.888</p></td>
+<td><p>4.010</p></td>
+<td><p>0.61</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F3</p></td>
+<td><p>2.840</p></td>
+<td><p>2.920</p></td>
+<td><p>4.050</p></td>
+<td><p>1.76</p></td>
+<td><p>2.830</p></td>
+<td><p>2.911</p></td>
+<td><p>4.050</p></td>
+<td><p>1.40</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F4</p></td>
+<td><p>2.878</p></td>
+<td><p>2.957</p></td>
+<td><p>4.104</p></td>
+<td><p>3.12</p></td>
+<td><p>2.857</p></td>
+<td><p>2.940</p></td>
+<td><p>4.100</p></td>
+<td><p>2.36</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F2</p></td>
+<td><p>2.820</p></td>
+<td><p>2.900</p></td>
+<td><p>4.035</p></td>
+<td><p>1.04</p></td>
+<td><p>2.819</p></td>
+<td><p>2.899</p></td>
+<td><p>4.037</p></td>
+<td><p>1.00</p></td>
+</tr>
+<tr class="row-even"><td><p>S2-F3</p></td>
+<td><p>2.849</p></td>
+<td><p>2.929</p></td>
+<td><p>4.076</p></td>
+<td><p>2.08</p></td>
+<td><p>2.839</p></td>
+<td><p>2.921</p></td>
+<td><p>4.077</p></td>
+<td><p>1.72</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F4</p></td>
+<td><p>2.886</p></td>
+<td><p>2.965</p></td>
+<td><p>4.130</p></td>
+<td><p>3.40</p></td>
+<td><p>2.869</p></td>
+<td><p>2.951</p></td>
+<td><p>4.129</p></td>
+<td><p>2.79</p></td>
+</tr>
+<tr class="row-even"><td><p>S3-F3</p></td>
+<td><p>2.854</p></td>
+<td><p>2.935</p></td>
+<td><p>4.102</p></td>
+<td><p>2.26</p></td>
+<td><p>2.850</p></td>
+<td><p>2.931</p></td>
+<td><p>4.104</p></td>
+<td><p>2.11</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3-F4</p></td>
+<td><p>2.891</p></td>
+<td><p>2.972</p></td>
+<td><p>4.156</p></td>
+<td><p>3.58</p></td>
+<td><p>2.872</p></td>
+<td><p>2.955</p></td>
+<td><p>4.153</p></td>
+<td><p>2.90</p></td>
+</tr>
+</tbody>
+</table>
+<p>S1-F1, whose element sizes are close to the reference, is almost identical to the reference with either formulation even though its meshes do not match. The error grows as the meshes get coarser, but even the coarsest S3-F4 stays at 3.58 % (I) and 2.90 % (C). C is slightly more accurate than I for most models, but the difference is small. With an error of about 2 %, S2-F3 (860 shells, 560 fluid elements) can be used, which is far smaller than the reference model (3,716 shells, 13,200 fluid elements).</p>
+</section>
+<section id="earthquake-response">
+<h2>3 Earthquake Response<a class="headerlink" href="#earthquake-response" title="Link to this heading"></a></h2>
+<p>The north-south component of the 1940 El Centro earthquake (Caltech corrected record, peak <span class="math notranslate nohighlight">\(3.08\,\mathrm{m/s^2}\)</span>) is applied in <span class="math notranslate nohighlight">\(x\)</span> as a <code class="docutils literal notranslate"><span class="pre">SeismicRelative</span></code> load. The time step equals the record interval of <span class="math notranslate nohighlight">\(0.02\,\mathrm{s}\)</span>, the analysis lasts <span class="math notranslate nohighlight">\(53.4\,\mathrm{s}\)</span> and the default Newmark average acceleration method is used. The tank has Rayleigh damping with a 5 % damping ratio at <span class="math notranslate nohighlight">\(3.436\,\mathrm{Hz}\)</span> and <span class="math notranslate nohighlight">\(7.297\,\mathrm{Hz}\)</span>; the water has no damping. The top displacement of the tank is read at the top node at the center (<span class="math notranslate nohighlight">\(y=0\)</span>) of the wall with the larger <span class="math notranslate nohighlight">\(x\)</span>, and the bottom dynamic pressure of the water at the bottom edge node of the water next to the same wall. Peak values are positive maxima.</p>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.7.2.png"><img alt="../_images/C.7.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.7.2.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.7.2</strong> Top Displacement of the Tank and Bottom Dynamic Pressure of the Water: SR-FR and S1-F1-I/C</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.7.3.png"><img alt="../_images/C.7.3.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.7.3.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.7.3</strong> Top Displacement of the Tank and Bottom Dynamic Pressure of the Water: SR-FR and S2-F3-I/C</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.7.4</strong> Peak Values and Their Times</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Displacement time (s)</p></th>
+<th class="head"><p>Peak displacement (mm)</p></th>
+<th class="head"><p>Error (%)</p></th>
+<th class="head"><p>Pressure time (s)</p></th>
+<th class="head"><p>Peak pressure (Pa)</p></th>
+<th class="head"><p>Error (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SR-FR</p></td>
+<td><p>2.70</p></td>
+<td><p>46.125</p></td>
+<td><p>-</p></td>
+<td><p>4.50</p></td>
+<td><p>29,957</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1-F1-I</p></td>
+<td><p>2.70</p></td>
+<td><p>46.147</p></td>
+<td><p>0.05</p></td>
+<td><p>4.50</p></td>
+<td><p>29,946</p></td>
+<td><p>-0.04</p></td>
+</tr>
+<tr class="row-even"><td><p>S1-F1-C</p></td>
+<td><p>2.70</p></td>
+<td><p>46.245</p></td>
+<td><p>0.26</p></td>
+<td><p>4.50</p></td>
+<td><p>29,825</p></td>
+<td><p>-0.44</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2-F3-I</p></td>
+<td><p>2.68</p></td>
+<td><p>46.236</p></td>
+<td><p>0.24</p></td>
+<td><p>4.50</p></td>
+<td><p>29,013</p></td>
+<td><p>-3.15</p></td>
+</tr>
+<tr class="row-even"><td><p>S2-F3-C</p></td>
+<td><p>2.68</p></td>
+<td><p>46.476</p></td>
+<td><p>0.76</p></td>
+<td><p>4.50</p></td>
+<td><p>27,983</p></td>
+<td><p>-6.59</p></td>
+</tr>
+</tbody>
+</table>
+<p>The peaks and their times equal Tables 6 and 7 of the paper. The five histories saved when the paper was computed differ from the current histories by at most <span class="math notranslate nohighlight">\(4\times10^{-6}\)</span> of each history’s peak over the whole duration, which is within the printed digits of the CSV output. For S1-F1, both formulations give errors below 0.5 % in the peak displacement and pressure. For S2-F3, the pressure error grows to 3.15 % (I) and 6.59 % (C), but the error in the top displacement used for design stays below 1 %, smaller than the error in the first frequency.</p>
+</section>
+<section id="differences-from-the-paper">
+<h2>4 Differences from the Paper<a class="headerlink" href="#differences-from-the-paper" title="Link to this heading"></a></h2>
+<p>The results have not changed. The input was tidied in two respects.</p>
+<ul class="simple">
+<li><p>The paper computed the reference model with the conformal interface element. The input of this case uses <code class="docutils literal notranslate"><span class="pre">UseIntegration</span></code> on the same mesh, which, as explained above, builds the same matrix, so the frequencies and histories equal the paper.</p></li>
+<li><p>The paper text gives the elastic modulus of the tank as <span class="math notranslate nohighlight">\(2.0776\times10^{6}\,\mathrm{N/m^2}\)</span>, but the value used in the computation is <span class="math notranslate nohighlight">\(2.0776\times10^{10}\,\mathrm{Pa}\)</span>. This value reproduces the frequencies of the paper.</p></li>
+</ul>
+</section>
+<section id="input-files-and-running">
+<h2>5 Input Files and Running<a class="headerlink" href="#input-files-and-running" title="Link to this heading"></a></h2>
+<p>The inputs are in <code class="docutils literal notranslate"><span class="pre">Examples/C.7</span> <span class="pre">Nonconformal</span> <span class="pre">FSI</span> <span class="pre">Rectangular</span> <span class="pre">Tank</span></code>. Copy <code class="docutils literal notranslate"><span class="pre">rect-tank-fsi.inp</span></code> and the ground acceleration <code class="docutils literal notranslate"><span class="pre">BaseMotionX.inp</span></code> to a working folder and run with the model name as the parameter. Each run performs the eigenvalue analyses of the tank alone, the water alone and the coupled system, followed by the earthquake response analysis.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer rect-tank-fsi.inp -n 8                 # SR-FR
+hfAnalyzer rect-tank-fsi.inp -p <span class="s2">"S2-F3-C"</span> -n 8
+</pre></div>
+</div>
+<p>The natural frequencies are printed in the <code class="docutils literal notranslate"><span class="pre">Modal</span> <span class="pre">properties</span></code> tables of the console, and the histories are written to <code class="docutils literal notranslate"><span class="pre">rect-tank-fsi-&lt;model&gt;.csv</span></code>. <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code> runs the 19 models in turn. <code class="docutils literal notranslate"><span class="pre">Result/rect-tank-fsi-results.xlsx</span></code> holds the frequencies of the tables above and the histories of the figures.</p>
+</section>
+<section id="references">
+<h2>6 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Lee, J.H., Cho, K., Yoon, H. (2023), Acoustic Interface Element on Nonconformal Finite Element Mesh for Fluid-Structure Interaction Problem, <em>EESK Journal of Earthquake Engineering</em>, 27(4), 163-170. <a class="reference external" href="https://doi.org/10.5000/EESK.2023.27.4.163">https://doi.org/10.5000/EESK.2023.27.4.163</a></p></li>
+<li><p>Lee, J.H., Cho, J.-R. (2022), Simplified Analysis of Rectangular Liquid Storage Tanks Considering Fluid-Structure Interaction, <em>EESK Journal of Earthquake Engineering</em>, 26(5), 203-209.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.6-Infinite-Reservoir-Dam.html" class="btn btn-neutral float-left" title="C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.8-FSSI-Over-Constraint.html" class="btn btn-neutral float-right" title="C.8 Over-Constraint Handling in an FSSI Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

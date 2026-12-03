@@ -1,0 +1,472 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.9-FSSI-Rectangular-Tank.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.10 정상 불포화 침투해석의 수렴성과 계산효율" href="C.10-Steady-Unsaturated-Seepage.html" />
+    <link rel="prev" title="C.8 FSSI 모델의 과구속 제약 처리" href="C.8-FSSI-Over-Constraint.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.9-FSSI-Rectangular-Tank.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.9-FSSI-Rectangular-Tank.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.9 FSSI Rectangular Tank</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 결과</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 논문과 달라진 점</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-9">
+<span id="c9"></span><h1>C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답<a class="headerlink" href="#c-9" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 유연한 지반 위에 놓인 직사각형 액체저장탱크의 유체–구조물–지반 상호작용을 시간 영역에서 계산한다. 지반의 원역은 <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=FarField</span></code>의 Simple PMDL과 PMDL로, 지진 입력은 DRM 하중으로 모델링한다. 세 원역 구성의 결과를 Lee et al.(2020)의 Table 1(충격·대류 모드 진동수) 및 Table 2(벽 변위의 최대·최소값)와 비교한다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 모델<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>탱크와 물은 <a class="reference external" href="C.7-Nonconformal-FSI-Tank.html">C.7</a>의 기준 모델 SR-FR과 같다. 물은 <span class="math notranslate nohighlight">\(19.6\times58.8\times11.2\,\mathrm{m}\)</span>를 AC3D8 13,200개로, 두께 <span class="math notranslate nohighlight">\(1.2\,\mathrm{m}\)</span>의 탱크는 중앙면 기준 <span class="math notranslate nohighlight">\(20.8\times60\times14.3\,\mathrm{m}\)</span>를 S4F 3,716개로 나눈다. 물은 밀도 <span class="math notranslate nohighlight">\(1000\,\mathrm{kg/m^3}\)</span>, 체적탄성계수 <span class="math notranslate nohighlight">\(2.1904\,\mathrm{GPa}\)</span>이고, 탱크는 탄성계수 <span class="math notranslate nohighlight">\(20.776\,\mathrm{GPa}\)</span>, 포아송비 0.17, 밀도 <span class="math notranslate nohighlight">\(2300\,\mathrm{kg/m^3}\)</span>이다. 논문과 같이 바닥판은 강체로 보며, 같은 셸의 탄성계수를 1000배로 키워 근사한다. 수면은 출렁임을 고려하여 <code class="docutils literal notranslate"><span class="pre">AcousticImpedance</span></code>의 <span class="math notranslate nohighlight">\(a=1/g\)</span>로 두고, 물과 탱크는 <code class="docutils literal notranslate"><span class="pre">AcousticSolidLink</span></code>의 <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code>로 연결한다.</p>
+<p>지반은 강체 기반암 위의 두께 <span class="math notranslate nohighlight">\(H=20.364\,\mathrm{m}\)</span> 단일층이다. 밀도 <span class="math notranslate nohighlight">\(2000\,\mathrm{kg/m^3}\)</span>, 포아송비 0.333이며 전단파 속도 <span class="math notranslate nohighlight">\(V_s\)</span>를 200, 500, 1000, 2000 m/s로 바꾼다. 탄성계수는 <span class="math notranslate nohighlight">\(E=2\rho V_s^2(1+\nu)\)</span>이다. 근역 지반은 <span class="math notranslate nohighlight">\(41.6\times80.8\,\mathrm{m}\)</span>를 C3D8 64,000개(<span class="math notranslate nohighlight">\(40\times80\times20\)</span>)로 나누고, 탱크 바닥을 <code class="docutils literal notranslate"><span class="pre">NodeToSurface</span></code>로 지표면에 묶는다. 강체 지반 모델은 탱크 바닥을 고정한다.</p>
+<p class="caption-above"><strong>Table C.9.1</strong> Soil Properties</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(V_s\)</span> (m/s)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(E\)</span> (GPa)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(f_0=V_s/4H\)</span> (Hz)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>0.2133</p></td>
+<td><p>2.455</p></td>
+</tr>
+<tr class="row-odd"><td><p>500</p></td>
+<td><p>1.333</p></td>
+<td><p>6.138</p></td>
+</tr>
+<tr class="row-even"><td><p>1000</p></td>
+<td><p>5.332</p></td>
+<td><p>12.28</p></td>
+</tr>
+<tr class="row-odd"><td><p>2000</p></td>
+<td><p>21.33</p></td>
+<td><p>24.55</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id6">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.9.1.png"><img alt="../_images/C.9.1.png" class="study-figure labelled-figure" src="media/C.9.1.png" style="width: 48em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.9.1</strong> Section of the Tank and Soil at <span class="math notranslate nohighlight">\(y=0\)</span> with Simple PMDL (Far-Field Width Drawn Out of Scale)</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>원역은 근역의 네 측면에 <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=FarField</span></code>로 붙이고, 연직으로 20층으로 나눈다. 모든 구성은 <code class="docutils literal notranslate"><span class="pre">RigidBedrock</span></code>을 사용한다. Simple PMDL은 원역 끝단에 점성경계를 둔다. PMDL은 산란변위 고정 바닥 조건만 지원하므로, 같은 바닥 조건에서 두 정식화를 비교할 수 있도록 Simple PMDL에도 고정 바닥 조건을 적용한다. 벽 변위 이력에는 정식화보다 바닥 조건이 더 큰 영향을 준다. Table C.9.2의 세 구성을 각 <span class="math notranslate nohighlight">\(V_s\)</span>에 적용하며, 매개변수 세트 이름의 <code class="docutils literal notranslate"><span class="pre">&lt;v&gt;</span></code>에는 Table C.9.1의 속도 값(200, 500, 1000, 2000)을 넣는다. hfStudio의 요소망에는 근역 지반까지만 보인다.</p>
+<p class="caption-above"><strong>Table C.9.2</strong> Far-Field Configurations</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>정식화</p></th>
+<th class="head"><p>방향별 원역 셀</p></th>
+<th class="head"><p>산란변위 바닥 조건</p></th>
+<th class="head"><p>매개변수 세트</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Simple PMDL</p></td>
+<td><p>16 m 셀 10개</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FreeScatteredBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vs&lt;v&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Simple PMDL</p></td>
+<td><p>16 m 셀 10개</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FixedScatteredBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vs&lt;v&gt;-Fixed</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PMDL</p></td>
+<td><p>16 m 셀 1개 뒤에 PMDL 층</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FixedScatteredBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vs&lt;v&gt;-PMDL</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id7">
+<a class="study-figure reference internal image-reference" href="media/C.9.2.png"><img alt="../_images/C.9.2.png" class="study-figure" height="713" src="media/C.9.2.png" width="736" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.9.2</strong> Model in hfStudio with the Elements at <span class="math notranslate nohighlight">\(y\le0\)</span> Hidden, Colored by Section; Red Is the Back Face of the Shells</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>지진 입력은 1940년 El Centro 지진의 남북, 동서, 연직 성분(최대 3.08, 2.10, <span class="math notranslate nohighlight">\(1.90\,\mathrm{m/s^2}\)</span>)을 각각 <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span> 방향으로 준다. 지반 모델에서는 기반암 운동을 <code class="docutils literal notranslate"><span class="pre">*Load,</span> <span class="pre">Type=DRM</span></code>의 <code class="docutils literal notranslate"><span class="pre">Direct,</span> <span class="pre">2</span></code>로 수직 입사시키고, 경계유효하중은 해석 전에 주파수 영역에서 계산한다(<code class="docutils literal notranslate"><span class="pre">Preprocess</span></code>). 기록 뒤에 0을 덧붙여 가속도 함수를 100 s(5000개)로 두면 역 FFT의 주기가 해석시간보다 충분히 길어진다. 강체 지반 모델은 같은 가속도를 <code class="docutils literal notranslate"><span class="pre">SeismicRelative</span></code>로 준다.</p>
+<p>시간 간격은 <span class="math notranslate nohighlight">\(0.02\,\mathrm{s}\)</span>, 해석시간은 <span class="math notranslate nohighlight">\(53.4\,\mathrm{s}\)</span>이다. 탱크에는 <span class="math notranslate nohighlight">\(3.436\,\mathrm{Hz}\)</span>와 <span class="math notranslate nohighlight">\(7.297\,\mathrm{Hz}\)</span>에서 감쇠비 5 %인 Rayleigh 감쇠를, 근역 지반과 원역에는 <span class="math notranslate nohighlight">\(f_0\)</span>에서 감쇠비 5 %인 강성비례 감쇠를 준다. 물에는 감쇠를 주지 않는다.</p>
+<p>관측량은 논문과 같다. 벽 변위 <span class="math notranslate nohighlight">\(u\)</span>는 장변(<span class="math notranslate nohighlight">\(x\)</span>가 큰 벽) 중앙의 상단 <span class="math notranslate nohighlight">\(x\)</span> 변위에서 바닥판의 수평 이동과 회전에 의한 성분을 뺀 값이다. 회전각은 같은 단면의 양쪽 벽 하단 연직변위 차이를 폭 <span class="math notranslate nohighlight">\(20.8\,\mathrm{m}\)</span>로 나누어 구한다. 출렁임 높이는 <span class="math notranslate nohighlight">\(x=9.8\,\mathrm{m}\)</span>, <span class="math notranslate nohighlight">\(y=29.4\,\mathrm{m}\)</span>의 수면 동압력을 <span class="math notranslate nohighlight">\(\rho g\)</span>로 나눈 값이다. 진동수는 논문과 같이 이력의 8192점 FFT 크기에서 첨두를 찾는다.</p>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 결과<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table C.9.3</strong> Maximum and Minimum Wall Displacement (mm)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(V_s\)</span> (m/s)</p></th>
+<th class="head"><p>원역</p></th>
+<th class="head"><p>최대</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p>차이 (%)</p></th>
+<th class="head"><p>최소</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p>차이 (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>Simple PMDL, 자유 바닥</p></td>
+<td><p>184.8</p></td>
+<td><p>221.3</p></td>
+<td><p>−16.5</p></td>
+<td><p>−190.3</p></td>
+<td><p>−222.1</p></td>
+<td><p>−14.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>200</p></td>
+<td><p>Simple PMDL, 고정 바닥</p></td>
+<td><p>213.5</p></td>
+<td><p>221.3</p></td>
+<td><p>−3.5</p></td>
+<td><p>−216.4</p></td>
+<td><p>−222.1</p></td>
+<td><p>−2.6</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>PMDL</p></td>
+<td><p>212.9</p></td>
+<td><p>221.3</p></td>
+<td><p>−3.8</p></td>
+<td><p>−216.5</p></td>
+<td><p>−222.1</p></td>
+<td><p>−2.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>500</p></td>
+<td><p>Simple PMDL, 자유 바닥</p></td>
+<td><p>78.3</p></td>
+<td><p>82.4</p></td>
+<td><p>−5.0</p></td>
+<td><p>−88.9</p></td>
+<td><p>−90.8</p></td>
+<td><p>−2.0</p></td>
+</tr>
+<tr class="row-even"><td><p>500</p></td>
+<td><p>Simple PMDL, 고정 바닥</p></td>
+<td><p>82.6</p></td>
+<td><p>82.4</p></td>
+<td><p>+0.2</p></td>
+<td><p>−86.9</p></td>
+<td><p>−90.8</p></td>
+<td><p>−4.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>500</p></td>
+<td><p>PMDL</p></td>
+<td><p>82.6</p></td>
+<td><p>82.4</p></td>
+<td><p>+0.2</p></td>
+<td><p>−86.9</p></td>
+<td><p>−90.8</p></td>
+<td><p>−4.3</p></td>
+</tr>
+<tr class="row-even"><td><p>1000</p></td>
+<td><p>Simple PMDL, 자유 바닥</p></td>
+<td><p>53.4</p></td>
+<td><p>47.8</p></td>
+<td><p>+11.7</p></td>
+<td><p>−59.3</p></td>
+<td><p>−57.2</p></td>
+<td><p>+3.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>1000</p></td>
+<td><p>Simple PMDL, 고정 바닥</p></td>
+<td><p>53.4</p></td>
+<td><p>47.8</p></td>
+<td><p>+11.6</p></td>
+<td><p>−57.4</p></td>
+<td><p>−57.2</p></td>
+<td><p>+0.4</p></td>
+</tr>
+<tr class="row-even"><td><p>1000</p></td>
+<td><p>PMDL</p></td>
+<td><p>53.4</p></td>
+<td><p>47.8</p></td>
+<td><p>+11.7</p></td>
+<td><p>−57.4</p></td>
+<td><p>−57.2</p></td>
+<td><p>+0.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>2000</p></td>
+<td><p>Simple PMDL, 자유 바닥</p></td>
+<td><p>46.9</p></td>
+<td><p>37.8</p></td>
+<td><p>+24.1</p></td>
+<td><p>−54.9</p></td>
+<td><p>−49.4</p></td>
+<td><p>+11.1</p></td>
+</tr>
+<tr class="row-even"><td><p>2000</p></td>
+<td><p>Simple PMDL, 고정 바닥</p></td>
+<td><p>46.8</p></td>
+<td><p>37.8</p></td>
+<td><p>+23.7</p></td>
+<td><p>−54.7</p></td>
+<td><p>−49.4</p></td>
+<td><p>+10.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2000</p></td>
+<td><p>PMDL</p></td>
+<td><p>46.8</p></td>
+<td><p>37.8</p></td>
+<td><p>+23.7</p></td>
+<td><p>−54.7</p></td>
+<td><p>−49.4</p></td>
+<td><p>+10.7</p></td>
+</tr>
+<tr class="row-even"><td><p>강체 지반</p></td>
+<td><p>-</p></td>
+<td><p>45.3</p></td>
+<td><p>46.4</p></td>
+<td><p>−2.4</p></td>
+<td><p>−50.8</p></td>
+<td><p>−52.7</p></td>
+<td><p>−3.7</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.9.3.png"><img alt="../_images/C.9.3.png" class="study-figure labelled-figure" src="media/C.9.3.png" style="width: 43.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.9.3</strong> Wall Displacement Histories for Simple PMDL with Free (Blue) and Fixed (Orange) Scattered Bases and PMDL (Dashed Green, Overlapping Fixed-Base Simple PMDL). Dashed Red Lines Mark the Extrema in Table 2 of the Paper.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Table C.9.3에서 강체 지반의 최대·최소 변위는 논문과 4 % 이내로 일치한다. 세 원역 구성 모두 지반이 연할수록 벽 변위가 커지며, <span class="math notranslate nohighlight">\(V_s=500\,\mathrm{m/s}\)</span>에서는 논문과 5 % 이내로 일치한다. <span class="math notranslate nohighlight">\(V_s=200\,\mathrm{m/s}\)</span>에서 논문 대비 최대·최소 변위의 차이는 Simple PMDL의 자유 바닥에서 각각 −16.5 %, −14.3 %, 고정 바닥에서 −3.5 %, −2.6 %, PMDL에서 −3.8 %, −2.5 %이다. <span class="math notranslate nohighlight">\(V_s\)</span>가 커지면 이 사례의 변위는 강체 지반 값에 가까워진다. 논문의 <span class="math notranslate nohighlight">\(V_s=2000\,\mathrm{m/s}\)</span> 최대 변위는 논문의 강체 지반 값보다 19 % 작다. 이 사례의 최대 변위는 논문보다 <span class="math notranslate nohighlight">\(V_s=1000\,\mathrm{m/s}\)</span>에서 약 12 %, <span class="math notranslate nohighlight">\(V_s=2000\,\mathrm{m/s}\)</span>에서 약 24 % 크다.</p>
+<p>PMDL과 고정 바닥 Simple PMDL의 벽 변위 이력 간 최대 절대 차이는 고정 바닥 Simple PMDL의 최대 절대 변위를 기준으로 <span class="math notranslate nohighlight">\(V_s=200\)</span>, 500, 1000, 2000 m/s에서 각각 1.05 %, 0.23 %, 0.12 %, 0.03 %이다. Simple PMDL에서 자유 바닥과 고정 바닥의 이력을 같은 기준으로 비교하면 차이는 각각 52.1 %, 15.2 %, 5.2 %, 1.0 %로, 지반이 단단해질수록 바닥 조건의 영향이 줄어든다.</p>
+<p>바닥판을 탄성 셸로 두면 <span class="math notranslate nohighlight">\(V_s=2000\,\mathrm{m/s}\)</span>의 최대 변위가 65.8 mm로 강체 지반보다 45 % 커진다. 지반에는 바닥판 절점의 병진 자유도만 묶이므로 바닥판이 휘면서 벽 하단의 회전이 덜 구속되기 때문이다. 강체 지반 모델에서 바닥의 회전 고정만 풀어도 63.1 mm가 된다. 논문과 비교하려면 바닥판을 강체로 두어야 한다.</p>
+<p class="caption-above"><strong>Table C.9.4</strong> Peak Frequencies of the Wall Displacement (Hz)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(V_s\)</span> (m/s)</p></th>
+<th class="head"><p>원역</p></th>
+<th class="head"><p>가장 큰 두 첨두 (큰 순)</p></th>
+<th class="head"><p>논문 값 부근의 첨두</p></th>
+<th class="head"><p>논문 Table 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>Simple PMDL, 자유 바닥</p></td>
+<td><p>2.460, 2.502</p></td>
+<td><p>2.502</p></td>
+<td><p>2.502</p></td>
+</tr>
+<tr class="row-odd"><td><p>200</p></td>
+<td><p>Simple PMDL 고정 바닥, PMDL</p></td>
+<td><p>2.209, 2.161</p></td>
+<td><p>2.502</p></td>
+<td><p>2.502</p></td>
+</tr>
+<tr class="row-even"><td><p>500</p></td>
+<td><p>Simple PMDL, 자유 바닥</p></td>
+<td><p>2.661, 2.844</p></td>
+<td><p>3.070, 5.933</p></td>
+<td><p>3.076, 5.933</p></td>
+</tr>
+<tr class="row-odd"><td><p>500</p></td>
+<td><p>Simple PMDL 고정 바닥, PMDL</p></td>
+<td><p>2.844, 2.661</p></td>
+<td><p>3.070, 5.933</p></td>
+<td><p>3.076, 5.933</p></td>
+</tr>
+<tr class="row-even"><td><p>1000</p></td>
+<td><p>세 구성 모두</p></td>
+<td><p>2.844, 2.795</p></td>
+<td><p>3.070</p></td>
+<td><p>3.076</p></td>
+</tr>
+<tr class="row-odd"><td><p>2000</p></td>
+<td><p>세 구성 모두</p></td>
+<td><p>2.844, 2.795</p></td>
+<td><p>3.070</p></td>
+<td><p>3.076</p></td>
+</tr>
+<tr class="row-even"><td><p>강체 지반</p></td>
+<td><p>-</p></td>
+<td><p>2.844, 2.795</p></td>
+<td><p>3.070</p></td>
+<td><p>3.064</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.9.4.png"><img alt="../_images/C.9.4.png" class="study-figure labelled-figure" src="media/C.9.4.png" style="width: 45.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.9.4</strong> Wall Displacement FFT Magnitudes Scaled to Their Respective Maxima for Simple PMDL with Free (Blue) and Fixed (Orange) Scattered Bases and PMDL (Dashed Green, Overlapping Fixed-Base Simple PMDL). Red Triangles Mark the Frequencies in Table 1 of the Paper.</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Table C.9.4에서 <span class="math notranslate nohighlight">\(V_s=200\,\mathrm{m/s}\)</span>의 가장 큰 두 첨두는 자유 바닥에서 2.460, 2.502 Hz, 두 고정 바닥 구성에서 2.209, 2.161 Hz이다. 논문의 2.502 Hz와 같은 위치에 세 구성 모두 국소 첨두가 있다. 그 크기는 고정 바닥 Simple PMDL에서 가장 큰 첨두의 47 %, PMDL에서 48 %이다. <span class="math notranslate nohighlight">\(V_s=500\,\mathrm{m/s}\)</span>에서는 자유 바닥의 2.661 Hz와 2.844 Hz 두 첨두가 고정 바닥 구성에서 크기 순서가 바뀌며, 세 구성 모두 논문과 같은 5.933 Hz에 국소 첨두가 있다. <span class="math notranslate nohighlight">\(V_s\ge1000\,\mathrm{m/s}\)</span>와 강체 지반의 가장 큰 두 첨두는 2.844, 2.795 Hz로, <a class="reference external" href="C.7-Nonconformal-FSI-Tank.html">C.7</a>의 같은 탱크 고유진동수 2.791, 2.871 Hz에 가깝다. <span class="math notranslate nohighlight">\(V_s\ge500\,\mathrm{m/s}\)</span>와 강체 지반에서는 논문의 3.064, 3.076 Hz 부근인 3.070 Hz에도 국소 첨두가 있다. 3.07 Hz와 5.93 Hz는 입력한 남북 성분 가속도의 FFT에도 첨두가 있는 진동수로, 응답의 FFT 첨두만으로 고른 진동수는 입력 기록의 영향을 받는다.</p>
+<p>세 원역 구성과 강체 지반에서 출렁임 높이의 대류 모드 첨두는 모두 0.0854 Hz와 0.1892 Hz로, 논문(<span class="math notranslate nohighlight">\(V_s=200\,\mathrm{m/s}\)</span>)의 0.0855 Hz, 0.195 Hz와 비슷하다. 출렁임 높이의 최대 절대값은 1.21~1.28 m이다.</p>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 논문과 달라진 점<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>논문의 물은 비압축성으로 가정한 사용자 요소이고, 이 사례의 물은 체적탄성계수 <span class="math notranslate nohighlight">\(2.1904\,\mathrm{GPa}\)</span>의 압축성 AC3D8이다.</p></li>
+<li><p>논문의 근역 지반은 <span class="math notranslate nohighlight">\(84\times42\times20\)</span> 분할이고, 이 사례는 <span class="math notranslate nohighlight">\(40\times80\times20\)</span>이다.</p></li>
+<li><p>논문은 지반의 감쇠를 밝히지 않았다. 이 사례는 <span class="math notranslate nohighlight">\(f_0\)</span>에서 5 %로 둔다.</p></li>
+</ul>
+</section>
+<section id="id4">
+<span id="_4"></span><h2>4 입력 파일과 실행<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">Examples/C.9</span> <span class="pre">FSSI</span> <span class="pre">Rectangular</span> <span class="pre">Tank</span></code>에 있다. 입력과 지반가속도 <code class="docutils literal notranslate"><span class="pre">ElCentro3.inp</span></code>를 작업 폴더로 복사한 뒤 실행한다. <code class="docutils literal notranslate"><span class="pre">tank-surface.inp</span></code>는 <code class="docutils literal notranslate"><span class="pre">-p</span></code>에 Table C.9.2의 <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> 이름을 받는다. 예를 들어 <span class="math notranslate nohighlight">\(V_s=500\,\mathrm{m/s}\)</span>에는 <code class="docutils literal notranslate"><span class="pre">Vs500</span></code>, <code class="docutils literal notranslate"><span class="pre">Vs500-Fixed</span></code>, <code class="docutils literal notranslate"><span class="pre">Vs500-PMDL</span></code>을 사용한다. 다음 명령은 강체 지반과 <span class="math notranslate nohighlight">\(V_s=500\,\mathrm{m/s}\)</span>의 PMDL 모델을 실행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer tank-rigid.inp -n 8 -s
+hfAnalyzer tank-surface.inp -p <span class="s2">"Vs500-PMDL"</span> -n 8 -s
+</pre></div>
+</div>
+<p>이력은 <code class="docutils literal notranslate"><span class="pre">tank-rigid.csv</span></code>와 <code class="docutils literal notranslate"><span class="pre">tank-surface-&lt;이름&gt;.csv</span></code>(예: <code class="docutils literal notranslate"><span class="pre">tank-surface-Vs500-PMDL.csv</span></code>)에 출력된다. <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>은 강체 지반과 열두 지반 모델을 차례로 실행한다. <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">8</span></code>로 한 번에 최대 두 해석을 실행한 측정에서 모델당 경과 시간은 강체 지반 5분 34초, 자유 바닥 Simple PMDL 약 66~95분, 고정 바닥 Simple PMDL 약 73~76분, PMDL 약 113~118분이었다. <code class="docutils literal notranslate"><span class="pre">Result/tank-fssi-results.xlsx</span></code>에는 모델 목록, 벽 변위와 출렁임 높이의 이력, 논문 Table 1, 2의 값이 있다.</p>
+</section>
+<section id="id5">
+<span id="_5"></span><h2>5 참고문헌<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Lee, J.H., Cho, J.-R., Han, S.-W. (2020), Time-Domain Earthquake Response Analysis of Rectangular Liquid Storage Tank Considering Fluid-Structure-Soil Interaction, <em>Journal of the Computational Structural Engineering Institute of Korea</em>, 33(6), 383-390. <a class="reference external" href="https://doi.org/10.7734/COSEIK.2020.33.6.383">https://doi.org/10.7734/COSEIK.2020.33.6.383</a></p></li>
+<li><p>Lee, J.H. (2018), Practical Numerical Model for Nonlinear Analyses of Wave Propagation and Soil-Structure Interaction in Infinite Poroelastic Media, <em>Journal of the Earthquake Engineering Society of Korea</em>, 22(7), 379-390.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.8-FSSI-Over-Constraint.html" class="btn btn-neutral float-left" title="C.8 FSSI 모델의 과구속 제약 처리" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.10-Steady-Unsaturated-Seepage.html" class="btn btn-neutral float-right" title="C.10 정상 불포화 침투해석의 수렴성과 계산효율" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

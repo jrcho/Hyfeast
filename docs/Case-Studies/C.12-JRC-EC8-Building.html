@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.12 JRC 철근콘크리트 사무동의 내진 응답 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.12-JRC-EC8-Building.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="User Material (UMAT)" href="../User-Material/1-Overview.html" />
+    <link rel="prev" title="C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과" href="C.11-Cable-Stayed-Footbridge.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.12-JRC-EC8-Building.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.12-JRC-EC8-Building.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.12 JRC EC8 Building</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 구조 평면과 해석 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 고유주기와 모드 형상</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 설계스펙트럼과 밑면전단력</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4 층간변위와 우발비틀림</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5 재현 파일</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">6 참고문헌</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.12 JRC 철근콘크리트 사무동의 내진 응답</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-12-jrc">
+<span id="c12-jrc"></span><h1>C.12 JRC 철근콘크리트 사무동의 내진 응답<a class="headerlink" href="#c-12-jrc" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 유럽연합 집행위원회 공동연구센터(Joint Research Centre, JRC)가 발간한 Eurocode 8 설계예의 지상 6층·지하 2층 사무동을 HYFEAST로 재구성했다. 동일 건물에 대해 보고서가 제시한 ETABS 해석과 비교하면 첫 6개 고유주기는 원문 표시 정밀도(0.01초)에서 모두 일치하고, 밑면전단력 차이는 두 방향 모두 0.34% 이내다. 질량중심의 X방향 층간변위는 전 층에서 JRC 표보다 3.4~4.8% 작았고 최대 절대차는 1.05 mm였다. Y방향은 모든 층에서 0.47 mm 이내로 일치했다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 구조 평면과 해석 모델<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>원전의 평면에서 두 층군의 외곽과 벽체 배치를 비교할 수 있다. 지상부에서 중앙 U형 코어의 개구 방향과 주변 전단벽의 위치를 확인한 뒤, 아래 골조 평면에서 대응하는 등가 부재축을 찾을 수 있다.</p>
+<figure class="align-center" id="id7">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.12.1a.png"><img alt="../_images/C.12.1a.png" class="study-figure labelled-figure" src="media/C.12.1a.png" style="width: 56em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.12.1(a)</strong> 지하층(왼쪽)과 지상층(오른쪽)의 설계 평면. P. Fajfar·M. Kreslin, JRC 68411, 그림 2.1.1, © European Union, 2012.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>지상 평면은 30 m × 14 m이고 지하층은 한쪽으로 7 m 더 넓다. 지표면을 기준으로 기초는 −6 m, 지붕은 +19 m에 있다. 지상 1층 층고는 4 m, 그 위 다섯 층의 층고는 각각 3 m다. 지하 2층 바닥을 고정하고 각 층에 강체 다이어프램을 두어 수평 병진 두 성분과 수직축 회전을 연결했다. 그림 C.12.1(b)의 주황색은 벽체를 대신하는 선요소의 축이다. 오른쪽 평면의 별표가 지상층 응답을 읽는 질량중심이다.</p>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.12.1.png"><img alt="../_images/C.12.1.png" class="study-figure labelled-figure" src="media/C.12.1.png" style="width: 46em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.12.1(b)</strong> 입력 파일에서 그린 3차원 골조와 지상 1층 평면. 지하 외벽과 지상 전단벽·코어를 등가 선요소로 나타냈다.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>보·기둥·벽체에 3차원 Timoshenko 보 요소를 사용했다. 콘크리트 탄성계수는 31 GPa, 포아송비는 0이다. 비균열 단면에 대해 휨·전단강성은 50%, 비틀림강성은 10%를 적용했다. 보고서 그림 2.2.2의 보 유효폭을 사용하고 U형 코어는 세 직사각형의 도심 단면으로 환산했다. 지상층의 병진질량과 회전관성은 각 층 질량중심에 집중시켰다. JRC 표 2.1.1의 층별 질량을 합하면 2,364 t이며, 입력에는 이 값을 사용했다. 표에 인쇄된 합계는 2,362 t이다.</p>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 고유주기와 모드 형상<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>1차 모드는 X방향 병진, 2차 모드는 Y방향 병진이 지배적이다. 3차 모드에서는 바닥 평면이 수직축 주위로 회전한다. 그림 C.12.2는 hfStudio에서 각 모드의 변형 형상과 변형 전 골조를 겹쳐 본 것이다. 색은 각 모드 안에서 절점 변위의 상대적인 크기를 나타낸다.</p>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.12.2.png"><img alt="../_images/C.12.2.png" class="study-figure labelled-figure" src="media/C.12.2.png" style="width: 52em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.12.2</strong> hfStudio로 본 1~3차 모드 형상. 왼쪽부터 X방향 병진, Y방향 병진, 비틀림이다.</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.12.1</strong> 첫 여섯 모드의 고유주기 비교</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>고유주기 (s)</p></th>
+<th class="head text-right"><p>1차</p></th>
+<th class="head text-right"><p>2차</p></th>
+<th class="head text-right"><p>3차</p></th>
+<th class="head text-right"><p>4차</p></th>
+<th class="head text-right"><p>5차</p></th>
+<th class="head text-right"><p>6차</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HYFEAST</p></td>
+<td class="text-right"><p>0.9178</p></td>
+<td class="text-right"><p>0.6790</p></td>
+<td class="text-right"><p>0.5078</p></td>
+<td class="text-right"><p>0.2223</p></td>
+<td class="text-right"><p>0.1522</p></td>
+<td class="text-right"><p>0.1204</p></td>
+</tr>
+<tr class="row-odd"><td><p>JRC 표 2.5.1</p></td>
+<td class="text-right"><p>0.92</p></td>
+<td class="text-right"><p>0.68</p></td>
+<td class="text-right"><p>0.51</p></td>
+<td class="text-right"><p>0.22</p></td>
+<td class="text-right"><p>0.15</p></td>
+<td class="text-right"><p>0.12</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 설계스펙트럼과 밑면전단력<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>두 수평방향에 감쇠비 5%인 Eurocode 8 Type 1 설계스펙트럼을 적용했다. 지반 B, 설계지반가속도 <span class="math notranslate nohighlight">\(a_g=0.25g\)</span>, 지반계수 <span class="math notranslate nohighlight">\(S=1.2\)</span>, 거동계수 <span class="math notranslate nohighlight">\(q=3\)</span>이며 전이주기는 0.15, 0.50, 2.00초다. X방향 지배모드의 주기는 Y방향보다 길어 더 낮은 설계가속도에 놓인다.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.12.3.png"><img alt="../_images/C.12.3.png" class="study-figure labelled-figure" src="media/C.12.3.png" style="width: 39em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.12.3</strong> 입력한 수평 설계스펙트럼과 첫 세 모드의 위치.</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>18개 모드 각각에서 기초 절점의 수평반력을 부호를 유지해 합산한 뒤, 가진 방향별로 완전이차조합(CQC)을 적용했다. X방향 밑면전단력은 2,688.14 kN(JRC 2,693 kN), Y방향은 3,440.48 kN(JRC 3,452 kN)이다. JRC 대비 차이는 각각 −0.18%, −0.33%이다.</p>
+<figure class="align-center" id="id11">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.12.4.png"><img alt="../_images/C.12.4.png" class="study-figure labelled-figure" src="media/C.12.4.png" style="width: 39em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.12.4</strong> 방향별 밑면전단력. 회색 선은 JRC 표 2.5.3에서 지배모드 유효질량과 총질량으로 구한 하한·상한 추정값이다.</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<span id="_4"></span><h2>4 층간변위와 우발비틀림<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>우발편심(accidental eccentricity)은 층 질량중심의 위치가 예상과 다를 수 있어 설계에서 가정하는 편심거리다. 이 거리만큼 수평 지진력의 작용선이 어긋나 층을 수직축 주위로 돌리는 효과를 우발비틀림(accidental torsion)이라 한다. 이 예제에서 X방향 지진력의 우발편심은 직교 치수 14 m의 5%인 0.70 m이고, Y방향 지진력의 우발편심은 30 m의 5%인 1.50 m이다.</p>
+<p>각 모드에서 같은 평면 위치의 상·하층 변위 차를 먼저 구했다. 이를 가진 방향별로 CQC 조합하고, 두 방향의 응답을 제곱합제곱근(SRSS)으로 조합했다. JRC §2.5.3의 방법 1에 따라 정적 우발비틀림으로 인한 층간변위의 최대 절댓값을 더한 뒤 <span class="math notranslate nohighlight">\(q=3\)</span>을 곱했다. 이 건물에서는 Y방향 지진력에 1.50 m 편심을 적용할 때의 수직축 모멘트가 지배한다(JRC 표 2.5.2). 1층에서 지붕까지 329, 559, 799, 1,039, 1,278, 1,426 kN·m를 각 층에 동시에 가했다. 선형 정적해석이므로 이 응답의 절댓값으로 양·음 부호의 포락을 구했다. 표의 ‘전’과 ‘후’는 모두 <span class="math notranslate nohighlight">\(q\)</span>를 적용한 설계층간변위다. JRC 표 2.5.5는 우발비틀림을 포함한 값만 제시한다.</p>
+<figure class="align-center" id="id12">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.12.5.png"><img alt="../_images/C.12.5.png" class="study-figure labelled-figure" src="media/C.12.5.png" style="width: 42em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.12.5</strong> 우발비틀림을 포함한 지상 1층부터 지붕층까지의 질량중심 층간변위.</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.12.2</strong> 질량중심의 층별 X·Y 방향 층간변위 비교</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>층</p></th>
+<th class="head text-right"><p>X 적용 전 (mm)</p></th>
+<th class="head text-right"><p>X 적용 후 (mm)</p></th>
+<th class="head text-right"><p>JRC X (mm)</p></th>
+<th class="head text-right"><p>Y 적용 전·후 (mm)</p></th>
+<th class="head text-right"><p>JRC Y (mm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td class="text-right"><p>19.05</p></td>
+<td class="text-right"><p>19.15</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>10.03</p></td>
+<td class="text-right"><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td class="text-right"><p>19.16</p></td>
+<td class="text-right"><p>19.33</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>12.94</p></td>
+<td class="text-right"><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td class="text-right"><p>20.76</p></td>
+<td class="text-right"><p>20.95</p></td>
+<td class="text-right"><p>22</p></td>
+<td class="text-right"><p>15.53</p></td>
+<td class="text-right"><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td class="text-right"><p>20.88</p></td>
+<td class="text-right"><p>21.05</p></td>
+<td class="text-right"><p>22</p></td>
+<td class="text-right"><p>16.67</p></td>
+<td class="text-right"><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td class="text-right"><p>20.00</p></td>
+<td class="text-right"><p>20.14</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>16.78</p></td>
+<td class="text-right"><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p>6 (지붕)</p></td>
+<td class="text-right"><p>18.26</p></td>
+<td class="text-right"><p>18.35</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>16.25</p></td>
+<td class="text-right"><p>16</p></td>
+</tr>
+</tbody>
+</table>
+<p>X방향은 여섯 층 모두 보고서보다 작고, 가장 큰 차이는 3층에서 1.05 mm이다. 우발비틀림으로 증가한 양은 층당 0.10~0.19 mm이고 Y방향 질량중심에서는 표시 자릿수에서 0이다. 이 모델은 Y축을 기준으로 좌우 대칭이어서 강성중심과 질량중심이 같은 Y방향 직선 위에 있다. 따라서 정적 비틀림에 의한 질량중심의 병진은 X방향에 나타난다. 지붕 질량중심의 X방향 총 설계변위는 118.82 mm로 JRC 표 2.5.4의 118 mm보다 0.7% 크다. 지붕변위와 각 층의 최대 층간변위는 각각 모드 조합으로 구하므로 층간변위를 단순 합산하지 않는다.</p>
+</section>
+<section id="id5">
+<span id="_5"></span><h2>5 재현 파일<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>예제 폴더는 <code class="docutils literal notranslate"><span class="pre">Examples/C.12</span> <span class="pre">JRC</span> <span class="pre">EC8</span> <span class="pre">Building</span></code>이다. HYFEAST 실행 환경에서 이 폴더의 <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">jrc.inp</span></code>로 결과를 생성한다. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">compare.py</span> <span class="pre">jrc.hdb</span></code>는 주기·밑면전단력·층간변위를, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">compare.py</span> <span class="pre">jrc.hdb</span> <span class="pre">--torsion</span></code>은 우발비틀림 적용 전후를 출력한다. 후처리에는 NumPy와 h5py가 필요하다.</p>
+</section>
+<section id="id6">
+<span id="_6"></span><h2>6 참고문헌<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Fajfar, P. &amp; Kreslin, M. (2012). <a class="reference external" href="https://doi.org/10.2788/91658"><em>Eurocode 8: Seismic Design of Buildings – Worked Examples</em></a>, Ch. 2. JRC 68411.</p></li>
+<li><p>Fajfar, P. &amp; Kreslin, M. (2011). <a class="reference external" href="https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/S3_EC8-Lisbon_P%20FAJFAR.pdf"><em>Modelling and Analysis (Chapter 4 of EC8-1)</em></a>. Eurocode 8 Workshop, Lisbon.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.11-Cable-Stayed-Footbridge.html" class="btn btn-neutral float-left" title="C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../User-Material/1-Overview.html" class="btn btn-neutral float-right" title="User Material (UMAT)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

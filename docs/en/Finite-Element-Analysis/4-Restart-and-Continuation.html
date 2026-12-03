@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Restart &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Finite-Element-Analysis/4-Restart-and-Continuation.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="FE Commands" href="../FE-Commands/1-Introduction.html" />
+    <link rel="prev" title="2.2 Files and Results" href="../hfAnalyzer/3.2-Files-and-Results.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Finite-Element-Analysis/4-Restart-and-Continuation.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Finite-Element-Analysis/4-Restart-and-Continuation.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="1-Overview.html">FE Tools</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../hfStudio/2.1-Overview.html">1. hfStudio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hfAnalyzer/Overview.html">2. hfAnalyzer</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3. Restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#operations">3.1 Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#saved-states">3.2 Saved states</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#supported-step-types">3.2.1 Supported Step types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selecting-a-parent">3.2.2 Selecting a parent</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#continuing-an-existing-analysis">3.3 Continuing an existing analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#hfanalyzer">3.3.1 hfAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hfstudio">3.3.2 hfStudio</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#creating-a-path-from-a-saved-state">3.4 Creating a path from a saved state</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">3.4.1 hfAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">3.4.2 hfStudio</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-path-and-result-scope">3.5 Multi-path and result scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-preservation-and-execution-outcome">3.6 File preservation and execution outcome</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#a-leftover-temporary-hdb">3.6.1 A leftover temporary HDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#external-files-and-exit-codes">3.6.2 External files and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#related-documentation">3.7 Related documentation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="1-Overview.html">FE Tools</a></li>
+      <li class="breadcrumb-item active">3. Restart</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="restart">
+<h1>3. Restart<a class="headerlink" href="#restart" title="Link to this heading"></a></h1>
+<p>Restart uses the model, results and analysis states stored in an HDB to continue a calculation or create a new analysis path. hfAnalyzer and hfStudio use the same HDB and saved states. This chapter describes their common behavior and file rules. For runnable examples, see <a class="reference external" href="../Tutorials/6-Restart.html">Tutorial 6. Restart</a>; for input syntax, see <a class="reference external" href="../FE-Commands/16-Modelling.html#restart">*Restart</a> and <a class="reference external" href="../FE-Commands/14-Step.html#restart-point">*RestartPoint</a>.</p>
+<section id="operations">
+<h2>3.1 Operations<a class="headerlink" href="#operations" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table 3.1</strong> Programs and execution scope for restart operations</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>hfAnalyzer</p></th>
+<th class="head"><p>hfStudio</p></th>
+<th class="head"><p>Execution scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Continue an existing analysis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">A.hdb</span></code></p></td>
+<td><p><strong>Run Analysis / Continue HDB Analysis</strong></p></td>
+<td><p>Unstarted analyses in the embedded plan, or remaining increments of an interrupted Step</p></td>
+</tr>
+<tr class="row-odd"><td><p>Create a path from a saved state</p></td>
+<td><p>Run a separate inp beginning with <code class="docutils literal notranslate"><span class="pre">*Restart</span></code></p></td>
+<td><p>Add Steps with the Step panel in postprocessing, then <strong>Restart</strong></p></td>
+<td><p>New Steps from the selected parent state and runnable unstarted paths</p></td>
+</tr>
+</tbody>
+</table>
+<p>Continuation preserves completed Steps and performs the remaining calculation. Creating a path selects a completed parent or published saved point and adds newly named Steps and definitions in a separate HDB. Creating a path does not automatically continue the original interrupted Step.</p>
+<p>Extracting the embedded input to a separate inp and running it performs a fresh calculation from the beginning. It is distinct from both saved-state operations.</p>
+</section>
+<section id="saved-states">
+<h2>3.2 Saved states<a class="headerlink" href="#saved-states" title="Link to this heading"></a></h2>
+<p>A saved state includes the element, material and analysis-control state required to restore the calculation. Result frames and output fields alone do not constitute a restart state. An HDB may be readable while continuation or parent selection is rejected because execution records or eligible states are missing.</p>
+<p>Request selectable saved points under an incremental Step as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*RestartPoint, Time=0.2, 0.4, 0.6:1.0:0.1
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Only actual converged positions are saved. Lists and <code class="docutils literal notranslate"><span class="pre">start:end:spacing</span></code> can be combined.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Uniform</span></code> and <code class="docutils literal notranslate"><span class="pre">Given</span></code> require positions on increment boundaries. <code class="docutils literal notranslate"><span class="pre">Auto</span></code> splits increments at requested positions.</p></li>
+<li><p>All requested converged points and final convergence are retained. Referenced or copied eligible states also remain; identical states are listed once.</p></li>
+<li><p>While calculation continues, Restart states are written to the HDB only at positions requested by <code class="docutils literal notranslate"><span class="pre">Time</span></code>. Normal completion, a user stop or convergence failure saves the last valid converged state. Failed trial states cannot be selected as convergence.</p></li>
+<li><p>After a power loss, crash or forced process termination, continuation from the last saved point is possible only if the working HDB is readable and its saved state validates. An unusable working copy cannot provide recovery; select the preserved original. Request closer recovery points with a <code class="docutils literal notranslate"><span class="pre">Time</span></code> list or range when needed.</p></li>
+<li><p>Output fields and <code class="docutils literal notranslate"><span class="pre">OutFreq</span></code>/<code class="docutils literal notranslate"><span class="pre">OutTime</span></code> spacing are independent of saved-state selection. A result frame does not by itself make that position an eligible Restart parent.</p></li>
+</ul>
+<section id="supported-step-types">
+<span id="421-supported-step-types"></span><h3>3.2.1 Supported Step types<a class="headerlink" href="#supported-step-types" title="Link to this heading"></a></h3>
+<p class="caption-above"><strong>Table 3.2</strong> State storage and continuation support by step type</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step type</p></th>
+<th class="head"><p>Requested position saving</p></th>
+<th class="head"><p>Continuing the same interrupted Step</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Static Standard/Quasi/Arclength</p></td>
+<td><p>Supported</p></td>
+<td><p>Continue from the last saved convergence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time-domain Dynamic, direct/modal</p></td>
+<td><p>Supported</p></td>
+<td><p>Continue from the last saved convergence</p></td>
+</tr>
+<tr class="row-even"><td><p>Steady/transient Seepage</p></td>
+<td><p>Supported</p></td>
+<td><p>Continue from the last saved convergence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frequency/ResponseSpectrum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Time</span></code> rejected</p></td>
+<td><p>Recalculate that Step from its saved entry state</p></td>
+</tr>
+<tr class="row-even"><td><p>ModelUpdating Static/Modal/Bayesian, ShapeEstimation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Time</span></code> rejected</p></td>
+<td><p>Recalculate that estimation Step from its saved entry state</p></td>
+</tr>
+<tr class="row-odd"><td><p>PostStep/PerformanceEvaluation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Time</span></code> rejected</p></td>
+<td><p>Reevaluate required postprocessing from results; not physical parents</p></td>
+</tr>
+<tr class="row-even"><td><p>Buckling/frequency-domain Dynamic</p></td>
+<td><p>Unsupported</p></td>
+<td><p>HDB continuation unsupported</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="selecting-a-parent">
+<span id="422"></span><h3>3.2.2 Selecting a parent<a class="headerlink" href="#selecting-a-parent" title="Link to this heading"></a></h3>
+<p class="caption-above"><strong>Table 3.3</strong> Parent-state selectors and the states they select</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Specification</p></th>
+<th class="head"><p>Selected state</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Prev=B</span></code></p></td>
+<td><p>Normal completion of B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Prev=last&#64;B</span></code></p></td>
+<td><p>B’s actual last saved convergence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Prev=0.4&#64;B</span></code></p></td>
+<td><p>B’s published saved point at exactly progress coordinate 0.4</p></td>
+</tr>
+</tbody>
+</table>
+<p>The first two select the same state for completed B. For failed or interrupted B, specify a saved convergence explicitly. Missing or ambiguous positions are errors; no nearest-state substitution or interpolation occurs. Numeric 1.0 is not an alias for completion.</p>
+<p>These forms work in ordinary inputs as well as Restart inputs. In an ordinary input, B runs first in the same analysis and the child Step starts from the state B saved. The 0.4 of <code class="docutils literal notranslate"><span class="pre">Prev=0.4&#64;B</span></code> must then be listed in B’s <code class="docutils literal notranslate"><span class="pre">*RestartPoint,</span> <span class="pre">Time=</span></code>; otherwise the input is rejected before calculation. Input extracted from an HDB with Steps started from a saved state, and the model left by <strong>Unlock Model</strong> in hfStudio, are ordinary inputs of this form and can be recalculated from the beginning.</p>
+<p>Numeric coordinates mean Step pseudo-time for Static Standard/steady Seepage, progress in <code class="docutils literal notranslate"><span class="pre">TUnit</span></code> for Static Quasi/transient Seepage, and normalized arclength progress for Static Arclength. Arclength progress is not the load factor. Time-domain Dynamic uses the global <code class="docutils literal notranslate"><span class="pre">UnitSystem</span></code> time unit, which must match the source HDB in the Restart input and included files. Frequency, ResponseSpectrum and estimation Steps allow only completed parent states.</p>
+</section>
+</section>
+<section id="continuing-an-existing-analysis">
+<span id="continue"></span><h2>3.3 Continuing an existing analysis<a class="headerlink" href="#continuing-an-existing-analysis" title="Link to this heading"></a></h2>
+<section id="hfanalyzer">
+<span id="431-hfanalyzer"></span><h3>3.3.1 hfAnalyzer<a class="headerlink" href="#hfanalyzer" title="Link to this heading"></a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="n">A</span><span class="p">.</span><span class="n">hdb</span> <span class="n">-k</span>
+<span class="n">hfAnalyzer</span> <span class="n">A</span><span class="p">.</span><span class="n">hdb</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-k</span></code> checks without copying files or calculating. For each unfinished Step it shows where the run continues, as in <code class="docutils literal notranslate"><span class="pre">Continue</span> <span class="pre">plan:</span> <span class="pre">Preload</span> <span class="pre">-</span> <span class="pre">continue</span> <span class="pre">from</span> <span class="pre">0.55</span></code>, and it warns when an <code class="docutils literal notranslate"><span class="pre">A.tmp.hdb</span></code> is left. Execution copies the entire source to <code class="docutils literal notranslate"><span class="pre">A.tmp.hdb</span></code> and performs the remaining calculation there. The source is replaced only after normal termination and successful HDB saving. Convergence failure and normal user stop also update the source when their valid states have been saved. A crash, forced termination or save failure preserves the source.</p>
+<p>To preserve the source and continue in another HDB:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="n">A</span><span class="p">.</span><span class="n">hdb</span> <span class="n">-o</span> <span class="n">B</span>
+</pre></div>
+</div>
+<p>The entire source is copied to <code class="docutils literal notranslate"><span class="pre">B.hdb</span></code> for calculation; <code class="docutils literal notranslate"><span class="pre">A.hdb</span></code> remains unchanged. An existing <code class="docutils literal notranslate"><span class="pre">B.hdb</span></code> is rejected. A completed HDB is unchanged without <code class="docutils literal notranslate"><span class="pre">-o</span></code>; with <code class="docutils literal notranslate"><span class="pre">-o</span></code>, it is copied in full without recalculation.</p>
+<p>During a CLI run, <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> or <code class="docutils literal notranslate"><span class="pre">Ctrl+Break</span></code> requests a normal stop. The current increment is allowed to converge, then its state is saved before stopping. A stop position missing from the Step’s <code class="docutils literal notranslate"><span class="pre">*RestartPoint</span></code> is added to it (<a class="reference external" href="../FE-Commands/14-Step.html#restart-point">*RestartPoint</a>). A request received during preparation, including overconstraint processing, is checked after preparation and before the first increment starts. A long QR or matrix-solver call can delay handling the request; a Step without increments may wait until its current operation finishes. Subsequent analysis and postprocessing Steps are not executed after a stop. PostHistory for available results and external output saving still run. Wait for saving and process exit. Do not substitute closing the console or forcibly terminating the process.</p>
+</section>
+<section id="hfstudio">
+<span id="432-hfstudio"></span><h3>3.3.2 hfStudio<a class="headerlink" href="#hfstudio" title="Link to this heading"></a></h3>
+<p>Open the HDB and run <strong>Analysis &gt; Run Analysis / Continue HDB Analysis</strong>. hfStudio passes the current file to hfAnalyzer, uses the same continuation procedure and reopens the saved HDB afterward. Opening a file alone does not calculate. During execution, the analysis button becomes a stop button. After a stop request, Studio waits for the solver to save and exit; it does not forcibly terminate it merely because a timeout has elapsed.</p>
+<p>To calculate in another working file, save as a separate HDB before running. Stored analysis names and external output paths can remain unchanged when an already analyzed HDB is saved under another name. See <a class="reference external" href="../hfStudio/2.6-Analysis.html">Analysis</a> for menu details.</p>
+</section>
+</section>
+<section id="creating-a-path-from-a-saved-state">
+<span id="new-path"></span><h2>3.4 Creating a path from a saved state<a class="headerlink" href="#creating-a-path-from-a-saved-state" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="441-hfanalyzer"></span><h3>3.4.1 hfAnalyzer<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Begin the new input with <code class="docutils literal notranslate"><span class="pre">*Restart</span></code> and define a new Step referring to a parent state.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=A.hdb
+*Step, Type=Static, Name=C, Prev=0.4@B
+ Uniform, 0.1, 10
+*Output
+ D, S, E
+</pre></div>
+</div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="n">A-restart</span><span class="p">.</span><span class="n">inp</span> <span class="n">-k</span>
+<span class="n">hfAnalyzer</span> <span class="n">A-restart</span><span class="p">.</span><span class="n">inp</span>
+</pre></div>
+</div>
+<p>The default output is <code class="docutils literal notranslate"><span class="pre">A-restart.hdb</span></code>; <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">B</span></code> selects another output name. Neither default nor explicit output overwrites an existing HDB. <code class="docutils literal notranslate"><span class="pre">File=</span></code> and relative output paths are relative to the top-level Restart inp folder.</p>
+<p>The new HDB contains the entire source embedded input model, Multi-path, existing results and eligible states. The source HDB remains unchanged. The new HDB alone supports result viewing, postprocessing and continuation. Original definitions cannot be overwritten. To change loading, define a newly named load, then deactivate the original load and activate the new one in the new Step.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-k</span></code> is optional. Use it to inspect parent states and generations, the execution/preservation/deferred plan and external dependencies before running. You can run directly without a prior check; execution validates the current input and required files.</p>
+</section>
+<section id="id2">
+<span id="442-hfstudio"></span><h3>3.4.2 hfStudio<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>With the source HDB open in postprocessing, create the new Steps in the <strong>Step</strong> panel and choose the saved state to start from in the <strong>Prev</strong> row, <code class="docutils literal notranslate"><span class="pre">[state]</span> <span class="pre">&#64;</span> <span class="pre">[parent</span> <span class="pre">Step]</span></code>. Create new loads in the <strong>Load</strong> panel.</p></li>
+<li><p>Applied items are not written into the source HDB; they wait for a Restart. The Model Tree shows a <code class="docutils literal notranslate"><span class="pre">*</span></code> after the Step name.</p></li>
+<li><p>If needed, check without calculation with <strong>Check Model</strong> on the toolbar. This check is optional.</p></li>
+<li><p>Press <strong>Restart</strong> on the toolbar and choose the output HDB name. Studio writes a <code class="docutils literal notranslate"><span class="pre">*Restart</span></code> input from the waiting items to the <code class="docutils literal notranslate"><span class="pre">.inp</span></code> of the same name and runs it. The successfully saved new HDB opens with its results.</p></li>
+</ol>
+<p>See <a class="reference external" href="../hfStudio/2.6-Analysis.html#restart-saved-state">hfStudio Restart</a> for the screens.</p>
+<p>If the original failed or interrupted Step must also continue, run <strong>Continue HDB Analysis</strong> separately on the output HDB.</p>
+</section>
+</section>
+<section id="multi-path-and-result-scope">
+<span id="paths-and-results"></span><h2>3.5 Multi-path and result scope<a class="headerlink" href="#multi-path-and-result-scope" title="Link to this heading"></a></h2>
+<p>A new path is frozen to the selected parent generation and frame boundary. If C starts at B’s 0.4 point, completing B later does not move C’s starting point. B’s later results and other branches remain in the full-copy HDB.</p>
+<p><strong>Analysis &gt; View Restart Path…</strong> in hfStudio shows the frozen ancestor prefix from the root through the selected Step, together with that Step’s frames. Double-clicking a frame displays its results. Ordinary Step views can also show other branches and later parent frames.</p>
+<p>Step results and explicit PostStep/History target ranges retain their scope. C-only History does not automatically gain ancestor rows. Use <code class="docutils literal notranslate"><span class="pre">*PostHistory</span></code> for new observations of past results when saved fields support them.</p>
+<p>Inspect Step paths and saved positions with <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">-hdb-view</span> <span class="pre">A.hdb</span></code>, then remove a selected Step and dependent paths with <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">-hdb-remove</span> <span class="pre">A.hdb</span> <span class="pre">C</span></code>. In hfStudio, review the affected scope in the result tree’s <strong>Remove Analysis Path…</strong> dialog and apply removal. Removal updates embedded Steps, relationships and corresponding results together, preserving common predecessor Steps used by other paths. External CSV/PRN files are not deleted.</p>
+</section>
+<section id="file-preservation-and-execution-outcome">
+<span id="files-and-status"></span><h2>3.6 File preservation and execution outcome<a class="headerlink" href="#file-preservation-and-execution-outcome" title="Link to this heading"></a></h2>
+<section id="a-leftover-temporary-hdb">
+<span id="461-a-leftover-temporary-hdb"></span><h3>3.6.1 A leftover temporary HDB<a class="headerlink" href="#a-leftover-temporary-hdb" title="Link to this heading"></a></h3>
+<p>If <code class="docutils literal notranslate"><span class="pre">A.tmp.hdb</span></code> remains, the next execution without <code class="docutils literal notranslate"><span class="pre">-o</span></code> reports the full paths of the source and temporary file and stops. It does not automatically delete, overwrite, reuse or promote the temporary file.</p>
+<ol class="arabic simple">
+<li><p>Check both full paths in the diagnostic.</p></li>
+<li><p>Choose the HDB to use. To use the temporary file, first preserve the existing source under another name, then rename the temporary file. If choosing the original, preserve the leftover temporary file under another name as well.</p></li>
+<li><p>Check the selected HDB. Calculate only after it passes file and continuation-state validation.</p></li>
+</ol>
+<p>Opening results in a viewer does not establish that continuation is possible. hfStudio displays a normal stop as <strong>Stopped</strong> and partial results without completion records as <strong>Incomplete (termination unknown)</strong>. Saved states are checked before continuation.</p>
+</section>
+<section id="external-files-and-exit-codes">
+<span id="462-external-files-and-exit-codes"></span><h3>3.6.2 External files and exit codes<a class="headerlink" href="#external-files-and-exit-codes" title="Link to this heading"></a></h3>
+<p>Copying an HDB does not automatically give external CSV/PRN files new job names. Outputs can update their originally defined paths; check for collisions between source and branch jobs. Give new Step outputs distinct file names. Explicitly referenced User Material DLLs and external PE HDBs are also required separately and appear in check output.</p>
+<p>Check calculation completion and saving separately. A normal stop during an ordinary CLI analysis returns exit code 1 because the calculation is incomplete. Valid saved states after a normal stop or convergence failure can still support continuation. A new-Step Restart returns 0 when the current request’s calculation, saving and required outputs succeed, even if original incomplete Steps remain. Failure of the current calculation or required outputs returns 1.</p>
+</section>
+</section>
+<section id="related-documentation">
+<span id="references"></span><h2>3.7 Related documentation<a class="headerlink" href="#related-documentation" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="../FE-Commands/16-Modelling.html#restart">*Restart</a>: source HDB declaration</p></li>
+<li><p><a class="reference external" href="../FE-Commands/14-Step.html#restart-point">*RestartPoint</a>: saved-position requests</p></li>
+<li><p><a class="reference external" href="../hfAnalyzer/3.1-Running.html">Running hfAnalyzer</a>: CLI options, paths and output rules</p></li>
+<li><p><a class="reference external" href="../hfStudio/2.6-Analysis.html">hfStudio Analysis</a>: GUI analysis, Restart and path management</p></li>
+<li><p><a class="reference external" href="../Tutorials/6-Restart.html">Tutorial 6. Restart</a>: saving, branching and continuation with a cantilever example</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../hfAnalyzer/3.2-Files-and-Results.html" class="btn btn-neutral float-left" title="2.2 Files and Results" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../FE-Commands/1-Introduction.html" class="btn btn-neutral float-right" title="FE Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,796 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-05 트러스 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-05.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-06 Beam Element" href="TM-06.html" />
+    <link rel="prev" title="TM-04 요소 일반" href="TM-04.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-05.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-05.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-05 Truss Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">5.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">5.2 기하선형 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">5.2.1 절점 내력과 재료강성</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">5.2.2 질량행렬</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#tl">5.3 기하비선형 TL 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id5">5.3.1 변형률과 1축 구성관계</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">5.3.2 절점 내력과 접선강성</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ul">5.4 기하비선형 UL 정식화</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cr">5.5 기하비선형 CR 정식화</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tl-ul-cr">5.6 TL, UL, CR 정식화의 비교</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">5.7 고유치 좌굴</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id8">5.7.1 기하비선형 기준상태의 고유치 좌굴</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">5.7.2 기하선형 기준상태의 고유치 좌굴</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">5.8 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-05 트러스</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-05">
+<h1>TM-05 트러스<a class="headerlink" href="#tm-05" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-05 트러스.docx | LastWriteTimeUtc: 2026-11-29T03:00:53.197215Z -->
+<p>트러스는 두 절점을 잇는 직선 요소로 축력을 전달한다. 재료비선형 및 기하비선형을 고려할 수 있다. Embedded 구속조건을 이용하면 부재 내 철근을 모델링할 수 있다.</p>
+<section id="id1">
+<span id="51"></span><h2>5.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>트러스의 각 절점에는 전체좌표계의 세 병진 자유도를 둔다. 두 절점을 잇는 축을 따라 인장과 압축에 저항하며, 휨·비틀림·전단에 대한 독립적인 강성은 없다. 여기서는 선형 형상함수를 쓴다. 단면적은 요소 길이를 따라 변할 수 있으며(변단면), 재료는 요소 안에서 균일하다고 가정한다.</p>
+<p><img alt="" src="media/TM-05/image001.png" /></p>
+<p class="caption-below"><strong>Figure 5.1</strong> Translational degrees of freedom of a truss</p>
+<p>초기 형상을 기준으로 절점의 위치와 요소축을 정의한다. 연속체에서는 같은 직교좌표계를 선택하여 <span class="math notranslate nohighlight">\(\mathbf{x}(t = 0) = \mathbf{X}\)</span>로 둘 수 있다. 트러스에서는 초기 요소축을 따라 잰 호길이 <span class="math notranslate nohighlight">\(X\)</span>를 하나의 물질좌표로 선택하며 <span class="math notranslate nohighlight">\(0 \leq X \leq L_{0}\)</span>이다. 스칼라 <span class="math notranslate nohighlight">\(X\)</span>를 공간 위치벡터와 동일시하지 않는다. 초기 호길이는 물질점에 붙은 표지이며, 강체 병진이나 회전에 의해 바뀌지 않는다. 초기 형상과 현재 형상은 <strong class="tm-ref">Figure 5.2</strong>와 같다.</p>
+<p><img alt="" src="media/TM-05/image002.png" /></p>
+<p class="caption-below"><strong>Figure 5.2</strong> Initial and current configurations of a truss element</p>
+<p>무차원 축좌표는 <span class="math notranslate nohighlight">\(r = X/L_{0}\)</span>이며 <span class="math notranslate nohighlight">\(0 \leq r \leq 1\)</span>이다. 절점 번호 <span class="math notranslate nohighlight">\(I\)</span>는 1, 2이고, 반복된 절점 첨자에는 두 절점에 대한 합산을 적용한다. 현재 절점 위치와 변위는 <span class="math notranslate nohighlight">\(\mathbf{x}_{I} = {\mathbf{x}_{I}}^{0} + \mathbf{u}_{I}\)</span>의 관계를 갖는다. 형상함수는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(N_{1}(r) = 1 - r = 1 - X/L_{0}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(N_{2}(r) = r = X/L_{0}&#92;)</span></td>
+<td class="equation-number">(5.1)</td>
+</tr>
+</table>
+</div><p>이후 <span class="math notranslate nohighlight">\(N_{I,X} = \frac{dN_{I}}{dX}\)</span>로 쓴다. 두 형상함수의 미분은 <span class="math notranslate nohighlight">\(\frac{dN_{1}}{dX} = - \frac{1}{L_{0}}\)</span>, <span class="math notranslate nohighlight">\(\frac{dN_{2}}{dX} = \frac{1}{L_{0}}\)</span>이다. 이 두 값은 전체좌표계(GCS)와 초기 요소축에 고정한 요소좌표계(ECS)에서 같다. 좌표계를 바꾸면 절점 위치와 변위의 벡터 성분이 변한다. 트러스의 현재 위치와 변위는 같은 형상함수로 보간한다. 아래 열벡터의 세 성분은 전체좌표계(GCS)의 성분이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}(r,t) = N_{I}(r)\mathbf{x}_{I}(t),\ \ \text{ where}\ \mathbf{x}_{I} = {(x_{I},y_{I},z_{I})}^{T}&#92;)</span></td>
+<td class="equation-number">(5.2)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{u}(r,t) = N_{I}(r)\mathbf{u}_{I}(t),\ \ \text{ where}\ \mathbf{u}_{I} = {(u_{Ix},u_{Iy},u_{Iz})}^{T}&#92;)</span></td>
+<td class="equation-number">(5.3)</td>
+</tr>
+</table>
+</div></section>
+<section id="id2">
+<span id="52"></span><h2>5.2 기하선형 정식화<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="521"></span><h3>5.2.1 절점 내력과 재료강성<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>기하비선형을 무시하면 평형과 요소강성을 초기 축과 길이로 계산하므로 이 절에서 <span class="math notranslate nohighlight">\(L = L_{0}\)</span>이다. 두 절점의 GCS 변위를 순서대로 모은 여섯 성분의 벡터는 <span class="math notranslate nohighlight">\(\mathbf{d} = {\lbrack\mathbf{u}_{1},\mathbf{u}_{2}\rbrack}^{T}\)</span>이고, 각 절점의 세 성분은 전체축 x, y, z 순서이다. 초기 요소축을 첫 축으로 하는 ECS의 성분에는 모자 기호를 붙인다. GCS 성분을 ECS 성분으로 바꾸는 회전행렬(<span class="math notranslate nohighlight">\(\widehat{\mathbf{u}} = \mathbf{Ru}\)</span>)은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \begin{bmatrix} \mathbf{g}_{1}^{T} \\ \mathbf{g}_{2}^{T} \\ \mathbf{g}_{3}^{T} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.4)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{g}_{1} = \begin{bmatrix} c_{x} &amp; c_{y} &amp; c_{z} \end{bmatrix}^{T}\)</span>은 기준 요소축의 방향코사인을 성분으로 하는 열벡터이고, <span class="math notranslate nohighlight">\({c_{x}}^{2} + {c_{y}}^{2} + {c_{z}}^{2} = 1\)</span>이다. <span class="math notranslate nohighlight">\(\mathbf{g}_{2}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{g}_{3}\)</span>는 이 벡터와 함께 오른손 직교좌표계를 이루는 열벡터이다. 회전행렬의 행은 각 국부축의 전체좌표 성분이므로 <span class="math notranslate nohighlight">\(\mathbf{R}^{T}\mathbf{R} = \mathbf{I}_{3}\)</span>을 만족한다. 한 절점의 GCS 변위에 회전행렬을 곱하면 초기 요소축에 고정한 ECS 성분을 얻는다. 두 절점에 같은 회전을 적용하여 <span class="math notranslate nohighlight">\(\widehat{\mathbf{d}} = \mathbf{Td}\)</span>로 쓰면 요소 변환행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{T} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.5)</span></div>
+<p>ECS의 축변위 <span class="math notranslate nohighlight">\(\widehat{u}\)</span>를 식 (5.1)의 형상함수로 보간하면 축변형률은 요소 안에서 일정하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon = \frac{d\widehat{u}}{dX} = \frac{{\widehat{u}}_{2} - {\widehat{u}}_{1}}{L} = \mathbf{B}\widehat{\mathbf{d}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{B} = \frac{1}{L}\begin{bmatrix}  - 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(5.6)</td>
+</tr>
+</table>
+</div><p>축응력 <span class="math notranslate nohighlight">\(\sigma\)</span>는 1축 구성관계로 구하며, 접선계수 <span class="math notranslate nohighlight">\(E_{t} = \frac{d\sigma}{d\varepsilon}\)</span>는 현재 재료 상태에서 평가한다. 선형탄성 재료에서는 탄성계수와 같다. 가상변위에 대해 내부 가상일, 외부 가상일, 관성 가상일은 다음 가상일 원리를 만족한다(Bathe, 2014; Belytschko et al., 2014; Wriggers, 2008).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta W^{\text{int}} - \delta W^{\text{ext}} + \delta W^{\text{kin}} = 0,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta W^{\text{int}} = {(\delta\mathbf{d})}^{\text{T}}\mathbf{f}^{\text{int}} = {(\delta\widehat{\mathbf{d}})}^{\text{T}}{\widehat{\mathbf{f}}}^{\text{int}} = \int_{0}^{L}{\delta\varepsilon\sigma AdX},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta W^{\text{ext}} = {(\delta\mathbf{d})}^{\text{T}}\mathbf{f}^{\text{ext}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta W^{\text{kin}} = \int_{0}^{L}{\rho A{(\delta\mathbf{u})}^{\text{T}}\ddot{\mathbf{u}}dX}&#92;)</span></td>
+<td class="equation-number">(5.7)</td>
+</tr>
+</table>
+</div><p>여기서 <span class="math notranslate nohighlight">\(A\)</span>는 단면적, <span class="math notranslate nohighlight">\(\rho\)</span>는 밀도, <span class="math notranslate nohighlight">\(\mathbf{f}^{\text{ext}}\)</span>는 GCS 절점 외력이다. 내부 가상일은 스칼라이므로 GCS 성분과 ECS 성분 어느 쪽으로 써도 같다. <span class="math notranslate nohighlight">\(\delta\widehat{\mathbf{d}} = \mathbf{T}\delta\mathbf{d}\)</span>이므로 두 표현을 비교하면 GCS 절점 내력은 <span class="math notranslate nohighlight">\(\mathbf{f}^{\text{int}} = \mathbf{T}^{\text{T}}{\widehat{\mathbf{f}}}^{\text{int}}\)</span>이다. 식 (5.6)에서 <span class="math notranslate nohighlight">\(\delta\varepsilon = \mathbf{B}\delta\widehat{\mathbf{d}}\)</span>이므로, 이를 적분식에 대입하고 가상변위의 계수를 읽으면 ECS 절점 내력을 얻는다. 내력을 절점변위로 미분하면 접선강성이 된다. 변형률이 일정하므로 <span class="math notranslate nohighlight">\(\sigma\)</span>와 <span class="math notranslate nohighlight">\(E_{t}\)</span>도 요소 안에서 일정하고, 단면적은 길이 평균 <span class="math notranslate nohighlight">\(\overline{A}\)</span>로만 들어간다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{f}}}^{\text{int}} = \int_{0}^{L}{\mathbf{B}^{\text{T}}\sigma AdX} = \sigma\overline{A}L\mathbf{B}^{\text{T}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{f}^{\text{int}} = \mathbf{T}^{\text{T}}{\widehat{\mathbf{f}}}^{\text{int}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{K}} = \frac{\partial{\widehat{\mathbf{f}}}^{\text{int}}}{\partial\widehat{\mathbf{d}}} = \int_{0}^{L}{\mathbf{B}^{\text{T}}E_{t}A\mathbf{B}dX} = E_{t}\overline{A}L\mathbf{B}^{\text{T}}\mathbf{B},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{T}^{\text{T}}\widehat{\mathbf{K}}\mathbf{T},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\overline{A} = \frac{1}{L}\int_{0}^{L}{AdX}&#92;)</span></td>
+<td class="equation-number">(5.8)</td>
+</tr>
+</table>
+</div><p>변단면에서는 이 적분을 수치적분으로 계산하며, 단면이 일정하면 <span class="math notranslate nohighlight">\(\overline{A} = A\)</span>이다. 이후 내력과 강성의 식에서 단면적 <span class="math notranslate nohighlight">\(A\)</span>와 <span class="math notranslate nohighlight">\(A_{0}\)</span>는 변단면이면 이 길이 평균을 뜻한다. 변단면에서 단면 축력은 위치마다 다르므로, 평균 단면적으로 구한 축력은 요소를 대표하는 값이다. 질량은 5.2.2절과 같이 위치마다의 단면적으로 적분한다. <span class="math notranslate nohighlight">\(\mathbf{B}^{\text{T}}\mathbf{B}\)</span>를 전개하면 국부 접선강성은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{K}} = \frac{E_{t}A}{L}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; - 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\  - 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(5.9)</span></div>
+<p>요소 변환행렬을 국부 접선강성에 적용하면 전체좌표계의 접선강성을 얻는다. 축에 직교하는 두 국부축의 선택은 이 행렬에 영향을 주지 않는다. 2절점 봉 요소의 강성과 좌표변환은 Bathe (2014)와 Cook (1995)에 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{T}^{T}\widehat{\mathbf{K}}\mathbf{T} = \frac{E_{t}A}{L}\begin{bmatrix} {c_{x}}^{2} &amp; c_{x}c_{y} &amp; c_{x}c_{z} &amp; - {c_{x}}^{2} &amp; - c_{x}c_{y} &amp; - c_{x}c_{z} \\  &amp; {c_{y}}^{2} &amp; c_{y}c_{z} &amp; - c_{x}c_{y} &amp; - {c_{y}}^{2} &amp; - c_{y}c_{z} \\  &amp; &amp; {c_{z}}^{2} &amp; - c_{x}c_{z} &amp; - c_{y}c_{z} &amp; - {c_{z}}^{2} \\  &amp; &amp; &amp; {c_{x}}^{2} &amp; c_{x}c_{y} &amp; c_{x}c_{z} \\  &amp; &amp; &amp; &amp; {c_{y}}^{2} &amp; c_{y}c_{z} \\ sym. &amp; &amp; &amp; &amp; &amp; {c_{z}}^{2} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(= \frac{E_{t}A}{L}\begin{bmatrix} \mathbf{g}_{1}\mathbf{g}_{1}^{T} &amp; - \mathbf{g}_{1}\mathbf{g}_{1}^{T} \\  - \mathbf{g}_{1}\mathbf{g}_{1}^{T} &amp; \mathbf{g}_{1}\mathbf{g}_{1}^{T} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(5.10)</td>
+</tr>
+</table>
+</div><p>식 (5.10)의 둘째 식과 같이 각 블록은 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\mathbf{g}_{1}^{T}\)</span>의 배수이다. 따라서 두 절점의 축변위 <span class="math notranslate nohighlight">\({\widehat{u}}_{I} = \mathbf{g}_{1}^{T}\mathbf{u}_{I}\)</span>만으로 <span class="math notranslate nohighlight">\(2 \times 2\)</span> 국부강성을 구성하고 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>으로 변환해도 같은 행렬을 얻는다. 단면을 서로 다른 재료의 영역으로 구성하면 응력과 접선계수가 단면 안에서 달라진다. 이때는 식 (5.8)의 적분에서 <span class="math notranslate nohighlight">\(\sigma A\)</span>와 <span class="math notranslate nohighlight">\(E_{t}A\)</span> 자리에 단면 축력 <span class="math notranslate nohighlight">\(N = \int_{A}^{}{\sigma dA}\)</span>와 단면 접선강성 <span class="math notranslate nohighlight">\(k^{s} = \partial N/\partial\varepsilon = \int_{A}^{}{E_{t}dA}\)</span>를 넣는다.</p>
+<p>트러스의 축변형률, 내력 및 접선강성을 계산하는 절차는 <strong class="tm-ref">Figure 5.3</strong>과 같다. 재료 이력은 해당 구성관계에서 처리한다. 이 정적해석에서 구한 축력은 5.7.2절의 선형 고유치 좌굴에 사용한다.</p>
+<div class="tm-algorithm">
+<p>Given: current nodal displacement vector <span class="math notranslate nohighlight">&#92;(\mathbf{d}&#92;)</span></p>
+<ol>
+<li>Transform the displacement vector: <span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{d}} = \mathbf{Td}&#92;)</span></li>
+<li>Compute strain from local axial displacements: <span class="math notranslate nohighlight">&#92;(\varepsilon = \frac{{\widehat{u}}_{2x} - {\widehat{u}}_{1x}}{L}&#92;)</span></li>
+<li>Evaluate the material state: <span class="math notranslate nohighlight">&#92;(\sigma&#92;)</span>, <span class="math notranslate nohighlight">&#92;(E_{t} = d\sigma/d\varepsilon&#92;)</span></li>
+<li>Compute axial force: <span class="math notranslate nohighlight">&#92;(N = \sigma A&#92;)</span></li>
+<li>Form local element quantities: <span class="math notranslate nohighlight">&#92;(\mathbf{a} = {\lbrack - 1,0,0,1,0,0\rbrack}^{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[{\widehat{\mathbf{f}}}^{int} = N\mathbf{a},\quad\widehat{\mathbf{K}} = \frac{AE_{t}}{L}\mathbf{a}\mathbf{a}^{T}&#92;]</div></li>
+<li>Transform the internal force and tangent stiffness:<div class="math notranslate nohighlight">&#92;[\mathbf{f}^{int} = \mathbf{T}^{T}{\widehat{\mathbf{f}}}^{int},\quad\mathbf{K} = \mathbf{T}^{T}\widehat{\mathbf{K}}\mathbf{T}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 5.3</strong> Evaluation of truss internal forces and tangent stiffness</p>
+</section>
+<section id="id4">
+<span id="522"></span><h3>5.2.2 질량행렬<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>질량행렬은 식 (5.7)의 관성 가상일에서 얻는다. 변위와 가속도를 식 (5.1)의 형상함수로 보간하여 <span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{Nd}\)</span>로 쓰면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta W^{\text{kin}} = {(\delta\mathbf{d})}^{\text{T}}\mathbf{M}\ddot{\mathbf{d}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{M} = \int_{0}^{L}{\rho A\mathbf{N}^{\text{T}}\mathbf{N}dX},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{N} = \begin{bmatrix} N_{1}\mathbf{I}_{3} &amp; N_{2}\mathbf{I}_{3} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{M} = \begin{bmatrix} m_{11}\mathbf{I}_{3} &amp; m_{12}\mathbf{I}_{3} \\ m_{12}\mathbf{I}_{3} &amp; m_{22}\mathbf{I}_{3} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(m_{IJ} = \int_{0}^{L}{\rho AN_{I}N_{J}dX}&#92;)</span></td>
+<td class="equation-number">(5.11)</td>
+</tr>
+</table>
+</div><p>식 (5.11)의 넷째 식은 셋째 식을 둘째 식에 넣은 것이다. <span class="math notranslate nohighlight">\(\rho A\)</span>는 단위길이당 질량이고, 단면 안에서 밀도가 다르면 <span class="math notranslate nohighlight">\(\int_{A}^{}{\rho dA}\)</span>이다. 관성은 세 병진 방향에 똑같이 작용하므로 질량행렬은 강성과 달리 축방향과 그 직교방향에 모두 기여한다. 변단면에서는 식 (5.11)를 수치적분으로 계산하고, 단면이 일정하면 다음 행렬이 된다(Belytschko et al., 2014; Wriggers, 2008; Cook, 1995).</p>
+<p><strong>Consistent mass</strong></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{M}} = \frac{\rho AL}{6}\begin{bmatrix} 2 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(5.12)</span></div>
+<p><strong>Lumped mass</strong></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{M}} = \frac{\rho AL}{2}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(5.13)</span></div>
+<p>Lumped mass는 요소를 중앙에서 나누어 각 절반의 질량을 가까운 절점에 모은 것이며, 변단면에서 두 절반의 질량이 다르면 두 절점의 값도 다르다. 절점 1과 2의 질량은 각각 <span class="math notranslate nohighlight">\(\int_{0}^{L/2}{\rho AdX}\)</span>와 <span class="math notranslate nohighlight">\(\int_{L/2}^{L}{\rho AdX}\)</span>이다. 각 절점 쌍의 질량 부분행렬은 단위행렬의 스칼라배이다. 따라서 <span class="math notranslate nohighlight">\(\mathbf{R}^{T}\mathbf{R} = \mathbf{I}\)</span>인 회전 변환에 대해 불변이며, 전체좌표계와 국부좌표계의 질량행렬은 다음 관계를 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M} = \mathbf{T}^{T}\widehat{\mathbf{M}}\mathbf{T} = \widehat{\mathbf{M}}
+
+\]</div><span class="equation-number">(5.14)</span></div>
+<p>질량은 초기 형상의 밀도, 단면적, 길이로 계산하고 변형에 따라 갱신하지 않는다. 따라서 기하비선형을 고려하는 5.3절부터 5.5절까지 이 질량행렬을 그대로 사용한다.</p>
+</section>
+</section>
+<section id="tl">
+<span id="53-tl"></span><h2>5.3 기하비선형 TL 정식화<a class="headerlink" href="#tl" title="Link to this heading"></a></h2>
+<p>Total Lagrangian(TL) 정식화는 초기 형상을 적분 기준으로 삼는다. 큰 변위와 회전을 허용하며, 유한변형에 맞는 구성관계를 사용하면 큰 축변형률도 다룰 수 있다. 이 절에서는 축방향 Green–Lagrange 변형률과 그에 에너지 공액인 PK2(제2 Piola–Kirchhoff) 응력으로 절점 내력과 접선강성을 유도한다. 초기 길이와 단면적은 각각 <span class="math notranslate nohighlight">\(L_{0}\)</span>, <span class="math notranslate nohighlight">\(A_{0}\)</span>이다. TL과 UL 정식화의 일반론은 Bathe (2014), Belytschko et al. (2014), Wriggers (2008)에, 3차원 트러스 요소의 TL 유도는 Bathe (2014)와 Wriggers (2008)에 있다.</p>
+<section id="id5">
+<span id="531-1"></span><h3>5.3.1 변형률과 1축 구성관계<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>절점 위치 <span class="math notranslate nohighlight">\(\mathbf{x}_{1}\)</span>과 <span class="math notranslate nohighlight">\(\mathbf{x}_{2}\)</span>는 세 GCS 성분을 갖는다. 현재 길이는 <span class="math notranslate nohighlight">\(L = \|\mathbf{x}_{2} - \mathbf{x}_{1}\|\)</span>, 축방향 신장비는 <span class="math notranslate nohighlight">\(\lambda = \frac{L}{L_{0}}\)</span>이다. 현재 위치를 초기 요소축의 물질좌표로 미분하면 축방향 변형구배와 그 변분을 얻는다. 두 벡터 모두 GCS의 세 성분으로 표시한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F} = \frac{d\mathbf{x}}{dX} = N_{I,X}\mathbf{x}_{I} = \frac{\mathbf{x}_{2} - \mathbf{x}_{1}}{L_{0}}&#92;)</span></td>
+<td class="equation-number">(5.15)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta\mathbf{F} = N_{I,X}\delta\mathbf{x}_{I} = \frac{\delta\mathbf{x}_{2} - \delta\mathbf{x}_{1}}{L_{0}}&#92;)</span></td>
+<td class="equation-number">(5.16)</td>
+</tr>
+</table>
+</div><p>절점 1에서 절점 2로 향하는 현재 단위벡터를 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>이라 하면 변형구배는 신장비와 이 단위벡터의 곱이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \frac{\mathbf{x}_{2} - \mathbf{x}_{1}}{L},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{F} = \frac{\mathbf{x}_{2} - \mathbf{x}_{1}}{L_{0}} = \frac{L}{L_{0}}\mathbf{n} = \lambda\mathbf{n}&#92;)</span></td>
+<td class="equation-number">(5.17)</td>
+</tr>
+</table>
+</div><p>축방향 Green 변형률 <span class="math notranslate nohighlight">\(E_{11}\)</span>은 <span class="math notranslate nohighlight">\(\mathbf{F}\)</span>의 제곱 노름으로부터 얻는 스칼라이며, <span class="math notranslate nohighlight">\(E_{11} = \frac{1}{2}\left( \lambda^{2} - 1 \right)\)</span>이다. 이 값은 강체 병진과 회전에 대해 불변이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{11} = \frac{1}{2}(\mathbf{F}^{T}\mathbf{F} - 1) = \frac{1}{2}(\frac{L^{2}}{{L_{0}}^{2}} - 1)
+
+\]</div><span class="equation-number">(5.18)</span></div>
+<p>식 (5.15)의 변형구배를 ECS 성분으로 나타내기 위해 원점을 절점 1의 초기 위치 <span class="math notranslate nohighlight">\(\mathbf{x}_{1}^{0}\)</span>에 두고 세 축을 초기 형상에 고정한다. 물질점 <span class="math notranslate nohighlight">\(X\)</span>의 초기 ECS 좌표는 <span class="math notranslate nohighlight">\({(X,0,0)}^{T}\)</span>이다. 이 좌표에 축변위 <span class="math notranslate nohighlight">\(\widehat{u}\)</span>와 두 횡변위 <span class="math notranslate nohighlight">\(\widehat{v}\)</span>, <span class="math notranslate nohighlight">\(\widehat{w}\)</span>를 더하면 현재 위치의 ECS 좌표 <span class="math notranslate nohighlight">\(\widehat{\mathbf{x}}\)</span>를 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{x}} = \mathbf{R}(\mathbf{x} - \mathbf{x}_{1}^{0}) = \left\lbrack \begin{array}{r} X \\ 0 \\ 0 \end{array} \right\rbrack + \left\lbrack \begin{array}{r} \widehat{u} \\ \widehat{v} \\ \widehat{w} \end{array} \right\rbrack
+
+\]</div><span class="equation-number">(5.19)</span></div>
+<p>회전행렬 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>과 원점 <span class="math notranslate nohighlight">\(\mathbf{x}_{1}^{0}\)</span>은 요소 안에서 일정하다. 따라서 식 (5.19)를 초기 축좌표 <span class="math notranslate nohighlight">\(X\)</span>로 미분할 때 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>을 미분 밖으로 꺼낼 수 있다. 이때 식 (5.15)을 쓰면 다음과 같다. 첫 성분의 1은 초기 축좌표 자체를 미분한 값이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{RF} = \mathbf{R}\frac{d\mathbf{x}}{dX} = \frac{d\widehat{\mathbf{x}}}{dX} = \frac{d}{dX}\left\lbrack \begin{array}{r} X + \widehat{u} \\ \widehat{v} \\ \widehat{w} \end{array} \right\rbrack = \left\lbrack \begin{array}{r} 1 + {\widehat{u}}^{'} \\ {\widehat{v}}^{'} \\ {\widehat{w}}^{'} \end{array} \right\rbrack
+
+\]</div><span class="equation-number">(5.20)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>은 GCS 성분을 ECS 성분으로 바꾸는 회전행렬이고 프라임은 <span class="math notranslate nohighlight">\(X\)</span>에 대한 미분이다. 각 변위 기울기는 절점변위로부터 <span class="math notranslate nohighlight">\({\widehat{u}}^{'} = N_{I,X}{\widehat{u}}_{I}\)</span>, <span class="math notranslate nohighlight">\({\widehat{v}}^{'} = N_{I,X}{\widehat{v}}_{I}\)</span>, <span class="math notranslate nohighlight">\({\widehat{w}}^{'} = N_{I,X}{\widehat{w}}_{I}\)</span>로 구한다. 회전은 벡터의 길이를 보존하므로 <span class="math notranslate nohighlight">\(\mathbf{F}^{T}\mathbf{F} = {(\mathbf{RF})}^{T}(\mathbf{RF})\)</span>이다. 식 (5.18)의 제곱 노름에 식 (5.20)의 세 성분을 대입하면 상수항이 상쇄되어 다음 축변형률을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{11} = \frac{1}{2}\lbrack{(1 + {\widehat{u}}^{'})}^{2} + {({\widehat{v}}^{'})}^{2} + {({\widehat{w}}^{'})}^{2} - 1\rbrack = {\widehat{u}}^{'} + \frac{1}{2}\lbrack{({\widehat{u}}^{'})}^{2} + {({\widehat{v}}^{'})}^{2} + {({\widehat{w}}^{'})}^{2}\rbrack
+
+\]</div><span class="equation-number">(5.21)</span></div>
+<p>공학적 축변형률을 <span class="math notranslate nohighlight">\(\varepsilon = \frac{L - L_{0}}{L_{0}} = \lambda - 1\)</span>로 두고 식 (5.18)에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{11} = \frac{1}{2}\lbrack{(1 + \varepsilon)}^{2} - 1\rbrack = \varepsilon + \frac{1}{2}\varepsilon^{2}
+
+\]</div><span class="equation-number">(5.22)</span></div>
+<p><span class="math notranslate nohighlight">\(|\varepsilon| \ll 1\)</span>이면 <span class="math notranslate nohighlight">\(E_{11} \approx \varepsilon\)</span>이다. 길이를 유지한 채 초기 ECS의 첫 축에서 둘째 축으로 90° 회전하면 식 (5.20)에서 <span class="math notranslate nohighlight">\(({\widehat{u}}^{'},{\widehat{v}}^{'},{\widehat{w}}^{'}) = ( - 1,1,0)\)</span>이다. 식 (5.21)에 대입하면 <span class="math notranslate nohighlight">\(E_{11} = - 1 + \frac{1}{2}(1 + 1) = 0\)</span>이다. 대회전에서는 이 상쇄를 위해 변위 기울기의 이차항을 유지한다.</p>
+<p>앞에서 구한 축변형률 <span class="math notranslate nohighlight">\(E_{11}\)</span>로부터 축응력 <span class="math notranslate nohighlight">\(S_{11}\)</span>을 구하려면 재료의 1축 구성관계가 필요하다. 먼저 연속체의 Green–Lagrange 변형률과 PK2 응력 사이의 관계를 쓴다(Bathe, 2014; Belytschko et al., 2014; Wriggers, 2008). 다음 두 식에서 변형구배와 변형률은 연속체의 텐서이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{E} = \frac{1}{2}(\mathbf{F}^{T}\mathbf{F} - \mathbf{I})&#92;)</span></td>
+<td class="equation-number">(5.23)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{S} = \mathbf{S}(\mathbf{E},...,etc.)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{P} = \mathbf{FS}&#92;)</span></td>
+<td class="equation-number">(5.24)</td>
+</tr>
+</table>
+</div><p>위에서, <span class="math notranslate nohighlight">\(\mathbf{S}\)</span>는 PK2 stress, <span class="math notranslate nohighlight">\(\mathbf{P}\)</span>는 PK1(제1 Piola–Kirchhoff) stress, <span class="math notranslate nohighlight">\(\mathbf{F}\)</span>는 deformation gradient, <span class="math notranslate nohighlight">\(\mathbf{E}\)</span>는 Green strain이다. PK1 응력을 <span class="math notranslate nohighlight">\(\mathbf{P} = \mathbf{F}\mathbf{S}\)</span>로 쓰는 규약은 Wriggers (2008)와 Bonet과 Wood (2008)를 따르며, Belytschko et al. (2014)은 그 전치를 nominal stress라 부른다. 1축 응력 상태(uniaxial stress condition)에서는 다음과 같이 표현할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(S_{11} = \widehat{S}(E_{11}),&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta S_{11} = E^{SE}\delta E_{11},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E^{SE} = \frac{dS_{11}}{dE_{11}}&#92;)</span></td>
+<td class="equation-number">(5.25)</td>
+</tr>
+</table>
+</div><p>여기서 <span class="math notranslate nohighlight">\(\widehat{S}\)</span>는 현재 재료 상태에서의 1축 구성관계를 뜻하고, <span class="math notranslate nohighlight">\(E^{SE}\)</span>는 PK2 응력–Green 변형률 관계의 접선계수이다. 하중이력에 의존하는 재료는 내부 상태와 함께 응력을 갱신하고, 반복계산에 일관된 재료 접선을 사용한다. 트러스의 1축 상태에서 <span class="math notranslate nohighlight">\(\mathbf{P} = \mathbf{F}S_{11}\)</span>이다. PK1 응력 벡터와 축방향 변형구배는 각각 세 GCS 성분을 갖고, <span class="math notranslate nohighlight">\(S_{11}\)</span>은 축방향 응력 스칼라이다.</p>
+<p>시험에서 얻은 1축 재료곡선은 보통 공학변형률 <span class="math notranslate nohighlight">\(\varepsilon\)</span>과 초기 단면적 <span class="math notranslate nohighlight">\(A_{0}\)</span> 기준의 공학응력 <span class="math notranslate nohighlight">\(\sigma_{\text{eng}}\)</span>으로 주어진다. 현재 축 방향의 PK1 응력은 식 (5.24)에서 <span class="math notranslate nohighlight">\(\lambda S_{11}\)</span>이므로, 인장을 양으로 하는 축력 <span class="math notranslate nohighlight">\(N\)</span>에 대해 다음 관계가 성립한다. <span class="math notranslate nohighlight">\(\sigma_{11}\)</span>은 현재 단면적 <span class="math notranslate nohighlight">\(A\)</span> 기준의 Cauchy 축응력이다. 1차원에서 응력·변형률 척도 사이의 관계는 Crisfield (1991)와 Belytschko et al. (2014)에 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{\text{eng}} = \frac{N}{A_{0}} = \lambda S_{11},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{11} = \frac{N}{A} = \frac{A_{0}}{A}\sigma_{\text{eng}}&#92;)</span></td>
+<td class="equation-number">(5.26)</td>
+</tr>
+</table>
+</div><p>작은 축신장에서는 식 (5.22)로부터 <span class="math notranslate nohighlight">\(E_{11} \approx \varepsilon\)</span>, 식 (5.26)로부터 <span class="math notranslate nohighlight">\(S_{11} \approx \sigma_{\text{eng}}\)</span>이다. 이 근사를 쓰면 공학 재료곡선에 <span class="math notranslate nohighlight">\(E_{11}\)</span>을 입력하고 곡선이 돌려주는 응력을 <span class="math notranslate nohighlight">\(S_{11}\)</span>로 사용한다. 예를 들어 1% 인장에서는 <span class="math notranslate nohighlight">\(\varepsilon = 0.01\)</span>, <span class="math notranslate nohighlight">\(E_{11} = 0.01005\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\text{eng}} = 1.01S_{11}\)</span>이다. 이 관계는 부재의 회전각에 무관하다. 같은 공학 재료곡선의 축력을 정확히 재현하려면, TL에서 계산한 <span class="math notranslate nohighlight">\(E_{11}\)</span>로부터 식 (5.18)을 역산하여 공학변형률을 구한다. 그 변형률에서 읽은 공학응력을 신장비로 나누면 TL 구성식에 필요한 PK2 응력이 된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\lambda = \sqrt{1 + 2E_{11}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon = \lambda - 1,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(S_{11} = \frac{\sigma_{\text{eng}}(\varepsilon)}{\lambda}&#92;)</span></td>
+<td class="equation-number">(5.27)</td>
+</tr>
+</table>
+</div><p>이렇게 환산하면 <span class="math notranslate nohighlight">\(N = A_{0}\lambda S_{11} = A_{0}\sigma_{\text{eng}}\)</span>이므로 같은 신장에서 시험곡선의 축력이 그대로 얻어진다. 공학곡선의 현재 접선을 <span class="math notranslate nohighlight">\(E_{t} = \frac{\text{d}\sigma_{\text{eng}}}{\text{d}\varepsilon}\)</span>라 하자. 식 (5.22)에서 <span class="math notranslate nohighlight">\(\frac{\text{d}E_{11}}{\text{d}\varepsilon} = 1 + \varepsilon = \lambda\)</span>이므로, 식 (5.27)를 미분하면 식 (5.25)의 재료 접선도 일관되게 환산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E^{\text{SE}} = \frac{\text{d}S_{11}}{\text{d}E_{11}} = \frac{1}{\lambda}\frac{\text{d}}{\text{d}\varepsilon}(\frac{\sigma_{\text{eng}}}{\lambda}) = \frac{E_{t}}{\lambda^{2}} - \frac{\sigma_{\text{eng}}}{\lambda^{3}}
+
+\]</div><span class="equation-number">(5.28)</span></div>
+</section>
+<section id="id6">
+<span id="532"></span><h3>5.3.2 절점 내력과 접선강성<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>초기 형상에 대한 운동량 평형에 가상변위를 곱하여 적분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega_{0}}^{}{\delta u_{i}(\frac{\partial P_{ij}}{\partial X_{j}} + \rho_{0}b_{i} - \rho_{0}{\ddot{u}}_{i})d\Omega_{0}} = 0
+
+\]</div><span class="equation-number">(5.29)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(\Omega_{0}\)</span>는 초기 형상의 영역, <span class="math notranslate nohighlight">\(\rho_{0}\)</span>는 초기 밀도이며 아래첨자 0은 초기 상태를 뜻한다. <span class="math notranslate nohighlight">\(X_{j}\)</span>와 <span class="math notranslate nohighlight">\(u_{i}\)</span>는 각각 물질좌표와 변위의 성분이고, <span class="math notranslate nohighlight">\(P_{ij}\)</span>는 PK1 응력이다. <span class="math notranslate nohighlight">\(b_{i}\)</span>는 단위질량당 체력이다. 반복된 성분 첨자에는 합산 규약을 적용한다. 부분적분과 발산정리를 적용하고 변위가 지정된 경계에서 가상변위를 0으로 두면 다음 가상일 식과 그 세 항을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\delta W}^{int} - {\delta W}^{ext} + {\delta W}^{kin} = 0
+
+\]</div><span class="equation-number">(5.30)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\delta W}^{int} = \int_{\Omega_{0}}^{}{\frac{\partial\left( \delta u_{i} \right)}{\partial X_{j}}P_{ij}d\Omega_{0}} = \int_{\Omega_{0}}^{}{\delta F_{ij}P_{ij}d\Omega_{0}}&#92;)</span></td>
+<td class="equation-number">(5.31)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta W^{ext} = \int_{\Omega_{0}}^{}{\delta u_{i}\rho_{0}b_{i}d\Omega_{0}} + \int_{\Gamma_{0}}^{}{\delta u_{i}{\bar{t}}_{i}d\Gamma_{0}}&#92;)</span></td>
+<td class="equation-number">(5.32)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\delta W}^{kin} = \int_{\Omega_{0}}^{}{\rho_{0}\delta u_{i}{\ddot{u}}_{i}d\Omega_{0}}&#92;)</span></td>
+<td class="equation-number">(5.33)</td>
+</tr>
+</table>
+</div><p>여기서 <span class="math notranslate nohighlight">\(\delta u_{i}\)</span>는 허용 가상변위, <span class="math notranslate nohighlight">\({\bar{t}}_{i}\)</span>는 초기 경계 <span class="math notranslate nohighlight">\(\Gamma_{0}\)</span>의 단위 기준면적당 표면력이다. 시간에 대한 점 두 개는 가속도를 뜻한다. 정적 해석에서는 가속도를 0으로 두므로 관성 가상일이 사라지지만, 동적 해석에서는 이를 유지한다. 관성 가상일에서 얻는 질량행렬은 5.2.2절의 것과 같다. 직선 트러스에서 내부 가상일은 초기 요소축을 따른 적분으로 줄어든다. 변형구배와 응력이 요소 안에서 일정하므로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W^{int} = A_{0}\int_{0}^{L_{0}}{S_{11}\mathbf{F}^{T}\delta\mathbf{F}dX} = A_{0}L_{0}S_{11}\delta E_{11}
+
+\]</div><span class="equation-number">(5.34)</span></div>
+<p>축방향 변형구배의 변분에 형상함수 미분을 대입한 뒤, 각 절점의 가상변위에 곱해지는 계수를 읽으면 GCS 내력을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W^{\text{int}} = A_{0}S_{11}{(\delta\mathbf{u}_{2} - \delta\mathbf{u}_{1})}^{T}\mathbf{F} = {(\delta\mathbf{d})}^{T}\mathbf{f}^{\text{int}}
+
+\]</div><span class="equation-number">(5.35)</span></div>
+<p>두 절점의 계수를 차례로 모으면 같은 크기의 힘이 서로 반대 방향으로 작용한다. 다음 두 블록은 각각 세 성분이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{\text{int}} = A_{0}S_{11}\left\lbrack \begin{array}{r}  - \mathbf{F} \\ \mathbf{F} \end{array} \right\rbrack
+
+\]</div><span class="equation-number">(5.36)</span></div>
+<p>식 (5.17)의 <span class="math notranslate nohighlight">\(\mathbf{F} = \lambda\mathbf{n}\)</span>을 식 (5.36)의 두 번째 블록에 대입하면 절점 2의 내력은 <span class="math notranslate nohighlight">\(\mathbf{f}_{2} = A_{0}S_{11}\lambda\mathbf{n}\)</span>이다. 이 벡터를 현재 축 방향에 투영한 값이 인장을 양으로 하는 축력 <span class="math notranslate nohighlight">\(N\)</span>이다. <span class="math notranslate nohighlight">\(\mathbf{n}^{T}\mathbf{n} = 1\)</span>이므로 <span class="math notranslate nohighlight">\(N = \mathbf{n}^{T}\mathbf{f}_{2} = A_{0}S_{11}\lambda\)</span>를 얻는다. 첫 번째 블록은 <span class="math notranslate nohighlight">\(\mathbf{f}_{1} = - \mathbf{f}_{2}\)</span>이므로 두 절점 내력을 다음과 같이 묶을 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{f}^{\text{int}} = N\left\lbrack \begin{array}{r}  - \mathbf{n} \\ \mathbf{n} \end{array} \right\rbrack,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(N = A_{0}S_{11}\lambda = A\sigma_{11}&#92;)</span></td>
+<td class="equation-number">(5.37)</td>
+</tr>
+</table>
+</div><p>식 (5.37)에서 <span class="math notranslate nohighlight">\(A_{0}\)</span>는 초기 단면적이고 <span class="math notranslate nohighlight">\(S_{11}\)</span>은 PK2 축응력이다. 같은 축력을 현재 단면에서 구하려면 현재 축에 수직한 단면적 <span class="math notranslate nohighlight">\(A\)</span>에 걸쳐 Cauchy 축응력 <span class="math notranslate nohighlight">\(\sigma_{11}\)</span>을 적분한다. 이 트러스에서는 축응력이 단면에 균일하므로 그 합력이 <span class="math notranslate nohighlight">\(A\sigma_{11}\)</span>이다. 작은 축신장에서 축력이 어떻게 되는지 보자. 초기 무응력 상태에서 영계수가 <span class="math notranslate nohighlight">\(E\)</span>이고 1축 구성관계를 <span class="math notranslate nohighlight">\(S_{11} = EE_{11}\)</span>로 두면, 식 (5.22)와 식 (5.37)로부터 다음을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+N = A_{0}E(1 + \varepsilon)(\varepsilon + \frac{1}{2}\varepsilon^{2}) \approx A_{0}E\varepsilon
+
+\]</div><span class="equation-number">(5.38)</span></div>
+<p>마지막 식은 축변형률의 일차 근사이다. 절점 2의 내력 방향은 현재 단위축 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>이므로, 부재를 크게 회전시키더라도 내력은 회전한 부재축을 따른다.</p>
+<p>현재 평형상태에서 절점변위의 미소 변화 <span class="math notranslate nohighlight">\(\delta\mathbf{d}\)</span>와 내력 변화의 관계는 <span class="math notranslate nohighlight">\(\delta\mathbf{f}^{\text{int}} = \mathbf{K}\delta\mathbf{d}\)</span>이다. 식 (5.18)의 변형률을 절점변위로 미분하면 변형률–변위 행벡터 <span class="math notranslate nohighlight">\(\mathbf{B}_{0}\)</span>를 얻고, 식 (5.36)의 절점 내력도 이 벡터로 쓸 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta E_{11} = \mathbf{F}^{\text{T}}\delta\mathbf{F} = \mathbf{B}_{0}\delta\mathbf{d},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{B}_{0} = \frac{1}{L_{0}}\begin{bmatrix}  - \mathbf{F}^{\text{T}} &amp; \mathbf{F}^{\text{T}} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{f}^{\text{int}} = A_{0}L_{0}S_{11}{\mathbf{B}_{0}}^{\text{T}}&#92;)</span></td>
+<td class="equation-number">(5.39)</td>
+</tr>
+</table>
+</div><p>초기 단면적과 길이는 고정되어 있으므로, 내력을 미분하면 응력의 변화와 변형구배의 변화에서 두 항이 생긴다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta\mathbf{f}^{\text{int}} = A_{0}L_{0}{\mathbf{B}_{0}}^{\text{T}}\delta S_{11} + A_{0}S_{11}\left\lbrack \begin{array}{r}  - \delta\mathbf{F} \\ \delta\mathbf{F} \end{array} \right\rbrack
+
+\]</div><span class="equation-number">(5.40)</span></div>
+<p>식 (5.25)의 재료 접선에서 <span class="math notranslate nohighlight">\(\delta S_{11} = E^{SE}\mathbf{B}_{0}\delta\mathbf{d}\)</span>이므로 첫 항은 재료강성이 된다. 둘째 항은 현재 응력을 고정하고 변형구배만 변할 때 생기는 기하강성이며(Bathe, 2014; Wriggers, 2008; Belytschko et al., 2014), 식 (5.16)에서 <span class="math notranslate nohighlight">\(\delta\mathbf{F} = \frac{\delta\mathbf{u}_{2} - \delta\mathbf{u}_{1}}{L_{0}}\)</span>이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{\text{mat}} = A_{0}L_{0}E^{SE}{\mathbf{B}_{0}}^{\text{T}}\mathbf{B}_{0} = \frac{A_{0}E^{SE}}{L_{0}}\begin{bmatrix} \mathbf{F}\mathbf{F}^{\text{T}} &amp; - \mathbf{F}\mathbf{F}^{\text{T}} \\  - \mathbf{F}\mathbf{F}^{\text{T}} &amp; \mathbf{F}\mathbf{F}^{\text{T}} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.41)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{\text{geom}} = \frac{A_{0}S_{11}}{L_{0}}\begin{bmatrix} \mathbf{I}_{3} &amp; - \mathbf{I}_{3} \\  - \mathbf{I}_{3} &amp; \mathbf{I}_{3} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.42)</span></div>
+<p>요소 접선강성은 두 강성의 합 <span class="math notranslate nohighlight">\(\mathbf{K} = \mathbf{K}^{\text{mat}} + \mathbf{K}^{\text{geom}}\)</span>이며, GCS에서 계산한 행렬을 그대로 조립한다. 소변형률에서 유지되는 항을 보기 위해 이 합을 현재 축방향과 그 수직방향으로 나눈다. 식 (5.18)에서 <span class="math notranslate nohighlight">\(\frac{dE_{11}}{d\lambda} = \lambda\)</span>이므로, 식 (5.37)의 축력 <span class="math notranslate nohighlight">\(N = A_{0}\lambda S_{11}\)</span>을 현재 길이로 미분하고 식 (5.17)의 <span class="math notranslate nohighlight">\(\mathbf{F} = \lambda\mathbf{n}\)</span>을 두 강성에 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dN}{dL} = \frac{A_{0}}{L_{0}}(S_{11} + \lambda^{2}E^{SE})
+
+\]</div><span class="equation-number">(5.43)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \frac{dN}{dL}\begin{bmatrix} \mathbf{n}\mathbf{n}^{\text{T}} &amp; - \mathbf{n}\mathbf{n}^{\text{T}} \\  - \mathbf{n}\mathbf{n}^{\text{T}} &amp; \mathbf{n}\mathbf{n}^{\text{T}} \end{bmatrix} + \frac{N}{L}\begin{bmatrix} \mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}} &amp; - (\mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}}) \\  - (\mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}}) &amp; \mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.44)</span></div>
+<p>첫 항은 현재 축방향의 길이 변화, 둘째 항은 축의 방향 변화에 대한 저항이다. 작은 축신장에서도 축력이 존재하면 횡방향 계수 <span class="math notranslate nohighlight">\(\frac{N}{L}\)</span>이 남는다.</p>
+</section>
+</section>
+<section id="ul">
+<span id="54-ul"></span><h2>5.4 기하비선형 UL 정식화<a class="headerlink" href="#ul" title="Link to this heading"></a></h2>
+<p>Updated Lagrangian(UL) 정식화는 현재 형상을 적분 기준으로 삼는다. 현재 길이 <span class="math notranslate nohighlight">\(L\)</span>, 현재 단면적 <span class="math notranslate nohighlight">\(A\)</span>, 현재 단위축 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>과 Cauchy 축응력 <span class="math notranslate nohighlight">\(\sigma_{11}\)</span>을 사용한다. 현재 축을 따른 가상 변형률은 길이의 가상변화를 현재 길이로 나눈 값이다. 내부 가상일을 현재 형상의 영역 <span class="math notranslate nohighlight">\(\Omega\)</span>에서 적분하고 절점 가상변위의 계수를 읽으면 절점 내력을 얻는다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta e_{11} = \frac{\delta L}{L} = \frac{1}{L}\mathbf{n}^{\text{T}}(\delta\mathbf{u}_{2} - \delta\mathbf{u}_{1}),&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta W^{\text{int}} = \int_{\Omega}^{}{\sigma_{11}\delta e_{11}d\Omega} = AL\sigma_{11}\delta e_{11},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{f}^{\text{int}} = A\sigma_{11}\left\lbrack \begin{array}{r}  - \mathbf{n} \\ \mathbf{n} \end{array} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(5.45)</td>
+</tr>
+</table>
+</div><p>이 내력은 TL의 식 (5.37)과 같다. 두 정식화의 응력과 가상 변형률은 변형구배로 서로 변환되며, 두 쌍이 같은 내부 가상일을 주기 때문이다. 현재 체적과 초기 체적의 비를 <span class="math notranslate nohighlight">\(J = \frac{AL}{A_{0}L_{0}}\)</span>라 하면 다음 관계가 성립하고, 두 형상에서 계산한 내부 가상일이 일치한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{11} = \frac{\lambda^{2}}{J}S_{11},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta E_{11} = \lambda^{2}\delta e_{11},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(A_{0}L_{0}S_{11}\delta E_{11} = AL\sigma_{11}\delta e_{11}&#92;)</span></td>
+<td class="equation-number">(5.46)</td>
+</tr>
+</table>
+</div><p>접선강성도 같다. 현재 형상에서 가상일을 선형화하면 재료강성은 현재 축방향에만, 기하강성은 세 방향 모두에 작용한다. 여기서 <span class="math notranslate nohighlight">\(c\)</span>는 <span class="math notranslate nohighlight">\(E^{SE}\)</span>를 현재 형상으로 변환한 공간 접선계수이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\text{mat}} = \frac{Ac}{L}\begin{bmatrix} \mathbf{n}\mathbf{n}^{\text{T}} &amp; - \mathbf{n}\mathbf{n}^{\text{T}} \\  - \mathbf{n}\mathbf{n}^{\text{T}} &amp; \mathbf{n}\mathbf{n}^{\text{T}} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\text{geom}} = \frac{A\sigma_{11}}{L}\begin{bmatrix} \mathbf{I}_{3} &amp; - \mathbf{I}_{3} \\  - \mathbf{I}_{3} &amp; \mathbf{I}_{3} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(c = \frac{\lambda^{4}}{J}E^{SE}&#92;)</span></td>
+<td class="equation-number">(5.47)</td>
+</tr>
+</table>
+</div><p>식 (5.46)의 관계와 <span class="math notranslate nohighlight">\(\mathbf{F} = \lambda\mathbf{n}\)</span>을 대입하면 <span class="math notranslate nohighlight">\(\frac{Ac}{L}\mathbf{n}\mathbf{n}^{\text{T}} = \frac{A_{0}E^{SE}}{L_{0}}\mathbf{F}\mathbf{F}^{\text{T}}\)</span>이고 <span class="math notranslate nohighlight">\(\frac{A\sigma_{11}}{L} = \frac{A_{0}S_{11}}{L_{0}}\)</span>이므로, 식 (5.47)는 TL의 식 (5.41), (5.42)과 같다. 따라서 TL과 UL은 적분 기준 형상과 응력·변형률의 척도만 다른 같은 정식화이다. 구성관계를 일관되게 변환하면 변형률의 크기에 관계없이 같은 절점 내력과 접선강성을 준다(Bathe, 2014; Belytschko et al., 2014). TL은 초기 형상의 <span class="math notranslate nohighlight">\(A_{0}\)</span>, <span class="math notranslate nohighlight">\(L_{0}\)</span>를 계속 쓰고, UL은 수렴할 때마다 기준 형상을 갱신한다. 현재 단면적이나 Cauchy 응력을 따로 구하려면 횡변형을 정하는 재료관계가 필요하다. 내력과 강성만 계산할 때는 <span class="math notranslate nohighlight">\(A\sigma_{11} = A_{0}\lambda S_{11}\)</span>과 <span class="math notranslate nohighlight">\(\frac{Ac}{L} = \frac{A_{0}\lambda^{2}E^{SE}}{L_{0}}\)</span>을 직접 쓰면 된다.</p>
+</section>
+<section id="cr">
+<span id="55-cr"></span><h2>5.5 기하비선형 CR 정식화<a class="headerlink" href="#cr" title="Link to this heading"></a></h2>
+<p>부재가 크게 이동하고 회전해도 두 절점 사이의 길이는 조금만 변할 수 있다. Corotational(CR) 정식화에서는 두 절점을 잇는 현재 축과 함께 국부좌표계를 회전시킨다. 3차원 트러스에서 부재를 따라 회전하는 좌표계를 구성하는 예는 Crisfield (1991)와 Yaw의 3D Co-rotational Truss Formulation에 있다. Corotational 정식화의 일반론은 Belytschko et al. (2014)에 있다. 이 절에서는 축력만 전달하는 직선 2절점 트러스에 작은 공학적 축변형률을 사용한다. 각 절점의 자유도는 GCS 병진변위 세 개이고, 현재 축 주위의 국부 횡축 선택은 내력에 영향을 주지 않는다. 현재 절점 위치에서 길이 <span class="math notranslate nohighlight">\(L\)</span>과 절점 1에서 2를 향하는 단위벡터 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>을 구한다. 강체 병진과 회전은 길이를 보존하므로 축변형에는 길이 변화만 들어간다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(L = \|\mathbf{x}_{2} - \mathbf{x}_{1}\|,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \frac{\mathbf{x}_{2} - \mathbf{x}_{1}}{L},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon = \frac{L - L_{0}}{L_{0}}&#92;)</span></td>
+<td class="equation-number">(5.48)</td>
+</tr>
+</table>
+</div><p>여기서는 <span class="math notranslate nohighlight">\(|\varepsilon| \ll 1\)</span>로 가정하지만 회전각에는 작은 각 근사를 쓰지 않는다. 초기 단면적에 대한 축응력을 <span class="math notranslate nohighlight">\(\sigma\)</span>라 하면 축력은 <span class="math notranslate nohighlight">\(N = A_{0}\sigma\)</span>이고 인장을 양으로 한다. 길이의 가상변화에 축력을 곱한 <span class="math notranslate nohighlight">\(N\delta L\)</span>을 GCS 절점 가상변위가 하는 내력의 일과 같게 두면 다음을 얻는다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta L = \mathbf{n}^{\text{T}}\left( \delta\mathbf{u}_{2} - \delta\mathbf{u}_{1} \right),&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{f}^{\text{int}} = \left\lbrack \begin{array}{r}  - N\mathbf{n} \\ N\mathbf{n} \end{array} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(5.49)</td>
+</tr>
+</table>
+</div><p>절점 내력 <span class="math notranslate nohighlight">\(\mathbf{f}^{\text{int}}\)</span>를 미분하려면 축의 방향 변화와 축력 크기의 변화가 필요하다. 먼저 식 (5.48)의 단위벡터를 미분하고 식 (5.49)의 길이 변화를 대입해 축의 방향 변화를 구한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta\mathbf{n} = \frac{(\delta\mathbf{u}_{2} - \delta\mathbf{u}_{1}) - \mathbf{n}\delta L}{L} = \frac{(\mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}})}{L}(\delta\mathbf{u}_{2} - \delta\mathbf{u}_{1})
+
+\]</div><span class="equation-number">(5.50)</span></div>
+<p>다음의 축변형률 증분과 재료 접선으로 축력 증분을 구하고, 절점 내력에 곱의 미분을 적용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta\varepsilon = \frac{\delta L}{L_{0}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{t} = \frac{d\sigma}{d\varepsilon}&#92;)</span></td>
+<td class="equation-number">(5.51)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\delta\mathbf{f}^{\text{int}} = \left\lbrack \begin{array}{r}  - \mathbf{n} \\ \mathbf{n} \end{array} \right\rbrack\delta N + N\left\lbrack \begin{array}{r}  - \delta\mathbf{n} \\ \delta\mathbf{n} \end{array} \right\rbrack,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\delta N = \frac{A_{0}E_{t}}{L_{0}}\delta L&#92;)</span></td>
+<td class="equation-number">(5.52)</td>
+</tr>
+</table>
+</div><p>식 (5.52)에서 첫 항은 축방향 재료강성, 둘째 항은 현재 축의 회전으로 생기는 기하강성을 준다(Crisfield, 1991). 식 (5.49)의 길이 변화와 식 (5.50)의 방향 변화를 대입하면 GCS의 두 요소 강성은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\text{mat}} = \frac{A_{0}E_{t}}{L_{0}}\begin{bmatrix} \mathbf{n}\mathbf{n}^{\text{T}} &amp; - \mathbf{n}\mathbf{n}^{\text{T}} \\  - \mathbf{n}\mathbf{n}^{\text{T}} &amp; \mathbf{n}\mathbf{n}^{\text{T}} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\text{geom}} = \frac{N}{L}\begin{bmatrix} \mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}} &amp; - (\mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}}) \\  - (\mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}}) &amp; \mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(5.53)</td>
+</tr>
+</table>
+</div><p>절점 1과 2의 내력은 크기가 같고 방향이 반대이다. 내력 변화가 두 절점의 상대변위에 비례하므로 네 블록은 크기가 같고 부호만 다르다. 두 강성을 더한 요소 접선강성은 다음과 같으며, 이를 그대로 전체 구조에 조립한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K} = \mathbf{K}^{\text{mat}} + \mathbf{K}^{\text{geom}} = \begin{bmatrix} \mathbf{K}_{22} &amp; - \mathbf{K}_{22} \\  - \mathbf{K}_{22} &amp; \mathbf{K}_{22} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{K}_{22} = \frac{A_{0}E_{t}}{L_{0}}\mathbf{n}\mathbf{n}^{\text{T}} + \frac{N}{L}(\mathbf{I}_{3} - \mathbf{n}\mathbf{n}^{\text{T}})&#92;)</span></td>
+<td class="equation-number">(5.54)</td>
+</tr>
+</table>
+</div></section>
+<section id="tl-ul-cr">
+<span id="56-tl-ul-cr"></span><h2>5.6 TL, UL, CR 정식화의 비교<a class="headerlink" href="#tl-ul-cr" title="Link to this heading"></a></h2>
+<p>세 정식화의 접선강성은 같은 형태로 쓸 수 있다. TL과 UL의 식 (5.44)와 CR의 식 (5.54)은 모두 현재 축방향 성분과 축에 수직한 성분으로 나뉘며, 수직 성분의 계수는 <span class="math notranslate nohighlight">\(\frac{N}{L}\)</span>로 같다. 축방향 계수는 TL과 UL에서 식 (5.43)의 <span class="math notranslate nohighlight">\(\frac{dN}{dL}\)</span>이고 CR에서 <span class="math notranslate nohighlight">\(\frac{A_{0}E_{t}}{L_{0}}\)</span>이다. CR의 축력은 <span class="math notranslate nohighlight">\(N = A_{0}\sigma(\varepsilon)\)</span>이므로 이를 현재 길이로 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dN}{dL} = \frac{A_{0}}{L_{0}}\frac{d\sigma}{d\varepsilon} = \frac{A_{0}E_{t}}{L_{0}}
+
+\]</div><span class="equation-number">(5.55)</span></div>
+<p>따라서 같은 축력–길이 관계 <span class="math notranslate nohighlight">\(N(L)\)</span>을 쓰면 세 정식화의 절점 내력과 접선강성은 일치한다. TL과 UL에서 이 관계를 얻으려면 식 (5.27), (5.28)로 재료곡선을 환산한다. 환산하지 않고 공학 재료곡선을 Green 변형률과 PK2 응력의 관계로 그대로 쓰면 <span class="math notranslate nohighlight">\(S_{11} = \sigma(E_{11})\)</span>, <span class="math notranslate nohighlight">\(E^{SE} = \sigma^{\prime}(E_{11})\)</span>이다. 여기서 <span class="math notranslate nohighlight">\(\sigma^{\prime}\)</span>는 공학 재료곡선의 기울기이다. 이때 식 (5.22), (5.37), (5.43)에서 다음을 얻는다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(N^{\text{TL}} = A_{0}(1 + \varepsilon)\sigma(\varepsilon + \frac{1}{2}\varepsilon^{2}),&#92;)</span><br><span class="math notranslate nohighlight">&#92;(N^{\text{CR}} = A_{0}\sigma(\varepsilon),&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\left( \frac{dN}{dL} \right)^{\text{TL}} = \frac{A_{0}}{L_{0}}\lbrack\sigma(E_{11}) + \lambda^{2}\sigma^{\prime}(E_{11})\rbrack,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\left( \frac{dN}{dL} \right)^{\text{CR}} = \frac{A_{0}}{L_{0}}\sigma^{\prime}(\varepsilon)&#92;)</span></td>
+<td class="equation-number">(5.56)</td>
+</tr>
+</table>
+</div><p>두 축력은 재료곡선을 평가하는 변형률이 <span class="math notranslate nohighlight">\(\frac{\varepsilon^{2}}{2}\)</span>만큼 다르고, 곱하는 계수의 비가 <span class="math notranslate nohighlight">\(1 + \varepsilon\)</span>이다. 두 접선도 재료곡선의 기울기를 서로 다른 변형률에서 읽는다. 작은 축신장에서 두 평가점이 재료곡선의 같은 매끄러운 구간에 있고 응력이 접선계수에 비해 작으면, 두 결과의 차이는 축변형률 크기 정도이다. 예를 들어 선형 재료에서 1% 인장이면 TL의 축력은 CR보다 1.5%, 축방향 접선은 3.0% 크다. 항복점이나 제하 전환점이 두 평가점 사이에 있거나 접선계수가 작은 소성 구간에서는 차이가 커지므로 재료곡선을 환산한다. 회전의 크기는 이 조건에 들어가지 않는다.</p>
+</section>
+<section id="id7">
+<span id="57"></span><h2>5.7 고유치 좌굴<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id8">
+<span id="571"></span><h3>5.7.1 기하비선형 기준상태의 고유치 좌굴<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>변위에 무관한 사전하중 <span class="math notranslate nohighlight">\(\mathbf{p}_{0}\)</span>에서 기하비선형 평형을 구하고, 이때의 형상과 응력 상태를 기준상태라 한다. 기준상태의 접선강성을 전체 구조에 조립한 행렬을 <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span>라 하고, 변위에 무관한 추가 하중 패턴 <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> 한 단위가 만드는 정적 변위 증분 <span class="math notranslate nohighlight">\(\Delta\mathbf{U}\)</span>를 구한다. 추가 하중이 <span class="math notranslate nohighlight">\(\mu\mathbf{q}\)</span>일 때 요소의 응력을 기준상태 값과 <span class="math notranslate nohighlight">\(\mu\)</span>에 비례하는 증분의 합으로 선형화한다. 기준상태 값의 기여는 이미 <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span>에 들어 있으므로 증분의 기여만 새로 조립하고, 이 증분강성을 <span class="math notranslate nohighlight">\(\mathbf{K}_{\Delta}^{\text{geom}}\)</span>라 한다. 구속 자유도를 제외한 전체 강성이 특이해지는 조건으로 하중배수 <span class="math notranslate nohighlight">\(\mu\)</span>와 좌굴모드 <span class="math notranslate nohighlight">\(\mathbf{\varphi}\)</span>를 구한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}_{0}\Delta\mathbf{U} = \mathbf{q},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\lbrack\mathbf{K}_{0} + \mu\mathbf{K}_{\Delta}^{\text{geom}}\rbrack\mathbf{\varphi} = \mathbf{0},\mathbf{\varphi} \neq \mathbf{0}&#92;)</span></td>
+<td class="equation-number">(5.57)</td>
+</tr>
+</table>
+</div><p>안정한 기준상태에서 가장 작은 양의 <span class="math notranslate nohighlight">\(\mu\)</span>가 첫 좌굴의 추가 하중배수이고 임계하중은 <span class="math notranslate nohighlight">\(\mathbf{p}_{0} + \mu\mathbf{q}\)</span>이다. <span class="math notranslate nohighlight">\(\Delta\mathbf{U}\)</span>는 응력 증분을 계산하는 정적 변위이고 <span class="math notranslate nohighlight">\(\mathbf{\varphi}\)</span>는 좌굴모드이다. 이 선형 근사는 기준상태 이후에 부재축이 더 회전하거나 재료 접선이 변하는 과정을 추적하지 않는다. 이러한 선형화 좌굴해석의 일반론은 Bathe (2014), Belytschko et al. (2014), Wriggers (2008)에 있다. 하중배수 <span class="math notranslate nohighlight">\(\mu\)</span>는 선택한 증분강성으로 외삽한 행렬이 특이해지는 값이다. 아래의 식 (5.60)은 PK2 응력에 비례하는 항만, 식 (5.62)는 기준축에 수직한 축력 항만 외삽한다. TL로 해석하면 식 (5.60)을, CR로 해석하면 식 (5.62)를 쓴다. 같은 축력–길이 관계에 같은 외삽 규칙을 쓰면 TL, UL, CR 어느 표기로도 같은 결과를 얻는다.</p>
+<p>TL 정식화에서는 요소별 변형구배와 PK2 축응력을 <span class="math notranslate nohighlight">\(\mathbf{F}_{0}\)</span>, <span class="math notranslate nohighlight">\(S_{11,0}\)</span>로 쓴다. 상태량의 첨자 0은 수렴한 기준상태, <span class="math notranslate nohighlight">\(A_{0}\)</span>와 <span class="math notranslate nohighlight">\(L_{0}\)</span>의 첨자 0은 적분에 쓰는 초기 형상을 뜻한다. 식 (5.41)은 <span class="math notranslate nohighlight">\(\mathbf{F}_{0}\)</span>와 추가 하중 방향의 재료 접선 <span class="math notranslate nohighlight">\(E_{0}^{SE}\)</span>으로, 식 (5.42)은 <span class="math notranslate nohighlight">\(S_{11,0}\)</span>로 평가하여 전체 구조에 조립한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{0} = \mathbf{K}_{0}^{\text{mat}} + \mathbf{K}_{0}^{\text{geom}}
+
+\]</div><span class="equation-number">(5.58)</span></div>
+<p>각 요소의 두 절점에서 <span class="math notranslate nohighlight">\(\Delta\mathbf{U}\)</span>의 GCS 성분을 취하면, 식 (5.16)에서 변형구배 증분을, 식 (5.18)과 식 (5.25)에서 추가 하중 한 단위에 의한 축응력 증분을 얻는다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Delta\mathbf{F} = \frac{\Delta\mathbf{u}_{2} - \Delta\mathbf{u}_{1}}{L_{0}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\Delta E_{11} = {\mathbf{F}_{0}}^{\text{T}}\Delta\mathbf{F},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\Delta S_{11} = E_{0}^{\text{SE}}\Delta E_{11}&#92;)</span></td>
+<td class="equation-number">(5.59)</td>
+</tr>
+</table>
+</div><p>식 (5.42)의 기하강성은 축응력에 비례한다. 기준상태의 재료강성과 변형구배를 고정하고 <span class="math notranslate nohighlight">\(\Delta S_{11}\)</span>의 기여만 조립하면 요소의 증분강성은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\Delta}^{\text{geom}} = \frac{A_{0}\Delta S_{11}}{L_{0}}\begin{bmatrix} \mathbf{I}_{3} &amp; - \mathbf{I}_{3} \\  - \mathbf{I}_{3} &amp; \mathbf{I}_{3} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.60)</span></div>
+<p>CR 정식화에서는 기준상태에서 측정한 현재 길이와 단위축을 <span class="math notranslate nohighlight">\(\overline{L}\)</span>과 <span class="math notranslate nohighlight">\(\overline{\mathbf{n}}\)</span>로, 축력과 추가 하중 방향의 재료 접선을 <span class="math notranslate nohighlight">\(N_{0}\)</span>와 <span class="math notranslate nohighlight">\(E_{t,0}\)</span>로 쓴다. <span class="math notranslate nohighlight">\(L_{0}\)</span>는 계속해서 무변형 초기 길이를 뜻한다. 식 (5.53)을 기준상태에서 평가하고 식 (5.54)에 따라 조립하면 <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span>를 얻는다. 요소의 두 GCS 절점변위 증분을 기준상태의 축에 투영하면 길이 증분이 되고, 식 (5.52)에 의해 축력 증분이 정해진다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta N = \frac{A_{0}E_{t,0}}{L_{0}}{\overline{\mathbf{n}}}^{\text{T}}(\Delta\mathbf{u}_{2} - \Delta\mathbf{u}_{1})
+
+\]</div><span class="equation-number">(5.61)</span></div>
+<p>식 (5.53)의 기하강성은 축력에 비례한다. 기준상태의 축과 길이, 재료 접선을 고정하고 <span class="math notranslate nohighlight">\(\Delta N\)</span>의 기여만 조립하면 요소의 증분강성은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\Delta}^{\text{geom}} = \frac{\Delta N}{\overline{L}}\begin{bmatrix} \mathbf{I}_{3} - \overline{\mathbf{n}}{\overline{\mathbf{n}}}^{\text{T}} &amp; - (\mathbf{I}_{3} - \overline{\mathbf{n}}{\overline{\mathbf{n}}}^{\text{T}}) \\  - (\mathbf{I}_{3} - \overline{\mathbf{n}}{\overline{\mathbf{n}}}^{\text{T}}) &amp; \mathbf{I}_{3} - \overline{\mathbf{n}}{\overline{\mathbf{n}}}^{\text{T}} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.62)</span></div>
+<p>기하비선형 평형을 계속 풀 때에는 매 상태에서 축과 길이를 갱신하지만, 식 (5.62)은 기준상태에 고정한 축과 길이에 대한 응력강성 증분만 사용한다. 같은 기준형상에서 같은 축력–길이 관계 <span class="math notranslate nohighlight">\(N(L)\)</span>을 쓰면 두 정식화의 <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span>는 일치하지만, 하중배수에 비례하는 증분강성은 서로 다르다. 식 (5.60)의 블록은 <span class="math notranslate nohighlight">\(\mathbf{I}_{3}\)</span>에 비례하여 축방향 성분을 포함하고, 식 (5.62)의 블록은 축에 수직한 성분만 포함한다. TL의 근사에서는 식 (5.43)의 <span class="math notranslate nohighlight">\(\frac{dN}{dL}\)</span>을 이루는 두 항 가운데 <span class="math notranslate nohighlight">\(S_{11}\)</span>만 <span class="math notranslate nohighlight">\(\mu\)</span>에 따라 변하고 <span class="math notranslate nohighlight">\(\lambda^{2}E^{SE}\)</span>는 기준상태 값에 고정된다. 따라서 압축응력이 이 값에 이르면 그 요소의 근사 축방향 강성이 0이 되며, 구속 후 조립한 강성에 영모드가 생기는 경우 고유치로 나타난다. 이 축방향 모드의 하중배수와 부재축 회전에 의한 좌굴 하중배수의 대소는 구조와 지지조건에 따라 달라지므로, 모드 형상과 실제 평형경로의 <span class="math notranslate nohighlight">\(\frac{dN}{dL}\)</span>을 확인하여 불안정의 성격을 판정한다. 또한 식 (5.60)의 계수는 <span class="math notranslate nohighlight">\(\frac{A_{0}\Delta S_{11}}{L_{0}} = \Delta(\frac{N}{L}) = \frac{\Delta N}{\overline{L}} - \frac{N_{0}\Delta L}{{\overline{L}}^{2}}\)</span>이므로, 기준축력과 길이 증분이 함께 있으면 축에 수직한 성분의 계수도 식 (5.62)과 다르다. 두 고유치는 각각의 고정 가정에 따른 임계하중의 추정치이다.</p>
+</section>
+<section id="id9">
+<span id="572"></span><h3>5.7.2 기하선형 기준상태의 고유치 좌굴<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>좌굴 전 변위로 인한 부재축의 회전과 길이 변화가 작고, 하중 방향은 공간에 고정되어 있다고 가정한다. 5.2.1절의 선행 정적해석으로 축력을 구한 뒤, CR 내력의 미분을 초기 단위축 <span class="math notranslate nohighlight">\(\mathbf{n}_{0}\)</span>(기하비선형을 무시한 5.2절의 식 (5.4)에 나오는 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>과 같은 축이며, <span class="math notranslate nohighlight">\(\mathbf{n}_{0} = \mathbf{g}_{1}\)</span>)과 초기 길이 <span class="math notranslate nohighlight">\(L_{0}\)</span>에서 평가한다. 좌굴모드가 만드는 축의 미소 회전은 유지한다. 두 절점의 상대 가상변위를 <span class="math notranslate nohighlight">\(\delta\mathbf{r} = \delta\mathbf{u}_{2} - \delta\mathbf{u}_{1}\)</span>라 하자. 식 (5.50)에서 현재 축과 길이에 초기값을 대입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta\mathbf{n} = \frac{1}{L_{0}}(\mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}})\delta\mathbf{r}
+
+\]</div><span class="equation-number">(5.63)</span></div>
+<p>상대 가상변위를 초기 단위축에 투영해 길이 변화를 구한다. 이를 식 (5.52)에 대입하면 축력 증분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta N = \frac{A_{0}E_{t}}{L_{0}}{\mathbf{n}_{0}}^{\text{T}}\delta\mathbf{r}
+
+\]</div><span class="equation-number">(5.64)</span></div>
+<p>이 축력 증분과 식 (5.63)의 방향 변화를 함께 반영하면 절점 2의 내력 변화는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta\mathbf{f}_{2} = \frac{A_{0}E_{t}}{L_{0}}\mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}}\delta\mathbf{r} + \frac{N}{L_{0}}(\mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}})\delta\mathbf{r}
+
+\]</div><span class="equation-number">(5.65)</span></div>
+<p>첫 항은 선행 정적해석의 재료강성이다. 둘째 항은 기존 축력이 부재축의 회전에 따라 방향을 바꿀 때 생긴다. 미분하기 전에 축을 고정하면 이 항은 사라진다. 식 (5.54)과 같이 네 블록을 모으면 GCS의 요소 기하강성은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{\text{geom}}(N) = \frac{N}{L_{0}}\begin{bmatrix} \mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}} &amp; - (\mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}}) \\  - (\mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}}) &amp; \mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}} \end{bmatrix}
+
+\]</div><span class="equation-number">(5.66)</span></div>
+<p>초기 ECS에서 각 블록의 투영행렬은 <span class="math notranslate nohighlight">\(\text{diag}(0,1,1)\)</span>이다. 같은 절점의 두 횡방향 계수는 <span class="math notranslate nohighlight">\(\frac{N}{L_{0}}\)</span>, 서로 다른 절점은 <span class="math notranslate nohighlight">\(- \frac{N}{L_{0}}\)</span>이다. 이 횡방향 항의 한 방향에 대한 에너지 유도는 Gavin (2021)에 있다.</p>
+<p>TL과 UL의 전체 접선에서도 식 (5.66)과 같은 횡방향 항을 얻는다. 선행해석에서 얻은 축력과 그 재료 상태의 접선계수는 유지하고 기하량만 초기 형상에서 평가하면 <span class="math notranslate nohighlight">\(\lambda = 1\)</span>, <span class="math notranslate nohighlight">\(J = 1\)</span>, <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{n} = \mathbf{n}_{0}\)</span>, <span class="math notranslate nohighlight">\(L = L_{0}\)</span>, <span class="math notranslate nohighlight">\(A = A_{0}\)</span>이고, 선행 정적해석의 축력에서 <span class="math notranslate nohighlight">\(S_{11} = \sigma_{11} = \frac{N}{A_{0}}\)</span>이다. CR의 식 (5.53)에서 재료강성은 이 상태에서 식 (5.10)과 같고 기하강성은 바로 식 (5.66)이 된다. TL의 식 (5.41), (5.42)과 UL의 식 (5.47)는 이 상태에서 서로 같은 행렬이 되며, 이를 축방향 성분과 수직 성분으로 나누면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K} = \begin{bmatrix} \mathbf{K}_{22} &amp; - \mathbf{K}_{22} \\  - \mathbf{K}_{22} &amp; \mathbf{K}_{22} \end{bmatrix},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{K}_{22} = \frac{A_{0}E^{SE}}{L_{0}}\mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}} + \frac{N}{L_{0}}\mathbf{I}_{3}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(= \frac{A_{0}E^{SE} + N}{L_{0}}\mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}} + \frac{N}{L_{0}}(\mathbf{I}_{3} - \mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}})&#92;)</span></td>
+<td class="equation-number">(5.67)</td>
+</tr>
+</table>
+</div><p>식 (5.28)에서 <span class="math notranslate nohighlight">\(\lambda = 1\)</span>이면 <span class="math notranslate nohighlight">\(E^{SE} = E_{t} - \frac{N}{A_{0}}\)</span>이므로 <span class="math notranslate nohighlight">\(A_{0}E^{SE} + N = A_{0}E_{t}\)</span>이다. 첫 항은 식 (5.10)의 선행 정적해석 재료강성이고, 둘째 항은 식 (5.66)의 기하강성이다. 따라서 세 정식화의 전체 접선은 같고, 이를 축방향과 수직 방향으로 다시 나누면 같은 분해를 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{\text{TL}} = \mathbf{K}^{\text{UL}} = \mathbf{K}^{\text{CR}} = \mathbf{K}^{\text{mat}} + \mathbf{K}^{\text{geom}}(N)
+
+\]</div><span class="equation-number">(5.68)</span></div>
+<p>식 (5.42), (5.47)의 기하강성 자체는 축방향 성분 <span class="math notranslate nohighlight">\(\frac{N}{L_{0}}\mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}}\)</span>도 포함하며, 이 성분은 재료 접선을 환산할 때 생기는 <span class="math notranslate nohighlight">\(- \frac{N}{L_{0}}\mathbf{n}_{0}{\mathbf{n}_{0}}^{\text{T}}\)</span>과 상쇄된다. 환산하지 않고 <span class="math notranslate nohighlight">\(E^{SE} = E_{t}\)</span>로 두면 축방향 계수가 <span class="math notranslate nohighlight">\(\frac{A_{0}E_{t} + N}{L_{0}}\)</span>으로 바뀌며, 그 차이는 <span class="math notranslate nohighlight">\(|N| \ll A_{0}E_{t}\)</span>일 때 무시할 수 있다. 좌굴을 지배하는 축에 수직한 성분은 어느 경우에나 <span class="math notranslate nohighlight">\(\frac{N}{L_{0}}\)</span>이다.</p>
+<p>비례 기준하중 <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> 한 단위에 대한 전체 변위 증분 <span class="math notranslate nohighlight">\(\Delta\mathbf{U}\)</span>는 초기 형상의 재료강성으로 구한다. 증분 변위를 초기 ECS로 옮긴 뒤 축성분에서 요소 축력 증분을 얻는다. 이 선행 해석은 구속 후의 재료강성이 특이하지 않아야 풀 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\text{mat}}\Delta\mathbf{U} = \mathbf{q},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\Delta N = \frac{A_{0}E_{t}}{L_{0}}(\Delta{\widehat{u}}_{2} - \Delta{\widehat{u}}_{1})&#92;)</span></td>
+<td class="equation-number">(5.69)</td>
+</tr>
+</table>
+</div><p>사전하중 <span class="math notranslate nohighlight">\(\mathbf{p}_{0}\)</span>에 의한 축력을 <span class="math notranslate nohighlight">\(N_{0}\)</span>라 하면, 사전하중이 없을 때 <span class="math notranslate nohighlight">\(N_{0} = 0\)</span>이다. 좌굴 전 축력은 <span class="math notranslate nohighlight">\(N_{0} + \mu\Delta N\)</span>으로 근사한다. 재료 접선을 고정하고 식 (5.66)을 조립하면, 구속 자유도를 제외한 좌굴 조건은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lbrack\mathbf{K}^{\text{mat}} + \mathbf{K}^{\text{geom}}(N_{0}) + \mu\mathbf{K}^{\text{geom}}(\Delta N)\rbrack\mathbf{\varphi} = \mathbf{0},\mathbf{\varphi} \neq \mathbf{0}
+
+\]</div><span class="equation-number">(5.70)</span></div>
+<p>식 (5.69)은 선행 정적해석이고, 식 (5.70)에서 기존 축력과 증분 축력의 기하강성을 반영한다. 안정한 기준상태의 첫 양의 고유치에 대응하는 임계하중은 <span class="math notranslate nohighlight">\(\mathbf{p}_{0} + \mu\mathbf{q}\)</span>이다(Wriggers, 2008; Cook, 1995; Abaqus, 2016). 좌굴 전 축 회전이나 길이 변화가 유의하면 5.7.1절의 수렴한 기준형상에서 평가한다.</p>
+<p>한 끝을 고정하고 다른 끝의 한 횡방향을 강성 <span class="math notranslate nohighlight">\(k\)</span>인 스프링으로 지지한다. 나머지 횡방향은 구속하고, 축방향은 자유이며 방향이 고정된 압축하중을 받는다. 좌굴모드는 스프링으로 지지한 절점의 횡이동이다. 압축하중 <span class="math notranslate nohighlight">\(P\)</span>에 대해 <span class="math notranslate nohighlight">\(N = - P\)</span>이므로, 자유 횡방향의 강성이 0이 되는 조건과 그때의 임계압축력은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(k - \frac{P}{L_{0}} = 0,&#92;)</span><br><span class="math notranslate nohighlight">&#92;(P_{\text{cr}} = kL_{0}&#92;)</span></td>
+<td class="equation-number">(5.71)</td>
+</tr>
+</table>
+</div></section>
+</section>
+<section id="id10">
+<span id="58"></span><h2>5.8 참고 문헌<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2016), Abaqus Analysis User’s Guide, Dassault Systèmes.</p></li>
+<li><p>K. J. Bathe (2014), Finite Element Procedures, 2nd ed., K. J. Bathe, Watertown, MA.</p></li>
+<li><p>T. Belytschko, W. K. Liu, B. Moran, K. I. Elkhodary (2014), Nonlinear Finite Elements for Continua and Structures, 2nd ed., Wiley.</p></li>
+<li><p>J. Bonet, R. D. Wood (2008), Nonlinear Continuum Mechanics for Finite Element Analysis, 2nd ed., Cambridge University Press.</p></li>
+<li><p>R. D. Cook (1995), Finite Element Modeling for Stress Analysis, Wiley.</p></li>
+<li><p>M. A. Crisfield (1991), Non-linear Finite Element Analysis of Solids and Structures, Volume 1: Essentials, Wiley.</p></li>
+<li><p>H. P. Gavin (2021), Structural Element Stiffness, Mass, and Damping Matrices, Duke University.</p></li>
+<li><p>P. Wriggers (2008), Nonlinear Finite Element Methods, Springer.</p></li>
+<li><p>L. L. Yaw, 3D Co-rotational Truss Formulation, Walla Walla University.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-04.html" class="btn btn-neutral float-left" title="TM-04 요소 일반" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-06.html" class="btn btn-neutral float-right" title="TM-06 Beam Element" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

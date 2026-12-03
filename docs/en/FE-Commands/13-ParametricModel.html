@@ -1,0 +1,740 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13. *ParametricModel &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/FE-Commands/13-ParametricModel.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="14. Step" href="14-Step.html" />
+    <link rel="prev" title="12. *Sensor" href="12-Sensor.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../FE-Commands/13-ParametricModel.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../FE-Commands/13-ParametricModel.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="1-Introduction.html">FE Commands</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Introduction.html#introduction">1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Node.html">2. Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Element.html">3. Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Element-Specification/4.1-Introduction.html">4. Element Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-Constraint.html">5. *Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6-Load.html">6. *Load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7-Material.html">7. *Material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-Function.html">8. *Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9-Surface.html">9. *Surface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-Geometry.html">10. *Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-CoordinateSystem.html">11. *CoordinateSystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-Sensor.html">12. *Sensor</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">13. *ParametricModel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-block2d">13.1 *ParametricModel, Type=Block2D</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-block3d">13.2 *ParametricModel, Type=Block3D</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-cylinder">13.3 *ParametricModel, Type=Cylinder</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-wall">13.4 *ParametricModel, Type=Wall</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-rectangulartank">13.5 *ParametricModel, Type=RectangularTank</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-cylindericaltank">13.6 *ParametricModel, Type=CylindericalTank</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parametricmodel-type-curveextrusion">13.7 *ParametricModel, Type=CurveExtrusion</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14-Step.html">14. Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-Step-result.html">15. Step Result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-Modelling.html">16. Modelling Convenience</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-Etc.html">17. Etc.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-Special-step.html">18. Special Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-HDB-file-structure.html">19. HDB File Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="1-Introduction.html">FE Commands</a></li>
+      <li class="breadcrumb-item active">13. *ParametricModel</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="parametricmodel">
+<span id="parametric-model"></span><h1>13. *ParametricModel<a class="headerlink" href="#parametricmodel" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">*ParametricModel</span></code> uses a shape type and parameters such as dimensions and divisions to generate finite element modeling objects. Keeping the model lets you edit its parameters and regenerate the objects it owns. In hfStudio, choose <strong>Model &gt; ParametricModel…</strong> to open this command.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=type[, Generate], Name=name
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="keyword-line"><strong>Keyword line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>Type=type:</strong> Type of model (required)</p>
+<ul>
+<li><p><strong>Block2D:</strong> Generates a rectangular mesh using 2D solid elements</p></li>
+<li><p><strong>Block3D:</strong> Generates a rectangular mesh using 3D solid elements</p></li>
+<li><p><strong>Cylinder:</strong> Generates a cylinder mesh using 3D solid elements</p></li>
+<li><p><strong>Wall:</strong> Generates a rectangular mesh using shell elements</p></li>
+<li><p><strong>RectangularTank:</strong> Generates a rectangular tank mesh using shell elements</p></li>
+<li><p><strong>CylindericalTank:</strong> Generates a cylinderical tank mesh using shell elements</p></li>
+<li><p><strong>CurveExtrusion:</strong> Generate a shell-element mesh by extruding a 2D cross-section curve along a spline path</p></li>
+</ul>
+</li>
+<li><p><strong>Generate:</strong> Generates the nodes, elements, sets and surfaces once. Omit this flag to keep the parametric model and retain its <code class="docutils literal notranslate"><span class="pre">*ParametricModel</span></code> statement in input saved by hfStudio and in the input stored in the HDB.</p></li>
+<li><p><strong>Name=name:</strong> Model name (required). Generated node sets, element sets and surfaces use it as their base name.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="owned-and-referenced-objects"><span id="model-ownership-and-references"></span><strong>Owned and referenced objects</strong></p>
+<p>A model <strong>owns</strong> the objects its type generates. It <strong>references</strong> an existing object when a data line names that object for use by the model. Referenced objects are defined outside the model and can be shared by several models.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Object types</p></th>
+<th class="head"><p>Ownership and references</p></th>
+<th class="head"><p>Available model types</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Nodes, elements, their properties, node sets, element sets, and surfaces</p></td>
+<td><p>The model owns the objects its type generates.</p></td>
+<td><p>Each type generates nodes, elements, and sets. Surface generation depends on the type. <code class="docutils literal notranslate"><span class="pre">Wall</span></code> generates no separate surfaces.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Constraints, loads, and sensors</p></td>
+<td><p>The model can own these objects when its type generates them.</p></td>
+<td><p>Define constraints, loads, and sensors for meshes from the current types with separate commands.</p></td>
+</tr>
+<tr class="row-even"><td><p>Geometry, sections, materials, functions, and coordinate systems</p></td>
+<td><p>The model owns new definitions its type generates and can reference existing definitions its type supports.</p></td>
+<td><p>Data lines take section names and, for <code class="docutils literal notranslate"><span class="pre">CurveExtrusion</span></code>, a spline name. The model uses materials through sections and the spline’s reference coordinate system through the spline. The <code class="docutils literal notranslate"><span class="pre">Wall</span></code> data line specifies its local coordinate system by origin and axes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Analysis steps and output (<code class="docutils literal notranslate"><span class="pre">*Step</span></code>, <code class="docutils literal notranslate"><span class="pre">*History</span></code>, etc.) and input-wide settings (<code class="docutils literal notranslate"><span class="pre">*Environment</span></code>, <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code>, <code class="docutils literal notranslate"><span class="pre">*Include</span></code>, <code class="docutils literal notranslate"><span class="pre">*Restart</span></code>, etc.)</p></td>
+<td><p>Define these outside the model.</p></td>
+<td><p>Use the model’s data lines for the generation parameters of the selected <code class="docutils literal notranslate"><span class="pre">Type</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Place definitions referenced by name <strong>before</strong> <code class="docutils literal notranslate"><span class="pre">*ParametricModel</span></code>. Commands that follow can use the generated node and element numbers and the generated set and surface names directly. For example, the <a class="reference external" href="#block2d">Block2D example</a> assigns the previously defined section <code class="docutils literal notranslate"><span class="pre">solid</span></code> to <code class="docutils literal notranslate"><span class="pre">Cant</span></code>. The following <code class="docutils literal notranslate"><span class="pre">*Constraint</span></code> uses the generated surface <code class="docutils literal notranslate"><span class="pre">Cant-NX</span></code> as its support target. The constraint is defined outside the model and references the surface.</p>
+<p>If a command after <code class="docutils literal notranslate"><span class="pre">*ParametricModel</span></code> changes the model’s nodes, elements, sets or surfaces, a <code class="docutils literal notranslate"><span class="pre">*Note</span></code> message reports that the model has become ordinary nodes and elements. This happens, for example, when <code class="docutils literal notranslate"><span class="pre">*Distribution,</span> <span class="pre">Type=Section</span></code> assigns a section to its elements or <code class="docutils literal notranslate"><span class="pre">*Node</span></code> adds to its node set, so specify any section you want to keep as part of the model on the <code class="docutils literal notranslate"><span class="pre">*ParametricModel</span></code> data line. You can edit a kept model in <a class="reference external" href="../hfStudio/2.5-Model.html#model-generator">hfStudio’s ParametricModel panel</a>.</p>
+<p>Use the <a class="reference external" href="5-Constraint.html#farfield">FarField constraint</a> to define the exterior of a layered soil domain.</p>
+<p>The generated node and element numbers must be within 1–2147483647. A model that passes this range is refused, also with an Auto start number.</p>
+<section id="parametricmodel-type-block2d">
+<span id="block2d"></span><h2>13.1 *ParametricModel, Type=Block2D<a class="headerlink" href="#parametricmodel-type-block2d" title="Link to this heading"></a></h2>
+<p>Generates a rectangular mesh using 2D solid elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=Block2D[, Generate], Name=name
+ startNodeId, startElementId, elementType[, section]
+ x1, x2, ..., x{n+1}, nx1, nx2, ..., nx{n}
+ y1, y2, ..., y{n+1}, ny1, ny2, ..., ny{n}
+ ix1, iy1, ...
+</pre></div>
+</div>
+<p class="command-detail" id="first-data-line"><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>startNodeId, startElementId:</strong> Starting node and element numbers. Use “Auto” for automatic calculation.</p></li>
+<li><p><strong>elementType:</strong> Type of element to apply, such as CPS4, AC2D4, etc., for 2D rectangular solid elements.</p></li>
+<li><p><strong>section:</strong> Section to apply (optional; if omitted, no section is applied to the elements).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="second-and-third-data-lines"><strong>Second and third data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>x1, x2, …, x{n+1}, nx1, nx2, …, nx{n}</strong>: x range and number of elements.</p></li>
+<li><p><strong>y1, y2, …, y{n+1}, ny1, ny2, …, ny{n}</strong>: y range and number of elements.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="fourth-data-line-optional"><strong>Fourth data line (optional)</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>ix, iy, …</strong>: Block numbers to be deleted (ix, iy).</p></li>
+</ul>
+</div>
+<p>This command generates entities such as nsets, elsets, and surfaces in addition to nodes and elements.</p>
+<ul class="simple">
+<li><p>Nset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all nodes)</p></li>
+<li><p>Elset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all elements)</p></li>
+<li><p>Surface: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all outer surfaces), <code class="docutils literal notranslate"><span class="pre">name-NX</span></code> (surface where X=xmin), <code class="docutils literal notranslate"><span class="pre">name-PX</span></code> (surface where X=xmax), <code class="docutils literal notranslate"><span class="pre">name-NY</span></code> (surface where Y=ymin), <code class="docutils literal notranslate"><span class="pre">name-PY</span></code> (surface where Y=ymax). If there are blocks to be deleted, surfaces adjacent to the deleted regions are created as <code class="docutils literal notranslate"><span class="pre">name-i-j-PX</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-NX</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-PY</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-NY</span></code>, where i and j are the numbers of the deleted regions.</p></li>
+</ul>
+<figure class="align-center" id="id17">
+<img alt="../_images/13.1.png" src="../../FE-Commands/media/13.1.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.1</strong> Block2D mesh generation</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="command-detail" id="example"><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Material, Type=IsoElasticity, Name=steel
+ 2E6, 0.2
+
+*Section, Type=Solid, Name=solid
+ steel, 0.1
+
+*ParametricModel, Type=Block2D, Name=Cant
+ 1, 1, CPS4, solid    # Generate elements with solid section
+ 0, 20, 10
+ 0, 4, 4
+
+*Constraint, Type=Support, Name=FixCant
+ Cant-NX, X|Y
+
+*ParametricModel, Type=Block2D, Name=CantX
+ Auto, Auto, CPS4    # Generate elements without section
+ 0, 20, 10
+ 0, 4, 4
+
+*Distribution, Type=Section  # Assign the section before analysis
+ CantX, solid
+</pre></div>
+</div>
+</section>
+<section id="parametricmodel-type-block3d">
+<span id="132-parametricmodel-typeblock3d"></span><h2>13.2 *ParametricModel, Type=Block3D<a class="headerlink" href="#parametricmodel-type-block3d" title="Link to this heading"></a></h2>
+<p>Generates a rectangular mesh using 3D solid elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=Block3D[, Generate], Name=name
+ startNodeId, startElementId, elementType[, section]
+ x1, x2, ..., x{n+1}, nx1, nx2, ..., nx{n}
+ y1, y2, ..., y{n+1}, ny1, ny2, ..., ny{n}
+ z1, z2, ..., z{n+1}, nz1, nz2, ..., nz{n}
+ ix, iy, iz, ...
+</pre></div>
+</div>
+<p class="command-detail" id="id1"><span id="first-data-line_1"></span><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>startNodeId, startElementId:</strong> Starting node and element numbers. Use “Auto” for automatic calculation.</p></li>
+<li><p><strong>elementType:</strong> Type of element to apply, such as C3D8, AC3D8, etc., for 3D hexahedral solid elements.</p></li>
+<li><p><strong>section:</strong> Section to apply (optional; if omitted, no section is applied to the elements).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="second-third-and-fourth-data-lines"><strong>Second, third, and fourth data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>x1, x2, …, x{n+1}, nx1, nx2, …, nx{n}</strong>: x range and number of elements.</p></li>
+<li><p><strong>y1, y2, …, y{n+1}, ny1, ny2, …, ny{n}</strong>: y range and number of elements.</p></li>
+<li><p><strong>z1, z2, …, z{n+1}, nz1, nz2, …, nz{n}</strong>: z range and number of elements.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="fifth-data-line-optional"><strong>Fifth data line (optional)</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>ix, iy, iz, …</strong>: Block numbers to be deleted (ix, iy, iz).</p></li>
+</ul>
+</div>
+<p>This command generates entities such as nsets, elsets, and surfaces in addition to nodes and elements.</p>
+<ul class="simple">
+<li><p>Nset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all nodes)</p></li>
+<li><p>Elset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all elements)</p></li>
+<li><p>Surface: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all outer surfaces), <code class="docutils literal notranslate"><span class="pre">name-NX</span></code> (surface where X=xmin), <code class="docutils literal notranslate"><span class="pre">name-PX</span></code> (surface where X=xmax), <code class="docutils literal notranslate"><span class="pre">name-NY</span></code> (surface where Y=ymin), <code class="docutils literal notranslate"><span class="pre">name-PY</span></code> (surface where Y=ymax), <code class="docutils literal notranslate"><span class="pre">name-NZ</span></code> (surface where Z=zmin), <code class="docutils literal notranslate"><span class="pre">name-PZ</span></code> (surface where Z=zmax), If there are blocks to be deleted, surfaces adjacent to the deleted regions are created as <code class="docutils literal notranslate"><span class="pre">name-i-j-k-PX</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-k-NX</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-k-PY</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-k-NY</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-k-NZ</span></code>, <code class="docutils literal notranslate"><span class="pre">name-i-j-k-PZ</span></code>, where i, j, and k are the numbers of the deleted regions.</p></li>
+</ul>
+<figure class="align-center" id="id18">
+<img alt="../_images/13.2.png" src="../../FE-Commands/media/13.2.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.2</strong> Block3D mesh generation</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="command-detail" id="id2"><span id="example_1"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Material, Type=IsoElasticity, Name=steel
+ 2E6, 0.2
+
+*Section, Type=Solid, Name=solid
+ steel, 1
+
+*ParametricModel, Type=Block3D, Name=Cant
+ 1, 1, C3D8, solid  # Generate elements with solid section
+ 0, 20, 10
+ 0, 4, 4
+ 0, 2, 2
+
+*ParametricModel, Type=Block3D, Name=CantX
+ Auto, Auto, C3D8    # Generate elements without section
+ 0, 20, 10
+ 0, 4, 4
+ 0, 2, 2
+
+*Distribution, Type=Section  # Assign the section before analysis
+ CantX, solid
+</pre></div>
+</div>
+</section>
+<section id="parametricmodel-type-cylinder">
+<span id="133-parametricmodel-typecylinder"></span><h2>13.3 *ParametricModel, Type=Cylinder<a class="headerlink" href="#parametricmodel-type-cylinder" title="Link to this heading"></a></h2>
+<p>Creates a cylindrical mesh.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=Cylinder[, Generate], Name=name
+ startNodeId, startElementId, elementType[, section]
+ x0, y0, z0, R, nseg
+ h1, h2, ..., h{n}, nh1, nh2, ... nh{n}
+</pre></div>
+</div>
+<p class="command-detail" id="id3"><span id="first-data-line_2"></span><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>startNodeId, startElementId</strong>: Starting node and element IDs. Use “Auto” for automatic calculation.</p></li>
+<li><p><strong>elementType</strong>: Type of the element to apply, such as 3D hexahedral solid elements like C3D8, AC3D8.</p></li>
+<li><p><strong>section</strong>: Section to be applied (optional; if omitted, no section is applied to the elements).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="second-data-line"><strong>Second data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>x0, y0, z0</strong>: Origin coordinates.</p></li>
+<li><p><strong>R</strong>: Radius in the xy-plane.</p></li>
+<li><p><strong>nseg</strong>: Number of segments along a quarter of the outer circle (optional, default 4).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="third-data-line"><strong>Third data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>h1, h2, … h{n}, nh1, nh2, …, nh</strong>: Heights in the z-direction and the number of elements along each height.</p></li>
+</ul>
+</div>
+<p>In addition to nodes and elements, the command generates other entities like nsets, elsets, and surfaces:</p>
+<ul class="simple">
+<li><p>Nset : name (all nodes)</p></li>
+<li><p>Elset : name (all elements)</p></li>
+<li><p>Surface : name (all outer surfaces), name-Top(top surface), name-Bottom(bottom surface), name-Side(side surface)</p></li>
+</ul>
+<figure class="align-center" id="id19">
+<img alt="A meshed disk extruded into five layers of hexahedral elements" src="../../FE-Commands/media/13.3.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.3</strong> Cylinder radius and element counts around a quarter circle and along the height</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="command-detail" id="id4"><span id="example_2"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Material, Type=Acoustic, Name=Water
+ 2190.4E+6, 1000   # bulkModulus, density  ... compressible
+
+*Section, Type=Solid, Name=Water
+ Water, 1   # thickness
+
+
+*ParametricModel, Type=Cylinder, Name=Water
+ auto, auto, AC3D8, Water
+ 0,0,0,18.3,4  # x0, y0, z0, R, nseg
+ 12.2,5         # h1,...,nh1,...
+</pre></div>
+</div>
+</section>
+<section id="parametricmodel-type-wall">
+<span id="134-parametricmodel-typewall"></span><h2>13.4 *ParametricModel, Type=Wall<a class="headerlink" href="#parametricmodel-type-wall" title="Link to this heading"></a></h2>
+<p>Generates a rectangular mesh using shell elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=Wall[, Generate], Name=name
+ startNodeId, startElementId, elementType[, section]
+ ox, oy, oz, x1, x2, x3, y1, y2, y3
+ lxmin, lxmax, nlx
+ lymin, lymax, nly
+</pre></div>
+</div>
+<p class="command-detail" id="id5"><span id="first-data-line_3"></span><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>startNodeId, startElementId:</strong> Starting node and element numbers. Use “Auto” for automatic calculation.</p></li>
+<li><p><strong>elementType:</strong> Type of element to apply, such as 4-node shell elements (S4, S4F, etc.) or 8-node solid shells (CS8).</p></li>
+<li><p><strong>section:</strong> Section to apply (optional; if omitted, no section is applied to the elements).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id6"><span id="second-data-line_1"></span><strong>Second data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>ox, oy, oz:</strong> Reference point of the local coordinate system.</p></li>
+<li><p><strong>x1, x2, x3:</strong> Defines the x-axis of the local coordinate system.</p></li>
+<li><p><strong>y1, y2, y3:</strong> Another vector defining the plane of the local coordinate system. The axes are created as z = x × y and y = z × x.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="third-and-fourth-data-lines"><strong>Third and fourth data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>lxmin, lxmax, nlx:</strong> Range and number of elements for the first axis (local x) in the local coordinate system.</p></li>
+<li><p><strong>lymin, lymax, nly:</strong> Range and number of elements for the second axis (local y) in the local coordinate system.</p></li>
+</ul>
+</div>
+<p>This command generates entities such as nsets and elsets in addition to nodes and elements.</p>
+<ul class="simple">
+<li><p>Nset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all nodes)</p></li>
+<li><p>Elset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all elements)</p></li>
+</ul>
+<p>When applying CS8 elements, a single layer of solid shell is created based on shell thickness. If no shell section is provided, a thickness of 1 is applied.</p>
+<figure class="align-center" id="id20">
+<img alt="A rectangular wall with 20 elements along the local x-axis and four along the local y-axis" src="../../FE-Commands/media/13.4.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.4</strong> Wall coordinate ranges and element counts in the local axes</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="command-detail" id="id7"><span id="example_3"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Material, Type=IsoElasticity, Name=steel
+ 2E6, 0.2
+
+*Section, Type=Shell, Name=beam
+ steel, 0.1
+
+*ParametricModel, Type=Wall, Name=beam
+ Auto, Auto, S4, beam
+ 0,  0,  0, 1, 0, 0, 0, 1, 0
+ 0, 20, 20
+ 0, 4, 4
+</pre></div>
+</div>
+</section>
+<section id="parametricmodel-type-rectangulartank">
+<span id="135-parametricmodel-typerectangulartank"></span><h2>13.5 *ParametricModel, Type=RectangularTank<a class="headerlink" href="#parametricmodel-type-rectangulartank" title="Link to this heading"></a></h2>
+<p>Generates a rectangular tank mesh using shell elements with an open top surface.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=RectangularTank[, Generate], Name=name
+ startNodeId, startElementId, elementType[, wallSection, bottomSection]
+ x1, x2, ..., x{n+1}, nx1, nx2, ..., nx{n}
+ y1, y2, ..., y{n+1}, ny1, ny2, ..., ny{n}
+ z1, z2, ..., z{n+1}, nz1, nz2, ..., nz{n}
+</pre></div>
+</div>
+<p class="command-detail" id="id8"><span id="first-data-line_4"></span><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>startNodeId, startElementId:</strong> Starting node and element numbers. Use “Auto” for automatic calculation.</p></li>
+<li><p><strong>elementType:</strong> Type of element to apply, such as S4F for rectangular shell elements.</p></li>
+<li><p><strong>wallSection, bottomSection:</strong> Sections for the wall and bottom surfaces (optional; if omitted, no section is applied to the elements).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id9"><span id="second-third-and-fourth-data-lines_1"></span><strong>Second, third, and fourth data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>x1, x2, …, x{n+1}, nx1, nx2, …, nx{n}:</strong> x range and number of elements.</p></li>
+<li><p><strong>y1, y2, …, y{n+1}, ny1, ny2, …, ny{n}:</strong> y range and number of elements.</p></li>
+<li><p><strong>z1, z2, …, z{n+1}, nz1, nz2, …, nz{n}:</strong> z range and number of elements.</p></li>
+</ul>
+</div>
+<p>This command generates entities such as nsets, elsets, and surfaces in addition to nodes and elements.</p>
+<ul class="simple">
+<li><p>Nset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all nodes)</p></li>
+<li><p>Elset: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all elements)</p></li>
+<li><p>Surface: <code class="docutils literal notranslate"><span class="pre">name</span></code> (all outer surfaces), <code class="docutils literal notranslate"><span class="pre">name-NX</span></code> (surface where X=xmin), <code class="docutils literal notranslate"><span class="pre">name-PX</span></code> (surface where X=xmax), <code class="docutils literal notranslate"><span class="pre">name-NY</span></code> (surface where Y=ymin), <code class="docutils literal notranslate"><span class="pre">name-PY</span></code> (surface where Y=ymax), <code class="docutils literal notranslate"><span class="pre">name-Bottom</span></code> (surface where Z=zmin)</p></li>
+</ul>
+<figure class="align-center" id="id21">
+<img alt="../_images/13.5.png" src="../../FE-Commands/media/13.5.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.5</strong> RectangularTank mesh generation</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="command-detail" id="id10"><span id="example_4"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Material,Type=IsoElasticity,Name=mat
+ 30E9, 0.18, 0, 2000.    # E, nu, alpha, density
+
+*Section, Type=Shell, Name=shell
+ mat, 0.01     # h
+
+*ParametricModel, Type=RectangularTank, Name=Cant
+ 1, 1, S4F, shell, shell
+ 0, 20, 10
+ 0, 4, 4
+ 0, 2, 2
+
+
+*ParametricModel, Type=RectangularTank, Name=CantX
+ Auto, Auto, S4F      # Generate elements without section
+ 0, 20, 10
+ 0, 4, 4
+ 0, 2, 2
+
+*Distribution, Type=Section  # Assign the section before analysis
+ CantX, shell
+</pre></div>
+</div>
+</section>
+<section id="parametricmodel-type-cylindericaltank">
+<span id="136-parametricmodel-typecylindericaltank"></span><h2>13.6 *ParametricModel, Type=CylindericalTank<a class="headerlink" href="#parametricmodel-type-cylindericaltank" title="Link to this heading"></a></h2>
+<p>Creates a cylindrical tank mesh with an open top using shell elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=CylindericalTank[, Generate], Name=name
+ startNodeId, startElementId, elementType[, wallSection, bottomSection]
+ x0, y0, z0, R, nseg
+ h1, h2, ..., h{n}, nh1, nh2, ... nh{n}
+</pre></div>
+</div>
+<p class="command-detail" id="id11"><span id="first-data-line_5"></span><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>startNodeId, startElementId</strong>: Starting node and element IDs. Use “Auto” for automatic calculation.</p></li>
+<li><p><strong>elementType</strong>: Type of the element to apply, such as rectangular shell elements like S4F.</p></li>
+<li><p><strong>wallSection, bottomSection</strong>: Sections for the wall and bottom (optional; if omitted, no section is applied to the elements).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id12"><span id="second-data-line_2"></span><strong>Second data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>x0, y0, z0</strong>: Origin coordinates.</p></li>
+<li><p><strong>R</strong>: Radius in the xy-plane.</p></li>
+<li><p><strong>nseg</strong>: Number of segments along a quarter of the outer circle (optional, default 4).</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id13"><span id="third-data-line_1"></span><strong>Third data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>h1, h2, … h{n}, nh1, nh2, …, nh</strong>: Heights in the z-direction and the number of elements along each height.</p></li>
+</ul>
+</div>
+<p>In addition to nodes and elements, the command generates other entities like nsets, elsets, and surfaces:</p>
+<ul class="simple">
+<li><p>Nset : name (all nodes)</p></li>
+<li><p>Elset : name (all elements)</p></li>
+<li><p>Surface : name (all outer surfaces), name-Bottom(bottom surface), name-Side(side surface)</p></li>
+</ul>
+<figure class="align-center" id="id22">
+<img alt="An open cylindrical tank showing the shell meshes on its floor and wall" src="../../FE-Commands/media/13.6.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.6</strong> Wall and bottom shell sections of a CylindericalTank</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="command-detail" id="id14"><span id="example_5"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Material, Type=IsoElasticity, Name=Tank
+ 2.0776E+10, 0.17, 0, 2300   # E(MPa), nu, alpha, density
+
+*Section, Type=Shell, Name=Tank
+ Tank, 1.2
+
+*ParametricModel, Type=CylindericalTank, Name=Tank
+ auto, auto, S4F, Tank, Tank
+ 0,0,0,18.3,4  # x0, y0, z0, R, nseg
+ 12.2,1.8,5,2  # h1,...,nh1,...
+</pre></div>
+</div>
+</section>
+<section id="parametricmodel-type-curveextrusion">
+<span id="curve-extrusion"></span><h2>13.7 *ParametricModel, Type=CurveExtrusion<a class="headerlink" href="#parametricmodel-type-curveextrusion" title="Link to this heading"></a></h2>
+<p>Generate a shell-element mesh by extruding a 2D cross-section curve along a spline path.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*ParametricModel, Type=CurveExtrusion[, Generate], Name=name
+ spline, nseg, startNodeId, startElementId, elementType[, section]
+ x1,y1
+ x2,y2
+ ...
+</pre></div>
+</div>
+<p class="command-detail" id="id15"><span id="first-data-line_6"></span><strong>First data line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>spline:</strong> Reference spline curve used as the extrusion path</p></li>
+<li><p><strong>nseg:</strong> Number of elements to generate along the extrusion direction; at least 3 for a closed spline</p></li>
+<li><p><strong>startNodeId, startElementId:</strong> Starting node and element IDs. If set to Auto, they are assigned automatically</p></li>
+<li><p><strong>elementType:</strong> Element type to be used, e.g., S4F (4-node quadrilateral shell element)</p></li>
+<li><p><strong>section:</strong> Optional. Section assigned to the generated elements (no assignment if omitted)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="second-data-line-and-subsequent-data-lines"><strong>Second data line and subsequent data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>xi, yi:</strong> Coordinates of the 2D cross-section</p></li>
+</ul>
+</div>
+<p>The input 2D cross-section points (xi, yi) are connected in order to form the section geometry. This section is then swept along the spline path, generating an S4/S4F shell mesh. The section and the path can each be open or closed.</p>
+<ul class="simple">
+<li><p>Closed section: write the last section point with the same coordinates as the first. The last point makes no new node; the last side joins the first point, so the mesh is a tube along the path.</p></li>
+<li><p>Closed path: write the last spline point with the same coordinates as the first (<a class="reference external" href="10-Geometry.html#geometry-spline">*Geometry, Type=Spline</a>). The path is a loop, so no section is made at its end and the elements of the last segment join the first section. nseg must be at least 3.</p></li>
+<li><p>Closing both gives a ring-shaped tube, continuous around the section and along the path.</p></li>
+</ul>
+<figure class="align-center" id="id23">
+<img alt="Quadrilateral shells connecting successive tunnel profiles along a spline" src="../../FE-Commands/media/13.7.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 13.7</strong> CurveExtrusion mesh formed by sweeping a closed tunnel section along an open spline</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table 13.1</strong> Nodes and elements of a CurveExtrusion for open and closed sections and paths (<span class="math notranslate nohighlight">\(n\)</span>: number of section points given)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Path</p></th>
+<th class="head"><p>Nodes</p></th>
+<th class="head"><p>Elements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Open</p></td>
+<td><p>Open</p></td>
+<td><p><span class="math notranslate nohighlight">\(n(\text{nseg}+1)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((n-1)\,\text{nseg}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Closed</p></td>
+<td><p>Open</p></td>
+<td><p><span class="math notranslate nohighlight">\((n-1)(\text{nseg}+1)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((n-1)\,\text{nseg}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Open</p></td>
+<td><p>Closed</p></td>
+<td><p><span class="math notranslate nohighlight">\(n\,\text{nseg}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((n-1)\,\text{nseg}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Closed</p></td>
+<td><p>Closed</p></td>
+<td><p><span class="math notranslate nohighlight">\((n-1)\,\text{nseg}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((n-1)\,\text{nseg}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Each section point (xi, yi) is transformed into a 3D location using a local coordinate system defined at each point along the spline. The local basis is constructed as follows: the tangent vector of the spline defines ex; ey is computed from the cross product of ex and a predefined up vector; and ez = ex × ey, completing an orthogonal triad. The (ey, ez) plane becomes the placement plane for the 2D cross-section.</p>
+<p>The default up vector is (0, 0, 1). However, when the tangent ex becomes nearly parallel to the global z-axis—causing the cross product to approach zero—the up vector is automatically switched to (0, 1, 0) to avoid singularities and maintain a stable section coordinate frame.</p>
+<p class="command-detail" id="id16"><span id="example_6"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Geometry, Type=Spline, Name=tunnelLine
+  0,   0,  0
+ 10,   2,  1
+ 20,   3,  2
+ 30,   5,  3
+ 40,   4,  2
+ 50,   1,  1
+ 60,   0,  0
+
+*Material, Type=IsoElasticity, Name=mat
+ 20E9
+
+*Section, Type=Shell, Name=wall
+ mat, 0.3
+
+*ParametricModel, Type=CurveExtrusion, Name=testTunnel
+ tunnelLine, 100, Auto, Auto, S4F, wall
+-4.800, 0.000
+-4.900, 1.000
+-5.000, 2.000
+-5.000, 3.000
+-5.000, 4.000
+-4.924, 4.868
+-4.698, 5.710
+-4.330, 6.500
+-3.830, 7.214
+-3.213, 7.826
+-2.500, 8.320
+-1.710, 8.689
+-0.868, 8.915
+ 0.000, 9.000
+ 0.868, 8.915
+ 1.710, 8.689
+ 2.500, 8.320
+ 3.213, 7.826
+ 3.830, 7.214
+ 4.330, 6.500
+ 4.698, 5.710
+ 4.924, 4.868
+ 5.000, 4.000
+ 5.000, 3.000
+ 5.000, 2.000
+ 4.900, 1.000
+ 4.800, 0.000
+ 4.000,-0.100
+ 3.000,-0.200
+ 2.000,-0.300
+ 1.000,-0.400
+ 0.000,-0.500
+-1.000,-0.400
+-2.000,-0.300
+-3.000,-0.200
+-4.000,-0.100
+-4.800, 0.000
+</pre></div>
+</div>
+<p>Define the exterior of a layered soil domain with a <a class="reference external" href="5-Constraint.html#farfield">FarField constraint</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="12-Sensor.html" class="btn btn-neutral float-left" title="12. *Sensor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="14-Step.html" class="btn btn-neutral float-right" title="14. Step" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

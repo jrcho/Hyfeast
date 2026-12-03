@@ -1,0 +1,1889 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-25 차량-교량 상호작용 해석 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-25.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-26 Fluid-Structure Interaction" href="TM-26.html" />
+    <link rel="prev" title="TM-24 Load" href="TM-24.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-25.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-25.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-25 Vehicle–Bridge Interaction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">25.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analytical-approach-on-beam">25.2 보에 대한 해석적 접근(Analytical approach on beam)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">25.2.1 지배방정식</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modal-analysis">25.2.2 보의 모달 해석(Modal Analysis)</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">25.3 단순보에 대한 이동하중의 해석해</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6">25.3.1 연행 이동하중의 해석해</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">25.3.2 정적이동하중해석</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">25.3.3 차량-교량 상호작용</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">25.4 유한요소법을 이용한 차량-교량 상호 작용 해석</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id10">25.4.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">25.4.2 정식화</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">25.4.3 스프링 연결에 의한 차량-교량 상호작용해석</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13">25.4.4 교량 부분에 대한 모달 해석법 적용</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rail-roughness">25.4.5 조도(Rail Roughness)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14">25.4.6 차량요소</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">25.5 차량의 모델링</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#sprung-model-sprungvehiclesection">25.5.1 Sprung Model (SprungVehicleSection)</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#ktx-model">25.5.2 KTX model</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">25.6 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-25 차량-교량 상호작용 해석</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-25">
+<span id="tm-25-"></span><h1>TM-25 차량-교량 상호작용 해석<a class="headerlink" href="#tm-25" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-25 차량-교량 상호작용 해석.docx | LastWriteTimeUtc: 2026-12-03T12:25:41.794574Z -->
+<p>이 장은 차량과 교량을 연계한 동적 해석의 이론과 모델링 원리를 다룬다. 접촉점의 이동, 차량의 질량·스프링·감쇠계, 교량의 진동 모드와 노면 조도를 함께 고려하는 방법을 설명한다.</p>
+<section id="id1">
+<span id="251"></span><h2>25.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>차량과 교량의 상호작용을 고려하는 해석은 차량에서의 승차감을 판정하거나 교량의 응답특성을 보다 실제에 근접하도록 해석해야할 때 수행한다. 차량-교량 상호작용은 시간에 따라 진행방향으로 차량과 구조물의 접촉점이 변화되지면, 접촉점의 위치가 미리 결정되어 있다고 가정한다는 점에서 일반적인 접촉해석(contact analysis)와 다르다고 할 수 있다. 해석도중 접촉점의 위치가 변경되기 때문에 재료나 기하비선형을 고려하지 않더라도 비선형해석의 일종이다.</p>
+<p>도로교의 차량-교량 상호 작용 해석은 동적확대계수(Dynamic Magnification Factor)를 합리적으로 산정할 목적으로 주로 사용되고 있다. 또한 최근에 개발되고 있는 복합재료 바닥판(FRP Deck)과 같은 새로운 형식의 바닥판에서 처짐 제한 조건과 같은 사용성을 검토하기 위해서 사용되기도 한다. 복합재료 바닥판은 기존의 철근 콘크리트 바닥판에 비해 강성이 작기 때문에 기존의 설계식에서 제안하고 있는 L/800과 같은 처짐 제한 조건을 사용할 경우 비경제적인 설계가 되기 때문이다.</p>
+<p>차량-교량 상호작용해석은 주로 고속으로 주행하는 철도교에 적용되고 있다. 그 이유는 차량의 무게가 무겁고, 고속으로 주행하기 때문에 상호작용의 고려여부에 따라 응답의 차이가 크기 때문이다. 고속으로 주행하는 철도교의 경우 이동하중해석을 주로 사용하나 보다 정밀한 응답을 구해야 할 필요가 있거나 승차감을 판정하기 위해 차량의 응답을 구해야 하는 경우에는 차량-교량 상호작용해석이 필요하다.</p>
+<p>본 장은 보를 따라 이동하는 차량과 교량의 상호작용을 대상으로 지배방정식, 해석해, 유한요소 정식화와 차량 모델 구성 방법을 설명한다. 여기서 유도하는 보 기반 모델의 적용 범위와 요소의 실제 지원 범위는 구분하여 사용한다. 이동 스프링과 질량·감쇠·강성 요소는 TM-10, 이동하중 정의는 TM-24, 시간적분과 모달 해석은 TM-03을 함께 참조한다.</p>
+<p>차량-교량 상호작용해석을 수행하는 해석기법은 차량의 운동방정식과 교량의 운동방정식을 구성한 후 접촉점에서의 평형조건과 적합조건을 부과하여 연계된 계의 운동방정식을 구성하여 해를 구하는 직접법과 평형조건 및 적합조건을 반복계산을 통해 만족시키는 반복법이 있다. 직접법은 해의 수렴성이 보장되는 반면, 반복법은 경우에 따라서 해가 수렴하지 않을 수 있다. 반면에 직접법에서는 연계된 운동방정식의 시스템행렬이 비대칭행렬이 될 수 있고, 매 시간단계마다 역행렬을 계산해야 하기 때문에 대규모 3차원 문제를 풀때는 해석시간이 크게 소요되게 된다. 이러한 문제를 해결하는 방법은 (1) 모달해석기법을 이용하는 방법과 (2) Sherman Morrison Woodbury 공식을 이용하는 방법이 있다. 본 연구에서는 이 두 가지 기법을 다룬다.</p>
+<p>차량 자체는 일반적으로 스프링, 댐퍼, 질량의 조합으로 모델링된다. 현재까지의 대부분의 연구결과는 특정 차량을 대상으로 적절한 이상화를 통해 간략화된 차량모델을 대상으로 라그랑지 공식(Lagrange equation)이나 수계산을 통해 차량 전체의 질량, 감쇠, 강성행렬을 유도하였다. 이러한 유도과정은 복잡하고, 특정 차량을 대상으로 하는 단점이 있다. 본 연구에서는 강체팔(rigid)을 갖는 질량, 댐퍼, 스프링 요소를 유도하였으며, 이들 요소를 이용해 차량모델을 구성하는 방식을 도입하였다. 이 방법을 통해 다양한 차량을 쉽게 모델링할 수 있다. 한편, 차량-교량 상호작용해석의 핵심적인 역할을 하는 이동링크요소(moving link element)를 유도하였다. 이동링크요소는 스프링, 댐퍼를 조합할 수 있고, 강체팔(rigid arm)을 갖는 보요소 위를 구를 수 있는 요소이다. 이동링크요소와 전술 질량, 댐퍼, 스프링 요소를 조합함으로써 차량-교량 상호작용 해석이 가능하다.</p>
+</section>
+<section id="analytical-approach-on-beam">
+<span id="252-analytical-approach-on-beam"></span><h2>25.2 보에 대한 해석적 접근(Analytical approach on beam)<a class="headerlink" href="#analytical-approach-on-beam" title="Link to this heading"></a></h2>
+<section id="id2">
+<span id="2521"></span><h3>25.2.1 지배방정식<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>감쇠를 고려하지 않을 경우 보의 지배방정식은 미소요소의 평형방정식</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial V}{\partial x}=p-m\frac{\partial^2u}{\partial t^2}&#92;)</span></td>
+<td class="equation-number">(25.1)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(V=\frac{\partial M}{\partial x}&#92;)</span></td>
+<td class="equation-number">(25.2)</td>
+</tr>
+</table>
+</div><p>과 구성방정식</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M = EI\frac{\partial^{2}u}{\partial x^{2}}
+
+\]</div><span class="equation-number">(25.3)</span></div>
+<p>을 조합하여 다음과 같이 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\frac{\partial^2u}{\partial x^2}\right]=p(x,t)&#92;)</span></td>
+<td class="equation-number">(25.4)</td>
+</tr>
+</table>
+</div><p>위 지배방정식은 경계조건과 초기조건 ( <span class="math notranslate nohighlight">\(u(x,0)\)</span>, <span class="math notranslate nohighlight">\(\overset{˙}{u}(x,0)\)</span> )이 주어질 경우 문제를 풀수 있게 된다.</p>
+<p><img alt="" src="media/TM-25/image004.png" /></p>
+<p class="caption-below"><strong>Figure 25.1</strong> Dynamics of beam</p>
+<p>보의 감쇠는 변형율도(strain velocity)에 의존하는 내부감쇠(internal damping)와 외부 댐퍼가 연속적으로 연결된 것으로 가정하는 외부감쇠(external damping)로 정의할 수 있다. 내부 감쇠의 경우</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma=E(\varepsilon+a_1\dot{\varepsilon})\qquad a_1:\text{ damping constant}&#92;)</span></td>
+<td class="equation-number">(25.5)</td>
+</tr>
+</table>
+</div><p>의 관계가 성립하게 되므로 식 (25.3)의 구성방정식은 내부감쇠를 고려할 경우 다음과 같이 쓸 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M = EI(x)\left\lbrack \frac{\partial^{2}u}{\partial x^{2}} + a_{i}\frac{\partial^{3}u}{\partial x^{2}\partial t} \right\rbrack
+
+\]</div><span class="equation-number">(25.6)</span></div>
+<p>따라서 감쇠를 고려한 지배방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\left[\frac{\partial^2u}{\partial x^2}+a_1\frac{\partial^3u}{\partial x^2\partial t}\right]\right]+c(x)\frac{\partial u}{\partial t}=p(x,t)&#92;)</span></td>
+<td class="equation-number">(25.7)</td>
+</tr>
+</table>
+</div></section>
+<section id="modal-analysis">
+<span id="2522-modal-analysis"></span><h3>25.2.2 보의 모달 해석(Modal Analysis)<a class="headerlink" href="#modal-analysis" title="Link to this heading"></a></h3>
+<section id="id3">
+<span id="1"></span><h4>(1) 비감쇠계의 자유진동<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>감쇠를 무시한 보에서 외력이 주어지지 않은 자유진동에 대한 지배방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\frac{\partial^2u}{\partial x^2}\right]=0&#92;)</span></td>
+<td class="equation-number">(25.8)</td>
+</tr>
+</table>
+</div><p>공간과 시간에 대해 변수분리(separation of variables)를 적용하면</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\phi(x)q(t)&#92;)</span></td>
+<td class="equation-number">(25.9)</td>
+</tr>
+</table>
+</div><p>이므로,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial^2u}{\partial t^2}(x,t)=\phi(x)\ddot q(t),\qquad \frac{\partial^2u}{\partial x^2}(x,t)=\phi''(x)q(t)&#92;)</span></td>
+<td class="equation-number">(25.10)</td>
+</tr>
+</table>
+</div><p>이다. 따라서 식 (25.8)에 대입하면</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{-\ddot q(t)}{q(t)}=\frac{[EI(x)\phi''(x)]''}{m(x)\phi(x)}=\omega^2
+
+\]</div><span class="equation-number">(25.10a)</span></div>
+<p>이므로, 다음과 같이 공간과 시간에 대해 분리된 식을 구할 수 있다;</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\ddot q(t)+\omega^2q(t)=0&#92;)</span></td>
+<td class="equation-number">(25.11)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;([EI(x)\phi''(x)]''-\omega^2m(x)\phi(x)=0&#92;)</span></td>
+<td class="equation-number">(25.12)</td>
+</tr>
+</table>
+</div><p>단면이 일정한 보의 경우(uniform beam, 즉 EI(x) = EI, m(x) = m 인 경우) 식 (25.12)의 일반해는 다음과 같이 풀 수 있다;</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+EI\phi^{(4)}(x)-\omega^2m\phi(x)=0\quad\text{or}\quad\phi^{(4)}(x)-\beta^4\phi(x)=0,\quad\beta^4=\omega^2m/EI
+
+\]</div><span class="equation-number">(25.12a)</span></div>
+<p>이고,</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Assume}\quad\phi(x)=Ae^{ax}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+a^4-\beta^4=0\quad\Rightarrow\quad a=-\beta,\beta,-\beta i,\beta i
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi(x)=A_1e^{-\beta x}+A_2e^{\beta x}+A_3e^{-i\beta x}+A_4e^{i\beta x}
+\]</div>
+<p>다시 쓰면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi(x)=C_1\sin\beta x+C_2\cos\beta x+C_3\sinh\beta x+C_4\cosh\beta x,\quad\beta^4=\frac{\omega^2m}{EI}&#92;)</span></td>
+<td class="equation-number">(25.13)</td>
+</tr>
+</table>
+</div><p>상수 <span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(C_{2}\)</span>, <span class="math notranslate nohighlight">\(C_{3}\)</span>, <span class="math notranslate nohighlight">\(C_{4}\)</span>는 경계조건에 따라 계산할 수 있다.</p>
+<p>단순지지조건(Uniform simply supported beam)에서는 경계조건이</p>
+<div class="math notranslate nohighlight">
+\[
+x=0:\quad u(0,t)=0,\quad M(0,t)=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+x=L:\quad u(L,t)=0,\quad M(L,t)=0
+\]</div>
+<p>이므로,.</p>
+<div class="math notranslate nohighlight">
+\[
+x=0:\quad\phi(0)=0,\quad\phi''(0)=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+x=L:\quad\phi(L)=0,\quad\phi''(L)=0
+\]</div>
+<p>을 만족하고, x = 0 일때의 조건을 식 (25.13)의 일반해에 적용하면,</p>
+<div class="math notranslate nohighlight">
+\[
+C_2=C_4=0
+\]</div>
+<p>이다. x=L 일때의 조건을 부과하면,</p>
+<div class="math notranslate nohighlight">
+\[
+C_1\sin\beta L+C_3\sinh\beta L=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+-C_1\sin\beta L+C_3\sinh\beta L=0
+\]</div>
+<p>이므로,</p>
+<div class="math notranslate nohighlight">
+\[
+C_3=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_1\sin\beta L=0
+\]</div>
+<p>이다. <span class="math notranslate nohighlight">\(C_{1} = 0\)</span>이면 trivial solution이므로</p>
+<div class="math notranslate nohighlight">
+\[
+\sin\beta L=0
+\]</div>
+<p>을 만족하는 고유값 문제가 되고,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta_n=\frac{n\pi}{L},\qquad n=1,2,3,\ldots
+
+\]</div><span class="equation-number">(25.13a)</span></div>
+<p>이다. <span class="math notranslate nohighlight">\(\beta_{n}\)</span>에 대응하는 <span class="math notranslate nohighlight">\(\varphi_{n}\)</span>는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\phi_n(x)=C_1\sin\frac{n\pi x}{L}&#92;)</span></td>
+<td>; mode shpae(또는 eigen function)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(C_{1}\)</span>은 임의값이므로 1로 두면 mode shape의 최대값이 1이 된다. <span class="math notranslate nohighlight">\(n = 1,2,...\)</span>에 대한 <span class="math notranslate nohighlight">\(\varphi_{n}\)</span>, <span class="math notranslate nohighlight">\(q_{n}\)</span>이 존재하므로 식 (25.9)은 다음과 같이 변경된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.14)</td>
+</tr>
+</table>
+</div><p>여기에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}&#92;)</span></td>
+<td>; eigienvalue(natural angular frequency)</td>
+</tr>
+</table></td>
+<td class="equation-number">(25.15)</td>
+</tr>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\phi_n(x)=\sin\frac{n\pi x}{L}&#92;)</span></td>
+<td>; mode shpae(또는 eigen function)</td>
+</tr>
+</table></td>
+<td class="equation-number">(25.16)</td>
+</tr>
+</table>
+</div><p>이다. <strong class="tm-ref">Figure 25.2</strong>은 단순보에서의 모드형상을 도식적으로 나타낸 것이다.</p>
+<p>※ Eigenvalue problem</p>
+<p><img alt="" src="media/TM-25/figure25-2-beam.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+u(0,t)=M(0,t)=0\quad\Longrightarrow\quad\phi(0)=\phi''(0)=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+u(L,t)=M(L,t)=0\quad\Longrightarrow\quad\phi(L)=\phi''(L)=0
+\]</div>
+<p><img alt="" src="media/TM-25/figure25-2-mode1.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\phi_1(x)=\sin(\pi x/L),\qquad\omega_1=\frac{\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<p><img alt="" src="media/TM-25/figure25-2-mode2.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\phi_2(x)=\sin(2\pi x/L),\qquad\omega_2=\frac{4\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<p><img alt="" src="media/TM-25/figure25-2-mode3.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\phi_3(x)=\sin(3\pi x/L),\qquad\omega_3=\frac{9\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi_n(x)=\sin(n\pi x/L),\qquad\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}
+\]</div>
+<p class="caption-below"><strong>Figure 25.2</strong> Simply supported beam</p>
+</section>
+<section id="modal-orthogonality">
+<span id="2-modal-orthogonality"></span><h4>(2) 모드 직교성(Modal orthogonality)<a class="headerlink" href="#modal-orthogonality" title="Link to this heading"></a></h4>
+<p>변위 <span class="math notranslate nohighlight">\(u(x,t)\)</span>는 다음과 같이 자유진동해석으로부터 구한 모드의 중첩으로 표현할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.17)</td>
+</tr>
+</table>
+</div><p>위에서, <span class="math notranslate nohighlight">\(q_{n}(t)\)</span>은 일반화된 좌표계(genralized coordinate)이다. 모드 <span class="math notranslate nohighlight">\(m\)</span>에서,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;([EI(x)\phi_m''(x)]''=\omega_m^2m(x)\phi_m(x)&#92;)</span></td>
+<td class="equation-number">(25.18)</td>
+</tr>
+</table>
+</div><p>을 만족한다. 양변에 <span class="math notranslate nohighlight">\(\varphi_{n}\)</span>를 곱하고, 0부터 L까지 적분하면,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L\phi_n(x)[EI(x)\phi_m''(x)]''\,dx=\omega_m^2\int_0^L\phi_n(x)m(x)\phi_m(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.19)</td>
+</tr>
+</table>
+</div><p>이고, 좌변을 2번 부분적분을 수행하면,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_0^L\phi_n(x)[EI(x)\phi_m''(x)]''\,dx=\left.\phi_n(x)[EI(x)\phi_m''(x)]'\right|_0^L-\left.\phi_n'(x)[EI(x)\phi_m''(x)]\right|_0^L+\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx
+
+\]</div><span class="equation-number">(25.19a)</span></div>
+<p>이고, 경계조건(힌지, 자유단, 고정단으로 한정)을 부과하면</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L\phi_n(x)[EI(x)\phi_m''(x)]''\,dx=\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.20)</td>
+</tr>
+</table>
+</div><p>이므로, 모드 m에 대해</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx=\omega_m^2\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.21)</td>
+</tr>
+</table>
+</div><p>을 만족한다. 동일한 절차를 모드 <span class="math notranslate nohighlight">\(n\)</span>에 대해 적용하면,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_0^L EI(x)\phi_m''(x)\phi_n''(x)\,dx=\omega_n^2\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.22)</td>
+</tr>
+</table>
+</div><p>식 (25.21) - 식 (25.22)이면</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;((\omega_m^2-\omega_n^2)\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx=0&#92;)</span></td>
+<td class="equation-number">(25.23)</td>
+</tr>
+</table>
+</div><p>을 만족해야 한다. 따라서 다음과 같은 직교성을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+({\omega_{m}}^{2} - {\omega_{n}}^{2})\int_{0}^{L}{m(x)\varphi_{m}(x)\varphi_{n}(x)dx} = 0\text{ωₘ ≠ ωₙ}
+
+\]</div><span class="equation-number">(25.24)</span></div>
+</section>
+<section id="id4">
+<span id="3"></span><h4>(3) 비감쇠계의 강제진동에 대한 모달 해석<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>비감쇠계의 강제진동에 대한 지배방정식에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+\frac{\partial^2}{\partial x^2}\left[EI(x)\frac{\partial^2u}{\partial x^2}\right]=p(x,t)&#92;)</span></td>
+<td class="equation-number">(25.25)</td>
+</tr>
+</table>
+</div><p>해는 비감쇠계의 자유진동해석에서 구한 모드와 일반화된 좌표의 선형중첩(linear combination of mode shape and generalized coordinate)으로 표현할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.26)</td>
+</tr>
+</table>
+</div><p>식 (25.26)을 식 (25.25)에 대입하면,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{n=1}^{\infty} m(x)\phi_n(x)\ddot q_n(t)+\sum_{n=1}^{\infty}[EI(x)\phi_n''(x)]''q_n(t)=p(x,t)
+\]</div>
+<p>이고, <span class="math notranslate nohighlight">\(\varphi_{m}(x)\)</span>를 양변에 곱한 후, 0부터 L까지 적분하면,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{n=1}^{\infty}\ddot q_n(t)\int_0^L m(x)\phi_m(x)\phi_n(x)\,dx+\sum_{n=1}^{\infty} q_n(t)\int_0^L\phi_m(x)[EI(x)\phi_n''(x)]''\,dx=\int_0^L\phi_m(x)p(x,t)\,dx
+\]</div>
+<p>이고, 직교성을 적용하면,</p>
+<div class="math notranslate nohighlight">
+\[
+\ddot q_n(t)\int_0^L m(x)\phi_n(x)\phi_n(x)\,dx+q_n(t)\int_0^L\phi_n(x)[EI(x)\phi_n''(x)]''\,dx=\int_0^L\phi_n(x)p(x,t)\,dx
+\]</div>
+<p>또는</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+K_nq_n(t)=P_n(t)&#92;)</span></td>
+<td class="equation-number">(25.27)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n=\int_0^L m(x)\phi_n^2(x)\,dx&#92;)</span></td>
+<td class="equation-number">(25.28)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(K_n=\int_0^L\phi_n(x)[EI(x)\phi_n''(x)]''\,dx=\int_0^L EI(x)[\phi_n''(x)]^2\,dx&#92;)</span></td>
+<td class="equation-number">(25.29)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(P_n(t)=\int_0^L\phi_n(x)p(x,t)\,dx&#92;)</span></td>
+<td class="equation-number">(25.30)</td>
+</tr>
+</table>
+</div><p>와 같이 각 모드가 서로 연계되지 않은(uncoupled) 운동방정식을 구할 수 있다. 위에서 식 (25.27)를 modal equation, <span class="math notranslate nohighlight">\(M_{n}\)</span>, <span class="math notranslate nohighlight">\(K_{n}\)</span>, <span class="math notranslate nohighlight">\(P_{n}(t)\)</span>은 각각 generalized mass, generalized stiffness, generalized force이다. 일반화된 질량과 일반화된 강성은 단자유도계와 같이 다음과 같은 고유진동수 관계를 구성한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\omega_n=\sqrt{K_n/M_n}&#92;)</span></td>
+<td class="equation-number">(25.31)</td>
+</tr>
+</table>
+</div><p>식 (25.27)의 모달 운동방정식에서 <span class="math notranslate nohighlight">\(q_{n}(t)\)</span>는 초기조건을 부과하여 계산할 수 있다. 주어진 초기 조건</p>
+<p><span class="math notranslate nohighlight">\(u(x,0)=\sum_{n=1}^{\infty}\phi_n(x)q_n(0)\)</span>, <span class="math notranslate nohighlight">\(\dot u(x,0)=\sum_{n=1}^{\infty}\phi_n(x)\dot q_n(0)\)</span></p>
+<p>에서 양변에 <span class="math notranslate nohighlight">\(\varphi_{m}(x)\)</span>를 곱하고, 적분한 후 직교성을 적용하면 다음과 같이 정리된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} qₙ(0) = \frac{\int_{0}^{L}{m(x)\varphi_{n}(x)u(x,0)dx}}{\int_{0}^{L}{m(x){\varphi_{n}(x)}^{2}dx}} \\ \overset{˙}{qₙ}(0) = \frac{\int_{0}^{L}{m(x)\varphi_{n}(x)\overset{˙}{u}(x,0)dx}}{\int_{0}^{L}{m(x){\varphi_{n}(x)}^{2}dx}} \end{array}
+
+\]</div><span class="equation-number">(25.32)</span></div>
+<p>모달해석에서 부재내력(internal force)은 다음으로부터 계산가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M(x,t)=\sum_{n=1}^{\infty} M_n(x,t)=\sum_{n=1}^{\infty} EI(x)\phi_n''(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(V(x,t)=\sum_{n=1}^{\infty} V_n(x,t)=\sum_{n=1}^{\infty}[EI(x)\phi_n''(x)]'q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.34)</td>
+</tr>
+</table>
+</div></section>
+</section>
+</section>
+<section id="id5">
+<span id="253"></span><h2>25.3 단순보에 대한 이동하중의 해석해<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>보 부재를 위를 지나는 물체는 정적/동적 응답 여부, 상호작용 고려 여부 등에 따라 <strong class="tm-ref">Figure 25.3</strong>과 같이 구분하여 해석할 수 있다. 정적이동하중해석(static moving load analysis)은 동적효과를 무시한 이동하중해석을, 동적이동하중해석(dynamic moving load analysis)은 동적효과를 고려한 이동하중해석을 의미하며, 이동질량(moving mass)과 이동차량(moving vehicle)해석은 동적상호작용해석으로 차량을 질량만을 모델한 하는 것과 강성과 감쇠를 추가로 고려하는 경우를 의미한다.</p>
+<p>여기에서는 정적, 동적 이동하중과 이동차량에 대한 보의 모달해석해에 기반한 해를 유도한다. 이동질량은 생략하였다. <strong class="tm-ref">Figure 25.3</strong>과 같이 1개의 질점이 이동할 때와 여러개의 질점이 연행할 경우에 대해 유도하였다.</p>
+<p><img alt="" src="media/TM-25/image056.png" /></p>
+<p class="caption-below"><strong>Figure 25.3</strong> Moving Particle on simply supported beam</p>
+<section id="id6">
+<span id="2531"></span><h3>25.3.1 연행 이동하중의 해석해<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><img alt="" src="media/TM-25/image057.png" /></p>
+<p class="caption-below"><strong>Figure 25.4</strong> Train of moving loads on a simply supported beam</p>
+<p><strong class="tm-ref">Figure 25.4</strong>은 단순보 위를 연행하는 이동하중을 나타낸 것이다. 그림에서 <span class="math notranslate nohighlight">\(x_{k}\)</span>, <span class="math notranslate nohighlight">\(P_{k}\)</span>는 <span class="math notranslate nohighlight">\(k\)</span>번째 이동하중의 위치와 크기이고, <span class="math notranslate nohighlight">\(k = 1,...,N\)</span>이다. <span class="math notranslate nohighlight">\(l_{k}\)</span>는 첫 번째 이동하중으로 부터의 거리로 정의된다. <span class="math notranslate nohighlight">\(m\)</span>은 이동하중의 개수이다. 일정속도로 이동하고 있다고 가정하면 하중은 다음식으로 표현할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p(x,t)=\sum_{k=1}^{N} p_k\delta(x-v(t-t_k))\Pi_{L/v}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.35)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\delta(x)\)</span>는 델타함수(Dirac delta function)이고, <span class="math notranslate nohighlight">\(\Pi_{T}(t)\)</span>는 윈도함수(time window function)로 다음과 같이 정의된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Pi_T(t)=H(t)-H(t-T)=\begin{cases}1&amp;0\le t&lt;T\\0&amp;\text{otherwise}\end{cases}&#92;)</span></td>
+<td class="equation-number">(25.36)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(L/v\)</span>는 한 개의 하중이 교량을 지나는 시간을 이미하고, <span class="math notranslate nohighlight">\(t_{k}\)</span>는 <span class="math notranslate nohighlight">\(t_{k} = L_{k}/v\)</span>로 정의되는 도달시간이다.</p>
+<p>식 (25.35)에서 정의된 하중항을 이용하면 보에 대한 지배방정식을 구성할 수 있다. 다음은 지배방정식, 경계조건, 초기조건을 나열한 것이다.</p>
+<p>지배방정식</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m\frac{\partial^2u}{\partial t^2}+EI\frac{\partial^4u}{\partial x^4}=\sum_{k=1}^{N} p_k\delta(x-x_k)\Pi_{T_d}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.37)</td>
+</tr>
+</table>
+</div><p>경계조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(0,t)=u''(0,t)=u(L,t)=u''(L,t)=0&#92;)</span></td>
+<td class="equation-number">(25.38)</td>
+</tr>
+</table>
+</div><p>초기조건</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,0)=\dot u(x,0)=0&#92;)</span></td>
+<td class="equation-number">(25.39)</td>
+</tr>
+</table>
+</div><p>자유진동모드해석을 통해 계산할 수 있는 고유진동수와 모드형상은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}&#92;)</span>,<span class="math notranslate nohighlight">&#92;(\phi_n(x)=\sin\frac{n\pi x}{L}&#92;)</span></td>
+<td class="equation-number">(25.40)</td>
+</tr>
+</table>
+</div><p>교량의 응답 <span class="math notranslate nohighlight">\(u(x,t)\)</span>를 자유진동모드로 표현하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)&#92;)</span></td>
+<td class="equation-number">(25.41)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(q_{n}(t)\)</span>는 일반화 좌표(generalized coordinate)이다. 이제 교량의 운동방정식은 다음과 같이 <span class="math notranslate nohighlight">\(q_{n}(t)\)</span>로 정리할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+K_nq_n(t)=P_n(t);\qquad q_n(0)=0,\quad\dot q_n(0)=0&#92;)</span></td>
+<td class="equation-number">(25.42)</td>
+</tr>
+</table>
+</div><p>위에서</p>
+<p><span class="math notranslate nohighlight">\(M_n=\frac{mL}{2}\)</span>, <span class="math notranslate nohighlight">\(K_n=\frac{n^4\pi^4 EI}{2L^3}\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}P_n(t)&amp;=\int_0^L\phi_n(x)p(x,t)\,dx=\sum_{k=1}^{N} p_k\Pi_{L/v}(t-t_k)\phi(v(t-t_k))\\&amp;=\sum_{k=1}^{N} p_k\Pi_{L/v}(t-t_k)\sin\frac{n\pi v(t-t_k)}{L}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.43)</td>
+</tr>
+</table>
+</div><p>만약 모달감쇠를 도입하면 다음과 일반화된 좌표계에서의 운동방정식이 유도된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+C_n\dot q_n(t)+K_nq_n(t)=\sum_{k=1}^{n}p_k\Pi_{L/v}(t-t_k)\sin\frac{n\pi v(t-t_k)}{L}&#92;)</span></td>
+<td class="equation-number">(25.44)</td>
+</tr>
+</table>
+</div><p>만약 1개의 이동하중 <span class="math notranslate nohighlight">\(p\)</span>이 존재하고(<span class="math notranslate nohighlight">\(N = 1\)</span>) 감쇠를 무시할 경우 다음과 같이 식을 정리할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+K_nq_n(t)=P_n(t)=p\Pi_{L/v}(t)\sin\frac{n\pi vt}{L}&#92;)</span></td>
+<td class="equation-number">(25.45)</td>
+</tr>
+</table>
+</div><p>Forced vibration 구간(<span class="math notranslate nohighlight">\(t \leq L/v\)</span>)에 대해 Duhamel’s integration을 적용하면 해석해를 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)&amp;=\frac{1}{M_n\omega_n}\int_0^t P_n(\tau)\sin[\omega_n(t-\tau)]\,d\tau\\&amp;=\frac{p}{M_n\omega_n}\int_0^t\sin\frac{n\pi v\tau}{L}\sin[\omega_n(t-\tau)]\,d\tau\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.46)</td>
+</tr>
+</table>
+</div><p>식 (25.45)를 풀면 다음과 같다.</p>
+<p>(1) <span class="math notranslate nohighlight">\(\omega_{n} \neq \frac{n\pi v}{L}\)</span> 일 때</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[\sin\frac{n\pi vt}{L}-\frac{n\pi v}{\omega_n L}\sin\omega_nt\right]&#92;)</span></td>
+<td class="equation-number">(25.47)</td>
+</tr>
+</table>
+</div><p>(2) <span class="math notranslate nohighlight">\(\omega_{n} = \frac{n\pi v}{L}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+qₙ(t) = \frac{p}{2M_{n}{\omega_{n}}^{2}}\lbrack\sin(\omega_{n}t) - \omega_{n}t\cos(\omega_{n}t)\rbrack
+
+\]</div><span class="equation-number">(25.48)</span></div>
+<p>식 (25.47)에서 <span class="math notranslate nohighlight">\(t = L/v\)</span>에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t=L/v)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-\frac{n\pi v}{\omega_n L}\sin\frac{\omega_n L}{v}\right]&#92;)</span></td>
+<td class="equation-number">(25.49)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot q_n(t=L/v)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[\frac{n\pi v}{L}(-1)^n-\frac{n\pi v}{L}\cos\frac{\omega_n L}{v}\right]&#92;)</span></td>
+<td class="equation-number">(25.50)</td>
+</tr>
+</table>
+</div><p>Free vibration 구간(<span class="math notranslate nohighlight">\(t \geq L/v\)</span>)에 대해서는 자유진동식</p>
+<div class="math notranslate nohighlight">
+\[
+q_n(t)=A\cos\omega_nt+B\sin\omega_nt
+\]</div>
+<p>에 식 (25.49)와 식 (25.50)에서 주어지는 forced vibration에서 <span class="math notranslate nohighlight">\(t = L/v\)</span>에서의 응답을 초기값으로 대입하면 다음과 같이 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{p}{M_n}\frac{1}{\omega_n^2-(n\pi v/L)^2}\frac{n\pi v}{\omega_n L}\left[(-1)^n\sin\omega_n(t-L/v)-\sin\omega_nt\right]&#92;)</span></td>
+<td class="equation-number">(25.51)</td>
+</tr>
+</table>
+</div><p>동일한 절차를 식 (25.48)에 적용하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{p}{M_n\omega_n}\left\{\frac{1}{4\omega_n}\left[\sin\omega_nt-\sin\omega_n(t-2L/v)\right]-\frac{L}{2v}\cos\omega_nt\right\}&#92;)</span></td>
+<td class="equation-number">(25.52)</td>
+</tr>
+</table>
+</div><p>정리하면, 1개의 이동하중을 갖는 경우 해석해는 다음과 같다.</p>
+<p>(1) <span class="math notranslate nohighlight">\(\omega_{n} \neq \frac{n\pi v}{L}\)</span> 일 때</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\begin{cases}\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[\sin\frac{n\pi vt}{L}-\frac{n\pi v}{\omega_n L}\sin\omega_nt\right],&amp;0\le t\le L/v\\\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\frac{n\pi v}{\omega_n L}\left[(-1)^n\sin\omega_n(t-L/v)-\sin\omega_nt\right],&amp;t\ge L/v\end{cases}&#92;)</span></td>
+<td class="equation-number">(25.53)</td>
+</tr>
+</table>
+</div><p>또는</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sin\frac{n\pi vt}{L}\Pi_{L/v}(t)-\frac{n\pi v}{\omega_n L}\sin(\omega_nt)H(t)\\&amp;+(-1)^n\frac{n\pi v}{\omega_n L}\sin\omega_n(t-L/v)H(t-L/v)\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.54)</td>
+</tr>
+</table>
+</div><p>(2) <span class="math notranslate nohighlight">\(\omega_{n} = \frac{n\pi v}{L}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} qₙ(t) = \frac{p}{2M_{n}{\omega_{n}}^{2}}\lbrack\sin(\omega_{n}t) - \omega_{n}t\cos(\omega_{n}t)\rbrack\text{0 ≤ t ≤ T} \\ qₙ(t) = - \frac{pT}{2M_{n}\omega_{n}}\cos(\omega_{n}t)\text{t ≥ T; T = L/v, ωₙT = nπ} \end{array}
+
+\]</div><span class="equation-number">(25.55)</span></div>
+<p>식 (25.46)을 이용하면 감쇠가 없는 경우 여러개의 이동하중에 대해 해를 다음과 같이 유도할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\sum_{k=1}^{N} p_k\bigg[&amp;\sin\frac{n\pi v(t-t_k)}{L}\Pi_{L/v}(t-t_k)-\frac{n\pi v}{\omega_n L}\sin\omega_n(t-t_k)H(t-t_k)\\&amp;+(-1)^n\frac{n\pi v}{\omega_n L}\sin\omega_n(t-t_k-L/v)H(t-t_k-L/v)\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.56)</td>
+</tr>
+</table>
+</div><p>식 (25.56)에서 우항의 첫 번째 항은 축중이 교량내에 존재할 때 존재하는 값이다. 두 번째 항은 축중이 교량 내부로 진입한 이후 존재하는 값이다. 세 번째 항은 축중이 교량을 지나가고 난 후 존재하는 값이다.</p>
+<p>등간격 동일 축중 p에 대해 tₖ=(k−1)d/v, T=L/v로 둔다. r(t)는 시각 t까지 진입한 축중 수이고 s(t)는 현재 교량 위의 축중 수이다. 따라서 0≤s≤r≤N이며, 이탈한 축중 수는 r−s이다.</p>
+<p>진입 사건은 tₖ, 이탈 사건은 tₖ+T이다. 두 종류의 사건을 시간순으로 배열하여 구간을 나누고, 각 구간에서 r과 s를 갱신한다.</p>
+<p>현재 교량 위의 하중은 k=r−s+1,…,r, 이미 진입한 하중은 k=1,…,r, 이탈한 하중은 k=1,…,r−s이다. 빈 합은 0으로 정의한다. aₙ=nπv/L≠ωₙ인 경우 식 (25.56)을 다음과 같이 쓸 수 있다.</p>
+<ol class="arabic simple">
+<li><p>하중 통과 중: 0≤t&lt;t_N+T, r=r(t), s=s(t)</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sum_{k=r-s+1}^r\sin\frac{n\pi v(t-t_k)}{L}-\frac{n\pi v}{\omega_n L}\sum_{k=1}^r\sin\omega_n(t-t_k)\\&amp;+(-1)^n\frac{n\pi v}{\omega_n L}\sum_{k=1}^{r-s}\sin\omega_n(t-t_k-L/v)\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.57)</td>
+</tr>
+</table>
+</div><ol class="arabic simple" start="2">
+<li><p>모든 하중 이탈 후: t≥t_N+T, r=N, s=0</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-\frac{n\pi v}{\omega_n L}\sum_{k=1}^{N}\sin\omega_n(t-t_k)+(-1)^n\frac{n\pi v}{\omega_n L}\sum_{k=1}^{N}\sin\omega_n(t-t_k-L/v)\right]&#92;)</span></td>
+<td class="equation-number">(25.58)</td>
+</tr>
+</table>
+</div><p>관계식</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sin A+\sin B=2\sin\frac{A+B}{2}\cos\frac{A-B}{2}&#92;)</span></td>
+<td class="equation-number">(25.59)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sin A-\sin B=2\cos\frac{A+B}{2}\sin\frac{A-B}{2}&#92;)</span></td>
+<td class="equation-number">(25.60)</td>
+</tr>
+</table>
+</div><p>을 식 (25.57)와 식 (25.58)에 적용하면 다음과 같이 정리할 수 있다.</p>
+<p>(1) n이 홀수</p>
+<ol class="arabic simple">
+<li><p>하중 통과 중: 0≤t&lt;t_N+T, r=r(t), s=s(t)</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sum_{k=r-s+1}^r\sin\frac{n\pi v(t-t_k)}{L}-\frac{n\pi v}{\omega_n L}\sum_{k=r-s+1}^r\sin\omega_n(t-t_k)\\&amp;-2\frac{n\pi v}{\omega_n L}\cos\frac{\omega_n L}{2v}\sum_{k=1}^{r-s}\sin\omega_n(t-t_k-L/(2v))\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.61)</td>
+</tr>
+</table>
+</div><ol class="arabic simple" start="2">
+<li><p>모든 하중 이탈 후: t≥t_N+T, r=N, s=0</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-2\frac{n\pi v}{\omega_n L}\cos\frac{\omega_n L}{2v}\sum_{k=1}^{N}\sin\omega_n(t-t_k-L/(2v))\right]&#92;)</span></td>
+<td class="equation-number">(25.62)</td>
+</tr>
+</table>
+</div><p>(2) n이 짝수</p>
+<ol class="arabic simple">
+<li><p>하중 통과 중: 0≤t&lt;t_N+T, r=r(t), s=s(t)</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\sum_{k=r-s+1}^r\sin\frac{n\pi v(t-t_k)}{L}-\frac{n\pi v}{\omega_n L}\sum_{k=r-s+1}^r\sin\omega_n(t-t_k)\\&amp;-2\frac{n\pi v}{\omega_n L}\sin\frac{\omega_n L}{2v}\sum_{k=1}^{r-s}\cos\omega_n(t-t_k-L/(2v))\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.63)</td>
+</tr>
+</table>
+</div><ol class="arabic simple" start="2">
+<li><p>모든 하중 이탈 후: t≥t_N+T, r=N, s=0</p></li>
+</ol>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\left[-2\frac{n\pi v}{\omega_n L}\sin\frac{\omega_n L}{2v}\sum_{k=1}^{N}\cos\omega_n(t-t_k-L/(2v))\right]&#92;)</span></td>
+<td class="equation-number">(25.64)</td>
+</tr>
+</table>
+</div><p>삼각함수에 대한 공식(Mangulis’ Handbook(1965))</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sum_{k=1}^{N}\sin(\alpha+k\theta)=\frac{-\sin\alpha+\sin(\alpha+\theta)-\sin(\alpha+(N+1)\theta)+\sin(\alpha+N\theta)}{2(1-\cos\theta)}&#92;)</span></td>
+<td class="equation-number">(25.65)</td>
+</tr>
+</table>
+</div><p>에 식 (25.60)과 다음 식</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\cos A-\cos B=-2\sin\frac{A+B}{2}\sin\frac{A-B}{2}&#92;)</span></td>
+<td class="equation-number">(25.66)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(1-\cos A=2\sin^2\frac{A}{2}&#92;)</span></td>
+<td class="equation-number">(25.67)</td>
+</tr>
+</table>
+</div><p>을 이용해 정리하면 다음식을 유도할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sum_{k=m}^N\sin(\alpha-k\theta)=\frac{\sin[(N-m+1)\theta/2]\sin[\alpha-(N+m)\theta/2]}{\sin(\theta/2)}&#92;)</span></td>
+<td class="equation-number">(25.68)</td>
+</tr>
+</table>
+</div><p>또한 <span class="math notranslate nohighlight">\(sin(\alpha + \pi/2 - k\theta) = cos(\alpha - k\theta)\)</span> 이므로 다음을 만족한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sum_{k=m}^N\cos(\alpha-k\theta)=\frac{\sin[(N-m+1)\theta/2]\cos[\alpha-(N+m)\theta/2]}{\sin(\theta/2)}&#92;)</span></td>
+<td class="equation-number">(25.69)</td>
+</tr>
+</table>
+</div><p>n이 홀수일 때 식 (25.68)을 식 (25.61)의 각 사인합에 적용하면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\begin{aligned}\sum_{k=r-s+1}^r\sin\left[\frac{n\pi v}{L}(t-t_k)\right]&amp;=\sum_{k=p-s+1}^{r}\sin\left[\frac{n\pi v}{L}(t-(k-1)d/v)\right]\\&amp;=\frac{\sin(sn\pi d/(2L))}{\sin(n\pi d/(2L))}\sin\left[\frac{n\pi v}{L}(t-(2r-s-1)d/(2v))\right]\end{aligned}\end{split}
+\]</div>
+<p><span class="math notranslate nohighlight">\(\begin{aligned}\sum_{k=r-s+1}^r\sin\omega_n(t-t_k)&amp;=\sum_{k=r-s+1}^r\sin\omega_n(t-(k-1)d/v)\\&amp;=\frac{\sin(s\omega_n d/(2v))}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(2r-s-1)d/(2v))\right]\end{aligned}\)</span> <span class="math notranslate nohighlight">\(\begin{aligned}\sum_{k=1}^{r-s}\sin\omega_n(t-t_k-L/(2v))&amp;=\sum_{k=1}^{r-s}\sin\omega_n(t-(k-1)d/v-L/(2v))\\&amp;=\frac{\sin[(r-s)\omega_n d/(2v)]}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(r-s-1)d/(2v)-L/(2v))\right]\end{aligned}\)</span></p>
+<p>위 유한합을 식 (25.61)에 대입하면 다음 식 (25.70)을 얻는다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}q_n(t)=\frac{2p}{mL}\frac{1}{\omega_n^2-(n\pi v/L)^2}\bigg[&amp;\frac{\sin(sn\pi d/(2L))}{\sin(n\pi d/(2L))}\sin\left[\frac{n\pi v}{L}(t-(2r+s-1)d/(2v))\right]\\&amp;-\frac{n\pi v}{\omega_n L}\frac{\sin(s\omega_n d/(2v))}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(2r+s-1)d/(2v))\right]\\&amp;-2\frac{n\pi v}{\omega_n L}\cos\frac{\omega_nL}{2v}\frac{\sin[(r-s)\omega_n d/(2v)]}{\sin(\omega_n d/(2v))}\sin\left[\omega_n(t-(r-s-1)d/(2v)-L/(2v))\right]\bigg]\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.70)</td>
+</tr>
+</table>
+</div><p>식 (25.70)의 각 항을 관찰하기 이전에 식에 공통적으로 포함된 다음의 식을 살펴보기로 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f(\theta)=\frac{\sin n\theta}{\sin\theta}&#92;)</span></td>
+<td class="equation-number">(25.71)</td>
+</tr>
+</table>
+</div><p>식 (25.71)은 θ=jπ에서 연속 확장 극한으로 해석한다. 양의 정수 q에 대해 <span class="math notranslate nohighlight">\(\lim_{\theta \rightarrow j\pi}\frac{\sin(q\theta)}{\sin(\theta)} = q{( - 1)}^{(q - 1)j}\)</span>이다. 분자만 0이면 비의 값은 0이다.</p>
+<p>식 (25.70)에서는 aₙ=nπv/L≠ωₙ을 가정한다. 축중 간격에 의한 위상 정렬 조건은 다음과 같다. 이는 단일 이동하중의 aₙ=ωₙ 공진과 구분한다. 유한 축중 수에서 분모가 0이 되어도 삼각합의 극한은 유한하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\omega_{n}d}{2v} = j\pi,v = \frac{f_{n}d}{j}\text{j = 1,2,…}&#92;)</span></td>
+<td class="equation-number">(25.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(q_{n,exit}(t) = - \frac{\frac{2p}{mL}}{{\omega_{n}}^{2} - {a_{n}}^{2}}\frac{2a_{n}}{\omega_{n}}(r - s)\cos(\frac{\omega_{n}T}{2})\sin(\omega_{n}(t - \frac{T}{2}))&#92;)</span></td>
+<td class="equation-number">(25.73)</td>
+</tr>
+</table>
+</div><p>식 (25.73)은 n이 홀수이고 식 (25.72)를 만족할 때 이미 이탈한 하중의 기여이다. 모든 N개 하중이 이탈한 후의 자유진동 진폭은 다음과 같다. 이 값은 통과 중 응답을 포함한 전역 최대값을 뜻하지 않는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+A_{n}^{\text{free}} = \frac{4pa_{n}N}{mL\omega_{n}|{\omega_{n}}^{2} - {a_{n}}^{2}|}|\cos(\frac{\omega_{n}T}{2})|
+
+\]</div><span class="equation-number">(25.74)</span></div>
+<p>홀수 모드, aₙ≠ωₙ에 대해 다음 조건을 얻는다.</p>
+<ol class="arabic simple">
+<li><p>축중 간격에 의한 공진: ωₙd/(2v)=jπ, j=1,2,…</p></li>
+</ol>
+<p>공진속도 v=fₙd/j. 첫 모드의 주공진속도는 v=f₁d이다.</p>
+<ol class="arabic simple" start="2">
+<li><p>이탈 후 자유진동 진폭의 위상계수: |cos(ωₙL/(2v))|. 이 계수가 1이면 위상에 의한 상쇄가 없다.</p></li>
+</ol>
+<p>n=1, v=f₁d에 한정하면 위상계수가 1인 길이는 L_r=j d, j=1,2,…이다.</p>
+<ol class="arabic simple" start="3">
+<li><p>이탈 후 자유진동 소멸: cos(ωₙL/(2v))=0이며 aₙ≠ωₙ이어야 한다.</p></li>
+</ol>
+<p>n=1, v=f₁d에 한정하면 L_c=(j+0.5)d, j=1,2,…이다.</p>
+<p>L=0.5d에서는 a₁=ω₁이므로 위 소멸식이 적용되지 않는다. 이 경우에는 공진해 식 (25.55) 또는 그 하중별 중첩을 사용한다.</p>
+</section>
+<section id="id7">
+<span id="2532"></span><h3>25.3.2 정적이동하중해석<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>정적이동하중해석은 동적효과를 배제하여 유도할 수 있다. 균일보(prismatic beam, <span class="math notranslate nohighlight">\(EI(x) = const.\)</span>)를 가정할 경우 지배 방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(EI\frac{\partial^4u}{\partial x^4}=\sum_{k=1}^n P_k\delta(x-x_k)\Pi_{L/v}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.75)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(u = u(x,t)\)</span>이고, <span class="math notranslate nohighlight">\(x_{k}(t) = v(t - t_{k})\)</span>, <span class="math notranslate nohighlight">\(t_{k} = l_{k}/v\)</span>이다. 경계조건은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(0)=u''(0)=u(L,t)=u''(L,t)=0&#92;)</span></td>
+<td class="equation-number">(25.76)</td>
+</tr>
+</table>
+</div><p>식 (25.75)을 적분하면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+u''(x)=\sum_{k=1}^{n_c}\frac{P_k}{EI}(x-x_k)H(x-x_k)\Pi_{L/v}(t-t_k)+C_1x+C_2
+\]</div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u(x)=\sum_{k=1}^{n_c}\frac{P_k}{6EI}(x-x_k)^3H(x-x_k)\Pi_{L/v}(t-t_k)+\frac{C_1}{6}x^3+\frac{C_2}{2}x^2+C_3x+C_4
+
+\]</div><span class="equation-number">(25.76a)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(C_{2}\)</span>, <span class="math notranslate nohighlight">\(C_{3}\)</span>, <span class="math notranslate nohighlight">\(C_{4}\)</span>는 경계조건을 적용하여 구할 수 있다.</p>
+<div class="math notranslate nohighlight">
+\[
+C_1=-\sum_{k=1}^{n_c}\frac{P_k(L-x_k)}{EIL}\Pi_{L/v}(t-t_k),\quad C_2=0
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_3=-\sum_{k=1}^{n_c}\frac{P_k(L-x_k)}{6EIL}((L-x_k)^2-L^2)\Pi_{L/v}(t-t_k),\quad C_4=0
+\]</div>
+<p>정리하면 해는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{k=1}^{n_c}\frac{P_k}{6EI}\left[(x-x_k)^3H(x-x_k)+\frac{(L-x_k)x}{L}(L^2-x^2-(L-x_k)^2)\right]\Pi_{L/v}(t-t_k)&#92;)</span></td>
+<td class="equation-number">(25.77)</td>
+</tr>
+</table>
+</div></section>
+<section id="id8">
+<span id="2533-"></span><h3>25.3.3 차량-교량 상호작용<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><img alt="" src="media/TM-25/image107.png" /></p>
+<p class="caption-below"><strong>Figure 25.5</strong> Train of single-degree-of-freedom models</p>
+<p>그림과 같이 보 위를 연행하는 단자유도 차량으 다음과 같은 지배방정식으로 표현할 수 있다.</p>
+<p>보부재</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m(x)\frac{\partial^2u}{\partial t^2}+EI\frac{\partial^4u}{\partial x^4}=\sum_{\substack{k=1\\0\le x_k\le L}}^n f_{bk}(t)\delta(x-x_k)&#92;)</span></td>
+<td class="equation-number">(25.78)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(k\)</span> 번째 차량</p>
+<p><span class="math notranslate nohighlight">\(\begin{bmatrix}m_{vk}&amp;0\\0&amp;0\end{bmatrix}\begin{Bmatrix}\ddot u_{vk}\\\ddot u_{ck}\end{Bmatrix}+\begin{bmatrix}c_{vk}&amp;-c_{vk}\\-c_{vk}&amp;c_{vk}\end{bmatrix}\begin{Bmatrix}\dot u_{vk}\\\dot u_{ck}\end{Bmatrix}+\begin{bmatrix}k_{vk}&amp;-k_{vk}\\-k_{vk}&amp;k_{vk}\end{bmatrix}\begin{Bmatrix}u_{vk}\\u_{ck}\end{Bmatrix}=\begin{Bmatrix}P_k-m_{vk}g\\ f_{vk}(t)\end{Bmatrix}\)</span> for <span class="math notranslate nohighlight">\(0 \leq x_{k} \leq L\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m_{vk}\ddot u_{vk}+c_{vk}\dot u_{vi}+k_{vk}u_{vk}=P_k-m_{vk}g&#92;)</span>for otherwise</td>
+<td class="equation-number">(25.79)</td>
+</tr>
+</table>
+</div><p>식에서 보부재와 차량의 상호작용력 <span class="math notranslate nohighlight">\(f_{vk}\)</span>, <span class="math notranslate nohighlight">\(f_{bk}\)</span>는 차량이 보부재 내에 있을 때(<span class="math notranslate nohighlight">\(0 \leq x_{k} \leq L\)</span>) 존재하는 값으로 다음과 같은 평형조건을 만족한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{vk}(t)+f_{bk}(t)=0&#92;)</span>subject to <span class="math notranslate nohighlight">&#92;(0 \leq x_{k} \leq L&#92;)</span></td>
+<td class="equation-number">(25.80)</td>
+</tr>
+</table>
+</div><p>또한 접촉점에서의 적합조건 역시 차량이 보부재 내에 있을 때(<span class="math notranslate nohighlight">\(0 \leq x_{k} \leq L\)</span>) 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u_{ck}(t)=\left.u(x,t)\right|_{x=x_k}&#92;)</span>subject to <span class="math notranslate nohighlight">&#92;(0\le x_k\le L&#92;)</span></td>
+<td class="equation-number">(25.81)</td>
+</tr>
+</table>
+</div><p>식 (25.79)의 차량 지배방정식에서는 차량이 교량에 진입하기 전에 추가 외력 Pₖ=0이고 자중에 의한 정적평형상태에 있다고 두어 다음 초기조건을 사용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u_v(0)=u_{v,st}=-m_vg/k_v&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\dot u_v(0)=0&#92;)</span></td>
+<td class="equation-number">(25.82)</td>
+</tr>
+</table>
+</div><p>자유진동모드에 대한 모드형상으로 교량의 응답을 정의하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u(x,t)=\sum_{n=1}^{\infty}\phi_n(x)q_n(t)=\boldsymbol{\varphi}(x)\mathbf{q}(t)=\begin{bmatrix}\phi_1(x)&amp;\phi_2(x)&amp;\cdots\end{bmatrix}\begin{Bmatrix}q_1(t)\\q_2(t)\\\vdots\end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.83)</td>
+</tr>
+</table>
+</div><p>단순보에 대한 진동모드와 진동수는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi_n(x)=\sin\frac{n\pi x}{L}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\omega_n=\frac{n^2\pi^2}{L^2}\sqrt{\frac{EI}{m}}&#92;)</span></td>
+<td class="equation-number">(25.84)</td>
+</tr>
+</table>
+</div><p>따라서 보에서 만족하는 모달방정식은 모달감쇠를 고려하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td colspan="4"><span class="math notranslate nohighlight">&#92;(M_n\ddot q_n(t)+C_n\dot q_n(t)+K_nq_n(t)=P_n(t)&#92;)</span></td>
+<td class="equation-number">(25.85)</td>
+</tr>
+<tr>
+<td colspan="2">where,</td>
+<td><span class="math notranslate nohighlight">&#92;(M_n=\frac{mL}{2}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(K_n=\frac{n^4\pi^4 EI}{2L^3}&#92;)</span>,</td>
+<td><span class="math notranslate nohighlight">&#92;(C_n=2M_n\omega_n\xi_n&#92;)</span></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td colspan="2"></td>
+<td colspan="2"><span class="math notranslate nohighlight">&#92;(P_n(t)=\sum_{\substack{k=1\\0\le x_k\le L}}^n\phi_n(x_k)f_{bk}(t)&#92;)</span></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td></td>
+<td colspan="4"></td>
+<td class="equation-number">(25.86)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div><p>m개의 근사모드를 사용하는 경우 행렬식으로 표현하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}^*\ddot{\mathbf{q}}+\mathbf{C}^*\dot{\mathbf{q}}+\mathbf{K}^*\mathbf{q}=\sum_{\substack{k=1\\0\le x_k\le L}}^n\boldsymbol{\varphi}_k^T f_{bk}
+
+\]</div><span class="equation-number">(25.86a)</span></div>
+<p>또는</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}M_1&amp;&amp;&amp;0\\&amp;M_2&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;M_m\end{bmatrix}\begin{Bmatrix}\ddot q_1\\\ddot q_2\\\vdots\\\ddot q_m\end{Bmatrix}+\begin{bmatrix}C_1&amp;&amp;&amp;0\\&amp;C_1&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;C_m\end{bmatrix}\begin{Bmatrix}\dot q_1\\\dot q_2\\\vdots\\\dot q_m\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}K_1&amp;&amp;&amp;0\\&amp;K_1&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;K_m\end{bmatrix}\begin{Bmatrix}q_1\\q_2\\\vdots\\q_m\end{Bmatrix}=\sum_{\substack{k=1\\0\le x_k\le L}}^n\begin{bmatrix}\phi_1(x_k)\\\phi_2(x_k)\\\vdots\\\phi_m(x_k)\end{bmatrix}f_{bk}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.87)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(M^{*}\)</span>, <span class="math notranslate nohighlight">\(K^{*}\)</span>은 m×m 크기의 대각행렬이고, <span class="math notranslate nohighlight">\(f_{b}(t)\)</span>는 n×1 크기의 벡터이다. <span class="math notranslate nohighlight">\(n\)</span>은 차량자유도이다. 적합조건을 이용하면 접촉점의 변위와 시간미분은 다음과 같이 표현할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(u_{ck}(t)=\begin{bmatrix}\phi_1(x_k)&amp;\phi_2(x_k)&amp;\cdots&amp;\phi_m(x_k)\end{bmatrix}\begin{Bmatrix}q_1\\q_2\\\vdots\\q_m\end{Bmatrix}=\boldsymbol{\varphi}_k\mathbf{q}=\boldsymbol{\varphi}(x_k(t))\mathbf{q}&#92;)</span></td>
+<td class="equation-number">(25.88)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot u_{ck}(t)=\boldsymbol{\varphi}(x_k(t))\dot{\mathbf{q}}+v\boldsymbol{\varphi}'(x_k(t))\mathbf{q}=\boldsymbol{\varphi}_k\dot{\mathbf{q}}+v\boldsymbol{\varphi}'_k\mathbf{q}&#92;)</span></td>
+<td class="equation-number">(25.89)</td>
+</tr>
+</table>
+</div><p>식 (25.79)의 k번째 차량에 대한 지배방정식은 다음과 같이 분리할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m_{vk}\ddot u_{vk}+c_{vk}\dot u_{vk}-c_{vk}\dot u_{ck}+k_{vk}u_{vk}-k_{vk}u_{ck}=P_k-m_{vk}g&#92;)</span></td>
+<td class="equation-number">(25.90)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{vk}(t)=-c_{vk}\dot u_{vk}+c_{vk}\dot u_{ck}-k_{vk}u_{vk}+k_{vk}u_{ck}&#92;)</span></td>
+<td class="equation-number">(25.91)</td>
+</tr>
+</table>
+</div><p>식 (25.88), (25.89)의 적합조건과 식 (25.80)의 평형조건을 적용하면 다음과 같이 정리된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(m_{vk}\ddot u_{vk}+c_{vk}\dot u_{vk}+k_{vk}u_{vk}-c_{vk}(\boldsymbol{\varphi}_k\dot{\mathbf{q}}+v\boldsymbol{\varphi}'_k\mathbf{q})-k_{vk}\boldsymbol{\varphi}_k\mathbf{q}=P_k-m_{vk}g&#92;)</span></td>
+<td class="equation-number">(25.92)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{bk}(t)=-f_{vk}(t)=c_{vk}\dot u_{vk}+k_{vk}u_{vk}-c_{vk}(\boldsymbol{\varphi}_k\dot{\mathbf{q}}+v\boldsymbol{\varphi}'_k\mathbf{q})-k_{vk}\boldsymbol{\varphi}_k\mathbf{q}&#92;)</span></td>
+<td class="equation-number">(25.93)</td>
+</tr>
+</table>
+</div><p>식 (25.93)을 식 (25.87)의 우변에 대입하고, 식 (25.92)와 함께 정리하면 다음과 같이 연계된 계의 운동방정식을 구할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}^*&amp;\mathbf0\\\mathbf0&amp;\mathbf{m}_v\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{q}}\\\ddot{\mathbf{u}}_v\end{Bmatrix}+\left(\begin{bmatrix}\mathbf{K}^*&amp;\mathbf0\\\mathbf0&amp;\mathbf{c}_v\end{bmatrix}+\mathbf{C}(t)\right)\begin{Bmatrix}\dot{\mathbf{q}}\\\dot{\mathbf{u}}_v\end{Bmatrix}\\&amp;\quad+\left(\begin{bmatrix}\mathbf{K}^*&amp;\mathbf0\\\mathbf0&amp;\mathbf{k}_v\end{bmatrix}+\mathbf{K}(t)\right)\begin{Bmatrix}\mathbf{q}\\\mathbf{u}_v\end{Bmatrix}=\begin{Bmatrix}\mathbf0\\\mathbf{P}-g\mathbf{m}_v\mathbf1\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.94)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}_v=\begin{bmatrix}m_{v1}&amp;&amp;&amp;0\\&amp;m_{v2}&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;m_{vn}\end{bmatrix}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\mathbf{c}_v=\begin{bmatrix}c_{v1}&amp;&amp;&amp;0\\&amp;c_{v2}&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;c_{vn}\end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{k}_v=\begin{bmatrix}k_{v1}&amp;&amp;&amp;0\\&amp;k_{v2}&amp;&amp;\\&amp;&amp;\ddots&amp;\\0&amp;&amp;&amp;k_{vn}\end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.95)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_{v} = \left\lbrack \begin{array}{r} u_{v1} \\ u_{v2} \\  \vdots \\ u_{vN} \end{array} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(25.96)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\mathbf{c}_k(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\begin{bmatrix}\boldsymbol{\varphi}_k^Tc_{vk}\boldsymbol{\varphi}_k&amp;-\boldsymbol{\varphi}_k^T c_{vk}\\-c_{vk}\boldsymbol{\varphi}_k&amp;0\end{bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(25.97)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\mathbf{k}_k(t)=\bigcup_{\substack{k=1\\0\le x_k\le L}}^n\begin{bmatrix}\boldsymbol{\varphi}_k^Tk_{vk}\boldsymbol{\varphi}_k+v\boldsymbol{\varphi}_k^T c_{vk}\boldsymbol{\varphi}'_k&amp;-\boldsymbol{\varphi}_k^Tk_{vk}\\-k_{vk}\boldsymbol{\varphi}_k-vc_{vk}\boldsymbol{\varphi}'_k&amp;0\end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.98)</td>
+</tr>
+</table>
+</div><p>식 (25.97), (25.98)에서 U는 assembly operator이다. <span class="math notranslate nohighlight">\(c_{k}\)</span>와 <span class="math notranslate nohighlight">\(k_{k}\)</span>는 (m+1)×(m+1) 행렬이고, 마지막 행과 열은 접촉하는 차량의 자유도에 대응한다. 식 (25.94)에서 감쇠행렬과 강성행렬은 시간에 따라 변경되지 않는 행렬과 식 (25.97), (25.98)의 시간에 따라 변경되는 행렬로 구성되어 있다. 식 (25.98)의 강성행렬은 접촉점의 위치가 시간에 따라 변화하는 모드형상의 미분값이 필요하며 결과적으로 비대칭행렬(unsymmetric matrix) 형태를 띄게 된다. 만약 댐퍼 연결이 존재하지 않고 스프링만으로 연결되어 있다면 모드형상에 대한 미분값은 불필요하게 되며 결과적으로 <span class="math notranslate nohighlight">\(K(t)\)</span>는 대칭행렬이 된다.</p>
+<p>만약 1개의 모드만을 사용하고, 스프링만으로 연결되어 있다면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix}M_1&amp;0\\0&amp;m_v\end{bmatrix}\begin{Bmatrix}\ddot q_1\\\ddot u_v\end{Bmatrix}+\begin{bmatrix}K_1+k_v\sin^2\frac{\pi vt}{L}&amp;-k_v\sin\frac{\pi vt}{L}\\-k_v\sin\frac{\pi vt}{L}&amp;k_v\end{bmatrix}\begin{Bmatrix}q_1\\u_v\end{Bmatrix}=\begin{Bmatrix}0\\-m_vg\end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.99)</td>
+</tr>
+</table>
+</div><p>Biggs(1964)는 스프링으로 연결된 연계된 계의 운동방정식을 교량의 1개 모드만 사용하고 차량 자유도는 상대운동으로 표현해 다음과 같은 식을 유도하였다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix}\ddot q_1\\\ddot z\end{Bmatrix}+\begin{bmatrix}\omega_1^2+2\omega_v^2\frac{m_v}{mL}\sin^2\frac{\pi vt}{L}&amp;-2\omega_v^2\frac{m_v}{mL}\sin\frac{\pi vt}{L}\\-\omega_v^2\sin\frac{\pi vt}{L}&amp;\omega_v^2\end{bmatrix}\begin{Bmatrix}q_1\\z\end{Bmatrix}=\begin{Bmatrix}-\frac{2m_vg}{mL}\sin\frac{\pi vt}{L}\\0\end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(25.100)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(w_{1} = \sqrt{K_{1}/M_{1}}\)</span>, <span class="math notranslate nohighlight">\(w_{v} = \sqrt{k_{v}/m_{v}}\)</span>이다. 식 (25.99)와 비교할 경우 우항의 하중벡터가 서로 다르게 된다. 그 이유는 Biggs(1964)가 유도한 식에서 차량의 응답 <span class="math notranslate nohighlight">\(z\)</span>은 자중에 의한 정적평형상태로부터의 변위로 정의했기 때문으로(<span class="math notranslate nohighlight">\(z = u_{v} - u_{v,st} = u_{v} + m_{v}g/k_{v}\)</span>) 서로 동등한 식이다. 식 (25.99)에서는 초기조건으로 정적평형상태를 기준으로 하지만, 식 (25.100)에서 <span class="math notranslate nohighlight">\(z\)</span>에 대한 초기값은 0이다.</p>
+<p>일반적으로 차량의 상대운동을 기준으로 운동방정식을 기술하는 것과 달리 본 연구에서는 차량자유도에 대해 전체운동으로 운동방정식을 기술하는 형태를 사용한다. 그 이유는 차량의 각종 현가장치의 비선형성을 고려할 때 정적응답을 동시에 고려하여 기술할 수 있기 때문이다.</p>
+</section>
+</section>
+<section id="id9">
+<span id="254-"></span><h2>25.4 유한요소법을 이용한 차량-교량 상호 작용 해석<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id10">
+<span id="2541"></span><h3>25.4.1 개요<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>2장에서 보인 것과 같은 고유함수를 이용한 모달해석 기법은 단순보와 같이 경계조건이 간단하여 고유함수가 유도가능한 경우로 한정된다. 따라서 보다 일반적인 문제를 해결하기 위해서는 유한요소를 도입할 필요가 있다. 유한요소를 이용한 상호작용해석 알고리즘은 2가지 기법이 있다. 하나는 교량과 차량을 연계하여 하나의 동적시스템을 구성하여 방법(직접법)과 교량과 차량을 연계하지 않고 평형방정식을 찾기 위해 반복하여 계산하는 방법(반복법)이 있다. 일반적으로 차량-교량 상호작용은 사용하중 단계에서 수행하는 해석이므로 비선형 해석이 불필요한 경우가 대부분이다. 또한, 동적응답에 큰 영향을 끼치는 감쇠계수는 교량의 모달 댐핑값으로 주어지는 경우가 대부분이다.</p>
+</section>
+<section id="id11">
+<span id="2542"></span><h3>25.4.2 정식화<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>교량의 운동방정식과 차량의 운동방정식은 다음과 같다:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{M}_b\ddot{\mathbf{U}}_b+\mathbf{C}_b\dot{\mathbf{U}}_b+\mathbf{K}_b\mathbf{U}_b=\mathbf{P}_b+\mathbf{F}_b&#92;)</span></td>
+<td class="equation-number">(25.101)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{U}}_v\\\ddot{\mathbf{U}}_c\end{Bmatrix}+\begin{bmatrix}\mathbf{C}_{vv}&amp;\mathbf{C}_{vc}\\\mathbf{C}_{cv}&amp;\mathbf{C}_{cc}\end{bmatrix}\begin{Bmatrix}\dot{\mathbf{U}}_v\\\dot{\mathbf{U}}_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}\mathbf{K}_{vv}&amp;\mathbf{K}_{vc}\\\mathbf{K}_{cv}&amp;\mathbf{K}_{cc}\end{bmatrix}\begin{Bmatrix}\mathbf{U}_v\\\mathbf{U}_c\end{Bmatrix}=\begin{Bmatrix}\mathbf{P}_v\\\mathbf{P}_c\end{Bmatrix}+\begin{Bmatrix}\mathbf{0}\\\mathbf{F}_c\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.102)</td>
+</tr>
+</table>
+</div><p>위에서 첨자 <span class="math notranslate nohighlight">\(b\)</span>는 교량을, <span class="math notranslate nohighlight">\(c\)</span>는 차량의 접촉점을, <span class="math notranslate nohighlight">\(v\)</span>는 차량의 접촉점을 제외한 부분의 자유도를 의미하다. <span class="math notranslate nohighlight">\(F\)</span>는 상호작용력을 의미하며, <span class="math notranslate nohighlight">\(P\)</span>는 일반 외력이다. 교량은 전체좌표계에서 정의되는 운동방정식이며, 차량은 자신의 국부좌표계에서 정의되는 운동방정식이다. 임의시각 <span class="math notranslate nohighlight">\(t\)</span>에서 차량 접촉점 변위 <span class="math notranslate nohighlight">\(U_{c}(t)\)</span>는 다음과 같이 교량의 자유도로 표현가능하다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_c(t)=\mathbf{R}\mathbf{N}(\mathbf{x}_c(t))\mathbf{U}_b(t)+\mathbf{R}\mathbf{I}(\mathbf{x}_c(t))=\mathbf{N}_c(t)\mathbf{U}_b(t)+\mathbf{I}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.103)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(N\)</span>은 교량의 형상함수, <span class="math notranslate nohighlight">\(R\)</span>은 교량의 좌표계(즉, 전체좌표계)에서 차량좌표계로의 회전행렬, <span class="math notranslate nohighlight">\(x_{c}(t)\)</span>는 접촉점 좌표, <span class="math notranslate nohighlight">\(I\)</span>는 접촉점의 irregularity이다. 접촉점 좌표 <span class="math notranslate nohighlight">\(x_{c}(t)\)</span>가 시간에 의존하는 함수이므로 차량 접촉점의 속도 및 가속도는 다음과 같다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overset{˙}{\mathbf{U}_{c}} = \overset{˙}{\mathbf{N}_{c}}\mathbf{U}_{b} + \mathbf{N}_{c}\overset{˙}{\mathbf{U}_{b}} + \overset{˙}{\mathbf{I}_{c}} \\ \overset{¨}{\mathbf{U}_{c}} = \overset{¨}{\mathbf{N}_{c}}\mathbf{U}_{b} + 2\overset{˙}{\mathbf{N}_{c}}\overset{˙}{\mathbf{U}_{b}} + \mathbf{N}_{c}\overset{¨}{\mathbf{U}_{b}} + \overset{¨}{\mathbf{I}_{c}} \end{array}
+
+\]</div><span class="equation-number">(25.104)</span></div>
+<p>식 (25.103)과 식 (25.104)는 차량과 교량 사이의 적합조건이다. 한편, 평형조건은 식 (25.105)와 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}_b(t)=-\mathbf{N}_c(t)^T\mathbf{F}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.105)</td>
+</tr>
+</table>
+</div><p>차량-교량 상호작용 해석은 (1) 차량과 교량의 운동방적식에 적합조건과 평형조건을 부과하여 연계된 운동방정식(coupled equations of motion)유도하여 푸는 직접법(direct method)나 (2) 적합조건과 평형조건을 반복적으로 만족하도록 하는 반복법(iterative method)으로 해를 구할 수 있다.</p>
+<section id="direct-method-coupled-equations-of-motion">
+<span id="1-direct-method-coupled-equations-of-motion"></span><h4>(1) 직접법 ( Direct Method : Coupled Equations of Motion )<a class="headerlink" href="#direct-method-coupled-equations-of-motion" title="Link to this heading"></a></h4>
+<p>차량과 교량의 운동방정식에 적합조건과 평형조건을 부과하여 연계한 시스템의 운동방정식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} \mathbf{M}_{b} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} \mathbf{C}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{C}_{cc}\mathbf{N}_{c} &amp; {\mathbf{N}_{c}}^{T}\mathbf{C}_{cv} \\ \mathbf{C}_{vc}\mathbf{N}_{c} &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} \mathbf{K}_{b} + {\mathbf{N}_{c}}^{T}(\mathbf{K}_{cc}\mathbf{N}_{c} + \mathbf{C}_{cc}\overset{˙}{\mathbf{N}_{c}}) &amp; {\mathbf{N}_{c}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}\mathbf{N}_{c} + \mathbf{C}_{vc}\overset{˙}{\mathbf{N}_{c}} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} \mathbf{P}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{P}_{c} - {\mathbf{N}_{c}}^{T}(\mathbf{C}_{cc}\overset{˙}{\mathbf{I}_{c}} + \mathbf{K}_{cc}\mathbf{I}_{c}) \\ \mathbf{P}_{v} - \mathbf{C}_{vc}\overset{˙}{\mathbf{I}_{c}} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(25.106)</span></div>
+</section>
+<section id="iterative-method">
+<span id="2-iterative-method"></span><h4>(2) 반복법(Iterative Method)<a class="headerlink" href="#iterative-method" title="Link to this heading"></a></h4>
+<p>차량과 교량의 운동방정식을 연계하지 않고, 반복법을 통해 해를 구할 수 있다. 이 방법에서는 교량의 운동방정식을 주 운동방정식으로 가정한다. 먼저 교량의 변위를 가정하고, 적합조건을 적용하여 차량 접촉점의 변위를 계산하여, 차량의 운동방정식을 해석한다. 그리고 나서 차량에서 발생하는 상호작용력을 교량의 외력으로 부과하여 교량의 변위를 구한다. 가정된 교량의 변위과 비교하여 임의의 허용치내에 들어올 경우 수렴된 해로 간주하게 된다. <strong class="tm-ref">Figure 25.6</strong>은 차량-교량 상호작용해석에서 흔히 사용되는 반복법 알고리즘을 정리한 것이다. 그림의 알고리즘은 각 iteration에서 차량의 방정식으로부터 계산되는 상호작용력을 전체시스템의 불평형력으로 취급하게 되면, Newton 법과 같은 iterative method로 통합될 수 있다.</p>
+<div class="tm-algorithm">
+<p>Loop over <span class="math notranslate nohighlight">&#92;(t = t_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n = 1,2,...&#92;)</span> (Time increment loop)</p>
+<ol>
+<li>Assume the response of bridge, <span class="math notranslate nohighlight">&#92;(U_{b} = {U_{b}}^{0}&#92;)</span></li>
+<li>Compute vehicle position &amp; shape functions<div class="math notranslate nohighlight">&#92;[\mathbf{x}_{c}(t),\quad \mathbf{N}_{c}(t),\quad \dot{\mathbf{N}}_{c}(t),\quad \ddot{\mathbf{N}}_{c}(t)&#92;]</div></li>
+<li>Compute contact response<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{U}_{c} &amp;= \mathbf{N}_{c}\mathbf{U}_{b} + \mathbf{I}_{c} \\ \dot{\mathbf{U}}_{c} &amp;= \dot{\mathbf{N}}_{c}\mathbf{U}_{b} + \mathbf{N}_{c}\dot{\mathbf{U}}_{b} + \dot{\mathbf{I}}_{c} \end{aligned}&#92;]</div></li>
+<li>Solve the equations of motion of vehicle<div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \ddot{\mathbf{U}}_{v} \\ \ddot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{C}_{vv} &amp; \mathbf{C}_{vc} \\ \mathbf{C}_{cv} &amp; \mathbf{C}_{cc} \end{bmatrix}\begin{Bmatrix} \dot{\mathbf{U}}_{v} \\ \dot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}_{vv} &amp; \mathbf{K}_{vc} \\ \mathbf{K}_{cv} &amp; \mathbf{K}_{cc} \end{bmatrix}\begin{Bmatrix} \mathbf{U}_{v} \\ \mathbf{U}_{c} \end{Bmatrix} = \begin{Bmatrix} \mathbf{P}_{v} \\ \mathbf{P}_{c} \end{Bmatrix} + \begin{Bmatrix} 0 \\ \mathbf{F}_{c} \end{Bmatrix}&#92;]</div></li>
+<li>Compute interaction force on bridge<div class="math notranslate nohighlight">&#92;[\mathbf{F}_{b}(t) = -\mathbf{N}_{c}(t)^{T}\mathbf{F}_{c}(t)&#92;]</div></li>
+<li>Solve the equations of motion of bridge<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}\ddot{\mathbf{U}}_{b} + \mathbf{C}_{b}\dot{\mathbf{U}}_{b} + \mathbf{K}_{b}\mathbf{U}_{b} = \mathbf{P}_{b} + \mathbf{F}_{b}&#92;]</div></li>
+<li>If <span class="math notranslate nohighlight">&#92;(U_{b} \approx {U_{b}}^{0}&#92;)</span>, go to next time increment<br>Else, update <span class="math notranslate nohighlight">&#92;({\mathbf{U}_{b}}^{0} \leftarrow \mathbf{U}_{b}&#92;)</span>, then return to step 2.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 25.6</strong> General iterative algorithm</p>
+</section>
+</section>
+<section id="id12">
+<span id="2543-"></span><h3>25.4.3 스프링 연결에 의한 차량-교량 상호작용해석<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>식 (25.106)의 연계된 운동방정식은 시간에 의존하는 접촉점 위치 <span class="math notranslate nohighlight">\(x_{c}(t)\)</span>로 인해 비대칭행렬이 계산된다. 반복법을 적용하더라도 형상함수의 시간미분항이 존재하게 되어 정식화가 복잡하게 된다. 이 문제는 차량 접촉점에 질량행렬이 없고, 접촉점에서 차량과의 연결이 스프링으로만 연결되어 있다고 가정하면 해결된다. 일반적으로 차륜(wheel)은 헬시언(helzian) 스프링이 존재하므로 이 가정은 보다 실제적인 경우에 가깝다고 할 수 있다. 가정에 따른 차량의 운동방정식은 다음과 같이 다시쓸 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{U}}_v\\\ddot{\mathbf{U}}_c\end{Bmatrix}+\begin{bmatrix}\mathbf{C}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\dot{\mathbf{U}}_v\\\dot{\mathbf{U}}_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}\mathbf{K}_{vv}&amp;\mathbf{K}_{vc}\\\mathbf{K}_{cv}&amp;\mathbf{K}_{cc}\end{bmatrix}\begin{Bmatrix}\mathbf{U}_v\\\mathbf{U}_c\end{Bmatrix}=\begin{Bmatrix}\mathbf{P}_v\\\mathbf{P}_c\end{Bmatrix}+\begin{Bmatrix}\mathbf{0}\\\mathbf{F}_c\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.107)</td>
+</tr>
+</table>
+</div><p>이 조건을 만족하는 경우 연계된 운동방정식은 다음과 같은 대칭행렬로 귀결된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} \mathbf{M}_{b} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} \mathbf{C}_{b} &amp; 0 \\ 0 &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} \mathbf{K}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{N}_{c} &amp; {\mathbf{N}_{c}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}\mathbf{N}_{c} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} \mathbf{P}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{P}_{c} - {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{I}_{c} \\ \mathbf{P}_{v} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(25.108)</span></div>
+<p>반복법에서도 식 (25.103)의 접촉점 변위는 필요하지만, 식 (25.104)의 속도·가속도는 필요하지 않으므로 형상함수의 시간미분항을 계산하지 않아도 된다. <strong class="tm-ref">Figure 25.7</strong>은 스프링으로 연결된 차량모델을 사용할 때의 반복법을 정리한 것이다.</p>
+<div class="tm-algorithm">
+<p>Loop over ( <span class="math notranslate nohighlight">&#92;(t = t_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n = 1,2,...&#92;)</span>) (Time increment loop)</p>
+<ol>
+<li>Assume the response of bridge, <span class="math notranslate nohighlight">&#92;(U_{b} = {U_{b}}^{0}&#92;)</span></li>
+<li>Compute vehicle position &amp; shape functions<div class="math notranslate nohighlight">&#92;[\mathbf{x}_{c}(t),\quad \mathbf{N}_{c}(t)&#92;]</div></li>
+<li>Compute contact response<div class="math notranslate nohighlight">&#92;[\mathbf{U}_{c} = \mathbf{N}_{c}\mathbf{U}_{b} + \mathbf{I}_{c}&#92;]</div></li>
+<li>Solve the system of equations of vehicle<div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \ddot{\mathbf{U}}_{v} \\ \ddot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{C}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \dot{\mathbf{U}}_{v} \\ \dot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}_{vv} &amp; \mathbf{K}_{vc} \\ \mathbf{K}_{cv} &amp; \mathbf{K}_{cc} \end{bmatrix}\begin{Bmatrix} \mathbf{U}_{v} \\ \mathbf{U}_{c} \end{Bmatrix} = \begin{Bmatrix} \mathbf{P}_{v} \\ \mathbf{P}_{c} \end{Bmatrix} + \begin{Bmatrix} 0 \\ \mathbf{F}_{c} \end{Bmatrix}&#92;]</div></li>
+<li>Compute interaction force on bridge<div class="math notranslate nohighlight">&#92;[\mathbf{F}_{b}(t) = -\mathbf{N}_{c}(t)^{T}\mathbf{F}_{c}(t)&#92;]</div></li>
+<li>Solve the equations of motion of bridge<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}\ddot{\mathbf{U}}_{b} + \mathbf{C}_{b}\dot{\mathbf{U}}_{b} + \mathbf{K}_{b}\mathbf{U}_{b} = \mathbf{P}_{b} + \mathbf{F}_{b}&#92;]</div></li>
+<li>If <span class="math notranslate nohighlight">&#92;(U_{b} \approx {U_{b}}^{0}&#92;)</span>, go to next time increment<br>Else, update <span class="math notranslate nohighlight">&#92;({\mathbf{U}_{b}}^{0} \leftarrow \mathbf{U}_{b}&#92;)</span>, then return to step 2.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 25.7</strong> Algorithm of Sprung Vehicle-Bridge Interaction</p>
+</section>
+<section id="id13">
+<span id="2544"></span><h3>25.4.4 교량 부분에 대한 모달 해석법 적용<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>교량 모델에 대한 모달해석법을 적용하여 차량-교량 상호작용해석을 수행할 수 있다. 식 (25.101)과 식 (25.102)의 지배방정식을 다시 쓰면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{M}_b\ddot{\mathbf{U}}_b+\mathbf{C}_b\dot{\mathbf{U}}_b+\mathbf{K}_b\mathbf{U}_b=\mathbf{P}_b+\mathbf{F}_b&#92;)</span></td>
+<td class="equation-number">(25.109)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{aligned}&amp;\begin{bmatrix}\mathbf{M}_{vv}&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{0}\end{bmatrix}\begin{Bmatrix}\ddot{\mathbf{U}}_v\\\ddot{\mathbf{U}}_c\end{Bmatrix}+\begin{bmatrix}\mathbf{C}_{vv}&amp;\mathbf{C}_{vc}\\\mathbf{C}_{cv}&amp;\mathbf{C}_{cc}\end{bmatrix}\begin{Bmatrix}\dot{\mathbf{U}}_v\\\dot{\mathbf{U}}_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}\mathbf{K}_{vv}&amp;\mathbf{K}_{vc}\\\mathbf{K}_{cv}&amp;\mathbf{K}_{cc}\end{bmatrix}\begin{Bmatrix}\mathbf{U}_v\\\mathbf{U}_c\end{Bmatrix}=\begin{Bmatrix}\mathbf{P}_v\\\mathbf{P}_c\end{Bmatrix}+\begin{Bmatrix}\mathbf{0}\\\mathbf{F}_c\end{Bmatrix}\end{aligned}&#92;)</span></td>
+<td class="equation-number">(25.110)</td>
+</tr>
+</table>
+</div><p>교량의 운동방정식 (25.109)에 대해 비감쇠계(undamped system)에 대한 고유치해석을 수행하고, 모달분해(modal decomposition)(용어?)를 도입하면 다음과 운동을 근사적으로 표현할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{M}_b^*\ddot{\mathbf{U}}_b^*+\mathbf{C}_b^*\dot{\mathbf{U}}_b^*+\mathbf{K}_b^*\mathbf{U}_b^*=\mathbf{P}_b^*+\mathbf{F}_b^*&#92;)</span></td>
+<td class="equation-number">(25.111)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}_b^*=\boldsymbol{\Phi}^T\mathbf{M}_b\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{C}_b^*=\boldsymbol{\Phi}^T\mathbf{C}_b\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{K}_b^*=\boldsymbol{\Phi}^T\mathbf{K}_b\boldsymbol{\Phi}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_b=\boldsymbol{\Phi}\mathbf{U}_b^*&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{P}_b^*=\boldsymbol{\Phi}^T\mathbf{P}_b&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{F}_b^*=\boldsymbol{\Phi}^T\mathbf{F}_b&#92;)</span></td>
+<td class="equation-number">(25.112)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(\Phi\)</span>는 고유행렬(eigenmatrix)로 고유치벡터 <span class="math notranslate nohighlight">\(\varphi_{\alpha}\)</span>를 열벡터로 하는 행렬로서 <span class="math notranslate nohighlight">\(m \times n\)</span> 크기이다. 이때 <span class="math notranslate nohighlight">\(m\)</span>은 교량의 자유도수, <span class="math notranslate nohighlight">\(n\)</span>은 근사에 사용된 고유진동모드 수이다. <span class="math notranslate nohighlight">\({U_{b}}^{*}\)</span>는 일반화된 모달좌표(generalized modal coordinate)로 <span class="math notranslate nohighlight">\(n \times 1\)</span>크기의 벡터이다. <span class="math notranslate nohighlight">\({M_{b}}^{*}\)</span>, <span class="math notranslate nohighlight">\({C_{b}}^{*}\)</span>, <span class="math notranslate nohighlight">\({K_{b}}^{*}\)</span>는 모달질량행렬, 모달감쇠행렬, 모달강성행렬로 <span class="math notranslate nohighlight">\(n \times n\)</span>크기이다. <span class="math notranslate nohighlight">\({M_{b}}^{*}\)</span>, <span class="math notranslate nohighlight">\({K_{b}}^{*}\)</span>는 대각행렬이며, classical damping을 도입할 경우 <span class="math notranslate nohighlight">\({C_{b}}^{*}\)</span> 역시 대각행렬이다. 일반화된 모달좌표에 대해 적합조건과 평형조건을 기술하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{U}_c(t)=\mathbf{N}_c(t)\boldsymbol{\Phi}\mathbf{U}_b^*(t)+\mathbf{I}_c(t)=\mathbf{N}_c^*(t)\mathbf{U}_b^*(t)+\mathbf{I}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.113)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}_b^*(t)=-\mathbf{N}_c^*(t)^T\mathbf{F}_c(t)&#92;)</span></td>
+<td class="equation-number">(25.114)</td>
+</tr>
+</table>
+</div><p>이제 교량의 운동방정식을 일반화된 모달좌표로 표현한 식 (25.111)와 차량의 운동방정식 (25.110)를 식 (25.113), 식 (25.114)으로 조합하면 다음과 같이 연계된 운동방정식을 구할 수 있다.</p>
+<p><span class="math notranslate nohighlight">\(\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} {\mathbf{U}_{b}}^{*} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} {\mathbf{M}_{b}}^{*} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} {\mathbf{C}_{b}}^{*} &amp; 0 \\ 0 &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} {\mathbf{K}_{b}}^{*} + {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{K}_{cc}{\mathbf{N}_{c}}^{*} &amp; {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}{\mathbf{N}_{c}}^{*} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} {\mathbf{P}_{b}}^{*} + {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{P}_{c} - {{\mathbf{N}_{c}}^{*}}^{T}\mathbf{K}_{cc}\mathbf{I}_{c} \\ \mathbf{P}_{v} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}\)</span></p>
+<p>where,</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{N}_c^*(t)=\mathbf{N}_c(t)\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\dot{\mathbf{N}}_c^*(t)=\dot{\mathbf{N}}_c(t)\boldsymbol{\Phi}\)</span>,</p>
+<p><strong class="tm-ref">Figure 25.8</strong>은 반복법 알고리즘을 도시한 것이다.</p>
+<p>교량모델에 대한 모달근사를 도입할 경우 미리 고유치해석을 수행하고, 그 결과인 모드형상과 모드만으로 상호작용해석이 가능하다. 즉 새로운 유한요소코드를 작성할 필요없이 기존 유한요소코드로 고유치해석을 수행한 결과로부터 상호작용해석이 가능하다. 한편 보통 모달감쇠비로 감쇠특성이 주어지기 때문에 이를 고려하기 용이한 장점이 있다.</p>
+<div class="tm-algorithm">
+<ol start="0">
+<li>Eigenvalue analysis<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}^{*},\quad \mathbf{C}_{b}^{*},\quad \mathbf{K}_{b}^{*},\quad \mathbf{P}_{b}^{*}&#92;]</div></li>
+<li>Loop over ( <span class="math notranslate nohighlight">&#92;(t = t_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n = 1,2,...&#92;)</span>) (Time increment loop)
+<ol>
+<li>Assume the response of bridge, <span class="math notranslate nohighlight">&#92;(U_{b} = {U_{b}}^{0}&#92;)</span></li>
+<li>Compute vehicle position &amp; shape functions<div class="math notranslate nohighlight">&#92;[\mathbf{x}_{c}(t),\quad \mathbf{N}_{c}(t),\quad \dot{\mathbf{N}}_{c}(t),\quad \ddot{\mathbf{N}}_{c}(t),\quad \mathbf{N}_{c}^{*}(t),\quad \dot{\mathbf{N}}_{c}^{*}(t),\quad \ddot{\mathbf{N}}_{c}^{*}(t)&#92;]</div></li>
+<li>Compute contact response<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{U}_{c} &amp;= \mathbf{N}_{c}^{*}\mathbf{U}_{b}^{*} + \mathbf{I}_{c} \\ \dot{\mathbf{U}}_{c} &amp;= \dot{\mathbf{N}}_{c}^{*}\mathbf{U}_{b}^{*} + \mathbf{N}_{c}^{*}\dot{\mathbf{U}}_{b}^{*} + \dot{\mathbf{I}}_{c} \\ \ddot{\mathbf{U}}_{c} &amp;= \ddot{\mathbf{N}}_{c}^{*}\mathbf{U}_{b}^{*} + 2\dot{\mathbf{N}}_{c}^{*}\dot{\mathbf{U}}_{b}^{*} + \mathbf{N}_{c}^{*}\ddot{\mathbf{U}}_{b}^{*} + \ddot{\mathbf{I}}_{c} \end{aligned}&#92;]</div></li>
+<li>Solve the system of equations of vehicle<div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M}_{vv} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\begin{Bmatrix} \ddot{\mathbf{U}}_{v} \\ \ddot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{C}_{vv} &amp; \mathbf{C}_{vc} \\ \mathbf{C}_{cv} &amp; \mathbf{C}_{cc} \end{bmatrix}\begin{Bmatrix} \dot{\mathbf{U}}_{v} \\ \dot{\mathbf{U}}_{c} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}_{vv} &amp; \mathbf{K}_{vc} \\ \mathbf{K}_{cv} &amp; \mathbf{K}_{cc} \end{bmatrix}\begin{Bmatrix} \mathbf{U}_{v} \\ \mathbf{U}_{c} \end{Bmatrix} = \begin{Bmatrix} \mathbf{P}_{v} \\ \mathbf{P}_{c} \end{Bmatrix} + \begin{Bmatrix} 0 \\ \mathbf{F}_{c} \end{Bmatrix}&#92;]</div></li>
+<li>Compute interaction force on bridge<div class="math notranslate nohighlight">&#92;[\mathbf{F}_{b}^{*}(t) = -\mathbf{N}_{c}^{*}(t)^{T}\mathbf{F}_{c}(t)&#92;]</div></li>
+<li>Solve the equations of motion of bridge<div class="math notranslate nohighlight">&#92;[\mathbf{M}_{b}^{*}\ddot{\mathbf{U}}_{b}^{*} + \mathbf{C}_{b}^{*}\dot{\mathbf{U}}_{b}^{*} + \mathbf{K}_{b}^{*}\mathbf{U}_{b}^{*} = \mathbf{P}_{b}^{*} + \mathbf{F}_{b}^{*}&#92;]</div>... can be solved SDF system of equation in case of classical damping</li>
+<li>If <span class="math notranslate nohighlight">&#92;(U_{b} \approx {U_{b}}^{0}&#92;)</span>, go to next time increment<br>Else, update <span class="math notranslate nohighlight">&#92;({\mathbf{U}_{b}}^{0} \leftarrow \mathbf{U}_{b}&#92;)</span>, then return to step 2.</li>
+</ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 25.8</strong> Iterative algorithm using modal analysis</p>
+</section>
+<section id="rail-roughness">
+<span id="2545-rail-roughness"></span><h3>25.4.5 조도(Rail Roughness)<a class="headerlink" href="#rail-roughness" title="Link to this heading"></a></h3>
+<p>레일의 마모, 차륜의 평상화(wheel flat), 용접불량 등으로 인해 열차의 차륜과 레일 사이에 조도(roughness)가 존재한다. 이러한 조도성분 때문에 레일과 차량사이에 상대적인 운동으로 인해 관성력에 의한 상호작용이 일어난다.</p>
+<p><img alt="" src="media/TM-25/figure25-9-model.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+f_w+f_r=0,\qquad f_r=k_H(y_w-y_1-y_{w/r})
+\]</div>
+<p class="caption-below"><strong>Figure 25.9</strong> Interaction model for roughness</p>
+<p>전체 계를 차량 부분과 하부의 레일 부분으로 나누어 각각의 응답을 구한 후, 접촉점에서의 적절한 조건(적합조건, 평형조건)을 이용해 전체 계의 운동방정식을 유도해 상호작용해석을 수행할 것이다.</p>
+<p>상호작용을 일어나게 하는 원인은 조도성분(y<sub>w/r</sub>)이고, 이러한 조도성분은 확률론적인 접근을 통한 random process의 형태로 나타나고, 조도성분은 파워스펙트럼(power spectrum)으로 표현되는 것이 보통이다. 파워스펙트럼은 저자에 따라 <span class="math notranslate nohighlight">\(2\pi\)</span>를 곱하는 방식에 따라 정의가 다른 데 혼동을 피하기 위해 본 보고서에 사용된 파워스펙트럼의 정의를 소개하면 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(S(\omega) = \frac{1}{2\pi}\int_{- \infty}^{\infty}\ R(\tau)e^{- i\omega\,\,\tau}d\tau\)</span></p>
+<p>위에서 <span class="math notranslate nohighlight">\(S(\omega)\)</span>는 파워스펙트럼(power spectrum), <span class="math notranslate nohighlight">\(R(\tau)\)</span>는 자기상관함수(autocorrelation function)이다.</p>
+<p>본 보고서에서 사용된 y<sub>w/r</sub>는 Pollard에 의해 측정된 조도를 Kraemer가 재구성한 것이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\langle{\widehat{y}}_{r/w}(\omega) \geqq 10^{L_{v}/10}V{\,_{ref}}^{2}/\omega^{2}
+
+\]</div><span class="equation-number">(25.115)</span></div>
+<p>시간영역해석을 위해서는 주어진 조도에 대한 파워스펙트럼으로부터 시간이력을 인공적으로 생성해야 한다. 임의의 stationary random process, <span class="math notranslate nohighlight">\(z(t)\)</span>를 다음의 형태를 갖는 주기함수로 가정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+z(t) = \sum_{i = 1}^{n}A_{i}sin(\omega_{i}t + \varphi_{i})
+
+\]</div><span class="equation-number">(25.116)</span></div>
+<p>φᵢ는 [0,2π)에서 서로 독립인 균일 확률 위상이고 Aᵢ는 해당 성분의 진폭이다. z(t)의 평균제곱은 자기상관함수 R(τ)와 파워스펙트럼 S(ω)에 대해 다음 관계를 갖는다.</p>
+<p><span class="math notranslate nohighlight">\(E\lbrack{z(t)}^{2}\rbrack = R(0) = \int_{- \infty}^{\infty}{S(\omega)d\omega}\)</span></p>
+<p>위 평균파워 관계에 식 (25.116)을 대입하면,</p>
+<p><span class="math notranslate nohighlight">\(\frac{1}{2}\sum_{i = 1}^{n}A_{i}\,^{2} = \int_{- \infty}^{\infty}\ S(\omega)d\omega\)</span></p>
+<p>여기서 S(ω)는 ∫S(ω)dω=E[z²]인 양측 각진동수 PSD이다. 유한 대역과 간격 Δω로 합성할 때 이 적분을 이산 근사하며, 양의 진동수 성분의 진폭은 다음과 같이 정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{2}A_{n}\,^{2} = 2S(\omega)\Delta\omega
+
+\]</div><span class="equation-number">(25.117)</span></div>
+<p>따라서 다음과 같이 조도성분에 대한 인공시간이력을 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+z(t)=\sum_{i=1}^n\sqrt{4S(\omega)\Delta\omega}\sin(\omega_it+\phi_i)
+
+\]</div><span class="equation-number">(25.117a)</span></div>
+<div class="tm-algorithm">
+<p>(1) INPUT</p>
+<p><span class="math notranslate nohighlight">&#92;(t_{s}&#92;)</span>, dt, ntime : starting time, time increment, no. of time</p>
+<p>fl&gt;0, df&gt;0, nfrq: 양의 주파수 표본. f_max=fl+(nfrq−1)df &lt; 1/(2dt)로 두어 aliasing을 피한다.</p>
+<p><span class="math notranslate nohighlight">&#92;(S(\omega)&#92;)</span> : Power spectrum function</p>
+<p>OUTPUT : z(ntime) : z(1) = z(ts), z(2) = z(ts+dt), ...</p>
+<p>(2) Computing</p>
+<ol>
+<li>initialize every z(j) = 0, j=1,...,ntime</li>
+<li>dw = 2*pi*df</li>
+<li>for i=1,nfrq<ol><li>w = 2*pi*(fl+(i-1)*df); draw independent phase_i uniformly in [0,2*pi)</li><li>A = sqrt(4*S(w)*dw)</li><li>for j=1,ntime<ol><li>t = ts + (j-1)*dt</li><li>z(j) = z(j) + A*sin(w*t+phase_i)</li></ol>end</li></ol>end</li>
+</ol>
+</div>
+</section>
+<section id="id14">
+<span id="2546"></span><h3>25.4.6 차량요소<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>차량 요소는 면위를 구르는 차량(SurfaceVehicle)과 선위를 구르는 차량(LineVehicle)로 구분하여 구현한다. 차량 모델은 강체, 스프링, 댐퍼의 조합으로 모델링되며, 차량의 주행면(선)을 기준으로하는 상대운동을 자유도로 선택하여 정식화가 된다. 이러한 이유로 주행면(선)의 형상이 평평한 면(선)에 있다고 가정하는 것이 보통이다. 또한, 간편한 정식화를 위해 중력방향을 전체좌표계의 Z 방향 또는 Y 방향 등과 같이 미리 정해 두게 된다. 여기에서는 차량의 중력방향은 항상 -Z 방향으로 작용하며, 따라서 차량면(선)은 동일한 z 좌표값은 갖는 평면(선)에 존재한다고 가정하기로 한다. 다음은 SurfaceVehicle과 LineVehicle에서 적용된 기본 가정을 나열한 것이다:</p>
+<ul class="simple">
+<li><p>차량의 주행선 또는 주행면은 중력방향(-Z 방향)에 수직이다. 즉, 차량 진행 방향에 있는 쉘 요소나 프레임요소는 항상 중력방향에 수직하게 놓여있어야 한다. 다만, 레인에 약간의 irregularity를 고려할 수 있다.</p></li>
+<li><p>차량에서 정의되는 자유도는 지나는 선 또는 레인으로부터 상대변위(relative displacement)로 정의한다.</p></li>
+</ul>
+<section id="linevehicle">
+<span id="1-linevehicle"></span><h4>(1) LineVehicle<a class="headerlink" href="#linevehicle" title="Link to this heading"></a></h4>
+<p>Line vehicle은 철도교와 같이 보로 모델링된 레일 위를 구르는 차량을 의미한다. 정식화과정과 모델링의 편의를 위하여 차량이 구르는 보요소로 구성된 선은 <strong class="tm-ref">Figure 25.10</strong>와 같이 항상 전체좌표계의 X, Y, Z와 일치시키는 것으로 가정한다. 이때 전체좌표계의 X 방향이 차량이 구르는 방향이다.</p>
+<figure class="align-center" id="id20">
+<img alt="../_images/image171.png" src="media/TM-25/image171.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 25.10</strong> Line vehicle moving over beam elements of a bridge</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>(1) 2D</p>
+<p>보요소에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{N}}(\mathbf{x}_c(t))=\frac{d\mathbf{N}}{dx}\frac{dx}{dt}=v\frac{d\mathbf{N}}{dx}
+
+\]</div><span class="equation-number">(25.117b)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\ddot{\mathbf{N}}(\mathbf{x}_c(t))=\frac{d^2\mathbf{N}}{dx^2}\left(\frac{dx}{dt}\right)^2+\frac{d\mathbf{N}}{dx}\frac{d^2x}{dt^2}=v^2\frac{d^2\mathbf{N}}{dx^2}
+
+\]</div><span class="equation-number">(25.117c)</span></div>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}v=\begin{bmatrix}1-\frac{3x^2}{L^2}+\frac{2x^3}{L^3}&amp;x-\frac{2x^2}{L}+\frac{x^3}{L^2}&amp;\frac{3x^2}{L^2}-\frac{2x^3}{L^3}&amp;-\frac{x^2}{L}+\frac{x^3}{L^2}\end{bmatrix}\begin{Bmatrix}v_1\\\theta_1\\v_2\\\theta_2\end{Bmatrix}=\mathbf{N}(x)\mathbf{U}\end{split}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{d\mathbf{N}}{dx}=\begin{bmatrix}\frac{6x}{L^2}+\frac{6x^2}{L^3}&amp;1-\frac{4x}{L}+\frac{3x^2}{L^2}&amp;\frac{6x}{L^2}-\frac{6x^2}{L^3}&amp;-\frac{2x}{L}+\frac{3x^2}{L^2}\end{bmatrix}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{d^2\mathbf{N}}{dx^2}=\begin{bmatrix}\frac{6}{L^2}+\frac{12x}{L^3}&amp;\frac{4x}{L}+\frac{6x}{L^2}&amp;\frac{6}{L^2}-\frac{12x}{L^3}&amp;-\frac{2}{L}+\frac{6x}{L^2}\end{bmatrix}
+\]</div>
+<p>(4) Sherman-Morrison-Wodbury update formula (Experimental)</p>
+<p>접촉점에 수직방향, 차량진향방향, 차량진향방향에 대한 휭방향으로 상호작용이 일어나는 차량 요소는 unsymmetric matrix가 구성되지 않도록 spring으로 연결되어 있는 것으로 가정한다. 정식화 과정이 쉽고, Sherman-Morrison-Woodbury update formula를 적용하는 효율적으로 계산을 수행할 수 있다. 여기에서는 Sherman-Morrison-Woodbury update formula를 적용하기 위해 연계된 운동방정식을 다시 유도하기로 한다.</p>
+<p>Sherman-Morrison-Woodbury update formua는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{A}+\mathbf{U}\mathbf{V})^{-1}=\mathbf{A}^{-1}-\mathbf{A}^{-1}\mathbf{U}(\mathbf{I}+\mathbf{V}\mathbf{A}^{-1}\mathbf{U})^{-1}\mathbf{V}\mathbf{A}^{-1}
+
+\]</div><span class="equation-number">(25.117d)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(A\)</span>는 <span class="math notranslate nohighlight">\(n \times n\)</span>, <span class="math notranslate nohighlight">\(U\)</span>는 <span class="math notranslate nohighlight">\(n \times p\)</span>, <span class="math notranslate nohighlight">\(V\)</span>는 <span class="math notranslate nohighlight">\(p \times n\)</span> 행렬이고, <span class="math notranslate nohighlight">\(p \leq n\)</span>이다. <span class="math notranslate nohighlight">\(A\)</span>에 대한 역행렬을 알고 있을 때 <span class="math notranslate nohighlight">\(U\)</span>, <span class="math notranslate nohighlight">\(V\)</span>로 표현할 수 있는 변경되는 부분이 존재할 때 유효한 공식이다.</p>
+<p>차량과 교량의 전체 운동방정식은 다음과 같이 표현할 수 있다:</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}\overset{¨}{\mathbf{u}} + \mathbf{C}\overset{˙}{\mathbf{u}} + \mathbf{Ku} = \mathbf{P} - \mathbf{F}_{c}\)</span></p>
+<p>where</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}=\begin{bmatrix}\mathbf{M}_b&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{M}_v\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{C}=\begin{bmatrix}\mathbf{C}_b&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{C}_v\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{K}=\begin{bmatrix}\mathbf{K}_b&amp;\mathbf{0}\\\mathbf{0}&amp;\mathbf{K}_v\end{bmatrix}\)</span></p>
+<p>임의 시각 <span class="math notranslate nohighlight">\(t\)</span>에서 <span class="math notranslate nohighlight">\(i\)</span>번째 helzian spring의 변형과 하중은 다음과 같다:</p>
+<p><span class="math notranslate nohighlight">\(\Delta_{i} = u_{wi} - \mathbf{N}_{i}\mathbf{U}_{bi} = \begin{bmatrix} 1 &amp; - \mathbf{N}_{i} \end{bmatrix}\left\lbrack \begin{array}{r} u_{wi} \\ \mathbf{U}_{bi} \end{array} \right\rbrack\)</span></p>
+<div class="math notranslate nohighlight">
+\[
+f_{ci}=k_{ci}\Delta_{ci}=k_{ci}(U_{vi}-\mathbf{N}_i\mathbf{U}_{bi})
+\]</div>
+<p><span class="math notranslate nohighlight">\(i\)</span>번째 helzian spring의 내력은 전체 시스템에서</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{F}_{ci}=\begin{Bmatrix}1\\-\mathbf{N}_i^T\end{Bmatrix}f_{ci}\end{split}
+\]</div>
+<p>이다. 따라서</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{F}_{ci}=\begin{Bmatrix}1\\-\mathbf{N}_i^T\end{Bmatrix}k_{ci}\begin{bmatrix}1&amp;-\mathbf{N}_i\end{bmatrix}\begin{Bmatrix}U_{vi}\\\mathbf{U}_{bi}\end{Bmatrix}=\mathbf{k}_{ci}\begin{Bmatrix}U_{vi}\\\mathbf{U}_{bi}\end{Bmatrix}\end{split}
+\]</div>
+<p>이다. 따라서 최종적인 운동방정식은 다음과 같다;</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{M}\overset{¨}{\mathbf{u}} + \mathbf{C}\overset{˙}{\mathbf{u}} + (\mathbf{K} + \mathbf{K}^{*}(t))\mathbf{u} = \mathbf{P}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{K}^{*}(t) = \sum_{i}^{\text{contacts}}{{\mathbf{B}_{i}}^{T}k_{ci}\mathbf{B}_{i}}\)</span> B_i는 전체 변위에서 i번째 스프링의 상대변형을 추출하는 행렬이다.</p>
+<p>적합조건은 변위에 대한 적합조건 만 필요하다. 다음은 적합조건 및 평형조건이다.</p>
+<p><span class="math notranslate nohighlight">\(\begin{array}{r} \mathbf{u}_{c} = \sum_{I}^{\text{nodes}}{N_{I}\mathbf{R}\mathbf{u}_{I}} \\ \mathbf{R} = \begin{bmatrix} g_{1x} &amp; g_{1y} &amp; 0 \\ g_{2x} &amp; g_{2y} &amp; 0 \\ 0 &amp; 0 &amp; - 1 \end{bmatrix} \end{array}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{f}_{I} = - N_{I}\mathbf{R}^{T}\mathbf{f}_{c}\)</span> N_I는 절점 I의 스칼라 형상함수이다. 힘 변환은 원래 식과 같이 방향행렬의 전치를 사용하며 가상일을 보존한다.</p>
+<p>연계된 운동방정식은 다음과 같은 대칭 행렬로 귀결된다:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \overline{\mathbf{M}}\overset{¨}{\mathbf{u}} + \overline{\mathbf{C}}\overset{˙}{\mathbf{u}} + \overline{\mathbf{K}}\mathbf{u} = \overline{\mathbf{P}},\mathbf{u} = \left\lbrack \begin{array}{r} \mathbf{U}_{b} \\ \mathbf{U}_{v} \end{array} \right\rbrack \\ \overline{\mathbf{M}} = \begin{bmatrix} \mathbf{M}_{b} &amp; 0 \\ 0 &amp; \mathbf{M}_{vv} \end{bmatrix},\overline{\mathbf{C}} = \begin{bmatrix} \mathbf{C}_{b} &amp; 0 \\ 0 &amp; \mathbf{C}_{vv} \end{bmatrix} \\ \overline{\mathbf{K}} = \begin{bmatrix} \mathbf{K}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{N}_{c} &amp; {\mathbf{N}_{c}}^{T}\mathbf{K}_{cv} \\ \mathbf{K}_{vc}\mathbf{N}_{c} &amp; \mathbf{K}_{vv} \end{bmatrix} \\ \overline{\mathbf{P}} = \left\lbrack \begin{array}{r} \mathbf{P}_{b} + {\mathbf{N}_{c}}^{T}\mathbf{P}_{c} - {\mathbf{N}_{c}}^{T}\mathbf{K}_{cc}\mathbf{I}_{c} \\ \mathbf{P}_{v} - \mathbf{K}_{vc}\mathbf{I}_{c} \end{array} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(25.118)</span></div>
+<p>Sherman-Morrison-Woodbury update formula를 이용할 경우 시간에 의존하는 시스템행렬을 재구성할 필요가 없이 접촉점으로 인해 변경되는 부분에 대한 갱신을 통해 효율적으로 해석을 수행할 수 있다. (25.118) 식에 Newmark 법 등과 같은 시간적분식을 도입하면 다음과 같이 행렬이 구성된다:</p>
+<p><span class="math notranslate nohighlight">\((\mathbf{K}_{0} + \mathbf{K}^{*}(t))\mathbf{u} = \mathbf{F}\)</span></p>
+<p>K₀는 시간에 무관한 유효강성행렬이다. 접촉 스프링의 상대변형을 δ=B(t)u로 쓰면 접촉 강성은 Bᵀk_cB이다. 접촉 좌표와 차량 좌표가 같은 경우에만 K_cv=K_vc=−K_cc로 단순화할 수 있다. 일반적인 좌표에서는 K_cv=K_vcᵀ이며 각 블록의 차원을 유지한다.</p>
+<p>시간에 따라 변하는 유효강성 부분을 rank p의 곱 K*(t)=L(t)U(t)로 인수분해한다. L은 n×p, U는 p×n이다. 여기서 대문자 U는 갱신 인자이며, 변위 벡터 u와 구분한다.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{K}^{*} = \mathbf{LU},\mathbf{L} \in \mathbb{R}^{n \times p},\mathbf{U} \in \mathbb{R}^{p \times n}\)</span></p>
+<p>K₀와 I+U K₀⁻¹L이 비특이이면 Woodbury 공식을 적용할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{K}_0+\mathbf{L}\mathbf{U})^{-1}=\mathbf{K}_0^{-1}-\mathbf{K}_0^{-1}\mathbf{L}(\mathbf{I}+\mathbf{U}\mathbf{K}_0^{-1}\mathbf{L})^{-1}\mathbf{U}\mathbf{K}_0^{-1}
+
+\]</div><span class="equation-number">(25.118a)</span></div>
+<p>이때 (K₀+LU)u=F의 해는 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{u} = {\mathbf{K}_{0}}^{- 1}\mathbf{F} - {\mathbf{K}_{0}}^{- 1}\mathbf{L}{(\mathbf{I} + \mathbf{U}{\mathbf{K}_{0}}^{- 1}\mathbf{L})}^{- 1}\mathbf{U}{\mathbf{K}_{0}}^{- 1}\mathbf{F}\)</span></p>
+<p>따라서 다음 절차에 의해 풀수 있다.</p>
+<div class="tm-algorithm">
+<ol class="tm-steps">
+<li>1. Factor K* = L U.</li>
+<li>2. Reuse a factorization of K0.</li>
+<li>3. Solve (K0 + L U) u = F as follows.<ol class="tm-steps"><li>3.1 Solve K0 Y = F.</li><li>3.2 Solve K0 H = L and form D = I + U H (p-by-p).</li><li>3.3 Compute Z = U Y.</li><li>3.4 Solve D X = Z.</li><li>3.5 Compute Q = L X.</li><li>3.6 Solve K0 W = Q.</li><li>3.7 Compute u = Y - W.</li></ol></li>
+</ol>
+</div>
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{A}+\mathbf{U}\mathbf{V})^{-1}=\mathbf{A}^{-1}-\mathbf{A}^{-1}\mathbf{U}(\mathbf{I}+\mathbf{V}\mathbf{A}^{-1}\mathbf{U})^{-1}\mathbf{V}\mathbf{A}^{-1}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{A}+\mathbf{U}\mathbf{V}^T)^{-1}=\mathbf{A}^{-1}-\mathbf{A}^{-1}\mathbf{U}(\mathbf{I}+\mathbf{V}^T\mathbf{A}^{-1}\mathbf{U})^{-1}\mathbf{V}^T\mathbf{A}^{-1}
+\]</div>
+</section>
+</section>
+</section>
+<section id="id15">
+<span id="255"></span><h2>25.5 차량의 모델링<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<p>차량모델로 이전 절에서 유도한 차량요소(vehicle element)에 물성이다. 모든 차량 모델은 sprung vehicle 로서 차륜과 접촉점 사이에 스프링 연결을 갖는 것으로 가정한다.</p>
+<p>Roll/Yaw/Pitch의 개념</p>
+<p>진행방향을 X, 중력방향을 Z, 진행방향에 대한 횡방향을 Y라고 했을 때, Rx, Ry, Rz에 해당하는 회전 운동</p>
+<p><a class="reference external" href="http://en.wikipedia.org/wiki/File:Flight_dynamics_with_text.png"><img alt="" src="media/TM-25/image186.png" /></a></p>
+<p class="caption-below"><strong>Figure 25.11</strong> Vehicle roll, pitch and yaw axes</p>
+<section id="sprung-model-sprungvehiclesection">
+<span id="2551-sprung-model-sprungvehiclesection"></span><h3>25.5.1 Sprung Model (SprungVehicleSection)<a class="headerlink" href="#sprung-model-sprungvehiclesection" title="Link to this heading"></a></h3>
+<p>가장 간단한 vehicle 모델로 그림과 같이</p>
+<p><img alt="" src="media/TM-25/figure25-12-model.png" /></p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\begin{aligned}&amp;\begin{bmatrix}m_v&amp;0\\0&amp;m_c\end{bmatrix}\begin{Bmatrix}\ddot w_v\\\ddot w_c\end{Bmatrix}+\begin{bmatrix}c_v&amp;-c_v\\-c_v&amp;c_v\end{bmatrix}\begin{Bmatrix}\dot w_v\\\dot w_c\end{Bmatrix}\\&amp;\quad+\begin{bmatrix}k_v&amp;-k_v\\-k_v&amp;k_v\end{bmatrix}\begin{Bmatrix}w_v\\w_c\end{Bmatrix}=\begin{Bmatrix}-m_vg\\-m_cg\end{Bmatrix}+\begin{Bmatrix}0\\F_c\end{Bmatrix}\end{aligned}\end{split}
+\]</div>
+<p class="caption-below"><strong>Figure 25.12</strong> Mass and support system of the sprung vehicle model</p>
+<section id="verification">
+<span id="1-verification"></span><h4>(1) Verification<a class="headerlink" href="#verification" title="Link to this heading"></a></h4>
+<p>교량 제원</p>
+<p>교장 L=40m</p>
+<p>탄성계수 E=2.87GPa</p>
+<p>포아송비 <span class="math notranslate nohighlight">\(v\)</span>=0.2</p>
+<p>단면2차모멘트 I=2.90 <span class="math notranslate nohighlight">\(m^{4}\)</span></p>
+<p>단위길이당 질량 <span class="math notranslate nohighlight">\(m\)</span>=2303 kg/m</p>
+<p>차량제원</p>
+<p>Sprung mass <span class="math notranslate nohighlight">\(M_{v}\)</span>=5750 kg</p>
+<p>Suspension stiffness <span class="math notranslate nohighlight">\(k_{v}\)</span>=1595 kN/m</p>
+<p>해석 예</p>
+<p>해석예</p>
+<p>해석에 사용된 교량은 농로 5교, 삼성1교로서 물성치는 다음과 같다([4])</p>
+<p>삼성 1교 제원</p>
+<p>교장 L = 40 m</p>
+<p>단위 길이당 중량 = 9.704 tonf/m ￫ 단위길이당 질량 9704 kg/m</p>
+<p>휨강성 EI = 1.05E8 kN-m2 = 1.05E11 N-m2</p>
+<p>감쇠비 <span class="math notranslate nohighlight">\(\xi_{b}\)</span> = 0.01</p>
+<p>차량 제원</p>
+<p>속도 v = 60 km/hr = 16.667 m/sec</p>
+<p>차량중량 = 22.8 ton ￫ 차량 질량 mv = 22,800 kg</p>
+<p>스프링 상수 kv = 7287.2 kN/m = 7,287,200 N/m</p>
+<p>감쇠비 <span class="math notranslate nohighlight">\(\xi_{v}\)</span> = 0%, 10%, 30 % (매개변수 해석)</p>
+<p>c_v = 0, 81,522.55, 244,567.65 N·s/m</p>
+<p>Note.</p>
+<p><span class="math notranslate nohighlight">\(c_{v} = 2\xi_{v}\sqrt{k_{v}m_{v}}\)</span></p>
+<p>NOTE.</p>
+<p>Beam 모델링시 물성치</p>
+<p>E=1, I=1.05E11, A=1,</p>
+<p>Shell 모델링시의 물성치</p>
+<ul class="simple">
+<li><p>h = 2m, b = 1m, <span class="math notranslate nohighlight">\(\rho\)</span>=4852.0 kg/m3, E=157.5E9</p></li>
+</ul>
+<p>틀렸음.</p>
+<p>해석 결과 및 토의</p>
+<p><strong class="tm-ref">Figure 25.13</strong>~<strong class="tm-ref">Figure 25.15</strong>에 정적 이동하동 해석을 통한 정적응답, 동적 이동하중 응답, 상호작용을 고려한 응답을 차량 감쇠비의 변화에 따라 도시하였다. 본 해석대상교량에서는 정적 응답과 동적 이동하중 응답은 큰 차이가 없고, 감쇠비 <span class="math notranslate nohighlight">\(\xi_{v}\)</span>가 커질 수로 그 차이는 더욱 줄게 된다. 상호작용을 고려할 경우 감쇠비에 따라 큰 응답변위의 차이가 있으며, 감쇠가 클수록 상호작용을 고려하지 않은 계의 응답으로 접근해 간다. 보통 차량의 감쇠비 <span class="math notranslate nohighlight">\(\xi_{b}\)</span>는 10%이상으로 상당히 큰 값을 갖고 있는 것으로 알려져 있다. 이를 고려한더라도 상호작용을 고려한 동적응답은 정적이동하중이나 동적이동하중과는 상당한 차이를 보일 수 있음을 알 수 있다.</p>
+<p><img alt="" src="media/TM-25/image188.png" /></p>
+<p class="caption-below"><strong>Figure 25.13</strong> Response for <span class="math notranslate nohighlight">\(\xi_{v} = 0\)</span></p>
+<p><img alt="" src="media/TM-25/image189.png" /></p>
+<p class="caption-below"><strong>Figure 25.14</strong> Response for <span class="math notranslate nohighlight">\(\xi_{v} = 10\%\)</span></p>
+<p><img alt="" src="media/TM-25/image190.png" /></p>
+<p class="caption-below"><strong>Figure 25.15</strong> Response for <span class="math notranslate nohighlight">\(\xi_{v} = 30\%\)</span></p>
+</section>
+</section>
+<section id="ktx-model">
+<span id="2552-ktx-model"></span><h3>25.5.2 KTX model<a class="headerlink" href="#ktx-model" title="Link to this heading"></a></h3>
+<section id="id16">
+<span id="1_1"></span><h4>(1) 개요<a class="headerlink" href="#id16" title="Link to this heading"></a></h4>
+<p>KTX 열차는 일반적으로 동력차(Power Car, P), 동력객차(Motorized Trailer, T)를 앞뒤에 배치하고 중간에 객차(Passenger Car, R)를 배치하는 형태의 차량 편성을 가진다. 차량(car body)의 하부에는 대차(bogie)가 배치되며, 대차는 두 개의 륜축(wheel axes)가 놓이게 된다. 일반적으로 <strong class="tm-ref">Figure 25.17</strong>과 같이 P+T+16R+T+P의 20량 편성으로 운행되며, 3가지 유형의 대차가 있다.</p>
+<figure class="align-center" id="id21">
+<img alt="../_images/image191.png" src="media/TM-25/image191.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 25.16</strong> Power cars, passenger cars and bogies in the KTX consist</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><img alt="" src="media/TM-25/image192.png" /></p>
+<p class="caption-below"><strong>Figure 25.17</strong> KTX consist and bogies</p>
+<p>KTX 차량은 동력객차-객차 또는 객차-객차를 연결하는 관절형 대차(articulated bogie)를 도입한 것이 타 고속철도 차량과 대비되는 특징이다. 따라서 차량-교량 상호작용 해석을 위한 차량 모델을 구성할 때도 관절형 대차를 적절한 방법으로 이상화해야 한다.</p>
+<p>KTX 차량 모델은 일반적인 철도 차량 또는 도로 차량과 같이 차체, 대차, 륜축을 강체로 모델링하고 스프링, 댐퍼 등으로 연결하는 방식으로 구성할 수 있다. KTX 차량에 대한 기존 연구로는 차체, 대차에 대해 3개의 병진운동과 rolling, pitching, yawing등 3개의 회전 운동 등 6자유도를 갖는 강체로 표현하고, 관절형 대차의 거동을 고려한 김성일(2000), 가장 중량이 무거워 거동에 큰 영향을 미치는 동력차를 17자유도로 고려한 박흥석(1999) 등의 연구가 있으며, 최근 XFINAS에서는 각국의 차량 모델에 대해 Nguyen 등(2009)이 제시한 차륜-레일의 비선형 접촉을 고려한 모델이 도입되어 있다.</p>
+<p>본 연구에서는 관절형대차를 실제 차량 조건에 맞도록 합리적으로 이상화하였으며, 헬찌언스프링(Helzian spring)을 도입하여 차륜-레일의 비선형 접촉을 고려하였다. 또한 차량 모델 내의 각종 스프링과 댐퍼를 이전 절에서 제시한 Joint Element를 이용하여 개별적으로 모델링하여 최대한 실제 조건에 부합하도록 차량 모델을 구성하였다. 또한 차량내 스프링 및 댐퍼의 비선형 거동특성을 반영하였다.</p>
+</section>
+<section id="joint-element-connecting-rigid-body">
+<span id="2-joint-element-connecting-rigid-body"></span><h4>(2) 강체 연결 조인트 요소(Joint Element Connecting Rigid Body)<a class="headerlink" href="#joint-element-connecting-rigid-body" title="Link to this heading"></a></h4>
+<p>두 강체를 연결하는 스프링 및 댐퍼는 다음 그림과 같이 두 강체의 기준점(Reference point)으로부터 일정한 위치의 두점을 연결하는 것으로 이상화된다. 만약 강체의 운동을 기준점의 6자유도로 표현하고, 스프링 또는 댐퍼 연결점에서 6방향으로 연결되어 있을 경우 미소변위(small displacement)를 가정하면 그림과 같이 문제를 기술할 수 있다.</p>
+<p><img alt="" src="media/TM-25/figure25-18-model.png" /></p>
+<p>Position vector of connection points</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}_i=[x_i\quad y_i\quad z_i]^T,\quad i=1,2
+\]</div>
+<p>Degrees of freedom at the reference points</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_i=[u_i\quad v_i\quad w_i\quad\theta_{xi}\quad\theta_{yi}\quad\theta_{zi}]^T,\quad i=1,2
+\]</div>
+<p>Degrees of freedom at the connection points</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_i^c=[u_i^c\quad v_i^c\quad w_i^c\quad\theta_{xi}^c\quad\theta_{yi}^c\quad\theta_{zi}^c]^T,\quad i=1,2
+\]</div>
+<p>Spring deformations and rates</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\delta}=[\delta_x\quad\delta_y\quad\delta_z\quad\varphi_x\quad\varphi_y\quad\varphi_z]^T,\quad\dot{\boldsymbol{\delta}}
+\]</div>
+<p>Spring forces</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=[f_x\quad f_y\quad f_z\quad m_x\quad m_y\quad m_z]^T
+\]</div>
+<p>Small-displacement kinematics</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{u}_i^c=\begin{bmatrix}1&amp;0&amp;0&amp;0&amp;z_i&amp;-y_i\\0&amp;1&amp;0&amp;-z_i&amp;0&amp;x_i\\0&amp;0&amp;1&amp;y_i&amp;-x_i&amp;0\\0&amp;0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;0&amp;1\end{bmatrix}\mathbf{u}_i=\begin{bmatrix}\mathbf{I}&amp;\mathbf{R}(\mathbf{x}_i)\\\mathbf{0}&amp;\mathbf{I}\end{bmatrix}\mathbf{u}_i\end{split}
+\]</div>
+<p>Spring deformations</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\boldsymbol{\delta}=\mathbf{u}_2^c-\mathbf{u}_1^c=\begin{bmatrix}-\mathbf{I}&amp;-\mathbf{R}(\mathbf{x}_1)&amp;\mathbf{I}&amp;\mathbf{R}(\mathbf{x}_2)\\\mathbf{0}&amp;-\mathbf{I}&amp;\mathbf{0}&amp;\mathbf{I}\end{bmatrix}\begin{Bmatrix}\mathbf{u}_1\\\mathbf{u}_2\end{Bmatrix}=\mathbf{T}\begin{Bmatrix}\mathbf{u}_1\\\mathbf{u}_2\end{Bmatrix}\end{split}
+\]</div>
+<p>Spring constitutive relation</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=\mathbf{f}(\boldsymbol{\delta})
+\]</div>
+<p class="caption-below"><strong>Figure 25.18</strong> Joint Element</p>
+<p>이제 연결요소의 계산은 다음과 같은 절차를 통해 계산할 수 있다.</p>
+<ol class="arabic simple">
+<li><p>Construct transformation matrix T.</p></li>
+<li><p>Compute deformation.</p></li>
+<li><p>Determine the spring or damper state.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=\mathbf{f}(\boldsymbol{\delta}),\qquad \mathbf{k}=\partial \mathbf{f}/\partial\boldsymbol{\delta}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}=\mathbf{f}(\dot{\boldsymbol{\delta}}),\qquad \mathbf{c}=\partial \mathbf{f}/\partial\dot{\boldsymbol{\delta}}
+\]</div>
+<ol class="arabic simple" start="4">
+<li><p>Compute the element matrices and force.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}=\mathbf{T}^T\mathbf{k}\mathbf{T},\qquad \mathbf{C}=\mathbf{T}^T\mathbf{c}\mathbf{T},\qquad \mathbf{F}=\mathbf{T}^T\mathbf{f}
+\]</div>
+<p class="caption-below"><strong>Figure 25.19</strong> Joint Element</p>
+</section>
+<section id="id17">
+<span id="3_1"></span><h4>(3) 강체의 기준점에 대한 질량행렬<a class="headerlink" href="#id17" title="Link to this heading"></a></h4>
+<p>강체는 일반적으로 기준점(Reference point)의 6자유도로 운동을 표시할 수 있다. 한편 강체는 질량 중심(mass center)를 기준으로 질량(<span class="math notranslate nohighlight">\(m\)</span>)과 회전관성모멘트(<span class="math notranslate nohighlight">\(I_{x}\)</span>, <span class="math notranslate nohighlight">\(I_{y}\)</span>, <span class="math notranslate nohighlight">\(I_{z}\)</span>)가 주어지게 된다. 질량중심을 기준점으로 할 경우 질량행렬은 대각행렬(diagonal matrix)로 표현가능하지만 모델링에 따라 질량중심이 아닌 점을 기준점으로 잡아야 필요가 있을 수 있다. 이 경우 다음과 같은 식을 통해 질량행렬을 구성해야 한다.</p>
+<p><img alt="" src="media/TM-25/figure25-20-model.png" /></p>
+<p>Degrees of freedom at the mass center</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^c=[u^c\quad v^c\quad w^c\quad\theta_x^c\quad\theta_y^c\quad\theta_z^c]^T
+\]</div>
+<p>Degrees of freedom at the reference point</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}=[u\quad v\quad w\quad\theta_x\quad\theta_y\quad\theta_z]^T
+\]</div>
+<p>Vector from reference point to mass center</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}=[x\quad y\quad z]^T
+\]</div>
+<p>Kinematic relations</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{u}^c=\begin{bmatrix}1&amp;0&amp;0&amp;0&amp;z&amp;-y\\0&amp;1&amp;0&amp;-z&amp;0&amp;x\\0&amp;0&amp;1&amp;y&amp;-x&amp;0\\0&amp;0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;0&amp;1\end{bmatrix}\mathbf{u}=\begin{bmatrix}\mathbf{I}&amp;\mathbf{R}\\\mathbf{0}&amp;\mathbf{I}\end{bmatrix}\mathbf{u}=\mathbf{T}\mathbf{u}\end{split}
+\]</div>
+<p>Mass matrix at the mass center</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{M}^c=\begin{bmatrix}m\mathbf{I}&amp;0\\0&amp;\mathbf{m}_R\end{bmatrix}=\operatorname{diag}(m,m,m,I_x,I_y,I_z)\end{split}
+\]</div>
+<p>Mass matrix at the reference point</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{M}=\mathbf{T}^T\mathbf{M}^c\mathbf{T}=\begin{bmatrix}m\mathbf{I}&amp;m\mathbf{R}\\m\mathbf{R}^T&amp;m\mathbf{R}^T\mathbf{R}+\mathbf{m}_R\end{bmatrix}\end{split}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\begin{split}\mathbf{R}^T\mathbf{R}=\begin{bmatrix}y^2+z^2&amp;-xy&amp;-xz\\-xy&amp;x^2+z^2&amp;-yz\\-xz&amp;-yz&amp;x^2+y^2\end{bmatrix}\end{split}
+\]</div>
+<p>Equality of kinetic energy</p>
+<div class="math notranslate nohighlight">
+\[
+T=\frac12\dot{\mathbf{u}}^T\mathbf{M}\dot{\mathbf{u}}=\frac12(\dot{\mathbf{u}}^c)^T\mathbf{M}^c\dot{\mathbf{u}}^c
+\]</div>
+<p class="caption-below"><strong>Figure 25.20</strong> Mass and inertia about a rigid-body reference point</p>
+<p>Gravity Load</p>
+<p><span class="math notranslate nohighlight">\(M\lbrack gxgygz000\rbrack\)</span></p>
+<p>강체 질량과 조인트의 입력은 해당 요소의 현행 명령 도움말을 참조한다. 본 절에서는 강체의 기준점과 편심을 고려한 질량행렬 및 차량의 물리적 모델 구성에 초점을 둔다.</p>
+</section>
+<section id="id18">
+<span id="4"></span><h4>(4) 차량 모델링<a class="headerlink" href="#id18" title="Link to this heading"></a></h4>
+<p>차량 모델은 강체로 모델링되는 차체(car body), 대차(bogie), 륜축(wheel axle)에 대해 질량 중심에서 6자유도를 갖는 기준점을 갖도록 모델링(mass DOFs)하고, 연결을 위한 스프링 및 댐퍼를 이전 절에서 제시한 Joint Element로 연결하는 것으로 구성할 수 있다. 특수한 경우로 관절형 대차의 경우 아래 그림과 같이 차체-대차-차체를 연결점을 구성하는 질량을 갖지 않는 자유도(massless DOFs)가 있으며, 레일과의 접촉점에서의 자유도가 있다.</p>
+<p><img alt="" src="media/TM-25/image196.png" /></p>
+<p class="caption-below"><strong>Figure 25.21</strong> KTX vehicle model</p>
+<p>일반 객차 수를 <span class="math notranslate nohighlight">\(n\)</span>이라 하면 P+T+16R+T+P 편성에서는 <span class="math notranslate nohighlight">\(n=16\)</span>이다. 그림에서 위첨자 <span class="math notranslate nohighlight">\(i\)</span>는 각 종류의 절점 번호이다. 맨 아래 기호 하나는 륜축 <span class="math notranslate nohighlight">\(i\)</span>의 좌우 접촉점 한 쌍을 나타내며, 각 접촉점은 2자유도를 갖는다.</p>
+<p><img alt="" src="media/TM-25/figure25-22-model.png" /></p>
+<p>Car body</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_r=[u_r\quad v_r\quad w_r\quad\theta_{xr}\quad\theta_{yr}\quad\theta_{zr}]
+\]</div>
+<p>Articulated bogie connection point</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_a=[u_a\quad v_a\quad w_a\quad\theta_{xa}\quad\theta_{ya}\quad\theta_{za}]
+\]</div>
+<p>Bogie</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_b=[u_b\quad v_b\quad w_b\quad\theta_{xb}\quad\theta_{yb}\quad\theta_{zb}]
+\]</div>
+<p>Wheel axle</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_w=[u_w\quad v_w\quad w_w\quad\theta_{xw}\quad\theta_{yw}\quad\theta_{zw}]
+\]</div>
+<p>Contact point</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c,s}^{i}=[u_{c,s,1}^{i}\quad u_{c,s,2}^{i}],\qquad s\in\{L,R\}
+\]</div>
+<p>Profile of DOFs vector</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_r^1,\ldots,\mathbf{u}_r^{n+4}\qquad 6(n+4)=6n+24
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_a^1,\ldots,\mathbf{u}_a^{n+1}\qquad 6(n+1)=6n+6
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_b^1,\ldots,\mathbf{u}_b^{n+7}\qquad 6(n+7)=6n+42
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_w^1,\ldots,\mathbf{u}_w^{2n+14}\qquad 6(2n+14)=12n+84
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c,L}^{i},\ \mathbf{u}_{c,R}^{i}\quad(i=1,\ldots,2n+14)\qquad 2(4n+28)=8n+56
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{Vehicle nodal DOFs}=30n+156,\qquad\text{Contact DOFs}=8n+56
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{Total nodal DOFs}=(30n+156)+(8n+56)=38n+212
+\]</div>
+<p class="caption-below"><strong>Figure 25.22</strong> Nodes and degrees of freedom in the assembled KTX model</p>
+<p>20량으로 구성되는 KTX 차량 모델의 경우 절점 및 자유도 개수는 다음과 같다.</p>
+<ul class="simple">
+<li><p>차체 기준점: 20개, 질량자유도(mass DOFs): 20×6 = 120개</p></li>
+<li><p>대차 기준점: 2+1+17+1+2 = 23개, 질량자유도(mass DOFs): 23×6 = 138개</p></li>
+<li><p>관절형 대차 회전 연결점: 17개, 무질량자유도(massless DOFs): 17×6 = 102개</p></li>
+<li><p>륜축: 기준점: 23×2 = 46개, 질량 자유도: 46×6 = 276개</p></li>
+<li><p>륜-레일 접촉점: 46×2 = 92개, 접촉 자유도: 92×2 = 184개</p></li>
+</ul>
+<p>따라서, 차량 모델링에 대한 총 절점수는 198개(20+23+17+46+92개), 차량 절점 자유도의 단순 합계(120+138+102+276)가 636개이고, 접촉자유도가 184개이다.</p>
+</section>
+</section>
+</section>
+<section id="id19">
+<span id="256"></span><h2>25.6 참고 문헌<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>J. M. Biggs (1964), Introduction to Structural Dynamics, McGraw-Hill.</p></li>
+<li><p>M. F. Green, D. Cebon (1994), Dynamic response of highway bridges to heavy vehicle loads: theory and experimental validation, Journal of Sound and Vibration, 170(1), 51–78.</p></li>
+<li><p>V. Mangulis (1965), Handbook of Series for Scientists and Engineers, Academic Press.</p></li>
+<li><p>T.-C. Pan, J. Li (2002), Dynamic vehicle element method for transient response of coupled vehicle-structure systems, Journal of Structural Engineering, 128(2), 214–223.</p></li>
+<li><p>F. Yang, G. A. Fonder (1996), An iterative solution method for dynamic response of bridge-vehicles systems, Earthquake Engineering &amp; Structural Dynamics, 25(2), 195–215.</p></li>
+<li><p>Y.-B. Yang, B.-H. Lin (1995), Vehicle-bridge interaction analysis by dynamic condensation method, Journal of Structural Engineering, 121(11), 1636–1643.</p></li>
+<li><p>Y.-B. Yang, J.-D. Yau (1997), Vehicle-bridge interaction element for dynamic analysis, Journal of Structural Engineering, 123(11), 1512–1518.</p></li>
+<li><p>A. Yoshimura, M. Miwa, Y. Kawasaki (2008), Study on numerical simulation methods of the railway vehicle-track dynamic interaction, Proceedings in Applied Mathematics and Mechanics, 8(1), 10833–10834.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-24.html" class="btn btn-neutral float-left" title="TM-24 Load" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-26.html" class="btn btn-neutral float-right" title="TM-26 Fluid-Structure Interaction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

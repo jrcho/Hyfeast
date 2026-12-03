@@ -1,0 +1,768 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-16 Tresca Material Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-16.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-17 Mohr–Coulomb Material Model" href="TM-17.html" />
+    <link rel="prev" title="TM-15 von Mises Material Model" href="TM-15.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-16.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-16.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-16 Tresca Material Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">16.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hardening-function">16.2 Hardening Function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#numerical-integration">16.3 Numerical Integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#one-vector-return-mapping">16.3.1 One-vector return mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#two-vector-return-mapping-for-left-corner">16.3.2 Two-vector return mapping for left corner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#two-vector-return-mapping-for-right-corner">16.3.3 Two-vector return mapping for right corner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#consistent-tangent-modulus">16.3.4 Consistent tangent modulus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selection-of-return-mapping">16.3.5 Selection of return mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#algorithm-summary">16.3.6 Algorithm summary</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">16.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-16 Tresca Material Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-16-tresca-material-model">
+<h1>TM-16 Tresca Material Model<a class="headerlink" href="#tm-16-tresca-material-model" title="Link to this heading"></a></h1>
+<!-- Source: TM-16.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T09:47:12.405541Z -->
+<section id="overview">
+<span id="161-overview"></span><h2>16.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Tresca and J2 plasticity are widely used models for metals. This Tresca formulation includes isotropic hardening only. It uses spectral return mapping, with nested iteration for shell stress and plane stress.</p>
+<p>The Tresca yield criterion is expressed in principal stresses.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\mathbf{\sigma},\kappa) = |\sigma_{1} - \sigma_{3}| - \sigma_{Y}(\kappa)
+
+\]</div><span class="equation-number">(16.1)</span></div>
+<p>Its multisurface representation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1}(\mathbf{\sigma},\kappa) = \sigma_{1} - \sigma_{3} - \sigma_{Y}(\kappa)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{2}(\mathbf{\sigma},\kappa) = \sigma_{2} - \sigma_{3} - \sigma_{Y}(\kappa)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{3}(\mathbf{\sigma},\kappa) = \sigma_{2} - \sigma_{1} - \sigma_{Y}(\kappa)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{4}(\mathbf{\sigma},\kappa) = \sigma_{3} - \sigma_{1} - \sigma_{Y}(\kappa)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{5}(\mathbf{\sigma},\kappa) = \sigma_{3} - \sigma_{2} - \sigma_{Y}(\kappa)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(F_{6}(\mathbf{\sigma},\kappa) = \sigma_{1} - \sigma_{2} - \sigma_{Y}(\kappa)&#92;)</span></td>
+<td class="equation-number">(16.2)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> is stress, <span class="math notranslate nohighlight">\(\kappa\)</span> the internal variable, and <span class="math notranslate nohighlight">\(\sigma_{Y}(\kappa)\)</span> the uniaxial yield strength. <strong class="tm-ref">Figure 16.1</strong> shows the criterion in principal stress space. The usual associated flow rule uses the yield function as the plastic potential.</p>
+<p><img alt="" src="../../Theory/media/TM-16/image001.png" /></p>
+<p class="caption-below"><strong>Figure 16.1</strong> Tresca yield criterion</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \sum_{i = 1}^{6}{{\dot{\lambda}}_{i}\frac{\partial F_{i}}{\partial\mathbf{\sigma}}}
+
+\]</div><span class="equation-number">(16.3)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda_{i}\)</span> denotes the plastic multipliers corresponding to the individual yield functions in Eq. (16.2).</p>
+<p>Isotropic hardening options include strain hardening, work hardening, and associative isotropic hardening. Their basic equations are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \sqrt{\frac{2}{3}}\left| \left| {\dot{\mathbf{\varepsilon}}}^{p} \right| \right|\ (strain\ hardening)&#92;)</span><br><span class="math notranslate nohighlight">&#92;({\dot{W}}^{p} = \mathbf{\sigma}{:\dot{\mathbf{\varepsilon}}}^{p} \equiv \sigma_{Y}\dot{\kappa}\ \ (work\ hardening)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = - \sum_{i = 1}^{6}{{\dot{\lambda}}_{i}\frac{\partial F_{i}}{\partial\sigma_{Y}}}\ \ (isotropic\ associative\ hardening)&#92;)</span></td>
+<td class="equation-number">(16.4)</td>
+</tr>
+</table>
+</div><p>Use the following elastic relation in principal stress space.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} \varepsilon_{1}^{e} \\ \varepsilon_{2}^{e} \\ \varepsilon_{3}^{e} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.5)</span></div>
+<p>Including nondifferentiable corners, the Tresca governing equations may be described in four parts.</p>
+<p>(1) Main plane(<span class="math notranslate nohighlight">\(\sigma_{1}\rangle\sigma_{2}\rangle\sigma_{3}\)</span> )</p>
+<p>On the main plane <span class="math notranslate nohighlight">\(F_{1} = 0\)</span>, and only <span class="math notranslate nohighlight">\({\overset{˙}{\lambda}}_{1}\)</span> is nonzero. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = {\dot{\lambda}}_{1}\begin{bmatrix} 1 \\ 0 \\  - 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(16.6)</span></div>
+<p>The hardening rule follows as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2}{\sqrt{3}}{\dot{\lambda}}_{1}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.7a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = {\dot{\lambda}}_{1}&#92;)</span>(work hardening or associative isotropic hardening)</td>
+<td class="equation-number">(16.7b)</td>
+</tr>
+</table>
+</div><p>Work hardening and associative isotropic hardening coincide for the Tresca model.</p>
+<p>(2) Left corner(<span class="math notranslate nohighlight">\(\sigma_{1} = \sigma_{2}\rangle\sigma_{3}\)</span> )</p>
+<p>At the left corner <span class="math notranslate nohighlight">\(F_{1} = 0\)</span> and <span class="math notranslate nohighlight">\(F_{2} = 0\)</span>, and the corresponding <span class="math notranslate nohighlight">\({\overset{˙}{\lambda}}_{1}\)</span> and <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{2}}\)</span> are nonzero. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\  - 1 &amp; - 1 \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{2} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.8)</span></div>
+<p>The hardening rule follows as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2}{\sqrt{3}}\sqrt{{\dot{\lambda}}_{1}^{2} + {\dot{\lambda}}_{1}{\dot{\lambda}}_{2} + {\dot{\lambda}}_{2}^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.9a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = {\dot{\lambda}}_{1} + {\dot{\lambda}}_{2}&#92;)</span>(work hardening or associative isotropic hardening)</td>
+<td class="equation-number">(16.9b)</td>
+</tr>
+</table>
+</div><p>(3) Right corner (<span class="math notranslate nohighlight">\(\sigma_{1}\rangle\sigma_{2} = \sigma_{3}\)</span> )</p>
+<p>At the right corner <span class="math notranslate nohighlight">\(F_{1} = 0\)</span> and <span class="math notranslate nohighlight">\(F_{6} = 0\)</span>, and the corresponding <span class="math notranslate nohighlight">\({\overset{˙}{\lambda}}_{1}\)</span> and <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{6}}\)</span> are nonzero. The flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{bmatrix} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; - 1 \\  - 1 &amp; 0 \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{6} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.10)</span></div>
+<p>The hardening rule follows as</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = \frac{2}{\sqrt{3}}\sqrt{{\dot{\lambda}}_{1}^{2} + {\dot{\lambda}}_{1}{\dot{\lambda}}_{6} + {\dot{\lambda}}_{6}^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.11a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\kappa} = {\dot{\lambda}}_{1} + {\dot{\lambda}}_{6}&#92;)</span> (work hardening or associative isotropic hardening)</td>
+<td class="equation-number">(16.11b)</td>
+</tr>
+</table>
+</div></section>
+<section id="hardening-function">
+<span id="162-hardening-function"></span><h2>16.2 Hardening Function<a class="headerlink" href="#hardening-function" title="Link to this heading"></a></h2>
+<p>For a Tresca model of a metal, specify <span class="math notranslate nohighlight">\(\kappa - \sigma_{Y}(\kappa)\)</span>. This relation is generally obtained from <span class="math notranslate nohighlight">\(\sigma_{1}\)</span> and <span class="math notranslate nohighlight">\({\varepsilon_{1}}^{p} = \varepsilon_{1} - {\varepsilon_{1}}^{e}\)</span> measured in a uniaxial tensile test.</p>
+<p>In principal coordinates, stress and plastic strain in uniaxial tension are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{bmatrix} = \begin{bmatrix} \mathbf{\sigma} \\ 0 \\ 0 \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(16.12)</td>
+</tr>
+</table>
+</div><p>There is one nonzero stress component, but all three plastic strains may be nonzero. Uniaxial tension lies at the right corner, requiring <span class="math notranslate nohighlight">\(F_{1} = F_{6} = 0\)</span> and hence <span class="math notranslate nohighlight">\(\sigma = \sigma_{Y}(\kappa)\)</span>. The relation between the internal variable <span class="math notranslate nohighlight">\(\kappa\)</span> and the uniaxial tensile plastic strain <span class="math notranslate nohighlight">\({\varepsilon_{1}}^{p}\)</span> follows from <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{1}} = \overset{˙}{\lambda_{6}}\)</span> under symmetric uniaxial loading. Assuming <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}: = \overset{˙}{\lambda_{1}} = \overset{˙}{\lambda_{6}}\)</span>, both strain hardening and work hardening in Eqs. (16.11a) and (16.11b) give</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = 2\dot{\lambda}
+
+\]</div><span class="equation-number">(16.13)</span></div>
+<p>Equation (16.10) also gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{p} = \begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} 2\dot{\lambda} \\  - \dot{\lambda} \\  - \dot{\lambda} \end{Bmatrix}&#92;)</span>,</td>
+<td class="equation-number">(16.14)</td>
+</tr>
+</table>
+</div><p>The relation between the internal variable and <span class="math notranslate nohighlight">\({\varepsilon_{1}}^{p}\)</span> is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\varepsilon}}_{1}^{p} = 2\dot{\lambda} = \dot{\kappa}
+
+\]</div><span class="equation-number">(16.15)</span></div>
+<p>Thus <span class="math notranslate nohighlight">\(\kappa\)</span> equals the plastic strain measured in the uniaxial tensile test.</p>
+<p>Remark.</p>
+<p>Symmetric uniaxial tensile loading gives <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{1}} = \overset{˙}{\lambda_{6}}\)</span>. For a general finite increment, solve independently for <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span> without assuming <span class="math notranslate nohighlight">\(\overset{˙}{\lambda_{1}} = \overset{˙}{\lambda_{6}}\)</span>. In the rate equations below, the plastic multipliers are equal only if the two transverse strain rates are equal.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{F}}_{1}(\mathbf{\sigma},\kappa) = (\frac{\partial F_{1}}{\partial\mathbf{\sigma}})^{T}\dot{\mathbf{\sigma}} + \frac{\partial F_{1}}{\partial\kappa}\dot{\kappa} = 0&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{F}}_{6}(\mathbf{\sigma},\kappa) = (\frac{\partial F_{6}}{\partial\mathbf{\sigma}})^{T}\dot{\mathbf{\sigma}} + \frac{\partial F_{6}}{\partial\kappa}\dot{\kappa} = 0&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div><p>The elastic relation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\mathbf{\sigma}} = \mathbf{C}{\dot{\mathbf{\varepsilon}}}^{e} = \mathbf{C}(\dot{\mathbf{\varepsilon}} - {\dot{\mathbf{\varepsilon}}}^{p})&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\mathbf{C} = \begin{bmatrix} a &amp; b &amp; b \\ b &amp; a &amp; b \\ b &amp; b &amp; a \end{bmatrix}\)</span> with <span class="math notranslate nohighlight">\(a = K + \frac{4}{3}G,\ b = K - \frac{2}{3}G\)</span></p>
+<p>Substituting the elastic relation into the first consistency condition gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 0 &amp; - 1 \\ 1 &amp; - 1 &amp; 0 \end{bmatrix}\begin{bmatrix} a &amp; b &amp; b \\ b &amp; a &amp; b \\ b &amp; b &amp; a \end{bmatrix}(\begin{bmatrix} {\dot{\varepsilon}}_{1} \\ {\dot{\varepsilon}}_{2} \\ {\dot{\varepsilon}}_{3} \end{bmatrix} - \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; - 1 \\  - 1 &amp; 0 \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{6} \end{Bmatrix}) - \sigma_{Y}&#x27;(\kappa)\frac{2}{\sqrt{3}}\sqrt{{\dot{\lambda}}_{1}^{2} + {\dot{\lambda}}_{1}{\dot{\lambda}}_{6} + {\dot{\lambda}}_{6}^{2}}\begin{Bmatrix} 1 \\ 1 \end{Bmatrix} = 0&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 2(a - b) &amp; a - b \\ a - b &amp; 2(a - b) \end{bmatrix}\begin{Bmatrix} {\dot{\lambda}}_{1} \\ {\dot{\lambda}}_{6} \end{Bmatrix} + \sigma_{Y}&#x27;(\kappa)\frac{2}{\sqrt{3}}\sqrt{{\dot{\lambda}}_{1}^{2} + {\dot{\lambda}}_{1}{\dot{\lambda}}_{6} + {\dot{\lambda}}_{6}^{2}}\begin{Bmatrix} 1 \\ 1 \end{Bmatrix} = \begin{bmatrix} a - b &amp; 0 &amp; b - a \\ a - b &amp; b - a &amp; 0 \end{bmatrix}\begin{bmatrix} {\dot{\varepsilon}}_{1} \\ {\dot{\varepsilon}}_{2} \\ {\dot{\varepsilon}}_{3} \end{bmatrix}&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div><p>Subtracting the two equations gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;((a - b)({\dot{\lambda}}_{1} - {\dot{\lambda}}_{6}) = (b - a){\dot{\varepsilon}}_{3} - (b - a){\dot{\varepsilon}}_{2}&#92;)</span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\lambda}}_{1} - {\dot{\lambda}}_{6} = {\dot{\varepsilon}}_{2} - {\dot{\varepsilon}}_{3}&#92;)</span></td>
+<td></td>
+</tr>
+</table>
+</div></section>
+<section id="numerical-integration">
+<span id="163-numerical-integration"></span><h2>16.3 Numerical Integration<a class="headerlink" href="#numerical-integration" title="Link to this heading"></a></h2>
+<p>Integrate the Tresca model by spectral return mapping. First attempt a one-vector return to the main plane. Depending on the admissibility checks, perform a two-vector corner return or a return to a vertex if required. Transform the solution back to the original stress space to complete the update.</p>
+<section id="one-vector-return-mapping">
+<span id="1631-one-vector-return-mapping"></span><h3>16.3.1 One-vector return mapping<a class="headerlink" href="#one-vector-return-mapping" title="Link to this heading"></a></h3>
+<p>For a one-vector return to the main plane, backward Euler discretization gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}(\begin{Bmatrix} \varepsilon_{1} \\ \varepsilon_{2} \\ \varepsilon_{3} \end{Bmatrix} - \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix})&#92;)</span></td>
+<td class="equation-number">(16.16)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}_{0} + \Delta\lambda_{1}\begin{Bmatrix} 1 \\ 0 \\  - 1 \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(16.17)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\Delta\lambda_{1}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.18a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda_{1}&#92;)</span> (work hardening)</td>
+<td class="equation-number">(16.18b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = \sigma_{1} - \sigma_{3} - \sigma_{Y}(\kappa) = 0&#92;)</span></td>
+<td class="equation-number">(16.19)</td>
+</tr>
+</table>
+</div><p>Here the subscript n+1 is omitted and n is replaced by 0. Combining elasticity and the flow rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} \sigma_{1}^{tr} \\ \sigma_{2}^{tr} \\ \sigma_{3}^{tr} \end{Bmatrix} - 2G\Delta\lambda_{1}\begin{Bmatrix} 1 \\ 0 \\  - 1 \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.20)</span></div>
+<p>Substituting into the yield condition gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{1} = \sigma_{1}^{tr} - \sigma_{3}^{tr} - \sigma_{Y}(\kappa) - 4G\Delta\lambda_{1} = 0
+
+\]</div><span class="equation-number">(16.21)</span></div>
+<p>The hardening law (16.18a) and Eq. (16.21) must hold simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>. Since Eq. (16.18a) gives <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, solve Eq. (16.21) by Newton iteration in <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda_{1}) = - F&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = {\Delta\lambda}_{1} + d(\Delta\lambda_{1})&#92;)</span></td>
+<td class="equation-number">(16.22)</td>
+</tr>
+</table>
+</div><p>The Jacobian is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J: = \frac{dF}{d(\Delta\lambda_{1})} = - 4G - \frac{d\sigma_{Y}}{d\kappa}\frac{d\kappa}{d\Delta\lambda_{1}}
+
+\]</div><span class="equation-number">(16.23)</span></div>
+<p>In Eq. (16.24a), <span class="math notranslate nohighlight">\(d\kappa/d(\Delta\lambda_{1})\)</span> follows by differentiating Eq. (16.18a).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\lambda_{1})} = \frac{2}{\sqrt{3}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.24a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\lambda_{1})} = 1&#92;)</span> (work hardening),</td>
+<td class="equation-number">(16.24b)</td>
+</tr>
+</table>
+</div><p>Update <span class="math notranslate nohighlight">\(\kappa\)</span> from Eq. (16.18a) at each iteration.</p>
+</section>
+<section id="two-vector-return-mapping-for-left-corner">
+<span id="1632-two-vector-return-mapping-for-left-corner"></span><h3>16.3.2 Two-vector return mapping for left corner<a class="headerlink" href="#two-vector-return-mapping-for-left-corner" title="Link to this heading"></a></h3>
+<p>The two-vector returns at the left and right corners follow the same procedure. At the left corner, the discrete flow and hardening rules are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}_{0} + \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\  - 1 &amp; - 1 \end{bmatrix}\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(16.25a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\sqrt{\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2}}&#92;)</span>(strain hardening)</td>
+<td class="equation-number">(16.26a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda_{1} + \Delta\lambda_{2}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(16.26b)</td>
+</tr>
+</table>
+</div><p>Combining elasticity with the flow rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} \sigma_{1}^{tr} \\ \sigma_{2}^{tr} \\ \sigma_{3}^{tr} \end{Bmatrix} - 2G\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\  - 1 &amp; - 1 \end{bmatrix}\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{2} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.27)</span></div>
+<p>Substituting into the yield condition gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = \sigma_{1}^{tr} - \sigma_{3}^{tr} - \sigma_{Y}(\kappa) - 4G\Delta\lambda_{1} - 2G\Delta\lambda_{2} = 0&#92;)</span></td>
+<td class="equation-number">(16.28a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{2} = \sigma_{2}^{tr} - \sigma_{3}^{tr} - \sigma_{Y}(\kappa) - 2G\Delta\lambda_{1} - 4G\Delta\lambda_{2} = 0&#92;)</span></td>
+<td class="equation-number">(16.28b)</td>
+</tr>
+</table>
+</div><p>Equations (16.28a) and (16.26a) may be solved simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span> by a three-variable Newton iteration. Alternatively compute <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span> using Eq. (16.26a). Then solve Eq. (16.28a) with unknowns <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{2}\)</span> and update <span class="math notranslate nohighlight">\(\kappa\)</span> from Eq. (16.26a) at each iteration. Newton’s method for Eq. (16.28a) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} d\Delta\lambda_{1} \\ d\Delta\lambda_{2} \end{Bmatrix} = - \begin{Bmatrix} F_{1} \\ F_{2} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.29)</span></div>
+<p>where <span class="math notranslate nohighlight">\(J\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \begin{bmatrix} \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{2}} \\ \frac{\partial F_{2}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{2}}{\partial\Delta\lambda_{2}} \end{bmatrix} = \begin{bmatrix}  - 4G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} &amp; - 2G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{2})} \\  - 2G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} &amp; - 4G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{2})} \end{bmatrix}
+
+\]</div><span class="equation-number">(16.30)</span></div>
+<p>Obtain the derivative of <span class="math notranslate nohighlight">\(\kappa\)</span> from the hardening law. For strain hardening,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{2})} \end{bmatrix} = \frac{1}{\sqrt{3}\sqrt{\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{2} + \Delta\lambda_{2}^{2}}}\begin{bmatrix} 2\Delta\lambda_{1} + \Delta\lambda_{2} \\ \Delta\lambda_{1} + 2\Delta\lambda_{2} \end{bmatrix}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.31a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} = \frac{\partial\kappa}{\partial(\Delta\lambda_{2})} = 1&#92;)</span> (work hardening)</td>
+<td class="equation-number">(16.31b)</td>
+</tr>
+</table>
+</div><p>At <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2} = 0\)</span> the denominator in Eq. (16.31a) vanishes. This can occur at the first iteration. Impose <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{2}\)</span> and use the following values.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{2})} \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}&#92;)</span> (strain hardening with <span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = \Delta\lambda_{2} = 0&#92;)</span> )</td>
+<td class="equation-number">(16.32)</td>
+</tr>
+</table>
+</div><p>Update <span class="math notranslate nohighlight">\(\kappa\)</span> from Eq. (16.26a) at each iteration.</p>
+</section>
+<section id="two-vector-return-mapping-for-right-corner">
+<span id="1633-two-vector-return-mapping-for-right-corner"></span><h3>16.3.3 Two-vector return mapping for right corner<a class="headerlink" href="#two-vector-return-mapping-for-right-corner" title="Link to this heading"></a></h3>
+<p>The same two-vector procedure applies at the right corner. The discrete flow and hardening rules there are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{1}^{p} \\ \varepsilon_{2}^{p} \\ \varepsilon_{3}^{p} \end{Bmatrix}_{0} + \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; - 1 \\  - 1 &amp; 0 \end{bmatrix}\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(16.33a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{2}{\sqrt{3}}\sqrt{\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2}}&#92;)</span>(strain hardening)</td>
+<td class="equation-number">(16.34a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda_{1} + \Delta\lambda_{6}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(16.34b)</td>
+</tr>
+</table>
+</div><p>Combining elasticity with the flow rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} \sigma_{1}^{tr} \\ \sigma_{2}^{tr} \\ \sigma_{3}^{tr} \end{Bmatrix} - 2G\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; - 1 \\  - 1 &amp; 0 \end{bmatrix}\begin{Bmatrix} \Delta\lambda_{1} \\ \Delta\lambda_{6} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.35)</span></div>
+<p>Substituting into the yield condition gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{1} = \sigma_{1}^{tr} - \sigma_{3}^{tr} - \sigma_{Y}(\kappa) - 4G\Delta\lambda_{1} - 2G\Delta\lambda_{6} = 0&#92;)</span></td>
+<td class="equation-number">(16.36a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{6} = \sigma_{1}^{tr} - \sigma_{2}^{tr} - \sigma_{Y}(\kappa) - 2G\Delta\lambda_{1} - 4G\Delta\lambda_{6} = 0&#92;)</span></td>
+<td class="equation-number">(16.36b)</td>
+</tr>
+</table>
+</div><p>Equations (16.36a) and (16.34a) may be solved simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span> by a three-variable Newton iteration. Alternatively compute <span class="math notranslate nohighlight">\(\kappa\)</span> from <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span> using Eq. (16.34a). Solve Eq. (16.36a) with unknowns <span class="math notranslate nohighlight">\(\Delta\lambda_{1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda_{6}\)</span> and update <span class="math notranslate nohighlight">\(\kappa\)</span> from Eq. (16.34a) at each iteration. Newton’s method for Eq. (16.36a) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} d\Delta\lambda_{1} \\ d\Delta\lambda_{6} \end{Bmatrix} = - \begin{Bmatrix} F_{1} \\ F_{6} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.37)</span></div>
+<p>where <span class="math notranslate nohighlight">\(J\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \begin{bmatrix} \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{6}} \\ \frac{\partial F_{6}}{\partial\Delta\lambda_{1}} &amp; \frac{\partial F_{6}}{\partial\Delta\lambda_{6}} \end{bmatrix} = \begin{bmatrix}  - 4G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} &amp; - 2G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{6})} \\  - 2G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} &amp; - 4G - \frac{d\sigma_{Y}}{d\kappa}\frac{\partial\kappa}{\partial(\Delta\lambda_{6})} \end{bmatrix}
+
+\]</div><span class="equation-number">(16.38)</span></div>
+<p>Obtain the derivative of <span class="math notranslate nohighlight">\(\kappa\)</span> from the hardening law. For strain hardening,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{6})} \end{bmatrix} = \frac{1}{\sqrt{3}\sqrt{\Delta\lambda_{1}^{2} + \Delta\lambda_{1}\Delta\lambda_{6} + \Delta\lambda_{6}^{2}}}\begin{bmatrix} 2\Delta\lambda_{1} + \Delta\lambda_{6} \\ \Delta\lambda_{1} + 2\Delta\lambda_{6} \end{bmatrix}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(16.39a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\kappa}{\partial(\Delta\lambda_{1})} = \frac{\partial\kappa}{\partial(\Delta\lambda_{6})} = 1&#92;)</span> (work hardening)</td>
+<td class="equation-number">(16.39b)</td>
+</tr>
+</table>
+</div><p>At <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{6} = 0\)</span> the denominator in Eq. (16.39a) vanishes. This can occur at the first iteration. Impose <span class="math notranslate nohighlight">\(\Delta\lambda_{1} = \Delta\lambda_{6}\)</span> and use the following values.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \frac{\partial\kappa}{\partial(\Delta\lambda_{1})} \\ \frac{\partial\kappa}{\partial(\Delta\lambda_{6})} \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}&#92;)</span> (strain hardening with <span class="math notranslate nohighlight">&#92;(\Delta\lambda_{1} = \Delta\lambda_{6} = 0&#92;)</span> )</td>
+<td class="equation-number">(16.40)</td>
+</tr>
+</table>
+</div><p>Update <span class="math notranslate nohighlight">\(\kappa\)</span> from Eq. (16.34a) at each iteration.</p>
+</section>
+<section id="consistent-tangent-modulus">
+<span id="1634-consistent-tangent-modulus"></span><h3>16.3.4 Consistent tangent modulus<a class="headerlink" href="#consistent-tangent-modulus" title="Link to this heading"></a></h3>
+<p>Derive the consistent tangent by differentiating the discrete governing equations with <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> as the independent variable. For a one-vector return to the main plane, Eq. (16.20) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} - 2G\begin{Bmatrix} 1 \\ 0 \\  - 1 \end{Bmatrix}d(\Delta\lambda_{1})
+
+\]</div><span class="equation-number">(16.41)</span></div>
+<p>At the converged yield state <span class="math notranslate nohighlight">\(dF = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = \begin{bmatrix} \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix} + Jd(\Delta\lambda_{1}) = 0
+
+\]</div><span class="equation-number">(16.42)</span></div>
+<p>Thus <span class="math notranslate nohighlight">\(d(\Delta\lambda_{1})\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda_{1}) = - \frac{1}{J}\begin{bmatrix} \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.43)</span></div>
+<p>The terms of the yield function in Eq. (16.21) that depend on <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{1,}\varepsilon_{2},\varepsilon_{3})\)</span> can be expressed as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{1}^{tr} - \sigma_{3}^{tr} = 2G\varepsilon_{1}^{e,tr} - 2G\varepsilon_{3}^{e,tr}
+
+\]</div><span class="equation-number">(16.44)</span></div>
+<p>Since <span class="math notranslate nohighlight">\(d\varepsilon_{i} = d{\varepsilon_{i}}^{e,tr}\ where\ i = 1,2,3\)</span>, it follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \frac{\partial F}{\partial\varepsilon_{1}} &amp; \frac{\partial F}{\partial\varepsilon_{2}} &amp; \frac{\partial F}{\partial\varepsilon_{3}} \end{bmatrix} = 2G\begin{bmatrix} 1 &amp; 0 &amp; - 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(16.45)</span></div>
+<p>Substituting Eqs. (16.43) and (16.45) into Eq. (16.41) gives the consistent elastoplastic tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\sigma_{1} \\ d\sigma_{2} \\ d\sigma_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}^{ep}\begin{Bmatrix} d\varepsilon_{1} \\ d\varepsilon_{2} \\ d\varepsilon_{3} \end{Bmatrix}
+
+\]</div><span class="equation-number">(16.46)</span></div>
+<p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + \frac{4G^{2}}{J}\begin{bmatrix} 1 &amp; 0 &amp; - 1 \\ 0 &amp; 0 &amp; 0 \\  - 1 &amp; 0 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(16.47)</span></div>
+<p>The tangent is always symmetric for return to the main plane.</p>
+<p>The same derivation for a two-vector corner return gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + 4G^{2}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\  - 1 &amp; - 1 \end{bmatrix}\mathbf{J}^{- 1}\begin{bmatrix} 1 &amp; 0 &amp; - 1 \\ 0 &amp; 1 &amp; - 1 \end{bmatrix}&#92;)</span> (left corner)</td>
+<td class="equation-number">(16.48)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{C}}}^{ep} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix} + 4G^{2}\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; - 1 \\  - 1 &amp; 0 \end{bmatrix}\mathbf{J}^{- 1}\begin{bmatrix} 1 &amp; 0 &amp; - 1 \\ 1 &amp; - 1 &amp; 0 \end{bmatrix}&#92;)</span> (right corner)</td>
+<td class="equation-number">(16.49)</td>
+</tr>
+</table>
+</div><p>The symmetry of the tangent depends on <span class="math notranslate nohighlight">\(J\)</span>. For <span class="math notranslate nohighlight">\(d\sigma_{Y}/d\kappa \neq 0\)</span> with strain hardening it is nonsymmetric; it is symmetric in the other cases.</p>
+</section>
+<section id="selection-of-return-mapping">
+<span id="1635-selection-of-return-mapping"></span><h3>16.3.5 Selection of return mapping<a class="headerlink" href="#selection-of-return-mapping" title="Link to this heading"></a></h3>
+<p>First return to the main plane and test the following condition.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{1} \geq \sigma_{2} \geq \sigma_{3}
+
+\]</div><span class="equation-number">(16.50)</span></div>
+<p>If the condition fails, perform a corner return. Return to the right corner when the following condition holds and to the left corner otherwise.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{1}^{tr} - 2\sigma_{2}^{tr} + \sigma_{3}^{tr} &gt; 0
+
+\]</div><span class="equation-number">(16.51)</span></div>
+</section>
+<section id="algorithm-summary">
+<span id="1636-algorithm-summary"></span><h3>16.3.6 Algorithm summary<a class="headerlink" href="#algorithm-summary" title="Link to this heading"></a></h3>
+<p>The spectral return requires transformation from the original stress space to principal space before integration and back afterward. <strong class="tm-ref">Figure 16.2</strong> summarizes the algorithm.</p>
+<div class="tm-algorithm">
+<p>Properties : <span class="math notranslate nohighlight">&#92;(E&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\nu&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\sigma_{Y}(\kappa)&#92;)</span><br>State variables (database in Gauss points) :<br><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\ \,\sigma_{22}\ \,\sigma_{33}\ \,\sigma_{12}\ \,\sigma_{23}\ \,\sigma_{31}\rbrack^{T}&#92;)</span>,<br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \lbrack{\varepsilon_{11}}^{p}\ \,{\varepsilon_{22}}^{p}\ \,{\varepsilon_{33}}^{p}\ \, 2{\varepsilon_{12}}^{p}\ \, 2{\varepsilon_{23}}^{p}\ \, 2{\varepsilon_{31}}^{p}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa = \kappa&#92;)</span><br>Remark. One of <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n}}^{e}&#92;)</span> and <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n}}^{p}&#92;)</span> can be taken alternatively.<br>Given : <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}&#92;)</span></p>
+<ol>
+<li>Compute trial stress<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma}^{tr} = \mathbf{E}(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;({{\widehat{\sigma}}_{n + 1}}^{tr} = \lbrack\sigma_{1}\ \,\sigma_{2}\ \,\sigma_{3}\rbrack^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n^{\alpha}&#92;)</span> by spectral decomposition with <span class="math notranslate nohighlight">&#92;({\sigma_{1}}^{tr} \geqq {\sigma_{2}}^{tr} \geqq {\sigma_{3}}^{tr}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F \leqq 0&#92;)</span>, return for elastic state</li>
+<li>Spectral return mapping (Section 16.3)</li>
+<li>Compute stress, plastic strain, tangent modulus<div>6.1 Compute elastic strain and trial elastic strain in principal space</div><div class="math notranslate nohighlight">&#92;[{\widehat{\mathbf{\varepsilon}}}^{e} = \left\lbrack \mathbf{\varepsilon}_{\alpha}^{e} \right\rbrack^{T} = {\widehat{\mathbf{C}}}^{- 1}\mathbf{\sigma},\quad {\widehat{\mathbf{\varepsilon}}}^{e,tr} = \left\lbrack \mathbf{\varepsilon}_{\alpha}^{e,tr} \right\rbrack^{T} = {\widehat{\mathbf{C}}}^{- 1}\mathbf{\sigma}^{tr}&#92;]</div><div>6.2 Compute stress, plastic strain, tangent modulus</div><div class="math notranslate nohighlight">&#92;[\begin{aligned}[t] &amp;\mathbf{\sigma} = \sum_{a = 1}^{3}{\mathbf{\sigma}_{a}\mathbf{n}^{a} \otimes \mathbf{n}^{a}},\quad \mathbf{\varepsilon}^{p} = \mathbf{\varepsilon} - \mathbf{\varepsilon}^{e} = \mathbf{\varepsilon} - \sum_{a = 1}^{3}{\mathbf{\varepsilon}_{a}^{e}\mathbf{n}^{a} \otimes \mathbf{n}^{a}} \\ &amp;\mathbf{C}^{ep} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}{\frac{\partial\mathbf{\sigma}_{a}}{\partial\mathbf{\varepsilon}_{b}^{e,tr}}\mathbf{n}^{a} \otimes \mathbf{n}^{a} \otimes \mathbf{n}^{b} \otimes \mathbf{n}^{b}}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{\mathbf{\sigma}_{b} - \mathbf{\sigma}_{a}}{\mathbf{\varepsilon}_{b}^{e,tr} - \mathbf{\varepsilon}_{a}^{e,tr}}(\mathbf{n}^{a} \otimes \mathbf{n}^{b} \otimes \mathbf{n}^{a} \otimes \mathbf{n}^{b} + \mathbf{n}^{b} \otimes \mathbf{n}^{a} \otimes \mathbf{n}^{b} \otimes \mathbf{n}^{a})} \\ &amp;\text{with}\quad \frac{\mathbf{\sigma}_{b} - \mathbf{\sigma}_{a}}{\mathbf{\varepsilon}_{b}^{e,tr} - \mathbf{\varepsilon}_{a}^{e,tr}} \rightarrow \frac{\partial(\mathbf{\sigma}_{b} - \mathbf{\sigma}_{a})}{\partial\mathbf{\varepsilon}_{b}^{e,tr}}\quad\text{if}\quad \mathbf{\varepsilon}_{b}^{e,tr} - \mathbf{\varepsilon}_{a}^{e,tr} = 0 \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 16.2</strong> Three-dimensional spectral return mapping for a Tresca material</p>
+<p>(1) Tolerances</p>
+<ul class="simple">
+<li><p>Elastic admissibility check</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F &lt; \varepsilon\sigma_{Y}(\kappa_{0})
+
+\]</div><span class="equation-number">(16.52)</span></div>
+<p>Equation (16.52) applies in three dimensions and for shells. For axisymmetry, plane strain, and plane stress, use <span class="math notranslate nohighlight">\(\varepsilon\max(\sigma_{Y}(\kappa_{0}),1)\)</span> on the right. The lower bound of 1 is expressed in the stress units used for input.</p>
+<ul class="simple">
+<li><p>Convergence check for a one-vector return</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+|F| \leq \varepsilon S_{ref}
+
+\]</div><span class="equation-number">(16.53)</span></div>
+<ul class="simple">
+<li><p>Convergence check for a two-vector return</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\max(|F_{1}|,|F_{j}|) \leq \varepsilon S_{ref}
+
+\]</div><span class="equation-number">(16.54)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\kappa_{0}\)</span> is the initial value (<span class="math notranslate nohighlight">\(\kappa_{0} = \kappa_{n}\)</span>) for the calculation of <span class="math notranslate nohighlight">\(n + 1\)</span>, and <span class="math notranslate nohighlight">\(\varepsilon = 10^{-10}\)</span> is used. In Eq. (16.54) use <span class="math notranslate nohighlight">\(j = 2\)</span> at the left corner and <span class="math notranslate nohighlight">\(j = 6\)</span> at the right. The reference stress <span class="math notranslate nohighlight">\(S_{ref}\)</span> in Eqs. (16.53) and (16.54) is the yield stress <span class="math notranslate nohighlight">\(\sigma_{Y}(\kappa_{0})\)</span> at the start of the increment. If it is exactly zero, use the difference <span class="math notranslate nohighlight">\(\sigma_{1}^{tr} - \sigma_{3}^{tr}\)</span> between the largest and smallest trial principal stresses.</p>
+<p>(2) Test for <span class="math notranslate nohighlight">\(\sigma_{1} \geqq \sigma_{2} \geqq \sigma_{3}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{1} + \delta \geq \sigma_{2},\text{  and  }\sigma_{2} + \delta \geq \sigma_{3}
+
+\]</div><span class="equation-number">(16.55)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\delta = \varepsilon\max(|\sigma_{1}|,|\sigma_{2}|,|\sigma_{3}|)\)</span>.</p>
+<p>Use <span class="math notranslate nohighlight">\(\varepsilon = 10^{-10}\)</span>. Setting <span class="math notranslate nohighlight">\(\delta\)</span> to machine epsilon would be too strict when comparing <span class="math notranslate nohighlight">\(\sigma_{1}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2}\)</span>, and <span class="math notranslate nohighlight">\(\sigma_{3}\)</span> obtained from the Newton return mapping.</p>
+<p>(3) Transforming the elastoplastic tangent to the original stress space</p>
+<p>When transforming back, test whether <span class="math notranslate nohighlight">\(\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr} = 0\)</span> holds. If the two trial elastic principal strains satisfy the following, they are treated as equal and the derivative replaces the difference quotient, as in step 6.2 of <strong class="tm-ref">Figure 16.2</strong>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left| \varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr} \right| \leq \epsilon_{mach}
+
+\]</div><span class="equation-number">(16.56)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\epsilon_{mach} \approx 2.2 \times 10^{-16}\)</span> is the machine epsilon of double-precision numbers.</p>
+<p>(4) Nested iteration tolerance</p>
+<p>Normalize the stress constraint residual by the reference stress. Both the outer constraint iteration and the inner return mapping must converge. For each trial strain, restart return mapping from the same preceding converged state.</p>
+</section>
+</section>
+<section id="references">
+<span id="164-references"></span><h2>16.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-15.html" class="btn btn-neutral float-left" title="TM-15 von Mises Material Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-17.html" class="btn btn-neutral float-right" title="TM-17 Mohr–Coulomb Material Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 ParaView 결과 애니메이션 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Tutorials/8-ParaView-Animation.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="Verification" href="../Verification/Overview.html" />
+    <link rel="prev" title="7 외부 모델 가져오기" href="7-Import.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Tutorials/8-ParaView-Animation.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Tutorials/8-ParaView-Animation.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Getting-Started.html">1. Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Beam-Cantilever.html">2. Beam Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Solid-Cantilever.html">3. Solid Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Automation.html">4. Automation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-AI-Agents.html">5. AI Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6-Restart.html">6. Restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7-Import.html">7. Import</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">8. ParaView Animation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">8.1 예제 준비</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">8.2 해석하고 모든 프레임 내보내기</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">8.3 ParaView에서 시간열 열기</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">8.4 변형과 색상 설정</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">8.5 재생하고 응력으로 바꾸기</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">8.6 결과 전달과 확인</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">튜토리얼</a></li>
+      <li class="breadcrumb-item active">8 ParaView 결과 애니메이션</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="paraview">
+<span id="paraview-animation"></span><h1>8 ParaView 결과 애니메이션<a class="headerlink" href="#paraview" title="Link to this heading"></a></h1>
+<p>이 튜토리얼은 동적 해석의 저장 결과를 VTU/PVD로 내보내고 ParaView에서 변형과 응력의 시간 변화를 재생한다. HDB를 만든 뒤에는 hfStudio를 사용하지 않는다. 아래 절차는 ParaView 6.2.0에서 확인했다.</p>
+<section id="id1">
+<span id="prepare"></span><h2>8.1 예제 준비<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>설치 폴더의 <code class="docutils literal notranslate"><span class="pre">Examples/Tutorials/8-ParaView-Animation/tutorial-paraview-animation.inp</span></code>를 별도 작업 폴더 <code class="docutils literal notranslate"><span class="pre">D:\Work\ParaView</span></code>에 복사한다. ParaView를 설치하고 <a class="reference external" href="../hfAnalyzer/3.1-Running.html#open-cli-shell">CLI 셸</a>에 따라 명령 프롬프트(cmd.exe)를 연다. 아래 명령은 이 셸에서 예제를 복사한 작업 폴더를 기준으로 실행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d D:\Work\ParaView
+</pre></div>
+</div>
+<p>예제는 길이 4 m, 폭과 높이 각각 0.2 m인 강재 외팔보다. 한쪽 끝을 고정하고 윗면에 정현파 압력을 가한다.</p>
+<p class="caption-above"><strong>Table T.8.1</strong> ParaView 애니메이션용 외팔보 해석 조건</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>값</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>요소망</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">C3D8</span></code>, 요소 크기 50×50×50 mm, 길이·폭·높이 방향 80×4×4분할, 1,280개 요소·2,025개 절점</p></td>
+</tr>
+<tr class="row-odd"><td><p>재료</p></td>
+<td><p>탄성계수 210 GPa, 푸아송비 0.3, 밀도 7850 kg/m³</p></td>
+</tr>
+<tr class="row-even"><td><p>단위계</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">N-m-s-K</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>압력</p></td>
+<td><p>진폭 30 kPa, 진동수 2 Hz</p></td>
+</tr>
+<tr class="row-even"><td><p>Step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Oscillation</span></code>, Dynamic, Newmark 적분</p></td>
+</tr>
+<tr class="row-odd"><td><p>저장 결과</p></td>
+<td><p>0–2초, 0.01초 간격, 초기 상태를 포함한 201개 프레임</p></td>
+</tr>
+</tbody>
+</table>
+<p>하중 함수에서 x는 초 단위의 해석 시간이다. 압력은 양·음으로 바뀌므로 자유단도 위아래로 움직인다. 질량과 관성을 포함한 동적 응답을 계산한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Function, Type=String, Name=PressureSignal
+ sin(2*pi*2*x), 0, 2
+*Load, Type=SurfaceDistributed, Name=OscillatingPressure, Func=PressureSignal
+ Cantilever-PZ, Pressure, 30000
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<span id="export"></span><h2>8.2 해석하고 모든 프레임 내보내기<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer tutorial-paraview-animation.inp
+hfAnalyzer -hdb-export-vtu tutorial-paraview-animation.hdb animation-vtu -step Oscillation -frames all -fields D,S
+</pre></div>
+</div>
+<p>첫 명령이 HDB를 만들고, 둘째 명령이 저장된 변위 <code class="docutils literal notranslate"><span class="pre">D</span></code>와 응력 <code class="docutils literal notranslate"><span class="pre">S</span></code>를 내보낸다. 입력 파일의 <code class="docutils literal notranslate"><span class="pre">OutFreq=1</span></code>은 매 증분의 결과를 저장한다. <code class="docutils literal notranslate"><span class="pre">-frames</span> <span class="pre">all</span></code>로 그 프레임을 모두 내보내야 시간 변화를 재생할 수 있다. <code class="docutils literal notranslate"><span class="pre">-frames</span> <span class="pre">last</span></code>는 한 프레임만 내보내므로 이 연습에는 사용하지 않는다.</p>
+<p>출력은 HDB와 같은 폴더의 <code class="docutils literal notranslate"><span class="pre">animation-vtu</span></code>이다. 이 폴더가 이미 있으면 다른 출력 이름(예: <code class="docutils literal notranslate"><span class="pre">animation-vtu-2</span></code>)으로 다시 내보내고, 이후 절차의 <code class="docutils literal notranslate"><span class="pre">animation-vtu</span></code>도 그 이름으로 바꿔 읽는다. 기존 출력 폴더를 자동으로 덮어쓰지 않는다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>animation-vtu/
+  metadata.json
+  step-0001/
+    results.pvd
+    frame-000001.vtu
+    ...
+    frame-000201.vtu
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">metadata.json</span></code>의 Step 이름이 <code class="docutils literal notranslate"><span class="pre">Oscillation</span></code>이고 진행값 단위가 s인지 확인한다. <code class="docutils literal notranslate"><span class="pre">results.pvd</span></code>에는 프레임과 시간이 연결되어 있다. 자세한 옵션과 지원 범위는 <a class="reference external" href="../hfAnalyzer/3.1-Running.html#hdb-export-vtu">VTU/PVD 결과 내보내기</a>를 참고한다.</p>
+</section>
+<section id="id3">
+<span id="open"></span><h2>8.3 ParaView에서 시간열 열기<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>ParaView를 실행하고 <strong>File &gt; Open</strong>에서 <code class="docutils literal notranslate"><span class="pre">animation-vtu/step-0001/results.pvd</span></code>를 연다. 개별 <code class="docutils literal notranslate"><span class="pre">frame-*.vtu</span></code> 대신 PVD를 선택한다.</p></li>
+<li><p>왼쪽 Properties에서 <strong>Apply</strong>를 누른다. 모델이 화면 밖에 있으면 <strong>Reset Camera</strong>로 화면에 맞춘다.</p></li>
+<li><p>Pipeline Browser에서 <code class="docutils literal notranslate"><span class="pre">results.pvd</span></code>를 선택하고 표시 방식을 <strong>Surface With Edges</strong>로 바꾸면 요소망을 볼 수 있다.</p></li>
+<li><p>상단 Time이 0에서 약 2까지, 프레임 번호가 0부터 200까지 선택되는지 확인한다. 시간 단위는 초이다.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">frame-000001.vtu</span></code>는 Time 0의 프레임 0이고, <code class="docutils literal notranslate"><span class="pre">frame-000201.vtu</span></code>는 Time 2의 프레임 200이다. 파일 번호는 1부터, ParaView의 프레임 번호는 0부터 시작한다.</p>
+<p>이 단계에서는 원래 형상만 보인다. 변위가 결과 배열로 저장되어 있으므로 변형 형상을 보려면 다음 필터를 적용한다.</p>
+</section>
+<section id="id4">
+<span id="warp"></span><h2>8.4 변형과 색상 설정<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Pipeline Browser의 <code class="docutils literal notranslate"><span class="pre">results.pvd</span></code>를 선택한다.</p></li>
+<li><p><strong>Ctrl+Space</strong>로 필터 검색을 열고 <strong>Warp By Vector</strong>를 검색해 실행한다.</p></li>
+<li><p>Properties의 <strong>Vectors</strong>에서 <code class="docutils literal notranslate"><span class="pre">D</span></code>를 선택하고 <strong>Scale Factor</strong>를 20으로 지정한 뒤 <strong>Apply</strong>를 누른다.</p></li>
+<li><p>상단 색상 선택에서 <code class="docutils literal notranslate"><span class="pre">D</span></code>, 성분에서 <strong>Z</strong>를 선택한다. <strong>Rescale Custom Range</strong>로 범위를 -0.01에서 0.01로 고정한다. 색상 값의 단위는 m이다.</p></li>
+<li><p>모델을 마우스로 조금 회전해 길이 방향과 Z 방향 휨이 함께 보이게 한다. 시간 0.12 부근에서 자유단의 아래 방향 변형을 먼저 확인한다.</p></li>
+</ol>
+<p>변형 배율 20은 화면에 표시하는 형상에만 적용된다. <code class="docutils literal notranslate"><span class="pre">D</span></code>의 값과 색상 범위는 실제 변위이며 20배가 되지 않는다. 예제의 Z 변위 최대 절대값은 약 8.1 mm이다. 고정단은 움직이지 않아야 한다.</p>
+<p>원래 형상을 겹쳐 보려면 Pipeline Browser에서 <code class="docutils literal notranslate"><span class="pre">results.pvd</span></code>의 눈 아이콘도 켜고, 원본만 <strong>Wireframe</strong>과 <strong>Solid Color</strong>로 표시한다. 아래 미리보기의 회색 선이 원래 형상이고 색상이 있는 형상이 20배 변형이다.</p>
+<figure class="align-center" id="id7">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="media/T.8.1.gif"><img alt="../_images/T.8.1.gif" class="tutorial-capture labelled-figure" src="media/T.8.1.gif" style="width: 53.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.8.1</strong> Dynamic Cantilever Animation in ParaView; Displacement Z and Deformation Scale 20</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>미리보기는 201개 저장 프레임 중 4개마다 하나를 보여 준다. ParaView의 PVD 재생에서는 모든 저장 프레임을 사용할 수 있다.</p>
+</section>
+<section id="id5">
+<span id="play"></span><h2>8.5 재생하고 응력으로 바꾸기<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>상단 <strong>First Frame</strong>으로 처음으로 이동하고 <strong>Play</strong>를 누른다. 자유단이 위아래로 반복해서 움직이는지 확인한다.</p></li>
+<li><p>반복해서 보려면 <strong>Loop</strong>를 켠다. 화면 재생 속도는 PC 성능과 애니메이션 설정에 따라 달라지며, 물리 시각은 Time 값으로 읽는다.</p></li>
+<li><p><strong>Pause</strong>로 멈추고 이전·다음 프레임 버튼으로 한 프레임씩 이동한다. Time은 0.01초씩 바뀐다.</p></li>
+<li><p>Pipeline Browser에서 <code class="docutils literal notranslate"><span class="pre">WarpByVector1</span></code>을 선택한 상태로 색상 배열을 Cell Data의 스칼라 배열 <code class="docutils literal notranslate"><span class="pre">S.11</span></code>로 바꾸면, 변형 형상 위에서 길이 방향 응력의 시간 변화를 볼 수 있다. 응력 단위는 Pa이다. <strong>Rescale Custom Range</strong>로 범위를 -40000000에서 40000000(±40 MPa)으로 고정해 전체 재생 동안 같은 기준으로 비교한다.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">S.11</span></code>은 이 예제의 전역 X 방향 응력이다. 요소값이므로 요소 사이에 색이 불연속일 수 있다. 변형은 그대로 두고 색상 배열만 바꾸는 절차이다.</p>
+</section>
+<section id="id6">
+<span id="checks"></span><h2>8.6 결과 전달과 확인<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>201개 프레임과 0–2초 시간 범위를 확인했는가?</p></li>
+<li><p>벡터 <code class="docutils literal notranslate"><span class="pre">D</span></code>로 변형을 표시하고, 색상에서 <code class="docutils literal notranslate"><span class="pre">D.Z</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">S.11</span></code>을 선택했는가?</p></li>
+<li><p>자유단 변위의 부호가 바뀌고 고정단은 유지되는가?</p></li>
+<li><p>배율 20과 실제 변위·응력 단위를 구분했는가?</p></li>
+</ul>
+<p>다른 사용자에게 전달할 때는 <code class="docutils literal notranslate"><span class="pre">animation-vtu</span></code> 폴더 전체를 복사한다. PVD와 VTU의 상대 위치를 유지하면 수신자는 HDB나 hfStudio 없이 같은 애니메이션을 열 수 있다.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="7-Import.html" class="btn btn-neutral float-left" title="7 외부 모델 가져오기" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Verification/Overview.html" class="btn btn-neutral float-right" title="Verification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

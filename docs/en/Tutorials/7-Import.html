@@ -1,0 +1,287 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Importing External Models &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Tutorials/7-Import.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8 ParaView Result Animation" href="8-ParaView-Animation.html" />
+    <link rel="prev" title="6 Restart" href="6-Restart.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Tutorials/7-Import.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Tutorials/7-Import.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Getting-Started.html">1. Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Beam-Cantilever.html">2. Beam Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Solid-Cantilever.html">3. Solid Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Automation.html">4. Automation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-AI-Agents.html">5. AI Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6-Restart.html">6. Restart</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">7. Import</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-the-examples">7.1 Prepare the examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#import-the-mgt-frame">7.2 Import the MGT frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#import-the-abaqus-mesh">7.3 Import the Abaqus mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#check-the-saved-models">7.4 Check the saved models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#import-through-remote-control">7.5 Import through Remote Control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="8-ParaView-Animation.html">8. ParaView Animation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">7 Importing External Models</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="importing-external-models">
+<span id="import-model"></span><h1>7 Importing External Models<a class="headerlink" href="#importing-external-models" title="Link to this heading"></a></h1>
+<p>This tutorial imports a MIDAS Gen MGT file and an Abaqus input file into hfStudio, inspects the models, and saves them as HDB files. The examples are in <code class="docutils literal notranslate"><span class="pre">Examples/Tutorials/7-Import/</span></code> under the installation folder. If you are new to the program, first follow <a class="reference external" href="1-Getting-Started.html">1 Getting Started</a> for view controls and saving.</p>
+<section id="prepare-the-examples">
+<span id="prepare"></span><h2>7.1 Prepare the examples<a class="headerlink" href="#prepare-the-examples" title="Link to this heading"></a></h2>
+<p>Copy these two files to the working folder <code class="docutils literal notranslate"><span class="pre">D:\Work\Import</span></code>. Create the working folder first.</p>
+<p class="caption-above"><strong>Table T.7.1</strong> File types and models in the import examples</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Import type</p></th>
+<th class="head"><p>Model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SMF_16F_v0_Rev2-S.mgt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MGT</span></code></p></td>
+<td><p>16-story frame</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LNG_TY_CC_0.16.abaqus.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Abaqus</span></code></p></td>
+<td><p>Cylindrical tank and internal fluid mesh</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="import-the-mgt-frame">
+<span id="mgt"></span><h2>7.2 Import the MGT frame<a class="headerlink" href="#import-the-mgt-frame" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>In hfStudio, choose <strong>File &gt; New</strong> to start with an empty model. Save any model you were working on first.</p></li>
+<li><p>Choose <strong>File &gt; Import from File</strong>.</p></li>
+<li><p>Select <strong>MGT</strong> as the file type and choose <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\SMF_16F_v0_Rev2-S.mgt</span></code>.</p></li>
+<li><p>Use <strong>Display &gt; View &gt; IsoZ</strong> and <strong>Fit</strong> to see the whole frame. Check the materials, sections, support, and Step in the Model Tree.</p></li>
+<li><p>Use <strong>File &gt; Save As</strong> to save <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\mgt-building.hdb</span></code>.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="../../Tutorials/media/T.7.1.png"><img alt="../_images/T.7.1.png" class="tutorial-capture labelled-figure" src="../../Tutorials/media/T.7.1.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.7.1</strong> Imported MGT Frame Model</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table T.7.2</strong> Model properties after importing the MGT frame</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Imported value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Nodes</p></td>
+<td><p>1,313</p></td>
+</tr>
+<tr class="row-odd"><td><p>Elements</p></td>
+<td><p>2,768</p></td>
+</tr>
+<tr class="row-even"><td><p>Materials</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SC</span></code>, <code class="docutils literal notranslate"><span class="pre">SG</span></code>, <code class="docutils literal notranslate"><span class="pre">SB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sections</p></td>
+<td><p>44</p></td>
+</tr>
+<tr class="row-even"><td><p>Beam coordinate systems</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BeamCS-90</span></code> (256 beams with MGT <code class="docutils literal notranslate"><span class="pre">ANGLE</span></code> 90)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Support</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DefaultSupport</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DefaultFreqStep</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The imported model has no loads. Before analysis, review the unit system, material and section values, supports, loads, and Step settings, and define the required items. This tutorial ends after inspecting and saving the imported model.</p>
+</section>
+<section id="import-the-abaqus-mesh">
+<span id="abaqus"></span><h2>7.3 Import the Abaqus mesh<a class="headerlink" href="#import-the-abaqus-mesh" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Save the MGT model, then choose <strong>File &gt; New</strong> to prepare an empty model. Import adds data to the current model, so start each example with a new model.</p></li>
+<li><p>Choose <strong>File &gt; Import from File</strong>.</p></li>
+<li><p>Explicitly select <strong>Abaqus</strong> as the file type, then choose <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\LNG_TY_CC_0.16.abaqus.inp</span></code>. The <code class="docutils literal notranslate"><span class="pre">.inp</span></code> extension is also used for Hyfeast inputs, so the format must be specified.</p></li>
+<li><p>Use <strong>Display &gt; View &gt; IsoZ</strong> and <strong>Fit</strong> to see the whole tank, and inspect the node and element sets in the Model Tree.</p></li>
+<li><p>Use <strong>File &gt; Save As</strong> to save <code class="docutils literal notranslate"><span class="pre">D:\Work\Import\abaqus-tank.hdb</span></code>.</p></li>
+</ol>
+<figure class="align-center" id="id2">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="../../Tutorials/media/T.7.2.png"><img alt="../_images/T.7.2.png" class="tutorial-capture labelled-figure" src="../../Tutorials/media/T.7.2.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.7.2</strong> Imported Abaqus Tank Mesh</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table T.7.3</strong> Model properties after importing the Abaqus tank mesh</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Imported value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Nodes</p></td>
+<td><p>109,387</p></td>
+</tr>
+<tr class="row-odd"><td><p>Elements</p></td>
+<td><p>217,620</p></td>
+</tr>
+<tr class="row-even"><td><p>Example element sets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FLUID</span></code>, <code class="docutils literal notranslate"><span class="pre">TANK</span></code>, <code class="docutils literal notranslate"><span class="pre">TANKROOF</span></code>, <code class="docutils literal notranslate"><span class="pre">INTERFACE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Example node sets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TANKBASE</span></code>, <code class="docutils literal notranslate"><span class="pre">TOPRING</span></code>, <code class="docutils literal notranslate"><span class="pre">TANKOUT</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Materials, sections, loads, Steps</p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+<p>This file imports nodes, elements, and sets. Add the materials, sections, loads, boundary conditions, and Steps required for the imported model before analysis. Check the <strong>Output Window</strong> messages together with the Model Tree to see how the original material and analysis definitions were handled.</p>
+</section>
+<section id="check-the-saved-models">
+<span id="check"></span><h2>7.4 Check the saved models<a class="headerlink" href="#check-the-saved-models" title="Link to this heading"></a></h2>
+<p>Reopen each saved HDB with <strong>File &gt; Open</strong>. For the MGT model, inspect the frame and its material, section, support, and Step lists. For the Abaqus model, inspect the mesh and sets. Both models open in preprocessing mode because no analysis results have been produced yet.</p>
+<p>Check that each import started with an empty model and that the Abaqus format was explicitly selected. Compare the node and element counts and sets with the tables above, then reopen the saved HDB to verify that the same contents are preserved.</p>
+</section>
+<section id="import-through-remote-control">
+<span id="remote"></span><h2>7.5 Import through Remote Control<a class="headerlink" href="#import-through-remote-control" title="Link to this heading"></a></h2>
+<p>You can perform the same work through <a class="reference external" href="../Remote-Control/1-Basics.html">Remote Control</a>. Prepare an empty model in hfStudio, then run the commands below. Adjust the working folder to your own path.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">import</span> <span class="s2">"D:\Work\Import\SMF_16F_v0_Rev2-S.mgt"</span> <span class="p">-</span><span class="n">-type</span> <span class="n">MGT</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">model-info</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">save</span> <span class="s2">"D:\Work\Import\mgt-building.hdb"</span>
+</pre></div>
+</div>
+<p>To try Abaqus, save the previous model and use <strong>File &gt; New</strong> to prepare another empty model, then run:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">import</span> <span class="s2">"D:\Work\Import\LNG_TY_CC_0.16.abaqus.inp"</span> <span class="p">-</span><span class="n">-type</span> <span class="n">Abaqus</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">model-info</span>
+<span class="n">hfStudio</span> <span class="p">-</span><span class="n">-remote</span> <span class="n">save</span> <span class="s2">"D:\Work\Import\abaqus-tank.hdb"</span>
+</pre></div>
+</div>
+<p>Check <code class="docutils literal notranslate"><span class="pre">nodeCount</span></code>, <code class="docutils literal notranslate"><span class="pre">elementCount</span></code>, and the name lists in <code class="docutils literal notranslate"><span class="pre">model-info</span></code> against the tables above. If several hfStudio instances are running, add <code class="docutils literal notranslate"><span class="pre">--target</span> <span class="pre">&lt;id&gt;</span></code> after <code class="docutils literal notranslate"><span class="pre">--remote</span></code> in each command to select the same instance. If the import response has <code class="docutils literal notranslate"><span class="pre">partialFailure=true</span></code>, inspect the rejected items in the <strong>Output Window</strong>. See <a class="reference external" href="../hfStudio/2.2-File.html#import-from-file-import-from-clipboard">Import from File</a> for format rules and <a class="reference external" href="../Remote-Control/hfStudio/2.4-File.html#import">import</a> for command syntax.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="6-Restart.html" class="btn btn-neutral float-left" title="6 Restart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="8-ParaView-Animation.html" class="btn btn-neutral float-right" title="8 ParaView Result Animation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

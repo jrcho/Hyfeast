@@ -1,0 +1,616 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-07 Elastic Catenary Elements &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-07.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-08 Shell Element" href="TM-08.html" />
+    <link rel="prev" title="TM-06 Beam Element" href="TM-06.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-07.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-07.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-07 Elastic Catenary Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">7.1 Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cable-modeling">7.1.1 Cable modeling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ernst-equivalent-truss">7.1.2 Ernst equivalent truss</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#elastic-catenary-formulation">7.2 Elastic catenary formulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#exact-elastic-catenary-solution">7.2.1 Exact elastic catenary solution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#element-internal-forces-and-tangent-stiffness">7.2.2 Element internal forces and tangent stiffness</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#iterative-solution-of-compatibility">7.2.3 Iterative solution of compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#dynamic-analysis">7.3 Dynamic analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#element-mass-matrix">7.3.1 Element mass matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#structural-equations-of-motion-and-time-integration">7.3.2 Structural equations of motion and time integration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">7.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-07 Elastic Catenary Elements</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-07-elastic-catenary-elements">
+<h1>TM-07 Elastic Catenary Elements<a class="headerlink" href="#tm-07-elastic-catenary-elements" title="Link to this heading"></a></h1>
+<!-- Source: TM-07.ko.md | DOCX LastWriteTimeUtc: 2026-11-29T03:00:53.985972Z -->
+<section id="overview">
+<span id="71-overview"></span><h2>7.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The elastic catenary is a two-node cable element that accounts for self-weight and axial extension in determining its sagged shape, nodal internal forces, and tangent stiffness. This chapter covers the equivalent truss approximation, the exact elastic catenary solution under self-weight, and the element formulation and iterative solution based on compatibility. The exact solution includes uniform temperature change. An element mass matrix is given for dynamics.</p>
+<p>The cable transmits tension only and has no bending, shear, or torsional stiffness. The derivation assumes constant stress-free reference area, Young’s modulus, and weight per unit unstressed length. Temperature change is uniform throughout. Large sag and rotation are permitted, while the axial material response uses small engineering strain and linear elasticity.</p>
+<section id="cable-modeling">
+<span id="711-cable-modeling"></span><h3>7.1.1 Cable modeling<a class="headerlink" href="#cable-modeling" title="Link to this heading"></a></h3>
+<p>A cable carries tension only and takes a catenary shape under its own weight, giving geometrically nonlinear behavior. Numerical models include geometrically nonlinear truss elements, the equivalent truss of Ernst (1965), and elastic catenary elements (Kim et al., 1998). Each must enforce tension-only behavior.</p>
+<p><img alt="" src="../../Theory/media/TM-07/image001.png" /></p>
+<p class="caption-below"><strong>Figure 7.1</strong> Typical cable modelling approaches</p>
+</section>
+<section id="ernst-equivalent-truss">
+<span id="712-ernst-equivalent-truss"></span><h3>7.1.2 Ernst equivalent truss<a class="headerlink" href="#ernst-equivalent-truss" title="Link to this heading"></a></h3>
+<p>The equivalent modulus <span class="math notranslate nohighlight">\(E_{eq}\)</span> derived by Ernst (1965) is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{eq} = \frac{E}{1 + \frac{(\gamma H)^{2}E}{12\sigma^{3}}}
+
+\]</div><span class="equation-number">(7.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(E\)</span> is Young’s modulus, <span class="math notranslate nohighlight">\(\gamma = \rho g\)</span> the weight per unit volume, <span class="math notranslate nohighlight">\(H\)</span> the horizontal projected length, and <span class="math notranslate nohighlight">\(\sigma &gt; 0\)</span> the reference tensile stress. Ernst’s small-sag approximation accounts for sag flexibility through an equivalent modulus. It does not cover compression or loss of tension, and a separate tension-only condition is required.</p>
+<p>Using tension <span class="math notranslate nohighlight">\(T = \sigma A\)</span> and self-weight per unit length <span class="math notranslate nohighlight">\(w = \gamma A\)</span>, the equivalent axial rigidity <span class="math notranslate nohighlight">\(D_{eq} = E_{eq}A\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{eq} = \frac{EA}{1 + \frac{(wH)^{2}EA}{12T^{3}}}
+
+\]</div><span class="equation-number">(7.2)</span></div>
+<p>The units of <span class="math notranslate nohighlight">\(D_{eq}\)</span> are force. For reference member length <span class="math notranslate nohighlight">\(L_{c}\)</span>, the axial spring stiffness is <span class="math notranslate nohighlight">\(k_{eq} = D_{eq}/L_{c}\)</span> and has units of force per length.</p>
+</section>
+</section>
+<section id="elastic-catenary-formulation">
+<span id="72-elastic-catenary-formulation"></span><h2>7.2 Elastic catenary formulation<a class="headerlink" href="#elastic-catenary-formulation" title="Link to this heading"></a></h2>
+<p>The elastic catenary cable (ECC) element uses the exact solution for a cable under self-weight. First derive the deformed geometry, then incorporate it into a finite element formulation.</p>
+<section id="exact-elastic-catenary-solution">
+<span id="721-exact-elastic-catenary-solution"></span><h3>7.2.1 Exact elastic catenary solution<a class="headerlink" href="#exact-elastic-catenary-solution" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 7.2</strong> shows the unstressed cable and its equilibrium shape under self-weight. Choose <span class="math notranslate nohighlight">\(+ z\)</span> as the local gravity direction. The unstressed length is <span class="math notranslate nohighlight">\(L_{0}\)</span>, the unstressed arc coordinate is <span class="math notranslate nohighlight">\(s\)</span>, and <span class="math notranslate nohighlight">\(p(s)\)</span> is the deformed arc length. Since <span class="math notranslate nohighlight">\(w = \rho gA\)</span> is weight per unit unstressed length, total weight is <span class="math notranslate nohighlight">\(wL_{0}\)</span>. The unstressed length is defined at reference temperature <span class="math notranslate nohighlight">\(\vartheta_{0}\)</span>.</p>
+<p><img alt="" src="../../Theory/media/TM-07/image002.png" /></p>
+<p class="caption-below"><strong>Figure 7.2</strong> Reference and deformed cable configurations</p>
+<p>Let <span class="math notranslate nohighlight">\((x,y,z)\)</span> denote the deformed coordinates of point p. Its differential displacement along the cable is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp^{2} = dx^{2} + dy^{2} + dz^{2}
+
+\]</div><span class="equation-number">(7.3)</span></div>
+<p>The local coordinate differentials give the deformed arc length as follows. Under tension, <span class="math notranslate nohighlight">\(dp/ds &gt; 0\)</span> preserves the correspondence of material points.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(s) = \int_{0}^{s}{\frac{dp}{d\xi}d\xi} = \int_{0}^{s}{\sqrt{\left( \frac{dx}{d\xi} \right)^{2} + \left( \frac{dy}{d\xi} \right)^{2} + \left( \frac{dz}{d\xi} \right)^{2}}d\xi}
+
+\]</div><span class="equation-number">(7.4)</span></div>
+<p>The current length is <span class="math notranslate nohighlight">\(L = p(L_{0})\)</span>. Define the tensile force vector at a cut as <span class="math notranslate nohighlight">\(\mathbf{F}(s)\)</span>. The tension <span class="math notranslate nohighlight">\(T(s) = \left\| \mathbf{F}(s) \right\|\)</span> and the cable tangent then satisfy</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} F_{x} = T\frac{dx}{dp} \\ F_{y} = T\frac{dy}{dp} \\ F_{z} = T\frac{dz}{dp} \end{array}
+
+\]</div><span class="equation-number">(7.5)</span></div>
+<p>Take <span class="math notranslate nohighlight">\(\mathbf{Q} = \begin{bmatrix} Q_{x} &amp; Q_{y} &amp; Q_{z} \end{bmatrix}^{T}\)</span> as the nodal force at the start. From equilibrium of the segment in <strong class="tm-ref">Figure 7.3</strong>, the cut force is <span class="math notranslate nohighlight">\(\mathbf{F}(s) = - \mathbf{Q} - ws\mathbf{e}_{z}\)</span> and its initial-end value is <span class="math notranslate nohighlight">\(\mathbf{F}(0) = - \mathbf{Q}\)</span>. The end tensions are <span class="math notranslate nohighlight">\(T_{1} = \left\| \mathbf{Q} \right\|\)</span> and <span class="math notranslate nohighlight">\(T_{2} = \left\| \mathbf{Q} + wL_{0}\mathbf{e}_{z} \right\|\)</span>. Distinguish the signs of nodal and cut forces.</p>
+<p><img alt="" src="../../Theory/media/TM-07/image003.png" /></p>
+<p class="caption-below"><strong>Figure 7.3</strong> Free-body diagram of a cable segment</p>
+<p>The cable segment free-body diagram gives the following equilibrium equations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} F_{x} + Q_{x} = 0 \\ F_{y} + Q_{y} = 0 \\ F_{z} + Q_{z} + ws = 0 \end{array}
+
+\]</div><span class="equation-number">(7.6)</span></div>
+<p>Alternatively,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} T\frac{dx}{dp} + Q_{x} = 0 \\ T\frac{dy}{dp} + Q_{y} = 0 \\ T\frac{dz}{dp} + Q_{z} + ws = 0 \end{array}
+
+\]</div><span class="equation-number">(7.7)</span></div>
+<p>The local <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> force components are constant. Only the component along gravity, <span class="math notranslate nohighlight">\(z\)</span>, varies with <span class="math notranslate nohighlight">\(s\)</span>. In terms of the initial-end nodal force components the tension is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+T(s) = \sqrt{Q_{x}^{2} + Q_{y}^{2} + (Q_{z} + ws)^{2}}
+
+\]</div><span class="equation-number">(7.8)</span></div>
+<p>Cable strain can be defined using Green strain or engineering strain as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \varepsilon_{G} = \frac{dp^{2} - ds^{2}}{2ds^{2}} \\ \varepsilon_{E} = \frac{dp - ds}{ds} = \frac{dp}{ds} - 1 \end{array}
+
+\]</div><span class="equation-number">(7.9)</span></div>
+<p>The following derivation uses axial engineering strain <span class="math notranslate nohighlight">\(\varepsilon = dp/ds - 1\)</span> and a linear-elastic material law. Small axial material strain does not restrict large cable displacement or rotation. For a uniform temperature change <span class="math notranslate nohighlight">\(\Delta\vartheta = \vartheta - \vartheta_{0}\)</span>, free thermal strain is <span class="math notranslate nohighlight">\(\varepsilon_{T} = \alpha_{T}\Delta\vartheta\)</span>. Tension is proportional to mechanical strain, the total strain less free thermal strain (Salehi Ahmad Abad et al., 2013, Eq. (3)). Here <span class="math notranslate nohighlight">\(\alpha_{T}\)</span> is the coefficient of linear thermal expansion.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+T = EA(\varepsilon - \varepsilon_{T}) = EA(\frac{dp}{ds} - 1 - \varepsilon_{T})
+
+\]</div><span class="equation-number">(7.10)</span></div>
+<p>The deformed coordinates <span class="math notranslate nohighlight">\((x,y,z)\)</span> describe the cable shape and satisfy the following integral relation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} x(s) = \int_{0}^{s}{\frac{dx}{dp}\frac{dp}{ds}ds} + x_{1} \\ y(s) = \int_{0}^{s}{\frac{dy}{dp}\frac{dp}{ds}ds} + y_{1} \\ z(s) = \int_{0}^{s}{\frac{dz}{dp}\frac{dp}{ds}ds} + z_{1} \end{array}
+
+\]</div><span class="equation-number">(7.11)</span></div>
+<p>The current coordinates at the initial end are <span class="math notranslate nohighlight">\(x_{1}\)</span>, <span class="math notranslate nohighlight">\(y_{1}\)</span>, and <span class="math notranslate nohighlight">\(z_{1}\)</span>. Equilibrium (7.7) and constitutive law (7.10) give</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \frac{dx}{dp} = - \frac{Q_{x}}{T(s)} \\ \frac{dy}{dp} = - \frac{Q_{y}}{T(s)} \\ \frac{dz}{dp} = - \frac{Q_{z} + ws}{T(s)} \end{array}
+
+\]</div><span class="equation-number">(7.12)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dp}{ds} = \frac{T(s)}{EA} + 1 + \varepsilon_{T}
+
+\]</div><span class="equation-number">(7.13)</span></div>
+<p>Substitution into the coordinate integral (7.11) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} x(s) = - \int_{0}^{s}{\left\lbrack \frac{Q_{x}}{EA} + \frac{(1 + \varepsilon_{T})Q_{x}}{T(s)} \right\rbrack ds} + x_{1} \\ y(s) = - \int_{0}^{s}{\left\lbrack \frac{Q_{y}}{EA} + \frac{(1 + \varepsilon_{T})Q_{y}}{T(s)} \right\rbrack ds} + y_{1} \\ z(s) = - \int_{0}^{s}{\left\lbrack \frac{Q_{z} + ws}{EA} + \frac{(1 + \varepsilon_{T})(Q_{z} + ws)}{T(s)} \right\rbrack ds} + z_{1} \end{array}
+
+\]</div><span class="equation-number">(7.14)</span></div>
+<p>Integration yields</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} x(s) = x_{1} - \frac{Q_{x}s}{EA} - \frac{(1 + \varepsilon_{T})Q_{x}}{w}\ln(\frac{Q_{z} + ws + T(s)}{Q_{z} + T_{1}}) \\ y(s) = y_{1} - \frac{Q_{y}s}{EA} - \frac{(1 + \varepsilon_{T})Q_{y}}{w}\ln(\frac{Q_{z} + ws + T(s)}{Q_{z} + T_{1}}) \\ z(s) = z_{1} - \frac{Q_{z}s}{EA} - \frac{ws^{2}}{2EA} - \frac{1 + \varepsilon_{T}}{w}(T(s) - T_{1}) \end{array}
+
+\]</div><span class="equation-number">(7.15)</span></div>
+<p>The vector of projected end-to-end lengths in the deformed configuration, <span class="math notranslate nohighlight">\(\mathbf{q} = \begin{bmatrix} q_{x} &amp; q_{y} &amp; q_{z} \end{bmatrix}^{T}\)</span>, is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} q_{x} = x_{2} - x_{1} = - \frac{Q_{x}L_{0}}{EA} - \frac{(1 + \varepsilon_{T})Q_{x}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ q_{y} = y_{2} - y_{1} = - \frac{Q_{y}L_{0}}{EA} - \frac{(1 + \varepsilon_{T})Q_{y}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ q_{z} = z_{2} - z_{1} = - \frac{Q_{z}}{EA}L_{0} - \frac{wL_{0}^{2}}{2EA} - \frac{1 + \varepsilon_{T}}{w}(T_{2} - T_{1}) \end{array}
+
+\]</div><span class="equation-number">(7.16)</span></div>
+<p>Equation (7.16) is the compatibility condition <span class="math notranslate nohighlight">\(\mathbf{q} = \mathbf{q}(\mathbf{Q},L_{0})\)</span>. The prescribed temperature increment enters through <span class="math notranslate nohighlight">\(\varepsilon_{T}\)</span>. Once the nodal positions specify <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> and <span class="math notranslate nohighlight">\(L_{0}\)</span>, nonlinear iteration determines <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>. For zero temperature change Kim et al. (1998), Eqs. (12)–(13), relate the three projected lengths to end force, citing Ahn (1991) for the derivation. With temperature change, the projected lengths agree with Eq. (7) of Salehi Ahmad Abad et al. (2013) when the distributed load acts only along gravity.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Integration identities used above are given below. The integration constants cancel when endpoint values are subtracted.<br><span class="math notranslate nohighlight">&#92;(\int_{}^{}{\frac{1}{\sqrt{a^{2} + (x + b)^{2}}}dx} = \ln\left( x + b + \sqrt{a^{2} + (x + b)^{2}} \right) + C&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\int_{}^{}{\frac{bx + c}{\sqrt{a^{2} + (bx + c)^{2}}}dx} = \frac{1}{b}\sqrt{a^{2} + (bx + c)^{2}} + C&#92;)</span><br>The first identity is used for <span class="math notranslate nohighlight">&#92;(a &gt; 0&#92;)</span> and the second for <span class="math notranslate nohighlight">&#92;(b \neq 0&#92;)</span>. The components of <span class="math notranslate nohighlight">&#92;(\mathbf{Q}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{q}&#92;)</span> are defined in the local frame containing the gravity axis.</td>
+</tr>
+</table>
+</div><p>Use the logarithmic solution for cable layouts with a nonzero horizontal tension component. A vertical cable can produce vanishing numerators or denominators in the logarithms. Use the vertical limit of the coordinate integral (7.14) in that case. Zero tension lies outside the regular tensile state of this formulation.</p>
+<p>The element requires self-weight. Without it the closed form (7.16) does not apply. Use a truss element for a straight tension member without self-weight (TM-05).</p>
+</section>
+<section id="element-internal-forces-and-tangent-stiffness">
+<span id="722-element-internal-forces-and-tangent-stiffness"></span><h3>7.2.2 Element internal forces and tangent stiffness<a class="headerlink" href="#element-internal-forces-and-tangent-stiffness" title="Link to this heading"></a></h3>
+<p>Relate the local <span class="math notranslate nohighlight">\(\mathbf{q}(\mathbf{Q},L_{0})\)</span> to the nodal-displacement finite element equations. For nonzero gravity vector <span class="math notranslate nohighlight">\(\mathbf{g}\)</span> define the local basis as follows, where <span class="math notranslate nohighlight">\(\mathbf{e}_{x}\)</span> are global unit vectors.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{z} = \frac{\mathbf{g}}{\left\| \mathbf{g} \right\|},\quad\mathbf{g}_{y} = \frac{\mathbf{g}_{z} \times \mathbf{e}_{x}}{\left\| \mathbf{g}_{z} \times \mathbf{e}_{x} \right\|},\quad\mathbf{g}_{x} = \mathbf{g}_{y} \times \mathbf{g}_{z}
+
+\]</div><span class="equation-number">(7.17)</span></div>
+<p>This construction applies when <span class="math notranslate nohighlight">\(\mathbf{g}_{z}\)</span> is not parallel to <span class="math notranslate nohighlight">\(\mathbf{e}_{x}\)</span>. Normalize each basis vector to obtain an orthogonal rotation matrix. For parallel vectors use the following basis.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{x} = \lbrack 0\ \ 1\ \ 0\rbrack^{T},\quad\mathbf{g}_{y} = \lbrack 0\ \ 0\ \ 1\rbrack^{T},\quad\mathbf{g}_{z} = \lbrack 1\ \ 0\ \ 0\rbrack^{T} = + \mathbf{e}_{x}
+
+\]</div><span class="equation-number">(7.18)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{x} = \lbrack 0\ \ 0\ \ 1\rbrack^{T},\quad\mathbf{g}_{y} = \lbrack 0\ \ 1\ \ 0\rbrack^{T},\quad\mathbf{g}_{z} = \lbrack - 1\ \ 0\ \ 0\rbrack^{T} = - \mathbf{e}_{x}
+
+\]</div><span class="equation-number">(7.19)</span></div>
+<p>The global-to-local transformation matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}_{L} = \mathbf{R}\mathbf{x}_{G} = \begin{bmatrix} \mathbf{g}_{x}^{T} \\ \mathbf{g}_{y}^{T} \\ \mathbf{g}_{z}^{T} \end{bmatrix}\mathbf{x}_{G}
+
+\]</div><span class="equation-number">(7.20)</span></div>
+<p>Subscripts L and G denote local and global components. The rows of <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> are the transposed local basis vectors, giving <span class="math notranslate nohighlight">\(\mathbf{R}\mathbf{R}^{T} = \mathbf{R}^{T}\mathbf{R} = \mathbf{I}_{3}\)</span>. If gravity acts in the global <span class="math notranslate nohighlight">\(+ z\)</span> direction, the general construction gives <span class="math notranslate nohighlight">\(\mathbf{R} = \mathbf{I}_{3}\)</span>. Use current nodal positions <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathbf{I}} = \mathbf{X}_{\mathbf{I}} + \mathbf{U}_{\mathbf{I}}\)</span> to obtain the target projected lengths.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{q}_{e} = \mathbf{R}(\mathbf{x}_{2} - \mathbf{x}_{1}) = \mathbf{R}(\mathbf{X}_{2} + \mathbf{U}_{2} - (\mathbf{X}_{1} + \mathbf{U}_{1}))
+
+\]</div><span class="equation-number">(7.21)</span></div>
+<p>Let <span class="math notranslate nohighlight">\(\mathbf{w} = \begin{bmatrix} 0 &amp; 0 &amp; w \end{bmatrix}^{T}\)</span> denote the local self-weight vector. The global nodal internal force is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \begin{Bmatrix} \mathbf{F}_{1} \\ \mathbf{F}_{2} \end{Bmatrix} = \begin{Bmatrix} \mathbf{R}^{T}\mathbf{Q} \\ \mathbf{R}^{T}\left( - \mathbf{Q} - \mathbf{w}L_{0} \right) \end{Bmatrix}
+
+\]</div><span class="equation-number">(7.22)</span></div>
+<p>The compatible <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span> makes the following residual vector vanish. Lowercase <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> distinguishes the residual from the rotation matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{q}_{e} - \mathbf{q}(\mathbf{Q},L_{0}) = \mathbf{0}
+
+\]</div><span class="equation-number">(7.23)</span></div>
+<p>Newton linearization and the incremental equation give</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{(k + 1)} \approx \mathbf{r}^{(k)} + \frac{\partial\mathbf{r}}{\partial\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}^{(k)} - \mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q}
+
+\]</div><span class="equation-number">(7.24)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{Q}^{(k + 1)} = \mathbf{Q}^{(k)} + \Delta\mathbf{Q},\quad\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}^{(k)}
+
+\]</div><span class="equation-number">(7.25)</span></div>
+<p>The flexibility matrix <span class="math notranslate nohighlight">\(\mathbf{f}_{\mathbf{Q}}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}_{\mathbf{Q}} = \frac{\partial\mathbf{q}}{\partial\mathbf{Q}} = \begin{bmatrix} \frac{\partial q_{x}}{\partial Q_{x}} &amp; \frac{\partial q_{x}}{\partial Q_{y}} &amp; \frac{\partial q_{x}}{\partial Q_{z}} \\ \frac{\partial q_{y}}{\partial Q_{x}} &amp; \frac{\partial q_{y}}{\partial Q_{y}} &amp; \frac{\partial q_{y}}{\partial Q_{z}} \\ \frac{\partial q_{z}}{\partial Q_{x}} &amp; \frac{\partial q_{z}}{\partial Q_{y}} &amp; \frac{\partial q_{z}}{\partial Q_{z}} \end{bmatrix}
+
+\]</div><span class="equation-number">(7.26)</span></div>
+<p>Its independent components are given below. The matrix is symmetric and, under the adopted nodal force convention, negative definite for regular tensile states. For the general flexibility including temperature, see Salehi Ahmad Abad et al. (2013), Eqs. (10)–(11).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{x}}{\partial Q_{x}} = - \frac{L_{0}}{EA} - \frac{1 + \varepsilon_{T}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) - \frac{(1 + \varepsilon_{T})Q_{x}^{2}}{w}\left\lbrack \frac{1}{T_{2}(Q_{z} + wL_{0} + T_{2})} - \frac{1}{T_{1}(Q_{z} + T_{1})} \right\rbrack
+
+\]</div><span class="equation-number">(7.27)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{x}}{\partial Q_{y}} = \frac{\partial q_{y}}{\partial Q_{x}} = - \frac{(1 + \varepsilon_{T})Q_{x}Q_{y}}{w}\left\lbrack \frac{1}{T_{2}(Q_{z} + wL_{0} + T_{2})} - \frac{1}{T_{1}(Q_{z} + T_{1})} \right\rbrack
+
+\]</div><span class="equation-number">(7.28)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{x}}{\partial Q_{z}} = \frac{\partial q_{z}}{\partial Q_{x}} = - \frac{(1 + \varepsilon_{T})Q_{x}}{w}\left\lbrack \frac{1}{T_{2}} - \frac{1}{T_{1}} \right\rbrack
+
+\]</div><span class="equation-number">(7.29)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{y}}{\partial Q_{y}} = - \frac{L_{0}}{EA} - \frac{1 + \varepsilon_{T}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) - \frac{(1 + \varepsilon_{T})Q_{y}^{2}}{w}\left\lbrack \frac{1}{T_{2}(Q_{z} + wL_{0} + T_{2})} - \frac{1}{T_{1}(Q_{z} + T_{1})} \right\rbrack
+
+\]</div><span class="equation-number">(7.30)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{y}}{\partial Q_{z}} = \frac{\partial q_{z}}{\partial Q_{y}} = - \frac{(1 + \varepsilon_{T})Q_{y}}{w}\left\lbrack \frac{1}{T_{2}} - \frac{1}{T_{1}} \right\rbrack
+
+\]</div><span class="equation-number">(7.31)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial q_{z}}{\partial Q_{z}} = - \frac{L_{0}}{EA} - \frac{1 + \varepsilon_{T}}{w}\left\lbrack \frac{Q_{z} + wL_{0}}{T_{2}} - \frac{Q_{z}}{T_{1}} \right\rbrack
+
+\]</div><span class="equation-number">(7.32)</span></div>
+<p>Linearizing the element internal force <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> gives the cable stiffness matrix (Kim et al., 1998, Eqs. (14)–(17); Salehi Ahmad Abad et al., 2013, Eqs. (12)–(13)).</p>
+<p>Fixed unstressed length <span class="math notranslate nohighlight">\(L_{0}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{F} = \frac{\partial\mathbf{F}}{\partial\mathbf{U}}d\mathbf{U} = \mathbf{K}_{\mathbf{Q}}d\mathbf{U}
+
+\]</div><span class="equation-number">(7.33)</span></div>
+<p>Unstressed length as an additional unknown</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{F} = \frac{\partial\mathbf{F}}{\partial\mathbf{U}}d\mathbf{U} + \frac{\partial\mathbf{F}}{\partial L_{0}}dL_{0} = \mathbf{K}_{\mathbf{Q}}d\mathbf{U} + \mathbf{K}_{L}dL_{0}
+
+\]</div><span class="equation-number">(7.34)</span></div>
+<p>In ordinary analysis <span class="math notranslate nohighlight">\(L_{0}\)</span> is a fixed element property. Formulations such as target configuration under dead load (TCUD), where <span class="math notranslate nohighlight">\(L_{0}\)</span> is also unknown, require the internal force derivative <span class="math notranslate nohighlight">\(\mathbf{K}_{L}\)</span> with respect to unstressed length. This vector has different dimensions from the displacement tangent matrix <span class="math notranslate nohighlight">\(\mathbf{K}_{\mathbf{Q}}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\mathbf{Q}} = \frac{\partial\mathbf{F}}{\partial\mathbf{U}} = \begin{bmatrix}  - \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} &amp; \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} \\ \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} &amp; - \mathbf{R}^{T}\mathbf{k}_{\mathbf{Q}}\mathbf{R} \end{bmatrix}
+
+\]</div><span class="equation-number">(7.35)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{L} = \frac{\partial\mathbf{F}}{\partial L_{0}} = \begin{Bmatrix} \mathbf{R}^{T}\mathbf{k}_{L} \\  - \mathbf{R}^{T}\left( \mathbf{k}_{L} + \mathbf{w} \right) \end{Bmatrix}
+
+\]</div><span class="equation-number">(7.36)</span></div>
+<p>Differentiate the converged compatibility relation with gravity, temperature, section properties, and material properties fixed to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{q}_{e} = \frac{\partial\mathbf{q}}{\partial\mathbf{Q}}d\mathbf{Q} + \frac{\partial\mathbf{q}}{\partial L_{0}}dL_{0}
+
+\]</div><span class="equation-number">(7.37)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{Q} = \mathbf{k}_{\mathbf{Q}}d\mathbf{q}_{e} + \mathbf{k}_{L}dL_{0}
+
+\]</div><span class="equation-number">(7.38)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \mathbf{k}_{\mathbf{Q}} = {\mathbf{f}_{\mathbf{Q}}}^{- 1} \\ \mathbf{k}_{L} = - {\mathbf{f}_{\mathbf{Q}}}^{- 1}\frac{\partial\mathbf{q}}{\partial L_{0}} \end{array}
+
+\]</div><span class="equation-number">(7.39)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \frac{\partial q_{x}}{\partial L_{0}} = - \frac{Q_{x}}{EA} - \frac{(1 + \varepsilon_{T})Q_{x}}{T_{2}} \\ \frac{\partial q_{y}}{\partial L_{0}} = - \frac{Q_{y}}{EA} - \frac{(1 + \varepsilon_{T})Q_{y}}{T_{2}} \\ \frac{\partial q_{z}}{\partial L_{0}} = - (Q_{z} + wL_{0})\left\lbrack \frac{1}{EA} + \frac{1 + \varepsilon_{T}}{T_{2}} \right\rbrack \end{array}
+
+\]</div><span class="equation-number">(7.40)</span></div>
+<p>With both end positions and unstressed length fixed, total differentiation of Eq. (7.23) with respect to temperature gives the initial-end nodal force sensitivity.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\frac{\partial\mathbf{Q}}{\partial\Delta\vartheta}|}_{\mathbf{q}_{e},L_{0}} = - \mathbf{k}_{\mathbf{Q}}\frac{\partial\mathbf{q}}{\partial\Delta\vartheta}
+
+\]</div><span class="equation-number">(7.41)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{array}{r} \frac{\partial q_{x}}{\partial\Delta\vartheta} = - \alpha_{T}\frac{Q_{x}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ \frac{\partial q_{y}}{\partial\Delta\vartheta} = - \alpha_{T}\frac{Q_{y}}{w}\ln(\frac{Q_{z} + wL_{0} + T_{2}}{Q_{z} + T_{1}}) \\ \frac{\partial q_{z}}{\partial\Delta\vartheta} = - \frac{\alpha_{T}}{w}(T_{2} - T_{1}) \end{array}
+
+\]</div><span class="equation-number">(7.42)</span></div>
+</section>
+<section id="iterative-solution-of-compatibility">
+<span id="723-iterative-solution-of-compatibility"></span><h3>7.2.3 Iterative solution of compatibility<a class="headerlink" href="#iterative-solution-of-compatibility" title="Link to this heading"></a></h3>
+<p>The Newton iteration in <strong class="tm-ref">Figure 7.4</strong> computes the internal forces. Convergence depends on the initial estimate and tension state. Check both the iteration limit and the residual tolerance.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(\mathbf{X}_{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{X}_{2}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{U}_{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{U}_{2}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(L_{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\Delta\vartheta&#92;)</span></p>
+<ol>
+<li>Compute the target projection: <span class="math notranslate nohighlight">&#92;(\mathbf{q}_{e} = \mathbf{R}\left( \mathbf{x}_{2} - \mathbf{x}_{1} \right)&#92;)</span></li>
+<li>Choose a nonzero initial end-force vector <span class="math notranslate nohighlight">&#92;(\mathbf{Q}^{(0)}&#92;)</span> consistent with tension.</li>
+<li>Evaluate <span class="math notranslate nohighlight">&#92;(\mathbf{q}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{f}_{\mathbf{Q}}&#92;)</span>; compute <span class="math notranslate nohighlight">&#92;(\mathbf{r} = \mathbf{q}_{e} - \mathbf{q}&#92;)</span>.</li>
+<li>Check the compatibility residual; stop when the tolerance is satisfied.</li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}&#92;)</span> and update <span class="math notranslate nohighlight">&#92;(\mathbf{Q} \leftarrow \mathbf{Q} + \Delta\mathbf{Q}&#92;)</span>. Repeat from step 3.</li>
+<li>At convergence, compute the nodal internal forces and consistent tangent.</li>
+</ol>
+<p>Include the length sensitivity only when <span class="math notranslate nohighlight">&#92;(L_{0}&#92;)</span> is an unknown.</p>
+</div>
+<p class="caption-below"><strong>Figure 7.4</strong> Newton iteration for an elastic catenary element</p>
+<p>For a vertical cable with positive tension everywhere and a monotonic shape, the current end separation must exceed the freely expanded length <span class="math notranslate nohighlight">\(L_{0}(1 + \varepsilon_{T})\)</span>. This condition alone does not guarantee convergence. Also check for loss of tension and singular logarithmic expressions in a vertical layout.</p>
+<p>A full Newton step from a poor initial estimate can increase the residual. The backtracking line search in <strong class="tm-ref">Figure 7.5</strong> adjusts the step length in this case.</p>
+<div class="tm-algorithm">
+<p>Given: current <span class="math notranslate nohighlight">&#92;(\mathbf{Q}&#92;)</span> and Newton increment <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{Q}&#92;)</span>.</p>
+<ol>
+<li>Fix the base point <span class="math notranslate nohighlight">&#92;(\mathbf{Q}_{\mathbf{k}} = \mathbf{Q}&#92;)</span> and set <span class="math notranslate nohighlight">&#92;(\alpha = 1&#92;)</span>.</li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\varphi_{0} = \frac{1}{2}\left\| \mathbf{r} \right\|^{2}&#92;)</span>.</li>
+<li>Evaluate the trial point <span class="math notranslate nohighlight">&#92;(\mathbf{Q}_{trial} = \mathbf{Q}_{\mathbf{k}} + \alpha\Delta\mathbf{Q}&#92;)</span>.</li>
+<li>Accept the trial if it is admissible and satisfies the sufficient-decrease condition.</li>
+<li>Otherwise set <span class="math notranslate nohighlight">&#92;(\alpha \leftarrow \alpha/2&#92;)</span> and repeat from step 3.</li>
+<li>Update <span class="math notranslate nohighlight">&#92;(\mathbf{Q} \leftarrow \mathbf{Q}_{trial}&#92;)</span> once, then recompute the Newton direction.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 7.5</strong> Backtracking line search for the compatibility equations</p>
+<p>The residual merit function and its gradient are given below. The units of <span class="math notranslate nohighlight">\(\varphi\)</span> are length squared.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi(\mathbf{Q}) = \frac{1}{2}\left\| \mathbf{q}_{e} - \mathbf{q}(\mathbf{Q},L_{0}) \right\|^{2} = \frac{1}{2}\left\| \mathbf{r} \right\|^{2}
+
+\]</div><span class="equation-number">(7.43)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla\varphi = - \mathbf{f}_{\mathbf{Q}}^{T}\mathbf{r}
+
+\]</div><span class="equation-number">(7.44)</span></div>
+<p>The Newton direction satisfies <span class="math notranslate nohighlight">\(\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = \mathbf{r}\)</span>. Setting <span class="math notranslate nohighlight">\(\psi(\alpha) = \varphi(\mathbf{Q} + \alpha\Delta\mathbf{Q})\)</span> gives the following scalar directional derivative.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\psi'(0) = (\nabla\varphi)^{T}\Delta\mathbf{Q} = - \mathbf{r}^{T}\mathbf{f}_{\mathbf{Q}}\Delta\mathbf{Q} = - \left\| \mathbf{r} \right\|^{2}
+
+\]</div><span class="equation-number">(7.45)</span></div>
+<p>Use the following sufficient-decrease condition, with <span class="math notranslate nohighlight">\(0 &lt; \mu &lt; 1\)</span>. At each trial point also verify that the exact solution is defined and tension remains positive.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi(\mathbf{Q} + \alpha\Delta\mathbf{Q}) \leq \varphi(\mathbf{Q}) - \mu\alpha\left\| \mathbf{r} \right\|^{2}
+
+\]</div><span class="equation-number">(7.46)</span></div>
+<p>Compute every trial from the same base point, then update the nodal force vector once after accepting a trial. Line search can reduce the residual but cannot remove loss of tension or singular compatibility conditions.</p>
+</section>
+</section>
+<section id="dynamic-analysis">
+<span id="73-dynamic-analysis"></span><h2>7.3 Dynamic analysis<a class="headerlink" href="#dynamic-analysis" title="Link to this heading"></a></h2>
+<section id="element-mass-matrix">
+<span id="731-element-mass-matrix"></span><h3>7.3.1 Element mass matrix<a class="headerlink" href="#element-mass-matrix" title="Link to this heading"></a></h3>
+<p>Distribute cable inertia to the three translations at both ends. The mass per unit unstressed reference length <span class="math notranslate nohighlight">\(\rho_{\mathcal{l}}\)</span> equals <span class="math notranslate nohighlight">\(\rho_{\mathcal{l}} = \rho A\)</span> for uniform density. Placing half the total mass <span class="math notranslate nohighlight">\(m_{e} = \rho_{\mathcal{l}}L_{0}\)</span> at each node gives kinetic energy <span class="math notranslate nohighlight">\(\mathcal{T}_{e} = (m_{e}/4)({\dot{\mathbf{u}}}_{1}^{\mathsf{T}}{\dot{\mathbf{u}}}_{1} + {\dot{\mathbf{u}}}_{2}^{\mathsf{T}}{\dot{\mathbf{u}}}_{2})\)</span>. Its quadratic velocity term gives the lumped elastic catenary mass matrix in Kim et al. (1998), p. 183, Eq. (18). The vector <span class="math notranslate nohighlight">\({\ddot{\mathbf{d}}}_{e}\)</span> contains the translational accelerations at both ends.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{e} = \frac{\rho_{\mathcal{l}}L_{0}}{2}\begin{bmatrix} \mathbf{I}_{3} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{I}_{3} \end{bmatrix},\quad\mathbf{f}_{in,e} = \mathbf{M}_{e}{\ddot{\mathbf{d}}}_{e}
+
+\]</div><span class="equation-number">(7.47)</span></div>
+<p>For equal nodal accelerations, the inertial forces in each direction sum to total mass times acceleration. Each block is proportional to the identity, so global and local matrices coincide. Mass is evaluated in the reference configuration and remains fixed under deformation and temperature changes. Kim et al. (1998) used this matrix in dynamic relaxation to find initial static equilibrium.</p>
+</section>
+<section id="structural-equations-of-motion-and-time-integration">
+<span id="732-structural-equations-of-motion-and-time-integration"></span><h3>7.3.2 Structural equations of motion and time integration<a class="headerlink" href="#structural-equations-of-motion-and-time-integration" title="Link to this heading"></a></h3>
+<p>Assemble element masses into the structural mass matrix <span class="math notranslate nohighlight">\(\mathbf{M}\)</span>. Let <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> be the global displacement vector and <span class="math notranslate nohighlight">\(\mathbf{C}\)</span> the damping matrix. Start from equilibrium including self-weight. At each iteration, solve catenary compatibility for the current displacements and update the internal force <span class="math notranslate nohighlight">\(\mathbf{f}_{int}\)</span>. The element interior follows the static catenary for the instantaneous end positions. Distributed span inertia is therefore represented only through the lumped nodal masses. If a temperature history is given, use the current temperature in compatibility. Here <span class="math notranslate nohighlight">\(\mathbf{f}_{ext}\)</span> is the external load. Cable self-weight already included in the catenary nodal forces must not be applied a second time.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}\ddot{\mathbf{d}} + \mathbf{C}\dot{\mathbf{d}} + \mathbf{f}_{int}(\mathbf{d}) = \mathbf{f}_{ext}(t)
+
+\]</div><span class="equation-number">(7.48)</span></div>
+<p>Thai and Kim (2011), Section 4, Eqs. (23)–(28), use Rayleigh damping and average-acceleration Newmark integration with Newton equilibrium iterations at each time increment. The Newmark parameters are <span class="math notranslate nohighlight">\(\beta = 1/4\)</span> and <span class="math notranslate nohighlight">\(\gamma = 1/2\)</span>. With mass and damping fixed through increment <span class="math notranslate nohighlight">\(\Delta t\)</span>, acceleration and velocity derivatives with respect to the displacement increment are <span class="math notranslate nohighlight">\(4/\Delta t^{2}\)</span> and <span class="math notranslate nohighlight">\(2/\Delta t\)</span>. Adding their contributions to the displacement tangent <span class="math notranslate nohighlight">\(\mathbf{K}_{t}\)</span> gives the effective tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{K}} = \mathbf{K}_{t} + \frac{2}{\Delta t}\mathbf{C} + \frac{4}{\Delta t^{2}}\mathbf{M}
+
+\]</div><span class="equation-number">(7.49)</span></div>
+<p>Example 6 of Thai and Kim (2011), p. 243, assigns <span class="math notranslate nohighlight">\(8.76\ N \cdot s^{2}/mm\)</span> at each cable-net node. Equation (7.47) computes element mass from line mass and unstressed length. When assembling nodal added mass and element mass, check the physical mass each represents to avoid double counting. A single element fixed at both ends has no internal vibration degrees of freedom. To model transverse vibration of the span, subdivide it and introduce internal nodes.</p>
+</section>
+</section>
+<section id="references">
+<span id="74-references"></span><h2>7.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Kim, Moon-Young, Kim, Nam-Il, and Ahn, Sang-Seop (1998). Initial equilibrium and nonlinear static finite element analysis of three-dimensional cable networks. Journal of the Computational Structural Engineering Institute of Korea, 11(1), 179–190 (in Korean).</p></li>
+<li><p>Kim, Woo-Jong (1990). Three-dimensional static and dynamic behavior of prestressed concrete bridges considering construction stages. Doctoral dissertation, Department of Civil Engineering, Seoul National University (in Korean).</p></li>
+<li><p>Ahn, Sang-Seop (1991). Nonlinear static and dynamic analysis of three-dimensional cable networks using elastic catenary cable elements. Master’s thesis, Department of Civil Engineering, Seoul National University (in Korean).</p></li>
+<li><p>H.-J. Ernst (1965), Der E-Modul von Seilen unter Berücksichtigung des Durchhanges, Der Bauingenieur, 40(2), 52–55.</p></li>
+<li><p>M. Salehi Ahmad Abad, A. Shooshtari, V. Esmaeili, A. Naghavi Riabi (2013), Nonlinear analysis of cable structures under general loadings, Finite Elements in Analysis and Design, 73, 11–19.</p></li>
+<li><p>H.-T. Thai, S.-E. Kim (2011), Nonlinear static and dynamic analysis of cable structures, Finite Elements in Analysis and Design, 47(3), 237–246.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-06.html" class="btn btn-neutral float-left" title="TM-06 Beam Element" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-08.html" class="btn btn-neutral float-right" title="TM-08 Shell Element" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

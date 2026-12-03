@@ -1,0 +1,526 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.6-Infinite-Reservoir-Dam.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.7 Fluid-Structure Interface on Nonconformal Meshes" href="C.7-Nonconformal-FSI-Tank.html" />
+    <link rel="prev" title="C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges" href="C.5-Concrete-Girder-Railway-Bridge.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.6-Infinite-Reservoir-Dam.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.6-Infinite-Reservoir-Dam.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.6 Infinite Reservoir and Dam</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rigid-dam-and-semi-infinite-reservoir">1 Rigid Dam and Semi-Infinite Reservoir</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#model">1.1 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#analytical-solution-and-error">1.2 Analytical Solution and Error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#results">1.3 Results</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pine-flat-dam">2 Pine Flat Dam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-the-paper">3 Differences from the Paper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-running">4 Input Files and Running</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">5 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-6-far-field-models-of-a-semi-infinite-reservoir-and-dam-reservoir-interaction">
+<span id="c6-far-field-models-of-a-semi-infinite-reservoir-and-dam-reservoir-interaction"></span><h1>C.6 Far-Field Models of a Semi-Infinite Reservoir and Dam-Reservoir Interaction<a class="headerlink" href="#c-6-far-field-models-of-a-semi-infinite-reservoir-and-dam-reservoir-interaction" title="Link to this heading"></a></h1>
+<p><strong>Application.</strong> Two models that treat a reservoir extending infinitely upstream in the time domain are compared with the analytical solution and applied to the earthquake response of the Pine Flat dam. The rigid-dam parametric study (Table 1) and the dam-reservoir interaction comparison (Figs. 12 and 13) of Cho et al. (2021) are recomputed with the current hfAnalyzer.</p>
+<section id="rigid-dam-and-semi-infinite-reservoir">
+<h2>1 Rigid Dam and Semi-Infinite Reservoir<a class="headerlink" href="#rigid-dam-and-semi-infinite-reservoir" title="Link to this heading"></a></h2>
+<section id="model">
+<h3>1.1 Model<a class="headerlink" href="#model" title="Link to this heading"></a></h3>
+<p>A 2D reservoir of depth <span class="math notranslate nohighlight">\(H=100\,\mathrm{m}\)</span> touches a rigid dam that moves with the ground. The water has a density of <span class="math notranslate nohighlight">\(1000\,\mathrm{kg/m^3}\)</span> and a bulk modulus of <span class="math notranslate nohighlight">\(2.1904\,\mathrm{GPa}\)</span>, giving a sound speed <span class="math notranslate nohighlight">\(c=1480\,\mathrm{m/s}\)</span>. The bottom is rigid and the dynamic pressure at the free surface is zero. The two models are compared for reservoir lengths <span class="math notranslate nohighlight">\(L\)</span> from 1 to 30 km.</p>
+<p class="caption-above"><strong>Table C.6.4</strong> Reservoir far-field models and longitudinal element counts</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Setup</p></th>
+<th class="head"><p>Elements along the length</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC2D4</p></td>
+<td><p>The whole reservoir is meshed with 4-node acoustic elements AC2D4, and a viscous boundary <code class="docutils literal notranslate"><span class="pre">AcousticImpedance</span></code> (<span class="math notranslate nohighlight">\(1/c\)</span>) closes the far end. The rigid dam is a solid strip with all nodes fixed, linked with <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code>.</p></td>
+<td><p>10 m (1:1), <span class="math notranslate nohighlight">\(L/10\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>AcousticFarField</p></td>
+<td><p>The whole reservoir is a far field defined with <code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=AcousticFarField</span></code>. Mid-point integration along the length and a radiation terminal at the far end.</p></td>
+<td><p>50 m (1:5), <span class="math notranslate nohighlight">\(L/50\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Both models use 10 divisions over the depth. AcousticFarField follows the mid-point integrated acoustic element of the paper (AC2D4Mx): linear shape functions and one-point integration in the direction of wave propagation. The material damping of the fluid is stiffness-proportional Rayleigh damping with damping ratio <span class="math notranslate nohighlight">\(\xi\)</span> at the first reservoir frequency <span class="math notranslate nohighlight">\(f_1=c/4H=3.7\,\mathrm{Hz}\)</span>, with <span class="math notranslate nohighlight">\(\xi\)</span> = 0.5 %, 1 % and 2 %.</p>
+<p>The input earthquake is the 90° component of the 1989 Loma Prieta earthquake recorded at Gilroy Array #1 (PEER NGA RSN765, peak <span class="math notranslate nohighlight">\(4.75\,\mathrm{m/s^2}\)</span>). The analysis covers <span class="math notranslate nohighlight">\(50\,\mathrm{s}\)</span> with a time step of <span class="math notranslate nohighlight">\(0.005\,\mathrm{s}\)</span>.</p>
+</section>
+<section id="analytical-solution-and-error">
+<h3>1.2 Analytical Solution and Error<a class="headerlink" href="#analytical-solution-and-error" title="Link to this heading"></a></h3>
+<p>The resultant <span class="math notranslate nohighlight">\(F\)</span> of the hydrodynamic pressure on the rigid dam is, in the frequency domain (Cho, 1998), as follows. Damping is included by replacing the bulk modulus with <span class="math notranslate nohighlight">\(B(1+2i\xi)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{F(\omega)}{\ddot{u}_g(\omega)}=\frac{8\rho H}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2\sqrt{\lambda_n^2-\omega^2/c^2}},\qquad \lambda_n=\frac{(2n-1)\pi}{2H}
+\]</div>
+<p>The numerical resultant is the trapezoidal integral of the nodal pressures on the dam face; dividing its Fourier transform by that of the ground acceleration gives the transfer function. As in Eq. (19) of the paper, the error is the area of the difference of the transfer function magnitudes over 0 to 25 Hz divided by the area of the analytical magnitude.</p>
+<div class="math notranslate nohighlight">
+\[
+e=\frac{\int_0^{25}\big|\,|H(f)|-|H_0(f)|\,\big|\,df}{\int_0^{25}|H_0(f)|\,df}\times100\ (\%)
+\]</div>
+</section>
+<section id="results">
+<h3>1.3 Results<a class="headerlink" href="#results" title="Link to this heading"></a></h3>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.6.1.png"><img alt="../_images/C.6.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.6.1.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.1</strong> Resultant Force on the Rigid Dam, <span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.6.2.png"><img alt="../_images/C.6.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.6.2.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.2</strong> Transfer Function of the Resultant Force to the Ground Acceleration, <span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Figures C.6.1 and C.6.2 show the resultant force histories and transfer functions for L = 1 and 5 km at 1 % damping. For L = 1 km, waves returning from the far end make the transfer function above the first frequency of 3.7 Hz oscillate around the analytical solution; for L = 5 km both models nearly coincide with it.</p>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.6.3.png"><img alt="../_images/C.6.3.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.6.3.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.3</strong> Error of the Resultant Force Transfer Function in 0–25 Hz against the Reservoir Length</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.6.1</strong> Error of the AC2D4 Model (%)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>L (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 0.5 %</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 2 %</p></th>
+<th class="head"><p>Paper</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1,000</p></td>
+<td><p>7.1</p></td>
+<td><p>18.4</p></td>
+<td><p>4.4</p></td>
+<td><p>12.0</p></td>
+<td><p>2.3</p></td>
+<td><p>6.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2,000</p></td>
+<td><p>4.2</p></td>
+<td><p>11.7</p></td>
+<td><p>2.0</p></td>
+<td><p>6.3</p></td>
+<td><p>1.2</p></td>
+<td><p>2.9</p></td>
+</tr>
+<tr class="row-even"><td><p>3,000</p></td>
+<td><p>2.6</p></td>
+<td><p>8.2</p></td>
+<td><p>1.2</p></td>
+<td><p>3.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>4,000</p></td>
+<td><p>1.8</p></td>
+<td><p>6.1</p></td>
+<td><p>0.9</p></td>
+<td><p>2.6</p></td>
+<td><p>1.1</p></td>
+<td><p>1.3</p></td>
+</tr>
+<tr class="row-even"><td><p>5,000</p></td>
+<td><p>1.4</p></td>
+<td><p>4.6</p></td>
+<td><p>0.8</p></td>
+<td><p>1.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>6,000</p></td>
+<td><p>1.1</p></td>
+<td><p>3.7</p></td>
+<td><p>0.8</p></td>
+<td><p>1.4</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>8,000</p></td>
+<td><p>0.9</p></td>
+<td><p>2.5</p></td>
+<td><p>0.8</p></td>
+<td><p>1.0</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>10,000</p></td>
+<td><p>0.7</p></td>
+<td><p>1.8</p></td>
+<td><p>0.8</p></td>
+<td><p>0.9</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>15,000</p></td>
+<td><p>0.7</p></td>
+<td><p>1.0</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>20,000</p></td>
+<td><p>0.7</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>30,000</p></td>
+<td><p>0.7</p></td>
+<td><p>0.7</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.6.2</strong> Error of the AcousticFarField Model (%)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>L (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 0.5 %</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 2 %</p></th>
+<th class="head"><p>Paper</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1,000</p></td>
+<td><p>7.8</p></td>
+<td><p>24.4</p></td>
+<td><p>5.1</p></td>
+<td><p>17.5</p></td>
+<td><p>3.0</p></td>
+<td><p>9.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2,000</p></td>
+<td><p>5.0</p></td>
+<td><p>17.8</p></td>
+<td><p>2.6</p></td>
+<td><p>10.1</p></td>
+<td><p>1.7</p></td>
+<td><p>4.3</p></td>
+</tr>
+<tr class="row-even"><td><p>3,000</p></td>
+<td><p>3.3</p></td>
+<td><p>13.0</p></td>
+<td><p>1.8</p></td>
+<td><p>6.1</p></td>
+<td><p>1.6</p></td>
+<td><p>2.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>4,000</p></td>
+<td><p>2.5</p></td>
+<td><p>9.8</p></td>
+<td><p>1.4</p></td>
+<td><p>4.0</p></td>
+<td><p>1.6</p></td>
+<td><p>1.9</p></td>
+</tr>
+<tr class="row-even"><td><p>5,000</p></td>
+<td><p>2.0</p></td>
+<td><p>7.6</p></td>
+<td><p>1.3</p></td>
+<td><p>2.9</p></td>
+<td><p>1.6</p></td>
+<td><p>1.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>6,000</p></td>
+<td><p>1.7</p></td>
+<td><p>5.9</p></td>
+<td><p>1.3</p></td>
+<td><p>2.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>8,000</p></td>
+<td><p>1.3</p></td>
+<td><p>3.9</p></td>
+<td><p>1.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>10,000</p></td>
+<td><p>1.2</p></td>
+<td><p>2.8</p></td>
+<td><p>1.3</p></td>
+<td><p>1.4</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>15,000</p></td>
+<td><p>1.2</p></td>
+<td><p>1.6</p></td>
+<td><p>1.3</p></td>
+<td><p>1.2</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>20,000</p></td>
+<td><p>1.2</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>30,000</p></td>
+<td><p>1.2</p></td>
+<td><p>1.2</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+</tbody>
+</table>
+<p>AcousticFarField was computed for all 30 lengths; the tables list only the lengths computed with AC2D4. The error drops faster for longer reservoirs and larger damping. From 15 km on it reaches a floor independent of L (AC2D4 0.7 to 1.1 %, AcousticFarField 1.2 to 1.6 %), equal to the paper. The floor grows with the damping ratio because the stiffness-proportional damping of the numerical models matches the hysteretic damping of the analytical solution only at 3.7 Hz. The reason the errors for short reservoirs are smaller than in the paper is given under “<a class="reference external" href="#differences">Differences from the Paper</a>” below.</p>
+<p>AcousticFarField shows the same trend with one fifth of the AC2D4 elements. Allowing an error of about 2 %, 5 km (100 cells) is enough at 0.5 % damping, 3 km (60 cells) at 1 % and 2 km (40 cells) at 2 %.</p>
+</section>
+</section>
+<section id="pine-flat-dam">
+<h2>2 Pine Flat Dam<a class="headerlink" href="#pine-flat-dam" title="Link to this heading"></a></h2>
+<p>The upstream face of the Pine Flat dam, <span class="math notranslate nohighlight">\(121.92\,\mathrm{m}\)</span> high with a <span class="math notranslate nohighlight">\(95.8\,\mathrm{m}\)</span> base, is simplified as vertical, with a <span class="math notranslate nohighlight">\(100\,\mathrm{m}\)</span> deep reservoir. The dam is meshed with plane strain elements CPE4 (10×17), with an elastic modulus of <span class="math notranslate nohighlight">\(34.45\,\mathrm{GPa}\)</span>, a Poisson’s ratio of 0.2 and a density of <span class="math notranslate nohighlight">\(2480\,\mathrm{kg/m^3}\)</span>, and has Rayleigh damping with a 5 % damping ratio at <span class="math notranslate nohighlight">\(3.93\,\mathrm{Hz}\)</span> and <span class="math notranslate nohighlight">\(8.13\,\mathrm{Hz}\)</span>. The base is fixed and the same earthquake is applied horizontally.</p>
+<p class="caption-above"><strong>Table C.6.5</strong> Reservoir conditions for the Pine Flat Dam cases</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Reservoir</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AcousticFarField</p></td>
+<td><p>5 km long, 100 cells (50 m×10 m), sloshing surface (<code class="docutils literal notranslate"><span class="pre">Sloshing</span></code>), fluid damping ratio 0.5 %. Linked to the upstream face with <code class="docutils literal notranslate"><span class="pre">Boundary,</span> <span class="pre">NX,</span> <span class="pre">Solid,</span> <span class="pre">...,</span> <span class="pre">UseConstraint</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Added mass</p></td>
+<td><p>Westergaard (1933) added masses lumped at the upstream face nodes. The compressibility of the water is ignored.</p></td>
+</tr>
+<tr class="row-even"><td><p>Dam alone</p></td>
+<td><p>The reservoir is ignored.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Linking the reservoir through separate inlet nodes tied to the upstream face by <code class="docutils literal notranslate"><span class="pre">NodeToSurface</span></code> (X|Y) and <code class="docutils literal notranslate"><span class="pre">Boundary,</span> <span class="pre">NX,</span> <span class="pre">Aligned</span></code> (<code class="docutils literal notranslate"><span class="pre">pine-flat-aligned.inp</span></code>) gives the same upstream-face displacements as the <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code> link, to the printed digits.</p>
+<figure class="align-center" id="id4">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.6.4.png"><img alt="../_images/C.6.4.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.6.4.png" style="width: 39.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.4</strong> Crest Displacement of the Pine Flat Dam and Its Transfer Function to the Ground Displacement</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.6.3</strong> Peak Crest Displacement and Peaks of the Transfer Function</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Peak displacement (mm)</p></th>
+<th class="head"><p>Time (s)</p></th>
+<th class="head"><p>Transfer function peaks (Hz)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AcousticFarField</p></td>
+<td><p>77.5</p></td>
+<td><p>4.34</p></td>
+<td><p>3.42, 7.60</p></td>
+</tr>
+<tr class="row-odd"><td><p>Added mass</p></td>
+<td><p>84.6</p></td>
+<td><p>4.36</p></td>
+<td><p>3.32, 6.84, 8.62</p></td>
+</tr>
+<tr class="row-even"><td><p>Dam alone</p></td>
+<td><p>37.9</p></td>
+<td><p>3.93</p></td>
+<td><p>3.90, 7.88</p></td>
+</tr>
+</tbody>
+</table>
+<p>The added-mass model gives a first peak frequency close to AcousticFarField, but its second peak is lower (6.84 Hz) and larger, and it overestimates the peak displacement by 9 %. It ignores the compressibility of the water and the radiation into the infinite domain, as in Figs. 12 and 13 of the paper.</p>
+</section>
+<section id="differences-from-the-paper">
+<span id="differences"></span><h2>3 Differences from the Paper<a class="headerlink" href="#differences-from-the-paper" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The AC2D4Mx element of the paper is now <code class="docutils literal notranslate"><span class="pre">AcousticFarField</span></code>. The crest displacement of the coupled Pine Flat analysis differs by at most 1.6 % of the peak.</p></li>
+<li><p>In the paper, the ground motion was applied by giving the dam face and the far end, which had only pressure DOFs, to the shared-surface form of <code class="docutils literal notranslate"><span class="pre">AcousticSolidLink</span></code>. Since July 2022 this form leaves out faces without displacement DOFs, so the same input now ends with an error. This case models the rigid dam as a solid strip with all nodes fixed and links it with <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code>.</p></li>
+<li><p>The paper-era reservoir models also applied the ground motion at the far end, which increased the error for short reservoirs. This case applies no ground motion at the far end.</p></li>
+<li><p>The paper-era Pine Flat input skipped the first 0.1 s of the ground acceleration record, so the current responses occur 0.1 s later than in the paper.</p></li>
+</ul>
+</section>
+<section id="input-files-and-running">
+<h2>4 Input Files and Running<a class="headerlink" href="#input-files-and-running" title="Link to this heading"></a></h2>
+<p>The inputs are in <code class="docutils literal notranslate"><span class="pre">Examples/C.6</span> <span class="pre">Infinite</span> <span class="pre">Reservoir</span> <span class="pre">and</span> <span class="pre">Pine</span> <span class="pre">Flat</span> <span class="pre">Dam</span></code>. Copy the inputs and the ground acceleration file <code class="docutils literal notranslate"><span class="pre">RSN765_LOMAP_G01090.AT2</span></code> to a working folder, then run. The reservoir inputs take the length <code class="docutils literal notranslate"><span class="pre">&lt;L&gt;</span></code>, the number of elements along the length <code class="docutils literal notranslate"><span class="pre">&lt;N&gt;</span></code> and the fluid damping ratio <code class="docutils literal notranslate"><span class="pre">&lt;XI&gt;</span></code> as parameters.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer reservoir-ac2d4.inp -p <span class="s2">"&lt;L&gt;=5000, &lt;N&gt;=500, &lt;XI&gt;=0.01"</span> -n 8 -s
+hfAnalyzer reservoir-farfield.inp -p <span class="s2">"&lt;L&gt;=5000, &lt;N&gt;=100, &lt;XI&gt;=0.01"</span> -n 8 -s
+hfAnalyzer pine-flat.inp -n 8 -s
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code> runs every analysis of the tables above. <code class="docutils literal notranslate"><span class="pre">Result/dam-reservoir-results.xlsx</span></code> holds the error tables and the resultant force and crest displacement histories of the figures.</p>
+</section>
+<section id="references">
+<h2>5 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Han, S.-W., Lee, J.H. (2021), Practical Numerical Model for Wave Propagation and Fluid-Structure Interaction in Infinite Fluid, <em>Journal of the Computational Structural Engineering Institute of Korea</em>, 34(6), 427-435. <a class="reference external" href="https://doi.org/10.7734/COSEIK.2021.34.6.427">https://doi.org/10.7734/COSEIK.2021.34.6.427</a></p></li>
+<li><p>Cho, J.-R. (1998), Seismic Response Analysis of Dam-Reservoir System Considering the Interaction between the Flexible Dam and the Compressible Impound Water, Master’s Thesis, Seoul National University.</p></li>
+<li><p>Westergaard, H.M. (1933), Water Pressures on Dams During Earthquakes, <em>Transactions of the American Society of Civil Engineers</em>, 98, 418-433.</p></li>
+<li><p>Guddati, M.N., Druskin, V., Vaziri Astaneh, A. (2016), Exponential Convergence through Linear Finite Element Discretization of Stratified Subdomains, <em>Journal of Computational Physics</em>, 322, 429-447.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.5-Concrete-Girder-Railway-Bridge.html" class="btn btn-neutral float-left" title="C.5 KTX Moving Load on High-Speed Railway Concrete Girder Bridges" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.7-Nonconformal-FSI-Tank.html" class="btn btn-neutral float-right" title="C.7 Fluid-Structure Interface on Nonconformal Meshes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

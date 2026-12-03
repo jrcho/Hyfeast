@@ -1,0 +1,297 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 Restart &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Tutorials/6-Restart.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7 Importing External Models" href="7-Import.html" />
+    <link rel="prev" title="5 Analysis with an AI Agent" href="5-AI-Agents.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Tutorials/6-Restart.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Tutorials/6-Restart.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Getting-Started.html">1. Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Beam-Cantilever.html">2. Beam Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Solid-Cantilever.html">3. Solid Cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Automation.html">4. Automation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-AI-Agents.html">5. AI Agents</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6. Restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-the-example">6.1 Prepare the example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#source-analysis-and-saved-points">6.2 Source analysis and saved points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-two-paths-from-the-cli">6.3 Create two paths from the CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#select-a-saved-state-in-hfstudio">6.4 Select a saved state in hfStudio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#continue-after-a-normal-stop">6.5 Continue after a normal stop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checks">6.6 Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="7-Import.html">7. Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-ParaView-Animation.html">8. ParaView Animation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">6 Restart</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="restart">
+<h1>6 Restart<a class="headerlink" href="#restart" title="Link to this heading"></a></h1>
+<p>This tutorial creates two analysis paths from saved states of a solid cantilever and continues a normally stopped analysis. For behavior and file rules, see <a class="reference external" href="../Finite-Element-Analysis/4-Restart-and-Continuation.html">Restart</a>.</p>
+<section id="prepare-the-example">
+<span id="prepare"></span><h2>6.1 Prepare the example<a class="headerlink" href="#prepare-the-example" title="Link to this heading"></a></h2>
+<p>Copy the following four files together from <code class="docutils literal notranslate"><span class="pre">Examples/Tutorials/6-Restart/</span></code> to a separate working folder, such as <code class="docutils literal notranslate"><span class="pre">D:\Work\Restart</span></code>. Generate results in that folder rather than in the original example folder.</p>
+<p class="caption-above"><strong>Table T.6.1</strong> Input files for the restart example</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restart-model.inp</span></code></p></td>
+<td><p>Shared solid cantilever model, included by other inputs; not a standalone analysis</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restart-base.inp</span></code></p></td>
+<td><p>Source calculation with 10 increments and requested saved points at 0.4 and 0.7</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restart-branches.inp</span></code></p></td>
+<td><p>Creates two new Steps from the source HDB</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restart-stop.inp</span></code></p></td>
+<td><p>Same model with 100 increments for stopping and continuation</p></td>
+</tr>
+</tbody>
+</table>
+<p>Prepare a command-line environment as described under <a class="reference external" href="../hfAnalyzer/3.1-Running.html#open-cli-shell">Opening a CLI shell</a>. Run the following commands in the working folder containing the four files.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d D:\Work\Restart
+</pre></div>
+</div>
+<p>The model is the 2.4 by 0.30 by 0.60 m concrete block of <a class="reference external" href="3-Solid-Cantilever.html">3 Solid Cantilever</a> (elastic modulus 30 GPa, Poisson’s ratio 0.2) with a finer mesh. <code class="docutils literal notranslate"><span class="pre">*ParametricModel,</span> <span class="pre">Type=Block3D,</span> <span class="pre">Name=Cantilever</span></code> divides X, Y and Z into 64, 8 and 16 parts, creating 8,192 <code class="docutils literal notranslate"><span class="pre">C3D8I</span></code> elements and 9,945 nodes. All nodes of the fixed face <code class="docutils literal notranslate"><span class="pre">Cantilever-NX</span></code> are fixed, and the free-end face <code class="docutils literal notranslate"><span class="pre">Cantilever-PX</span></code> carries a Z traction of -100 kPa. The face area is 0.30 × 0.60 = 0.18 m², so the total load is -18 kN. The displacement is read at node set <code class="docutils literal notranslate"><span class="pre">Tip</span></code>, the center of the free-end face selected with <code class="docutils literal notranslate"><span class="pre">*Nset,</span> <span class="pre">Type=Box</span></code>. Values use consistent N, m and s units.</p>
+<figure class="align-center" id="id1">
+<a class="tutorial-capture labelled-figure reference internal image-reference" href="../../Tutorials/media/T.6.1.png"><img alt="../_images/T.6.1.png" class="tutorial-capture labelled-figure" src="../../Tutorials/media/T.6.1.png" style="width: 47em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure T.6.1</strong> Solid cantilever model: fixed-end supports (left) and traction on the free-end face (right)</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Beam theory including shear deformation gives the tip displacement</p>
+<div class="math notranslate nohighlight">
+\[
+u_z=-\left(\frac{PL^3}{3EI_y}+\frac{PL}{\kappa GA}\right)=-(0.512+0.023)=-0.535\;\mathrm{mm},
+\qquad
+I_y=\frac{0.30\times0.60^3}{12},\;
+G=\frac{E}{2(1+\nu)},\;
+\kappa=\frac{5}{6}
+\]</div>
+<p>The analysis value, -0.5318 mm, differs from this by 0.6%. The comparisons below use the analysis values.</p>
+<p class="caption-above"><strong>Table T.6.2</strong> Tip Z displacement at each restart state</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Tip Z displacement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Source <code class="docutils literal notranslate"><span class="pre">Preload</span></code> saved point at 0.4</p></td>
+<td><p>-0.2127 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Completed source <code class="docutils literal notranslate"><span class="pre">Preload</span></code>, 18 kN</p></td>
+<td><p>-0.5318 mm</p></td>
+</tr>
+<tr class="row-even"><td><p>Completed <code class="docutils literal notranslate"><span class="pre">Reduced</span></code>, 9 kN</p></td>
+<td><p>-0.2659 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Completed <code class="docutils literal notranslate"><span class="pre">Increased</span></code>, 36 kN</p></td>
+<td><p>-1.0636 mm</p></td>
+</tr>
+</tbody>
+</table>
+<p>With this many elements, HDBs that store stress <code class="docutils literal notranslate"><span class="pre">S</span></code> are large. The source HDB takes about 80 MB, the HDB with the two new paths about 190 MB, and the whole tutorial about 0.5 GB.</p>
+</section>
+<section id="source-analysis-and-saved-points">
+<span id="source"></span><h2>6.2 Source analysis and saved points<a class="headerlink" href="#source-analysis-and-saved-points" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-base</span><span class="p">.</span><span class="n">inp</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>This creates <code class="docutils literal notranslate"><span class="pre">restart-base.hdb</span></code>. The relevant input is</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Step, Type=Static, Name=Preload
+ Uniform, 0.1, 10
+...
+*RestartPoint, Time=0.4, 0.7
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">...</span></code> markers abbreviate the explanation; run the supplied complete input. Converged states at 0.4 and 0.7 and final convergence are retained. Check the final displacement in <code class="docutils literal notranslate"><span class="pre">restart-base-Preload.prn</span></code>. The file lists node 5005 of <code class="docutils literal notranslate"><span class="pre">Tip</span></code>, and displacements are in m, so the final Z component -0.000531801 is -0.532 mm.</p>
+<p>To create the source in hfStudio, import <code class="docutils literal notranslate"><span class="pre">restart-base.inp</span></code> through <strong>File &gt; Import from File</strong>, save it as <code class="docutils literal notranslate"><span class="pre">restart-base.hdb</span></code> through <strong>File &gt; Save As</strong>, then run the analysis. If the CLI already created the HDB, open it to inspect the same results.</p>
+</section>
+<section id="create-two-paths-from-the-cli">
+<span id="cli-branches"></span><h2>6.3 Create two paths from the CLI<a class="headerlink" href="#create-two-paths-from-the-cli" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-branches</span><span class="p">.</span><span class="n">inp</span> <span class="n">-k</span>
+<span class="n">hfAnalyzer</span> <span class="nb">restart-branches</span><span class="p">.</span><span class="n">inp</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>The first command only checks parent states and the execution plan and may be omitted. The second validates the current input and runs the analysis to create <code class="docutils literal notranslate"><span class="pre">restart-branches.hdb</span></code>. If that output already exists, choose another name or preserve the previous job in a separate folder before running.</p>
+<p>The supplied input defines new loads <code class="docutils literal notranslate"><span class="pre">ReducedLoad</span></code> and <code class="docutils literal notranslate"><span class="pre">IncreasedLoad</span></code> and selects these parents:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=restart-base.hdb
+...
+*Step, Type=Static, Name=Reduced, Prev=0.4@Preload
+...
+*Step, Type=Static, Name=Increased, Prev=last@Preload
+</pre></div>
+</div>
+<p>Both Steps deactivate <code class="docutils literal notranslate"><span class="pre">TipLoad</span></code> and activate their new load. <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> starts at the source’s saved 0.4 point. <code class="docutils literal notranslate"><span class="pre">Increased</span></code> starts at its last saved state, 1.0. <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> is not the parent of <code class="docutils literal notranslate"><span class="pre">Increased</span></code>.</p>
+<p>Open <code class="docutils literal notranslate"><span class="pre">restart-branches.hdb</span></code> in hfStudio to inspect <code class="docutils literal notranslate"><span class="pre">Preload</span></code>, <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> and <code class="docutils literal notranslate"><span class="pre">Increased</span></code> together. Use <strong>Analysis &gt; View Restart Path…</strong> to inspect each branch’s parent boundary. The <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> path includes its parent only through 0.4, while ordinary <code class="docutils literal notranslate"><span class="pre">Preload</span></code> results still retain the source through 1.0.</p>
+<p>The example preserves the stored source analysis name, so text results for the new Steps are also named <code class="docutils literal notranslate"><span class="pre">restart-base-Reduced.prn</span></code> and <code class="docutils literal notranslate"><span class="pre">restart-base-Increased.prn</span></code>. Compare their final Z displacements with <a class="reference external" href="#prepare">section 6.1</a>. Changing the output HDB name does not automatically separate existing CSV/PRN paths.</p>
+</section>
+<section id="select-a-saved-state-in-hfstudio">
+<span id="gui-branch"></span><h2>6.4 Select a saved state in hfStudio<a class="headerlink" href="#select-a-saved-state-in-hfstudio" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">restart-base.hdb</span></code>. It has results, so it opens in postprocessing mode.</p></li>
+<li><p>In the <strong>Load</strong> panel, enter name <code class="docutils literal notranslate"><span class="pre">ReducedLoad</span></code>, type <code class="docutils literal notranslate"><span class="pre">SurfaceDistributed</span></code> and <code class="docutils literal notranslate"><span class="pre">Cantilever-PX,</span> <span class="pre">Traction,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">-50000</span></code>, then <strong>Apply</strong>.</p></li>
+<li><p>In the <strong>Step</strong> panel, create a new Step named <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> of type <code class="docutils literal notranslate"><span class="pre">Static</span></code>. In the <strong>Prev</strong> row choose <code class="docutils literal notranslate"><span class="pre">[0.4]</span> <span class="pre">&#64;</span> <span class="pre">[Preload]</span></code>, enter the body of the <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> Step from <code class="docutils literal notranslate"><span class="pre">restart-branches.inp</span></code> (increments, deactivating <code class="docutils literal notranslate"><span class="pre">TipLoad</span></code>, activating <code class="docutils literal notranslate"><span class="pre">ReducedLoad</span></code>, outputs) and <strong>Apply</strong>. The Model Tree shows <code class="docutils literal notranslate"><span class="pre">Reduced*</span> <span class="pre">(Static)</span></code>. Omit the <code class="docutils literal notranslate"><span class="pre">Increased</span></code> Step and its load for this exercise.</p></li>
+<li><p>If needed, use <strong>Check Model</strong> on the toolbar and confirm that Output shows <code class="docutils literal notranslate"><span class="pre">Restart</span> <span class="pre">plan:</span> <span class="pre">Reduced</span> <span class="pre">-</span> <span class="pre">run</span> <span class="pre">from</span> <span class="pre">0.4&#64;Preload</span></code>. This check may be omitted.</p></li>
+<li><p>Press <strong>Restart</strong> (the branch) on the toolbar and set the output HDB to <code class="docutils literal notranslate"><span class="pre">D:\Work\Restart\restart-gui.hdb</span></code> to avoid collisions with the CLI exercise. The Restart input is saved as <code class="docutils literal notranslate"><span class="pre">restart-gui.inp</span></code> next to it.</p></li>
+<li><p>When the new HDB opens, check its <code class="docutils literal notranslate"><span class="pre">Reduced</span></code> results for a tip Z displacement of -0.266 mm.</p></li>
+</ol>
+<p>Both CLI and GUI preserve the source HDB and calculate the new Step in a separate HDB. Do not redefine loads or Steps already present in the source under the same names.</p>
+</section>
+<section id="continue-after-a-normal-stop">
+<span id="continue"></span><h2>6.5 Continue after a normal stop<a class="headerlink" href="#continue-after-a-normal-stop" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-stop</span><span class="p">.</span><span class="n">inp</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>While it is running, press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> once to request a normal stop and wait for saving and exit. Request the stop before the calculation finishes. This input takes tens of seconds depending on the PC. Pressing it after the 0.4 saved point makes the stop position easy to check. If it finishes first, run the same command again; an ordinary inp run overwrites the existing <code class="docutils literal notranslate"><span class="pre">restart-stop.hdb</span></code>. A normally stopped run returns exit code 1 because calculation is incomplete; <code class="docutils literal notranslate"><span class="pre">Stopped</span> <span class="pre">normally;</span> <span class="pre">saved</span> <span class="pre">state</span> <span class="pre">preserved.</span></code> in <code class="docutils literal notranslate"><span class="pre">restart-stop.log</span></code> identifies a normally saved stop. <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">-hdb-view</span> <span class="pre">restart-stop.hdb</span></code> shows <code class="docutils literal notranslate"><span class="pre">Preload</span></code> with a state other than <code class="docutils literal notranslate"><span class="pre">state=completed</span></code> and lists the stop position among the saved positions.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">hfAnalyzer</span> <span class="nb">restart-stop</span><span class="p">.</span><span class="n">hdb</span> <span class="n">-k</span>
+<span class="n">hfAnalyzer</span> <span class="nb">restart-stop</span><span class="p">.</span><span class="n">hdb</span> <span class="n">-o</span> <span class="nb">restart-resumed</span> <span class="n">-n</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>The remaining increments run in <code class="docutils literal notranslate"><span class="pre">restart-resumed.hdb</span></code>; stopped <code class="docutils literal notranslate"><span class="pre">restart-stop.hdb</span></code> is preserved. Final tip Z displacement is -0.532 mm, matching uninterrupted completion. External text output updates <code class="docutils literal notranslate"><span class="pre">restart-stop-Preload.prn</span></code>.</p>
+<p>In hfStudio, import <code class="docutils literal notranslate"><span class="pre">restart-stop.inp</span></code>, save it as an HDB and run it. During execution, click the stop button and wait for saving. Confirm <strong>Stopped</strong>, then use <strong>Continue HDB Analysis</strong> to continue the same analysis. Save as another HDB before continuation if a separate working copy is needed.</p>
+<p>Running <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span> <span class="pre">restart-resumed.hdb</span></code> on the completed HDB neither calculates nor changes the HDB. If forced termination leaves a working file, follow <a class="reference external" href="../Finite-Element-Analysis/4-Restart-and-Continuation.html#files-and-status">temporary HDB handling</a>.</p>
+</section>
+<section id="checks">
+<h2>6.6 Checks<a class="headerlink" href="#checks" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Are the source HDB and the new-path output HDB distinct?</p></li>
+<li><p>Do the two new Steps select 0.4 and the last saved point respectively?</p></li>
+<li><p>Have you distinguished the ancestor prefix in <code class="docutils literal notranslate"><span class="pre">View</span> <span class="pre">Restart</span> <span class="pre">Path...</span></code> from the full ordinary Step results?</p></li>
+<li><p>Does continuation reach the same final displacement as uninterrupted calculation?</p></li>
+<li><p>Have you checked the external PRN paths retained independently of the output HDB name?</p></li>
+</ul>
+<p>See <a class="reference external" href="../Finite-Element-Analysis/4-Restart-and-Continuation.html">Restart</a> for behavior, support and source preservation, and <a class="reference external" href="../FE-Commands/16-Modelling.html#restart">*Restart</a> and <a class="reference external" href="../FE-Commands/14-Step.html#restart-point">*RestartPoint</a> for input options.</p>
+<p><a class="reference external" href="7-Import.html">7 Importing External Models</a> uses the MGT and Abaqus examples in the Tutorials folder to inspect and save imported models.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="5-AI-Agents.html" class="btn btn-neutral float-left" title="5 Analysis with an AI Agent" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="7-Import.html" class="btn btn-neutral float-right" title="7 Importing External Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

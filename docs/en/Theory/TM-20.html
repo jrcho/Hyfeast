@@ -1,0 +1,1763 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-20 Uniaxial Concrete &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-20.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-21 Uniaxial Steel Models" href="TM-21.html" />
+    <link rel="prev" title="TM-19 Concrete Plastic Damage Model" href="TM-19.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-20.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-20.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-20 Uniaxial Concrete</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">20.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mechanical-model">20.2 Mechanical Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">20.2.1 Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compressive-behavior-of-concrete">20.2.2 Compressive behavior of concrete</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#tensile-behavior-of-concrete">20.2.3 Tensile behavior of concrete</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#time-dependent-model">20.3 Time-Dependent Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">20.3.1 Overview</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#numerical-integration-of-creep-strain">20.3.2 Numerical integration of creep strain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#treatment-of-aging">20.3.3 Treatment of aging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#integration-of-the-time-dependent-concrete-model">20.3.4 Integration of the time-dependent concrete model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#concrete-models-by-design-standard">20.4 Concrete Models by Design Standard</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ec2">20.4.1 EC2</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#kds">20.4.2 KDS</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#aci">20.4.3 ACI</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#model-verification">20.5 Model Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">20.6 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-20 Uniaxial Concrete</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-20-uniaxial-concrete">
+<h1>TM-20 Uniaxial Concrete<a class="headerlink" href="#tm-20-uniaxial-concrete" title="Link to this heading"></a></h1>
+<!-- Source: TM-20.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T11:31:17.967875Z -->
+<section id="overview">
+<span id="201-overview"></span><h2>20.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Concrete exhibits both plasticity and viscoelasticity and is widely used in reinforced structures. This chapter describes two uniaxial material models for nonlinear beam elements. UGeneric represents a range of mechanical responses including plasticity. UConcrete extends UGeneric to include time-dependent effects such as creep, drying shrinkage, and aging.</p>
+</section>
+<section id="mechanical-model">
+<span id="202-mechanical-model"></span><h2>20.2 Mechanical Model<a class="headerlink" href="#mechanical-model" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="2021-overview"></span><h3>20.2.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 20.1</strong> shows typical compressive and tensile failure envelopes. The strain <span class="math notranslate nohighlight">\(\varepsilon_{co}\)</span> at compressive strength <span class="math notranslate nohighlight">\(f_{co}\)</span> is about 0.002, and the ultimate strain <span class="math notranslate nohighlight">\(\varepsilon_{cu}\)</span> is typically 0.003–0.004. Tensile strength is about one tenth of compressive strength. The corresponding strain follows from the initial slope. After peak tension the stress–strain curve exhibits strain softening as shown.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image001.png"><img alt="" src="../../Theory/media/TM-20/image001.png" style="width: 43em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.1</strong> Failure envelope of concrete</p>
+<p>Hoops or spiral reinforcement provide ductility to reinforced concrete columns under earthquake loading. A beam element with a uniaxial material model along its axis cannot represent transverse bars directly. Instead, use a concrete envelope incorporating the lateral confining pressure. <strong class="tm-ref">Figure 20.2</strong> shows the resulting increase in strength and ductility.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image002.png"><img alt="" src="../../Theory/media/TM-20/image002.png" style="width: 51.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.2</strong> Failure envelope of confined concrete</p>
+<p><strong class="tm-ref">Figure 20.3</strong> shows unloading and reloading. Compression tests show hysteretic energy dissipation as illustrated. In both tension and compression, damage reduces the unloading/reloading stiffness within the envelope below its initial value.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image003.png"><img alt="" src="../../Theory/media/TM-20/image003.png" style="width: 43.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.3</strong> Unloading and reloading of concrete</p>
+<p>UGeneric defines tensile and compressive responses independently. The user combines an envelope and unloading/reloading rule in each direction to describe simple plasticity, secant unloading, or plastic damage with a separate inelastic function. Define compressive and tensile failure envelopes and corresponding plastic strain functions in terms of total strain. Monotonic loading follows the envelopes (<strong class="tm-ref">Figure 20.4</strong>). For unloading or reloading, join the current envelope point (<span class="math notranslate nohighlight">\((\varepsilon_{cun},\sigma_{cun})\)</span> or <span class="math notranslate nohighlight">\((\varepsilon_{tun},\varepsilon_{cun})\)</span> at strain <span class="math notranslate nohighlight">\(\varepsilon_{cun}\)</span> or <span class="math notranslate nohighlight">\(\varepsilon_{tun}\)</span>) to the zero-stress point at the prescribed plastic strain (<span class="math notranslate nohighlight">\(\varepsilon_{cpl}\)</span> or <span class="math notranslate nohighlight">\(\varepsilon_{tpl}\)</span>). Damage reduces this slope below the initial slope. Under cyclic loading (<strong class="tm-ref">Figure 20.5</strong>), the response is elastic up to the yield value corresponding to the plastic strain and thereafter follows the envelope.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image004.png"><img alt="" src="../../Theory/media/TM-20/image004.png" style="width: 45em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.4</strong> Unloading and reloading of UGeneric model</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image005.png"><img alt="" src="../../Theory/media/TM-20/image005.png" style="width: 43.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.5</strong> Cyclic loading of UGeneric model</p>
+<p>UGeneric is a simplified plastic damage model. Concrete damage plasticity uses compressive plastic strain <span class="math notranslate nohighlight">\(\varepsilon_{cpl}\)</span> and tensile plastic strain <span class="math notranslate nohighlight">\(\varepsilon_{tpl}\)</span> as internal variables. UGeneric uses the corresponding <span class="math notranslate nohighlight">\(\varepsilon_{cun}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{tun}\)</span> instead. This recasts the update as a path search based on the current strain increment while retaining the underlying model.</p>
+<p>UGeneric supports plastic, damage-plastic, and secant unloading/reloading. In the secant rule (<strong class="tm-ref">Figure 20.6</strong>), unloading and reloading follow a straight line to the origin of the tensile or compressive branch. <strong class="tm-ref">Figure 20.7</strong> combines compressive damage-plastic response with tensile secant response.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image006.png"><img alt="" src="../../Theory/media/TM-20/image006.png" style="width: 39.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.6</strong> Secant unloading and reloading of UGeneric model</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image007.png"><img alt="" src="../../Theory/media/TM-20/image007.png" style="width: 44em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.7</strong> Damage plastic unloading/reloading in compression and secant unloading/reloading in tension</p>
+</section>
+<section id="compressive-behavior-of-concrete">
+<span id="2022-compressive-behavior-of-concrete"></span><h3>20.2.2 Compressive behavior of concrete<a class="headerlink" href="#compressive-behavior-of-concrete" title="Link to this heading"></a></h3>
+<p>HYFEAST describes compression by a failure envelope and a plastic strain curve. Hognestad and EC2 primarily define the envelope. MPP provides both the envelope and its corresponding plastic strain curve.</p>
+<section id="definition-of-elastic-modulus">
+<h4>Definition of elastic modulus<a class="headerlink" href="#definition-of-elastic-modulus" title="Link to this heading"></a></h4>
+<p>Design codes generally define Ec as a secant from the origin to about 40–50% of compressive strength. The initial tangent of the actual curve is typically 5–20% greater. EC2 explicitly distinguishes the two, while ACI does not introduce a separate initial tangent modulus. Tension is commonly modeled as linear up to tensile strength using Ec. Direct application of the EC2 approach therefore gives different initial tensile and compressive slopes (<strong class="tm-ref">Figure 20.8(a)</strong>). Multiaxial concrete models also require a consistent initial elastic range in compression. HYFEAST defines Ec as the secant modulus at 40% of compressive strength fco. The original nonlinear initial envelope can be retained or replaced up to 0.4 fco by a straight line of slope Ec. The latter is the HYFEAST default (<strong class="tm-ref">Figure 20.8(b)</strong>).</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image008.png"><img alt="" src="../../Theory/media/TM-20/image008.png" style="width: 51.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.8</strong> Linearization of early part of compressive envelope</p>
+</section>
+<section id="hognestad-model">
+<span id="1-hognestad-model"></span><h4>(1) Hognestad model<a class="headerlink" href="#hognestad-model" title="Link to this heading"></a></h4>
+<p>The Hognestad model (Kim, 1999; Kang, 1989) defines the compressive envelope in three regions (<strong class="tm-ref">Figure 20.9</strong>) as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td rowspan="3"></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = f_{co}\left\lbrack \ 2\frac{\varepsilon{}_{c}}{\varepsilon{}_{co}} - (\frac{\varepsilon{}_{c}}{\varepsilon{}_{co}})^{2} \right\rbrack\ \ \ for\ \ \ \varepsilon{}_{c} &lt; \varepsilon{}_{co}&#92;)</span></td>
+<td rowspan="3" class="equation-number">(20.1)</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = f_{co} - 0.15f_{co}\frac{\varepsilon{} - \varepsilon{}_{co}}{\varepsilon{}_{20} - \varepsilon{}_{co}}\ \ \ for\ \ \ \varepsilon{}_{co} &lt; \varepsilon{}_{c} &lt; \varepsilon{}_{20}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = 0.85f_{co}\ \ \ \ for\ \ \ \varepsilon{}_{20} &lt; \varepsilon{}_{c} &lt; \varepsilon{}_{cu}&#92;)</span></td>
+</tr>
+</table>
+</div><p><a class="reference internal" href="../../Theory/media/TM-20/image009.png"><img alt="" src="../../Theory/media/TM-20/image009.png" style="width: 35.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.9</strong> Hognestad’s failure envelope</p>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span> is the strain at compressive strength <span class="math notranslate nohighlight">\(f_{co}\)</span>. SPCFRAME (Kang, 1989) uses defaults <span class="math notranslate nohighlight">\(\varepsilon_{cu} = 0.0031\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{20} = 0.003\)</span>. Differentiating with respect to <span class="math notranslate nohighlight">\(\varepsilon{}_{c} &lt; \varepsilon{}_{co}\)</span> gives the initial modulus</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = \frac{2f_{co}}{\varepsilon{}_{co}}
+
+\]</div><span class="equation-number">(20.2)</span></div>
+<p>The strain <span class="math notranslate nohighlight">\(\varepsilon{}_{0.4}\)</span> at 0<span class="math notranslate nohighlight">\(.4f_{co}\)</span> and the secant modulus are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{0.4} = \left( 1 - \sqrt{0.6} \right)\varepsilon{}_{co}
+
+\]</div><span class="equation-number">(20.3)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = \frac{(1 - \sqrt{0.6})}{0.2}E_{c} \approx 1.127E_{c}
+
+\]</div><span class="equation-number">(20.4)</span></div>
+<p>To obtain <span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span> from Ec, use</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{co} = \frac{2f_{co}}{E_{ci}} = \frac{0.4f_{co}}{(1 - \sqrt{0.6})E_{c}}
+
+\]</div><span class="equation-number">(20.5)</span></div>
+</section>
+<section id="ec2-model">
+<span id="2-ec2-model"></span><h4>(2) EC2 model<a class="headerlink" href="#ec2-model" title="Link to this heading"></a></h4>
+<p>EC2 and KDS LSD use models influenced by the FIB formulation (CEB-FIP, 1991; fib, 1999). The FIB curve approaches zero smoothly on its descending branch, while EC2 stops at the ultimate strain (<strong class="tm-ref">Figure 20.10</strong>). HYFEAST supports the EC2 envelope</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c} = f_{cm}\left\lbrack \frac{k(\frac{\varepsilon_{c}}{\varepsilon_{co}}) - (\frac{\varepsilon_{c}}{\varepsilon_{co}})^{2}}{1 + (k - 2)\left( \frac{\varepsilon_{c}}{\varepsilon_{co}} \right)} \right\rbrack\ for\ \varepsilon{}_{c} \leq \varepsilon{}_{cu}
+
+\]</div><span class="equation-number">(20.6)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+k = \frac{E_{ci}}{E_{\sec}} = \frac{E_{ci}\varepsilon_{co}}{f_{cm}}
+
+\]</div><span class="equation-number">(20.7)</span></div>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image010.png"><img alt="" src="../../Theory/media/TM-20/image010.png" style="width: 47em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.10</strong> Failure envelopes of FIB and EC2</p>
+<figure class="align-center" id="id14">
+<a class="reference internal image-reference" href="../../Theory/media/TM-20/image011.png"><img alt="../_images/image0118.png" src="../../Theory/media/TM-20/image011.png" style="width: 28em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure 20.11</strong> Characteristic strains on the concrete stress–strain curve</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The peak strain and strength are <span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span> and <span class="math notranslate nohighlight">\(f_{cm}\)</span>, the initial slope is <span class="math notranslate nohighlight">\(\varepsilon{}_{cu}E_{ci}\)</span>, and <span class="math notranslate nohighlight">\(E_{\sec}\)</span> is the secant slope corresponding to <span class="math notranslate nohighlight">\(f_{cm}\)</span>. Differentiating the curve gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = \frac{{df}_{c}}{d\varepsilon{}_{c}}(\varepsilon{}_{c} = 0) = \frac{f_{cm}}{\varepsilon{}_{co}}k = E_{\sec}k
+
+\]</div><span class="equation-number">(20.8)</span></div>
+<p>Both EC2 and KDS LSD provide <span class="math notranslate nohighlight">\(E_{c}\)</span> as a secant at 0.4 fcm. EC2 assumes <span class="math notranslate nohighlight">\(1.05E_{c}\)</span> for the initial slope and KDS LSD assumes <span class="math notranslate nohighlight">\(1.1E_{c}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{0.4} = \frac{0.6k + 0.8 - \sqrt{(0.6k + 0.8)^{2} - 1.6}}{2}\varepsilon{}_{co}
+
+\]</div><span class="equation-number">(20.9)</span></div>
+</section>
+<section id="mpp-model">
+<span id="3-mpp-model"></span><h4>(3) MPP model<a class="headerlink" href="#mpp-model" title="Link to this heading"></a></h4>
+<p>Mander, Priestley, and Park (1988a) proposed a concrete model accounting for core confinement by transverse reinforcement in columns. In <strong class="tm-ref">Figure 20.12</strong> the lower curve represents unconfined concrete and the upper curve shows the increase in strength with confinement.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image012.png"><img alt="" src="../../Theory/media/TM-20/image012.png" style="width: 46.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.12</strong> Failure envelopes of MPP Model</p>
+<p>A single stress–strain expression applies with or without confinement:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c} = \frac{f_{cc}xr}{r - 1 + x^{r}}
+
+\]</div><span class="equation-number">(20.10)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+x = \frac{\varepsilon{}_{c}}{\varepsilon{}_{cc}},\ \ \varepsilon{}_{cc} = \varepsilon{}_{co}\left\lbrack 1 + 5\left( \frac{f_{cc}}{f_{co}} - 1. \right) \right\rbrack,E_{\sec} = \frac{f_{ccp}}{\varepsilon{}_{ccp}},\ r = \frac{E_{ci}}{E_{ci} - E_{\sec}\ }
+
+\]</div><span class="equation-number">(20.11)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(f_{co}\)</span> and <span class="math notranslate nohighlight">\(f_{cc}\)</span> are the unconfined and confined compressive strengths. Without confinement, the latter equals <span class="math notranslate nohighlight">\(f_{co}\)</span>. The strains <span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon{}_{cc}\)</span> correspond to <span class="math notranslate nohighlight">\(f_{co}\)</span> and <span class="math notranslate nohighlight">\(f_{cc}\)</span>. Typically <span class="math notranslate nohighlight">\(\varepsilon_{co}\)</span> is 0.002. The maximum strain is <span class="math notranslate nohighlight">\(\varepsilon{}_{cu}\)</span>. The spalling strain <span class="math notranslate nohighlight">\(\varepsilon{}_{sp}\)</span> for cover outside the confining reinforcement is at least <span class="math notranslate nohighlight">\(2\varepsilon_{co}\)</span>. Differentiating Eq. (1.5) shows that confined and unconfined concrete have the same initial modulus.</p>
+<p>To account for confinement, determine <span class="math notranslate nohighlight">\(f_{ccp}\)</span>. For a circular section with confining pressure <span class="math notranslate nohighlight">\(f_{l}\)</span>, calculate <span class="math notranslate nohighlight">\(f_{ccp}\)</span> by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cc} = f_{co}\left( - 1.254 + 2.254\sqrt{1 + 7.94\frac{f_{l}}{f_{co}}} - 2\frac{f_{l}}{f_{co}} \right)
+
+\]</div><span class="equation-number">(20.12)</span></div>
+<p>See Mander et al. (1988a) for confinement pressure and the determination of <span class="math notranslate nohighlight">\(f_{l}\)</span> and <span class="math notranslate nohighlight">\(f_{ccp}\)</span> for individual section shapes.</p>
+<p>MPP defines cyclic compression unloading and reloading with energy dissipation as in <strong class="tm-ref">Figure 20.13</strong>. The present plastic damage model assumes the same slope on unloading and reloading. The corresponding plastic strain is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{cpl} = max(0,\varepsilon{}_{un} - \frac{(\varepsilon{}_{un} - \varepsilon{}_{a})f_{un}}{f_{un} - E_{c}\varepsilon{}_{a}})
+
+\]</div><span class="equation-number">(20.13)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{a} = max(\frac{\varepsilon_{cc}}{\varepsilon_{cc} + \varepsilon_{un}},\frac{0.09\varepsilon_{un}}{\varepsilon_{cc}})\sqrt{\varepsilon_{un}\varepsilon_{cc}}
+
+\]</div><span class="equation-number">(20.14)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\varepsilon{}_{un}\)</span> and <span class="math notranslate nohighlight">\(f_{un}\)</span> denote the most recent unloading point.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image013.png"><img alt="" src="../../Theory/media/TM-20/image013.png" style="width: 50em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.13</strong> Loading and unloading of MPP Model</p>
+<p>Given the unconfined secant modulus <span class="math notranslate nohighlight">\(E_{c}\)</span>, determine <span class="math notranslate nohighlight">\(E_{ci}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{0.4}\)</span> for the unconfined model by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td>Set <span class="math notranslate nohighlight">&#92;(x_{0.4} = \frac{\varepsilon_{0.4}}{\varepsilon_{co}} = \frac{0.4E_{\sec}}{E_{c}};\ \ E_{\sec} = \frac{f_{co}}{\varepsilon_{co}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Solve }r\ ;\ 0.4 = \frac{x_{0.4}r}{r - 1 + {x_{0.4}}^{r}}\ \ \text{with }1 \leq r &lt; \infty&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Set }\varepsilon_{0.4} = x_{0.4}\varepsilon_{co},\ \text{  }E_{ci} = \frac{r}{r - 1}E_{\sec}&#92;)</span></td>
+<td class="equation-number">(20.15)</td>
+</tr>
+</table>
+</div><p>For a stable bisection solution for r, use the following bounded transformation with s in [0, 1].</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+s = \frac{r - 1}{r}
+
+\]</div><span class="equation-number">(20.16)</span></div>
+<p>For confined concrete, assume the same initial modulus as obtained for the unconfined material. The procedure is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\text{Set }r = \frac{E_{ci}}{E_{ci} - E_{\sec}\ };\ \ E_{\sec} = \frac{f_{cc}}{\varepsilon_{cc}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Solve }x_{0.4}\ ;\ 0.4 = \frac{x_{0.4}r}{r - 1 + {x_{0.4}}^{r}}\text{  with }0 \leq x_{0.4} \leq 1&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Set  }\varepsilon_{0.4} = x_{0.4}\varepsilon_{cc},\ \text{  }E_{c} = \frac{0.4f_{cc}}{\varepsilon_{0.4}}&#92;)</span></td>
+<td class="equation-number">(20.17)</td>
+</tr>
+</table>
+</div><p>Here bisection can be applied directly to <span class="math notranslate nohighlight">\(x_{0.4}\)</span>.</p>
+</section>
+<section id="parabolarectangle-model">
+<span id="4-parabolarectangle-model"></span><h4>(4) Parabola–rectangle model<a class="headerlink" href="#parabolarectangle-model" title="Link to this heading"></a></h4>
+<p>EC2 gives a compressive design curve for section calculations, comprising a rising parabola and a horizontal plateau. KDS and KDS LSD use the same form under EC2 influence. The curve is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{c} = \alpha f_{ck}\left\lbrack 1 - \left( 1 - \frac{\varepsilon_{c}}{\varepsilon_{0}} \right)^{n} \right\rbrack\quad\quad 0 \leq \varepsilon_{c} \leq \varepsilon_{0}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{c} = f_{co}\quad\quad\varepsilon_{co} \leq \varepsilon_{c} \leq \varepsilon_{u}&#92;)</span></td>
+<td class="equation-number">(20.18)</td>
+</tr>
+</table>
+</div><p>The definitions of <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{co}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{u}\)</span>, and <span class="math notranslate nohighlight">\(n\)</span> depend on the code. The parabola–rectangle curve provides a stress distribution for section resistance and is independent of the elastic modulus specified elsewhere in the code. Its initial or secant slope therefore does not define <span class="math notranslate nohighlight">\(E_{c}\)</span> or <span class="math notranslate nohighlight">\(E_{ci}\)</span>.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image014.png"><img alt="" src="../../Theory/media/TM-20/image014.png" style="width: 51.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.14</strong> Parabola-Rectangle envelope for sectional analysis</p>
+<p>For KDS and KDS LSD, use</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = 0.85\text{   for KDS}
+
+\]</div><span class="equation-number">(20.19)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = 0.85\phi_{c}\text{   for KDS-LSD}
+
+\]</div><span class="equation-number">(20.20)</span></div>
+<p>The limit-state material factor <span class="math notranslate nohighlight">\(\phi_{c}\)</span> is 0.65 for ultimate load combinations and 1.0 for extreme-event, service, and fatigue combinations. For <span class="math notranslate nohighlight">\(f_{ck} \leq 40\ MPa\)</span>, use the following remaining coefficients.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+n = 2.0,\ \varepsilon_{co} = 0.002,\ \varepsilon_{cu} = 0.0033
+
+\]</div><span class="equation-number">(20.21)</span></div>
+<p>For <span class="math notranslate nohighlight">\(40 &lt; f_{ck} \leq 90\ MPa\)</span>, use</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(n = 1.2 + 1.5\left( \frac{100 - f_{ck}}{60} \right)^{4}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{co} = \max\left\lbrack 0.002,\ 0.002 + \frac{f_{ck} - 40}{100000} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{cu} = \min\left\lbrack 0.0033,0.0033 - \frac{f_{ck} - 40}{100000} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.22)</td>
+</tr>
+</table>
+</div><p>EC2 also uses limit state design and applies the strength as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = \frac{\alpha_{cc}}{\gamma_{C}}
+
+\]</div><span class="equation-number">(20.23)</span></div>
+<p>The nationally determined factor <span class="math notranslate nohighlight">\(\alpha_{cc}\)</span>, between 0.8 and 1.0, accounts for adverse long-term effects on compressive strength. KDS corresponds to <span class="math notranslate nohighlight">\(\alpha_{cc} = 0.85\)</span>. The partial safety factor <span class="math notranslate nohighlight">\(\gamma_{C}\)</span> corresponds to the reciprocal of the KDS LSD material factor <span class="math notranslate nohighlight">\(\phi_{c}\)</span>. Use 1.5 for persistent and transient situations and 1.2 for accidental situations.</p>
+<p>For <span class="math notranslate nohighlight">\(f_{ck} \leq 50\ MPa\)</span>, use the following remaining coefficients.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+n = 2.0,\ \varepsilon_{co} = 0.002,\ \varepsilon_{cu} = 0.0035
+
+\]</div><span class="equation-number">(20.24)</span></div>
+<p>For <span class="math notranslate nohighlight">\(50 &lt; f_{ck} \leq 90\ MPa\)</span>, use</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(n = 1.4 + 23.4\left( \frac{90 - f_{ck}}{100} \right)^{4}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{co} = \left\lbrack 2.0 + 0.085\left( f_{ck} - 50 \right)^{0.53} \right\rbrack*0.001&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{cu} = \left\lbrack 2.6 + 35\left( \frac{90 - f_{ck}}{100} \right)^{4} \right\rbrack*0.001&#92;)</span></td>
+<td class="equation-number">(20.25)</td>
+</tr>
+</table>
+</div></section>
+</section>
+<section id="tensile-behavior-of-concrete">
+<span id="2023-tensile-behavior-of-concrete"></span><h3>20.2.3 Tensile behavior of concrete<a class="headerlink" href="#tensile-behavior-of-concrete" title="Link to this heading"></a></h3>
+<section id="id2">
+<span id="1-overview"></span><h4>(1) Overview<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>Concrete softens in tension after reaching tensile strength. In a finite element model, the meaning of the softening curve depends on whether it represents plain concrete alone or concrete interacting with reinforcement. Choose the curve accordingly.</p>
+<section id="tensile-model-for-plain-concrete">
+<h5>Tensile model for plain concrete<a class="headerlink" href="#tensile-model-for-plain-concrete" title="Link to this heading"></a></h5>
+<p>In plain or lightly reinforced concrete, a single crack can continue to open and dissipate energy. After cracking (<strong class="tm-ref">Figure 20.15</strong>), the crack follows a stress–opening relation while surrounding uncracked concrete unloads elastically. The area under this curve is the fracture energy <span class="math notranslate nohighlight">\(G_{F}\)</span>. Both the curve and fracture energy are measurable material properties. A smeared crack model converts the relation to a stress–strain law representing the cracked zone and surrounding concrete.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image015.png"><img alt="" src="../../Theory/media/TM-20/image015.png" style="width: 55.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.15</strong> Crack behavior of plain concrete (Maekawa et al., 2003)</p>
+<p>The finite element stress–strain relation must depend on element size to preserve the dissipated energy. A common method sets the area of the softening portion of the average stress–strain curve to the fracture energy <span class="math notranslate nohighlight">\(G_{F}\)</span> divided by the element characteristic length (Oliver, 1989). <strong class="tm-ref">Figure 20.16</strong> illustrates the relation</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{f_{t}(\varepsilon)d\,\varepsilon} = \frac{G_{F}}{l_{c}}
+
+\]</div><span class="equation-number">(20.26)</span></div>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image016.png"><img alt="" src="../../Theory/media/TM-20/image016.png" style="width: 46em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.16</strong> Tensile softening curve corresponding to the finite element length</p>
+<p>Possible definitions of characteristic or reference length <span class="math notranslate nohighlight">\(l_{c}\)</span> include an element dimension or an equivalent length based on area or volume (<span class="math notranslate nohighlight">\(\sqrt{A}\)</span> or <span class="math notranslate nohighlight">\(\sqrt[3]{V}\)</span>). Other choices use integration-point spacing or a length derived from the area represented by each integration point.</p>
+</section>
+<section id="tensile-model-for-reinforced-concrete">
+<h5>Tensile model for reinforced concrete<a class="headerlink" href="#tensile-model-for-reinforced-concrete" title="Link to this heading"></a></h5>
+<p>In adequately reinforced concrete, the softening curve can include load transfer to surrounding reinforcement after cracking. In the tension member of <strong class="tm-ref">Figure 20.17(a)</strong>, the bars cause multiple cracks to form. Bar stress peaks at cracks and decreases between them. Concrete stress vanishes at the cracks, while concrete between cracks transfers stress through bond and remains elastic. This contribution of cracked reinforced concrete to tensile stiffness is called tension stiffening.</p>
+<p>When concrete retains tensile stress after cracking, represent the bars by an average stress law with a reduced yield strength and a suitable post-yield slope replacing the yield plateau. <strong class="tm-ref">Figure 20.17(b)</strong> gives an example from Maekawa et al. (2003).</p>
+<div class="theory-table"><table>
+<tr>
+<td><img src="../../Theory/media/TM-20/image017.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+<td><img src="../../Theory/media/TM-20/image018.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.17</strong> Tension stiffening</p>
+</section>
+</section>
+<section id="maekawa-model">
+<span id="2-maekawa-model"></span><h4>(2) Maekawa model<a class="headerlink" href="#maekawa-model" title="Link to this heading"></a></h4>
+<p>Maekawa et al. (2003) proposed the following power law for plain-concrete tension softening and reinforced-concrete tension stiffening (<strong class="tm-ref">Figure 20.18</strong>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma = f_{t}(\frac{\varepsilon_{tu}}{\varepsilon_{t}})^{c}
+
+\]</div><span class="equation-number">(20.27)</span></div>
+<p>The parameter <span class="math notranslate nohighlight">\(c\)</span> controls the shape. For plain concrete determine it from fracture energy and element characteristic length by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{\sigma_{t}d\varepsilon_{t} = \int_{}^{}{f_{t}(\frac{\varepsilon_{tu}}{\varepsilon_{t}})^{c}d\varepsilon_{t} = \frac{G_{F}}{l_{r}}}}
+
+\]</div><span class="equation-number">(20.28)</span></div>
+<p>With integration limits [0, 1], the left side becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{\sigma_{t}d\varepsilon_{t} = \left\{ \begin{matrix} \frac{1}{2}\varepsilon_{cr}f_{cr} + \frac{f_{cr}{\varepsilon_{cr}}^{c}}{(1 - c)} - \frac{f_{cr}\varepsilon_{cr}}{1 - c}, &amp; \ \ c \neq 1 \\ \frac{1}{2}\varepsilon_{cr}f_{cr} - f_{cr}\varepsilon_{cr}ln(\varepsilon_{cr}), &amp; \ \ c = 1 \end{matrix} \right.\ }
+
+\]</div><span class="equation-number">(20.29)</span></div>
+<p>As <span class="math notranslate nohighlight">\(c \rightarrow 1\)</span> in the first expression, it approaches the second continuously. Equation (1.23) determines c. The expression has a removable singularity at c = 1 that complicates Newton iteration. Bisection works under the condition</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{G_{F}}{l_{r}}\  &gt; \frac{1}{2}\varepsilon_{cr}f_{cr}
+
+\]</div><span class="equation-number">(20.30)</span></div>
+<p>An initial bisection bracket of [0, 1E20] is suitable. A large upper bound accommodates large c when <span class="math notranslate nohighlight">\(G_{F}/l_{r}\)</span> approaches <span class="math notranslate nohighlight">\(0.5\varepsilon_{cr}f_{cr}\)</span>. For reinforced concrete, parameter studies suggest 0.4 for deformed bars and 0.2 for welded wire mesh.</p>
+<div class="theory-table"><table>
+<tr>
+<td><img src="../../Theory/media/TM-20/image019.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+<td><img src="../../Theory/media/TM-20/image020.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.18</strong> Maekawa model : (a) plain concrete, (b) reinforced concrete considering tension stiffnening</p>
+<p>With tension stiffening in the concrete, modify the steel model accordingly. Assuming modest deformation, Maekawa et al. (2003) propose a bilinear relation with the following average yield strength.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\overline{f}}_{y} = f_{y} - \frac{f_{t}}{2\rho}
+
+\]</div><span class="equation-number">(20.31)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\rho\)</span> is the reinforcement ratio. The post-yield plateau is replaced by the slope</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{sh} = 100(f_{y} - {\overline{f}}_{y})K_{p}K_{y}K_{h}K_{a}K_{c}K_{k}
+
+\]</div><span class="equation-number">(20.32)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(K_{p} = {\rho_{x}}^{0.5\rho_{x}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{h} = (\rho_{y}/\rho_{x})^{0.067}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{y} = (400/f_{y})^{0.1(\rho_{y}/\rho_{x})csc\theta}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{a} = (csc\theta)^{0.2}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{c} = (30/f_{c}^{&#x27;)^{0.25}}\text{where }f_{c}^{&#x27;}&#92;)</span> in MPa<br><span class="math notranslate nohighlight">&#92;(K_{k} = 1\ \text{for deformed bar, 0.72 for welded wire mehses}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\rho_{x},\ \rho_{y}\text{ }\text{: reinforcement ratio in each direction}\ (\rho_{x} \geq \rho_{y})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\theta&#92;)</span> : anle between bar and cracks.</td>
+<td class="equation-number">(20.33)</td>
+</tr>
+</table>
+</div><p>For a beam with deformed reinforcement, <span class="math notranslate nohighlight">\(\rho_{x}\)</span> is the longitudinal reinforcement ratio. With <span class="math notranslate nohighlight">\(\theta = 90^{o}\)</span> and neglected stirrups, <span class="math notranslate nohighlight">\(\rho_{y}\)</span> = 0, simplifying Eq. (1.25) to</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{sh} = 100(f_{y} - {\overline{f}}_{y})K_{p}K_{c}
+
+\]</div><span class="equation-number">(20.34)</span></div>
+<p>Identify the region affected by tension stiffening and apply the corresponding concrete law there. Its concrete area also determines the effective reinforcement ratio. An, Maekawa, and Okamura (1997) give the following procedure.</p>
+<ul class="simple">
+<li><p>Maximum tension-stiffened area for one bar: <span class="math notranslate nohighlight">\(A_{c,max} = \frac{A_{s}f_{y}}{f_{t}}\)</span></p></li>
+<li><p>For two-dimensional analysis use a square region <span class="math notranslate nohighlight">\(h_{\max} = \sqrt{A_{c,nax}}\)</span> (use a diameter in three dimensions).</p></li>
+<li><p>For insufficient concrete cover (<span class="math notranslate nohighlight">\(t_{c}\)</span>), multiply <span class="math notranslate nohighlight">\(h_{\max}\)</span> by the following correction factor: <span class="math notranslate nohighlight">\(K = \left\{ \begin{matrix} 0, &amp; \ \ t_{c} &lt; d_{b} \\ (\frac{t_{c} - d_{b}}{5.5d_{b}})^{0.5}, &amp; \ \ d_{b} &lt; t_{c} &lt; 6.5d_{b} \\ 1, &amp; \ \ t_{c} &gt; 6.5d_{b} \end{matrix} \right.\)</span></p></li>
+<li><p>For multiple bars, superpose their regions.</p></li>
+</ul>
+</section>
+<section id="wang-and-hsu-model">
+<span id="3-wang-and-hsu-model"></span><h4>(3) Wang and Hsu model<a class="headerlink" href="#wang-and-hsu-model" title="Link to this heading"></a></h4>
+<p>Wang and Hsu (2001) proposed a reinforced concrete model similar to Maekawa’s. Its tension-stiffened concrete stress–strain curve is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma = \left\{ \begin{matrix} E_{c}\varepsilon\text{                  for }\varepsilon \leq \varepsilon_{cr} \\ f_{cr}\left( \frac{\varepsilon_{cr}}{\varepsilon} \right)^{0.4}\text{    for }\varepsilon &gt; \varepsilon_{cr} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.35)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td><img src="../../Theory/media/TM-20/image021.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+<td><img src="../../Theory/media/TM-20/image022.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.19</strong> Wang and Hsu model : (a) average tensile stress-strain curve of concrete (b) average tensile stress-strain curve of steel bars embedded in concrete</p>
+<p>They propose the following corresponding steel model.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{s} = \left\{ \begin{matrix} E_{s}\varepsilon_{s}\text{,                                                                    }\text{f}\text{or}\text{ }\varepsilon_{s} \leq \varepsilon_{n} \\ f_{y}\left\lbrack (0.91 - 2B) + (0.02 + 0.25B)\frac{\varepsilon_{s}}{\varepsilon_{y}} \right\rbrack\text{,    for }\varepsilon_{s} &gt; \varepsilon_{n} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.36)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon_{n} = \varepsilon_{y}(0.93 - 2B)\)</span> and <span class="math notranslate nohighlight">\(B = (f_{cr}/f_{y})^{1.5}/\rho\)</span>, and <span class="math notranslate nohighlight">\(\rho\)</span> is a reinforcement ratio of at least 0.5%. The concrete cracking strength is <span class="math notranslate nohighlight">\(f_{cr\,} = 0.31\sqrt{f'_{c}}\)</span>. At the modified yield point (<span class="math notranslate nohighlight">\(\varepsilon_{n}\)</span>, <span class="math notranslate nohighlight">\(f_{n}\)</span>), the post-yield expression gives a slightly different value. The following adjusted bilinear form removes the discrepancy.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{s} = \left\{ \begin{matrix} E_{s}\varepsilon_{s}\text{,                                                        }\text{f}\text{or}\text{ }\varepsilon_{s} \leq \varepsilon_{n} \\ f_{n} + E_{s}(0.02 + 0.25B)(\varepsilon_{s} - \varepsilon_{n})\text{,    for }\varepsilon_{s} &gt; \varepsilon_{n} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.37)</span></div>
+<p>The modified yield strength is <span class="math notranslate nohighlight">\(f_{n} = (0.93 - 2B)f_{y}\)</span> and the post-yield stiffness <span class="math notranslate nohighlight">\(E_{t} = (0.02 + 0.25B)E_{s}\)</span>. The figure compares the original and adjusted expressions for <span class="math notranslate nohighlight">\(f_{y}\)</span> = 400 MPa, <span class="math notranslate nohighlight">\(\rho = 0.5\%\)</span>, and <span class="math notranslate nohighlight">\(f_{cr}\)</span> = 2.5 MPa.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image023.png"><img alt="" src="../../Theory/media/TM-20/image023.png" style="width: 52.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.20</strong> Comparisons of tensile stress-strain curve of steel bars embedded in concrete</p>
+<p>KDS 14 20 30 (concrete serviceability design) defines the tension-stiffened area as <span class="math notranslate nohighlight">\(A_{cte} = {bd}_{cte}\)</span>. The effective tension depth <span class="math notranslate nohighlight">\(d_{cte}\)</span> is the least of <span class="math notranslate nohighlight">\(2.5(h - d),\ (h - x)/3\)</span> for a member in bending and the least of <span class="math notranslate nohighlight">\(2.5(h - d),\ h/2\)</span> for a member in direct tension. Here h is total depth, d the depth from the compression face to the tensile reinforcement, and x the neutral-axis depth from the compression face. KDS 24 14 21 (limit state design of concrete bridges) defines the area by member type as shown.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image024.png"><img alt="" src="../../Theory/media/TM-20/image024.png" style="width: 46em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.21</strong> Effective tensile area in KDS 24 14 21</p>
+</section>
+</section>
+</section>
+<section id="time-dependent-model">
+<span id="203-time-dependent-model"></span><h2>20.3 Time-Dependent Model<a class="headerlink" href="#time-dependent-model" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="2031-overview"></span><h3>20.3.1 Overview<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Hardened concrete experiences mechanical strain under load and nonmechanical strain contributions from creep, shrinkage, aging, and temperature.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{} = \varepsilon{}^{m} + \varepsilon{}^{nm} = (\varepsilon{}^{e} + \varepsilon{}^{p}) + (\varepsilon{}^{cr} + \varepsilon{}^{sh} + \varepsilon{}^{a} + \varepsilon{}^{\theta})
+
+\]</div><span class="equation-number">(20.38)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon{}^{m}\)</span> is mechanical strain and <span class="math notranslate nohighlight">\(\varepsilon{}^{nm}\)</span> nonmechanical strain. Mechanical strain includes elastic strain <span class="math notranslate nohighlight">\(\varepsilon{}^{e}\)</span> and inelastic strain <span class="math notranslate nohighlight">\(\varepsilon{}^{p}\)</span> such as plastic strain. Nonmechanical components include creep <span class="math notranslate nohighlight">\(\varepsilon{}^{cr}\)</span>, shrinkage <span class="math notranslate nohighlight">\(\varepsilon{}^{sh}\)</span>, aging <span class="math notranslate nohighlight">\(\varepsilon{}^{a}\)</span>, and thermal strain <span class="math notranslate nohighlight">\(\varepsilon{}^{\theta}\)</span>. Creep, shrinkage, and aging depend on time. <strong class="tm-ref">Figure 20.22</strong> shows the concrete strain <span class="math notranslate nohighlight">\(\varepsilon{}(t)\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> after loading at <span class="math notranslate nohighlight">\(t_{0}\)</span>, excluding thermal strain.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image025.png"><img alt="" src="../../Theory/media/TM-20/image025.png" style="width: 56.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.22</strong> Schematic representation of time-dependent strain components of concrete under sustained compressive stress, shown in terms of strain magnitude</p>
+<p>With tension positive and compression negative, compressive creep and shrinkage strains are negative, while the aging strain εᵃ is positive. Aging strain is an equivalent component representing the reduction in compressive strain growth as stiffness increases with age. This section presents creep and shrinkage in terms of their magnitudes.</p>
+<section id="shrinkage-strain">
+<span id="1-shrinkage-strain"></span><h4>(1) Shrinkage strain<a class="headerlink" href="#shrinkage-strain" title="Link to this heading"></a></h4>
+<p>Shrinkage is a decrease in concrete volume over time arising from moisture changes or physicochemical processes independently of externally applied stress. Three mechanisms are</p>
+<ul class="simple">
+<li><p>Drying shrinkage due to loss of water from the concrete.</p></li>
+<li><p>Autogenous shrinkage due to cement hydration.</p></li>
+<li><p>Carbonation shrinkage as atmospheric carbon dioxide reacts with cement hydration products.</p></li>
+</ul>
+<p>Drying shrinkage dominates in ordinary concrete and depends on temperature, relative humidity (curing conditions), and age. Express it by a time function <span class="math notranslate nohighlight">\(\varepsilon^{sh}(t)\)</span> of the elapsed time <span class="math notranslate nohighlight">\(t - t_{s}\)</span> since curing ended or shrinkage started at <span class="math notranslate nohighlight">\(t_{s}\)</span>, where <span class="math notranslate nohighlight">\(t\)</span> is the current time and <span class="math notranslate nohighlight">\(t &gt; t_{s}\)</span>. ACI 209 and CEB-FIP MC90 give the following expressions.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}^{s}\left( t - t_{s} \right) = \ \frac{\left( t - t_{s} \right)}{f + \left( t - t_{s} \right)}\varepsilon{}_{\infty}^{s}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.39)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}^{s}(t - t_{s}) = \lbrack\frac{(t - t_{s})/t_{1}}{350(h/h_{0})^{2} + (t - t_{s})/t_{1}}\rbrack^{0.5}\varepsilon{}_{\infty}^{s}\ \ \ \ \ \text{for  }\text{CEB-FIP MC90}
+
+\]</div><span class="equation-number">(20.40)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon{}_{u}^{s}\)</span> is the ultimate drying shrinkage coefficient. The constants <span class="math notranslate nohighlight">\(f\)</span>, <span class="math notranslate nohighlight">\(h\)</span>, <span class="math notranslate nohighlight">\(h_{0}\)</span>, and <span class="math notranslate nohighlight">\(t_{1}\)</span> are specified by the respective standards.</p>
+</section>
+<section id="creep-strain">
+<span id="2-creep-strain"></span><h4>(2) Creep strain<a class="headerlink" href="#creep-strain" title="Link to this heading"></a></h4>
+<p>Creep is increasing strain under sustained stress. With continuously varying stress, the creep strain is described by the convolution integral</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}^{c}(t) = \int_{0}^{t}{C(t,\tau)d\sigma(\tau) = \int_{0}^{t}{C(t,\tau)\frac{d\sigma}{d\tau}d\tau}}
+
+\]</div><span class="equation-number">(20.41)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\tau\)</span> is concrete age at loading and <span class="math notranslate nohighlight">\(t\)</span> the current time (<span class="math notranslate nohighlight">\(t &gt; \tau\)</span>). Specific creep, or creep compliance, <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> is the creep strain per applied stress, equivalently the creep strain due to a unit stress applied at <span class="math notranslate nohighlight">\(\tau\)</span>. Determine it from tests or, where data are unavailable, from a code model. ACI 209 and CEB-FIP MC90 give</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\varphi(t,\tau)}{E_{c}(\tau)};\ \ \phi(t,\tau)\, = \ \frac{(t - \tau)^{0.6}}{10 + (t - \tau)^{0.6}}\phi_{\infty}(\tau)\ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.42)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\varphi(t,\tau)}{E_{c}(28)};\ \ \phi(t,\tau) = \lbrack\frac{t - \tau}{\beta_{H} + t - \tau}\rbrack^{0.3}\phi_{\infty}(\tau)\ \ \ \ \ \ \ \ \ \ \text{for  }\text{CEB-FIP MC90}
+
+\]</div><span class="equation-number">(20.43)</span></div>
+<p>ACI 209 defines the creep coefficient <span class="math notranslate nohighlight">\(\varphi(t,t_{0})\)</span> as creep strain divided by instantaneous elastic strain at loading. CEB-FIP MC90 uses the elastic strain associated with loading at 28 days as its reference. The parameter <span class="math notranslate nohighlight">\(\beta_{H}\)</span> is specified in CEB-FIP MC90 and <span class="math notranslate nohighlight">\(\varphi_{u}(\tau)\)</span> is the ultimate creep coefficient for the loading age. Both standards also give expressions for the ultimate coefficient.</p>
+<p>Equation (2.4) is nonlinear in time but assumes linearity in stress. Under high sustained stress (experimentally above about 40% of compressive strength), creep strain can be nonlinear in stress as well. Creep is strongly temperature dependent, but this effect is neglected here for concrete in ambient-temperature service.</p>
+</section>
+<section id="aging">
+<span id="3-aging"></span><h4>(3) Aging<a class="headerlink" href="#aging" title="Link to this heading"></a></h4>
+<p>Aging is the increase in concrete strength and stiffness with time. ACI 209 and CEB-FIP MC90 give the following predictions.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c}^{'}(t)\, = \ \beta(t)f_{c}^{'}(28)\text{,  }\ E_{c}(t) = \sqrt{\beta(t)}E_{c}(28)\text{,  }\ f_{t}'(t) = \sqrt{\beta(t)}f_{t}'(28)
+
+\]</div><span class="equation-number">(20.44)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(t) = \frac{t}{a + bt}\ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.45)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(t) = e^{s\lbrack 1 - (28/t)^{\frac{1}{2}}\rbrack}\ \ \ \ \ \ \ \ \ \ \text{for  }\text{CEB-FIP MC90}
+
+\]</div><span class="equation-number">(20.46)</span></div>
+<p>The compressive strength <span class="math notranslate nohighlight">\(f_{c}'(t)\)</span> equals the 28-day strength <span class="math notranslate nohighlight">\(f_{c}'(28)\)</span> times age function <span class="math notranslate nohighlight">\(\beta(t)\)</span>. For modulus and tensile strength, multiply the 28-day values by the square root of the age function. CEB-FIP MC90 does not explicitly define tensile-strength aging here. In Eqs. (2.7)–(2.9), a, b, and s are code-specific material constants.</p>
+</section>
+<section id="general-functional-representation">
+<span id="4-general-functional-representation"></span><h4>(4) General functional representation<a class="headerlink" href="#general-functional-representation" title="Link to this heading"></a></h4>
+<p>The individual code expressions for time-dependent effects can be written in the following general form.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c}(t) = a_{c}(t)f_{c}(28)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(f_{t}(t) = a_{t}(t)f_{t}(28)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{c}(t) = a_{E}(t)E_{c}(28)&#92;)</span><span class="math notranslate nohighlight">&#92;(C(t,\tau) = c_{r}(t - \tau)c_{l}(\tau)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{sh}(t) = \varepsilon^{sh}(t)&#92;)</span></td>
+<td class="equation-number">(20.47)</td>
+</tr>
+</table>
+</div></section>
+</section>
+<section id="numerical-integration-of-creep-strain">
+<span id="2032-numerical-integration-of-creep-strain"></span><h3>20.3.2 Numerical integration of creep strain<a class="headerlink" href="#numerical-integration-of-creep-strain" title="Link to this heading"></a></h3>
+<p>From Eq. (20.41), the creep strains at steps <span class="math notranslate nohighlight">\(t_{n + 1}\)</span> and <span class="math notranslate nohighlight">\(t_{n}\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{n + 1}^{c} = \int_{0}^{t_{n + 1}}{C\left( t_{n + 1},\tau \right)\frac{d\sigma}{d\tau}d\tau}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{n}^{c} = \int_{0}^{t_{n}}{C\left( t_{n},\tau \right)\frac{d\sigma}{d\tau}d\tau}&#92;)</span></td>
+<td class="equation-number">(20.48)</td>
+</tr>
+</table>
+</div><p>The creep increment for the current step is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \varepsilon{}_{n + 1}^{c} - \varepsilon{}_{n}^{c} = \int_{0}^{t_{n}}{\left\lbrack C\left( t_{n + 1},\tau \right) - C\left( t_{n},\tau \right) \right\rbrack\frac{d\sigma}{d\tau}d\tau + \int_{t_{n}}^{t_{n + 1}}{C\left( t_{n + 1},\tau \right)\frac{d\sigma}{d\tau}d\tau}}
+
+\]</div><span class="equation-number">(20.49)</span></div>
+<p>With backward Euler integration, the final integral over <span class="math notranslate nohighlight">\(t_{n} &lt; \tau &lt; t_{n + 1}\)</span> vanishes as follows.</p>
+<p><span class="math notranslate nohighlight">\(\int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)\frac{d\sigma}{d\tau}d\tau} = \frac{\Delta\sigma_{n}}{\Delta t_{n}}\int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)d\tau = \frac{\Delta\sigma_{n}}{\Delta t_{n}}C(t_{n + 1},t_{n + 1})\Delta t_{n + 1} = 0}\)</span></p>
+<p>Here <span class="math notranslate nohighlight">\(\Delta\sigma_{n} = \sigma_{n + 1} - \sigma_{n}\)</span> and <span class="math notranslate nohighlight">\(\Delta t_{n} = t_{n + 1} - t_{n}\)</span>, and the relation <span class="math notranslate nohighlight">\(C(t_{n + 1},t_{n + 1}) = 0\)</span> has been used. Thus the current creep increment can be integrated using stresses up to the preceding step.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \varepsilon{}_{n + 1}^{c} - \varepsilon{}_{n}^{c} = \int_{0}^{t_{n}}{\lbrack C(t_{n + 1},\tau) - C(t_{n},\tau)\rbrack\frac{d\sigma}{d\tau}d\tau}
+
+\]</div><span class="equation-number">(20.50)</span></div>
+<p>A generalized midpoint rule retains the last term of Eq. (20.49), so the current creep increment would depend on the current stress and the equation would need modification. The present formulation uses backward Euler.</p>
+<p>Direct evaluation of the creep increment by Eq. (20.50) requires storage of the full stress history. For example,</p>
+<p>[]]]]]</p>
+<p>If stress rarely changes, this may be acceptable. With continuously changing stress in aging concrete, storing all stresses at every material point requires substantial memory and computation. A common alternative represents specific creep <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> by a Dirichlet series (also called a Prony series).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\lbrack 1 - e^{- (t - \tau)/\lambda_{\alpha}}\rbrack
+
+\]</div><span class="equation-number">(20.51)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>, and <span class="math notranslate nohighlight">\(\lambda_{k}\)</span> are material parameters. The Dirichlet representation is equivalent to a rheological Kelvin chain.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image026.png"><img alt="" src="../../Theory/media/TM-20/image026.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.23</strong> Kelvin chain model for creep behavior</p>
+<p>Derivation for a Kelvin chain</p>
+<p>A Kelvin chain satisfies the following equilibrium and compatibility relations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = E_{0}\varepsilon^{e}(t) = E_{1}\varepsilon_{1}^{c}(t) + \eta_{1}{\dot{\varepsilon}}_{1}^{c}(t) = \ldots = E_{m}\varepsilon_{m}^{c}(t) + \eta_{m}{\dot{\varepsilon}}_{m}^{c}(t)
+
+\]</div><span class="equation-number">(20.52)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t) = \varepsilon^{e}(t) + \sum_{\alpha = 1}^{m}{\varepsilon_{\alpha}^{c}(t)}
+
+\]</div><span class="equation-number">(20.53)</span></div>
+<p>For an applied constant stress <span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0} = const.\ (t \geq \tau)\)</span>, each Kelvin unit satisfies</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{0} = E_{\alpha}\varepsilon_{\alpha}^{c}(t) + \eta_{\alpha}{\dot{\varepsilon}}_{\alpha}^{c}(t);\ \ \ \ \ \alpha = 1,\ldots,m
+
+\]</div><span class="equation-number">(20.54)</span></div>
+<p>Defining <span class="math notranslate nohighlight">\(\lambda_{\alpha} = \eta_{\alpha}/E_{\alpha}\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{\alpha}^{c}(t) + \lambda_{\alpha}{\dot{\varepsilon}}_{\alpha}^{c}(t) = \frac{\sigma_{0}}{E_{\alpha}}
+
+\]</div><span class="equation-number">(20.55)</span></div>
+<p>with initial condition <span class="math notranslate nohighlight">\(\varepsilon_{\alpha}^{c}(\tau) = 0\)</span>. The creep strain of the chain is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon^{c}(t) = \sigma_{0}\sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{t - \tau}{\lambda_{\alpha}}} \right\rbrack = \sigma_{0}C(t,\tau)
+
+\]</div><span class="equation-number">(20.56)</span></div>
+<p>Substituting Eq. (20.51) into Eq. (20.50) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \sum_{\alpha = 1}^{m}(1 - e^{- \frac{\Delta t_{n}}{\lambda_{\alpha}}})\int_{0}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau}
+
+\]</div><span class="equation-number">(20.57)</span></div>
+<p>Define the integral terms as internal variables and rearrange to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \sum_{\alpha = 1}^{m}(1 - e^{- \frac{\Delta t_{n}}{\lambda_{\alpha}}}){\widetilde{\varepsilon{}}}_{n}^{\alpha}
+
+\]</div><span class="equation-number">(20.58)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\text{where,}\text{  }{\widetilde{\varepsilon{}}}_{n}^{\alpha}\  = \int_{0}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau}
+
+\]</div><span class="equation-number">(20.59)</span></div>
+<p>Here <span class="math notranslate nohighlight">\({\widetilde{\varepsilon{}}}_{n}^{\alpha}\)</span> denotes m internal state variables that store a compressed stress history through <span class="math notranslate nohighlight">\(t_{n}\)</span>. They give the creep increment <span class="math notranslate nohighlight">\(\Delta \varepsilon{}_{n}^{c}\)</span> from <span class="math notranslate nohighlight">\(t_{n}\)</span> to <span class="math notranslate nohighlight">\(t_{n + 1}\)</span>. The variables <span class="math notranslate nohighlight">\({\widetilde{\varepsilon{}}}_{n}^{\alpha}\)</span> can be evaluated recursively by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon{}}}_{n}^{\alpha} = \int_{0}^{t_{n - 1}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau} + \int_{t_{n - 1}}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau}
+
+\]</div><span class="equation-number">(20.60)</span></div>
+<p>Applying backward Euler to the last integral gives the recurrence</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon{}}}_{n}^{\alpha} = {\widetilde{\varepsilon{}}}_{n - 1}^{\alpha}e^{- \frac{\Delta t_{n - 1}}{\lambda_{\alpha}}} + \frac{\Delta\sigma_{n - 1}}{E_{\alpha}(t_{n})}\text{,    where }{\widetilde{\varepsilon{}}}_{0}^{\alpha} = \text{ }0
+
+\]</div><span class="equation-number">(20.61)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Delta t_{n - 1} = t_{n} - t_{n - 1}\)</span> and <span class="math notranslate nohighlight">\(\Delta\sigma_{n - 1} = \sigma_{n} - \sigma_{n - 1}\)</span>. In the last term of Eq. (20.60), applying backward Euler to <span class="math notranslate nohighlight">\(E_{\alpha}\)</span> and <span class="math notranslate nohighlight">\(\overset{˙}{\sigma}\)</span> while integrating the remaining terms analytically gives a more accurate formula.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon{}}}_{n}^{\alpha} = {\widetilde{\varepsilon{}}}_{n - 1}^{\alpha}e^{- \frac{\Delta t_{n - 1}}{\lambda_{\alpha}}} + \frac{\Delta\sigma_{n - 1}}{E_{\alpha}\left( t_{n} \right)}\frac{\lambda_{\alpha}}{\Delta t_{n - 1}}\left( 1 - e^{- \frac{\Delta t_{n - 1}}{\lambda_{\alpha}}} \right)\text{, where }{\widetilde{\varepsilon{}}}_{0}^{\alpha} = 0
+
+\]</div><span class="equation-number">(20.62)</span></div>
+<p>Use Eq. (20.61) or (20.62) to update the internal variables with the current stress change. They then supply the next creep increment. Storing <span class="math notranslate nohighlight">\({\widehat{\varepsilon}}^{\alpha}\)</span> in place of the full history reduces memory and computation.</p>
+<p>The Dirichlet series requires m, <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span>, and <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>. Several authors (Bažant et al., 1982; Kang, 1989; Ketchum, 1986) use m = 4 with <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span> defined as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lambda_{\alpha} = \lambda_{1} \times 10^{\alpha - 1}
+
+\]</div><span class="equation-number">(20.63)</span></div>
+<p>For ACI 209, <span class="math notranslate nohighlight">\(\lambda_{1} = 5\)</span> has been found suitable. No corresponding <span class="math notranslate nohighlight">\(\lambda_{1}\)</span> is specified for CEB-FIP MC90. Kim (2005) reported that <span class="math notranslate nohighlight">\(\lambda_{1} = 1\)</span> gave the closest match to analytical creep under constant loading for CEB-FIP MC90. In HYFEAST the user can specify m and <span class="math notranslate nohighlight">\(\lambda_{1}\)</span>. The defaults are <span class="math notranslate nohighlight">\(m = 4\)</span> and <span class="math notranslate nohighlight">\(\lambda_{1} = 5\)</span> day for ACI 209, and <span class="math notranslate nohighlight">\(m = 4\)</span> and <span class="math notranslate nohighlight">\(\lambda_{1} = 1\)</span> day for MC90-based models such as EC2 and KDS.</p>
+<p>Determine <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span> at a given loading age <span class="math notranslate nohighlight">\(\tau\)</span> by fitting test or code creep curves. There are usually more observations than unknowns <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>, so use least squares. If <span class="math notranslate nohighlight">\(n\)</span> measurements are made for loading age <span class="math notranslate nohighlight">\(\tau\)</span>, the <span class="math notranslate nohighlight">\(n\)</span> specific creep values measured at times (<span class="math notranslate nohighlight">\(x_{i} = t_{i} - \tau\)</span>, <span class="math notranslate nohighlight">\(C_{i}\)</span>) (<span class="math notranslate nohighlight">\(i = 1,...,n\)</span>) can be expressed as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C_{i} = \sum_{k = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{x_{i}}{\lambda_{\alpha}}} \right\rbrack\text{    for }i = 1,\ldots,n
+
+\]</div><span class="equation-number">(20.64)</span></div>
+<p>The matrix form is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{c} = \mathbf{Ax}\text{ }\text{,  or}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} c_{1} \\ c_{2} \\  \vdots \\ c_{n} \end{Bmatrix} = \begin{bmatrix} 1 - e^{- x_{1}/\lambda_{1}} &amp; 1 - e^{- x_{1}/\lambda_{2}} &amp; \cdots &amp; 1 - e^{- x_{1}/\lambda_{m}} \\ 1 - e^{- x_{2}/\lambda_{1}} &amp; 1 - e^{- x_{2}/\lambda_{2}} &amp; \cdots &amp; 1 - e^{- x_{2}/\lambda_{m}} \\  \vdots &amp; \vdots &amp; \vdots &amp; \vdots \\ 1 - e^{- x_{n}/\lambda_{1}} &amp; 1 - e^{- x_{n}/\lambda_{2}} &amp; \cdots &amp; 1 - e^{- x_{n}/\lambda_{m}} \end{bmatrix}\begin{Bmatrix} 1/E_{1} \\ 1/E_{2} \\  \vdots \\ 1/E_{m} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(20.65)</td>
+</tr>
+</table>
+</div><p>There are <span class="math notranslate nohighlight">\(n\)</span> equations and m unknowns, with more equations than unknowns. Determine <span class="math notranslate nohighlight">\(E_{\alpha}\)</span> by minimizing the sum of squared errors.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+minimize\ f(\mathbf{x}) = {(\mathbf{c} - \mathbf{Ax})}^{T}(\mathbf{c} - \mathbf{Ax})
+
+\]</div><span class="equation-number">(20.66)</span></div>
+<p>Setting the first derivative to zero gives the matrix equation</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A}^{T}\mathbf{Ax =}\mathbf{A}^{T}\mathbf{c}
+
+\]</div><span class="equation-number">(20.67)</span></div>
+<p>When test data are unavailable, generate target compliance from a code creep curve. To fit a Kelvin chain, distribute sampling points logarithmically in elapsed time <span class="math notranslate nohighlight">\(x_{i} = t_{i} - \tau\)</span> after loading. DIANA (2015) uses logarithmically distributed sampling ages, and Ribeiro et al. (2023) recommend uniform sampling on a logarithmic scale for each aging compliance curve. The sampling points used here are</p>
+<p><span class="math notranslate nohighlight">\(\log_{10}x_{i} = \log_{10}x_{\min} + \frac{i - 1}{n - 1}\left( \log_{10}x_{\max} - \log_{10}x_{\min} \right),\quad\quad i = 1,\ldots,n\)</span></p>
+<p>or equivalently,</p>
+<p><span class="math notranslate nohighlight">\(x_{i} = x_{\min}\left( \frac{x_{\max}}{x_{\min}} \right)^{\frac{i - 1}{n - 1}},\quad\quad i = 1,\ldots,n\)</span></p>
+<p>where <span class="math notranslate nohighlight">\(x_{\min}\)</span> is the minimum elapsed time for fitting and <span class="math notranslate nohighlight">\(x_{\max}\)</span> the maximum. For minimum and maximum delays of interest <span class="math notranslate nohighlight">\(\tau_{\min}\)</span> and <span class="math notranslate nohighlight">\(\tau_{\max}\)</span>, Ribeiro et al. recommend retardation times satisfying <span class="math notranslate nohighlight">\(\tau_{2} \leq 3\tau_{\min}\)</span> and <span class="math notranslate nohighlight">\(\tau_{n} \geq 0.5\tau_{\max}\)</span>. Applying this criterion to the adopted distribution <span class="math notranslate nohighlight">\(\lambda_{\alpha} = \lambda_{1}10^{\alpha - 1}\)</span> gives the defaults</p>
+<p><span class="math notranslate nohighlight">\(x_{\min} = \frac{\lambda_{1}}{3},\quad\quad x_{\max} = 2\lambda_{m},\ \ \lambda_{m} = \lambda_{1}10^{m - 1}\)</span></p>
+<p>For simplicity, the default number of sampling points is <span class="math notranslate nohighlight">\(n = 10m\)</span>. This uses the logarithmic sampling principle of DIANA and Ribeiro et al. with a point count that increases with the number of Kelvin units <span class="math notranslate nohighlight">\(m\)</span>.</p>
+<p>When specifying the sampling count directly, require <span class="math notranslate nohighlight">\(n &gt; m\)</span> so that the least-squares problem is not underdetermined.</p>
+<div class="tm-algorithm">
+<p>Given: loading age <span class="math notranslate nohighlight">&#92;(\tau&#92;)</span>, <span class="math notranslate nohighlight">&#92;(C(t,\tau)&#92;)</span>, number of Kelvin units <span class="math notranslate nohighlight">&#92;(m&#92;)</span>, and first retardation time <span class="math notranslate nohighlight">&#92;(\lambda_{1}&#92;)</span></p>
+<ol>
+<li>Construct the sampling times in terms of elapsed time after loading:<div class="math notranslate nohighlight">&#92;[x_{i} = t_{i} - \tau &gt; 0,\quad i = 1,\ldots,n,\quad \text{where}\quad n &gt; m&#92;]</div></li>
+<li>Construct the retardation times of the Kelvin units:<div class="math notranslate nohighlight">&#92;[\lambda_{\alpha} = \lambda_{1} \times 10^{\alpha - 1},\quad \alpha = 1,\ldots,m&#92;]</div></li>
+<li>Evaluate the target creep compliance at the sampling times:<div class="math notranslate nohighlight">&#92;[c_{i} = C\left( x_{i};\tau \right),\quad i = 1,\ldots,n&#92;]</div></li>
+<li>Construct the coefficient matrix <span class="math notranslate nohighlight">&#92;(\mathbf{A}&#92;)</span>:<div class="math notranslate nohighlight">&#92;[A_{i\alpha} = 1 - \exp\left( - \frac{x_{i}}{\lambda_{\alpha}} \right),\quad i = 1,\ldots,n,\quad \alpha = 1,\ldots,m&#92;]</div></li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(\mathbf{x}&#92;)</span> by the least-square method:<div class="math notranslate nohighlight">&#92;[\mathbf{x} = \underset{\mathbf{x}}{\arg\min}\left( \mathbf{c} - \mathbf{Ax} \right)^{T}\left( \mathbf{c} - \mathbf{Ax} \right)&#92;]</div></li>
+<li>Check the physical admissibility of the identified coefficients:<div class="math notranslate nohighlight">&#92;[x_{\alpha} &gt; 0,\quad \alpha = 1,\ldots,m&#92;]</div>If any coefficient satisfies <span class="math notranslate nohighlight">&#92;(x_{\alpha} \leq 0&#92;)</span>, the selected Kelvin chain configuration is regarded as physically inadmissible, and an error is reported.</li>
+<li>Compute the elastic modulus of each Kelvin unit:<div class="math notranslate nohighlight">&#92;[E_{\alpha}(\tau) = \frac{1}{x_{\alpha}},\quad \alpha = 1,\ldots,m&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 20.24</strong> Algorithm for approximating creep using Kelvin chain</p>
+</section>
+<section id="treatment-of-aging">
+<span id="2033-treatment-of-aging"></span><h3>20.3.3 Treatment of aging<a class="headerlink" href="#treatment-of-aging" title="Link to this heading"></a></h3>
+<p>As Eq. (20.44) shows, aging increases strength and stiffness. For an elastic material with time-varying modulus, backward Euler integration gives the incremental form</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{n + 1} = \sigma_{n} + E_{n + 1}(\varepsilon_{n + 1}^{ae} - \varepsilon_{n}^{ae})
+
+\]</div><span class="equation-number">(20.68)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon^{ae}\)</span> is accumulated elastic strain. Each strain increment produces a stress increment proportional to the current elastic modulus. To write the relation as <span class="math notranslate nohighlight">\(\sigma = E\varepsilon\)</span>, introduce a fictitious aging strain as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{n + 1} = E_{n + 1}\varepsilon_{n + 1}^{e}
+
+\]</div><span class="equation-number">(20.69)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{e} = \varepsilon_{n + 1}^{ae} - \varepsilon_{n + 1}^{a}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{ae} - \sigma_{n}/E_{n + 1} = \varepsilon_{n}^{a} + \sigma_{n}/E_{n} - \sigma_{n}/E_{n + 1}&#92;)</span></td>
+<td class="equation-number">(20.70)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span> is the strain satisfying the form <span class="math notranslate nohighlight">\(\sigma = E\varepsilon\)</span>. Aging strain is a permanent, equivalent strain introduced for numerical integration. At zero current stress there is no further aging strain increment in the next step. <strong class="tm-ref">Figure 20.25</strong> compares the two descriptions for an elastic material under varying stress.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image027.png"><img alt="" src="../../Theory/media/TM-20/image027.png" style="width: 39.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.25</strong> Aging effect of elastic materials</p>
+<p>For an inelastic material, aging changes the failure envelope as well as the modulus. For example, in Eq. (20.44) compressive strength at age <span class="math notranslate nohighlight">\(\tau\)</span> scales with <span class="math notranslate nohighlight">\(\beta(t)\)</span> and elastic modulus with <span class="math notranslate nohighlight">\(\sqrt{\beta(t)}\)</span>. At age <span class="math notranslate nohighlight">\(\tau\)</span>, scale the reference envelope (28 days here) by <span class="math notranslate nohighlight">\(\beta(t)\)</span> on the stress axis and <span class="math notranslate nohighlight">\(\sqrt{\beta(t)}\)</span> on the strain axis, as in <strong class="tm-ref">Figure 20.27</strong>. The figure assumes analogous scaling for the plastic damage slope.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image028.png"><img alt="" src="../../Theory/media/TM-20/image028.png" style="width: 44.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.26</strong> Aging effect of nonlinear materials</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image029.png"><img alt="" src="../../Theory/media/TM-20/image029.png" style="width: 28.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.27</strong> Concrete failure envelope with age</p>
+<p>As for elasticity, one can integrate concrete aging using accumulated elastic strain or a separate aging strain. The present formulation uses a separate aging strain.</p>
+<p class="caption-above"><strong>Table 20.1</strong> Aging effect of concrete</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th></th>
+<th>Accumulated elastic strain</th>
+<th>Aging strain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strain decomposition</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon = \varepsilon^{ae} + \varepsilon^{p} + \varepsilon^{c} + \varepsilon^{s} + \varepsilon^{\theta}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon = \varepsilon^{e} + \varepsilon^{p} + \varepsilon^{c} + \varepsilon^{s} + \varepsilon^{\theta} + \varepsilon^{a}&#92;)</span></td>
+</tr>
+<tr>
+<td>Elastic stress-strain relation in nonlinear constitutive relation</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = \sigma_{n} + E_{n + 1}(\varepsilon_{n + 1}^{ae} - \varepsilon_{n + 1}^{ae})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = E_{n + 1}\varepsilon_{n + 1}^{e}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="integration-of-the-time-dependent-concrete-model">
+<span id="2034-integration-of-the-time-dependent-concrete-model"></span><h3>20.3.4 Integration of the time-dependent concrete model<a class="headerlink" href="#integration-of-the-time-dependent-concrete-model" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 20.28</strong> summarizes the algorithm. Given strain and time increments, update the material state and calculate the stress and tangent for element integration. The table uses Eqs. (3.119) and (3.120) for permanent strain due to aging. The alternative in Eq. (3.121) is left for further work.</p>
+<p>The algorithm prepares the internal variables <span class="math notranslate nohighlight">\({\widehat{\varepsilon}}^{\alpha}\)</span> for the next creep increment in advance. Thus a construction-stage analysis need not store the previous stress increment or the stress two steps back. It also accommodates a mixture of time-dependent quasi-static steps and time-independent static steps. For a time-independent analysis <span class="math notranslate nohighlight">\(\Delta t = 0\)</span>. Even then, perform step 4 of <strong class="tm-ref">Figure 20.28</strong> to update <span class="math notranslate nohighlight">\({\widehat{\varepsilon}}^{\alpha}\)</span>.</p>
+<p>The algorithm assumes creep occurs only in compression. When calculating the creep variables use <span class="math notranslate nohighlight">\(\Delta\sigma_{n}^{c} = \min{(\sigma_{n + 1}},0) - \min{(\sigma_{n},0)}\)</span> in place of <span class="math notranslate nohighlight">\(\Delta\sigma_{n} = \sigma_{n + 1} - \sigma_{n}\)</span>.</p>
+<div class="tm-algorithm">
+<p>State variable: <span class="math notranslate nohighlight">&#92;(t_{n},\ \sigma_{n},\varepsilon_{n},\ \varepsilon_{n}^{c},\varepsilon_{n}^{sh},\ \varepsilon_{n}^{ag},\varepsilon_{n}^{\theta},q_{n}^{\alpha}&#92;)</span>, …<br>Given: <span class="math notranslate nohighlight">&#92;(t_{n + 1},\ \varepsilon_{n + 1}&#92;)</span></p>
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[\Delta t_{n} = t_{n + 1} - t_{n}&#92;]</div></li>
+<li>Compute nonmechanical strain increment<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\varepsilon_{n + 1}^{c} = \varepsilon_{n}^{c} + \sum_{\alpha = 1}^{m}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack q_{n}^{\alpha} \\ &amp;\varepsilon_{n + 1}^{sh} = \varepsilon^{sh}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{\theta} = \varepsilon^{\theta}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{a} + \frac{\sigma_{n}}{E_{n}} - \frac{\sigma_{n}}{E_{n + 1}},\quad \text{where}\quad E_{n} = E\left( t_{n} \right),\ E_{n + 1} = E\left( t_{n + 1} \right) \end{aligned}&#92;]</div></li>
+<li>Mechanical stress update<div class="math notranslate nohighlight">&#92;[\varepsilon_{n + 1}^{m} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{sh} - \varepsilon_{n + 1}^{a} - \varepsilon_{n + 1}^{\theta}&#92;]</div>Compute <span class="math notranslate nohighlight">&#92;(\sigma_{n + 1}&#92;)</span> using <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{m}&#92;)</span>, noting that <span class="math notranslate nohighlight">&#92;(\sigma&#92;)</span> state in <span class="math notranslate nohighlight">&#92;(t = t_{n + 1}&#92;)</span></li>
+<li>Update internal variables relating creep for the next increment<br><div class="math notranslate nohighlight">&#92;[\Delta\sigma_{n}^{c} = \min(\sigma_{n + 1},0) - \min(\sigma_{n},0)&#92;]</div>[Compression-driving stress increment for creep]<br>If <span class="math notranslate nohighlight">&#92;(\Delta\sigma_{n}^{c} = 0&#92;)</span><div class="math notranslate nohighlight">&#92;[q_{n + 1}^{\alpha} = q_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right),\quad \alpha = 1,\ldots,m&#92;]</div>Else<br>Fitting <span class="math notranslate nohighlight">&#92;(E_{\alpha}(\tau)&#92;)</span> by least square method (<span class="math notranslate nohighlight">&#92;(\tau = t_{n + 1}&#92;)</span>)<div class="math notranslate nohighlight">&#92;[C\left( x_{i},\tau \right)\sim\sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{x_{i}}{\lambda_{\alpha}}} \right\rbrack,\quad x_{i} = t_{i} - \tau &gt; 0,\ i = 1,\ldots,n&#92;]</div>⇒ <strong class="tm-ref">Figure 20.24</strong><div class="math notranslate nohighlight">&#92;[q_{n + 1}^{\alpha} = q_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) + \frac{\Delta\sigma_{n}^{c}}{E_{\alpha}\left( t_{n + 1} \right)\Delta t_{n}}\lambda_{\alpha}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack,\quad \alpha = 1,\ldots,m&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 20.28</strong> Algorithm for numerical integration of time-dependent concrete material model</p>
+<div class="tm-algorithm">
+<p>State variable: <span class="math notranslate nohighlight">&#92;(t_{n},\ \mathbf{\sigma}_{n},\mathbf{\varepsilon}_{n},\ \mathbf{\varepsilon}_{n}^{c},\mathbf{\varepsilon}_{n}^{sh},\ \mathbf{\varepsilon}_{n}^{ag},\mathbf{\varepsilon}_{n}^{\theta},q_{n}^{\alpha}&#92;)</span>, …<br>Given: <span class="math notranslate nohighlight">&#92;(t_{n + 1},\ \mathbf{\varepsilon}_{n + 1}&#92;)</span></p>
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[\Delta t_{n} = t_{n + 1} - t_{n}&#92;]</div></li>
+<li>Compute nonmechanical strain increment<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\varepsilon}_{n + 1}^{c} = \mathbf{\varepsilon}_{n}^{c} + \sum_{\alpha = 1}^{m}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack \mathbf{q}_{n}^{\alpha} \\ &amp;\varepsilon_{n + 1}^{sh} = \varepsilon^{sh}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{\theta} = \varepsilon^{\theta}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{a} + \mathbf{D}_{n}^{- 1}\mathbf{\sigma}_{n} - \mathbf{D}_{n + 1}^{- 1}\sigma_{n},\quad \text{where}\quad \mathbf{D}_{n} = \mathbf{D}\left( t_{n} \right),\ \mathbf{D}_{n + 1} = \mathbf{D}\left( t_{n + 1} \right) \end{aligned}&#92;]</div></li>
+<li>Mechanical stress update<div class="math notranslate nohighlight">&#92;[\mathbf{\varepsilon}_{n + 1}^{m} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{sh} - \varepsilon_{n + 1}^{a} - \varepsilon_{n + 1}^{\theta}&#92;]</div>Compute <span class="math notranslate nohighlight">&#92;(\sigma_{n + 1}&#92;)</span> using <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{m}&#92;)</span>, noting that <span class="math notranslate nohighlight">&#92;(\sigma&#92;)</span> state in <span class="math notranslate nohighlight">&#92;(t = t_{n + 1}&#92;)</span></li>
+<li>Update internal variables relating creep for the next increment<br>[Compression-driving stress increment for creep]<br>Decompose<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma} = \sum_{i}^{}{\sigma_{i}\mathbf{n}_{i} \otimes \mathbf{n}_{i}}&#92;]</div>Define compressive part:<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma}^{c} = \sum_{i}^{}{\min(\sigma_{i},0)\mathbf{n}_{i} \otimes \mathbf{n}_{i}}&#92;]</div>Then<div class="math notranslate nohighlight">&#92;[\Delta\mathbf{\sigma}_{n}^{c} = \min(\mathbf{\sigma}_{n + 1},0) - \min(\mathbf{\sigma}_{n},0)&#92;]</div><br>If <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\sigma}_{n}^{c} = 0&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{q}_{n + 1}^{\alpha} = \mathbf{q}_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right),\quad \alpha = 1,\ldots,m&#92;]</div>Else<br>Fitting <span class="math notranslate nohighlight">&#92;(E_{\alpha}(\tau)&#92;)</span> by least square method (<span class="math notranslate nohighlight">&#92;(\tau = t_{n + 1}&#92;)</span>)<div class="math notranslate nohighlight">&#92;[C\left( x_{i},\tau \right)\sim\sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{x_{i}}{\lambda_{\alpha}}} \right\rbrack,\quad x_{i} = t_{i} - \tau &gt; 0,\ i = 1,\ldots,n&#92;]</div>⇒ <strong class="tm-ref">Figure 20.24</strong><div class="math notranslate nohighlight">&#92;[\mathbf{q}_{n + 1}^{\alpha} = \mathbf{q}_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) + \frac{\Delta\mathbf{\sigma}_{n}^{c}}{E_{\alpha}\left( t_{n + 1} \right)\Delta t_{n}}\lambda_{\alpha}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack,\quad \alpha = 1,\ldots,m&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 20.29</strong> Algorithm for numerical integration of time-dependent concrete material model(multiaxial version)</p>
+</section>
+</section>
+<section id="concrete-models-by-design-standard">
+<span id="204-concrete-models-by-design-standard"></span><h2>20.4 Concrete Models by Design Standard<a class="headerlink" href="#concrete-models-by-design-standard" title="Link to this heading"></a></h2>
+<section id="ec2">
+<span id="2041-ec2"></span><h3>20.4.1 EC2<a class="headerlink" href="#ec2" title="Link to this heading"></a></h3>
+<p>Eurocode 2 (EC2), developed by the European Committee for Standardization (CEN), covers limit-state verification of strength, serviceability, and durability for plain, reinforced, and prestressed concrete. The relevant standards are listed below.</p>
+<ul class="simple">
+<li><p>CEN, EN 1992-1-1:2004, Eurocode 2: Design of concrete structures — Part 1-1: General rules and rules for buildings, European Committee for Standardization, 2004.</p></li>
+<li><p>CEN, EN 1992-1-1:2004/AC:2010, Eurocode 2: Design of concrete structures — Part 1-1: General rules and rules for buildings, Corrigendum, European Committee for Standardization, 2010.</p></li>
+</ul>
+<section id="mechanical-properties">
+<span id="1-mechanical-properties"></span><h4>(1) Mechanical properties<a class="headerlink" href="#mechanical-properties" title="Link to this heading"></a></h4>
+<p>The EC2 formulation presented here applies up to a characteristic 28-day cylinder compressive strength <span class="math notranslate nohighlight">\(f_{ck}\)</span> of 90 MPa. Its relation to mean strength <span class="math notranslate nohighlight">\(f_{cm}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm} = f_{ck} + 8\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.71)</span></div>
+<p>The 28-day secant modulus <span class="math notranslate nohighlight">\(E_{c}\)</span>, measured between <span class="math notranslate nohighlight">\(\sigma_{c} = 0\)</span> and <span class="math notranslate nohighlight">\(\sigma_{c} = 0.4f_{cm}\)</span>, is given below. The source standard uses <span class="math notranslate nohighlight">\(E_{cm}\)</span>, denoted here by <span class="math notranslate nohighlight">\(E_{c}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 22,000\left( \frac{f_{cm}}{10} \right)^{1/3}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.72)</span></div>
+<p>The modulus is based on quartzite aggregate. Reduce it by 10% for limestone and 30% for sandstone, or increase it by 20% for basalt. Use a value 5% higher for the initial tangent modulus <span class="math notranslate nohighlight">\(E_{ci}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = 1.05E_{c}
+
+\]</div><span class="equation-number">(20.73)</span></div>
+<p><strong class="tm-ref">Table 20.2</strong> gives the parameters of the nonlinear stress–strain curve (Eq. (20.6)). Their expressions are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{co}\ \lbrack ‰\rbrack = \min\left( 0.7f_{cm}^{0.31},2.8 \right)&#92;)</span></td>
+<td class="equation-number">(20.74)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{cu}\ \lbrack ‰\rbrack = \left\{ \begin{matrix} 3.5 &amp; \text{for  }f_{ck} \leq 50 \\ 2.8 + 27\left( \frac{98 - f_{cm}}{100} \right)^{4} &amp; \text{for  }f_{ck} &gt; 50 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(20.75)</td>
+</tr>
+</table>
+</div><p class="caption-above"><strong>Table 20.2</strong> Coefficient of stress-strain curve for nonlinear analysis in EC2</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(f_{ck}&#92;)</span>(MPa)</th>
+<th>12</th>
+<th>16</th>
+<th>20</th>
+<th>25</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+<th>45</th>
+<th>50</th>
+<th>55</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(f_{cm}&#92;)</span>(MPa)</td>
+<td>20</td>
+<td>24</td>
+<td>28</td>
+<td>33</td>
+<td>38</td>
+<td>43</td>
+<td>48</td>
+<td>53</td>
+<td>58</td>
+<td>63</td>
+<td>68</td>
+<td>78</td>
+<td>88</td>
+<td>98</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{co,r}&#92;)</span> (‰)</td>
+<td>1.8</td>
+<td>1.9</td>
+<td>2.0</td>
+<td>2.1</td>
+<td>2.2</td>
+<td>2.25</td>
+<td>2.3</td>
+<td>2.4</td>
+<td>2.45</td>
+<td>2.5</td>
+<td>2.6</td>
+<td>2.7</td>
+<td>2.8</td>
+<td>2.8</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{cu,r}&#92;)</span> (‰)</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.2</td>
+<td>3.0</td>
+<td>2.8</td>
+<td>2.8</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table>
+<p>Evaluate the mean axial tensile strength <span class="math notranslate nohighlight">\(f_{ctm}\)</span> by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{ctm} = \left\{ \begin{matrix} 0.30{f_{cm}}^{2/3}\text{  [MPa]                    }\text{f}\text{or }f_{ck}\text{  ≤50 MPa                 } \\ 2.12\ln{(1} + f_{cm}/10)\text{  [MPa]   }\text{f}\text{or 50 MPa&lt;}f_{ck}\text{  ≤90 MPa} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.76)</span></div>
+<p>EC2 defines the characteristic tensile strengths <span class="math notranslate nohighlight">\(f_{ctk,0.05}\)</span> and <span class="math notranslate nohighlight">\(f_{ctk,0.95}\)</span> at the 5th and 95th percentiles as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{ctk,0.05} = 0.7f_{ctm}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(f_{ctk,0.95} = 1.3f_{ctm}&#92;)</span></td>
+<td class="equation-number">(20.77)</td>
+</tr>
+</table>
+</div><p>Use <span class="math notranslate nohighlight">\(f_{ctm}\)</span> mainly for serviceability and mean response. For resistance checks in which tensile strength is favorable, use the design value <span class="math notranslate nohighlight">\(f_{ctd}\)</span> based on <span class="math notranslate nohighlight">\(f_{ctk,0.05}\)</span>. Use <span class="math notranslate nohighlight">\(f_{ctk,0.95}\)</span> only where high tensile strength is unfavorable.</p>
+</section>
+<section id="time-dependent-properties">
+<span id="2-time-dependent-properties"></span><h4>(2) Time-dependent properties<a class="headerlink" href="#time-dependent-properties" title="Link to this heading"></a></h4>
+<section id="development-of-strength-and-stiffness">
+<span id="1-development-of-strength-and-stiffness"></span><h5>① Development of strength and stiffness<a class="headerlink" href="#development-of-strength-and-stiffness" title="Link to this heading"></a></h5>
+<p>Strength and stiffness at age <span class="math notranslate nohighlight">\(t\)</span> [days] are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm}(t)\, = \beta_{cc}(t)f_{cm}\text{,  ,  }\ f_{ctm}(t) = \left\lbrack \beta_{cc}(t) \right\rbrack^{\alpha}f_{ctm},\ \ \ \ E_{c}(t) = \left( \frac{f_{cm}(t)}{f_{cm}} \right)^{0.3}E_{c}
+
+\]</div><span class="equation-number">(20.78)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta_{cc}(t) = \exp\left\lbrack s(1 - \sqrt{28/t}\ ) \right\rbrack
+
+\]</div><span class="equation-number">(20.79)</span></div>
+<p>The cement factor <span class="math notranslate nohighlight">\(s\)</span> is 0.20 for class R, 0.25 for N, and 0.38 for S. The exponent <span class="math notranslate nohighlight">\(\alpha\)</span> is 1 for <span class="math notranslate nohighlight">\(t &lt; 28\ \text{d}\text{ays}\)</span> and 2/3 for <span class="math notranslate nohighlight">\(t \geq 28\ \text{d}\text{ays}\)</span>.</p>
+</section>
+<section id="creep">
+<span id="2-creep"></span><h5>② Creep<a class="headerlink" href="#creep" title="Link to this heading"></a></h5>
+<p>Specific creep <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> and creep coefficient <span class="math notranslate nohighlight">\(\phi(t,\tau)\)</span> are defined for curing at 20 °C and ambient temperature of 20 °C during loading as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\phi(t,\tau)}{E_{ci}(28)};\ \ \phi(t,\tau) = \lbrack\frac{t - \tau}{\beta_{H} + t - \tau}\rbrack^{0.3}\phi_{\infty}(\tau)
+
+\]</div><span class="equation-number">(20.80)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(E_{ci} = 1.05E_{sm}\)</span>, and</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi_{\infty}(\tau) = \phi_{RH}\beta\left( f_{cm} \right)\beta(\tau)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{H} = \left\{ \begin{matrix} \, 1.5\,\lbrack 1 + (0.012RH)^{18}\rbrack h_{0}\, + \, 250\, \leq \, 1,500\ days\text{,                      }f_{cm} \leq 35 \\ \, 1.5\,\lbrack 1 + (0.012RH)^{18}\rbrack h_{0} + \, 250\alpha_{3}\, \leq \, 1,500\alpha_{3}\ days\ \text{,            }f_{cm} &gt; 35 \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{RH}\, ＝\,\left\{ \begin{matrix} \, 1 + \frac{1－0.01RH}{0.10\sqrt[3]{h_{0}}}\text{,                        }\text{f}\text{or  }f_{cm} \leq 35 \\ \,\left\lbrack 1 + \frac{1－0.01RH}{0.10\sqrt[3]{h_{0}}}\alpha_{1} \right\rbrack\alpha_{2}\text{,            }\text{f}\text{or }f_{cm} &gt; 35 \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \beta\left( f_{cm} \right) = \frac{16.8}{\sqrt{f_{cm}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta(\tau) = \frac{1}{1 + \tau^{0.2}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(h_{0} = \frac{2A_{c}}{u},\ \ \alpha_{1} = \left\lbrack \frac{35}{f_{cm}} \right\rbrack^{0.7},\alpha_{2} = \left\lbrack \frac{35}{f_{cm}} \right\rbrack^{0.2},\alpha_{3} = \left\lbrack \frac{35}{f_{cm}} \right\rbrack^{0.5}&#92;)</span></td>
+<td class="equation-number">(20.81)</td>
+</tr>
+</table>
+</div><p>RH is relative humidity [%], <span class="math notranslate nohighlight">\(h_{0}\)</span> is notional size [mm], <span class="math notranslate nohighlight">\(A_{c}\)</span> is concrete area [<span class="math notranslate nohighlight">\(mm^{2}\)</span>], and <span class="math notranslate nohighlight">\(u\)</span> is the member perimeter.</p>
+<p>a. Adjustment for curing temperature and cement class</p>
+<p>For variable curing temperature or ambient exposure other than 20 °C, correct the loading age <span class="math notranslate nohighlight">\(\tau\)</span> for temperature and cement class by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\tau = \tau_{T}\lbrack\frac{9}{2 + (\tau_{T})^{1.2}} + 1\rbrack^{\alpha} \geq 0.5\ day&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\tau_{T}＝\sum_{i = 1}^{n}{\Delta t_{i}\,\exp\left( - \frac{4,000}{273＋T\left( \Delta t_{i} \right)} + 13.65 \right)}&#92;)</span></td>
+<td class="equation-number">(20.82)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(T\left( \Delta t_{i} \right)\)</span> is the temperature (°C) sustained for <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span> days, <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span> the duration in days of a constant-temperature interval, and <span class="math notranslate nohighlight">\(n\)</span> the number of intervals. The cement factor <span class="math notranslate nohighlight">\(\alpha\)</span> is <span class="math notranslate nohighlight">\(- 1\)</span> for class S, zero for N, and one for R.</p>
+<p>b. Adjustment for stress level</p>
+<p>When the applied stress <span class="math notranslate nohighlight">\(f_{c}(\tau)\)</span> satisfies <span class="math notranslate nohighlight">\(\left| f_{c}(\tau) \right| &gt; 0.45f_{ck}(\tau)\)</span> (evaluated using <span class="math notranslate nohighlight">\(f_{ck}(\tau) = f_{cm}(\tau) - 8\)</span>), account for nonlinear creep by correcting the ultimate coefficient <span class="math notranslate nohighlight">\(\phi_{u}(\tau)\)</span> as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi_{u,k}＝\,\phi_{u}\exp\left\lbrack 1.5\left( \frac{\left. ｜f_{c}(\tau) \right.｜}{f_{cm}(\tau)}－0.4 \right) \right\rbrack
+
+\]</div><span class="equation-number">(20.83)</span></div>
+</section>
+<section id="shrinkage">
+<span id="3-shrinkage"></span><h5>③ Shrinkage<a class="headerlink" href="#shrinkage" title="Link to this heading"></a></h5>
+<p>EC2 defines total shrinkage as the sum of drying and autogenous shrinkage.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{sh}(t) = \varepsilon_{cd}(t) + \varepsilon_{ca}(t)
+
+\]</div><span class="equation-number">(20.84)</span></div>
+<p>Drying shrinkage develops as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{cd}(t) = \left\{ \begin{matrix} 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for }t &lt; t_{s} \\ \beta_{ds}\left( t - t_{s} \right)\varepsilon_{cd,\infty}\ \ \text{for }t \geq t_{s} \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{ds}\left( t - t_{s} \right) = \frac{t - t_{s}}{\left( t - t_{s} \right) + 0.04\sqrt{h_{0}^{3}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{cd,\infty} = 0.85k_{h}\left\lbrack \left( 220 + 110\alpha_{ds1} \right)\exp\left( - \alpha_{ds2}\frac{f_{cm}}{10} \right) \right\rbrack 10^{- 6}\beta_{RH}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{RH} = 1.55\left\lbrack 1 - \left( \frac{RH}{100} \right)^{3} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.85)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(k_{h}\)</span> is a size correction, and the cement factors <span class="math notranslate nohighlight">\(\alpha_{ds1}\)</span> and <span class="math notranslate nohighlight">\(\alpha_{ds2}\)</span> are taken from the table below.</p>
+<p class="caption-above"><strong>Table 20.3</strong> Coefficients of drying shrinkages in EC2</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th colspan="2">Size factor</th>
+<th colspan="3">Cement-class coefficients</th>
+</tr>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(h_{0}&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(k_{h}&#92;)</span></th>
+<th>Cement class</th>
+<th><span class="math notranslate nohighlight">&#92;(\alpha_{ds1}&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(\alpha_{ds2}&#92;)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>1.00</td>
+<td>Class S</td>
+<td>3</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.85</td>
+<td>Class N</td>
+<td>4</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0.75</td>
+<td>Class R</td>
+<td>6</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>&gt;=500</td>
+<td>0.70</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Autogenous shrinkage is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{ca}(t) = \beta_{as}(t)\varepsilon_{ca,\infty}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{as}(t) = 1 - exp\left( - 0.2t^{0.5} \right)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{ca,\infty} = 2.5\left( f_{ck} - 10 \right)10^{- 6}&#92;)</span></td>
+<td class="equation-number">(20.86)</td>
+</tr>
+</table>
+</div><p>The implementation inputs must include at least RH, h0 or Ac/u, t, t0, ts, cement class, and temperature history.</p>
+</section>
+</section>
+</section>
+<section id="kds">
+<span id="2042-kds"></span><h3>20.4.2 KDS<a class="headerlink" href="#kds" title="Link to this heading"></a></h3>
+<p>The Korean standards covered here use strength design for concrete structures and limit state design for highway bridges. The relevant documents are</p>
+<p>KDS 14 20 00 Concrete Structural Design (Strength Design)</p>
+<ul class="simple">
+<li><p>KDS 14 20 01:2021 General Requirements for Concrete Structural Design (Strength Design)</p></li>
+<li><p>KDS 14 20 10:2021 Principles of Concrete Structural Analysis and Design</p></li>
+<li><p>KDS 14 20 20:2022 Flexural and Compression Design of Concrete Structures</p></li>
+<li><p>KDS 14 20 30:2021 Serviceability Design of Concrete Structures</p></li>
+</ul>
+<p>KDS 24 14 21:2025 Concrete Bridge Design (Limit State Design)</p>
+<p>Despite their different design methods, the two provisions use the same mechanical and time-dependent properties and show the influence of EC2.</p>
+<section id="id4">
+<span id="1-mechanical-properties_1"></span><h4>(1) Mechanical properties<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>KDS and KDS LSD cover characteristic 28-day cylinder compressive strength <span class="math notranslate nohighlight">\(f_{ck}\)</span> up to 90 MPa. Its relation to mean compressive strength <span class="math notranslate nohighlight">\(f_{cm}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm} = f_{ck} + \Delta f\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.87)</span></div>
+<p>EC2 uses a constant 8 MPa for <span class="math notranslate nohighlight">\(\Delta f\)</span>. KDS and KDS LSD use <span class="math notranslate nohighlight">\(\Delta f\)</span> = 4 MPa for <span class="math notranslate nohighlight">\(f_{ck}\)</span> at or below 40 MPa, <span class="math notranslate nohighlight">\(\Delta f\)</span> = 6 MPa for <span class="math notranslate nohighlight">\(f_{ck}\)</span> at or above 60 MPa, and interpolate between. They define the secant modulus <span class="math notranslate nohighlight">\(E_{c}\)</span> as the slope joining <span class="math notranslate nohighlight">\(\sigma_{c} = 0\)</span> and <span class="math notranslate nohighlight">\(\sigma_{c} = 0.4f_{cm}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 0.077{m_{c}}^{1.5}\sqrt[3]{f_{cm}}\ \text{  [MPa]}
+
+\]</div><span class="equation-number">(20.88)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(m_{c}\)</span> is density [kg/m<sup>3</sup>], and the expression applies only for <span class="math notranslate nohighlight">\(m_{c} = 1,450 \sim 2,500\ kg/m^{3}\)</span>. For ordinary aggregate concrete (<span class="math notranslate nohighlight">\(m_{c} = 2,300\ kg/m^{3}\)</span>), a simplified expression is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 8,500\sqrt[3]{f_{cm}}\text{  [}\text{MPa] }\text{ for}\text{ }\text{ }m_{c}\text{ =2,300 kg/}\text{m}^{\text{3}}
+
+\]</div><span class="equation-number">(20.89)</span></div>
+<p>Use an initial tangent modulus <span class="math notranslate nohighlight">\(E_{ci}\)</span> that is 18% greater than <span class="math notranslate nohighlight">\(E_{c}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = 1.18E_{c}
+
+\]</div><span class="equation-number">(20.90)</span></div>
+<p>The initial tangent modulus is used explicitly in creep analysis.</p>
+<p>KDS LSD specifies the EC2 curve in Eq. (20.6) for nonlinear analysis. KDS gives no corresponding rule. For Eq. (20.7), KDS LSD specifies</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+k = 1.1\frac{E_{c}\varepsilon_{co}}{f_{cm}}
+
+\]</div><span class="equation-number">(20.91)</span></div>
+<p>which implicitly uses <span class="math notranslate nohighlight">\(E_{ci} = 1.1E_{c}\)</span>. This is inconsistent with the initial modulus in Eq. (20.90). <strong class="tm-ref">Table 20.4</strong> gives the coefficients for nonlinear analysis with Eq. (20.6).</p>
+<p class="caption-above"><strong>Table 20.4</strong> Coefficient of stress-strain curve for nonlinear analysis in KDS-LSD</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(f_{ck}&#92;)</span> (MPa)</th>
+<th>18</th>
+<th>21</th>
+<th>24</th>
+<th>27</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+<th colspan="2">50</th>
+<th colspan="2">60</th>
+<th colspan="2">70</th>
+<th colspan="2">80</th>
+<th colspan="2">90</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{co}&#92;)</span> (‰)</td>
+<td>1.83</td>
+<td>1.90</td>
+<td>1.97</td>
+<td>2.03</td>
+<td>2.09</td>
+<td>2.18</td>
+<td>2.26</td>
+<td colspan="2">2.42</td>
+<td colspan="2">2.57</td>
+<td colspan="2">2.68</td>
+<td colspan="2">2.79</td>
+<td colspan="2">2.80</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{cu}&#92;)</span> (‰)</td>
+<td colspan="8">3.3</td>
+<td colspan="2">3.2</td>
+<td colspan="2">3.1</td>
+<td colspan="2">3.0</td>
+<td colspan="2">2.9</td>
+<td colspan="2">2.8</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Both KDS and KDS LSD define mean axial tensile strength <span class="math notranslate nohighlight">\(f_{ctm}\)</span> for crack checks. Without test data, use</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{ctm} = 0.3{f_{cm}}^{2/3}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.92)</span></div>
+<p>For the cracking moment <span class="math notranslate nohighlight">\(M_{cr}\)</span> used in deflection calculations, KDS uses the ACI-influenced modulus of rupture (flexural tensile strength) <span class="math notranslate nohighlight">\(f_{r}\)</span> in place of <span class="math notranslate nohighlight">\(f_{ctm}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{cr} = \frac{f_{r}I_{g}}{y_{t}},\ \ \ where\ f_{r} = 0.6\lambda\sqrt{f_{ck}}
+
+\]</div><span class="equation-number">(20.93)</span></div>
+<p>The lightweight concrete factor <span class="math notranslate nohighlight">\(\lambda\)</span> is 1.0 for normal-weight concrete.</p>
+</section>
+<section id="id5">
+<span id="2-time-dependent-properties_1"></span><h4>(2) Time-dependent properties<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<section id="id6">
+<span id="4-development-of-strength-and-stiffness"></span><h5>④ Development of strength and stiffness<a class="headerlink" href="#id6" title="Link to this heading"></a></h5>
+<p>Strength and stiffness at age <span class="math notranslate nohighlight">\(t\)</span> [days] are</p>
+<p><span class="math notranslate nohighlight">\(f_{cm}(t)＝\beta_{cc}(t)\, f_{cm}\)</span>, <span class="math notranslate nohighlight">\(E_{ci}(t)\, ＝\,\sqrt{\beta_{cc}(t)}E_{ci}\)</span></p>
+<p>where</p>
+<p><span class="math notranslate nohighlight">\(\beta_{cc}(t) = \exp\left\lbrack \beta_{sc}(1 - \sqrt{28/t}\ ) \right\rbrack\)</span></p>
+<p>The cement factor <span class="math notranslate nohighlight">\(\beta_{sc}\)</span> is 0.35 for moist-cured Type I, 0.15 for steam-cured Type I, 0.25 for moist-cured Type III, 0.12 for steam-cured Type III, and 0.40 for Type II cement.</p>
+</section>
+<section id="id7">
+<span id="5-creep"></span><h5>⑤ Creep<a class="headerlink" href="#id7" title="Link to this heading"></a></h5>
+<p>Specific creep <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> and creep coefficient <span class="math notranslate nohighlight">\(\phi(t,\tau)\)</span> are defined for curing at 20 °C and ambient temperature of 20 °C during loading as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\phi(t,\tau)}{E_{ci}(28)};\ \ \phi(t,\tau) = \beta_{c}(t - \tau)\phi_{\infty}(\tau)
+
+\]</div><span class="equation-number">(20.94)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(E_{ci}(28) = 1.18E_{sm}(28)\)</span>, and the remaining quantities are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\beta_{c}(t - \tau)＝\lbrack\frac{t - \tau}{\beta_{H} + t - \tau}\rbrack^{0.3}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{\infty}(\tau) = \phi_{RH}\beta\left( f_{cm} \right)\beta(\tau)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{H}\, ＝\, 1.5\,\lbrack 1 + (0.012RH)^{18}\rbrack h_{0}\, + \, 250\, \leq \, 1,500\ days&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{RH}\, ＝\, 1 + \frac{1－0.01RH}{0.10\,\,\sqrt[3]{h_{0}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta\left( f_{cm} \right) = \frac{16.8}{\sqrt{f_{cm}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta(\tau) = \frac{1}{1 + \tau^{0.2}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(h_{0} = \frac{2A_{c}}{u}&#92;)</span></td>
+<td class="equation-number">(20.95)</td>
+</tr>
+</table>
+</div><p>RH is ambient relative humidity [%], <span class="math notranslate nohighlight">\(h_{0}\)</span> the notional size [mm], <span class="math notranslate nohighlight">\(A_{c}\)</span> the concrete area [<span class="math notranslate nohighlight">\(mm^{2}\)</span>], and <span class="math notranslate nohighlight">\(u\)</span> the member perimeter.</p>
+<p>Correct the calculated creep coefficient for applied stress, temperature, and cement type.</p>
+<p>a. Adjustment for curing temperature and cement class</p>
+<p>For variable curing temperature or ambient exposure other than 20 °C, adjust the loading age <span class="math notranslate nohighlight">\(t'\)</span> for temperature and cement type by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\tau = \tau_{T}\lbrack\frac{9}{2 + (\tau_{T})^{1.2}} + 1\rbrack^{\alpha} \geq 0.5\ day&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\tau_{T}＝\sum_{i = 1}^{n}{\Delta t_{i}\,\exp\left( - \frac{4,000}{273＋T\left( \Delta t_{i} \right)} + 13.65 \right)}&#92;)</span></td>
+<td class="equation-number">(20.96)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(T\left( \Delta t_{i} \right)\)</span> is the temperature (°C) sustained for <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span> days, <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span> the duration in days of a constant-temperature interval, and <span class="math notranslate nohighlight">\(n\)</span> the number of intervals. The cement factor <span class="math notranslate nohighlight">\(\alpha\)</span> is <span class="math notranslate nohighlight">\(- 1\)</span> for Type II, zero for Types I and V, and one for Type III.</p>
+<p>b. Adjustment for stress level</p>
+<p>If applied stress <span class="math notranslate nohighlight">\(f_{c}(\tau)\)</span> satisfies <span class="math notranslate nohighlight">\(0.4f_{cm}(\tau) &lt; \left| f_{c}(\tau) \right| &lt; \,\, 0.6f_{cm}(\tau)\)</span>, correct the ultimate creep coefficient <span class="math notranslate nohighlight">\(\phi_{u}(\tau)\)</span> for nonlinear creep as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi_{u,k}＝\,\phi_{u}\exp\left\lbrack 1.5\left( \frac{\left. ｜f_{c}(\tau) \right.｜}{f_{cm}(\tau)}－0.4 \right) \right\rbrack
+
+\]</div><span class="equation-number">(20.97)</span></div>
+<p>c. Adjustment for temperature changes</p>
+<p>If temperature during sustained loading varies between 5 and 80 °C, calculate the creep coefficient by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi(t,\tau)＝\beta_{c}(t - \tau)\phi_{o} + 0.0004(T－20)^{2}
+
+\]</div><span class="equation-number">(20.98)</span></div>
+<p>Apply the additional temperature correction</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi_{RH,T}＝\phi_{T} + \left( \phi_{RH} - 1.0 \right){\phi_{T}}^{1.2}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{T} = \exp{\lbrack 0.015(T－20)\rbrack}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{H,T} = \exp{\lbrack\frac{1,500}{273 + T} - 5.12\rbrack}\beta_{H}&#92;)</span></td>
+<td class="equation-number">(20.99)</td>
+</tr>
+</table>
+</div></section>
+<section id="id8">
+<span id="6-shrinkage"></span><h5>⑥ Shrinkage<a class="headerlink" href="#id8" title="Link to this heading"></a></h5>
+<p>KDS calls for both drying and autogenous shrinkage but supplies an expression only for drying shrinkage. For steam curing it specifies zero autogenous shrinkage. Drying shrinkage is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{sh}(t)\, ＝\left\{ \begin{matrix} 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for }t &lt; t_{s} \\ \varepsilon{}_{sho}\,\beta_{s}\left( t - t_{s} \right)\ \ \text{for }t \geq t_{s} \end{matrix} \right.\ \,
+
+\]</div><span class="equation-number">(20.100)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(t_{s}\)</span> is the concrete age in days at exposure to air. Obtain <span class="math notranslate nohighlight">\(\varepsilon{}_{sho}\)</span> and <span class="math notranslate nohighlight">\(\beta_{s}(t - t_{s})\)</span> from</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{sho}\, ＝\varepsilon{}_{s}(f_{cm})\,\,\beta_{RH}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{s}(f_{cm})\, ＝\,\lbrack 160＋10\beta_{sc}(9－f_{cm}/10)\rbrack \times 10^{－6}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{RH}\, ＝\,\left\{ \begin{matrix} －1.55\left\lbrack 1－\left( \frac{RH}{100} \right)^{3} \right\rbrack\text{    for }40\,\% \leq RH &lt; 99\,\% &amp; \text{   } &amp; \\ 0.25\text{                         for  }\text{RH} \geq 99\,\%\ \ \ \ \  &amp; &amp;  \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{s}(t - t_{s})\, ＝\ \sqrt{\frac{(t - t_{s})}{0.035\,\, h^{2}＋(t - t_{s})}}&#92;)</span></td>
+<td class="equation-number">(20.101)</td>
+</tr>
+</table>
+</div><p>The cement correction <span class="math notranslate nohighlight">\(\beta_{sc}\)</span> is 4 for Type II, 5 for Types I and V, and 8 for Type III. At ambient temperatures other than 20 °C, correct <span class="math notranslate nohighlight">\(\beta_{RH}\)</span> and <span class="math notranslate nohighlight">\(\beta_{s}(t - t_{s})\,\)</span> with Eqs. (3.1-35) and (3.1-36).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\beta_{RH,T} = \left\lbrack 1 + \left( \frac{8}{103 - RH} \right)\left( \frac{T - 20}{40} \right) \right\rbrack\beta_{RH}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{s}(t - t_{s})\, ＝\,\sqrt{\frac{(t - t_{s})}{0.035h^{2}\, exp\lbrack －0.06(T - 20)\rbrack ＋(t - t_{s})}}&#92;)</span></td>
+<td class="equation-number">(20.102)</td>
+</tr>
+</table>
+</div></section>
+</section>
+</section>
+<section id="aci">
+<span id="2043-aci"></span><h3>20.4.3 ACI<a class="headerlink" href="#aci" title="Link to this heading"></a></h3>
+<p>ACI 318 covers mechanical properties including structural concrete strength, modulus, and flexural tensile strength. ACI 209 covers creep, shrinkage, and thermal effects. This section uses ACI 318-19(22) and ACI PRC-209-92.</p>
+<ul class="simple">
+<li><p>ACI Committee 318, ACI CODE-318-19(22), Building Code Requirements for Structural Concrete and Commentary, American Concrete Institute, 2019, Reapproved 2022.</p></li>
+<li><p>ACI Committee 209, ACI PRC-209-92, Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures, American Concrete Institute, 1992, Reapproved 2008.</p></li>
+</ul>
+<section id="id9">
+<span id="1-mechanical-properties_2"></span><h4>(1) Mechanical properties<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>The ACI reference is the specified concrete compressive strength <span class="math notranslate nohighlight">\(f_{c}^{'}\)</span>, ordinarily the 28-day test strength. The elastic modulus is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 33w^{1.5}\sqrt{f_{c}^{'}}\text{  [}\text{p}\text{si],  or  }E_{c} = 0.043w^{1.5}\sqrt{f_{c}^{'}}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.103)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(w\)</span> is density in lb/ft<sup>3</sup> for the psi expression and kg/m<sup>3</sup> for SI. The simplified normal-weight concrete expression is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 57,000\sqrt{f_{c}^{'}}\text{  [}\text{p}\text{si],  or  }E_{c} = 4,700\sqrt{f_{c}^{'}}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.104)</span></div>
+<p>The flexural tensile strength, or modulus of rupture fr, is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{r} = 7.5\lambda\sqrt{f_{c}^{'}}\text{  [}\text{p}\text{si],  or  }f_{r} = 0.62\lambda\sqrt{f_{c}^{'}}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.105)</span></div>
+<p>The lightweight concrete factor <span class="math notranslate nohighlight">\(\lambda\)</span> is 1.0 for normal-weight concrete.</p>
+</section>
+<section id="id10">
+<span id="2-time-dependent-properties_2"></span><h4>(2) Time-dependent properties<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>ACI 209 covers Type I and Type III cement under moist and steam curing.</p>
+<p class="caption-above"><strong>Table 20.5</strong> Coeeficients of time-dependent behavior of concrete in ACI 209</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Curing</th>
+<th>Cement</th>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>d</th>
+<th>f</th>
+<th>t<sub>0,min</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2">Moist</td>
+<td>Type I</td>
+<td>4.0</td>
+<td>0.85</td>
+<td>1.25</td>
+<td>0.118</td>
+<td rowspan="2">35</td>
+<td rowspan="2">7</td>
+</tr>
+<tr>
+<td>Type III</td>
+<td>2.3</td>
+<td>0.92</td>
+<td>1.25</td>
+<td>0.118</td>
+</tr>
+<tr>
+<td rowspan="2">Steam</td>
+<td>Type I</td>
+<td>1.0</td>
+<td>0.95</td>
+<td>1.13</td>
+<td>0.094</td>
+<td rowspan="2">55</td>
+<td rowspan="2">1~3</td>
+</tr>
+<tr>
+<td>Type III</td>
+<td>0.7</td>
+<td>0.98</td>
+<td>1.13</td>
+<td>0.094</td>
+</tr>
+</tbody>
+</table>
+<section id="id11">
+<span id="7-development-of-strength-and-stiffness"></span><h5>⑦ Development of strength and stiffness<a class="headerlink" href="#id11" title="Link to this heading"></a></h5>
+<p>Strength and stiffness at age <span class="math notranslate nohighlight">\(t\)</span> [days] are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c}^{'}(t)\, = \ \beta(t)f_{c}^{'}\text{,  }\ E_{c}(t) = \sqrt{\beta(t)}E_{c}
+
+\]</div><span class="equation-number">(20.106)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(t) = \frac{t}{a + bt}\ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.107)</span></div>
+<p><strong class="tm-ref">Table 20.5</strong> gives the constants <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> for the cement type and curing condition.</p>
+</section>
+<section id="id12">
+<span id="8-creep"></span><h5>⑧ Creep<a class="headerlink" href="#id12" title="Link to this heading"></a></h5>
+<p>ACI 209 defines specific creep <span class="math notranslate nohighlight">\(C(t,\tau)\)</span> by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\phi(t,\tau)}{E_{c}(\tau)}\text{,   where }\phi(t,\tau)\, = \ \frac{(t - \tau)^{0.6}}{10 + (t - \tau)^{0.6}}\phi_{\infty}(\tau)
+
+\]</div><span class="equation-number">(20.108)</span></div>
+<p>The ultimate creep coefficient at loading age <span class="math notranslate nohighlight">\(\tau\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi_{\infty}(\tau) = 2.35\varphi_{LA}\varphi_{RH}\varphi_{VS}\varphi_{SL}\varphi_{FA}\varphi_{AC}
+
+\]</div><span class="equation-number">(20.109)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\varphi_{LA}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{RH}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{VS}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{SL}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{FA}\)</span>, and <span class="math notranslate nohighlight">\(\varphi_{AC}\)</span> are correction factors.</p>
+</section>
+<section id="id13">
+<span id="9-shrinkage"></span><h5>⑨ Shrinkage<a class="headerlink" href="#id13" title="Link to this heading"></a></h5>
+<p>ACI 209 treats drying, autogenous, and carbonation shrinkage together as total shrinkage:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{sh}(t)\, ＝\left\{ \begin{matrix} 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for }t &lt; t_{0} \\ \frac{\left( t - t_{s} \right)}{f + \left( t - t_{s} \right)}\varepsilon_{\infty}^{sh}\ \ \text{for }t \geq t_{0} \end{matrix} \right.\ \,
+
+\]</div><span class="equation-number">(20.110)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(t_{s}\)</span> is the age [days] at the end of initial curing when shrinkage starts. Use seven days for moist curing and the actual end of initial curing for steam curing, typically one to three days in the standard prediction range. The ultimate shrinkage strain <span class="math notranslate nohighlight">\(\varepsilon_{\infty}^{sh}\)</span> is</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{\infty}^{sh} = 780 \times 10^{- 6}\gamma_{MC}\gamma_{RH}\gamma_{VS}\gamma_{SL}\gamma_{FA}\gamma_{CC}\gamma_{AC}\)</span> (2.15)</p>
+<p>where <span class="math notranslate nohighlight">\(\gamma_{MC}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{RH}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{VS}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{SL}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{FA}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{CC}\)</span>, and <span class="math notranslate nohighlight">\(\gamma_{AC}\)</span> are correction factors.</p>
+</section>
+<section id="correction-factors">
+<span id="10-correction-factors"></span><h5>⑩ Correction factors<a class="headerlink" href="#correction-factors" title="Link to this heading"></a></h5>
+<p>Adjust for loading age by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi_{LA}\, = \left\{ \begin{matrix} 1.25\tau^{- 0.118}\ \text{   for }\text{moist}\text{ }\text{cured}\text{ }\text{concret}\text{e} \\ 1.13\tau^{- 0.094}\ \text{     for steam }\text{cured}\text{ }\text{concret}\text{e} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.111)</span></div>
+<p>For moist curing, if initial curing differs from the standard seven days, apply the correction in <strong class="tm-ref">Table 20.6</strong>.</p>
+<p class="caption-above"><strong>Table 20.6</strong> Correction factor for duration of moist curing</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(t_{0}&#92;)</span>[days]</th>
+<th>1</th>
+<th>3</th>
+<th>7</th>
+<th>14</th>
+<th>28</th>
+<th>90</th>
+<th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\gamma_{MC}&#92;)</span></td>
+<td>1.20</td>
+<td>1.10</td>
+<td>1.00</td>
+<td>0.93</td>
+<td>0.86</td>
+<td>0.75</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Adjust for ambient relative humidity by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{RH} = 1.27 - 0.0067RH&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{RH} = \left\{ \begin{matrix} 1.4 - 0.01RH &amp; \ \ \ for\ \ 40\% \leq RH \leq 80\% \\ 3.0 - 0.03RH &amp; \ \ \ for\ \ 80\%\langle RH \leq 100\% \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(20.112)</td>
+</tr>
+</table>
+</div><p>where RH is relative humidity [%].</p>
+<p>The size correction accounts for member drying. ACI 209R gives an average-thickness method and a volume-to-surface ratio method. The former is a hand-calculation procedure using representative thickness h. HYFEAST implements the volume-to-surface ratio method with correction factors</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{VS} = \frac{2}{3}\left\lbrack 1 + 1.13\exp\left( - 0.54\frac{V}{S} \right) \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{VS} = \max\left\lbrack 0.2,1.2\exp\left( - 0.12\frac{V}{S} \right) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.113)</td>
+</tr>
+</table>
+</div><p>The preceding equation uses inches. For millimeters, use</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{VS} = \frac{2}{3}\left\lbrack 1 + 1.13\exp\left( - 0.0213\frac{V}{S} \right) \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{VS} = \max\left\lbrack 0.2,1.2\exp\left( - 0.00472\frac{V}{S} \right) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.114)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(V/S\)</span> is the member volume-to-surface ratio. For a prismatic member it equals <span class="math notranslate nohighlight">\(V/S\  = \ A_{c}/u\)</span> per unit length. Its relation to the EC2/KDS notional size <span class="math notranslate nohighlight">\(h_{0} = 2A_{c}/u\)</span> is therefore <span class="math notranslate nohighlight">\(V/S = h_{0}/2\)</span>.</p>
+<p>Adjust for slump by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{SL} = 0.82 + 0.067s\ \left\lbrack \text{s in inch} \right\rbrack\text{,  }\varphi_{SL} = 0.82 + 0.00264s\ \lbrack s\ in\ mm\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{SL} = 0.89 + 0.041s\ \ \left\lbrack \text{s in inch} \right\rbrack\text{,  }\ \gamma_{SL} = 0.89 + 0.00161s\ \ \lbrack s\ in\ mm\rbrack&#92;)</span></td>
+<td class="equation-number">(20.115)</td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(s\)</span> is the slump.</p>
+<p>Adjust for fine aggregate percentage by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{FA} = 0.88 + 0.0024f&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{FA} = \left\{ \begin{matrix} 0.30 + 0.014f &amp; \ \ \ for\ \ f \leq 50\% \\ 0.90 + 0.002f &amp; \ \ \ for\ \ f &gt; 50\% \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(20.116)</td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(f\)</span> is the percentage by weight of fine aggregate in the total aggregate.</p>
+<p>Adjust for cement content by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\gamma_{CC} = 0.75 + 0.00036c\text{  [c: lb/}\text{yd}^{\text{3}}\text{]     ,}\gamma_{CC} = 0.75 + 0.00061c\text{ [c: kg/}\text{m}^{\text{3}}\text{]   }
+
+\]</div><span class="equation-number">(20.117)</span></div>
+<p>where <span class="math notranslate nohighlight">\(c\)</span> is the cement content per unit volume.</p>
+<p>Adjust for air content by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{AC} = \max(1,0.46 + 0.09a)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{AC} = 0.95 + 0.008a&#92;)</span></td>
+<td class="equation-number">(20.118)</td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(a\)</span> is air content [%].</p>
+</section>
+</section>
+</section>
+</section>
+<section id="model-verification">
+<span id="205-model-verification"></span><h2>20.5 Model Verification<a class="headerlink" href="#model-verification" title="Link to this heading"></a></h2>
+<p>After a major revision of the time-dependent model, the sustained-load creep example from Kim (2005), shown in <strong class="tm-ref">Figure 20.30</strong>, was used for verification. Kim compared manual ACI 209 calculations with SPCOM, an extension of SPCFRAME. <strong class="tm-ref">Figure 20.31</strong> compares the present implementation with SPCOM.</p>
+<div class="theory-table"><table>
+<tr>
+<td><img src="../../Theory/media/TM-20/image034.png" style="width:10em; max-width:100%; height:auto" alt=""> (dimensions in mm)</td>
+<td>- Normal concrete (Type I cement, moist cured)<br>- 28-day strength, <span class="math notranslate nohighlight">&#92;(f_{ck}&#92;)</span> = 30 MPa<br>- Unit weight, w = 2400 kgf/m<sup>3</sup><br>- Sustained load, P = 100 kN<br>- Ultimate creep coefficient, <span class="math notranslate nohighlight">&#92;(\varphi_{u}(28)&#92;)</span> = 3.0</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.30</strong> Model under uniaxial stress</p>
+<p><a class="reference internal" href="../../Theory/media/TM-20/image035.png"><img alt="" src="../../Theory/media/TM-20/image035.png" style="width: 28em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.31</strong> Comparison of creep results under uniaxial stress (ACI 209, <span class="math notranslate nohighlight">\(\lambda_{1} = 5\)</span>)</p>
+</section>
+<section id="references">
+<span id="206-references"></span><h2>20.6 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Ministry of Land, Infrastructure and Transport (2021), KDS 14 20 01:2021 General Requirements for Concrete Structural Design (Strength Design) (in Korean).</p></li>
+<li><p>Ministry of Land, Infrastructure and Transport (2021), KDS 14 20 10:2021 Principles of Concrete Structural Analysis and Design (in Korean).</p></li>
+<li><p>Ministry of Land, Infrastructure and Transport (2022), KDS 14 20 20:2022 Flexural and Compression Design of Concrete Structures (in Korean).</p></li>
+<li><p>Ministry of Land, Infrastructure and Transport (2021), KDS 14 20 30:2021 Serviceability Design of Concrete Structures (in Korean).</p></li>
+<li><p>Ministry of Land, Infrastructure and Transport (2025), KDS 24 14 21:2025 Concrete Bridge Design (Limit State Design) (in Korean).</p></li>
+<li><p>Y.-J. Kim (2005), Flexural behavior of prestressed concrete box girder bridges with longitudinal and vertical construction stages, Doctoral dissertation, Seoul National University (in Korean).</p></li>
+<li><p>ACI Committee 209 (1992), Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures, ACI PRC-209-92 (Reapproved 2008), American Concrete Institute.</p></li>
+<li><p>ACI Committee 318 (2019), Building Code Requirements for Structural Concrete and Commentary, ACI CODE-318-19 (Reapproved 2022), American Concrete Institute.</p></li>
+<li><p>Z. P. Bažant (1988), Mathematical Modeling of Creep and Shrinkage of Concrete, Wiley.</p></li>
+<li><p>CEB-FIP (1991), CEB-FIP Model Code 1990, Comité Euro-International du Béton, Thomas Telford.</p></li>
+<li><p>CEN (2004), EN 1992-1-1:2004, Eurocode 2: Design of Concrete Structures – Part 1-1: General Rules and Rules for Buildings, European Committee for Standardization.</p></li>
+<li><p>CEN (2010), EN 1992-1-1:2004/AC:2010, Eurocode 2: Design of Concrete Structures – Part 1-1: General Rules and Rules for Buildings, Corrigendum, European Committee for Standardization.</p></li>
+<li><p>DIANA FEA BV (2015), DIANA-10.0 User’s Manual: Material Library, 1st ed., DIANA FEA BV.</p></li>
+<li><p>fib (1999), Structural Concrete: Textbook on Behaviour, Design and Performance, Vol. 1, fib Bulletin 1, International Federation for Structural Concrete.</p></li>
+<li><p>Y. J. Kang (1989), SPCFRAME – Computer Program for Nonlinear Segmental Analysis of Planar Prestressed Concrete Frames, SEMM Report, University of California, Berkeley.</p></li>
+<li><p>M. A. Ketchum (1986), Redistribution of Stresses in Segmentally Erected Prestressed Concrete Bridges, Report UCB/SESM-86/07, University of California, Berkeley.</p></li>
+<li><p>K. Maekawa, X. An (2000), Shear failure and ductility of RC columns after yielding of main reinforcement, Engineering Fracture Mechanics, 65(2–3), 335–368.</p></li>
+<li><p>K. Maekawa, A. Pimanmas, H. Okamura (2003), Nonlinear Mechanics of Reinforced Concrete, Spon Press.</p></li>
+<li><p>J. B. Mander, M. J. N. Priestley, R. Park (1988a), Theoretical stress-strain model for confined concrete, Journal of Structural Engineering, 114(8), 1804–1826.</p></li>
+<li><p>J. B. Mander, M. J. N. Priestley, R. Park (1988b), Observed stress-strain behavior of confined concrete, Journal of Structural Engineering, 114(8), 1827–1849.</p></li>
+<li><p>J. Oliver (1989), A consistent characteristic length for smeared cracking models, International Journal for Numerical Methods in Engineering, 28(2), 461–474.</p></li>
+<li><p>R. R. Ribeiro, M. M. L. Pereira, V. M. S. Capuzzo, R. Lameiras, J. Granja, M. Azenha (2023), An algorithm to compute the parameters of a generalized Kelvin chain model to represent aging creep of concrete, Proceedings of CILAMCE 2023, Porto.</p></li>
+<li><p>N. J. Stevens, S. M. Uzumeri, M. P. Collins, G. T. Will (1991), Constitutive model for reinforced concrete finite element analysis, ACI Structural Journal, 88(1), 49–59.</p></li>
+<li><p>T. Wang, T. T. C. Hsu (2001), Nonlinear finite element analysis of concrete structures using new constitutive models, Computers &amp; Structures, 79(32), 2781–2791.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-19.html" class="btn btn-neutral float-left" title="TM-19 Concrete Plastic Damage Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-21.html" class="btn btn-neutral float-right" title="TM-21 Uniaxial Steel Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

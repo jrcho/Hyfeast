@@ -1,0 +1,1055 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-12 EmbeddedLine Elements &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-12.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-13 General Material Formulations" href="TM-13.html" />
+    <link rel="prev" title="TM-11 Interface Elements" href="TM-11.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-12.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-12.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-12 Embedded Line Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">12.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#embeddedline-formulation">12.2 EmbeddedLine Formulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#geometric-stiffness-in-eigenvalue-buckling">12.2.1 Geometric stiffness in eigenvalue buckling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#prestress-losses">12.3 Prestress Losses</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">12.3.1 Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#friction-loss-and-elongation">12.3.2 Friction loss and elongation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#anchorage-seating-loss">12.3.3 Anchorage seating loss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#post-tensioning-tendon-profiles">12.3.4 Post-tensioning tendon profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#approximate-calculation-of-friction-loss-and-elongation">12.3.5 Approximate calculation of friction loss and elongation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#elastic-loss">12.3.6 Elastic loss</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#determination-of-post-tensioning-force">12.4 Determination of Post-tensioning Force</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bracketing-method">12.4.1 Bracketing method</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#concepts-for-prestressed-concrete-analysis">12.5 Concepts for Prestressed Concrete Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prestress-concept">12.5.1 Prestress concept</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prestress-implementation">12.5.2 Prestress implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">12.6 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-12 EmbeddedLine Elements</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-12-embeddedline-elements">
+<h1>TM-12 EmbeddedLine Elements<a class="headerlink" href="#tm-12-embeddedline-elements" title="Link to this heading"></a></h1>
+<!-- Source: TM-12.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T09:39:24.801594Z -->
+<section id="overview">
+<span id="121-overview"></span><h2>12.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Several approaches are available for modeling reinforcement and tendons.</p>
+<p>(1) Impose constraints at nodes.</p>
+<p>(2) Use an embedded formulation that enforces compatibility with the host element.</p>
+<p>In HYFEAST, a truss with an Embedded constraint implements approach (1). The straight T3D2 truss limits its use for curved tendons, and this combination does not support separate prestressing operations. The tendon element in this chapter uses approach (2). Its spline geometry accommodates curved profiles, and it can simulate both pretensioning and post-tensioning. It also provides a convenient way to model reinforcing bars.</p>
+</section>
+<section id="embeddedline-formulation">
+<span id="122-embeddedline-formulation"></span><h2>12.2 EmbeddedLine Formulation<a class="headerlink" href="#embeddedline-formulation" title="Link to this heading"></a></h2>
+<p>The EmbeddedLine geometry (profile) uses the spline described in the preceding section. Let <span class="math notranslate nohighlight">\(\mathbf{x}^{\mathbf{p}}(t)\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}^{\mathbf{p}}(t)\)</span> denote geometry and displacement, with t as the parameter. The axial unit vector of the tendon is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{n =}\frac{d\mathbf{x}^{p}}{dt}/\left\| \frac{d\mathbf{x}^{p}}{dt} \right\|
+
+\]</div><span class="equation-number">(12.1)</span></div>
+<p>The axial tendon strain is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n} = \mathbf{n}_{\varepsilon}^{T}\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(12.2)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{n}_{\varepsilon}\)</span> is the vector corresponding to <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> derived from <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> is the host strain vector at that location. Their components depend on the host element type. For a three-dimensional solid, for example,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}^{T}\mathbf{=}\begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(12.3)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}_{\varepsilon}^{T}\mathbf{=}\begin{bmatrix} n_{x}^{2} &amp; n_{y}^{2} &amp; n_{z}^{2} &amp; n_{x}n_{y} &amp; \ n_{y}n_{z} &amp; n_{z}n_{x} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(12.4)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{T}\mathbf{=}\begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{yy} &amp; \varepsilon_{zz} &amp; \gamma_{xy} &amp; \gamma_{yz} &amp; \gamma_{zx} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(12.5)</td>
+</tr>
+</table>
+</div><p>Express the host strain in terms of its nodal displacements as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon = Bd}
+
+\]</div><span class="equation-number">(12.6)</span></div>
+<p>Here B is the host strain–displacement matrix. The tendon axial strain is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n} = \mathbf{n}_{\varepsilon}^{T}\mathbf{Bd =}\mathbf{B}_{n}\mathbf{d}
+
+\]</div><span class="equation-number">(12.7)</span></div>
+<p>For a given t, this relation holds at position <span class="math notranslate nohighlight">\(\mathbf{x}^{\mathbf{p}}(t)\)</span>. Since the host shape functions depend on the natural coordinates r, solve the following equation for r.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+find\ r\ satistfying\ x^{p}\left( \mathbf{t} \right)\mathbf{=}\mathbf{N(r)c}
+
+\]</div><span class="equation-number">(12.8)</span></div>
+<p>Here r denotes the natural coordinates and c the nodal coordinates.</p>
+<p>Applying virtual work to the embedded element gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W_{int} = \int_{L}^{}{\sigma\delta\varepsilon_{n}Ads} = \delta\mathbf{d}^{T}\int_{L}^{}{\mathbf{B}_{n}^{T}\sigma Ads} = \delta\mathbf{d}^{T}\mathbf{F}
+
+\]</div><span class="equation-number">(12.9)</span></div>
+<p>The embedded internal force can thus be expressed as a contribution to the host nodal degrees of freedom.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F =}\int_{L}^{}{\mathbf{B}_{n}^{T}\sigma Ads} = \int_{t}^{}{\mathbf{B}_{n}^{T}\sigma A\frac{ds}{dt}\ dt}
+
+\]</div><span class="equation-number">(12.10)</span></div>
+<p>Likewise, the embedded stiffness matrix contributes to the host stiffness as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K =}\frac{\partial\mathbf{F}}{\partial\mathbf{d}}\mathbf{=}\int_{L}^{}{\mathbf{B}_{n}^{T}EA\mathbf{B}_{n}ds} = \int_{t}^{}{\mathbf{B}_{n}^{T}EA\mathbf{B}_{n}\frac{ds}{dt}\ dt}
+
+\]</div><span class="equation-number">(12.11)</span></div>
+<p>The formulation requires <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span> for a specified <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>. Once the integration points are known, this is the same calculation used by a strain sensor with a specified direction vector. For axisymmetric, plane strain, plane stress, shell, and beam elements, refer to the respective sensor formulations. The three-dimensional solid case was given above.</p>
+<p>Two integration schemes are available for internal force and stiffness. (1) Divide the tendon at host boundaries and integrate each segment, avoiding discontinuities of the integrand at the cost of finding each interval in advance. (2) Treat the hosts along the entire tendon as a superelement and integrate at tendon material points. Because these points need not align with host boundaries, a sufficient number is required. HYFEAST offers both schemes through the section definition. Both first identify the tendon–host intersections. Aligned implements (1) with Gauss–Legendre quadrature on each interval. Unaligned implements (2) by uniformly dividing the spline parameter between the first entry and last exit, locating the host of each integration point, and applying the trapezoidal rule.</p>
+<figure class="align-center" id="id2">
+<img alt="../_images/image00111.png" src="../../Theory/media/TM-12/image001.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 12.1</strong> Integration intervals for an embedded line and its host elements</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The default, Aligned, uses three points per intersection interval. For Unaligned, the default number of subdivisions is three times the interval count. There is one more integration point than subdivisions.</p>
+<section id="geometric-stiffness-in-eigenvalue-buckling">
+<span id="1221-geometric-stiffness-in-eigenvalue-buckling"></span><h3>12.2.1 Geometric stiffness in eigenvalue buckling<a class="headerlink" href="#geometric-stiffness-in-eigenvalue-buckling" title="Link to this heading"></a></h3>
+<p>Axial force in an embedded element contributes geometric stiffness in eigenvalue buckling. The procedure follows TM-03, using the initial configuration as the reference and neglecting prebuckling changes in geometry.</p>
+<p>The term <span class="math notranslate nohighlight">\(\varepsilon_{n}\)</span> in Eq. (12.7) is linear in host displacement. Write the host displacement at the tendon as <span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{N}_{u}\mathbf{d}\)</span> and define its gradient along the tendon as follows, with <span class="math notranslate nohighlight">\(s\)</span> the arc length along the tendon.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{u}}{\partial s} = \left( \mathbf{n} \cdot \nabla \right)\mathbf{u} = \mathbf{G}_{n}\mathbf{d},\ \ \ \ \ \mathbf{G}_{n} = \left( \mathbf{n} \cdot \nabla \right)\mathbf{N}_{u}
+
+\]</div><span class="equation-number">(12.12)</span></div>
+<p>For a three-dimensional solid with shape function <span class="math notranslate nohighlight">\(N_{I}\)</span> at node <span class="math notranslate nohighlight">\(I\)</span>, the nodal block of <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span> is <span class="math notranslate nohighlight">\(\left( \mathbf{n} \cdot \nabla N_{I} \right)\mathbf{I}_{3}\)</span>. Through second order, the axial Green–Lagrange strain of the tendon is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{n} = \mathbf{n} \cdot \frac{\partial\mathbf{u}}{\partial s} + \frac{1}{2}\frac{\partial\mathbf{u}}{\partial s} \cdot \frac{\partial\mathbf{u}}{\partial s} = \mathbf{n}^{T}\mathbf{G}_{n}\mathbf{d} + \frac{1}{2}\mathbf{d}^{T}{\mathbf{G}_{n}}^{T}\mathbf{G}_{n}\mathbf{d}
+
+\]</div><span class="equation-number">(12.13)</span></div>
+<p>If the host strain is compatible with the same displacement field, the first term <span class="math notranslate nohighlight">\(\mathbf{n}^{T}\mathbf{G}_{n}\mathbf{d}\)</span> equals <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\mathbf{d}\)</span> in Eq. (12.7). They may differ for hosts with assumed strains, a B-bar formulation, or condensed internal degrees of freedom. Distinguish the static strain operator <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span> from the geometric stiffness operator <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span>. Use <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span> in the static calculation. Multiply the second term by the reference axial force, integrate along the tendon, and differentiate the energy twice with respect to nodal displacement to obtain geometric stiffness. With tendon axial force <span class="math notranslate nohighlight">\(N_{t} = \sigma A\)</span>, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{geom}\left( N_{t} \right) = \int_{L}^{}{N_{t}{\mathbf{G}_{n}}^{T}\mathbf{G}_{n}ds}
+
+\]</div><span class="equation-number">(12.14)</span></div>
+<p>For a solid host, the block between nodes <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(J\)</span> is <span class="math notranslate nohighlight">\(\int_{L}^{}{N_{t}\left( \mathbf{n} \cdot \nabla N_{I} \right)\left( \mathbf{n} \cdot \nabla N_{J} \right)ds}\mathbf{I}_{3}\)</span>. The block acts on the axial translation as well as the two transverse translations because the formulation uses axial Green–Lagrange strain and its conjugate stress. Form <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span> for all host degrees of freedom at each integration point. A transverse displacement may vanish in <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span> but contribute to <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span>. Use the same integration rule, points, weights, and line Jacobian as for the stiffness matrix.</p>
+<p>The reference axial force <span class="math notranslate nohighlight">\(N_{t0}\)</span> is the converged integration-point stress after prestressing times the cross-sectional area. The prestressing force is already included. For the static increment <span class="math notranslate nohighlight">\(\Delta\mathbf{d}\)</span> under a unit additional load, the axial force increment is given below, with <span class="math notranslate nohighlight">\(E\)</span> the material tangent in the loading direction.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon_{n} = \mathbf{B}_{n}\Delta\mathbf{d},\ \ \ \ \ \Delta N_{t} = EA\Delta\varepsilon_{n}
+
+\]</div><span class="equation-number">(12.15)</span></div>
+<p>In the eigenproblem, add <span class="math notranslate nohighlight">\(\mathbf{K}^{geom}\left( N_{t0} \right)\)</span> to the reference stiffness and multiply <span class="math notranslate nohighlight">\(\mathbf{K}^{geom}\left( \Delta N_{t} \right)\)</span> by the load factor.</p>
+<p>For plane stress and plane strain, use the same expression with the two in-plane components of an in-plane tendon. This also holds for a meridional tendon in an axisymmetric element. With a circumferential tendon component <span class="math notranslate nohighlight">\(n_{\theta}\)</span>, the gradient in cylindrical components is <span class="math notranslate nohighlight">\(\left( Du_{r},\ \ Du_{z},\ \ n_{\theta}u_{r}/r \right)\)</span>, with <span class="math notranslate nohighlight">\(D = n_{r}\partial/\partial r + n_{z}\partial/\partial z\)</span>.</p>
+<p>For shell and beam hosts with rotational degrees of freedom, include first-order host rotations in the displacement at the tendon and retain the translation–rotation and rotation–rotation blocks of Eq. (12.14). Omit second-order displacement terms from finite rotations of the director or the section eccentricity. For a continuum shell, use its translational displacement interpolation.</p>
+<p>Tension in a bonded tendon contributes positive geometric stiffness, while the corresponding host compression contributes negative geometric stiffness. For a straight, fully bonded tendon with self-equilibrated anchor forces, equal tendon tension and host compression at every section, and equal transverse slopes, the transverse axial-force terms cancel in the beam flexural buckling equation. Other geometric stiffness terms can remain. For eccentric or curved tendons, local anchorage stresses, external anchorages, or support reactions, evaluate the actual stress field and buckling mode.</p>
+</section>
+</section>
+<section id="prestress-losses">
+<span id="123-prestress-losses"></span><h2>12.3 Prestress Losses<a class="headerlink" href="#prestress-losses" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="1231-overview"></span><h3>12.3.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>The force applied by the jack is the jacking prestress <span class="math notranslate nohighlight">\(P_{j}\)</span>. Friction, wedge seating, and elastic shortening cause instantaneous losses before anchoring is complete. The remaining force is the initial prestress <span class="math notranslate nohighlight">\(P_{i}\)</span>. After time-dependent losses from concrete creep and shrinkage and tendon relaxation, the remaining force is the effective prestress <span class="math notranslate nohighlight">\(P_{e}\)</span>. Design uses both initial and effective prestress. Select the jacking force to achieve the required initial prestress after instantaneous losses. These losses occur successively through (1) tendon–duct friction during stressing, (2) wedge slip during anchoring, and (3) elastic shortening of the concrete.</p>
+<p><a class="reference internal" href="../../Theory/media/TM-12/image002.png"><img alt="" src="../../Theory/media/TM-12/image002.png" style="width: 30em;" /></a></p>
+<p class="caption-below"><strong>Figure 12.2</strong> Prestress loss</p>
+<p>The effective ratio <span class="math notranslate nohighlight">\(R\)</span> relates the effective prestress <span class="math notranslate nohighlight">\(P_{e}\)</span> to the initial prestress <span class="math notranslate nohighlight">\(P_{i}\)</span> used in design.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R = \frac{P_{e}}{P_{i}} = \frac{P_{j} - \Delta P}{P_{i}}
+
+\]</div><span class="equation-number">(12.16)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Delta P\)</span> is the total loss. Typical ratios are <span class="math notranslate nohighlight">\(R = 0.8\)</span> for pretensioning and about <span class="math notranslate nohighlight">\(R = 0.855\)</span> for post-tensioning. Pretensioning usually gives a lower ratio because prestress is transferred at an earlier concrete age, resulting in larger creep and shrinkage losses.</p>
+</section>
+<section id="friction-loss-and-elongation">
+<span id="1232-friction-loss-and-elongation"></span><h3>12.3.2 Friction loss and elongation<a class="headerlink" href="#friction-loss-and-elongation" title="Link to this heading"></a></h3>
+<p>Friction between tendon and duct causes two types of loss. Curvature friction results from the intended change of tendon angle (<strong class="tm-ref">Figure 12.3</strong>). Wobble friction results from local deviations from the intended profile (<strong class="tm-ref">Figure 12.4</strong>), for example where a duct is tied to reinforcement. Even a nominally horizontal layout can have wobble. Theoretically, a nonzero friction coefficient produces no loss without a normal force, as in an exactly straight tendon. Construction tolerances introduce small deviations and associated friction. The differential equation for the two contributions follows from <strong class="tm-ref">Figure 12.3</strong> and <strong class="tm-ref">Figure 12.4</strong>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dP = - \mu Pd\alpha - kPds
+
+\]</div><span class="equation-number">(12.17)</span></div>
+<p>The first term on the right is curvature loss and the second is wobble loss. The coefficients <span class="math notranslate nohighlight">\(\mu\)</span> and <span class="math notranslate nohighlight">\(k\)</span> have units <span class="math notranslate nohighlight">\({rad}^{- 1}\)</span> and <span class="math notranslate nohighlight">\(m^{- 1}\)</span>, respectively. Here <span class="math notranslate nohighlight">\(\alpha\)</span> is the cumulative angular change and <span class="math notranslate nohighlight">\(s\)</span> is the arc length. The curvature term follows from equilibrium as shown, while the wobble term assumes a coefficient <span class="math notranslate nohighlight">\(\kappa\)</span> per unit length along the curve. Solving Eq. (12.17) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(x) = P_{0}e^{- (\mu\alpha(x) + Ks(x))}
+
+\]</div><span class="equation-number">(12.18)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(P_{0}\)</span> is the force at the start, and <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(s\)</span> are defined by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(x) = \int_{}^{}{\kappa ds},\ \ \ \ s(x) = \int_{}^{}{ds}
+
+\]</div><span class="equation-number">(12.19)</span></div>
+<p>The curvature <span class="math notranslate nohighlight">\(\kappa\)</span> and differential arc length <span class="math notranslate nohighlight">\(ds\)</span> are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa(x) = \frac{\left| y^{''} \right|}{\left( 1 + \left( y^{'} \right)^{2} \right)^{\frac{3}{2}}},\ \ \ \ ds = dx\sqrt{1 + \left( y^{'} \right)^{2}}
+
+\]</div><span class="equation-number">(12.20)</span></div>
+<p>Therefore,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(x) = \int_{0}^{x}{\frac{\left| y^{''} \right|}{1 + \left( y^{'} \right)^{2}}dx},\ \ \ \ s(x) = \int_{}^{}{\sqrt{1 + \left( y^{'} \right)^{2}}dx}
+
+\]</div><span class="equation-number">(12.21)</span></div>
+<p>The elongation at the jacking end is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \frac{1}{EA}\int_{}^{}{Pds} = \frac{1}{EA}\int_{0}^{l_{x}}{P(x)\sqrt{1 + \left( y^{'} \right)^{2}}dx}
+
+\]</div><span class="equation-number">(12.22)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(l_{x}\)</span> is the projected tendon length in the <span class="math notranslate nohighlight">\(x\)</span> direction. Geometrically, elongation is the area beneath the prestress distribution divided by tendon axial rigidity <span class="math notranslate nohighlight">\(EA\)</span> (<strong class="tm-ref">Figure 12.5</strong>).</p>
+<p><img alt="" src="../../Theory/media/TM-12/image003.png" /></p>
+<p class="caption-below"><strong>Figure 12.3</strong> Curvature friction</p>
+<p><img alt="" src="../../Theory/media/TM-12/image004.png" /></p>
+<p class="caption-below"><strong>Figure 12.4</strong> Wobble friction</p>
+<p><img alt="" src="../../Theory/media/TM-12/image005.png" /></p>
+<p class="caption-below"><strong>Figure 12.5</strong> Geometric interpretation of elongation</p>
+<p>If angular changes are large and Eqs. (12.18) and (12.22) cannot be evaluated analytically, use numerical integration. With sufficient subdivision, trapezoidal or Gaussian quadrature is suitable. The Gaussian formula is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_{a}^{b}{f(x)dx} = \int_{- 1}^{1}{f\left( x(r) \right)\ \frac{b - a}{2}\ dr} = \sum_{i = 1}^{n}{w_{i}f\left( x\left( r_{i} \right) \right)\frac{b - a}{2}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(where\ x(r) = \frac{b - a}{2}(r + 1) + a&#92;)</span></td>
+<td class="equation-number">(12.23)</td>
+</tr>
+</table>
+</div><p>Angular changes in typical curved tendons are small enough to neglect <span class="math notranslate nohighlight">\(\left( y^{'} \right)^{2}\)</span>. Then <span class="math notranslate nohighlight">\(s \approx x\)</span>, and Eqs. (12.18) and (12.22) may be approximated by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(P(x) = P_{0}e^{- (\mu\alpha(x) + Kx)},\ \ where\ \alpha(x) = \int_{0}^{x}{\left| y^{&#x27;&#x27;} \right|dx}&#92;)</span></td>
+<td class="equation-number">(12.24)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Delta = \frac{1}{EA}\int_{0}^{L}{P(x)dx}&#92;)</span></td>
+<td class="equation-number">(12.25)</td>
+</tr>
+</table>
+</div><p>Example 12.1 Exact and approximate cumulative angular changes</p>
+<p>For the parabolic tendon in the simply supported beam of <strong class="tm-ref">Figure 12.6</strong>, compare exact and approximate angular changes at the end.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image006.png" /></p>
+<p class="caption-below"><strong>Figure 12.6</strong> Parabolic profile in simply supported beam</p>
+<p>The differential expressions are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+y'(x) = \frac{8e}{L^{2}}\left( x - \frac{L}{2} \right) \equiv g(x),\ \ \ \ y''(x) = \frac{8e}{L^{2}}
+
+\]</div><span class="equation-number">(12.26)</span></div>
+<p>Use the following integration identity for the exact expression.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{\frac{1}{1 + x^{2}}dx} = \tan^{- 1}x,\ \ \int_{}^{}{\sqrt{1 + x^{2}}dx} = \frac{x}{2}\sqrt{1 + x^{2}} + \frac{1}{2}\sinh^{- 1}x
+
+\]</div><span class="equation-number">(12.27)</span></div>
+<p>The exact angular change and parabolic arc length are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha_{ex}(x) = \tan^{- 1}{g(x)} - \tan^{- 1}{g(0)}&#92;)</span></td>
+<td class="equation-number">(12.28)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(s_{ex}(x) = \frac{L^{2}}{16e}\left\lbrack g(x)\sqrt{1 + g^{2}(x)} + \sinh^{- 1}{g(x)} - g(0)\sqrt{1 + {g(0)}^{2}} - \sinh^{- 1}{g(0)} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(12.29)</td>
+</tr>
+</table>
+</div><p>The approximate expressions give</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha_{ap}(x) = \frac{8e}{L^{2}}x,\ \ \ s_{ap(x)} = x
+
+\]</div><span class="equation-number">(12.30)</span></div>
+<p>Obtain the prestress distribution from Eq. (12.18) or (12.24). The exact elongation has no closed form here, but can be integrated numerically from the force distribution. With n longitudinal subdivisions, the trapezoidal rule gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \frac{1}{EA}\sum_{k = 1}^{n}{\frac{1}{2}(f_{k} + f_{k + 1})\Delta x},\ \ \ where\ f_{k} = P\left( x_{k} \right)\sqrt{1 + \left( y_{k}^{'} \right)^{2}}
+
+\]</div><span class="equation-number">(12.31)</span></div>
+<p>The approximate elongation can be derived analytically, but the same numerical integration is used here.</p>
+<p>For <span class="math notranslate nohighlight">\(L = 30\ m\)</span>, <strong class="tm-ref">Table 12.1</strong> shows how varying <span class="math notranslate nohighlight">\(e/L\)</span> affects the errors in cumulative end angle, length, end prestress, and elongation when Eqs. (12.30) and (12.31) approximate Eqs. (12.28) and (12.29). Percentage error is (exact − approximate)/exact × 100. As <span class="math notranslate nohighlight">\(e/L\)</span> increases, the approximation increasingly overestimates angular change and underestimates the other quantities. Errors are negligible for typical small angles.</p>
+<p class="caption-above"><strong>Table 12.1</strong> Errors of Approximations for simple beam (L=30m, <span class="math notranslate nohighlight">\(\mu = 0.2\ {rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>)</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th rowspan="2"><span class="math notranslate nohighlight">&#92;(e/L&#92;)</span></th>
+<th rowspan="2"><span class="math notranslate nohighlight">&#92;(R \cong \frac{L^{2}}{8e}&#92;)</span></th>
+<th colspan="4">Error(%) of</th>
+</tr>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(\alpha(L)&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(s(L)&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(P(L)&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(\Delta&#92;)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>375.0</td>
+<td>-0.05</td>
+<td>0.03</td>
+<td>0.00</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>0.02</td>
+<td>187.5</td>
+<td>-0.21</td>
+<td>0.11</td>
+<td>0.00</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>0.03</td>
+<td>125.0</td>
+<td>-0.48</td>
+<td>0.24</td>
+<td>0.01</td>
+<td>0.24</td>
+</tr>
+<tr>
+<td>0.04</td>
+<td>93.8</td>
+<td>-0.85</td>
+<td>0.42</td>
+<td>0.03</td>
+<td>0.44</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>75.0</td>
+<td>-1.32</td>
+<td>0.66</td>
+<td>0.06</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>0.06</td>
+<td>62.5</td>
+<td>-1.89</td>
+<td>0.94</td>
+<td>0.12</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>0.07</td>
+<td>53.6</td>
+<td>-2.56</td>
+<td>1.28</td>
+<td>0.20</td>
+<td>1.37</td>
+</tr>
+<tr>
+<td>0.08</td>
+<td>46.9</td>
+<td>-3.32</td>
+<td>1.65</td>
+<td>0.31</td>
+<td>1.81</td>
+</tr>
+<tr>
+<td>0.09</td>
+<td>41.7</td>
+<td>-4.18</td>
+<td>2.08</td>
+<td>0.45</td>
+<td>2.29</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>37.5</td>
+<td>-5.12</td>
+<td>2.54</td>
+<td>0.62</td>
+<td>2.84</td>
+</tr>
+</tbody>
+</table>
+<p><strong class="tm-ref">Figure 12.7</strong> and <strong class="tm-ref">Figure 12.8</strong> show the angular-change and prestress distributions for <span class="math notranslate nohighlight">\(L = 30\ m\)</span> with <span class="math notranslate nohighlight">\(e = 10\ m\)</span> and <span class="math notranslate nohighlight">\(e = 2\ m\)</span>. Large angular changes give nonlinear distributions and appreciable approximation errors. Small changes give nearly straight distributions and small errors. The analytical results from Eqs. (12.28) and (12.29) coincide with numerical integration of Eq. (12.21).</p>
+<figure class="align-center" id="id3">
+<img alt="../_images/image0076.png" src="../../Theory/media/TM-12/image007.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 12.7(a)</strong> Accumulated angular change along the tendon in the simply supported beam</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><img alt="" src="../../Theory/media/TM-12/image008.png" /></p>
+<p class="caption-below"><strong>Figure 12.7(b)</strong> Comparison of exact and approximate solutions for the first simply supported tendon profile (<span class="math notranslate nohighlight">\(L = 30\ m\)</span>, <span class="math notranslate nohighlight">\(e = 10\ m,\ \mu = 0.2\ {rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>)</p>
+<figure class="align-center" id="id4">
+<img alt="../_images/image0095.png" src="../../Theory/media/TM-12/image009.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 12.8(a)</strong> Accumulated angular change for the second tendon profile</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><img alt="" src="../../Theory/media/TM-12/image010.png" /></p>
+<p class="caption-below"><strong>Figure 12.8(b)</strong> Comparison of exact and approximate solutions for the second simply supported tendon profile (<span class="math notranslate nohighlight">\(L = 30\ m\)</span>, <span class="math notranslate nohighlight">\(e = 2\ m,\ \mu = 0.2\ {rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>)</p>
+<p>Curvature and wobble coefficients should in principle be measured experimentally. <strong class="tm-ref">Table 12.2</strong> compares design values recommended by several codes. Curvature coefficients cluster near 0.2, whereas wobble coefficients vary substantially. For long members, the selected wobble coefficient can therefore materially affect the calculated prestress distribution.</p>
+<p class="caption-above"><strong>Table 12.2</strong> Friction coefficients</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Design standard</th>
+<th>Curvature friction coefficient μ (/rad)</th>
+<th>Wobble friction coefficient κ (/m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concrete Structure Design Standard (2012)</td>
+<td>0.15∼0.25</td>
+<td>0.0015∼0.0066</td>
+</tr>
+<tr>
+<td>Highway Bridge Design Standard (2010)</td>
+<td>0.15∼0.25</td>
+<td>0.0015∼0.0066</td>
+</tr>
+<tr>
+<td>Highway Bridge Design Standard (2015)</td>
+<td>0.19</td>
+<td>0.001∼0.007</td>
+</tr>
+<tr>
+<td>ACI 318-08 (2008)</td>
+<td>0.15∼0.25</td>
+<td>0.0016∼0.0066</td>
+</tr>
+<tr>
+<td>ACI 318-11 (2011)</td>
+<td colspan="2">Unspecified</td>
+</tr>
+<tr>
+<td>AASHTO Standard Specifications (2002)</td>
+<td>0.15∼0.25</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>AASHTO LRFD (2010)</td>
+<td>0.15∼0.25</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>PCI Bridge Design Manual (2003)</td>
+<td>0.20</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>PTI Post-Tensioning Manual (2006)</td>
+<td>0.14∼0.22<br>(Recommended: 0.18)</td>
+<td>0.0010∼0.0023<br>(Recommended: 0.0016)</td>
+</tr>
+<tr>
+<td>Prestress Manual (California, 2005)</td>
+<td>0.15, 0.20, 0.25, other<br>(Tendon length)</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>Canadian Highway Bridge Design Code (2006)</td>
+<td>0.20</td>
+<td>0.003, 0.005<br>(Duct diameter)</td>
+</tr>
+<tr>
+<td>BS 8110 (1997)</td>
+<td>0.20, 0.25, 0.30<br>(Strand and duct corrosion)</td>
+<td>0.0033 or greater</td>
+</tr>
+<tr>
+<td>Eurocode 2 (2004)</td>
+<td>0.19</td>
+<td>0.00095∼0.0019</td>
+</tr>
+<tr>
+<td>CEB-FIP Model Code (2010)</td>
+<td>016~0.20</td>
+<td>0.0008∼0.002</td>
+</tr>
+<tr>
+<td>Japanese Standard Specifications for Concrete Structures (2007)</td>
+<td>0.30</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>Japanese Specifications for Highway Bridges (2002)</td>
+<td>0.30</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>VSL</td>
+<td>0.17~0.19</td>
+<td>0.00085~0.0019</td>
+</tr>
+<tr>
+<td>Dywidag</td>
+<td>0.15~0.20<br>(Number of strands and duct diameter)</td>
+<td>0.00021~0.001<br>(Number of strands and duct diameter)</td>
+</tr>
+<tr>
+<td>Freyssinet</td>
+<td>0.19</td>
+<td>0.00133</td>
+</tr>
+<tr>
+<td>BBR</td>
+<td>0.17~0.19</td>
+<td>0.00068~0.00133</td>
+</tr>
+<tr>
+<td>CCL</td>
+<td>0.19</td>
+<td>0.00095~0.0019</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="anchorage-seating-loss">
+<span id="1233-anchorage-seating-loss"></span><h3>12.3.3 Anchorage seating loss<a class="headerlink" href="#anchorage-seating-loss" title="Link to this heading"></a></h3>
+<p>After jacking, a wedge anchorage slips as it seats (anchorage slip, set, or seating). This movement reduces prestress. Wedge anchorages typically seat by 3–6 mm, and design calculations commonly assume 6 mm. For bearing-type anchorages such as rivet heads on wires or nuts on bars, a value of about 1 mm is used. Shorter members are more sensitive to anchorage seating.</p>
+<p>Without friction, as in pretensioning, the loss follows directly from the shortening due to slip.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta P = \frac{EA\Delta_{set}}{L}
+
+\]</div><span class="equation-number">(12.32)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Delta P\)</span> is the loss, <span class="math notranslate nohighlight">\(EA\)</span> the tendon axial rigidity, <span class="math notranslate nohighlight">\(\Delta_{set}\)</span> the anchorage slip, and <span class="math notranslate nohighlight">\(L\)</span> the tendon length.</p>
+<p>With friction, as in post-tensioning, use the prestress distribution after friction losses during jacking. For the jacking distribution <span class="math notranslate nohighlight">\(P(s)\)</span>, anchorage slip <span class="math notranslate nohighlight">\(\Delta_{set}\)</span> reduces the end force as shown in <strong class="tm-ref">Figure 12.9</strong>. Let <span class="math notranslate nohighlight">\(s_{set}\)</span> be the length over which force redistributes. Taking <span class="math notranslate nohighlight">\(s_{set}\)</span> as the origin, the redistributed force <span class="math notranslate nohighlight">\(P^{*}(s)\)</span> follows the curve below in terms of arc length <span class="math notranslate nohighlight">\(\overline{s}\)</span> and cumulative angular change <span class="math notranslate nohighlight">\(\overline{\alpha}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P^{*}(\overline{s}) = P_{set}\exp( - \mu\overline{\alpha} - K\overline{s})
+
+\]</div><span class="equation-number">(12.33)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\overline{s} = s_{set} - s\)</span> and <span class="math notranslate nohighlight">\(\overline{\alpha} = \alpha_{set} - \alpha\)</span>. Substituting <span class="math notranslate nohighlight">\(P_{set} = P\left( s_{set} \right) = P_{0}\exp( - \mu\alpha_{set} - \kappa s_{set})\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P^{*}(s) = P_{0}\exp( - \mu(2\alpha_{set} - \alpha) - K({2s}_{set} - s))
+
+\]</div><span class="equation-number">(12.34)</span></div>
+<p>The shaded area corresponds to the anchorage slip <span class="math notranslate nohighlight">\(\Delta_{set}\)</span> and equals <span class="math notranslate nohighlight">\(EA\Delta_{set}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta_{set} = \frac{1}{EA}\int_{0}^{s_{set}}{\left( P - P^{*} \right)ds}
+
+\]</div><span class="equation-number">(12.35)</span></div>
+<p>Since <span class="math notranslate nohighlight">\(P^{*}(s) + P(s) = 2P_{set}\)</span>, the result can be written as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta_{set} = \frac{2}{EA}\int_{0}^{s_{set}}{\left( P(s) - P_{set} \right)ds}
+
+\]</div><span class="equation-number">(12.36)</span></div>
+<p><img alt="" src="../../Theory/media/TM-12/image011.png" /></p>
+<p class="caption-below"><strong>Figure 12.9</strong> Prestress distribution after anchorage slip</p>
+</section>
+<section id="post-tensioning-tendon-profiles">
+<span id="1234-post-tensioning-tendon-profiles"></span><h3>12.3.4 Post-tensioning tendon profiles<a class="headerlink" href="#post-tensioning-tendon-profiles" title="Link to this heading"></a></h3>
+<p>Post-tensioning permits various curved profiles. A common choice is the parabola in <strong class="tm-ref">Figure 12.10</strong>. A single span has maximum eccentricity at midspan. In a continuous member, the tendon sags at midspan and rises over the supports, with zero slope at the extrema. The profile can be treated as connected parabolic segments (<strong class="tm-ref">Figure 12.10(b)</strong>). Match slopes at their junctions for a smooth curve and avoid excessively small radii of curvature.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image012.png" /></p>
+<p class="caption-below"><strong>Figure 12.10</strong> Parabolic tendon profiles</p>
+<p><strong class="tm-ref">Figure 12.11</strong> shows one parabolic segment. Its end slope is <span class="math notranslate nohighlight">\(\frac{2e}{l}\)</span>, and the radius at its zero-slope start is <span class="math notranslate nohighlight">\(\frac{l^{2}}{2e}\)</span>. Strictly, the radius varies with <span class="math notranslate nohighlight">\(x\)</span>, but for small curvature it may be taken as constant within the segment.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image013.png" /></p>
+<p class="caption-below"><strong>Figure 12.11</strong> Geometry of parabolic segment</p>
+<p>Assume the parabolic tendon layout in <strong class="tm-ref">Figure 12.12</strong>. The parameters <span class="math notranslate nohighlight">\(\lambda\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> specify the length ratios of the sagging and hogging segments. The geometry of parabola 1 follows from <span class="math notranslate nohighlight">\(e_{1}\)</span> and <span class="math notranslate nohighlight">\((1 - \lambda)l\)</span>. For parabolas 2 and 3, determine the rise <span class="math notranslate nohighlight">\(h_{2}\)</span> of the hogging parabola from the inflection point. Slope compatibility requires</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{2\left( e_{1} + e_{2} - h_{2} \right)}{(\lambda - \beta)l} = \frac{2h_{2}}{\beta l}
+
+\]</div><span class="equation-number">(12.37)</span></div>
+<p>Solving gives <span class="math notranslate nohighlight">\(h_{2}\)</span> as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+h_{2} = \frac{\beta}{\lambda}(e_{1} + e_{2})
+
+\]</div><span class="equation-number">(12.38)</span></div>
+<p>Lay out each parabolic segment with a sufficient radius. For example, the radius of parabola 3 is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R = \frac{(\beta l)^{2}}{2h_{2}} = \frac{\beta\lambda l^{2}}{2\left( e_{1} + e_{2} \right)}
+
+\]</div><span class="equation-number">(12.39)</span></div>
+<p><img alt="" src="../../Theory/media/TM-12/image014.png" /></p>
+<p class="caption-below"><strong>Figure 12.12</strong> Parabolic tendon profiles</p>
+<p>For common 12.7 mm and 15.2 mm strands, <strong class="tm-ref">Table 12.3</strong> gives limiting radii of 2.5–7.0 m depending on the use of multistrand tendons, duct diameter, and other details.</p>
+<p class="caption-above"><strong>Table 12.3</strong> Recommended minimum radii of curvature for 12.7mm, 15.2mm strands (TESIT Post-Tensioning Systems: Technical information and Data, TESIT Spa, Milan, Italy.)</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Sheath inside diameter(mm)</th>
+<th>(mono strand)</th>
+<th>45-55</th>
+<th>65-80</th>
+<th>85-95</th>
+<th>100-110</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum radius of curvature(m)</td>
+<td>2.5</td>
+<td>3.5</td>
+<td>4.5</td>
+<td>5.0</td>
+<td>7.0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="approximate-calculation-of-friction-loss-and-elongation">
+<span id="1235-approximate-calculation-of-friction-loss-and-elongation"></span><h3>12.3.5 Approximate calculation of friction loss and elongation<a class="headerlink" href="#approximate-calculation-of-friction-loss-and-elongation" title="Link to this heading"></a></h3>
+<p>A parabolic profile consists of connected parabolic segments. Within each segment, curvature can be approximated as constant and angular change as linear (<strong class="tm-ref">Figure 12.13</strong>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+y''(x) = \frac{2e}{l^{2}},\ \ \alpha(x) = \frac{2e}{l^{2}}x,\ \ \ \alpha(l) = \frac{2e}{l}
+
+\]</div><span class="equation-number">(12.40)</span></div>
+<p>The segment contributions to prestress variation due to friction and to jacking-end elongation are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(x) = P_{0}e^{- qx},\ \ \Delta = \frac{P_{0}}{EA}\frac{\left( 1 - e^{- ql} \right)}{q},\ \ where,\ q = \mu\frac{2e}{l^{2}} + K
+
+\]</div><span class="equation-number">(12.41)</span></div>
+<p><strong class="tm-ref">Figure 12.14</strong> and <strong class="tm-ref">Figure 12.15</strong> illustrate simply supported and continuous beams. Within each segment, prestress varies exponentially but is nearly linear for small curvature.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image015.png" /></p>
+<p class="caption-below"><strong>Figure 12.13</strong> Parabolic segment and prestress loss</p>
+<p><img alt="" src="../../Theory/media/TM-12/image016.png" /></p>
+<p class="caption-below"><strong>Figure 12.14</strong> Prestress loss of simple beam</p>
+<p><img alt="" src="../../Theory/media/TM-12/image017.png" /></p>
+<p class="caption-below"><strong>Figure 12.15</strong> Prestress loss of continuous beam</p>
+<p>A linear approximation to the loss in each segment permits hand calculation of prestress at the junctions. Let A and B be the ends of one segment, with zero slope at either A or B. Then use</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P_{B} = P_{A}e^{- ql},\ \ \Delta = \frac{1}{EA}\frac{(P_{A} + P_{B})l}{2},\ \ where,\ q = \mu\frac{2e}{l^{2}} + K
+
+\]</div><span class="equation-number">(12.42)</span></div>
+<p>Here l is the horizontal distance from A to B and e the difference in their y coordinates.</p>
+<p>Thus the distribution of prestress and elongation during jacking can be obtained by (1) the exact expressions, (2) neglecting the squared angular term, or (3) additionally linearizing the friction-loss distribution.</p>
+<p>Example 12.2 Friction loss in a parabolic tendon in a simply supported beam</p>
+<p>The 30 m post-tensioned simple span in <strong class="tm-ref">Figure 12.16</strong> has a parabolic tendon comprising twenty-two 15.2 mm SWPC7BN strands. Assume jacking to 75% of tensile strength, with curvature friction coefficient <span class="math notranslate nohighlight">\(\mu = 0.2\ {rad}^{- 1}\)</span> and wobble coefficient <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>. For jacking at the left end, find the elongation and the initial prestress distribution after friction loss.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image018.png" /></p>
+<p class="caption-below"><strong>Figure 12.16</strong> Parabolic profile in simply supported beam</p>
+<p>The jacking force is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P_{0} = 0.75f_{pu}A_{p} = 0.75 \times (1860\ MPa) \times \left( 22 \times 138.7\ mm^{2} \right) = 4,250,000\ N = 4,250\ kN
+
+\]</div><span class="equation-number">(12.43)</span></div>
+<p>In segments AB and BC,</p>
+<p><span class="math notranslate nohighlight">\(\alpha = \frac{2e}{l} = \frac{2 \times 800}{15,000} = 0.1067\ rad\)</span></p>
+<p>Use this property to find cumulative angular change geometrically and hence the curvature friction loss.</p>
+<p>At B,</p>
+<p><img alt="" src="../../Theory/media/TM-12/image019.png" /></p>
+<p class="caption-below"><strong>Figure 12.17</strong> Parabolic profile in simply supported beam</p>
+<p>Example 12.3 Friction loss in a parabolic tendon in a continuous beam</p>
+<p>Let <span class="math notranslate nohighlight">\(e\)</span> denote the midspan eccentricity and apply the approximate expression for the parabolic profile on either side.</p>
+<p>Use this property to find cumulative angular change geometrically and hence the curvature friction loss.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image020.png" /></p>
+<p class="caption-below"><strong>Figure 12.18</strong> Parabolic profile in simply supported beam</p>
+<p><img alt="" src="../../Theory/media/TM-12/image021.png" /></p>
+<p class="caption-below"><strong>Figure 12.19</strong> Parabolic profile in simply supported beam</p>
+<p>Determine the wobble coefficient experimentally. It depends on duct stiffness and diameter (larger ducts cause smaller losses), duct support spacing, tendon and duct types, formwork, and other factors.</p>
+</section>
+<section id="elastic-loss">
+<span id="1236-elastic-loss"></span><h3>12.3.6 Elastic loss<a class="headerlink" href="#elastic-loss" title="Link to this heading"></a></h3>
+<p>Elastic loss is the drop in tendon stress caused by the elastic shortening of the concrete when the prestress is introduced. The tendon element computes the tendon strain from the nodal displacements of the surrounding concrete elements, so elastic loss is not computed by a separate formula: it follows from the equilibrium solution.</p>
+<p>Pretension (*State, TYPE=Pretension) gives the tendon an initial stress at the start of the step and solves for equilibrium with the tendon stiffness included. The tendon shortens together with the concrete, so the elastic loss is part of the result.</p>
+<p>Posttension (*State, TYPE=Posttension) holds the tendon stress at the given value during the stressing step, and the tendon stiffness is zero in that step. Tendons stressed in the same step therefore cause no elastic loss in each other. At the end of the step the tendon becomes bonded to the concrete; in later steps its stress changes with the concrete strain increments caused by stressing other tendons or by loads. To include the elastic loss of sequential stressing, apply the posttension of each stressing stage in its own step.</p>
+</section>
+</section>
+<section id="determination-of-post-tensioning-force">
+<span id="124-determination-of-post-tensioning-force"></span><h2>12.4 Determination of Post-tensioning Force<a class="headerlink" href="#determination-of-post-tensioning-force" title="Link to this heading"></a></h2>
+<p>For a spline tendon, the force distribution during stressing can be calculated. For a force P0 applied at the start end, the distribution is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(s) = P_{0}e^{- (\mu\alpha(s) + Ks)}
+
+\]</div><span class="equation-number">(12.44)</span></div>
+<p>For repeated stressing, two-end stressing, or anchorage slip, account for the preceding distribution. <strong class="tm-ref">Figure 12.20</strong> shows sequential stressing at the two ends. After anchorage slip, assume a trial distribution and find its intersection with the existing one, as shown. Use a similar procedure for jacking at the right end.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image022.png" /></p>
+<p class="caption-below"><strong>Figure 12.20</strong> Sequential jacking at both ends</p>
+<p><strong class="tm-ref">Figure 12.21</strong> shows four possible distribution cases. Left jack-down and right jack-down correspond to anchorage slip losses.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image023.png" /></p>
+<p class="caption-below"><strong>Figure 12.21</strong> Four prestress distributions</p>
+<p><strong class="tm-ref">Figure 12.22</strong> shows the intersection of the existing and trial distributions and the resulting subdivision. The implementation does not compute the intersection or insert it as a division point: at each integration point of the tendon it compares the two distributions and takes the larger value for jack-up and the smaller value for jack-down. The intersection is therefore resolved to within the spacing of the integration points. Brent’s method is used to find the jacking force when the tendon is jacked to a given elongation.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image024.png" /></p>
+<p class="caption-below"><strong>Figure 12.22</strong> Finding intersection points and sub-division</p>
+<p>Once the new load distribution is known, the displacement increment <span class="math notranslate nohighlight">\(\Delta\)</span> due to its change from the previous distribution is given below for a linear material.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \frac{1}{EA}\int_{0}^{L}{\Delta P(s)ds}
+
+\]</div><span class="equation-number">(12.45)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Delta P\)</span> is the current distribution minus the previous distribution. The more general expression for a nonlinear material is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \int_{0}^{L}{\Delta\varepsilon(s)ds}
+
+\]</div><span class="equation-number">(12.46)</span></div>
+<p>The tendon force distribution is computed by six routines. For the start (left) and the end (right) of the tendon, jackup raises the jacking force, jackdown lowers it, and displacement jacks to a given elongation. <strong class="tm-ref">Figure 12.23</strong>, <strong class="tm-ref">Figure 12.24</strong> and <strong class="tm-ref">Figure 12.25</strong> show the routines for the start.</p>
+<div class="tm-algorithm">
+<p>Given: s[ndivpoint], ang[ndivpoint], force[ndivpoint], jackingForce</p>
+<ol>
+<li>Set <span class="math notranslate nohighlight">&#92;(P_{0}&#92;)</span> = jackingForce and compute the trial distribution <span class="math notranslate nohighlight">&#92;(g_{i} = P_{0}e^{-(\mu\alpha_{i} + Ks_{i})}&#92;)</span> at each division point <span class="math notranslate nohighlight">&#92;(i = 0, 1, \ldots, ndivpoint&#92;)</span>. Here <span class="math notranslate nohighlight">&#92;(\alpha_{i}&#92;)</span> = ang[i] - ang[0] and <span class="math notranslate nohighlight">&#92;(s_{i}&#92;)</span> = s[i] - s[0].</li>
+<li>Set force[i] ← max(force[i], <span class="math notranslate nohighlight">&#92;(g_{i}&#92;)</span>). Beyond the point where the two distributions meet, the existing distribution is kept.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.23</strong> Algorithm left_jackup</p>
+<div class="tm-algorithm">
+<p>Given: s[ndivpoint], ang[ndivpoint], force[ndivpoint], jackingForce</p>
+<ol>
+<li>Set <span class="math notranslate nohighlight">&#92;(P_{0}&#92;)</span> = jackingForce and compute the trial distribution with reversed friction, <span class="math notranslate nohighlight">&#92;(g_{i} = P_{0}e^{\mu\alpha_{i} + Ks_{i}}&#92;)</span>, at each division point.</li>
+<li>Set force[i] ← min(force[i], <span class="math notranslate nohighlight">&#92;(g_{i}&#92;)</span>). Beyond the point where the two distributions meet, the existing distribution is kept.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.24</strong> Algorithm left_jackdown</p>
+<div class="tm-algorithm">
+<p>Given: s[ndivpoint], ang[ndivpoint], force[ndivpoint], <span class="math notranslate nohighlight">&#92;(\Delta_{given}&#92;)</span></p>
+<ol>
+<li>Take the current force at the start, <span class="math notranslate nohighlight">&#92;(P_{cur}&#92;)</span> = force[0].</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\Delta_{given} &gt; 0&#92;)</span> (jack-up), set <span class="math notranslate nohighlight">&#92;(P_{lower} = P_{cur}&#92;)</span> and increase <span class="math notranslate nohighlight">&#92;(P_{upper}&#92;)</span> until left_jackup with jackingForce = <span class="math notranslate nohighlight">&#92;(P_{upper}&#92;)</span> gives an elongation larger than <span class="math notranslate nohighlight">&#92;(\Delta_{given}&#92;)</span>.</li>
+<li>If <span class="math notranslate nohighlight">&#92;(\Delta_{given} &lt; 0&#92;)</span> (jack-down), set <span class="math notranslate nohighlight">&#92;(P_{lower} = 0&#92;)</span> and <span class="math notranslate nohighlight">&#92;(P_{upper} = P_{cur}&#92;)</span>.</li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(f(P) = \Delta(P) - \Delta_{given} = 0&#92;)</span> for <span class="math notranslate nohighlight">&#92;(P \in [P_{lower}, P_{upper}]&#92;)</span> with Brent’s method. <span class="math notranslate nohighlight">&#92;(\Delta(P)&#92;)</span> is computed by Eq. (12.46) from the distribution given by left_jackup (<span class="math notranslate nohighlight">&#92;(P \geq P_{cur}&#92;)</span>) or left_jackdown (<span class="math notranslate nohighlight">&#92;(P &lt; P_{cur}&#92;)</span>) with jackingForce = <span class="math notranslate nohighlight">&#92;(P&#92;)</span>.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.25</strong> Algorithm left_displacement</p>
+<p>The end routines right_jackup, right_jackdown and right_displacement are the same as left_jackup, left_jackdown and left_displacement, with the cumulative angle change and length measured from the end.</p>
+<section id="bracketing-method">
+<span id="1241-bracketing-method"></span><h3>12.4.1 Bracketing method<a class="headerlink" href="#bracketing-method" title="Link to this heading"></a></h3>
+<p>Bracketing methods include bisection, regula falsi, Dekker’s method, and Brent’s method. None requires derivatives. Brent’s method is widely recommended for its reliability and speed. It combines bisection, secant steps, and inverse quadratic interpolation.</p>
+</section>
+</section>
+<section id="concepts-for-prestressed-concrete-analysis">
+<span id="125-concepts-for-prestressed-concrete-analysis"></span><h2>12.5 Concepts for Prestressed Concrete Analysis<a class="headerlink" href="#concepts-for-prestressed-concrete-analysis" title="Link to this heading"></a></h2>
+<p>Textbooks traditionally describe three approaches to analyzing prestressed concrete (PSC) structures.</p>
+<p>(1) Stress concept (homogeneous beam concept)</p>
+<p>(2) Strength concept (internal force concept)</p>
+<p>(3) Equivalent transverse loading (load balancing concept)</p>
+<p>The stress concept treats prestressed concrete as elastic. Apply the tendon force along its profile as an external load on the concrete section, then use elastic beam theory to calculate concrete stress. The internal force concept treats the tendon as reinforcement, includes its contribution in the section resultants, and balances them against external loads. The equivalent-load concept separates tendon and concrete and applies their interaction forces, such as transverse normal forces, to the concrete. The stress and internal force concepts treat axial tendon force along the profile as external or internal, respectively. Apart from the elastic beam assumption, they express the same equilibrium, with the tendon force placed on opposite sides of the equation. We therefore distinguish only the internal force and equivalent-load concepts below and first demonstrate their equivalence in equilibrium.</p>
+<p>Under external loads <span class="math notranslate nohighlight">\(p_{x}(x)\)</span>, <span class="math notranslate nohighlight">\(p_{y}(x)\)</span>, and <span class="math notranslate nohighlight">\(m(x)\)</span> along the beam reference line, the section resultants <span class="math notranslate nohighlight">\(N(x),\ M(x)\)</span> satisfy the following equilibrium equations (<strong class="tm-ref">Figure 12.26</strong>).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN}{dx} + p_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.47)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M}{dx^{2}} - p_{y} + m = 0&#92;)</span></td>
+<td class="equation-number">(12.48)</td>
+</tr>
+</table>
+</div><p>In the internal force concept (<strong class="tm-ref">Figure 12.27</strong>), the PSC section resultants <span class="math notranslate nohighlight">\(N(x),\ M(x)\)</span> are the sum of the concrete stress resultants <span class="math notranslate nohighlight">\(N_{\sigma}(x),\ M_{\sigma}(x)\)</span> and the tendon contribution <span class="math notranslate nohighlight">\(N_{p}(x),\ M_{p}(x)\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(N = N_{\sigma} + N_{p} = \int_{}^{}{\sigma dA} + T\frac{dx}{ds}&#92;)</span></td>
+<td class="equation-number">(12.49)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M = M_{\sigma} + M_{p} = \int_{}^{}{\sigma y^{2}dA} + T\frac{dy_{p}}{ds}y_{p}&#92;)</span></td>
+<td class="equation-number">(12.50)</td>
+</tr>
+</table>
+</div><p>The resultants <span class="math notranslate nohighlight">\(N(x),\ M(x)\)</span> from Eqs. (12.49) and (12.50) must satisfy the equilibrium equations (12.47) and (12.48). Substitution gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN_{\sigma}}{dx} + \frac{d}{dx}\left( T\frac{dx}{ds} \right) + p_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.51)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M_{\sigma}}{dx^{2}} - p_{y} + m + \frac{d}{dx}\left( T\frac{dy_{p}}{ds} \right) + y_{p}\frac{d}{dx}(T\frac{dx}{ds}) = 0&#92;)</span></td>
+<td class="equation-number">(12.52)</td>
+</tr>
+</table>
+</div><p><img alt="" src="../../Theory/media/TM-12/image025.png" /></p>
+<p class="caption-below"><strong>Figure 12.26</strong> Equilibrium in beam</p>
+<p><img alt="" src="../../Theory/media/TM-12/image026.png" /></p>
+<p class="caption-below"><strong>Figure 12.27</strong> Prestress concrete beam in stress concept</p>
+<p>In the equivalent-load concept (<strong class="tm-ref">Figure 12.28</strong>), the tendon and concrete are separate bodies coupled by interaction forces <span class="math notranslate nohighlight">\(t_{x},t_{y}\)</span>. Equilibrium of a differential tendon segment gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(t_{x} = - \frac{d}{dx}(T\frac{dx}{ds})&#92;)</span></td>
+<td class="equation-number">(12.53)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(t_{y} = \frac{d}{dx}(T\frac{dy_{p}}{ds})&#92;)</span></td>
+<td class="equation-number">(12.54)</td>
+</tr>
+</table>
+</div><p>Equilibrium of a differential concrete segment gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN_{\sigma}}{dx} + p_{x} - t_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.55)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M_{\sigma}}{dx^{2}} - \left( p_{y} - t_{x} \right) + (m - t_{x}y_{p}) = 0&#92;)</span></td>
+<td class="equation-number">(12.56)</td>
+</tr>
+</table>
+</div><p>The tendon loads <span class="math notranslate nohighlight">\(t_{x}\)</span> and <span class="math notranslate nohighlight">\(t_{y}\)</span> act along the tendon profile, offset from the member reference line. Substituting Eqs. (12.53) and (12.54) into Eqs. (12.55) and (12.56) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN_{\sigma}}{dx} + \frac{d}{dx}\left( T\frac{dx}{ds} \right) + p_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.57)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M_{\sigma}}{dx^{2}} - p_{y} + m + \frac{d}{dx}\left( T\frac{dy_{p}}{ds} \right) + y_{p}\frac{d}{dx}(T\frac{dx}{ds}) = 0&#92;)</span></td>
+<td class="equation-number">(12.58)</td>
+</tr>
+</table>
+</div><p>Equations (12.51) and (12.52) from the internal force concept coincide with Eqs. (12.57) and (12.58) from the equivalent-load concept.</p>
+<p>Both concepts therefore describe the same equilibrium. If the tendon force is known at a given state, either concept applies independently of the tendon–concrete deformation compatibility. If force is unknown, either equilibrium formulation can still be used, but the compatibility conditions must reflect whether the tendon is bonded or unbonded.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image029.png" /></p>
+<p class="caption-below"><strong>Figure 12.28</strong> Prestress concrete beam in equivalent transverse loading concept</p>
+<section id="prestress-concept">
+<span id="1251-prestress-concept"></span><h3>12.5.1 Prestress concept<a class="headerlink" href="#prestress-concept" title="Link to this heading"></a></h3>
+<p>Conventional construction-stage programs such as SPCFRAME replace tendon prestress with equivalent loads on the concrete and omit tendon stiffness throughout. This simplifies implementation and is appropriate for a small tendon-to-concrete ratio. For tendon stress, these programs assume that the tendon strain increment equals that in the surrounding concrete. These assumptions become inaccurate for heavily prestressed members and cannot rigorously represent repeated loading and reloading of a tendon in the plastic range. The present formulation includes tendon stiffness and explicitly represents the stressing operation.</p>
+<p>Tendons may be pretensioned or post-tensioned. In pretensioning, the applied initial stress is out of equilibrium, and the analysis must find equilibrium. The initial strain corresponding to that stress is independent of the strain from nodal displacement. The additional strain that develops on reaching equilibrium is added to the initial strain for the tendon material calculation. <strong class="tm-ref">Figure 12.29</strong> illustrates the strain history for a general nonlinear tendon material.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image030.png" /></p>
+<p class="caption-below"><strong>Figure 12.29</strong> Strain during pretensioning</p>
+<p>In post-tensioning, the prescribed stress must be attained at equilibrium. Its corresponding strain is known independently of nodal displacement. The strain for subsequent stress calculations is the sum of the initial strain at equilibrium and the strain due to subsequent displacement increments. Unbonded or external tendons can be restressed. <strong class="tm-ref">Figure 12.30</strong> shows the strain history for a general nonlinear tendon material. While the prescribed stress is held, the tendon contributes no stiffness. In Stages 1 and 3 of <strong class="tm-ref">Figure 12.30</strong> it contributes only load to the global system.</p>
+<p><img alt="" src="../../Theory/media/TM-12/image031.png" /></p>
+<p class="caption-below"><strong>Figure 12.30</strong> Strain during post-tensioning</p>
+</section>
+<section id="prestress-implementation">
+<span id="1252-prestress-implementation"></span><h3>12.5.2 Prestress implementation<a class="headerlink" href="#prestress-implementation" title="Link to this heading"></a></h3>
+<p>In addition to the strain corresponding to prestress (pstrain), store the element displacement U0 at equilibrium after stressing. U0 is the displacement reference for subsequent state determination. Once equilibrium has been reached after stressing, calculate strain as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>strain = B*(U-U0) + pstrain;
+</pre></div>
+</div>
+<p>Alternatively store strain0 = B*U0. Each integration point thus needs the additional state variables pstrain and strain0. In a post-tensioning step where the prescribed stress is the equilibrium stress, convert it to nodal forces during state determination and set the stiffness contribution to zero. <strong class="tm-ref">Figure 12.31</strong> shows the algorithm that applies prestress to a rebar element.</p>
+<div class="tm-algorithm">
+<ol class="tm-steps">
+<li>1. At the start of an analysis step<ol class="tm-steps"><li>1.1 strain = strain in the current state</li><li>1.2 Loop<ol class="tm-steps"><li>1.2.1 Compute C, stress for strain</li><li>1.2.2 r = stressGiven - stress; if r = 0, exit the loop.</li><li>1.2.3 strain = strain + inv(C)·r</li></ol></li><li>1.3 prestrain = strain</li><li>1.4 If pretension is applied in the current step, U0 = U or strain0 = B·U0</li></ol></li>
+<li>2. State determination during the step<ol class="tm-steps"><li>2.1 If post-tensioning is applied in the current step (prestress hold), C = 0 and stress = givenStress</li><li>2.2 Otherwise strain = B·(U - U0) + prestrain, or strain = B·U - strain0 + prestrain; compute C, stress for strain</li></ol></li>
+<li>3. At the end of an analysis step<ol class="tm-steps"><li>3.1 If post-tensioning is applied in the current step (prestress hold), U0 = U or strain0 = B·U0</li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.31</strong> Prestress algorithm of the rebar element</p>
+</section>
+</section>
+<section id="references">
+<span id="126-references"></span><h2>12.6 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>R. P. Brent (1973), Algorithms for Minimization without Derivatives, Prentice-Hall.</p></li>
+<li><p>J. Burkardt, BRENT: Algorithms for Minimization Without Derivatives (Python library), https://people.math.sc.edu/Burkardt/py_src/brent/brent.html.</p></li>
+<li><p>W. H. Press, S. A. Teukolsky, W. T. Vetterling, B. P. Flannery (1992), Numerical Recipes in C: The Art of Scientific Computing, 2nd ed., Cambridge University Press.</p></li>
+<li><p>Wikipedia, Brent’s method, https://en.wikipedia.org/wiki/Brent%27s_method.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-11.html" class="btn btn-neutral float-left" title="TM-11 Interface Elements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-13.html" class="btn btn-neutral float-right" title="TM-13 General Material Formulations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

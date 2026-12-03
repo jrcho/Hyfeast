@@ -1,0 +1,1108 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-10 스프링, 질량 요소 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-10.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-11 경계면 요소" href="TM-11.html" />
+    <link rel="prev" title="TM-09 연속체 요소 Continuum Element" href="TM-09.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-10.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-10.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-10 Spring and Mass Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">10.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spring">10.2 스프링/댐퍼 요소(Spring 요소)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">10.2.1 정식화</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">10.2.2 부호 규약</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">10.2.3 응용 및 사용예</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#earthspring">10.3 지반 스프링/댐퍼 요소(EarthSpring)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id5">10.3.1 정식화</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pointmass">10.4 질량요소(PointMass 요소)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6">10.4.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">10.4.2 정식화와 구현</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#movingspring">10.5 이동 스프링·댐퍼 요소(MovingSpring 요소)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id8">10.5.1 선 위의 이동스프링 정식화</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">10.5.2 면 위의 이동스프링 정식화</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#distributed-spring">10.6 분포스프링(Distributed Spring)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id10">10.6.1 보 요소 위의 분포스프링</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id13">10.6.2 면 위의 분포스프링</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">10.7 고유치 좌굴의 기하강성</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id15">10.7.1 강체팔이 없는 경우</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16">10.7.2 강체팔이 있는 Spring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17">10.7.3 강체팔이 있는 EarthSpring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18">10.7.4 강체팔이 있는 PointMass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id19">10.7.5 조립과 자유도</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id20">10.7.6 그 밖의 요소</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-10 스프링, 질량 요소</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-10">
+<h1>TM-10 스프링, 질량 요소<a class="headerlink" href="#tm-10" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-10 MCK element.docx | LastWriteTimeUtc: 2026-12-03T05:03:38.061336Z -->
+<p>다양한 용도로 사용될 수 있는 스프링, 댐퍼, 질량 요소는 유한요소모델을 구성하는 필수불가결한 요소이다. 이번 장에서는 1절점 및 2절점 스프링 및 댐퍼요소(Discrete Spring/Damper)와 1절점 질량 요소를 유도한다. 이들 요소들은 강체팔(rigid arm)을 가질 수 있기 때문에 교량 받침 등을 모델링하거나 스프링 및 댐퍼 연결을 갖는 간단한 강체모델링에도 사용할 수 있다. 한편 국부좌표계를 별도로 지정할 수 있다. 특수한 요소로 차량-교량 상호작용해석에 사용될 수 있는 이동스프링 요소를 정식화하였다. 2절점 스프링 요소, 1절점 질량 요소, 이동스프링 요소를 조합하여 임의의 차량모델을 구성할 수 있으며 차량-교량 상호작용 해석을 수행할 수 있다.</p>
+<section id="id1">
+<span id="101"></span><h2>10.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Hyfeast는 <strong class="tm-ref">Table 10.1</strong>과 같이 이산 스프링, 댐퍼, 질량을 모델링할 수 있는 4가지 요소를 제공한다. Spring과 EarthSpring은 각 세가지 병진 및 회전 방향(X, Y, Z, RX, RY, RZ 방향)의 스프링 및 댐퍼를 모델링할 수 있다. 이 두요소는 연결하는 절점을부터 강체팔(rigid arm)을 가질 수 있으며 국부좌표계를 지정하는 스프링 및 댐퍼의 방향을 지정할 수 있다. Spring은 두 절점을 연결하는 스프링 및 댐퍼를 모델링할 수 있고, EarthSpring은 지반에 연결되는 스프링 및 댐퍼를 모델링할 수 있는 1절점 요소이다. 절점 질량은 PointMass 요소로 모델링할 수 있다. PointMass 요소 역시 6방향으로 지정할 수 있으며 강체팔을 가질 수 있다.</p>
+<p>MovingSpring은 보요소로 구성된 선상이나 쉘요소 또는 3차원 요소의 면으로 구성되는 평면 위를 구르는 스프링 및 댐퍼요소이다. 차량-교량 상호작용 해석을 수행할 때 차량 모델 중 교량 부재와 연결되는 부분(보통은 윤축 또는 타이어 등)의 모델링에 사용될 수 있으며, Spring, PointMass 요소와 같이 사용되면 복잡한 차량 모델을 구성할 수 있다.</p>
+<p class="caption-above"><strong>Table 10.1</strong> Mass-Damper-Spring Element Family</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element Type</th>
+<th>Description</th>
+<th>Direction of spring/damper/mass</th>
+<th>Rigid arm</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spring</td>
+<td>2절점 스프링/댐퍼</td>
+<td>Local X, Y, Z, RX, RY, RZ</td>
+<td>○</td>
+<td>SpringSection</td>
+</tr>
+<tr>
+<td>EarthSpring</td>
+<td>1절점 스프링/댐퍼</td>
+<td>Local X, Y, Z, RX, RY, RZ</td>
+<td>○</td>
+<td>SpringSection</td>
+</tr>
+<tr>
+<td>PointMass</td>
+<td>1절점 질량</td>
+<td>Global X,Y,Z,RX,RY,RZ</td>
+<td>○</td>
+<td>PointMass</td>
+</tr>
+<tr>
+<td>MovingSpring</td>
+<td>이동스프링/댐퍼</td>
+<td>Local Y, Z</td>
+<td>○</td>
+<td>MovingSpringSection</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="spring">
+<span id="102-spring"></span><h2>10.2 스프링/댐퍼 요소(Spring 요소)<a class="headerlink" href="#spring" title="Link to this heading"></a></h2>
+<section id="id2">
+<span id="1021"></span><h3>10.2.1 정식화<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>주어진 스프링의 ECS에서 정의할 수 있는 독립된 6개 방향(X, Y, Z, RX, RY, RZ)에 대한 스프링 또는 댐퍼의 조합으로 Spring 요소를 정의한다. <strong class="tm-ref">Figure 10.1</strong>은 강체팔(rigid arm)을 고려않는 경우와 고려하는 경우에 대해 나타낸 것이다. 강체팔을 고려하는 경우는 연결되는 두 절점이 강체의 기준점(reference point)일 때 사용된다.</p>
+<p><img alt="" src="media/TM-10/image001.png" /></p>
+<p class="caption-below"><strong>Figure 10.1</strong> Spring element</p>
+<p>정식화 과정은 보다 일반적인 경우인 강체팔을 가지는 경우에 대해 유도하기로 한다. 사용하는 다양한 물리량의 정의는 다음과 같다.</p>
+<ul class="simple">
+<li><p>양단 절점의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{i} = \begin{bmatrix} u_{i} &amp; v_{i} &amp; w_{i} &amp; \theta_{xi} &amp; \theta_{yi} &amp; \theta_{zi} \end{bmatrix}^{T}\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (on GCS)</p></li>
+<li><p>스프링 연결점에서의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{i}^{c} = \begin{bmatrix} u_{i}^{c} &amp; v_{i}^{c} &amp; w_{i}^{c} &amp; \theta_{xi}^{c} &amp; \theta_{yi}^{c} &amp; \theta_{zi}^{c} \end{bmatrix}^{T}\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (on ECS)</p></li>
+<li><p>강체암(rigid arm): <span class="math notranslate nohighlight">\(\mathbf{x}_{i} = \begin{bmatrix} x_{i} &amp; y_{i} &amp; z_{i} \end{bmatrix}^{T}\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (on GCS)</p></li>
+<li><p>스프링의 변형: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{x} &amp; \delta_{y} &amp; \delta_{z} &amp; \phi_{x} &amp; \phi_{y} &amp; \phi_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 내력: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{x} &amp; f_{y} &amp; f_{z} &amp; m_{x} &amp; m_{y} &amp; m_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 구성방정식: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,\dots,6\)</span> (최대 6개의 독립 스프링)</p></li>
+</ul>
+<p>ECS 및 GCS에서 정의되는 임의의 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span>에 대해 다음과 같이 전체좌표계에서 국부좌표계로의 회전행렬로 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.1)</span></div>
+<p>미소변위를 가정할 경우 두 절점과 스프링 연결점의 변위벡터의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{i}^{c} = \begin{bmatrix} u_{i}^{c} \\ v_{i}^{c} \\ w_{i}^{c} \\ \theta_{xi}^{c} \\ \theta_{yi}^{c} \\ \theta_{zi}^{c} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; z_{i} &amp; - y_{i} \\ 0 &amp; 1 &amp; 0 &amp; - z_{i} &amp; 0 &amp; x_{i} \\ 0 &amp; 0 &amp; 1 &amp; y_{i} &amp; - x_{i} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} u_{i} \\ v_{i} \\ w_{i} \\ \theta_{xi} \\ \theta_{yi} \\ \theta_{zi} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA}(\mathbf{x}_{i}) \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u}_{i}
+
+\]</div><span class="equation-number">(10.2)</span></div>
+<p>스프링의 변형벡터는 스프링 연결점의 변위로부터 구해지며, 위 식을 조합하면 다음과 같이 양단 절점 변위에 대한 변환행렬로 변형을 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta} = \mathbf{u}_{2}^{c} - \mathbf{u}_{1}^{c} = \mathbf{T}\begin{bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \end{bmatrix},\quad \text{where}\quad \mathbf{T} = \begin{bmatrix}  - \mathbf{R} &amp; -\mathbf{RA}(\mathbf{x}_{1}) &amp; \mathbf{R} &amp; \mathbf{RA}(\mathbf{x}_{2}) \\ \mathbf{0} &amp; - \mathbf{R} &amp; \mathbf{0} &amp; \mathbf{R} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.3)</span></div>
+<p>따라서 일반적인 유한요소 접근법을 도입할 경우 <strong class="tm-ref">Figure 10.2</strong>와 같이 알고리즘을 정리할 수 있다. 알고리즘에서 강체팔이 없는 경우는 <span class="math notranslate nohighlight">\(\mathbf{RA}(\mathbf{x}_{i})\)</span>이 영행렬(null matrix)이 된다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Construct transformation matrix <span class="math notranslate nohighlight">&#92;(\mathbf{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{T} = \begin{bmatrix} -\mathbf{R} &amp; -\mathbf{RA}(\mathbf{x}_{1}) &amp; \mathbf{R} &amp; \mathbf{RA}(\mathbf{x}_{2}) \\ \mathbf{0} &amp; -\mathbf{R} &amp; \mathbf{0} &amp; \mathbf{R} \end{bmatrix},\quad \text{where}\quad \mathbf{A}(\mathbf{x}_{i}) = \begin{bmatrix} 0 &amp; z_{i} &amp; -y_{i} \\ -z_{i} &amp; 0 &amp; x_{i} \\ y_{i} &amp; -x_{i} &amp; 0 \end{bmatrix}&#92;]</div></li>
+<li>Compute deformation<div class="math notranslate nohighlight">&#92;[\mathbf{\delta} = \mathbf{T}\begin{Bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \end{Bmatrix}&#92;]</div></li>
+<li>Determine state of spring/damper for each direction<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;f_{i} = f_{i}(\delta_{i}),\quad k_{i} = df_{i}/d\delta_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Spring)} \\ &amp;f_{i} = f_{i}(\dot{\delta}_{i}),\quad c_{i} = df_{i}/d\dot{\delta}_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Damper)} \end{aligned}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{K} = \mathbf{T}^{T}\mathbf{kT},\quad \mathbf{C} = \mathbf{T}^{T}\mathbf{cT},\quad \mathbf{F} = \mathbf{T}^{T}\mathbf{f},\quad \text{where}\quad \mathbf{k} = \operatorname{diag}[k_{i}],\ \mathbf{c} = \operatorname{diag}[c_{i}],\ i = 1,\dots,6&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.2</strong> Algorithm of Spring element</p>
+<p>☞ 구현시 주의사항</p>
+<p>연결되는 스프링이나 댐퍼가 6방향보다 작은 수의 스프링으로 연결되거나, 강체팔(rigid arm)이 존재하지 않을 경우 등을 고려할 경우 변환행렬 <span class="math notranslate nohighlight">\(T\)</span>는 6-by-12 크기가 아닐 수 있으며, 요소의 활성자유도(active dof)도 12개가 아닐 수 있다. 따라서 이에 주의하여 코드를 구성해야 한다. 따라서 각 방향의 스프링 및 댐퍼가 개별적으로 정식화되어 표함되어 있다. 방향별 스프링 및 댐퍼와 관련된 변환은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{T}_{x} &amp;= \begin{bmatrix}  - \mathbf{g}_{1}^{T} &amp; - \mathbf{g}_{1}^{T}\mathbf{A}_{1} &amp; \mathbf{g}_{1}^{T} &amp; \mathbf{g}_{1}^{T}\mathbf{A}_{2} \end{bmatrix} \\
+\mathbf{T}_{y} &amp;= \begin{bmatrix}  - \mathbf{g}_{2}^{T} &amp; - \mathbf{g}_{2}^{T}\mathbf{A}_{1} &amp; \mathbf{g}_{2}^{T} &amp; \mathbf{g}_{2}^{T}\mathbf{A}_{2} \end{bmatrix} \\
+\mathbf{T}_{z} &amp;= \begin{bmatrix}  - \mathbf{g}_{3}^{T} &amp; - \mathbf{g}_{3}^{T}\mathbf{A}_{1} &amp; \mathbf{g}_{3}^{T} &amp; \mathbf{g}_{3}^{T}\mathbf{A}_{2} \end{bmatrix} \\
+\mathbf{T}_{rx} &amp;= \begin{bmatrix} \mathbf{0} &amp; - \mathbf{g}_{1}^{T} &amp; \mathbf{0} &amp; \mathbf{g}_{1}^{T} \end{bmatrix} \\
+\mathbf{T}_{ry} &amp;= \begin{bmatrix} \mathbf{0} &amp; - \mathbf{g}_{2}^{T} &amp; \mathbf{0} &amp; \mathbf{g}_{2}^{T} \end{bmatrix} \\
+\mathbf{T}_{rz} &amp;= \begin{bmatrix} \mathbf{0} &amp; - \mathbf{g}_{3}^{T} &amp; \mathbf{0} &amp; \mathbf{g}_{3}^{T} \end{bmatrix}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.4)</span></div>
+</section>
+<section id="id3">
+<span id="1022"></span><h3>10.2.2 부호 규약<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Spring 및 EarthSpring 요소는 연결하는 절점의 좌표값과 무관하게 정식화가 수행되기 때문에 내력과 변형의 부호 해석에 유의해야 한다. 내력과 변형은 요소의 국부좌표계(ECS)를 기준으로 결정된다. 만약 ECS를 지정하지 않으면 ECS는 전체좌표계(GCS)와 같다. 다음은 스프링 및 댐퍼 요소들의 부호규약을 정리한 것이다.</p>
+<p>(1) Spring 요소</p>
+<p>별도의 ECS를 지정하지않고(즉, ECS는 GCS) 강체팔(rigid arm)이 없을 경우 끝단 절점의 변위에서 시작단 절점의 변위를 뺀 값(<span class="math notranslate nohighlight">\(\delta = u_{2} - u_{1}\)</span>)으로 정의된다. 예를 들어 X 방향으로 연결되는 스프링을 1개 갖는 Spring 요소에서 변형을 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta U = U_{2} - U_{1}
+
+\]</div><span class="equation-number">(10.5)</span></div>
+<p>변형 <span class="math notranslate nohighlight">\(\Delta U\)</span>가 +라는 것은 인장을 의미하는 것이 아닌 양단 절점 중 끝단 절점의 변형이 더 크다는 것을 의미한다. 내력의 부호 역시 동일한 방식으로 해석할 수 있으며, Damper 역시 동일한 부호를 사용한다. <strong class="tm-ref">Figure 10.3</strong>과 Spring의 부호 규약을 나타낸 그림이다. Tension spring은 내력 및 변형의 부호가 + 인 경우 인장이 작용하고 있음을 의미하고, Compression spring은 압축이 작용함을 의미한다.</p>
+<p><img alt="" src="media/TM-10/image002.png" /></p>
+<p class="caption-below"><strong>Figure 10.3</strong> Spring sign convention with the default local coordinate system</p>
+<p>만약 ECS가 별도로 지정되어 있다면 ECS를 기준으로 변형을 정의한다.</p>
+</section>
+<section id="id4">
+<span id="1023"></span><h3>10.2.3 응용 및 사용예<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>스프링과 댐퍼 조합으로 스프링 및 댐퍼의 조합으로 구성되는 요소로서, 탄성받침, 포트받침, LRB(Lead Rubber Bearing)이나 FPS(Friction Pendulum Shoe)와 같은 지진격리장치, 오일댐퍼, 충격전달장치(Shock Transmit Unit, STU 또는 LockUp Device, LUD), 낙교방지장치 등의 모델링에 사용되는 요소이다.</p>
+<p><strong class="tm-ref">Figure 10.4</strong>에는 여러 가지 스프링 모델을 보여주고 있는데, 회전스프링 역시 같은 방법으로 확장할 수 있다. Gap과 hook 모델은 강성이 큰 선형스프링이 붙어있는 형태로 모델링하는데, 이는 구속조건을 처리하는 방법 중 penalty method에 해당하는 방법으로 가상의 스프링을 붙인 것이다. 탄성받침, 포트받침 등의 모델링은 선형스프링으로, 전단키와 같은 낙교방지장치는 gap 또는 hook으로, 충격전달장치(STU)는 gap &amp; hook 으로, LRB는 탄소성스프링 등으로 모델링이 가능하다.</p>
+<p><img alt="" src="media/TM-10/image003.png" /></p>
+<p class="caption-below"><strong>Figure 10.4</strong> Spring models</p>
+<p>교량부속장치에 댐퍼가 부착되어 있거나, 자체에 감쇠성능을 가지는 경우 앞서의 스프링 모델에 댐퍼가 동시에 장착되어 있는 것으로 모델링할 수 있다. <strong class="tm-ref">Figure 10.5</strong>은 스프링 모델과 댐퍼 모델이 병렬로 연결된 모델이다. 예를 들어 감쇠기가 부착된 LRB 모델의 경우 스프링은 탄소성 스프링으로 감쇠기는 점성감쇠로 모델링 할 수 있을 것이다.</p>
+<p><img alt="" src="media/TM-10/image004.png" /></p>
+<p class="caption-below"><strong>Figure 10.5</strong> LRB model</p>
+</section>
+</section>
+<section id="earthspring">
+<span id="103-earthspring"></span><h2>10.3 지반 스프링/댐퍼 요소(EarthSpring)<a class="headerlink" href="#earthspring" title="Link to this heading"></a></h2>
+<section id="id5">
+<span id="1031"></span><h3>10.3.1 정식화<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>주어진 스프링의 ECS에서 정의할 수 있는 독립된 6개 방향(X, Y, Z, RX, RY, RZ)에 대한 스프링 또는 댐퍼의 조합으로 EarthSpring 요소를 정의한다. <strong class="tm-ref">Figure 10.6</strong>은 강체팔(rigid arm)을 고려않는 경우와 고려하는 경우에 대해 나타낸 것이다. EarthSpring은 지반에 연결되는 것을 목적으로 하기 때문에 1개의 절점만을 가지며, 강체팔을 고려하는 경우는 연결된 절점이 강체의 기준점(reference point)일 때 사용된다.</p>
+<p><img alt="" src="media/TM-10/image005.png" /></p>
+<p class="caption-below"><strong>Figure 10.6</strong> EarthSpring element</p>
+<p>정식화 과정은 보다 일반적인 경우인 강체팔을 가지는 경우에 대해 유도하기로 한다. 사용하는 다양한 물리량의 정의는 다음과 같다.</p>
+<ul class="simple">
+<li><p>절점의 변위: <span class="math notranslate nohighlight">\(\mathbf{u} = \begin{bmatrix} u &amp; v &amp; w &amp; \theta_{x} &amp; \theta_{y} &amp; \theta_{z} \end{bmatrix}^{T}\)</span> (on GCS)</p></li>
+<li><p>스프링 연결점에서의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}^{c} = \begin{bmatrix} u^{c} &amp; v^{c} &amp; w^{c} &amp; \theta_{x}^{c} &amp; \theta_{y}^{c} &amp; \theta_{z}^{c} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>강체암(rigid arm): <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (on GCS)</p></li>
+<li><p>스프링의 변형: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{x} &amp; \delta_{y} &amp; \delta_{z} &amp; \phi_{x} &amp; \phi_{y} &amp; \phi_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 내력: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{x} &amp; f_{y} &amp; f_{z} &amp; m_{x} &amp; m_{y} &amp; m_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 구성방정식: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,\dots,6\)</span> (최대 6개의 독립 스프링)</p></li>
+</ul>
+<p>ECS 및 GCS에서 정의되는 임의의 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span>에 대해 다음과 같이 전체좌표계에서 국부좌표계로의 회전행렬로 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.6)</span></div>
+<p>미소변위를 가정할 경우 절점과 스프링 연결점의 변위벡터의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{c} = \begin{bmatrix} u^{c} \\ v^{c} \\ w^{c} \\ \theta_{x}^{c} \\ \theta_{y}^{c} \\ \theta_{z}^{c} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; z &amp; - y \\ 0 &amp; 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 0 &amp; 1 &amp; y &amp; - x &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} u \\ v \\ w \\ \theta_{x} \\ \theta_{y} \\ \theta_{z} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u}
+
+\]</div><span class="equation-number">(10.7)</span></div>
+<p>스프링의 변형벡터는 스프링 연결점의 변위로부터 구해지며, 위 식을 조합하면 다음과 같이 양단 절점 변위에 대한 변환행렬로 변형을 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta} = \mathbf{u}^{c} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.8)</span></div>
+<p>따라서 일반적인 유한요소 접근법을 도입할 경우 <strong class="tm-ref">Figure 10.7</strong>와 같이 알고리즘을 정리할 수 있다. 알고리즘에서 강체팔이 없는 경우는 <span class="math notranslate nohighlight">\(A(x)\)</span>이 영행렬(null matrix)이 된다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Construct transformation matrix <span class="math notranslate nohighlight">&#92;(\mathbf{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{T} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix},\quad \text{where}\quad \mathbf{A} = \begin{bmatrix} 0 &amp; z &amp; -y \\ -z &amp; 0 &amp; x \\ y &amp; -x &amp; 0 \end{bmatrix}&#92;]</div></li>
+<li>Compute deformation<div class="math notranslate nohighlight">&#92;[\mathbf{\delta} = \mathbf{Tu}&#92;]</div></li>
+<li>Determine state of spring/damper for each direction<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;f_{i} = f_{i}(\delta_{i}),\quad k_{i} = df_{i}/d\delta_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Spring)} \\ &amp;f_{i} = f_{i}(\dot{\delta}_{i}),\quad c_{i} = df_{i}/d\dot{\delta}_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Damper)} \end{aligned}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{K} = \mathbf{T}^{T}\mathbf{kT},\quad \mathbf{C} = \mathbf{T}^{T}\mathbf{cT},\quad \mathbf{F} = \mathbf{T}^{T}\mathbf{f},\quad \text{where}\quad \mathbf{k} = \operatorname{diag}[k_{i}],\ \mathbf{c} = \operatorname{diag}[c_{i}],\ i = 1,\dots,6&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.7</strong> Algorithm of EarthSpring element</p>
+<p>(2) EarthSpring 요소</p>
+<p>별도의 국부좌표계를 지정하지않고(즉, 국부좌표계는 전체좌표계) 강체팔이 없는 경우 EarthSpring의 변형은 주어진 절점의 변위와 동일한 것으로 정의된다(<span class="math notranslate nohighlight">\(\delta = u_{1}\)</span>). 예를 들어 X 방향으로 연결되는 스프링을 1개 갖는 EarthSpring 요소에서 변형을 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta U = U_{1}
+
+\]</div><span class="equation-number">(10.9)</span></div>
+<p>이 경우 역시 <span class="math notranslate nohighlight">\(\Delta U\)</span>가 +인 경우 인장이 아닌 연결된 절점의 변위가 +인 것을 의미하며, 내력의 부호 역시 동일한다. EarthDamper 역시 동일한 방식으로 정의되어 있다. <strong class="tm-ref">Figure 10.8</strong>는 EarthSpring의 부호 규약을 나타낸 그림이다. Tension spring은 내력 및 변형의 부호가 + 인 경우 인장이 작용하고 있음을 의미하고, Compression spring은 압축이 작용함을 의미한다.</p>
+<p><img alt="" src="media/TM-10/image006.png" /></p>
+<p class="caption-below"><strong>Figure 10.8</strong> EarthSpring sign convention with the default local coordinate system</p>
+<p>만약 국부좌표계가 별도로 지정되어 있다면 국부좌표계를 기준으로 변형을 정의한다.</p>
+<p>☞ 구현시 주의사항</p>
+<p>Spring, Damper 요소와 마찬가지로 연결되는 스프링이나 댐퍼가 6방향보다 작은 수의 스프링으로 연결되거나, 강체팔(rigid arm)이 존재하지 않을 경우 등을 고려하여 변환행렬 <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>와 요소의 활성자유도를 결정하도록 코드 작성에 유의해야 한다.</p>
+</section>
+</section>
+<section id="pointmass">
+<span id="104-pointmass"></span><h2>10.4 질량요소(PointMass 요소)<a class="headerlink" href="#pointmass" title="Link to this heading"></a></h2>
+<section id="id6">
+<span id="1041"></span><h3>10.4.1 개요<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>보통 강체는 질량 중심(mass center)를 기준으로 질량(<span class="math notranslate nohighlight">\(m\)</span>)과 회전관성모멘트(<span class="math notranslate nohighlight">\(I_{x}\)</span>, <span class="math notranslate nohighlight">\(I_{y}\)</span>, <span class="math notranslate nohighlight">\(I_{z}\)</span>)로 정의할 수 있다. 질량중심을 기준점으로 할 경우 질량행렬은 대각행렬(diagonal matrix)로 표현가능하지만 모델링에 따라 질량중심이 아닌 점을 기준점으로 잡아야 필요가 있을 수 있으며, 질량중심을 정의하는 데 임의의 좌표계를 가질 수도 있다. 이 연구에서 제시하는 집중질량요소(PointMass 요소)는 절점에 질량 또는 회전관성모멘트를 부과하는 요소로서, <strong class="tm-ref">Figure 10.9</strong>와 같이 기준점(절점)으로부터 질량중심까지의 강체팔(rigid arm)을 가질 수 있고, 질량중심을 임의의 ECS로 표현할 수 있는 요소이다.</p>
+<p><img alt="" src="media/TM-10/image007.png" /></p>
+<p class="caption-below"><strong>Figure 10.9</strong> PointMass element</p>
+<p>정식화 과정에서 사용하는 다양한 물리량의 정의는 다음과 같다.</p>
+<ul class="simple">
+<li><p>질량중심의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}^{c} = \begin{bmatrix} u^{c} &amp; v^{c} &amp; w^{c} &amp; \theta_{x}^{c} &amp; \theta_{y}^{c} &amp; \theta_{z}^{c} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>절점(기준점)의 변위: <span class="math notranslate nohighlight">\(\mathbf{u} = \begin{bmatrix} u &amp; v &amp; w &amp; \theta_{x} &amp; \theta_{y} &amp; \theta_{z} \end{bmatrix}^{T}\)</span> (on GCS)</p></li>
+<li><p>질량중심에서의 질량행렬: <span class="math notranslate nohighlight">\(\mathbf{M}^{c} = \begin{bmatrix} m\mathbf{I} &amp; 0 \\ 0 &amp; \mathbf{m}_{R} \end{bmatrix} = \begin{bmatrix} m &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; m &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; m &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; I_{x} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{y} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{z} \end{bmatrix}\)</span> (on ECS)</p></li>
+<li><p>강체암(rigid arm): <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (on GCS)</p></li>
+</ul>
+<p>ECS 및 GCS에서 정의되는 임의의 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span>에 대해 다음과 같이 전체좌표계에서 국부좌표계로의 회전행렬로 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.10)</span></div>
+<p>미소변위를 가정할 경우 절점과 질량중심의 변위벡터의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{c} = \begin{bmatrix} u^{c} \\ v^{c} \\ w^{c} \\ \theta_{x}^{c} \\ \theta_{y}^{c} \\ \theta_{z}^{c} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; z &amp; - y \\ 0 &amp; 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 0 &amp; 1 &amp; y &amp; - x &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} u \\ v \\ w \\ \theta_{x} \\ \theta_{y} \\ \theta_{z} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.11)</span></div>
+<p>질량 중심과 기준점에서의 운동에너지는 다음과 같이 등가의 값을 가진다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E = \frac{1}{2}{\dot{\mathbf{u}}}^{T}\mathbf{M}\dot{\mathbf{u}} \equiv \frac{1}{2}({\dot{\mathbf{u}}}^{c})^{T}\mathbf{M}^{c}{\dot{\mathbf{u}}}^{c}
+
+\]</div><span class="equation-number">(10.12)</span></div>
+<p>따라서 기준점을 중심으로 하는 질량행렬과 관성력은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M} = \mathbf{T}^{T}\mathbf{M}^{c}\mathbf{T},\quad \mathbf{F} = \mathbf{M}\ddot{\mathbf{u}}
+
+\]</div><span class="equation-number">(10.13)</span></div>
+<p><strong class="tm-ref">Figure 10.10</strong>는 PointMass 요소의 알고리즘을 정리한 것이다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Construct transformation matrix <span class="math notranslate nohighlight">&#92;(\mathbf{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{T} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix},\quad \text{where}\quad \mathbf{A} = \begin{bmatrix} 0 &amp; z &amp; -y \\ -z &amp; 0 &amp; x \\ y &amp; -x &amp; 0 \end{bmatrix}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{M} = \mathbf{T}^{T}\mathbf{M}^{c}\mathbf{T},\quad \mathbf{F} = \mathbf{M}\ddot{\mathbf{u}},\quad \text{where}\quad \mathbf{M}^{c} = \begin{bmatrix} m\mathbf{I} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{m}_{R} \end{bmatrix} = \begin{bmatrix} m &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; m &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; m &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; I_{x} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{y} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{z} \end{bmatrix}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.10</strong> Algorithm of PointMass element</p>
+</section>
+<section id="id7">
+<span id="1042"></span><h3>10.4.2 정식화와 구현<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><img alt="" src="media/TM-10/image008.png" /></p>
+<p class="caption-below"><strong>Figure 10.11</strong> Implementation of PointMass element</p>
+<p>구현</p>
+<ol class="arabic simple">
+<li><p>질량 행렬의 구현 : 그림참조</p></li>
+<li><p>자중의 계산 : <span class="math notranslate nohighlight">\(\mathbf{M}\begin{bmatrix} g_{x} &amp; g_{y} &amp; g_{z} &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}^{T}\)</span></p></li>
+</ol>
+<p>☞ 구현시 주의사항</p>
+<p>PointMass 요소는 구조해석에 필요한 ActiveDOF를 설정하는 데 사용되지 않고, 타 요소가 구성한 ActiveDOF가 존재할 때만 고려된다. 예를 들어 1번 절점에 2차원 솔리드요소가 연결되어 활성자유도가 X, Y 일 경우 X,Y 방향의 자유도에 대해 고려된다. 즉, 회전질량이 주어져 있더라도 무시되게 된다.</p>
+</section>
+</section>
+<section id="movingspring">
+<span id="105-movingspring"></span><h2>10.5 이동 스프링·댐퍼 요소(MovingSpring 요소)<a class="headerlink" href="#movingspring" title="Link to this heading"></a></h2>
+<p>이동 스프링 요소는 차량-교량 상호작용해석을 위해 고안된 이동이 가능한 스프링과 댐퍼의 조합을 구성되는 요소이다. 이동 스프링 요소는 보 요소로 구성된 선상이나 면위를 일정한 속도로 움직이며, 접촉되는 위치를 알고 있다고 가정한다. 스프링만 존재하는 경우에는 대칭행렬이 구성되지만, 댐퍼나 질량을 가질 경우 비대칭행렬이 구성된다. 차량-교량 상호작용에 적용할 경우 모든 부재가 선형탄성조건을 만족하더라도 이동스프링요소으로 인해 매 시간단계마다 접촉점의 변경으로 인해 강성 행렬 등의 시스템 행렬이 변경되게므로 역행렬을 새로 계산해야한다. 이로 인해 큰 계산시간이 소요되게 된다. 이 문제점은 부분모달해석기능으로 해결할 수 있다.</p>
+<p><img alt="" src="media/TM-10/image009.png" /></p>
+<p class="caption-below"><strong>Figure 10.12</strong> MovingSpring on a line composed of beam elements</p>
+<p><img alt="" src="media/TM-10/image010.png" /></p>
+<p class="caption-below"><strong>Figure 10.13</strong> MovingSpring on a 3 dimensional surface</p>
+<p><img alt="" src="media/TM-10/image011.png" /></p>
+<p class="caption-below"><strong>Figure 10.14</strong> MovingSpring on a 2 dimensional surface</p>
+<p>스프링과 댐퍼는 진행 방향에 직교하는 Y, Z 방향으로 부과할 수 있다. 요소가 연결하는 두 연결점 중 시작점은 다른 요소위를 움직이며 다른 절점에는 강체팔(rigid arm)을 부여할 수 있다. 시작점은 움직이는 접촉점을 의미하며 전체 시스템에서의 절점 자유도는 구성되지 않는다. 요소는 내부적으로 보 요소를 대상으로 하느냐 면을 대상으로 하는냐에 따라 약간의 정식화가 다른데, 이 둘의 차이는 대상이 되는 요소의 형상함수이다. 요소를 정의하는 물성치는 각 방향의 스프링 및 댐퍼의 물성치, 속도, 강체팔 벡터, 초기 위치 등이 있다. <strong class="tm-ref">Figure 10.12</strong>과 <strong class="tm-ref">Figure 10.13</strong>는 보 위를 구를 때와 면 위를 구를 때의 국부좌표계 및 초기위치를 표현하고 있다. 보 위를 구를 때는 선을 구성하는 첫 번째 요소의 시작점을 기준으로 초기위치를 부과하며, ECS로 보 요소의 ECS를 사용한다. 이때 선을 구성하는 모든 보요소는 동일한 ECS를 가지고 있어야 한다. 면 위를 구를 때는 면은 평면이어야 하며, 면의 수직 방향 벡터와 입력된 진행방향벡터로부터 ECS를 구성한다.</p>
+<section id="id8">
+<span id="1051"></span><h3>10.5.1 선 위의 이동스프링 정식화<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><img alt="" src="media/TM-10/image012.png" /></p>
+<p class="caption-below"><strong>Figure 10.15</strong> MovingSpring on beam segment</p>
+<p>보요소로 구성되는 선위를 구르는 이동스프링 요소는 그림과 같이 두 점(R, C)을 스프링 또는 댐퍼로 연결하는 요소이다. R점을 기준으로 소정의 강체팔(rigid arm)을 가질 수 있으며, 실제 스프링 연결은 P점과 C점을 기준으로 연결되게 된다. 정식화를 간략하게 하기 위해 요소는 전체좌표계로 정의된다. 즉, 보요소는 항상 X 축과 평행하도록 존재한다고 가정한다. 스프링은 Y, Z 방향으로 연결될 수 있으며, 항상 X 방향으로 일정한 속도로 이동하는 것으로 가정한다. MovingSpring요소의 두 연결절점 중 C점의 활성자유도(active dof)는 연결된 스프링의 방향과 동일하게 X, Y, Z가 될 수 있지만, R점은 강체팔의 존재 유무에 따라 회전자유도 RX, RY, RZ를 추가로 가질 수 있다. 다음은 정식화 과정에서 사용되는 물리량의 정의이다.</p>
+<ul class="simple">
+<li><p>스프링 요소 절점 C(접촉점)의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{c} = \begin{bmatrix} v_{c} &amp; w_{c} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링 요소 절점 R의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{r} = \begin{bmatrix} v_{r} &amp; w_{r} &amp; \theta_{xr} &amp; \theta_{yr} &amp; \theta_{zr} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링 끝단 P의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{p} = \begin{bmatrix} v_{p} &amp; w_{p} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>보요소 양단의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{h}\  = \begin{bmatrix} u_{1} &amp; v_{1} &amp; w_{1} &amp; \theta_{x1} &amp; \theta_{y1} &amp; \theta_{z1} &amp; u_{2} &amp; v_{2} &amp; w_{2} &amp; \theta_{x2} &amp; \theta_{y2} &amp; \theta_{z2}\ \ \  \end{bmatrix}^{T}\)</span> (on GCS)</p></li>
+<li><p>강체암(rigid arm): <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 변형: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{y} &amp; \delta_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 내력: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{y} &amp; f_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 구성방정식: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (최대 2개의 독립 스프링)</p></li>
+</ul>
+<p>ECS 및 GCS에서 정의되는 임의의 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span>에 대해 다음과 같이 전체좌표계에서 국부좌표계로의 회전행렬로 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.14)</span></div>
+<p>미소변위를 가정할 경우 P점과 R점의 변위의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{p} = \begin{bmatrix} v_{p} \\ w_{p} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 1 &amp; y &amp; - x &amp; 0 \end{bmatrix}\begin{bmatrix} v_{r} \\ w_{r} \\ \theta_{xr} \\ \theta_{yr} \\ \theta_{zr} \end{bmatrix} = \mathbf{T}_{r}\mathbf{u}_{r}
+
+\]</div><span class="equation-number">(10.15)</span></div>
+<p>한편 보요소 양단 변위와 C점의 스프링 변위는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c} = \begin{bmatrix} v_{c} \\ w_{c} \end{bmatrix} = \left\lbrack \begin{matrix} N_{3} &amp; 0 \\ 0 &amp; N_{3} \end{matrix} \middle| \begin{matrix} 0 &amp; N_{4} \\  - N_{4} &amp; 0 \end{matrix} \middle| \begin{matrix} N_{5} &amp; 0 \\ 0 &amp; N_{5} \end{matrix} \middle| \begin{matrix} 0 &amp; N_{6} \\  - N_{6} &amp; 0 \end{matrix} \right\rbrack\begin{bmatrix} v_{1}^{L} \\ w_{1}^{L} \\ \theta_{y1}^{L} \\ \theta_{z1}^{L} \\ v_{2}^{L} \\ w_{2}^{L} \\ \theta_{y2}^{L} \\ \theta_{z2}^{L} \end{bmatrix} = {\mathbf{N}\left( \mathbf{x} \right)|}_{\mathbf{x} = \mathbf{x}_{c}(t)}\mathbf{u}_{h}^{ECS}
+
+\]</div><span class="equation-number">(10.16)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{u}_{h}^{ECS}\)</span>은 보요소 ECS에서의 정의되는 변위벡터이고, <span class="math notranslate nohighlight">\(N_{i}\)</span>는 보의 Hermittian 형상함수로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+N_{3} = 1 - \frac{3x^{2}}{L^{2}} + \frac{2x^{3}}{L^{3}},N_{4} = x - \frac{2x^{2}}{L} + \frac{x^{3}}{L^{2}},N_{5} = \frac{3x^{2}}{L^{2}} - \frac{2x^{3}}{L^{3}},N_{6} = - \frac{x^{2}}{L} + \frac{x^{3}}{L^{2}}
+
+\]</div><span class="equation-number">(10.17)</span></div>
+<p>GCS에서 정의되는 자유도를 고려할 경우 위 식은 다음과 같이 다시 쓸 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c} = \begin{bmatrix} v_{c} \\ w_{c} \end{bmatrix} = \begin{bmatrix} N_{3}\mathbf{g}_{2}^{T} &amp; N_{4}\mathbf{g}_{3}^{T} &amp; N_{5}\mathbf{g}_{2}^{T} &amp; N_{6}\mathbf{g}_{3}^{T} \\ N_{3}\mathbf{g}_{3}^{T} &amp; - N_{4}\mathbf{g}_{2}^{T} &amp; N_{5}\mathbf{g}_{3}^{T} &amp; - N_{6}\mathbf{g}_{2}^{T} \end{bmatrix}\mathbf{u}_{h}\mathbf{=}\mathbf{-}\mathbf{T}_{h}(t)\mathbf{u}_{h}
+
+\]</div><span class="equation-number">(10.18)</span></div>
+<p>스프링의 변형벡터는 스프링 연결점의 변위로부터 구해지며, 위 식을 조합하면 다음과 같이 양단 절점 변위에 대한 변환행렬로 변형을 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(t) = \mathbf{u}_{p}(t) - \mathbf{u}_{c}(t) = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.19)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{N}(t) = \mathbf{N}(\mathbf{x})|_{\mathbf{x} = \mathbf{x}_{c}(t)}\)</span>이다. 식은 R 점의 변위와 보요소의 변위로부터 스프링의 변형을 구성하는 관계식이 된다. 비슷하게 변형에 시간미분을 계산하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\delta}} = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}_{r} \\ {\dot{\mathbf{u}}}_{h} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; {\dot{\mathbf{T}}}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{T}\dot{\mathbf{u}} + \dot{\mathbf{T}}\mathbf{u}
+
+\]</div><span class="equation-number">(10.20)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\dot{\mathbf{T}}_{h}\)</span>는 접촉점 <span class="math notranslate nohighlight">\(\mathbf{x}_{c}(t)\)</span>의 시간변화로부터 발생하는 항으로 일정속도 <span class="math notranslate nohighlight">\(v\)</span>로 움직이고 있다고 가정하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{T}}}_{h}(t) = - \begin{bmatrix} {\dot{N}}_{3}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{4}\mathbf{g}_{3}^{T} &amp; {\dot{N}}_{5}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{6}\mathbf{g}_{3}^{T} \\ {\dot{N}}_{3}\mathbf{g}_{3}^{T} &amp; - {\dot{N}}_{4}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{5}\mathbf{g}_{3}^{T} &amp; - {\dot{N}}_{6}\mathbf{g}_{2}^{T} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.21)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+{\dot{N}}_{3} &amp;= v\frac{dN_{3}}{dx} = v( - \frac{6x}{L^{2}} + \frac{6x^{2}}{L^{3}}),\quad {\dot{N}}_{4} = v\frac{dN_{3}}{dx} = v(1 - \frac{4x}{L} + \frac{3x^{2}}{L^{2}}) \\
+{\dot{N}}_{5} &amp;= v\frac{dN_{5}}{dx} = v(\frac{6x}{L^{2}} - \frac{6x^{2}}{L^{3}}),\quad {\dot{N}}_{6} = v\frac{dN_{6}}{dx} = v( - \frac{2x}{L} + \frac{3x^{2}}{L^{2}})
+\end{aligned}
+
+\]</div><span class="equation-number">(10.22)</span></div>
+<p>스프링의 변형과 그 시간미분항으로부터 스프링 내력벡터 <span class="math notranslate nohighlight">\(\mathbf{f} = \mathbf{f}_{k}(\mathbf{\delta}) + \mathbf{f}_{d}(\dot{\mathbf{\delta}})\)</span>를 구할 수 있으며, 대각행렬 형태의 강성행렬 <span class="math notranslate nohighlight">\(\mathbf{k}\)</span>과 감쇠행렬 <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>를 구할 수 있다. 따라서 요소 내력벡터는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \mathbf{T}^{T}\mathbf{f} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{f} \\ \mathbf{T}_{h}^{T}\mathbf{f} \end{bmatrix} = \begin{bmatrix} \mathbf{F}_{r} \\ \mathbf{F}_{h} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.23)</span></div>
+<p>위에서 위에서 <span class="math notranslate nohighlight">\(\mathbf{F} = \lbrack\mathbf{F}_{r}\ \,\mathbf{F}_{h}\rbrack^{T}\)</span>로 스프링의 R점과 보요소의 두절점의 자유도를 의미한다. 요소 강성행렬과 요소 감쇠행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{K} &amp;= \frac{\partial\mathbf{F}}{\partial\mathbf{u}} = \mathbf{T}^{T}\frac{\partial\mathbf{f}}{\partial\mathbf{u}} = \mathbf{T}^{T}\left( \frac{\partial\mathbf{f}}{\partial\mathbf{\delta}}\frac{\partial\mathbf{\delta}}{\partial\mathbf{u}} + \frac{\partial\mathbf{f}}{\partial\dot{\mathbf{\delta}}}\frac{\partial\dot{\mathbf{\delta}}}{\partial\mathbf{u}} \right) = \mathbf{T}^{T}\frac{\partial\mathbf{f}_{k}}{\partial\mathbf{\delta}}\mathbf{T} + \mathbf{T}^{T}\frac{\partial\mathbf{f}_{k}}{\partial\dot{\mathbf{\delta}}}\dot{\mathbf{T}} \\
+&amp;= \mathbf{T}^{T}\mathbf{kT} + \mathbf{T}^{T}\mathbf{c}\dot{\mathbf{T}}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.24)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \frac{\partial\mathbf{F}}{\partial\dot{\mathbf{u}}} = \mathbf{T}^{T}\frac{\partial\mathbf{f}}{\partial\dot{\mathbf{u}}} = \mathbf{T}^{T}(\frac{\partial\mathbf{f}}{\partial\mathbf{\delta}}\frac{\partial\mathbf{\delta}}{\partial\dot{\mathbf{u}}} + \frac{\partial\mathbf{f}}{\partial\dot{\mathbf{\delta}}}\frac{\partial\dot{\mathbf{\delta}}}{\partial\mathbf{u}}) = \mathbf{T}^{T}\mathbf{cT}
+
+\]</div><span class="equation-number">(10.25)</span></div>
+<p>r 및 h 자유도에 대해 분리하여 표현할 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{K} &amp;= \mathbf{T}^{T}\mathbf{kT} + \mathbf{T}^{T}\mathbf{c}\dot{\mathbf{T}} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{r}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{h}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \end{bmatrix} \\
+&amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{r}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{h}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \end{bmatrix} = \mathbf{K}_{0} + \mathbf{K}_{1}(t)
+\end{aligned}
+
+\]</div><span class="equation-number">(10.26)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{C} &amp;= \mathbf{T}^{T}\mathbf{cT} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{h} \end{bmatrix} \\
+&amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{h} \end{bmatrix} = \mathbf{C}_{0} + \mathbf{C}_{1}(t)
+\end{aligned}
+
+\]</div><span class="equation-number">(10.27)</span></div>
+<p>댐퍼의 연결이 존재할 때는 접촉점의 시간의존성으로 인해 보의 형상함수에 대한 시간미분이 필요하며, 강성행렬 <span class="math notranslate nohighlight">\(\mathbf{K}\)</span>가 비대칭행렬이 되게 된다. 알고리즘을 정리하면 <strong class="tm-ref">Figure 10.16</strong>과 같다.</p>
+<p>지금까지 요소가 보요소위에 존재할 때를 기준으로 유도하였다. 만약 요소가 보요소 위에 존재하지 않을 때는 <span class="math notranslate nohighlight">\(T_{h}\)</span> 행렬이 소거되게 되며, 강성행렬 및 감쇠행렬 중 <span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(K_{1}\)</span> 항이 소거되게 된다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Compute contact position and contacting beam element</li>
+<li>Find contact position in the element</li>
+<li>Construct transformation matrices <span class="math notranslate nohighlight">&#92;(\mathbf{T}_{r}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{T}_{h}&#92;)</span> (<span class="math notranslate nohighlight">&#92;(\mathbf{T}_{h} = \mathbf{0}&#92;)</span> if the spring is not on any beam)</li>
+<li>Compute spring deformation</li>
+<li>Determine state of spring/damper for each direction<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;f_{i} = f_{i}(\delta_{i}),\quad k_{i} = df_{i}/d\delta_{i},\quad i = 1, 2 &amp;&amp; \text{(Spring)} \\ &amp;f_{i} = f_{i}(\dot{\delta}_{i}),\quad c_{i} = df_{i}/d\dot{\delta}_{i},\quad i = 1, 2 &amp;&amp; \text{(Damper)} \end{aligned}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{F} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{f} \\ \mathbf{T}_{h}^{T}\mathbf{f} \end{bmatrix},\quad \mathbf{K} = \mathbf{K}_{0} + \mathbf{K}_{1}(t),\quad \mathbf{C} = \mathbf{C}_{0} + \mathbf{C}_{1}(t)&#92;]</div><div class="math notranslate nohighlight">&#92;[\begin{aligned} \text{where}\quad \mathbf{K}_{0} &amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix}, &amp; \mathbf{K}_{1}(t) &amp;= \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{r}^{T}\mathbf{c}\dot{\mathbf{T}}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{h}^{T}\mathbf{c}\dot{\mathbf{T}}_{h} \end{bmatrix} \\ \mathbf{C}_{0} &amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix}, &amp; \mathbf{C}_{1}(t) &amp;= \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{h} \end{bmatrix} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.16</strong> Algorithm of MovingSpring on beam segment</p>
+<p>☞ 구현시 주의사항</p>
+<p>실제 코드의 구현은 다음 사항을 고려할 수 있도록 구현되었다.</p>
+<p>(1) 강체팔(rigid arm)이 존재하지 않을 때를 고려하여 활성자유도(active dofs)를 결정</p>
+<p>(2) 보요소 상에 존재하지 않을 때는 지반스프링으로 가정</p>
+<p>(3) 구현의 편의를 위해서는 방향별로 독립된 스프링과 댐퍼의 조합으로 구현하고 있다.</p>
+</section>
+<section id="id9">
+<span id="1052"></span><h3>10.5.2 면 위의 이동스프링 정식화<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>면위를 구르는 이동스프링 요소는 그림과 같이 두 점(R, C)을 스프링 또는 댐퍼로 연결하는 요소이다. R점을 기준으로 소정의 강체팔(rigid arm)을 가질 수 있으며, 실제 스프링 연결은 P점과 C점을 기준으로 연결되게 된다. 스프링은 사용자가 정의하는 국부좌표계의 Y, Z 방향으로 연결될 수 있으며, 항상 X 방향으로 일정한 속도로 이동하는 것으로 가정한다. MovingSpring요소의 두 연결절점 중 C점의 활성자유도(active dof)는 연결된 스프링의 방향과 동일하게 X, Y, Z가 될 수 있지만, R점은 강체팔의 존재 유무에 따라 회전자유도 RX, RY, RZ를 추가로 가질 수 있다.</p>
+<p><img alt="" src="media/TM-10/image013.png" /></p>
+<p class="caption-below"><strong>Figure 10.17</strong> MovingSpring on a 3d face and 2d face</p>
+<p>다음은 3차원 연속체 요소의 면의 정식화 과정에서 사용되는 물리량의 정의이다.</p>
+<ul class="simple">
+<li><p>스프링 요소 절점 C(접촉점)의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{c} = \begin{bmatrix} v_{c} &amp; w_{c} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링 요소 절점 R의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{r} = \begin{bmatrix} v_{r} &amp; w_{r} &amp; \theta_{xr} &amp; \theta_{yr} &amp; \theta_{zr} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링 끝단 P의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{p} = \begin{bmatrix} v_{p} &amp; w_{p} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>Host Face 절점 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{h} = \begin{bmatrix} u_{I} &amp; v_{I} &amp; w_{I} \end{bmatrix}^{T}\)</span> <span class="math notranslate nohighlight">\(I = 1,....,nFaceNode\)</span> (on GCS)</p></li>
+<li><p>강체암(rigid arm): <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 변형: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{y} &amp; \delta_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 내력: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{y} &amp; f_{z} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 구성방정식: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (최대 2개의 독립 스프링)</p></li>
+</ul>
+<p>ECS 및 GCS에서 정의되는 임의의 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span>에 대해 다음과 같이 전체좌표계에서 국부좌표계로의 회전행렬로 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.28)</span></div>
+<p>요소의 국부좌표계는 이동스프링이 굴러가는 선은 면을 구성하는 요소내에 존재해야 한다. 이를 수식으로 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{g}_{r} \times \mathbf{g}_{s}) \cdot \mathbf{g}_{1} = 0
+
+\]</div><span class="equation-number">(10.29)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span>는 요소 평면의 비직교 자연좌표계(non-orthogonal natural coordinate)를 나타내면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \frac{\mathbf{\partial}\mathbf{x}}{\partial r} = \frac{\partial N_{I}}{\partial r}\mathbf{x}_{I},\quad \mathbf{g}_{s} = \frac{\partial\mathbf{x}}{\partial s} = \frac{\partial N_{I}}{\partial s}\mathbf{x}_{I}
+
+\]</div><span class="equation-number">(10.30)</span></div>
+<p>미소변위를 가정할 경우 P점과 R점의 변위의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{p} = \begin{bmatrix} v_{p} \\ w_{p} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 1 &amp; y &amp; - x &amp; 0 \end{bmatrix}\begin{bmatrix} v_{r} \\ w_{r} \\ \theta_{xr} \\ \theta_{yr} \\ \theta_{zr} \end{bmatrix} = \mathbf{T}_{r}\mathbf{u}_{r}
+
+\]</div><span class="equation-number">(10.31)</span></div>
+<p>한편 Host Face 절점 변위와 C점의 스프링 변위는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{u}_{c} &amp;= \begin{bmatrix} v_{c} \\ w_{c} \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\begin{bmatrix} N_{1} &amp; 0 &amp; 0 &amp; N_{2} &amp; 0 &amp; 0 &amp; \\ 0 &amp; N_{1} &amp; 0 &amp; 0 &amp; N_{2} &amp; 0 &amp; \cdots \\ 0 &amp; 0 &amp; N_{1} &amp; 0 &amp; 0 &amp; N_{2} &amp;  \end{bmatrix}\begin{bmatrix} u_{1} \\ v_{1} \\ w_{1} \\ u_{2} \\ v_{2} \\ w_{2} \\  \vdots  \end{bmatrix} \\
+&amp;= \begin{bmatrix} N_{1}\mathbf{g}_{2}^{T} &amp; N_{2}\mathbf{g}_{2}^{T} &amp; \cdots \\ N_{1}\mathbf{g}_{3}^{T} &amp; N_{2}\mathbf{g}_{3}^{T} &amp; \cdots \end{bmatrix}\mathbf{u}_{h} = - \mathbf{T}_{h}(t)\mathbf{u}_{h}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.32)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(N_{I}\)</span>는 형상함수로 다음과 같다. 만약 N=4라면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+N_{1} &amp;= \frac{1}{4}(1 - r)(1 - s),\quad N_{2} = \frac{1}{4}(1 + r)(1 - s) \\
+N_{3} &amp;= \frac{1}{4}(1 + r)(1 + s),\quad N_{4} = \frac{1}{4}(1 - r)(1 + s)
+\end{aligned}
+
+\]</div><span class="equation-number">(10.33)</span></div>
+<p>스프링의 변형벡터는 스프링 연결점의 변위로부터 구해지며, 위 식을 조합하면 다음과 같이 양단 절점 변위에 대한 변환행렬로 변형을 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(t) = \mathbf{u}_{p}(t) - \mathbf{u}_{c}(t) = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.34)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{N}(t) = \mathbf{N}(\mathbf{x})|_{\mathbf{x} = \mathbf{x}_{c}(t)}\)</span>이다. 식은 R 점의 변위와 보요소의 변위로부터 스프링의 변형을 구성하는 관계식이 된다. 비슷하게 변형에 시간미분을 계산하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\delta}} = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}_{r} \\ {\dot{\mathbf{u}}}_{h} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; {\dot{\mathbf{T}}}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r} \\ \mathbf{u}_{h} \end{bmatrix} = \mathbf{T}\dot{\mathbf{u}} + \dot{\mathbf{T}}\mathbf{u}
+
+\]</div><span class="equation-number">(10.35)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\({\dot{\mathbf{T}}}_{h}\)</span>는 접촉점 <span class="math notranslate nohighlight">\(\mathbf{x}_{c}(t)\)</span>의 시간변화로부터 발생하는 항으로 일정속도 <span class="math notranslate nohighlight">\(v\)</span>로 움직이고 있다고 가정하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{T}}}_{h}(t) = - \begin{bmatrix} {\dot{N}}_{1}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{2}\mathbf{g}_{2}^{T} &amp; \cdots \\ {\dot{N}}_{1}\mathbf{g}_{3}^{T} &amp; {\dot{N}}_{2}\mathbf{g}_{3}^{T} &amp; \cdots \end{bmatrix}
+
+\]</div><span class="equation-number">(10.36)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\dot{N}_{I}\)</span>는 다음과 같이 계산된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{N}}_{I} = \frac{dN_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{dN_{I}}{d\mathbf{x}}
+
+\]</div><span class="equation-number">(10.37)</span></div>
+<p>요소의 진행방향 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>이 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span>가 구성하는 평면상에 존재한다는 가정으로부터 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>은 다음과 같이 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> 벡터로 표현가능하다</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{1} = \alpha\mathbf{g}_{r} + \beta\mathbf{g}_{s}
+
+\]</div><span class="equation-number">(10.38)</span></div>
+<p>여기에서, <span class="math notranslate nohighlight">\(\alpha\)</span>와 <span class="math notranslate nohighlight">\(\beta\)</span>는 least square problem 또는 다음 식에서 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{g}_{r} \cdot \mathbf{g}_{\mathbf{r}} &amp; \mathbf{g}_{r} \cdot \mathbf{g}_{s} \\ \mathbf{g}_{s} \cdot \mathbf{g}_{r} &amp; \mathbf{g}_{s} \cdot \mathbf{g}_{s} \end{bmatrix}\begin{bmatrix} \alpha \\ \beta \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{r} \cdot \mathbf{g}_{1} \\ \mathbf{g}_{s} \cdot \mathbf{g}_{1} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.39)</span></div>
+<p>한편 <span class="math notranslate nohighlight">\(N_{I}\)</span>의 미분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \frac{dN_{I}}{dr} \\ \frac{dN_{I}}{ds} \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{r}^{T} \rightarrow \\ \mathbf{g}_{s}^{T} \rightarrow  \end{bmatrix}\begin{bmatrix} \frac{dN_{I}}{dx} \\ \frac{dN_{I}}{dy} \\ \frac{dN_{I}}{dz} \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{r} \cdot \frac{dN_{I}}{d\mathbf{x}} \\ \mathbf{g}_{s} \cdot \frac{dN_{I}}{d\mathbf{x}} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.40)</span></div>
+<p>따라서 형상함수의 시간미분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{N_{I}} = \frac{{dN}_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v(\alpha\mathbf{g}_{r} + \beta\mathbf{g}_{s}) \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v(\alpha\frac{{dN}_{I}}{dr} + \beta\frac{{dN}_{I}}{ds})
+
+\]</div><span class="equation-number">(10.41)</span></div>
+<p>이후 정식화 과정은 접촉점을 검색하는 부분외에는 보요소의 경우와 동일하다. 보 요소위를 대상으로 하는 경우와 마찬가지로 만약 요소가 면 위에 존재하지 않을 때는 <span class="math notranslate nohighlight">\(\mathbf{T}_{h}\)</span> 행렬이 소거되게 되며, 강성행렬 및 감쇠행렬 중 <span class="math notranslate nohighlight">\(\mathbf{C}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{K}_{1}\)</span> 항이 소거되게 된다. 또한 비대칭 행렬이 계산된다. 접촉점 검색은 현재의 이동스프링 위치를 GCS 상에서 계산한 후 직교 투영을 통해 foot print를 계산한다. 이때 접촉점까지의 거리는 0이어야 한다.</p>
+<p>다음은 2차원 연속체 요소의 면의 정식화 과정에서 사용되는 물리량의 정의이다.</p>
+<ul class="simple">
+<li><p>스프링 요소 절점 C(접촉점)의 변위: <span class="math notranslate nohighlight">\(v_{c}\)</span> (on ECS)</p></li>
+<li><p>스프링 요소 절점 R의 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{r} = \begin{bmatrix} v_{r} &amp; \theta_{zr} \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링 끝단 P의 변위: <span class="math notranslate nohighlight">\(v_{p}\)</span> (on ECS)</p></li>
+<li><p>Host Face 절점 변위: <span class="math notranslate nohighlight">\(\mathbf{u}_{h} = \begin{bmatrix} u_{I} &amp; v_{I} \end{bmatrix}^{T}\)</span> <span class="math notranslate nohighlight">\(I = 1,....,nFaceNode\)</span> (on GCS)</p></li>
+<li><p>강체암(rigid arm): <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y \end{bmatrix}^{T}\)</span> (on ECS)</p></li>
+<li><p>스프링의 변형: <span class="math notranslate nohighlight">\(\delta_{y}\)</span> (on ECS)</p></li>
+<li><p>스프링의 내력: <span class="math notranslate nohighlight">\(f_{y}\)</span> (on ECS)</p></li>
+<li><p>스프링의 구성방정식: <span class="math notranslate nohighlight">\(f_{y} = f_{y}(\delta_{y})\)</span></p></li>
+</ul>
+<p>ECS 및 GCS에서 정의되는 임의의 벡터 <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span>에 대해 다음과 같이 전체좌표계에서 국부좌표계로의 회전행렬로 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.42)</span></div>
+<p>요소의 국부좌표계는 직선인 2차원 면(즉, 선)에 존재해야 한다. 따라서 아래와 같이 2차원 솔리드 요소의 면에 대해 계산되는 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>과 <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>은 평행하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \frac{\mathbf{\partial}\mathbf{x}}{\partial r} = \frac{\partial N_{I}}{\partial r}\mathbf{x}_{I}
+
+\]</div><span class="equation-number">(10.43)</span></div>
+<p>미소변위를 가정할 경우 P점과 R점의 변위의 관계식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+v_{p} = \begin{bmatrix} 1 &amp; x \end{bmatrix}\begin{bmatrix} v_{r} \\ \theta_{zr} \end{bmatrix} = \mathbf{T}_{r}\mathbf{u}_{r}
+
+\]</div><span class="equation-number">(10.44)</span></div>
+<p>한편 Host Face 절점 변위와 C점의 스프링 변위는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+v_{c} &amp;= \left\lbrack \mathbf{g}_{2}^{T} \rightarrow \right\rbrack\begin{bmatrix} N_{1} &amp; 0 &amp; N_{2} &amp; 0 &amp; \cdots \\ 0 &amp; N_{1} &amp; 0 &amp; N_{2} &amp; \cdots \end{bmatrix}\begin{bmatrix} u_{1} \\ v_{1} \\ u_{2} \\ v_{2} \\  \vdots  \end{bmatrix} \\
+&amp;= \begin{bmatrix} N_{1}\mathbf{g}_{2}^{T} &amp; N_{2}\mathbf{g}_{2}^{T} &amp; \cdots \end{bmatrix}\mathbf{u}_{h} = - \mathbf{T}_{h}(t)\mathbf{u}_{h}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.45)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(N_{I}\)</span>는 형상함수로 다음과 같다. 만약 N=2라면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+N_{1} = \frac{1}{2}(1 - r),\quad N_{2} = \frac{1}{2}(1 + r)
+
+\]</div><span class="equation-number">(10.46)</span></div>
+<p>스프링의 변형벡터는 스프링 연결점의 변위로부터 구해지며, 위 식을 조합하면 다음과 같이 양단 절점 변위에 대한 변환행렬로 변형을 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta_{y}(t) = v_{p}(t) - v_{c}(t) = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.47)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{N}(t) = \mathbf{N}(\mathbf{x})|_{\mathbf{x} = \mathbf{x}_{c}(t)}\)</span>이다. 식은 R 점의 변위와 보요소의 변위로부터 스프링의 변형을 구성하는 관계식이 된다. 비슷하게 변형에 시간미분을 계산하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\delta}}_{y} = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}_{r} \\ {\dot{\mathbf{u}}}_{h} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; {\dot{\mathbf{T}}}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r} \\ \mathbf{u}_{h} \end{bmatrix} = \mathbf{T}\dot{\mathbf{u}} + \dot{\mathbf{T}}\mathbf{u}
+
+\]</div><span class="equation-number">(10.48)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\({\dot{\mathbf{T}}}_{h}\)</span>는 접촉점 <span class="math notranslate nohighlight">\(\mathbf{x}_{c}(t)\)</span>의 시간변화로부터 발생하는 항으로 일정속도 <span class="math notranslate nohighlight">\(v\)</span>로 움직이고 있다고 가정하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{T}}}_{h}(t) = - \begin{bmatrix} {\dot{N}}_{1}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{2}\mathbf{g}_{2}^{T} &amp; \cdots \end{bmatrix}
+
+\]</div><span class="equation-number">(10.49)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\dot{N}_{I}\)</span>는 다음과 같이 계산된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{N}}_{I} = \frac{dN_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{dN_{I}}{d\mathbf{x}}
+
+\]</div><span class="equation-number">(10.50)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>과 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>은 평행하므로 다음과 같이 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \alpha\mathbf{g}_{1}
+
+\]</div><span class="equation-number">(10.51)</span></div>
+<p>여기에서, <span class="math notranslate nohighlight">\(\alpha\)</span>는 다음과 같이 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = \mathbf{g}_{r} \cdot \mathbf{g}_{1}
+
+\]</div><span class="equation-number">(10.52)</span></div>
+<p>한편 <span class="math notranslate nohighlight">\(N_{I}\)</span>의 미분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dN_{I}}{dr} = \left\lbrack \mathbf{g}_{r}^{T} \rightarrow \right\rbrack\begin{bmatrix} \frac{dN_{I}}{dx} \\ \frac{dN_{I}}{dy} \end{bmatrix} = \mathbf{g}_{r} \cdot \frac{dN_{I}}{d\mathbf{x}}
+
+\]</div><span class="equation-number">(10.53)</span></div>
+<p>따라서 형상함수의 시간미분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{N_{I}} = \frac{{dN}_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v(\alpha\mathbf{g}_{r}) \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v\alpha\frac{{dN}_{I}}{dr}
+
+\]</div><span class="equation-number">(10.54)</span></div>
+<p>이후 정식화 과정은 접촉점을 검색하는 부분외에는 보요소의 경우와 동일하다. 보 요소위를 대상으로 하는 경우와 마찬가지로 만약 요소가 면 위에 존재하지 않을 때는 <span class="math notranslate nohighlight">\(\mathbf{T}_{h}\)</span> 행렬이 소거되게 되며, 강성행렬 및 감쇠행렬 중 <span class="math notranslate nohighlight">\(\mathbf{C}_{1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{K}_{1}\)</span> 항이 소거되게 된다. 또한 비대칭 행렬이 계산된다. 접촉점 검색은 현재의 이동스프링 위치를 GCS 상에서 계산한 후 직교 투영을 통해 foot print를 계산한다. 이때 접촉점까지의 거리는 0이어야 한다.</p>
+</section>
+</section>
+<section id="distributed-spring">
+<span id="106-distributed-spring"></span><h2>10.6 분포스프링(Distributed Spring)<a class="headerlink" href="#distributed-spring" title="Link to this heading"></a></h2>
+<p>요소의 면을 대상으로 작용하는 지반스프링이다. 입력시에서는 경계조건의 일종으로 취급된다. 선형스프링/감쇠만 가능하며 경계조건으로 취급되기 때문에 별도의 요소 필드값을 제공하지는 않는받는다. 경계조건 중 Viscous Damper 는 특수한 형태의 분포스프링으로 이해할 수 있다.</p>
+<section id="id10">
+<span id="1061"></span><h3>10.6.1 보 요소 위의 분포스프링<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>보 요소를 정의하는 절점축에서 ECS 또는 GCS에서 정의되는 연속적인 스프링 또는 댐퍼를 의미한다. 회전스프링/댐퍼 성분은 없다. 보 요소의 정식화는 도심축 ECS를 대상으로 형상함수가 정의되므로, 절점축 GCS, 절점축 ECS, 도심축 ECS 등에 대해 변위, 속도, 하중 등을 고려해야 한다.</p>
+<section id="id11">
+<span id="1-3"></span><h4>(1) 3차원 보요소<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>임의 위치에서의 변위 및 대응하는 하중은 다음과 같다.</p>
+<ul class="simple">
+<li><p>절점축 GCS : <span class="math notranslate nohighlight">\(\mathbf{u}^{g}(x)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{f}^{g}(x)\)</span></p></li>
+<li><p>절점축 ECS : <span class="math notranslate nohighlight">\(\mathbf{u}^{n}(x)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{f}^{n}(x)\)</span></p></li>
+<li><p>도심축 ECS: <span class="math notranslate nohighlight">\(\begin{bmatrix} \mathbf{u}(x) &amp; \mathbf{\theta}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\(\begin{bmatrix} \mathbf{f}(x) &amp; \mathbf{m}(x) \end{bmatrix}^{T}\)</span></p></li>
+</ul>
+<p>스프링/댐퍼는 절점축을 따라 직교하도록 설치된다고 가정한다. ECS로 주어진 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{n}(x) = \begin{bmatrix} f_{x}^{n} \\ f_{y}^{n} \\ f_{z}^{n} \end{bmatrix} = \begin{bmatrix} k_{x}^{n} &amp; 0 &amp; 0 \\ 0 &amp; k_{y}^{n} &amp; 0 \\ 0 &amp; 0 &amp; k_{z}^{n} \end{bmatrix}\begin{bmatrix} u^{n} \\ v^{n} \\ w^{n} \end{bmatrix} = \mathbf{k}^{n}\mathbf{u}^{n}(x)
+
+\]</div><span class="equation-number">(10.55)</span></div>
+<p>GCS로 주어지는 경우(<span class="math notranslate nohighlight">\(\mathbf{f}^{g}(x) = \mathbf{k}^{g}(x)\mathbf{u}^{g}(x),\quad \text{where}\quad \mathbf{k}^{g}(x) = \operatorname{diag}\begin{bmatrix} k_{x}^{g} &amp; k_{y}^{g} &amp; k_{z}^{g} \end{bmatrix}\)</span>), <span class="math notranslate nohighlight">\(\mathbf{u}^{n}(x) = \mathbf{R}\mathbf{u}^{g}(x)\)</span>을 이용하면 <span class="math notranslate nohighlight">\(\mathbf{k}^{n}(x) = \mathbf{R}\mathbf{k}^{n}\mathbf{R}^{T}\)</span>로 변환할 수 있다. 회전행렬 R은 보 요소의 정식화에서 계산된 값이다.</p>
+<p>절점축 변위는 다음과 같이 도심 양단의 자유도로 표현된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n}(x) = \begin{bmatrix} \mathbf{I} &amp; \mathbf{A}^{T} \end{bmatrix}\begin{bmatrix} \mathbf{u}(x) \\ \mathbf{\theta}(x) \end{bmatrix} = \begin{bmatrix} \mathbf{I} &amp; \mathbf{A}^{T} \end{bmatrix}\mathbf{Nd = CNd}
+
+\]</div><span class="equation-number">(10.56)</span></div>
+<p>가상일을 적용하면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x}^{}{\delta{(\mathbf{u}^{\mathbf{n}}\mathbf{)}}^{T}\mathbf{f}^{n}dx} = \int_{x}^{}{\delta{(\mathbf{u}^{n}\mathbf{)}}^{T}\mathbf{k}^{n}\mathbf{u}^{n}(x)dx} = \delta\mathbf{d}^{T}\left( \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{C}\mathbf{N}dx} \right)\mathbf{d}
+\]</div>
+<p>따라서 도심축 ECS에서 정의되는 강성행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{C}\mathbf{N}dx}
+
+\]</div><span class="equation-number">(10.57)</span></div>
+<p>절점축 ECS에서 정의되는 강성행렬은 다음과 같은 변환으로 유도할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{g} = \mathbf{T}^{T}\mathbf{KT}
+
+\]</div><span class="equation-number">(10.58)</span></div>
+<p>분포 댐퍼는 위에 제시한 방식으로 동일하게 유도할 수 있다.</p>
+</section>
+<section id="id12">
+<span id="2-2"></span><h4>(2) 2차원 보요소<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<p>임의 위치에서의 변위 및 대응하는 하중</p>
+<ul class="simple">
+<li><p>절점축 GCS : <span class="math notranslate nohighlight">\(\mathbf{u}^{g}(x) = \begin{bmatrix} u^{g}(x) &amp; v^{g}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{f}^{g}(x) = \begin{bmatrix} f_{x}^{g}(x) &amp; f_{y}^{g}(x) \end{bmatrix}}^{T}\)</span></p></li>
+<li><p>절점축 ECS : <span class="math notranslate nohighlight">\(\mathbf{u}^{\mathbf{n}}(x) = \begin{bmatrix} u^{n}(x) &amp; v^{n}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{f}^{n}(x) = \begin{bmatrix} f_{x}^{n}(x) &amp; f_{y}^{n}(x) \end{bmatrix}}^{T}\)</span></p></li>
+<li><p>도심축 ECS: <span class="math notranslate nohighlight">\(\mathbf{u}(x) = \begin{bmatrix} u(x) &amp; v(x) &amp; \theta_{z}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{f}(x) = \begin{bmatrix} f_{x}(x) &amp; f_{y}(x) &amp; m_{z}(x) \end{bmatrix}}^{T}\)</span></p></li>
+</ul>
+<p>스프링/댐퍼는 절점축을 따라 직교하도록 설치된다고 가정한다. ECS로 주어진 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{n}(x) = \begin{bmatrix} f_{x}^{n} \\ f_{y}^{n} \end{bmatrix} = \begin{bmatrix} k_{x}^{n} &amp; 0 \\ 0 &amp; k_{y}^{n} \end{bmatrix}\begin{bmatrix} u^{n} \\ v^{n} \end{bmatrix} = \mathbf{k}^{n}\mathbf{u}^{n}(x)
+
+\]</div><span class="equation-number">(10.59)</span></div>
+<p>GCS로 주어지는 경우(<span class="math notranslate nohighlight">\(\mathbf{f}^{g}(x) = \mathbf{k}^{g}(x)\mathbf{u}^{g}(x),\quad \text{where}\quad \mathbf{k}^{g}(x) = \operatorname{diag}\begin{bmatrix} k_{x}^{g} &amp; k_{y}^{g} \end{bmatrix}\)</span>), <span class="math notranslate nohighlight">\(\mathbf{u}^{n}(x) = \mathbf{R}\mathbf{u}^{g}(x)\)</span>을 이용하면 <span class="math notranslate nohighlight">\(\mathbf{k}^{n}(x) = \mathbf{R}\mathbf{k}^{n}\mathbf{R}^{T}\)</span>로 변환할 수 있다. 회전행렬 R은 보 요소의 정식화에서 계산된 값이다.</p>
+<p>도심축의 변위로 변환하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n}(x) = \begin{bmatrix} u^{n} \\ v^{n} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; y \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\begin{bmatrix} u \\ v \\ \theta_{z} \end{bmatrix} = \begin{bmatrix} \mathbf{I} &amp; \mathbf{- A} \end{bmatrix}\mathbf{u}(x) = \mathbf{Cu}(x)
+
+\]</div><span class="equation-number">(10.60)</span></div>
+<p>따라서 형상함수를 도입하면 도심 양단의 자유도로 표현된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n}(x) = \mathbf{CNd}
+
+\]</div><span class="equation-number">(10.61)</span></div>
+<p>가상일을 적용하면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x}^{}{\delta{(\mathbf{u}^{\mathbf{n}}\mathbf{)}}^{T}\mathbf{f}^{n}dx} = \int_{x}^{}{\delta{(\mathbf{u}^{n}\mathbf{)}}^{T}\mathbf{k}^{n}\mathbf{u}^{n}(x)dx} = \delta\mathbf{d}^{T}\left( \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{CN}dx} \right)\mathbf{d}
+\]</div>
+<p>따라서 도심축 ECS에서 정의되는 강성행렬은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{CN}dx}
+
+\]</div><span class="equation-number">(10.62)</span></div>
+<p>절점축 ECS에서 정의되는 강성행렬은 다음과 같은 변환으로 유도할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{g} = \mathbf{T}^{T}\mathbf{KT}
+
+\]</div><span class="equation-number">(10.63)</span></div>
+<p>분포 댐퍼는 위에 제시한 방식으로 동일하게 유도할 수 있다.</p>
+</section>
+</section>
+<section id="id13">
+<span id="1062"></span><h3>10.6.2 면 위의 분포스프링<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>연속체 요소, 쉘요소의 면(face)에서 ECS 또는 GCS에서 정의되는 연속적인 스프링 또는 댐퍼를 의미한다. 본 연구에서는 쉘요소의 ECS를 설정하는 방법을 차용하여 아래와 같이 정의하였다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{e}_{z} = \frac{\mathbf{g}_{r} \times \mathbf{g}_{s}}{\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\|},\quad \mathbf{e}_{x} = \frac{\mathbf{e}_{y}^{GCS} \times \mathbf{e}_{z}}{\left\| \mathbf{e}_{y}^{GCS} \times \mathbf{e}_{z} \right\|},\quad \mathbf{e}_{y} = \mathbf{e}_{z} \times \mathbf{e}_{x}
+
+\]</div><span class="equation-number">(10.64)</span></div>
+<p>위에서, <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span>는 covariant basis vector이다. 중립면의 운동은 GCS에서 다음과 같이 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}^{GCS}(r,s) = N_{I}(r,s)\mathbf{x}_{I}^{GCS}
+
+\]</div><span class="equation-number">(10.65)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{x}_{I}^{GCS} = \begin{bmatrix} x_{I}^{GCS} &amp; y_{I}^{GCS} &amp; z_{I}^{GCS} \end{bmatrix}^{T}\)</span>는 GCS에서의 절점 좌표이다. 따라서 <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{g}_{r} &amp;= \frac{\partial\mathbf{x}^{GCS}}{\partial r} = \frac{\partial N_{I}}{\partial r}\mathbf{x}_{I}^{GCS} \\
+\mathbf{g}_{s} &amp;= \frac{\partial\mathbf{x}^{GCS}}{\partial s} = \frac{\partial N_{I}}{\partial s}\mathbf{x}_{I}^{GCS}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.66)</span></div>
+<p>만약 <span class="math notranslate nohighlight">\(\mathbf{e}_{z}\)</span>이 GCS의 Y축(<span class="math notranslate nohighlight">\(\mathbf{e}_{y}^{GCS}\)</span>)과 평행하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{e}_{x} &amp;= \mathbf{e}_{z}^{GCS},\quad \mathbf{e}_{y} = \mathbf{e}_{x}^{GCS}\quad \text{when}\quad \mathbf{e}_{z} = + \mathbf{e}_{y}^{GCS} \\
+\mathbf{e}_{x} &amp;= - \mathbf{e}_{z}^{GCS},\quad \mathbf{e}_{y} = \mathbf{e}_{x}^{GCS}\quad \text{when}\quad \mathbf{e}_{z} = - \mathbf{e}_{y}^{GCS}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.67)</span></div>
+<p>따라서 국부좌표계에서 정식화를 수행하기 위해 다음과 같은 회전행렬을 정의할 수 있다;</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \begin{bmatrix} \mathbf{e}_{x}^{T} \rightarrow \\ \mathbf{e}_{y}^{T} \rightarrow \\ \mathbf{e}_{z}^{T} \rightarrow  \end{bmatrix}
+
+\]</div><span class="equation-number">(10.68)</span></div>
+<p>GCS에서 정의된 절점 좌표는 ECS에서 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{ECS} = \mathbf{Ru}
+
+\]</div><span class="equation-number">(10.69)</span></div>
+<p>마찬가지로 traction은</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t =}\begin{bmatrix} t_{x} \\ t_{y} \\ t_{z} \end{bmatrix}\mathbf{=}\mathbf{R}^{T}\mathbf{t}^{ECS}
+
+\]</div><span class="equation-number">(10.70)</span></div>
+<p>이므로 유한요소 정식화를 도입하면 <span class="math notranslate nohighlight">\(\mathbf{u =}N_{I}\mathbf{u}_{I}\)</span>이므로 다음과 같이 내력과 강성행렬을 구성할 수 있다(<span class="math notranslate nohighlight">\(\mathbf{t =}\mathbf{R}^{T}\mathbf{t}^{ECS}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{u}^{ECS} = \mathbf{Ru}\)</span> 적용)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}_{I}\mathbf{=}\int_{A}^{}{N_{I}\mathbf{t}}dA = \left\lbrack \int_{A}^{}{N_{I}\mathbf{R}^{T}\mathbf{c}\mathbf{R}N_{J}}dA \right\rbrack{\dot{\mathbf{u}}}_{J} = C_{IJ}{\dot{\mathbf{u}}}_{J}
+
+\]</div><span class="equation-number">(10.71)</span></div>
+<p>만약 2차원이라면다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t}^{ECS}\mathbf{=}\begin{bmatrix} t_{1} \\ t_{2} \end{bmatrix}\mathbf{=}\begin{bmatrix} \rho V_{s} &amp; 0 \\ 0 &amp; \rho V_{p} \end{bmatrix}\begin{bmatrix} {\dot{u}}_{1} \\ {\dot{u}}_{2} \end{bmatrix}\mathbf{=}\mathbf{c}^{ECS}{\dot{\mathbf{u}}}^{ECS}
+
+\]</div><span class="equation-number">(10.72)</span></div>
+<p>아래첨자 2은 수직방향, 1는 전단 방향이다</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \begin{bmatrix} \mathbf{e}_{x}^{T} \rightarrow \\ \mathbf{e}_{y}^{T} \rightarrow  \end{bmatrix}
+
+\]</div><span class="equation-number">(10.73)</span></div>
+<p><img alt="" src="media/TM-10/image014.png" /></p>
+<p class="caption-below"><strong>Figure 10.18</strong> ECS for distributed spring/damper</p>
+</section>
+</section>
+<section id="id14">
+<span id="107"></span><h2>10.7 고유치 좌굴의 기하강성<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<p>고유치 좌굴해석에서 스프링과 질량 요소가 갖는 기하강성을 정리한다. 해석 절차는 TM-03의 고유치 좌굴해석과 같다. 여기서는 좌굴 전 형상변화를 무시한 초기 형상을 기준상태로 한다. 스프링의 접선강성은 추가 하중 방향의 접선으로 재료강성에 넣는다. 이 절은 스프링의 내력과, 질량 중심에 작용하는 방향이 고정된 외력이 만드는 기하강성을 다룬다.</p>
+<section id="id15">
+<span id="1071"></span><h3>10.7.1 강체팔이 없는 경우<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>Spring과 EarthSpring의 변형은 방향이 고정된 ECS에서 절점 변위의 1차식으로 정의된다. 변형에 변위의 2차 항이 없으므로 내력이 있어도 기하강성은 0이다. 분포스프링도 같다.</p>
+<p>떨어진 두 절점을 Spring으로 이어도 내력의 방향은 두 절점을 잇는 선을 따라 돌지 않는다. 따라서 축방향 부재가 갖는 횡방향의 기하강성은 생기지 않는다. 이 효과가 필요한 부재는 트러스 요소로 모델링한다.</p>
+</section>
+<section id="id16">
+<span id="1072-spring"></span><h3>10.7.2 강체팔이 있는 Spring<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>식 (10.2)는 스프링 연결점의 변위를 절점 회전의 1차 항까지 쓴 것이다. 절점 <span class="math notranslate nohighlight">\(i\)</span>의 병진변위와 회전을 GCS에서 <span class="math notranslate nohighlight">\(\mathbf{d}_{i}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\theta}_{i}\)</span>라 하고 회전을 회전벡터로 보면, 강체팔 <span class="math notranslate nohighlight">\(\mathbf{x}_{i}\)</span>의 끝에 있는 연결점의 병진변위는 회전의 2차 항까지 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d}_{i}^{c} = \mathbf{d}_{i} + \mathbf{\theta}_{i} \times \mathbf{x}_{i} + \frac{1}{2}\mathbf{\theta}_{i} \times \left( \mathbf{\theta}_{i} \times \mathbf{x}_{i} \right)
+
+\]</div><span class="equation-number">(10.74)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{d}_{i}^{c}\)</span>와 절점에서 연결점으로 향하는 <span class="math notranslate nohighlight">\(\mathbf{x}_{i}\)</span>는 GCS 성분이다. 앞의 두 항에 <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>을 곱한 것이 식 (10.2)의 병진 성분이며, 정적 계산에는 여기까지만 쓴다. 기하강성은 기준상태의 내력이 셋째 항의 변분에 하는 일에서 나온다. 스프링의 병진 내력을 GCS로 옮긴 것을 <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{R}^{T}\left( f_{x}\ \ f_{y}\ \ f_{z} \right)^{T}\)</span>라 한다. 정의된 병진 스프링의 내력만 쓰고, 스프링이 없는 방향의 성분은 0으로 둔다. 스프링의 변형 <span class="math notranslate nohighlight">\(\mathbf{d}_{2}^{c} - \mathbf{d}_{1}^{c}\)</span>에 대해 다음을 얻는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} \cdot \delta\Delta\left( \mathbf{d}_{2}^{c} - \mathbf{d}_{1}^{c} \right) = \delta{\mathbf{\theta}_{2}}^{T}\mathbf{H}\left( \mathbf{F},\mathbf{x}_{2} \right)\Delta\mathbf{\theta}_{2} - \delta{\mathbf{\theta}_{1}}^{T}\mathbf{H}\left( \mathbf{F},\mathbf{x}_{1} \right)\Delta\mathbf{\theta}_{1}
+
+\]</div><span class="equation-number">(10.75)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}\left( \mathbf{F},\mathbf{x} \right) = \frac{1}{2}\left( \mathbf{F}\mathbf{x}^{T} + \mathbf{x}\mathbf{F}^{T} \right) - \left( \mathbf{F} \cdot \mathbf{x} \right)\mathbf{I}_{3}
+
+\]</div><span class="equation-number">(10.76)</span></div>
+<p>따라서 기하강성은 두 절점의 회전 자유도에만 들어간다. 병진 자유도의 블록과 두 절점 사이의 블록은 0이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\theta_{2}\theta_{2}}^{geom} = \mathbf{H}\left( \mathbf{F},\mathbf{x}_{2} \right),\ \ \ \ \ \mathbf{K}_{\theta_{1}\theta_{1}}^{geom} = - \mathbf{H}\left( \mathbf{F},\mathbf{x}_{1} \right)
+
+\]</div><span class="equation-number">(10.77)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{H}\)</span>는 대칭이고 단위는 힘과 길이의 곱이다. 내력이 강체팔과 나란하면 <span class="math notranslate nohighlight">\(\mathbf{H}\)</span>는 강체팔에 수직한 두 회전에 <span class="math notranslate nohighlight">\(- \mathbf{F} \cdot \mathbf{x}\)</span>를 주고 강체팔 둘레의 회전에는 0을 준다. 식 (10.77)에 따라 절점 2에는 이 값이, 절점 1에는 부호를 바꾼 값이 들어간다. 기준상태의 내력 <span class="math notranslate nohighlight">\(\mathbf{F}_{0}\)</span>와 추가 하중에 의한 내력 증분 <span class="math notranslate nohighlight">\(\Delta\mathbf{F}\)</span>에 같은 식을 쓴다.</p>
+<p>회전 변형은 식 (10.3)과 같이 두 절점 회전의 차로 정의하므로 2차 항이 없고, 이 규약에서 스프링의 모멘트는 기하강성에 기여하지 않는다. 식 (10.76)은 절점 회전을 회전벡터로 보고 얻은 것이다.</p>
+</section>
+<section id="id17">
+<span id="1073-earthspring"></span><h3>10.7.3 강체팔이 있는 EarthSpring<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>절점이 하나이므로 식 (10.77)에서 그 절점의 블록만 남는다. 강체팔을 <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>라 하면 기하강성은 <span class="math notranslate nohighlight">\(\mathbf{K}_{\theta\theta}^{geom} = \mathbf{H}\left( \mathbf{F},\mathbf{x} \right)\)</span>이다.</p>
+</section>
+<section id="id18">
+<span id="1074-pointmass"></span><h3>10.7.4 강체팔이 있는 PointMass<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>질량 중심이 강체팔 <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>의 끝에 있고 질량 중심에 방향이 고정된 힘 <span class="math notranslate nohighlight">\(\mathbf{P}\)</span>가 작용하면, 이 힘이 식 (10.74)의 셋째 항에 하는 외부 일이 같은 형태로 생긴다. 자중이 대표적이다. 외부 일에서 나오므로 부호가 반대이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\theta\theta}^{geom}\left( \mathbf{P} \right) = - \mathbf{H}\left( \mathbf{P},\mathbf{x} \right)
+
+\]</div><span class="equation-number">(10.78)</span></div>
+<p>기준상태의 힘 <span class="math notranslate nohighlight">\(\mathbf{P}_{0}\)</span>에 의한 것은 기준강성에 더하고, 추가 하중의 힘 <span class="math notranslate nohighlight">\(\Delta\mathbf{P}\)</span>에 의한 것에는 하중배수를 곱한다. 강체팔이 연직 위쪽으로 길이 <span class="math notranslate nohighlight">\(a\)</span>이고 자중이 <span class="math notranslate nohighlight">\(mg\)</span>이면 수평축 둘레의 두 회전에 <span class="math notranslate nohighlight">\(- mga\)</span>가 들어간다. 절점을 회전강성 <span class="math notranslate nohighlight">\(k_{\theta}\)</span>로 받친 도립진자에서 이 값은 좌굴 조건 <span class="math notranslate nohighlight">\(mga = k_{\theta}\)</span>를 준다.</p>
+<p>정적 계산의 자중은 초기 강체팔로 등가화한 절점 하중, 곧 힘 <span class="math notranslate nohighlight">\(\mathbf{P}\)</span>와 모멘트 <span class="math notranslate nohighlight">\(\mathbf{x} \times \mathbf{P}\)</span>이다. 식 (10.78)은 이 하중과 별도로 좌굴 강성에 조립한다.</p>
+</section>
+<section id="id19">
+<span id="1075"></span><h3>10.7.5 조립과 자유도<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>식 (10.77), (10.78)의 블록은 GCS의 회전 세 성분에 대한 것이다. 절점의 회전 자유도가 이와 다르면 강성행렬과 같은 변환으로 그 자유도에 조립한다. 스프링이 한 방향에만 있고 강체팔이 그 방향과 나란하면 식 (10.2)의 1차 변환에는 회전이 나타나지 않지만 <span class="math notranslate nohighlight">\(\mathbf{H}\)</span>의 두 횡회전 성분은 0이 아니다. 따라서 좌굴에 필요한 회전 자유도는 1차 변환만으로 판정하지 않는다. 회전 자유도가 없는 절점에서는 이 항을 넣을 수 없다.</p>
+</section>
+<section id="id20">
+<span id="1076"></span><h3>10.7.6 그 밖의 요소<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>MovingSpring은 차량–교량 상호작용 해석에 쓰는 요소이며 고유치 좌굴해석의 대상이 아니다.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-09.html" class="btn btn-neutral float-left" title="TM-09 연속체 요소 Continuum Element" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-11.html" class="btn btn-neutral float-right" title="TM-11 경계면 요소" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

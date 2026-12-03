@@ -1,0 +1,527 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.6-Infinite-Reservoir-Dam.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.7 비적합 메시의 유체–구조물 연결" href="C.7-Nonconformal-FSI-Tank.html" />
+    <link rel="prev" title="C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석" href="C.5-Concrete-Girder-Railway-Bridge.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.6-Infinite-Reservoir-Dam.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.6-Infinite-Reservoir-Dam.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.6 Infinite Reservoir and Dam</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 강체 댐과 반무한 저수지</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">1.1 모델</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">1.2 해석해와 오차</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">1.3 결과</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pine-flat">2 Pine Flat 댐</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">3 논문과 달라진 점</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">4 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">5 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-6">
+<span id="c6"></span><h1>C.6 반무한 저수지의 원역 모델과 댐–저수지 상호작용<a class="headerlink" href="#c-6" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 상류로 무한히 이어지는 저수지를 시간 영역에서 다루는 두 모델을 해석해와 비교하고, Pine Flat 댐의 지진 응답에 적용한다. Cho et al.(2021)의 강체 댐 매개변수 연구(Table 1)와 댐–저수지 상호작용 비교(Fig. 12, 13)를 현재 hfAnalyzer로 다시 계산한다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 강체 댐과 반무한 저수지<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="id2">
+<span id="_2"></span><h3>1.1 모델<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>수심 <span class="math notranslate nohighlight">\(H=100\,\mathrm{m}\)</span>의 2차원 저수지가 지반과 함께 움직이는 강체 댐에 접해 있다. 물은 밀도 <span class="math notranslate nohighlight">\(1000\,\mathrm{kg/m^3}\)</span>, 체적탄성계수 <span class="math notranslate nohighlight">\(2.1904\,\mathrm{GPa}\)</span>이며 음속은 <span class="math notranslate nohighlight">\(c=1480\,\mathrm{m/s}\)</span>이다. 바닥은 강체, 수면의 동압력은 0이다. 저수지 길이 <span class="math notranslate nohighlight">\(L\)</span>을 1~30 km로 바꾸며 두 모델을 비교한다.</p>
+<p class="caption-above"><strong>Table C.6.4</strong> 저수지 원역 모델의 구성과 길이 방향 요소 수</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p>구성</p></th>
+<th class="head"><p>길이 방향 요소</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC2D4</p></td>
+<td><p>4절점 음향요소 AC2D4로 저수지 전체를 나누고 끝단에 점성경계 <code class="docutils literal notranslate"><span class="pre">AcousticImpedance</span></code>(<span class="math notranslate nohighlight">\(1/c\)</span>)를 둔다. 강체 댐은 모든 절점을 고정한 고체 띠로 두고 <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code>로 잇는다.</p></td>
+<td><p>10 m (1:1), <span class="math notranslate nohighlight">\(L/10\)</span>개</p></td>
+</tr>
+<tr class="row-odd"><td><p>AcousticFarField</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*Constraint,</span> <span class="pre">Type=AcousticFarField</span></code>로 저수지 전체를 원역으로 둔다. 길이 방향은 중점 적분, 끝단은 방사 종단이다.</p></td>
+<td><p>50 m (1:5), <span class="math notranslate nohighlight">\(L/50\)</span>개</p></td>
+</tr>
+</tbody>
+</table>
+<p>높이 방향은 두 모델 모두 10등분한다. AcousticFarField는 논문의 mid-point integrated acoustic element(AC2D4Mx)와 같은 방식으로, 파가 진행하는 방향으로 선형 형상함수와 1점 적분을 쓴다. 유체의 재료감쇠는 저수지 1차 고유진동수 <span class="math notranslate nohighlight">\(f_1=c/4H=3.7\,\mathrm{Hz}\)</span>에서 감쇠비 <span class="math notranslate nohighlight">\(\xi\)</span>가 되는 강성비례 Rayleigh 감쇠로 주며, <span class="math notranslate nohighlight">\(\xi\)</span>는 0.5 %, 1 %, 2 %이다.</p>
+<p>입력 지진은 1989년 Loma Prieta 지진 Gilroy Array #1 관측소의 90° 성분(PEER NGA RSN765, 최대 <span class="math notranslate nohighlight">\(4.75\,\mathrm{m/s^2}\)</span>)이다. 시간 간격 <span class="math notranslate nohighlight">\(0.005\,\mathrm{s}\)</span>로 <span class="math notranslate nohighlight">\(50\,\mathrm{s}\)</span>를 계산한다.</p>
+</section>
+<section id="id3">
+<span id="_3"></span><h3>1.2 해석해와 오차<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>강체 댐에 작용하는 동수압의 합력 <span class="math notranslate nohighlight">\(F\)</span>는 주파수 영역에서 다음과 같다(Cho, 1998). 감쇠는 체적탄성계수를 <span class="math notranslate nohighlight">\(B(1+2i\xi)\)</span>로 바꾸어 고려한다.</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{F(\omega)}{\ddot{u}_g(\omega)}=\frac{8\rho H}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2\sqrt{\lambda_n^2-\omega^2/c^2}},\qquad \lambda_n=\frac{(2n-1)\pi}{2H}
+\]</div>
+<p>수치해의 합력은 댐면 절점 압력을 사다리꼴 적분하여 구하고, 지반가속도의 푸리에 변환으로 나누어 전달함수를 얻는다. 오차는 논문 식 (19)와 같이 0~25 Hz에서 전달함수 크기의 차이를 해석해 크기의 면적으로 나눈 값이다.</p>
+<div class="math notranslate nohighlight">
+\[
+e=\frac{\int_0^{25}\big|\,|H(f)|-|H_0(f)|\,\big|\,df}{\int_0^{25}|H_0(f)|\,df}\times100\ (\%)
+\]</div>
+</section>
+<section id="id4">
+<span id="_4"></span><h3>1.3 결과<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.6.1.png"><img alt="../_images/C.6.1.png" class="study-figure labelled-figure" src="media/C.6.1.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.1</strong> Resultant Force on the Rigid Dam, <span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.6.2.png"><img alt="../_images/C.6.2.png" class="study-figure labelled-figure" src="media/C.6.2.png" style="width: 40.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.2</strong> Transfer Function of the Resultant Force to the Ground Acceleration, <span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>그림 C.6.1과 C.6.2는 감쇠비 1 %에서 L = 1, 5 km의 합력 이력과 전달함수이다. L = 1 km에서는 끝단에서 돌아온 파 때문에 1차 고유진동수 3.7 Hz 위의 전달함수가 해석해 주위에서 진동하고, L = 5 km에서는 두 모델 모두 해석해와 거의 겹친다.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.6.3.png"><img alt="../_images/C.6.3.png" class="study-figure labelled-figure" src="media/C.6.3.png" style="width: 42.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.3</strong> Error of the Resultant Force Transfer Function in 0–25 Hz against the Reservoir Length</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.6.1</strong> Error of the AC2D4 Model (%)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>L (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 0.5 %</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 2 %</p></th>
+<th class="head"><p>논문</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1,000</p></td>
+<td><p>7.1</p></td>
+<td><p>18.4</p></td>
+<td><p>4.4</p></td>
+<td><p>12.0</p></td>
+<td><p>2.3</p></td>
+<td><p>6.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2,000</p></td>
+<td><p>4.2</p></td>
+<td><p>11.7</p></td>
+<td><p>2.0</p></td>
+<td><p>6.3</p></td>
+<td><p>1.2</p></td>
+<td><p>2.9</p></td>
+</tr>
+<tr class="row-even"><td><p>3,000</p></td>
+<td><p>2.6</p></td>
+<td><p>8.2</p></td>
+<td><p>1.2</p></td>
+<td><p>3.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>4,000</p></td>
+<td><p>1.8</p></td>
+<td><p>6.1</p></td>
+<td><p>0.9</p></td>
+<td><p>2.6</p></td>
+<td><p>1.1</p></td>
+<td><p>1.3</p></td>
+</tr>
+<tr class="row-even"><td><p>5,000</p></td>
+<td><p>1.4</p></td>
+<td><p>4.6</p></td>
+<td><p>0.8</p></td>
+<td><p>1.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>6,000</p></td>
+<td><p>1.1</p></td>
+<td><p>3.7</p></td>
+<td><p>0.8</p></td>
+<td><p>1.4</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>8,000</p></td>
+<td><p>0.9</p></td>
+<td><p>2.5</p></td>
+<td><p>0.8</p></td>
+<td><p>1.0</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>10,000</p></td>
+<td><p>0.7</p></td>
+<td><p>1.8</p></td>
+<td><p>0.8</p></td>
+<td><p>0.9</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>15,000</p></td>
+<td><p>0.7</p></td>
+<td><p>1.0</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>20,000</p></td>
+<td><p>0.7</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>30,000</p></td>
+<td><p>0.7</p></td>
+<td><p>0.7</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.1</p></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table C.6.2</strong> Error of the AcousticFarField Model (%)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>L (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 0.5 %</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 1 %</p></th>
+<th class="head"><p>논문</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\xi\)</span> = 2 %</p></th>
+<th class="head"><p>논문</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1,000</p></td>
+<td><p>7.8</p></td>
+<td><p>24.4</p></td>
+<td><p>5.1</p></td>
+<td><p>17.5</p></td>
+<td><p>3.0</p></td>
+<td><p>9.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2,000</p></td>
+<td><p>5.0</p></td>
+<td><p>17.8</p></td>
+<td><p>2.6</p></td>
+<td><p>10.1</p></td>
+<td><p>1.7</p></td>
+<td><p>4.3</p></td>
+</tr>
+<tr class="row-even"><td><p>3,000</p></td>
+<td><p>3.3</p></td>
+<td><p>13.0</p></td>
+<td><p>1.8</p></td>
+<td><p>6.1</p></td>
+<td><p>1.6</p></td>
+<td><p>2.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>4,000</p></td>
+<td><p>2.5</p></td>
+<td><p>9.8</p></td>
+<td><p>1.4</p></td>
+<td><p>4.0</p></td>
+<td><p>1.6</p></td>
+<td><p>1.9</p></td>
+</tr>
+<tr class="row-even"><td><p>5,000</p></td>
+<td><p>2.0</p></td>
+<td><p>7.6</p></td>
+<td><p>1.3</p></td>
+<td><p>2.9</p></td>
+<td><p>1.6</p></td>
+<td><p>1.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>6,000</p></td>
+<td><p>1.7</p></td>
+<td><p>5.9</p></td>
+<td><p>1.3</p></td>
+<td><p>2.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>8,000</p></td>
+<td><p>1.3</p></td>
+<td><p>3.9</p></td>
+<td><p>1.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>10,000</p></td>
+<td><p>1.2</p></td>
+<td><p>2.8</p></td>
+<td><p>1.3</p></td>
+<td><p>1.4</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>15,000</p></td>
+<td><p>1.2</p></td>
+<td><p>1.6</p></td>
+<td><p>1.3</p></td>
+<td><p>1.2</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>20,000</p></td>
+<td><p>1.2</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>30,000</p></td>
+<td><p>1.2</p></td>
+<td><p>1.2</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.6</p></td>
+<td><p>1.6</p></td>
+</tr>
+</tbody>
+</table>
+<p>AcousticFarField는 30개 길이를 모두 계산했으며 표에는 AC2D4와 같은 길이만 싣는다. 오차는 L이 길수록, 감쇠비가 클수록 빨리 줄어든다. 15 km 이상에서는 L과 무관한 하한(AC2D4 0.7~1.1 %, AcousticFarField 1.2~1.6 %)에 이르며 이 값은 논문과 같다. 하한이 감쇠비와 함께 커지는 것은 수치 모델의 강성비례 감쇠와 해석해의 이력감쇠가 3.7 Hz에서만 일치하기 때문이다. 짧은 저수지의 오차가 논문보다 작은 이유는 아래 “<a class="reference external" href="#differences">논문과 달라진 점</a>”에 있다.</p>
+<p>AcousticFarField는 AC2D4의 1/5 요소로 같은 경향을 보인다. 오차 2 % 안팎을 허용하면 감쇠비 0.5 %에서 5 km(100개), 1 %에서 3 km(60개), 2 %에서 2 km(40개)면 된다.</p>
+</section>
+</section>
+<section id="pine-flat">
+<h2>2 Pine Flat 댐<a class="headerlink" href="#pine-flat" title="Link to this heading"></a></h2>
+<p>높이 <span class="math notranslate nohighlight">\(121.92\,\mathrm{m}\)</span>, 바닥 폭 <span class="math notranslate nohighlight">\(95.8\,\mathrm{m}\)</span>인 Pine Flat 댐의 상류면을 연직으로 단순화하고 수심 <span class="math notranslate nohighlight">\(100\,\mathrm{m}\)</span>의 저수지를 둔다. 댐은 평면변형률 요소 CPE4(10×17)로 나누고 탄성계수 <span class="math notranslate nohighlight">\(34.45\,\mathrm{GPa}\)</span>, 포아송비 0.2, 밀도 <span class="math notranslate nohighlight">\(2480\,\mathrm{kg/m^3}\)</span>이며, <span class="math notranslate nohighlight">\(3.93\,\mathrm{Hz}\)</span>와 <span class="math notranslate nohighlight">\(8.13\,\mathrm{Hz}\)</span>에서 감쇠비 5 %인 Rayleigh 감쇠를 준다. 바닥은 고정하고 위와 같은 지진을 수평으로 준다.</p>
+<p class="caption-above"><strong>Table C.6.5</strong> Pine Flat 댐 해석의 저수지 조건</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경우</p></th>
+<th class="head"><p>저수지</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AcousticFarField</p></td>
+<td><p>길이 5 km, 100개 셀(50 m×10 m), 수면 출렁임(<code class="docutils literal notranslate"><span class="pre">Sloshing</span></code>), 유체 감쇠비 0.5 %. 댐 상류면과는 <code class="docutils literal notranslate"><span class="pre">Boundary,</span> <span class="pre">NX,</span> <span class="pre">Solid,</span> <span class="pre">...,</span> <span class="pre">UseConstraint</span></code>로 연결한다.</p></td>
+</tr>
+<tr class="row-odd"><td><p>부가질량</p></td>
+<td><p>Westergaard(1933)의 부가질량을 상류면 절점의 집중질량으로 둔다. 유체의 압축성은 무시된다.</p></td>
+</tr>
+<tr class="row-even"><td><p>댐 단독</p></td>
+<td><p>저수지를 무시한다.</p></td>
+</tr>
+</tbody>
+</table>
+<p>입구 절점을 댐과 따로 두고 <code class="docutils literal notranslate"><span class="pre">NodeToSurface</span></code>(X|Y)로 상류면에 묶은 뒤 <code class="docutils literal notranslate"><span class="pre">Boundary,</span> <span class="pre">NX,</span> <span class="pre">Aligned</span></code>로 연결해도(<code class="docutils literal notranslate"><span class="pre">pine-flat-aligned.inp</span></code>) 상류면 변위는 <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code> 연결과 출력 자릿수까지 같다.</p>
+<figure class="align-center" id="id11">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.6.4.png"><img alt="../_images/C.6.4.png" class="study-figure labelled-figure" src="media/C.6.4.png" style="width: 39.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.6.4</strong> Crest Displacement of the Pine Flat Dam and Its Transfer Function to the Ground Displacement</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.6.3</strong> Peak Crest Displacement and Peaks of the Transfer Function</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경우</p></th>
+<th class="head"><p>최대 변위 (mm)</p></th>
+<th class="head"><p>시각 (s)</p></th>
+<th class="head"><p>전달함수 봉우리 (Hz)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AcousticFarField</p></td>
+<td><p>77.5</p></td>
+<td><p>4.34</p></td>
+<td><p>3.42, 7.60</p></td>
+</tr>
+<tr class="row-odd"><td><p>부가질량</p></td>
+<td><p>84.6</p></td>
+<td><p>4.36</p></td>
+<td><p>3.32, 6.84, 8.62</p></td>
+</tr>
+<tr class="row-even"><td><p>댐 단독</p></td>
+<td><p>37.9</p></td>
+<td><p>3.93</p></td>
+<td><p>3.90, 7.88</p></td>
+</tr>
+</tbody>
+</table>
+<p>부가질량 모델은 첫 번째 봉우리 진동수를 AcousticFarField와 비슷하게 주지만, 두 번째 봉우리는 6.84 Hz로 낮고 크게 나타나 최대 변위를 9 % 크게 준다. 유체의 압축성과 무한 영역으로의 방사를 고려하지 않기 때문이며, 논문 Fig. 12, 13과 같은 경향이다.</p>
+</section>
+<section id="id5">
+<span id="differences"></span><h2>3 논문과 달라진 점<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>논문의 AC2D4Mx 요소는 <code class="docutils literal notranslate"><span class="pre">AcousticFarField</span></code>로 바뀌었다. Pine Flat 연성 해석의 마루 변위 차이는 최대값의 1.6 % 이내이다.</p></li>
+<li><p>논문 당시에는 압력 자유도만 있는 댐면과 끝단을 <code class="docutils literal notranslate"><span class="pre">AcousticSolidLink</span></code>의 공유면 형식으로 지정해 지반 운동을 주었다. 2022년 7월 이후 이 형식은 변위 자유도가 없는 면을 결합에서 빼므로 같은 입력은 오류로 끝난다. 이 사례는 강체 댐을 모든 절점을 고정한 고체 띠로 두고 <code class="docutils literal notranslate"><span class="pre">UseConstraint</span></code>로 잇는다.</p></li>
+<li><p>논문 당시 저수지 모델은 끝단에도 지반 운동을 주어 짧은 저수지의 오차가 컸다. 이 사례는 끝단에 지반 운동을 주지 않는다.</p></li>
+<li><p>논문 당시 Pine Flat 입력은 지반가속도 기록의 처음 0.1초를 건너뛰었으므로, 현재 응답 시각이 논문보다 0.1초 늦다.</p></li>
+</ul>
+</section>
+<section id="id6">
+<span id="_5"></span><h2>4 입력 파일과 실행<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">Examples/C.6</span> <span class="pre">Infinite</span> <span class="pre">Reservoir</span> <span class="pre">and</span> <span class="pre">Pine</span> <span class="pre">Flat</span> <span class="pre">Dam</span></code>에 있다. 입력과 지반가속도 파일 <code class="docutils literal notranslate"><span class="pre">RSN765_LOMAP_G01090.AT2</span></code>를 작업 폴더로 복사한 뒤 실행한다. 저수지 입력은 길이 <code class="docutils literal notranslate"><span class="pre">&lt;L&gt;</span></code>, 길이 방향 요소 수 <code class="docutils literal notranslate"><span class="pre">&lt;N&gt;</span></code>, 유체 감쇠비 <code class="docutils literal notranslate"><span class="pre">&lt;XI&gt;</span></code>를 매개변수로 받는다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer reservoir-ac2d4.inp -p <span class="s2">"&lt;L&gt;=5000, &lt;N&gt;=500, &lt;XI&gt;=0.01"</span> -n 8 -s
+hfAnalyzer reservoir-farfield.inp -p <span class="s2">"&lt;L&gt;=5000, &lt;N&gt;=100, &lt;XI&gt;=0.01"</span> -n 8 -s
+hfAnalyzer pine-flat.inp -n 8 -s
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>은 위 표의 모든 해석을 실행한다. <code class="docutils literal notranslate"><span class="pre">Result/dam-reservoir-results.xlsx</span></code>에는 오차 표, 그림의 합력 이력과 마루 변위 이력이 있다.</p>
+</section>
+<section id="id7">
+<span id="_6"></span><h2>5 참고문헌<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Han, S.-W., Lee, J.H. (2021), Practical Numerical Model for Wave Propagation and Fluid-Structure Interaction in Infinite Fluid, <em>Journal of the Computational Structural Engineering Institute of Korea</em>, 34(6), 427-435. <a class="reference external" href="https://doi.org/10.7734/COSEIK.2021.34.6.427">https://doi.org/10.7734/COSEIK.2021.34.6.427</a></p></li>
+<li><p>Cho, J.-R. (1998), Seismic Response Analysis of Dam-Reservoir System Considering the Interaction between the Flexible Dam and the Compressible Impound Water, Master’s Thesis, Seoul National University.</p></li>
+<li><p>Westergaard, H.M. (1933), Water Pressures on Dams During Earthquakes, <em>Transactions of the American Society of Civil Engineers</em>, 98, 418-433.</p></li>
+<li><p>Guddati, M.N., Druskin, V., Vaziri Astaneh, A. (2016), Exponential Convergence through Linear Finite Element Discretization of Stratified Subdomains, <em>Journal of Computational Physics</em>, 322, 429-447.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.5-Concrete-Girder-Railway-Bridge.html" class="btn btn-neutral float-left" title="C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.7-Nonconformal-FSI-Tank.html" class="btn btn-neutral float-right" title="C.7 비적합 메시의 유체–구조물 연결" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

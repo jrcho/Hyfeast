@@ -1,0 +1,1056 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-12 EmbeddedLine 요소 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-12.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-13 재료 일반" href="TM-13.html" />
+    <link rel="prev" title="TM-11 경계면 요소" href="TM-11.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-12.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-12.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-12 Embedded Line Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">12.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#embeddedline">12.2 EmbeddedLine 요소 정식화</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">12.2.1 고유치 좌굴의 기하강성</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">12.3 긴장재의 손실</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">12.3.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">12.3.2 마찰손실과 신장량</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">12.3.3 정착 활동에 의한 손실</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">12.3.4 포스트텐션 긴장재의 배치</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">12.3.5 마찰손실과 신장량의 근사계산</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">12.3.6 탄성손실</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">12.4 포스트텐션 긴장력 결정</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bracketing-method">12.4.1 Bracketing method</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#psc">12.5 PSC 구조해석 개념</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id11">12.5.1 프리스트레스 개념</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">12.5.2 프리스트레스 구현</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">12.6 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-12 EmbeddedLine 요소</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-12-embeddedline">
+<h1>TM-12 EmbeddedLine 요소<a class="headerlink" href="#tm-12-embeddedline" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-12 EmbeddedLine 요소.docx | LastWriteTimeUtc: 2026-12-03T09:39:24.801594Z -->
+<section id="id1">
+<span id="121"></span><h2>12.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>철근, 텐던 등을 고려할 수 있는 방법은 여러 가지가 존재한다.</p>
+<p>(1) 절점 수준에서의 구속조건을 도입하는 방법</p>
+<p>(2) 부모요소와의 적합조건을 고려한 embedded formulation을 도입하는 경우</p>
+<p>Hyfeast에서 철근은 트러스 요소와 Embedded 구속조건을 조합하여 모델링할 수 있는데 이 것이 (1)에 해당한다. 이 방법에서는 Hyfeast가 제공하는 트러스 요소 T3D2가 직선 요소이므로 곡선 형태의 텐던에 적용하는 데는 한계가 있고, 별도의 프리스트레스 가력 역시 지원되지 않는다. 이 장에서 기술하는 텐던 요소는 (2) 방법을 적용한다. 텐던 요소의 형상은 형상이 스플라인(spline)으로 주어지므로 곡선 텐던의 모델링이 가능하다. 다른 특징으로는 프리텐션(pretension), 포스트텐션(posttension)을 모사할 수 있도록 고안하였다. 텐던 요소를 사용하면 텐던 뿐만 아니라 철근 역시 편리하게 모델링 할 수 있다.</p>
+</section>
+<section id="embeddedline">
+<span id="122-embeddedline"></span><h2>12.2 EmbeddedLine 요소 정식화<a class="headerlink" href="#embeddedline" title="Link to this heading"></a></h2>
+<p>EmbeddedLine 요소의 기하 형상(또는 프로파일)은 이전 절에서 기술한 스플라인(spline)을 적용한다. 형상과 변위를 <span class="math notranslate nohighlight">\(\mathbf{x}^{\mathbf{p}}(t)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{u}^{\mathbf{p}}(t)\)</span>이고, 여기에서 t는 매개변수이다. 텐던의 축방향 단위벡터는 다음과 같이 정의된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{n =}\frac{d\mathbf{x}^{p}}{dt}/\left\| \frac{d\mathbf{x}^{p}}{dt} \right\|
+
+\]</div><span class="equation-number">(12.1)</span></div>
+<p>텐던요소의 축방향 변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n} = \mathbf{n}_{\varepsilon}^{T}\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(12.2)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{n}_{\varepsilon}\)</span>는 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> 에서 유도되는 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>에 대응하는 벡터이고 <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span>는 그 위치에서 부모요소의 변형률 벡터이고 이들 벡터는 부모 요소의 유형에 따라 결정되는 벡터이다. 예를 들어 3차원 솔리드 요소의 경우 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}^{T}\mathbf{=}\begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(12.3)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}_{\varepsilon}^{T}\mathbf{=}\begin{bmatrix} n_{x}^{2} &amp; n_{y}^{2} &amp; n_{z}^{2} &amp; n_{x}n_{y} &amp; \ n_{y}n_{z} &amp; n_{z}n_{x} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(12.4)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{T}\mathbf{=}\begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{yy} &amp; \varepsilon_{zz} &amp; \gamma_{xy} &amp; \gamma_{yz} &amp; \gamma_{zx} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(12.5)</td>
+</tr>
+</table>
+</div><p>부모요소의 변형률은 다음과 같이 부모요소의 절점 변위로 표현다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon = Bd}
+
+\]</div><span class="equation-number">(12.6)</span></div>
+<p>이때 B는 부모요소의 변위-변형률 행렬이다. 따라서 텐던 요소의 축방향 변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{n} = \mathbf{n}_{\varepsilon}^{T}\mathbf{Bd =}\mathbf{B}_{n}\mathbf{d}
+
+\]</div><span class="equation-number">(12.7)</span></div>
+<p>이 관계식은 t가 주어질 경우 <span class="math notranslate nohighlight">\(\mathbf{x}^{\mathbf{p}}(t)\)</span> 위치에서 만족하는 식이다. 부모요소를 자연자표계 r의 함수로 형상함수를 표현하므로 다음 식을 만족할 때 자연좌표계를 찾아야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+find\ r\ satistfying\ x^{p}\left( \mathbf{t} \right)\mathbf{=}\mathbf{N(r)c}
+
+\]</div><span class="equation-number">(12.8)</span></div>
+<p>여기에서 r은 요소의 자연좌표계이고, c는 절점좌표이다.</p>
+<p>매립요소에 대한 가상일(virtual work)을 도입하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta W_{int} = \int_{L}^{}{\sigma\delta\varepsilon_{n}Ads} = \delta\mathbf{d}^{T}\int_{L}^{}{\mathbf{B}_{n}^{T}\sigma Ads} = \delta\mathbf{d}^{T}\mathbf{F}
+
+\]</div><span class="equation-number">(12.9)</span></div>
+<p>따라서 매립요소의 내력(internal force)은 다음과 같이 부모요소의 절점자유도에 대한 기여분 형태로 유도가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F =}\int_{L}^{}{\mathbf{B}_{n}^{T}\sigma Ads} = \int_{t}^{}{\mathbf{B}_{n}^{T}\sigma A\frac{ds}{dt}\ dt}
+
+\]</div><span class="equation-number">(12.10)</span></div>
+<p>강성행렬 역시 다음과 같이 부모요소의 강성에 대한 기여분형태로 표시할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K =}\frac{\partial\mathbf{F}}{\partial\mathbf{d}}\mathbf{=}\int_{L}^{}{\mathbf{B}_{n}^{T}EA\mathbf{B}_{n}ds} = \int_{t}^{}{\mathbf{B}_{n}^{T}EA\mathbf{B}_{n}\frac{ds}{dt}\ dt}
+
+\]</div><span class="equation-number">(12.11)</span></div>
+<p>정식화 과정에서 <span class="math notranslate nohighlight">\(\mathbf{n}\)</span>이 주어진 경우 <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span>을 구할 필요가 있으며 이 과정은 적분점이 정해지면 이후 각 요소에서 방향벡터가 주어지는 경우 변형률에 대한 센서(sensor)를 구하는 과정과 동일하다. 여기에서 소개한 3차원 솔리드 요소를 제외한 축대칭, 평면변형, 평면응력, 쉘, 보 요소에서의 해당 식은 각 요소의 센서 기능 정식화를 참조하면 된다.</p>
+<p>내력과 강성행렬을 적분할 때 (1) 부모요소에 의해 분할되는 텐던 세그먼트를 구하고 이를 대상으로 수치적분을 수행하는 방법과 (2) 텐던 전체 프로파일 포함되는 부모요소집합을 일종의 수퍼요소(super element)로 취급하여 텐던의 각 재료점을 대상으로 수치적분할 수도 있다. (1)은 부모요소 경계에서 생기는 피적분함수의 불연속을 피하지만 부모요소별 텐던 구간을 사전에 구해야 한다. (2)는 적분점이 부모요소 경계와 맞지 않으므로 충분한 개수의 적분점이 필요하다. Hyfeast는 두 방법을 모두 제공하며 단면에서 선택한다. 두 방식 모두 텐던과 부모요소의 교차구간을 먼저 구한다. Aligned는 (1)에 해당하며 각 교차구간에 Gauss–Legendre 적분을 적용한다. Unaligned는 (2)에 해당하며, 첫 교차구간의 시작부터 마지막 교차구간의 끝까지 스플라인의 매개변수를 등분하고 각 적분점의 부모요소를 찾아 사다리꼴 적분을 적용한다.</p>
+<figure class="align-center" id="id14">
+<img alt="../_images/image00111.png" src="media/TM-12/image001.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 12.1</strong> Integration intervals for an embedded line and its host elements</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>기본값은 Aligned이며 교차구간마다 적분점 3개를 쓴다. Unaligned에서 분할 수를 생략하면 교차구간 수의 3배를 쓰며, 적분점 수는 분할 수보다 하나 많다.</p>
+<section id="id2">
+<span id="1221"></span><h3>12.2.1 고유치 좌굴의 기하강성<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>고유치 좌굴해석에서 매립요소는 축력에 의한 기하강성을 갖는다. 해석 절차는 TM-03의 고유치 좌굴해석과 같다. 여기서는 좌굴 전 형상변화를 무시한 초기 형상을 기준상태로 한다.</p>
+<p>식 (12.7)의 <span class="math notranslate nohighlight">\(\varepsilon_{n}\)</span>은 부모요소 변위의 1차 항이다. 텐던 위치에서 부모요소의 변위를 <span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{N}_{u}\mathbf{d}\)</span>로 쓰고, 텐던 축을 따른 변위의 기울기를 다음과 같이 둔다. <span class="math notranslate nohighlight">\(s\)</span>는 텐던 축을 따라 잰 길이이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{u}}{\partial s} = \left( \mathbf{n} \cdot \nabla \right)\mathbf{u} = \mathbf{G}_{n}\mathbf{d},\ \ \ \ \ \mathbf{G}_{n} = \left( \mathbf{n} \cdot \nabla \right)\mathbf{N}_{u}
+
+\]</div><span class="equation-number">(12.12)</span></div>
+<p>3차원 솔리드 요소에서 절점 <span class="math notranslate nohighlight">\(I\)</span>의 형상함수를 <span class="math notranslate nohighlight">\(N_{I}\)</span>라 하면 <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span>의 절점 블록은 <span class="math notranslate nohighlight">\(\left( \mathbf{n} \cdot \nabla N_{I} \right)\mathbf{I}_{3}\)</span>이다. 텐던 축방향의 Green–Lagrange 변형률은 2차 항까지 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{n} = \mathbf{n} \cdot \frac{\partial\mathbf{u}}{\partial s} + \frac{1}{2}\frac{\partial\mathbf{u}}{\partial s} \cdot \frac{\partial\mathbf{u}}{\partial s} = \mathbf{n}^{T}\mathbf{G}_{n}\mathbf{d} + \frac{1}{2}\mathbf{d}^{T}{\mathbf{G}_{n}}^{T}\mathbf{G}_{n}\mathbf{d}
+
+\]</div><span class="equation-number">(12.13)</span></div>
+<p>부모요소의 변형률이 같은 변위장의 적합 변형률이면 첫 항 <span class="math notranslate nohighlight">\(\mathbf{n}^{T}\mathbf{G}_{n}\mathbf{d}\)</span>는 식 (12.7)의 <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\mathbf{d}\)</span>와 같다. 가정변형률, B-bar, 내부자유도의 응축을 쓰는 부모요소에서는 두 값이 다를 수 있으므로, 정적 계산의 변형률 연산자 <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span>과 기하강성의 연산자 <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span>을 구분한다. 정적 계산에는 <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span>을 쓴다. 기하강성은 둘째 항에 기준상태의 축력을 곱해 텐던을 따라 적분한 에너지를 절점변위로 두 번 미분한 것이다. 텐던의 축력을 <span class="math notranslate nohighlight">\(N_{t} = \sigma A\)</span>라 하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{geom}\left( N_{t} \right) = \int_{L}^{}{N_{t}{\mathbf{G}_{n}}^{T}\mathbf{G}_{n}ds}
+
+\]</div><span class="equation-number">(12.14)</span></div>
+<p>솔리드 요소에서 절점 <span class="math notranslate nohighlight">\(I\)</span>, <span class="math notranslate nohighlight">\(J\)</span> 사이의 블록은 <span class="math notranslate nohighlight">\(\int_{L}^{}{N_{t}\left( \mathbf{n} \cdot \nabla N_{I} \right)\left( \mathbf{n} \cdot \nabla N_{J} \right)ds}\mathbf{I}_{3}\)</span>이다. 텐던 축에 수직한 두 방향뿐 아니라 축방향의 병진 성분에도 들어간다. 이는 축방향 Green–Lagrange 변형률과 그에 짝인 응력을 쓴 결과이다. <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span>은 각 적분점에서 부모요소의 모든 자유도에 대해 구성한다. 텐던 축에 수직한 변위처럼 <span class="math notranslate nohighlight">\(\mathbf{B}_{n}\)</span>에서는 0인 자유도도 <span class="math notranslate nohighlight">\(\mathbf{G}_{n}\)</span>에서는 0이 아니다. 적분에는 강성행렬과 같은 적분 방식의 적분점, 가중치와 선 야코비안을 쓴다.</p>
+<p>기준상태의 축력 <span class="math notranslate nohighlight">\(N_{t0}\)</span>는 긴장력을 도입한 뒤 수렴한 적분점 응력에 단면적을 곱한 값이며, 긴장력을 따로 더하지 않는다. 추가 하중 한 단위의 정적 증분 <span class="math notranslate nohighlight">\(\Delta\mathbf{d}\)</span>에서 축력 증분은 다음과 같다. <span class="math notranslate nohighlight">\(E\)</span>는 추가 하중 방향의 재료 접선이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\varepsilon_{n} = \mathbf{B}_{n}\Delta\mathbf{d},\ \ \ \ \ \Delta N_{t} = EA\Delta\varepsilon_{n}
+
+\]</div><span class="equation-number">(12.15)</span></div>
+<p>고유치 문제에서 <span class="math notranslate nohighlight">\(\mathbf{K}^{geom}\left( N_{t0} \right)\)</span>는 기준강성에 더하고 <span class="math notranslate nohighlight">\(\mathbf{K}^{geom}\left( \Delta N_{t} \right)\)</span>에는 하중배수를 곱한다.</p>
+<p>평면응력과 평면변형 요소에서는 면내에 놓인 텐던에 면내 두 성분으로 같은 식을 쓴다. 축대칭 요소에서 자오면에 놓인 텐던도 같다. 텐던 방향에 원주 성분 <span class="math notranslate nohighlight">\(n_{\theta}\)</span>가 있으면 기울기는 원통좌표 성분으로 <span class="math notranslate nohighlight">\(\left( Du_{r},\ \ Du_{z},\ \ n_{\theta}u_{r}/r \right)\)</span>이고 <span class="math notranslate nohighlight">\(D = n_{r}\partial/\partial r + n_{z}\partial/\partial z\)</span>이다.</p>
+<p>회전 자유도가 있는 쉘과 보 요소가 부모요소이면 텐던 위치의 변위에 부모요소 회전의 1차 항을 포함하고, 식 (12.14)의 병진–회전 블록과 회전–회전 블록을 그대로 둔다. 디렉터나 단면 내 편심이 유한하게 회전할 때 생기는 변위의 2차 항은 생략한다. 연속체 쉘 요소에서는 그 요소의 병진 변위 보간을 쓴다.</p>
+<p>부착된 긴장재의 장력은 양의 기하강성을 주고, 그 긴장력으로 압축된 부모요소는 음의 기하강성을 준다. 직선 텐던이 부모요소와 완전히 부착되고 정착력이 부재 안에서 평형을 이루어 각 단면에서 부모요소의 압축 합력과 텐던의 장력이 같으며, 두 쪽의 횡방향 기울기가 같으면, 보의 휨좌굴식에서 횡방향 축력 항은 상쇄된다. 이는 기하강성 전체가 상쇄된다는 뜻이 아니다. 텐던이 편심되거나 곡선이면, 또는 정착부의 국부응력이나 외부 정착·지점 반력이 있으면 실제 응력장과 좌굴모드로 평가한다.</p>
+</section>
+</section>
+<section id="id3">
+<span id="123"></span><h2>12.3 긴장재의 손실<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<span id="1231"></span><h3>12.3.1 개요<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>인장기를 통해 긴장재에 긴장력을 도입할 때, 그 긴장력을 도입긴장력(jacking prestress, <span class="math notranslate nohighlight">\(P_{j}\)</span>)으로 정의한다. 긴장이 끝난 후 정착이 될 때까지 마찰, 쐐기의 활동, 탄성수축 등에 의한 손실이 발생하게 되며 이들 손실을 즉시손실(instantaneous loss)라고 하며, 이 때 긴장재에 도입된 긴장력을 초기긴장력(initial prestress, <span class="math notranslate nohighlight">\(P_{i}\)</span>)라고 한다. 시간이 흐름에 따라 콘크리트의 크리프와 건조수축, 긴장재의 릴랙세이션 등 재료 자체의 시간영향으로 인해 발생하는 손실(시간손실, time-dependent loss)이 모두 발생한 후의 긴장력을 유효긴장력(effective prestress, <span class="math notranslate nohighlight">\(P_{e}\)</span>)라고 한다. 설계에서는 초기긴장력과 유효긴장력이 중요하며, 도입긴장력은 필요한 초기긴장력을 확보하도록 즉시손실을 고려하여 결정하게 된다. 즉시손실은 (1) 인장기가 긴장시 쉬스관과의 마찰에 의해 전체 긴장력이 전달되지 않는 마찰 손실, (2) 정착시 정착장치(쐐기)의 활동에 의한 손실, (3) 콘크리트의 탄성변형에 의한 손실 등의 순서로 발생하게 된다.</p>
+<p><a class="reference internal" href="media/TM-12/image002.png"><img alt="" src="media/TM-12/image002.png" style="width: 30em;" /></a></p>
+<p class="caption-below"><strong>Figure 12.2</strong> Prestress loss</p>
+<p>설계시 사용되는 초기긴장력 <span class="math notranslate nohighlight">\(P_{i}\)</span>와 유효긴장력 <span class="math notranslate nohighlight">\(P_{e}\)</span>의 비를 유효율(effective ratio) <span class="math notranslate nohighlight">\(R\)</span>로 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R = \frac{P_{e}}{P_{i}} = \frac{P_{j} - \Delta P}{P_{i}}
+
+\]</div><span class="equation-number">(12.16)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\Delta P\)</span>는 총손실이다. 일반적으로 프리텐션 방식에서는 <span class="math notranslate nohighlight">\(R = 0.8\)</span>, 포스트텐션 방식은 <span class="math notranslate nohighlight">\(R = 0.855\)</span>정도이며, 프리텐션 방식이 유효율이 작은 이유는 콘크리트 재령이 적을 때 긴장력이 도입되기 때문에 크리프 및 건조수축에 의한 시간적 손실량이 크기 때문이다.</p>
+</section>
+<section id="id5">
+<span id="1232"></span><h3>12.3.2 마찰손실과 신장량<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>마찰손실(friction loss)는 긴장재와 쉬스의 마찰로 인한 손실을 의미한다. 마찰손실은 곡률마찰손실(curvature friction loss)와 파상마찰손실(wobble friction loss)로 구성된다. 곡률마찰손실은 <strong class="tm-ref">Figure 12.3</strong>과 같이 곡선 배치된 긴장재의 각도변화에 의한 손실이다. 파상마찰손실은 <strong class="tm-ref">Figure 12.4</strong>과 같이 의도하는 배치 형상에서 벗어나는 국부적인 변형으로 인해 발생하는 마찰 손실이다. 대표적으로 쉬스관을 조립용 철근에 고정할 때 발생하며 수평으로 배치될때도 발생한다. 이론적으로 마찰에 의한 손실은 마찰계수가 0이 아니더라도 수직력이 없으면 존재하지 않는다. 예를 들어 직선배치된 긴장재에서는 곡률이 없으로 수직력이 존재하지 않는다. 하지만 시공오차 등으로 인해 다소간의 파상(wobble)이 존재하게 되며 이를 반영한 것이 파상마찰이다. 다시 정의하면 파상마찰(wobble friction)에 의한 손실은 시공상의 오차로 인해 긴장재의 원 프로파일로부터 미소하게 이격되어 마찰 효과를 반영하기 위해 도입되었다. <strong class="tm-ref">Figure 12.3</strong>와 <strong class="tm-ref">Figure 12.4</strong>에서 마찰손실에 대한 미분방정식은 다음과 같이 유도할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dP = - \mu Pd\alpha - kPds
+
+\]</div><span class="equation-number">(12.17)</span></div>
+<p>위에서 우변 첫항은 곡률마찰손실을 의미하며, 두번째항은 파상마찰손실이다. <span class="math notranslate nohighlight">\(\mu\)</span>와 <span class="math notranslate nohighlight">\(k\)</span>는 각각 곡률, 파상마찰계수로서 단위는 <span class="math notranslate nohighlight">\({rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(m^{- 1}\)</span>이다. <span class="math notranslate nohighlight">\(\alpha\)</span>는 누적각변화량, <span class="math notranslate nohighlight">\(s\)</span>는 긴장재 곡선에 따른 길이(arclength)이다. 위식에서 곡률마찰손실은 그림에서와 같이 해석적으로 유도되며, 파상마찰손실은 곡선방향의 길이로 계수 <span class="math notranslate nohighlight">\(\kappa\)</span>를 정의하여 가정한 식이다. 미분방정식 (12.17)를 풀면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(x) = P_{0}e^{- (\mu\alpha(x) + Ks(x))}
+
+\]</div><span class="equation-number">(12.18)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(P_{0}\)</span>는 시작점에서의 긴장력이고, <span class="math notranslate nohighlight">\(\alpha\)</span>와 <span class="math notranslate nohighlight">\(s\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(x) = \int_{}^{}{\kappa ds},\ \ \ \ s(x) = \int_{}^{}{ds}
+
+\]</div><span class="equation-number">(12.19)</span></div>
+<p>곡률(curvature) <span class="math notranslate nohighlight">\(\kappa\)</span>와 미소길이 <span class="math notranslate nohighlight">\(ds\)</span>는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa(x) = \frac{\left| y^{''} \right|}{\left( 1 + \left( y^{'} \right)^{2} \right)^{\frac{3}{2}}},\ \ \ \ ds = dx\sqrt{1 + \left( y^{'} \right)^{2}}
+
+\]</div><span class="equation-number">(12.20)</span></div>
+<p>따라서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(x) = \int_{0}^{x}{\frac{\left| y^{''} \right|}{1 + \left( y^{'} \right)^{2}}dx},\ \ \ \ s(x) = \int_{}^{}{\sqrt{1 + \left( y^{'} \right)^{2}}dx}
+
+\]</div><span class="equation-number">(12.21)</span></div>
+<p>한편, 긴장단에서 발생하는 신장량은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \frac{1}{EA}\int_{}^{}{Pds} = \frac{1}{EA}\int_{0}^{l_{x}}{P(x)\sqrt{1 + \left( y^{'} \right)^{2}}dx}
+
+\]</div><span class="equation-number">(12.22)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(l_{x}\)</span>은 긴장재의 <span class="math notranslate nohighlight">\(x\)</span>방향 투영길이이다. 신장량은 <strong class="tm-ref">Figure 12.5</strong>에 나타낸 것과 같이 기하학적으로는 긴장력분포 곡선 아래의 면적에 긴장재의 축강성 <span class="math notranslate nohighlight">\(EA\)</span>를 나눈 것으로 이해할 수 있다.</p>
+<p><img alt="" src="media/TM-12/image003.png" /></p>
+<p class="caption-below"><strong>Figure 12.3</strong> Curvature friction</p>
+<p><img alt="" src="media/TM-12/image004.png" /></p>
+<p class="caption-below"><strong>Figure 12.4</strong> Wobble friction</p>
+<p><img alt="" src="media/TM-12/image005.png" /></p>
+<p class="caption-below"><strong>Figure 12.5</strong> Geometric interpretation of elongation</p>
+<p>긴장재의 각변화가 크고, 해석적으로 식 (12.18) 과 (12.22) 를 구할 수 없는 경우 수치적분이 필요하다. 충분히 이산화되어 있다면 사다리꼴 적분이나 가우스 적분을 적용할 수 있다. 다음은 가우스 적분식을 표현한 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\int_{a}^{b}{f(x)dx} = \int_{- 1}^{1}{f\left( x(r) \right)\ \frac{b - a}{2}\ dr} = \sum_{i = 1}^{n}{w_{i}f\left( x\left( r_{i} \right) \right)\frac{b - a}{2}},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(where\ x(r) = \frac{b - a}{2}(r + 1) + a&#92;)</span></td>
+<td class="equation-number">(12.23)</td>
+</tr>
+</table>
+</div><p>일반적으로 곡선배치된 긴장재의 각변화는 크지 않기 때문에 <span class="math notranslate nohighlight">\(\left( y^{'} \right)^{2}\)</span> 항을 무시할 수 있다. 따라서 <span class="math notranslate nohighlight">\(s \approx x\)</span>이고, 식 (12.18) 과 (12.22) 대신 다음과 같이 근사식을 적용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(P(x) = P_{0}e^{- (\mu\alpha(x) + Kx)},\ \ where\ \alpha(x) = \int_{0}^{x}{\left| y^{&#x27;&#x27;} \right|dx}&#92;)</span></td>
+<td class="equation-number">(12.24)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\Delta = \frac{1}{EA}\int_{0}^{L}{P(x)dx}&#92;)</span></td>
+<td class="equation-number">(12.25)</td>
+</tr>
+</table>
+</div><p>Example 12.1 누적각변화량의 엄밀식과 근사식의 비교</p>
+<p><strong class="tm-ref">Figure 12.6</strong>과 같은 포물선 배치된 단순보에서 끝단의 각변화량에 대한 엄밀식과 근사식을 비교하시오.</p>
+<p><img alt="" src="media/TM-12/image006.png" /></p>
+<p class="caption-below"><strong>Figure 12.6</strong> Parabolic profile in simply supported beam</p>
+<p>미분식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+y'(x) = \frac{8e}{L^{2}}\left( x - \frac{L}{2} \right) \equiv g(x),\ \ \ \ y''(x) = \frac{8e}{L^{2}}
+
+\]</div><span class="equation-number">(12.26)</span></div>
+<p>엄밀식의 적분에 사용되는 미분공식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{\frac{1}{1 + x^{2}}dx} = \tan^{- 1}x,\ \ \int_{}^{}{\sqrt{1 + x^{2}}dx} = \frac{x}{2}\sqrt{1 + x^{2}} + \frac{1}{2}\sinh^{- 1}x
+
+\]</div><span class="equation-number">(12.27)</span></div>
+<p>엄밀식에 따른 각변화와 포물선의 길이는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha_{ex}(x) = \tan^{- 1}{g(x)} - \tan^{- 1}{g(0)}&#92;)</span></td>
+<td class="equation-number">(12.28)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(s_{ex}(x) = \frac{L^{2}}{16e}\left\lbrack g(x)\sqrt{1 + g^{2}(x)} + \sinh^{- 1}{g(x)} - g(0)\sqrt{1 + {g(0)}^{2}} - \sinh^{- 1}{g(0)} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(12.29)</td>
+</tr>
+</table>
+</div><p>근사식을 적용할 경우에는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha_{ap}(x) = \frac{8e}{L^{2}}x,\ \ \ s_{ap(x)} = x
+
+\]</div><span class="equation-number">(12.30)</span></div>
+<p>따라서 식 (12.18) 또는 식 (12.24)에서 긴장력 분포를 구할 수 있다. 신장량에 대한 엄밀식은 해석식을 구할 수 없으나 긴장력 분포를 이용하여 수치적으로 구할 수 있다. 길이방향으로 n개로 분할하여 사다리꼴 수치적분을 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \frac{1}{EA}\sum_{k = 1}^{n}{\frac{1}{2}(f_{k} + f_{k + 1})\Delta x},\ \ \ where\ f_{k} = P\left( x_{k} \right)\sqrt{1 + \left( y_{k}^{'} \right)^{2}}
+
+\]</div><span class="equation-number">(12.31)</span></div>
+<p>신장량에 대한 근사식은 해석적으로 유도가능하나 여기에서는 위와 같이 수치 적분하기로 한다.</p>
+<p><strong class="tm-ref">Table 12.1</strong>는 <span class="math notranslate nohighlight">\(L = 30\ m\)</span>인 경우 <span class="math notranslate nohighlight">\(e/L\)</span>의 변화에 따른 끝단에서의 누적각변화, 길이, 긴장력과 신장량에 대한 식 (12.30), (12.31)의 근사식의 식 (12.28), (12.29)의 엄밀식에 대한 오차를 나타낸 것이다. 오차는 [exact-approximat]/exact[%] 로 정의하였다. 근사식을 적용할 경우 <span class="math notranslate nohighlight">\(e/L\)</span>가 커질수록 각변화는 과대평가하고 나머지는 과소평가하는 오차가 증가함을 알수 있다. 하지만 각변화가 작은 일반적인 상황에서는 오차를 무시할 수 있다.</p>
+<p class="caption-above"><strong>Table 12.1</strong> Errors of Approximations for simple beam (L=30m, <span class="math notranslate nohighlight">\(\mu = 0.2\ {rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>)</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th rowspan="2"><span class="math notranslate nohighlight">&#92;(e/L&#92;)</span></th>
+<th rowspan="2"><span class="math notranslate nohighlight">&#92;(R \cong \frac{L^{2}}{8e}&#92;)</span></th>
+<th colspan="4">Error(%) of</th>
+</tr>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(\alpha(L)&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(s(L)&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(P(L)&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(\Delta&#92;)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>375.0</td>
+<td>-0.05</td>
+<td>0.03</td>
+<td>0.00</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>0.02</td>
+<td>187.5</td>
+<td>-0.21</td>
+<td>0.11</td>
+<td>0.00</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>0.03</td>
+<td>125.0</td>
+<td>-0.48</td>
+<td>0.24</td>
+<td>0.01</td>
+<td>0.24</td>
+</tr>
+<tr>
+<td>0.04</td>
+<td>93.8</td>
+<td>-0.85</td>
+<td>0.42</td>
+<td>0.03</td>
+<td>0.44</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>75.0</td>
+<td>-1.32</td>
+<td>0.66</td>
+<td>0.06</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>0.06</td>
+<td>62.5</td>
+<td>-1.89</td>
+<td>0.94</td>
+<td>0.12</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>0.07</td>
+<td>53.6</td>
+<td>-2.56</td>
+<td>1.28</td>
+<td>0.20</td>
+<td>1.37</td>
+</tr>
+<tr>
+<td>0.08</td>
+<td>46.9</td>
+<td>-3.32</td>
+<td>1.65</td>
+<td>0.31</td>
+<td>1.81</td>
+</tr>
+<tr>
+<td>0.09</td>
+<td>41.7</td>
+<td>-4.18</td>
+<td>2.08</td>
+<td>0.45</td>
+<td>2.29</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>37.5</td>
+<td>-5.12</td>
+<td>2.54</td>
+<td>0.62</td>
+<td>2.84</td>
+</tr>
+</tbody>
+</table>
+<p><strong class="tm-ref">Figure 12.7</strong>와 <strong class="tm-ref">Figure 12.8</strong>는 <span class="math notranslate nohighlight">\(L = 30\ m\)</span> 인 경우 <span class="math notranslate nohighlight">\(e = 10\ m\)</span>, <span class="math notranslate nohighlight">\(e = 2\ m\)</span> 일때의 대한 각변화, 긴장력변화의 분포를 나타낸 것이다. 각변화가 큰 경우 이들 분포는 비선형 형태이고 엄밀식과 근사식에 따른 오차가 크게 발생하나, 각변화가 작은 경우 직선형태이고 오차가 작음을 알 수 있다. 엄밀식의 경우 식 (12.28), (12.29)를 이용한 해석식과, 식 (12.21)을 이용한 수치적분식을 나타낸 것이다. 이 둘의 차이는 없다.</p>
+<figure class="align-center" id="id15">
+<img alt="../_images/image0076.png" src="media/TM-12/image007.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 12.7(a)</strong> Accumulated angular change along the tendon in the simply supported beam</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><img alt="" src="media/TM-12/image008.png" /></p>
+<p class="caption-below"><strong>Figure 12.7(b)</strong> Comparison of exact and approximate solutions for the first simply supported tendon profile (<span class="math notranslate nohighlight">\(L = 30\ m\)</span>, <span class="math notranslate nohighlight">\(e = 10\ m,\ \mu = 0.2\ {rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>)</p>
+<figure class="align-center" id="id16">
+<img alt="../_images/image0095.png" src="media/TM-12/image009.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 12.8(a)</strong> Accumulated angular change for the second tendon profile</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><img alt="" src="media/TM-12/image010.png" /></p>
+<p class="caption-below"><strong>Figure 12.8(b)</strong> Comparison of exact and approximate solutions for the second simply supported tendon profile (<span class="math notranslate nohighlight">\(L = 30\ m\)</span>, <span class="math notranslate nohighlight">\(e = 2\ m,\ \mu = 0.2\ {rad}^{- 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>)</p>
+<p>곡률 및 파상마찰 계수는 실험을 통해 결정하는 것이 원칙이며, <strong class="tm-ref">Table 12.2</strong> Friction coefficients 다양한 기준에서 설계시 적용가능한 파상 및 곡률마찰계수를 제안하고 있다. 표에서 곡률마찰계수는 0.2 근방에 있으며 편차가 크지 않으나 파상마찰계수는 기준별로 편차가 큼을 알 수 있다. 이것은 부재길이가 길어짐에 따라 긴장력 분포에 따른 계산 결과가 적용하는 파상마찰계수에 따라 편차가 차이가 커질 수 있음을 의미한다.</p>
+<p class="caption-above"><strong>Table 12.2</strong> Friction coefficients</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>설계기준</th>
+<th>곡률마찰계수 μ (/rad)</th>
+<th>파상마찰계수 κ (/m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>콘크리트구조설계기준 (2012)</td>
+<td>0.15∼0.25</td>
+<td>0.0015∼0.0066</td>
+</tr>
+<tr>
+<td>도로교설계기준 (2010)</td>
+<td>0.15∼0.25</td>
+<td>0.0015∼0.0066</td>
+</tr>
+<tr>
+<td>도로교설계기준 (2015)</td>
+<td>0.19</td>
+<td>0.001∼0.007</td>
+</tr>
+<tr>
+<td>ACI 318-08 (2008)</td>
+<td>0.15∼0.25</td>
+<td>0.0016∼0.0066</td>
+</tr>
+<tr>
+<td>ACI 318-11 (2011)</td>
+<td colspan="2">미제시</td>
+</tr>
+<tr>
+<td>AASHTO Standard Specifications (2002)</td>
+<td>0.15∼0.25</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>AASHTO LRFD (2010)</td>
+<td>0.15∼0.25</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>PCI Bridge Design Manual (2003)</td>
+<td>0.20</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>PTI Post-Tensioning Manual (2006)</td>
+<td>0.14∼0.22<br>(추천값 : 0.18)</td>
+<td>0.0010∼0.0023<br>(추천값 : 0.0016)</td>
+</tr>
+<tr>
+<td>Prestress Manual (California, 2005)</td>
+<td>0.15, 0.20, 0.25, 기타<br>(긴장재 길이)</td>
+<td>0.00066</td>
+</tr>
+<tr>
+<td>Canadian Highway Bridge Design Code (2006)</td>
+<td>0.20</td>
+<td>0.003, 0.005<br>(쉬스 직경 관련)</td>
+</tr>
+<tr>
+<td>BS 8110 (1997)</td>
+<td>0.20, 0.25, 0.30<br>(강연선 및 쉬스 부식)</td>
+<td>0.0033 이상</td>
+</tr>
+<tr>
+<td>Eurocode 2 (2004)</td>
+<td>0.19</td>
+<td>0.00095∼0.0019</td>
+</tr>
+<tr>
+<td>CEB-FIP Model Code (2010)</td>
+<td>016~0.20</td>
+<td>0.0008∼0.002</td>
+</tr>
+<tr>
+<td>일본콘크리트표준시방서 (2007)</td>
+<td>0.30</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>일본도로교시방서 (2002)</td>
+<td>0.30</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>VSL</td>
+<td>0.17~0.19</td>
+<td>0.00085~0.0019</td>
+</tr>
+<tr>
+<td>Dywidag</td>
+<td>0.15~0.20<br>(강연선 수, 쉬스 직경)</td>
+<td>0.00021~0.001<br>(강연선 수, 쉬스 직경)</td>
+</tr>
+<tr>
+<td>Freyssinet</td>
+<td>0.19</td>
+<td>0.00133</td>
+</tr>
+<tr>
+<td>BBR</td>
+<td>0.17~0.19</td>
+<td>0.00068~0.00133</td>
+</tr>
+<tr>
+<td>CCL</td>
+<td>0.19</td>
+<td>0.00095~0.0019</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<span id="1233"></span><h3>12.3.3 정착 활동에 의한 손실<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>쐐기식 정착 장치를 사용하면 인장작업 후 정착할 때 미끄러지면서 정착(anchorage slip, anchorage set, anchorage seating)하게 되므로 미끌어지는 활동량만큼 긴장력 손실을 발생하게 된다. 이러한 긴장력 손실을 정착 활동에 의한 손실이라고 한다. 쐐기식 정착장치의 경우 3~6 mm의 활동이 발생하며, 설계에서는 일반적으로 6 mm 정도 발생하는 것으로 손실을 계산한다. 강선에 사용하는 리벳머리나 강봉에사용하는 너트와 같은 지압식 정착장치는 약 1mm의 활동이 발생하는 것으로 보고 손실을 계산한다. 정착 활동에 의한 손실은 부재길이가 짧을수록 그 영향이 크다.</p>
+<p>마찰이 없는 경우, 즉 프리텐션 방식의 경우 정착활동에 의한 손실은 다음과 같이 단순히 활동량에 의한 변위 감소분으로 계산 가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta P = \frac{EA\Delta_{set}}{L}
+
+\]</div><span class="equation-number">(12.32)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\Delta P\)</span>는 손실량, <span class="math notranslate nohighlight">\(EA\)</span>는 긴장재의 축강성, <span class="math notranslate nohighlight">\(\Delta_{set}\)</span>은 정착장치 활동량, <span class="math notranslate nohighlight">\(L\)</span>은 긴장재 길이이다.</p>
+<p>마찰이 존재하는 경우, 즉 포스트텐션 방식의 경우 정착활동에 의한 손실은 긴장시 마찰손실을 고려한 긴장력 분포를 고려하여 계산하게 된다. 긴장작업시의 긴장력 분포를 <span class="math notranslate nohighlight">\(P(s)\)</span>라고 한다면 <strong class="tm-ref">Figure 12.9</strong>과 같이 정착장치 활동량 <span class="math notranslate nohighlight">\(\Delta_{set}\)</span>에 의해 단부에서 일부 긴장력이 손실된다. 손실되어 긴장력이 재배치되는 영역의 길이를 <span class="math notranslate nohighlight">\(s_{set}\)</span>이라고 한다면, <span class="math notranslate nohighlight">\(s_{set}\)</span>을 원점으로 아크길이 <span class="math notranslate nohighlight">\(\overline{s}\)</span>와 누적각변화량 <span class="math notranslate nohighlight">\(\overline{\alpha}\)</span>에 대해 재분포 <span class="math notranslate nohighlight">\(P^{*}(s)\)</span>는 다음과 같은 곡선을 이룬다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P^{*}(\overline{s}) = P_{set}\exp( - \mu\overline{\alpha} - K\overline{s})
+
+\]</div><span class="equation-number">(12.33)</span></div>
+<p>위에서, <span class="math notranslate nohighlight">\(\overline{s} = s_{set} - s\)</span>, <span class="math notranslate nohighlight">\(\overline{\alpha} = \alpha_{set} - \alpha\)</span> 이고, <span class="math notranslate nohighlight">\(P_{set} = P\left( s_{set} \right) = P_{0}\exp( - \mu\alpha_{set} - \kappa s_{set})\)</span>을 적용하면 다음식과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P^{*}(s) = P_{0}\exp( - \mu(2\alpha_{set} - \alpha) - K({2s}_{set} - s))
+
+\]</div><span class="equation-number">(12.34)</span></div>
+<p>정착장치 활동량 <span class="math notranslate nohighlight">\(\Delta_{set}\)</span>는 그림에서 음영 처리한 부분에 대응되도록 결정할 수 있는데, 이 음영의 면적이 <span class="math notranslate nohighlight">\(EA\Delta_{set}\)</span>이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta_{set} = \frac{1}{EA}\int_{0}^{s_{set}}{\left( P - P^{*} \right)ds}
+
+\]</div><span class="equation-number">(12.35)</span></div>
+<p><span class="math notranslate nohighlight">\(P^{*}(s) + P(s) = 2P_{set}\)</span>이므로 다음과 같이 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta_{set} = \frac{2}{EA}\int_{0}^{s_{set}}{\left( P(s) - P_{set} \right)ds}
+
+\]</div><span class="equation-number">(12.36)</span></div>
+<p><img alt="" src="media/TM-12/image011.png" /></p>
+<p class="caption-below"><strong>Figure 12.9</strong> Prestress distribution after anchorage slip</p>
+</section>
+<section id="id7">
+<span id="1234"></span><h3>12.3.4 포스트텐션 긴장재의 배치<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>포스트텐션 긴장재의 경우 다양한 곡선형상으로 배치가 가능하지만 일반적으로는 <strong class="tm-ref">Figure 12.10</strong>과 같이 포물선 형상을 주로 사용한다. 단경간의 경우 중앙에 최대 편심이 발생하는 포물선 형상을 적용한다. 다경간의 경우 각 경간의 중앙부는 오목하고, 지점부는 볼록하도록 배치하게 되는데 각 오목부 및 볼록부에서 최대 편심에서 텐던 배치 곡선(profile)의 기울기는 0으로, <strong class="tm-ref">Figure 12.10(b)</strong>와 같이 여러 개의 포물선 조각이 연속되어 있는 것으로 생각할 수 있다. 이때 포물선 조각이 만나는 점은 부드러운 곡선형상을 위해 양쪽 포물선의 기울기가 같도록 배치되어야 하며, 곡률 반경이 너무 작지 않도록 설계되어야 한다.</p>
+<p><img alt="" src="media/TM-12/image012.png" /></p>
+<p class="caption-below"><strong>Figure 12.10</strong> Parabolic tendon profiles</p>
+<p>긴장재 배치 곡선의 포물선 조각은 <strong class="tm-ref">Figure 12.11</strong>와 같다. 곡선이 끝나는 점의 기울기는 <span class="math notranslate nohighlight">\(\frac{2e}{l}\)</span>이고, 기울기가 0인 곡선 시작점에서의 곡률 반경은 <span class="math notranslate nohighlight">\(\frac{l^{2}}{2e}\)</span>이다. 엄밀하게는 곡률 반경은 <span class="math notranslate nohighlight">\(x\)</span>에 따라 변화되는 값이지만 곡률이 크지 않으므로 곡률반경은 포물선내에서 항상 일정하다고 가정할 수 있다.</p>
+<p><img alt="" src="media/TM-12/image013.png" /></p>
+<p class="caption-below"><strong>Figure 12.11</strong> Geometry of parabolic segment</p>
+<p><strong class="tm-ref">Figure 12.12</strong>과 같이 포물선으로 텐던을 배치한다고 가정하기로 한다. <span class="math notranslate nohighlight">\(\lambda\)</span>, <span class="math notranslate nohighlight">\(\beta\)</span>는 오목 및 볼록 포물선 조각의 길이비를 나타내는 변수이다. 그림에서 1번 포물선의 형상은 <span class="math notranslate nohighlight">\(e_{1}\)</span>과 <span class="math notranslate nohighlight">\((1 - \lambda)l\)</span>로 결정된다. 2번과 3번 포물선의 경우 볼록 포물선의 변곡점으로부터의 높이 <span class="math notranslate nohighlight">\(h_{2}\)</span>를 결정해야 한다. 기울기 적합조건에 의해 다음 식을 만족해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{2\left( e_{1} + e_{2} - h_{2} \right)}{(\lambda - \beta)l} = \frac{2h_{2}}{\beta l}
+
+\]</div><span class="equation-number">(12.37)</span></div>
+<p>위식을 풀면 다음과 같이 <span class="math notranslate nohighlight">\(h_{2}\)</span>를 결정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+h_{2} = \frac{\beta}{\lambda}(e_{1} + e_{2})
+
+\]</div><span class="equation-number">(12.38)</span></div>
+<p>각 포물선 조각은 곡률반경이 너무 작지 않도록 배치해야 하는데, 예를 들어 포물선 3의 곡률반경은다음과 같이 계산할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R = \frac{(\beta l)^{2}}{2h_{2}} = \frac{\beta\lambda l^{2}}{2\left( e_{1} + e_{2} \right)}
+
+\]</div><span class="equation-number">(12.39)</span></div>
+<p><img alt="" src="media/TM-12/image014.png" /></p>
+<p class="caption-below"><strong>Figure 12.12</strong> Parabolic tendon profiles</p>
+<p>일반적으로 사용되는 12.7mm, 15.2mm 강연선에 대한 곡률반경은 2.5m ~ 7.0m 로 멀티 텐던의 적용 여부, 쉬스관 직경 등에 따라 <strong class="tm-ref">Table 12.3</strong>과 같이 제한되어 있다.</p>
+<p class="caption-above"><strong>Table 12.3</strong> Recommended minimum radii of curvature for 12.7mm, 15.2mm strands (TESIT Post-Tensioning Systems: Technical information and Data, TESIT Spa, Milan, Italy.)</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Sheath inside diameter(mm)</th>
+<th>(mono strand)</th>
+<th>45-55</th>
+<th>65-80</th>
+<th>85-95</th>
+<th>100-110</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum radius of curvature(m)</td>
+<td>2.5</td>
+<td>3.5</td>
+<td>4.5</td>
+<td>5.0</td>
+<td>7.0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<span id="1235"></span><h3>12.3.5 마찰손실과 신장량의 근사계산<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>포물선 프로파일을 가정할 경우 여러 개의 포물선 세그먼트의 조합이다. 포물선 세그먼트 내에서는 곡률이 일정하고, 각변화량 역시 1차식으로 표현할 수 있다. (<strong class="tm-ref">Figure 12.13</strong> 참조).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+y''(x) = \frac{2e}{l^{2}},\ \ \alpha(x) = \frac{2e}{l^{2}}x,\ \ \ \alpha(l) = \frac{2e}{l}
+
+\]</div><span class="equation-number">(12.40)</span></div>
+<p>한편, 마찰손실을 고려한 긴장력 변화와 긴장단 신장량에 대한 세그먼트의 기여분은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(x) = P_{0}e^{- qx},\ \ \Delta = \frac{P_{0}}{EA}\frac{\left( 1 - e^{- ql} \right)}{q},\ \ where,\ q = \mu\frac{2e}{l^{2}} + K
+
+\]</div><span class="equation-number">(12.41)</span></div>
+<p>단순보 및 연속보에 대해 적용할 경우 <strong class="tm-ref">Figure 12.14</strong>과 <strong class="tm-ref">Figure 12.15</strong>와 같다. 포물선 세그먼트내에서 긴장력 분포는 지수함수 형태이나 곡률이 크지 않기 때문에 거의 직선 형상을 이루게 된다.</p>
+<p><img alt="" src="media/TM-12/image015.png" /></p>
+<p class="caption-below"><strong>Figure 12.13</strong> Parabolic segment and prestress loss</p>
+<p><img alt="" src="media/TM-12/image016.png" /></p>
+<p class="caption-below"><strong>Figure 12.14</strong> Prestress loss of simple beam</p>
+<p><img alt="" src="media/TM-12/image017.png" /></p>
+<p class="caption-below"><strong>Figure 12.15</strong> Prestress loss of continuous beam</p>
+<p>긴장력 손실이 각 포물선 세그먼트 내에서 직선분포한다고 근사하게 되면 포물선 세그먼트의 연결점에서 긴장력을 계산하는 등 수계산이 가능하다 세그먼트 시작점과 끝점을 A와 B점이고(A와 B 둘 중 한점은 기울기가 0) 한다면 다음과 같은 수식을 적용할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P_{B} = P_{A}e^{- ql},\ \ \Delta = \frac{1}{EA}\frac{(P_{A} + P_{B})l}{2},\ \ where,\ q = \mu\frac{2e}{l^{2}} + K
+
+\]</div><span class="equation-number">(12.42)</span></div>
+<p>위에서 l은 A와 B간의 x 방향 길이, e는 y 값의 차이다.</p>
+<p>정리하면 긴장시 마찰손실에 의한 긴장력 분포 및 신장량을 계산하는 데는 (1) 엄밀식, (2) 각변화의 제곱항을 무시한 근사식, (3) 마찰손실의 분포를 직선화한 근사식 등으로 구분할 수 있다.</p>
+<p>Example 12.2 단순보의 포물선 배치된 경우 마찰손실</p>
+<p><strong class="tm-ref">Figure 12.16</strong>과 같이 경간이 30 m 포스트텐션 단순보에서 긴장재가 포물선으로 배치되어 있다. 텐던은 SWPC7BN 15.2 mm 22가닥의 강연선으로 구성되어 있다. 텐던의 인장강도 75%로 인장한다고 가정한다. 곡률마찰계수 <span class="math notranslate nohighlight">\(\mu = 0.2\ {rad}^{- 1}\)</span>, 파상마찰계수 <span class="math notranslate nohighlight">\(\kappa = 0.002\ m^{- 1}\)</span>이다. 왼쪽 단부에서 인장력을 도입할 때 긴장재의 신장량을 구하고, 마찰손실을 고려한 초기긴장력 분포를 구하시오.</p>
+<p><img alt="" src="media/TM-12/image018.png" /></p>
+<p class="caption-below"><strong>Figure 12.16</strong> Parabolic profile in simply supported beam</p>
+<p>잭의 인장력은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P_{0} = 0.75f_{pu}A_{p} = 0.75 \times (1860\ MPa) \times \left( 22 \times 138.7\ mm^{2} \right) = 4,250,000\ N = 4,250\ kN
+
+\]</div><span class="equation-number">(12.43)</span></div>
+<p>AB 구간 및 BC 구간에서</p>
+<p><span class="math notranslate nohighlight">\(\alpha = \frac{2e}{l} = \frac{2 \times 800}{15,000} = 0.1067\ rad\)</span></p>
+<p>이 성질을 이용하면 기하학적으로 누적각변화량을 구할 수 있고, 곡률마찰손실 역시 구할 수 있다.</p>
+<p>B에서</p>
+<p><img alt="" src="media/TM-12/image019.png" /></p>
+<p class="caption-below"><strong>Figure 12.17</strong> Parabolic profile in simply supported beam</p>
+<p>Example 12.3 연속보의 포물선 배치된 경우 마찰손실</p>
+<p>중앙부 편심을 <span class="math notranslate nohighlight">\(e\)</span>라고 하면 포물선 프로파일을 가질 경우 근사식을 적용하고, 좌우의</p>
+<p>이 성질을 이용하면 기하학적으로 누적각변화량을 구할 수 있고, 곡률마찰손실역시 구할 수 있다.</p>
+<p><img alt="" src="media/TM-12/image020.png" /></p>
+<p class="caption-below"><strong>Figure 12.18</strong> Parabolic profile in simply supported beam</p>
+<p><img alt="" src="media/TM-12/image021.png" /></p>
+<p class="caption-below"><strong>Figure 12.19</strong> Parabolic profile in simply supported beam</p>
+<p>파상마찰계수는 쉬스관 강성, 직경(큰 쉬스관이 더 작은 손실 유발), 쉬스관 지지점 이격거리, 텐던과 쉬스관 타입, 거푸집 등 다양한 요인이 영향을 미치며 실험적으로 결정된다.</p>
+</section>
+<section id="id9">
+<span id="1236"></span><h3>12.3.6 탄성손실<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>탄성손실은 긴장력을 도입할 때 콘크리트가 탄성 수축하여 긴장재의 응력이 줄어드는 손실이다. 텐던 요소는 긴장재의 변형률을 주변 콘크리트 요소의 절점변위로부터 계산하므로, 탄성손실을 별도의 식으로 계산하지 않고 평형해석의 결과로 얻는다.</p>
+<p>프리텐션(*State, TYPE=Pretension)은 해석단계가 시작할 때 긴장재에 초기응력을 부여하고, 긴장재의 강성을 포함하여 평형상태를 계산한다. 긴장재가 콘크리트와 함께 수축하므로 탄성손실이 해석 결과에 포함된다.</p>
+<p>포스트텐션(*State, TYPE=Posttension)은 긴장하는 해석단계 동안 긴장재의 응력을 주어진 값으로 유지하며, 이때 긴장재의 강성은 0이다. 따라서 같은 해석단계에서 긴장하는 긴장재 사이에는 탄성손실이 생기지 않는다. 해석단계가 끝나면 긴장재는 콘크리트와 부착된 상태가 되고, 이후 해석단계에서 다른 긴장재의 긴장이나 하중으로 생기는 콘크리트 변형률 증분만큼 응력이 변한다. 순차긴장에 따른 탄성손실을 고려하려면 긴장 순서마다 해석단계를 나누어 포스트텐션을 적용한다.</p>
+</section>
+</section>
+<section id="id10">
+<span id="124"></span><h2>12.4 포스트텐션 긴장력 결정<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>스플라인을 긴장재로 사용할 때 긴장시 긴장력 분포의 계산이 가능하다. 시작단에서 P0로 긴장할 때의 긴장력 분포는 다음식으로 표현된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(s) = P_{0}e^{- (\mu\alpha(s) + Ks)}
+
+\]</div><span class="equation-number">(12.44)</span></div>
+<p>여러 번 나누어 긴장하거나 양단 긴장, 앵커 슬립 등을 고려하면 위 식은 이전의 긴장력 분포를 고려하여 결정되어야 한다. <strong class="tm-ref">Figure 12.20</strong>은 양단 순차긴장을 수행할 때의 과정을 나타내고 있다. Anchor slip이 발생할 때는 그림처럼 가상의 분포를 가정하고 만나는 점을 계산하여 분포를 계산할 수 있다. Right jack-up 역시 유사한 방식으로 계산할 수 있다.</p>
+<p><img alt="" src="media/TM-12/image022.png" /></p>
+<p class="caption-below"><strong>Figure 12.20</strong> Sequential jacking at both ends</p>
+<p>가능한 긴장력 분포는 <strong class="tm-ref">Figure 12.21</strong>에 제시한 것과 같이 4가지 경우가 존재할 수 있다. 이중 left jack-down 및 right jack-down은 anchor slip loss가 발생한 것과 관련이 있다.</p>
+<p><img alt="" src="media/TM-12/image023.png" /></p>
+<p class="caption-below"><strong>Figure 12.21</strong> Four prestress distributions</p>
+<p><strong class="tm-ref">Figure 12.22</strong>는 기존 분포와 가상 분포의 교차점(intersection point)과 그에 따른 분할을 나타낸 것이다. 구현에서는 교차점을 따로 계산하여 분할점으로 추가하지 않고, 긴장재의 각 적분점에서 두 분포를 비교하여 jack-up이면 큰 값, jack-down이면 작은 값을 취한다. 따라서 교차점은 적분점 간격 안에서 근사되며, 적분점이 조밀할수록 정확해진다. Brent’s method는 신장량으로 긴장할 때 긴장력을 구하는 데 사용한다.</p>
+<p><img alt="" src="media/TM-12/image024.png" /></p>
+<p class="caption-below"><strong>Figure 12.22</strong> Finding intersection points and sub-division</p>
+<p>새로운 하중분포가 결정되면 이전 하중분포로부터 변화로 인한 증분변위 <span class="math notranslate nohighlight">\(\Delta\)</span>는 선형 재료의 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \frac{1}{EA}\int_{0}^{L}{\Delta P(s)ds}
+
+\]</div><span class="equation-number">(12.45)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\Delta P\)</span> 는 현하중 분포에서 이전 하중 분포의 차이이다. 하지만 비선형 재료를 고려할 경우 더 일반화해서 쓴다면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta = \int_{0}^{L}{\Delta\varepsilon(s)ds}
+
+\]</div><span class="equation-number">(12.46)</span></div>
+<p>긴장력 분포를 구하는 루틴은 시작단(left)과 끝단(right) 각각에 대해 긴장력으로 긴장하는 jackup, 긴장력을 낮추는 jackdown, 신장량으로 긴장하는 displacement 등 6가지로 구현할 수 있다. <strong class="tm-ref">Figure 12.23</strong>, <strong class="tm-ref">Figure 12.24</strong>, <strong class="tm-ref">Figure 12.25</strong>는 시작단 루틴이다.</p>
+<div class="tm-algorithm">
+<p>Given: s[ndivpoint], ang[ndivpoint], force[ndivpoint], jackingForce</p>
+<ol>
+<li><span class="math notranslate nohighlight">&#92;(P_{0}&#92;)</span> = jackingForce로 두고, 각 분할점 <span class="math notranslate nohighlight">&#92;(i = 0, 1, \ldots, ndivpoint&#92;)</span>에서 가상의 분포 <span class="math notranslate nohighlight">&#92;(g_{i} = P_{0}e^{-(\mu\alpha_{i} + Ks_{i})}&#92;)</span>를 계산한다. 여기서 <span class="math notranslate nohighlight">&#92;(\alpha_{i}&#92;)</span> = ang[i] - ang[0], <span class="math notranslate nohighlight">&#92;(s_{i}&#92;)</span> = s[i] - s[0]이다.</li>
+<li>force[i] ← max(force[i], <span class="math notranslate nohighlight">&#92;(g_{i}&#92;)</span>)로 한다. 두 분포가 만나는 점 이후에는 기존 분포가 유지된다.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.23</strong> Algorithm left_jackup</p>
+<div class="tm-algorithm">
+<p>Given: s[ndivpoint], ang[ndivpoint], force[ndivpoint], jackingForce</p>
+<ol>
+<li><span class="math notranslate nohighlight">&#92;(P_{0}&#92;)</span> = jackingForce로 두고, 각 분할점에서 마찰 방향을 반대로 한 가상의 분포 <span class="math notranslate nohighlight">&#92;(g_{i} = P_{0}e^{\mu\alpha_{i} + Ks_{i}}&#92;)</span>를 계산한다.</li>
+<li>force[i] ← min(force[i], <span class="math notranslate nohighlight">&#92;(g_{i}&#92;)</span>)로 한다. 두 분포가 만나는 점 이후에는 기존 분포가 유지된다.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.24</strong> Algorithm left_jackdown</p>
+<div class="tm-algorithm">
+<p>Given: s[ndivpoint], ang[ndivpoint], force[ndivpoint], <span class="math notranslate nohighlight">&#92;(\Delta_{given}&#92;)</span></p>
+<ol>
+<li>시작단의 현재 긴장력 <span class="math notranslate nohighlight">&#92;(P_{cur}&#92;)</span> = force[0]을 구한다.</li>
+<li><span class="math notranslate nohighlight">&#92;(\Delta_{given} &gt; 0&#92;)</span>이면(jack-up) <span class="math notranslate nohighlight">&#92;(P_{lower} = P_{cur}&#92;)</span>로 두고, jackingForce = <span class="math notranslate nohighlight">&#92;(P_{upper}&#92;)</span>로 left_jackup을 수행한 신장량이 <span class="math notranslate nohighlight">&#92;(\Delta_{given}&#92;)</span>보다 커질 때까지 <span class="math notranslate nohighlight">&#92;(P_{upper}&#92;)</span>를 늘린다.</li>
+<li><span class="math notranslate nohighlight">&#92;(\Delta_{given} &lt; 0&#92;)</span>이면(jack-down) <span class="math notranslate nohighlight">&#92;(P_{lower} = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(P_{upper} = P_{cur}&#92;)</span>로 둔다.</li>
+<li><span class="math notranslate nohighlight">&#92;(P \in [P_{lower}, P_{upper}]&#92;)</span>에서 <span class="math notranslate nohighlight">&#92;(f(P) = \Delta(P) - \Delta_{given} = 0&#92;)</span>을 Brent’s method로 푼다. <span class="math notranslate nohighlight">&#92;(\Delta(P)&#92;)</span>는 jackingForce = <span class="math notranslate nohighlight">&#92;(P&#92;)</span>로 left_jackup(<span class="math notranslate nohighlight">&#92;(P \geq P_{cur}&#92;)</span>) 또는 left_jackdown(<span class="math notranslate nohighlight">&#92;(P &lt; P_{cur}&#92;)</span>)을 수행한 분포로부터 식 (12.46)으로 구한다.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.25</strong> Algorithm left_displacement</p>
+<p>끝단 루틴인 right_jackup, right_jackdown, right_displacement는 각각 left_jackup, left_jackdown, left_displacement와 같으며, 누적 각변화량과 길이를 끝단에서 측정한다.</p>
+<section id="bracketing-method">
+<span id="1241-bracketing-method"></span><h3>12.4.1 Bracketing method<a class="headerlink" href="#bracketing-method" title="Link to this heading"></a></h3>
+<p>Bracketing method로는 bisection, regula falsi, Dekker’s, Brent’s method 등이 있으며 모두 derivative의 계산이 필요없다. 연구자들이 가장 추천하는 방법은 Brent’s method이다. Brent’s method는 bisection method와 secant method가 조합된 방법이며 inverse quadratic interpolation 기법 역시 사용한다. Brent’s method는 신뢰성이 있으면서도 속도가 빠르다.</p>
+</section>
+</section>
+<section id="psc">
+<span id="125-psc"></span><h2>12.5 PSC 구조해석 개념<a class="headerlink" href="#psc" title="Link to this heading"></a></h2>
+<p>전통적으로 PSC 구조의 해석에 있어서 다음과 같은 3가지 해석 개념이 적용되는 것으로 대부분의 교과서에서 설명하고 있다.</p>
+<p>(1) 응력개념(stress concept) : 균등질보의 개념(homogeneous beam concept)</p>
+<p>(2) 강도개념(strength concept) : 내력개념(internal force concept)</p>
+<p>(3) 등가하중개념(equivalent transverse loading) : 하중평형개념(load balancing concept)</p>
+<p>응력개념은 콘크리트에 긴장력을 도입하면 탄성체로 취급 가능하다는 개념이다. 긴장재 프로파일을 따라 발생하는 긴장력을 콘크리트 단면에 외력으로 작용시키고, 탄성보 이론으로 콘크리트의 응력을 구하게 된다. 내력개념은 긴장재를 철근처럼 취급하여 긴장재의 기여분을 포함한 내력을 구하고 이를 외부 하중에 의한 외력과 평형조건으로 계산하는 개념이다. 등가하중개념은 긴장재로 콘크리트를 구분한 후 서로 발생하는 상호작용력(예를 들어 횡방향 수직력)을 콘크리트에 작용시켜 해석하는 개념이다. 응력개념과 내력개념은 긴장재의 프로파일을 따라 긴장재 축력을 외력 또는 내력으로 취급하게 되고, 하중평형개념은 긴장재와 콘크리트를 독립된 부재로 취급하여 상호작용력을 이용하는 개념이다. 응력개념은 탄성보 이론을 도입한다는 점을 제외하면, 긴장재 방향의 긴장력을 단면력에 포함시키는 내력개념과 비교할 때, 긴장력을 반대방향의 외부하중으로 취급하는 점만 다를 뿐 서로 동일한 개념이라고 할 수 있다. 따라서 여기에서는 (1) 내력개념과 (2) 등가하중개념으로만 구분하기로 한다. 이 두 개념은 평형방정식 측면을 기술하는 개념으로 완전히 동등한데 먼저 이를 증명하기로 한다.</p>
+<p>보에 작용하는 기준선을 따라 작용하는 외부하중 <span class="math notranslate nohighlight">\(p_{x}(x)\)</span>, <span class="math notranslate nohighlight">\(p_{y}(x)\)</span>, <span class="math notranslate nohighlight">\(m(x)\)</span>에 대해 단면력 <span class="math notranslate nohighlight">\(N(x),\ M(x)\)</span>은 다음과 같은 평형방정식을 만족한다(<strong class="tm-ref">Figure 12.26</strong> 참조).</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN}{dx} + p_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.47)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M}{dx^{2}} - p_{y} + m = 0&#92;)</span></td>
+<td class="equation-number">(12.48)</td>
+</tr>
+</table>
+</div><p>내력개념을 도입할 경우 PSC 보는 <strong class="tm-ref">Figure 12.27</strong>에 표시한 것과 같이 단면력 <span class="math notranslate nohighlight">\(N(x),\ M(x)\)</span>은 콘크리트의 응력에 의한 단면력 <span class="math notranslate nohighlight">\(N_{\sigma}(x),\ M_{\sigma}(x)\)</span>과 긴장재의 기여분 <span class="math notranslate nohighlight">\(N_{p}(x),\ M_{p}(x)\)</span>의 합으로 정의할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(N = N_{\sigma} + N_{p} = \int_{}^{}{\sigma dA} + T\frac{dx}{ds}&#92;)</span></td>
+<td class="equation-number">(12.49)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(M = M_{\sigma} + M_{p} = \int_{}^{}{\sigma y^{2}dA} + T\frac{dy_{p}}{ds}y_{p}&#92;)</span></td>
+<td class="equation-number">(12.50)</td>
+</tr>
+</table>
+</div><p>식 (12.49), (12.50)의 내력개념을 도입한 구한 단면력 <span class="math notranslate nohighlight">\(N(x),\ M(x)\)</span>은 (12.47), (12.48)의 평형방정식을 만족해야 한다. 대입하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN_{\sigma}}{dx} + \frac{d}{dx}\left( T\frac{dx}{ds} \right) + p_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.51)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M_{\sigma}}{dx^{2}} - p_{y} + m + \frac{d}{dx}\left( T\frac{dy_{p}}{ds} \right) + y_{p}\frac{d}{dx}(T\frac{dx}{ds}) = 0&#92;)</span></td>
+<td class="equation-number">(12.52)</td>
+</tr>
+</table>
+</div><p><img alt="" src="media/TM-12/image025.png" /></p>
+<p class="caption-below"><strong>Figure 12.26</strong> Equilibrium in beam</p>
+<p><img alt="" src="media/TM-12/image026.png" /></p>
+<p class="caption-below"><strong>Figure 12.27</strong> Prestress concrete beam in stress concept</p>
+<p>등가하중개념을 도입할 경우 PSC 보는 <strong class="tm-ref">Figure 12.28</strong>과 같이 긴장재와 콘크리트를 구분하고 서로 상호작용력 <span class="math notranslate nohighlight">\(t_{x},t_{y}\)</span>가 작용하는 구조로 취급하게 된다. 콘크리트 긴장재 미소요소의 평형방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(t_{x} = - \frac{d}{dx}(T\frac{dx}{ds})&#92;)</span></td>
+<td class="equation-number">(12.53)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(t_{y} = \frac{d}{dx}(T\frac{dy_{p}}{ds})&#92;)</span></td>
+<td class="equation-number">(12.54)</td>
+</tr>
+</table>
+</div><p>콘크리트 미소요소의 평형방정식은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN_{\sigma}}{dx} + p_{x} - t_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.55)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M_{\sigma}}{dx^{2}} - \left( p_{y} - t_{x} \right) + (m - t_{x}y_{p}) = 0&#92;)</span></td>
+<td class="equation-number">(12.56)</td>
+</tr>
+</table>
+</div><p>위 식에서 긴장재로부터 가해지는 하중 <span class="math notranslate nohighlight">\(t_{x}\)</span>, <span class="math notranslate nohighlight">\(t_{y}\)</span>는 부재의 기준선이 아닌 긴장재의 프로파일을 따라 작용하는 점이 고려되었다. 식 (12.53), (12.54)을 식 (12.55), (12.56)에 대입하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{dN_{\sigma}}{dx} + \frac{d}{dx}\left( T\frac{dx}{ds} \right) + p_{x} = 0&#92;)</span></td>
+<td class="equation-number">(12.57)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d^{2}M_{\sigma}}{dx^{2}} - p_{y} + m + \frac{d}{dx}\left( T\frac{dy_{p}}{ds} \right) + y_{p}\frac{d}{dx}(T\frac{dx}{ds}) = 0&#92;)</span></td>
+<td class="equation-number">(12.58)</td>
+</tr>
+</table>
+</div><p>내력개념에 의한 평형방정식 (12.51), (12.52)과 등가하중개념에 의한 평형방정식 (12.57), (12.58)를 비교하면 완전히 동일한 점을 확인할 수 있다.</p>
+<p>이상에서 (1) 내력개념과 (2) 등가하중개념은 완전히 동일하다는 것을 알 수 있으며, 평형방정식 측면에서 기술하고 있음을 알 수 있다. 어떤 상태에서의 긴장력을 미리 알고 있는 경우, 긴장재와 콘크리트 변형 사이의 적합조건과 무관하게 (1)과 (2) 중 어떤 것을 사용해도 무방하다. 하지만 긴장력을 모르는 경우에는 평형조건은 (1)와 (2) 중 선택적으로 사용할 수 있지만 적합조건을 부착 방식 및 비부착 방식에 따라 다른 방식으로 적용해야 한다.</p>
+<p><img alt="" src="media/TM-12/image029.png" /></p>
+<p class="caption-below"><strong>Figure 12.28</strong> Prestress concrete beam in equivalent transverse loading concept</p>
+<section id="id11">
+<span id="1251"></span><h3>12.5.1 프리스트레스 개념<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>SPCFRAME과 같은 기존 시공단계 해석 프로그램에서는 텐던의 프리스트레스를 하중으로 치환하여 콘크리트 부재에 가력하며, 모든 계산에서 텐던의 강성기여분은 무시한다. 이 가정은 텐던의 양이 콘크리트 부재에 비해 상당히 작을 때 유효하며 프로그램의 구조가 간편하다는 장점이 있다. 한편 텐던 응력은 텐던 주변의 콘크리트 변형률의 증분이 텐던 변형률의 증분과 동일하다는 가정을 도입한다. 이러한 가정 조건들은 텐던이 상대적으로 많이 배치되는 경우 부정확하다. 또한 텐던이 복잡한 하중조건에 따라 소성영역에서 재하, 재제하를 반복하는 경우 엄밀한 해석이 불가능하다. 본 연구에서는 텐던의 강성을 고려하며 보다 엄밀한 개념 정의를 통해 텐던의 프리스트레스 가력과 관련된 거동을 모사할 수 있도록 하였다.</p>
+<p>텐던의 프리스트레싱은 프리텐션(pretension)과 포스트텐션(posttension) 등 두가지 방식이 있다. 프리텐션(pretension)의 경우에는 가력된 초기응력이 평형상태가 아니기 때문에 평형상태를 찾는 해석이 필요하다. 텐던에 가력된 초기응력에 대응하는 초기변형률은 절점의 변위로부터 계산되는 변형률과 무관하다. 이후 평형상태를 찾아가기 위해 발생하는 변형률은 텐던 입장에서는 추가적인 변형률이 되므로 초기변형률과 합산하여 텐던의 재료모델을 계산하는 데 사용하는 변형률이 된다. <strong class="tm-ref">Figure 12.29</strong>은 프리텐션 방식에서의 텐던의 재료모델로 비선형 모델을 채용한 일반적인 경우에 대해 변형률 변화를 도시한 것이다.</p>
+<p><img alt="" src="media/TM-12/image030.png" /></p>
+<p class="caption-below"><strong>Figure 12.29</strong> Strain during pretensioning</p>
+<p>포스트텐션은 프리텐션과 달리 외부에서 주어지는 응력상태가 평형상태가 되도록 해야 한다는 점이 프리텐션과 다르다. 이때의 변형률은 절점의 변위로부터 결정되는 변형률과 무관하게 기지의 변형률이다. 따라서 텐던의 변형률은 평형상태를 기준으로 하는 초기변형률과 그 이후의 추가적인 하중 부과로 인해 발생하는 추가 변위에 의한 변형률이 합산한 것이 응력계산에 사용되는 변형률이 된다. 포스트텐션이 프리텐션과 다른 또 다른 점은 공법에 따라(비부착식 텐던, 외부 텐던) 재긴장이 가능하다는 점이다. <strong class="tm-ref">Figure 12.30</strong>는 포스트텐션 방식에서 텐던의 재료모델로 비선형 모델을 채용한 일반적인 경우에 대해 변형률 변화를 도시한 것이다. 한편 포스트텐션에서 응력상태를 유지하고 있는 동안에는 강성의 기여분은 없다. 다시말하면 <strong class="tm-ref">Figure 12.30</strong>에서 Stage 1과 Stage 3를 계산함에 있어 텐던은 전체계에 단순히 하중만 부과하게 된다.</p>
+<p><img alt="" src="media/TM-12/image031.png" /></p>
+<p class="caption-below"><strong>Figure 12.30</strong> Strain during post-tensioning</p>
+</section>
+<section id="id12">
+<span id="1252"></span><h3>12.5.2 프리스트레스 구현<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>프리스트레스를 구현하기 위해서는 프리스트레스에 대응하는 변형률(pstrain) 이외에도 프리스트레스가 가력 후 평형상태에서의 요소변위 U0를 저장할 필요가 있다. U0는 프리스트레스 가력 후의 해석단계에서 상태결정을 수행할 때 변위의 기준값을 의미한다. 즉 프리스트레스를 가력하고 평형상태를 달성한 후 상태결정을 할 때 변형률은 다음과 같이 결정해야 한다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>strain = B*(U-U0) + pstrain;
+</pre></div>
+</div>
+<p>U0를 저장하는 대신 strain0 = B*U0를 저장하는 방식을 사용할 수도 있다. 결과적으로 프리스트레스를 구현하기 위해서는 pstrain, strain0라는 상태변수가 각 적분점에서 추가로 필요하다. 한편 기지의 응력이 평형상태의 응력이 되는 포스트텐션의 경우 상태결정시 주어진 응력을 절점력으로 변환하고, 이때의 강성은 0이 된다. 즉 포스트텐션이 가력되는 해석단계에서 강성기여분은 없도록 해야 한다. <strong class="tm-ref">Figure 12.31</strong>은 리바요소에서 프리스트레스를 고려할 때의 알고리즘을 정리한 것이다.</p>
+<div class="tm-algorithm">
+<ol class="tm-steps">
+<li>1. 해석단계가 시작할 때<ol class="tm-steps"><li>1.1 strain = 현 상태에서의 변형률</li><li>1.2 Loop<ol class="tm-steps"><li>1.2.1 Compute C, stress for strain</li><li>1.2.2 r = stressGiven - stress; r = 0이면 Loop를 끝낸다.</li><li>1.2.3 strain = strain + inv(C)·r</li></ol></li><li>1.3 prestrain = strain</li><li>1.4 현재 프리텐션이 가력되는 해석단계이면 U0 = U 또는 strain0 = B·U0</li></ol></li>
+<li>2. 해석단계 내의 상태결정<ol class="tm-steps"><li>2.1 현재 포스트텐션(prestress hold 조건)이 가력되는 해석단계이면 C = 0, stress = givenStress</li><li>2.2 그렇지 않으면 strain = B·(U - U0) + prestrain 또는 strain = B·U - strain0 + prestrain으로 두고 Compute C, stress for strain</li></ol></li>
+<li>3. 해석단계가 끝날 때<ol class="tm-steps"><li>3.1 현재 포스트텐션(prestress hold 조건)이 가력되는 해석단계이면 U0 = U 또는 strain0 = B·U0</li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 12.31</strong> Prestress algorithm of the rebar element</p>
+</section>
+</section>
+<section id="id13">
+<span id="126"></span><h2>12.6 참고 문헌<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>R. P. Brent (1973), Algorithms for Minimization without Derivatives, Prentice-Hall.</p></li>
+<li><p>J. Burkardt, BRENT: Algorithms for Minimization Without Derivatives (Python library), https://people.math.sc.edu/Burkardt/py_src/brent/brent.html.</p></li>
+<li><p>W. H. Press, S. A. Teukolsky, W. T. Vetterling, B. P. Flannery (1992), Numerical Recipes in C: The Art of Scientific Computing, 2nd ed., Cambridge University Press.</p></li>
+<li><p>Wikipedia, Brent’s method, https://en.wikipedia.org/wiki/Brent%27s_method.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-11.html" class="btn btn-neutral float-left" title="TM-11 경계면 요소" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-13.html" class="btn btn-neutral float-right" title="TM-13 재료 일반" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

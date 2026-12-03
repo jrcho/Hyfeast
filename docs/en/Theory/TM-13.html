@@ -1,0 +1,735 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-13 General Material Formulations &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-13.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-14 Fundamentals of Plasticity" href="TM-14.html" />
+    <link rel="prev" title="TM-12 EmbeddedLine Elements" href="TM-12.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-13.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-13.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-13 Material Fundamentals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">13.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#isotropic-linear-elasticity">13.2 Isotropic Linear Elasticity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#three-dimensional-case">13.2.1 Three-dimensional case</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tensor-notation-and-spectral-decomposition">13.2.2 Tensor notation and spectral decomposition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#constrained-stress-or-strain-conditions">13.2.3 Constrained stress or strain conditions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#orthotropic-linear-elasticity">13.3 Orthotropic Linear Elasticity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">13.3.1 Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#coordinate-transformation">13.3.2 Coordinate transformation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">13.3.3 Constrained stress or strain conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#laminar-linear-elasticity">13.3.4 Laminar Linear Elasticity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#treatment-of-direction-dependent-materials">13.3.5 Treatment of direction-dependent materials</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">13.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-13 General Material Formulations</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-13-general-material-formulations">
+<h1>TM-13 General Material Formulations<a class="headerlink" href="#tm-13-general-material-formulations" title="Link to this heading"></a></h1>
+<!-- Source: TM-13.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T05:22:08.562087Z -->
+<section id="overview">
+<span id="131-overview"></span><h2>13.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>A material model stores its current stress, strain, and internal variables and can return these quantities as needed. Total strain combines mechanical strain (elastic plus plastic strain) with nonmechanical strains such as thermal strain and creep strain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \mathbf{\varepsilon}^{m} + \mathbf{\varepsilon}^{nm} = (\mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{p}) + (\mathbf{\varepsilon}^{\theta} + \mathbf{\varepsilon}^{cr} + ...)
+
+\]</div><span class="equation-number">(13.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\varepsilon^{m}\)</span> is mechanical strain, <span class="math notranslate nohighlight">\(\varepsilon^{nm}\)</span> nonmechanical strain, <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span> elastic strain, <span class="math notranslate nohighlight">\(\varepsilon^{p}\)</span> plastic strain, <span class="math notranslate nohighlight">\(\varepsilon^{\theta}\)</span> thermal strain, and <span class="math notranslate nohighlight">\(\varepsilon^{cr}\)</span> creep strain. The strain components depend on the model. The current mechanical strain, plastic strain (for plasticity models), and temperature are generally retained internally. Thermal strain follows from the thermal expansion coefficient and temperature. Depending on the stress condition of the finite element, a material model may require one of the six constitutive forms in <strong class="tm-ref">Table 13.1</strong>. Verify that the selected material supports the element condition. The notation <span class="math notranslate nohighlight">\(2\varepsilon_{12}\)</span> emphasizes that strain vectors use engineering shear components.</p>
+<p class="caption-above"><strong>Table 13.1</strong> Finite elements by material stress condition</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Stress condition</th>
+<th>Applicable elements</th>
+<th>Notes</th>
+<th>Internal data<br>Stress, strain, plastic strain, internal variables, temperature, …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniaxial</td>
+<td>Trusses, springs<br>, beams, etc.</td>
+<td>Applied indirectly through the section<br>Local coordinate system</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\rbrack&#92;)</span> <span class="math notranslate nohighlight">&#92;(\varepsilon = \lbrack\varepsilon_{11}\rbrack&#92;)</span> <span class="math notranslate nohighlight">&#92;(\varepsilon^{p} = \lbrack{\varepsilon_{11}}^{p}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span>(material dependent), <span class="math notranslate nohighlight">&#92;(T&#92;)</span>, ...</td>
+</tr>
+<tr>
+<td>Plane stress</td>
+<td>Plane stress elements</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{33} = 0&#92;)</span></td>
+<td rowspan="3"><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\ \ \sigma_{22}\ \ \sigma_{12}\ \ \sigma_{33}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{m} = \lbrack{\varepsilon_{11}}^{m}\ \ {\varepsilon_{22}}^{m}\ \ 2{\varepsilon_{12}}^{m}\ \ {\varepsilon_{33}}^{m}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{p} = \lbrack{\varepsilon_{11}}^{p}\ \ {\varepsilon_{22}}^{p}\ \ 2{\varepsilon_{12}}^{p}\ \ {\varepsilon_{33}}^{p}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span>(material dependent) <span class="math notranslate nohighlight">&#92;(T&#92;)</span>, ...</td>
+</tr>
+<tr>
+<td>Plane strain</td>
+<td>Plane strain elements</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{33} = 0&#92;)</span></td>
+</tr>
+<tr>
+<td>Axisymmetric</td>
+<td>Axisymmetric elements</td>
+<td>In (r, z, <span class="math notranslate nohighlight">&#92;(\theta&#92;)</span>), r = 1 and z = 2</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>Shell or plate elements</td>
+<td>Applied indirectly through the section<br>Local coordinate system<br><span class="math notranslate nohighlight">&#92;(\sigma_{33} = 0&#92;)</span></td>
+<td rowspan="2"><span class="math notranslate nohighlight">&#92;(\sigma = \lbrack\sigma_{11}\ \ \sigma_{22}\ \ \sigma_{33}\ \ \sigma_{12}\ \ \sigma_{23}\ \ \sigma_{31}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{m} = \lbrack{\varepsilon_{11}}^{m}\ \ {\varepsilon_{22}}^{m}\ \ {\varepsilon_{33}}^{m}\ \ 2{\varepsilon_{12}}^{m}\ \ 2{\varepsilon_{23}}^{m}\ \ 2{\varepsilon_{31}}^{m}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{p} = \lbrack{\varepsilon_{11}}^{p}\ \ {\varepsilon_{22}}^{p}\ \ {\varepsilon_{33}}^{p}\ \ 2{\varepsilon_{12}}^{p}\ \ 2{\varepsilon_{23}}^{p}\ \ 2{\varepsilon_{31}}^{p}\rbrack^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span>(material dependent) <span class="math notranslate nohighlight">&#92;(T&#92;)</span>, ...</td>
+</tr>
+<tr>
+<td>General</td>
+<td>Solid elements</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Hyfeast provides elasticity, von Mises and Drucker–Prager plasticity, concrete damage plasticity, and other material models. <strong class="tm-ref">Table 13.2</strong> identifies the stress conditions supported by each.</p>
+<p class="caption-above"><strong>Table 13.2</strong> Material</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th></th>
+<th>UN</th>
+<th>PS</th>
+<th>PE</th>
+<th>AX</th>
+<th>SH</th>
+<th>3D</th>
+<th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isotropic Elasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Orthotropic Elasticity</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>J2 Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Tresca Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Mohr-Coulomb Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Drucker-Prager Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Concrete Damage Plasticity</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+<tr>
+<td>Uniaxial Concrete</td>
+<td>○</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>time-dependent behavior</td>
+</tr>
+<tr>
+<td>Uniaxial Gap/Hook</td>
+<td>○</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isotropic-linear-elasticity">
+<span id="132-isotropic-linear-elasticity"></span><h2>13.2 Isotropic Linear Elasticity<a class="headerlink" href="#isotropic-linear-elasticity" title="Link to this heading"></a></h2>
+<p>Isotropic linear elasticity is characterized by two elastic constants, Young’s modulus <span class="math notranslate nohighlight">\(E\)</span> and Poisson’s ratio <span class="math notranslate nohighlight">\(\nu\)</span>, and one thermal expansion coefficient <span class="math notranslate nohighlight">\(\alpha\)</span>. Strain is assumed to consist of elastic and thermal parts.</p>
+<p>Note</p>
+<p>Elastic isotropy can coexist with anisotropic thermal expansion. The formulations used here assume isotropic thermal expansion for isotropic materials and orthotropic thermal expansion for orthotropic materials.</p>
+<section id="three-dimensional-case">
+<span id="1321-three-dimensional-case"></span><h3>13.2.1 Three-dimensional case<a class="headerlink" href="#three-dimensional-case" title="Link to this heading"></a></h3>
+<p>For an elastic material, strain is assumed to consist of elastic and thermal parts.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{\theta} = \mathbf{\varepsilon}^{e} + \alpha\Delta T\mathbf{1}
+
+\]</div><span class="equation-number">(13.2)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\sigma\)</span> is stress, <span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span> elastic strain, and <span class="math notranslate nohighlight">\(\varepsilon^{\theta}\)</span> thermal strain. The thermal expansion coefficient is <span class="math notranslate nohighlight">\(\alpha\)</span>, and <span class="math notranslate nohighlight">\(\Delta T\)</span> is the temperature change from the reference temperature. Elastic strain is the only mechanical strain and thermal strain the only nonmechanical strain in this model.</p>
+<p>The constitutive law for an isotropic linear elastic material relates stress to elastic strain. In tensor notation,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \mathbf{C}{:\mathbf{\varepsilon}}^{e} = \lambda(\text{tr}(\mathbf{\varepsilon}^{e}))\mathbf{1} + 2G\mathbf{\varepsilon}^{e}
+
+\]</div><span class="equation-number">(13.3)</span></div>
+<p>where <span class="math notranslate nohighlight">\(C\)</span> is the fourth-order isotropic elasticity tensor, given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \lambda\mathbf{1} \otimes \mathbf{1} + 2G\mathbf{I} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I}^{S} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(13.4)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(1\)</span> is the second-order identity tensor and <span class="math notranslate nohighlight">\(I\)</span> the fourth-order symmetric identity tensor. Two independent constants specify the isotropic elasticity tensor <span class="math notranslate nohighlight">\(C\)</span>. The relationships among the constants are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\lambda = \frac{E\nu}{(1 + \nu)(1 - 2\nu)} = \frac{3K - 2G}{3}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(G = \frac{E}{2(1 + \nu)}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(K = \frac{E}{3(1 - 2\nu)} = \lambda + \frac{2}{3}G&#92;)</span></td>
+<td class="equation-number">(13.5)</td>
+</tr>
+</table>
+</div><p>The Lamé constants are <span class="math notranslate nohighlight">\(\lambda\)</span> and <span class="math notranslate nohighlight">\(G\)</span> (with <span class="math notranslate nohighlight">\(G\)</span> the shear modulus). Young’s modulus is <span class="math notranslate nohighlight">\(E\)</span>, the bulk modulus is <span class="math notranslate nohighlight">\(K\)</span>, and Poisson’s ratio is <span class="math notranslate nohighlight">\(\nu\)</span>. The inverse form, strain equal to the compliance tensor contracted with stress, is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon}^{e} = \mathbf{D:\sigma =}\frac{1}{2G}\mathbf{\sigma} - \frac{\lambda}{2G(3\lambda + 2G)}tr\left( \mathbf{\sigma} \right)\mathbf{1}
+
+\]</div><span class="equation-number">(13.6)</span></div>
+<p>where <span class="math notranslate nohighlight">\(D\)</span> is the fourth-order isotropic compliance tensor, given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{D} = \frac{1}{2G}\mathbf{I}\mathbf{-}\frac{\lambda}{2G(3\lambda + 2G)}\mathbf{1} \otimes \mathbf{1}
+
+\]</div><span class="equation-number">(13.7)</span></div>
+<p>In tensor notation, the elastic constitutive relation (13.3) separates into volumetric and deviatoric parts as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = 2G\mathbf{e}^{e}\mathbf{;\ \ s} = \text{dev}\left( \mathbf{\sigma} \right) = \mathbf{\sigma} - \frac{1}{3}\text{tr}\left( \mathbf{\sigma} \right)\mathbf{1},\mathbf{e}^{e} = \text{dev}\left( \mathbf{\varepsilon} \right) = \mathbf{\varepsilon}^{e} - \frac{1}{3}\text{tr}\left( \mathbf{\varepsilon}^{e} \right)\mathbf{1}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(p = K\varepsilon_{v};\ \ \ p = \frac{1}{3}\text{tr}(\mathbf{\sigma}) = \frac{1}{3}(\sigma_{11} + \sigma_{22} + \sigma_{33}),\varepsilon_{v}^{e} = \text{tr}(\mathbf{\varepsilon}^{e}) = \varepsilon_{11}^{e} + \varepsilon_{22}^{e} + \varepsilon_{33}^{e}&#92;)</span></td>
+<td class="equation-number">(13.8)</td>
+</tr>
+</table>
+</div><p>In matrix notation,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{C}\mathbf{\varepsilon}^{e},\ \ \ or&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \begin{bmatrix} \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; 0 &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; 0 &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(13.9)</td>
+</tr>
+</table>
+</div><p>The strain decomposition is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ 2\varepsilon_{12} \\ 2\varepsilon_{23} \\ 2\varepsilon_{31} \end{bmatrix} = \mathbf{\varepsilon}^{e} + \mathbf{\varepsilon}^{\theta} = \begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix} + \begin{bmatrix} \alpha\Delta T \\ \alpha\Delta T \\ \alpha\Delta T \\ 0 \\ 0 \\ 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(13.10)</span></div>
+<p>In matrix notation the shear components are engineering shear strains, as in <span class="math notranslate nohighlight">\(\gamma_{ij} = 2\varepsilon_{ij}\ ,\ i \neq j\)</span>. An alternative expression for <span class="math notranslate nohighlight">\(C\)</span> and its inverse are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \begin{bmatrix} \lambda + 2G &amp; \lambda &amp; \lambda &amp; 0 &amp; 0 &amp; 0 \\ \lambda &amp; \lambda + 2G &amp; \lambda &amp; 0 &amp; 0 &amp; 0 \\ \lambda &amp; \lambda &amp; \lambda + 2G &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; G \end{bmatrix}\ \ \ \  = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; 0 &amp; 0 &amp; 0 \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; 0 &amp; 0 &amp; 0 \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; G \end{bmatrix}
+
+\]</div><span class="equation-number">(13.11)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}^{- 1} = \begin{bmatrix} \frac{1}{E} &amp; - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; \frac{1}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; \frac{1}{E} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.12)</span></div>
+<p>In matrix notation, the volumetric and deviatoric parts are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{Bmatrix} s_{11} \\ s_{22} \\ s_{33} \\ s_{12} \\ s_{23} \\ s_{31} \end{Bmatrix} = 2G\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} \end{bmatrix}\begin{Bmatrix} e_{11}^{E} \\ e_{22}^{E} \\ e_{33}^{E} \\ 2e_{12}^{E} \\ 2e_{23}^{E} \\ 2e_{31}^{E} \end{Bmatrix} = \mathbf{C}_{dev}\mathbf{e}\mathbf{,}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(p = K\varepsilon_{v}&#92;)</span></td>
+<td class="equation-number">(13.13)</td>
+</tr>
+</table>
+</div><p>For isotropic linear elasticity, stress and strain have the same principal directions. The constitutive law thus takes a convenient matrix form in the principal basis.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{\sigma}} = \begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{bmatrix} K + \frac{4}{3}G &amp; K - \frac{2}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K + \frac{4}{3}G &amp; K - \frac{2}{3}G \\ K - \frac{2}{3}G &amp; K - \frac{2}{3}G &amp; K + \frac{4}{3}G \end{bmatrix}\begin{Bmatrix} \varepsilon_{1} \\ \varepsilon_{2} \\ \varepsilon_{3} \end{Bmatrix} = \widehat{\mathbf{C}}\widehat{\mathbf{\varepsilon}}
+
+\]</div><span class="equation-number">(13.14)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\widehat{}\)</span> denotes values in principal stress space. The inverse of <span class="math notranslate nohighlight">\(\widehat{C}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{C}}}^{- 1} = \begin{bmatrix} \frac{1}{E} &amp; - \frac{\nu}{E} &amp; - \frac{\nu}{E} \\  - \frac{\nu}{E} &amp; \frac{1}{E} &amp; - \frac{\nu}{E} \\  - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; \frac{1}{E} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.15)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div><p>Splitting into volumetric and deviatoric parts gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{s}} = \begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} = 2G\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{Bmatrix} e_{1} \\ e_{2} \\ e_{3} \end{Bmatrix} = {\widehat{\mathbf{C}}}_{dev}\widehat{\mathbf{e}},\ \ p = K\varepsilon_{v}
+
+\]</div><span class="equation-number">(13.16)</span></div>
+</section>
+<section id="tensor-notation-and-spectral-decomposition">
+<span id="1322-tensor-notation-and-spectral-decomposition"></span><h3>13.2.2 Tensor notation and spectral decomposition<a class="headerlink" href="#tensor-notation-and-spectral-decomposition" title="Link to this heading"></a></h3>
+<p>Linear elasticity forms the basis for plasticity and other material models. This section collects tensor notation and spectral decompositions used in their derivations.</p>
+<p>Second- and fourth-order identity tensors commonly used in tensor notation are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}\mathbf{1} = \delta_{ij}\mathbf{e}_{i} \otimes \mathbf{e}_{j}&#92;)</span> : 2nd-order identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I} = \delta_{ik}\delta_{jl}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span> : fourth-order identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{T} = \delta_{il}\delta_{jk}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span> : transposition of fourth-order identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{S} = \frac{1}{2}(\mathbf{I} + \mathbf{I}^{T}) = \frac{1}{2}(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span><br>: fourth-order symmetric identity tensor<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{dev} = \mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}&#92;)</span>: fourth-order tensor, which maps a tensor to deviatoric<br>part<br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{skew} = \frac{1}{2}(\mathbf{I} - \mathbf{I}^{T})&#92;)</span> : fourth-order tensor, which maps a tensor to skew part<br><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{1} = \delta_{ij}\delta_{kl}\mathbf{e}_{i} \otimes \mathbf{e}_{j} \otimes \mathbf{e}_{k} \otimes \mathbf{e}_{l}&#92;)</span></td>
+<td class="equation-number">(13.17)</td>
+</tr>
+</table>
+</div><p>A fourth-order identity tensor acts as a linear map between second-order tensors. For an arbitrary second-order tensor <span class="math notranslate nohighlight">\(A\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}:\mathbf{A} = \mathbf{A}\mathbf{,\ \ }\mathbf{I}^{T}:\mathbf{A} = \mathbf{A}^{T},&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{S}:\mathbf{A} = \frac{1}{2}(\mathbf{A} + \mathbf{A}^{T})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{dev}:\mathbf{A} = \mathbf{A} - \frac{1}{3}tr(\mathbf{A})\mathbf{1} = dev(\mathbf{A})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{I}^{skew}:\mathbf{A} = \frac{1}{2}(\mathbf{A} - \mathbf{A}^{T})&#92;)</span><br><span class="math notranslate nohighlight">&#92;((\mathbf{1} \otimes \mathbf{1}):\mathbf{A} = tr(\mathbf{A})\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(13.18)</td>
+</tr>
+</table>
+</div><p>The operator <span class="math notranslate nohighlight">\(I\)</span> returns the tensor itself, and <span class="math notranslate nohighlight">\(I^{S}\)</span> returns its symmetric part. The operators <span class="math notranslate nohighlight">\(I^{dev}\)</span> and <span class="math notranslate nohighlight">\(I^{skew}\)</span> return its deviatoric and skew parts, respectively. For symmetric <span class="math notranslate nohighlight">\(A\)</span>, the maps <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(I^{S}\)</span> agree, and the map <span class="math notranslate nohighlight">\(I^{skew}\)</span> gives <span class="math notranslate nohighlight">\(0\)</span>.</p>
+<p>Important properties of the trace and deviator operators, tr(<em>) and dev(</em>), are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(tr\lbrack\mathbf{A} + \mathbf{B}\rbrack = tr\lbrack\mathbf{A}\rbrack + tr\lbrack\mathbf{B}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(dev\lbrack\mathbf{A} + \mathbf{B}\rbrack = dev\lbrack\mathbf{A}\rbrack + dev\lbrack\mathbf{B}\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(dev\lbrack\mathbf{1}\rbrack = 0&#92;)</span></td>
+<td class="equation-number">(13.19)</td>
+</tr>
+</table>
+</div><p>A symmetric second-order tensor <span class="math notranslate nohighlight">\(A\)</span> has the spectral decomposition</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A} = \sum_{\alpha = 1}^{3}A_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}
+
+\]</div><span class="equation-number">(13.20)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(A_{\alpha}\)</span> is an eigenvalue of <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{n}_{\alpha}\)</span> its eigenvector. Symmetry gives real eigenvalues and an orthogonal eigenbasis, including when eigenvalues are repeated. In isotropic elasticity the stress and elastic strain tensors have different eigenvalues but share eigenvectors (principal directions). Their spectral decompositions are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \sum_{\alpha = 1}^{3}\sigma_{\alpha}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{e} = \sum_{\alpha = 1}^{3}\varepsilon_{\alpha}^{e}\mathbf{n}_{\alpha} \otimes \mathbf{n}_{\alpha}&#92;)</span></td>
+<td class="equation-number">(13.21)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{e}\)</span> are stress and elastic strain, <span class="math notranslate nohighlight">\(\sigma_{\alpha}\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{\alpha}^{e}\)</span> their respective eigenvalues, and <span class="math notranslate nohighlight">\(\mathbf{n}_{\alpha}\)</span> their shared eigenvectors. The eigenvalue vectors <span class="math notranslate nohighlight">\(\widehat{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{1} &amp; \sigma_{2} &amp; \sigma_{3} \end{bmatrix}^{T}\)</span> and <span class="math notranslate nohighlight">\({\widehat{\mathbf{\varepsilon}}}^{e} = \begin{bmatrix} \varepsilon_{1}^{e} &amp; \varepsilon_{2}^{e} &amp; \varepsilon_{3}^{e} \end{bmatrix}^{T}\)</span> satisfy Eq. (13.14).</p>
+</section>
+<section id="constrained-stress-or-strain-conditions">
+<span id="1323-constrained-stress-or-strain-conditions"></span><h3>13.2.3 Constrained stress or strain conditions<a class="headerlink" href="#constrained-stress-or-strain-conditions" title="Link to this heading"></a></h3>
+<p>Plane stress and shell conditions constrain stress, while axisymmetry and plane strain constrain strain. The following isotropic elastic formulations distinguish shell conditions from plane cases (plane stress, plane strain, and axisymmetry).</p>
+<p>The shell condition imposes <span class="math notranslate nohighlight">\(\sigma_{33} = 0\)</span>. The stress–elastic strain relation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 &amp; 0 &amp; 0 \\ \nu &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{33} = 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\varepsilon_{33}^{e} = - \frac{\nu}{E}(\sigma_{11} + \sigma_{22}) = - \frac{\nu}{1 - \nu}(\varepsilon_{11}^{e} + \varepsilon_{22}^{e})&#92;)</span></td>
+<td class="equation-number">(13.22)</td>
+</tr>
+</table>
+</div><p>When thermal strain is present, total strain follows Eq. (13.10).</p>
+<p>The plane cases considered here are axisymmetry, plane strain, and plane stress. The out-of-plane shear stresses and corresponding components of total strain and its elastic, thermal, and other parts vanish. These shear components can therefore be omitted.</p>
+<p>Under axisymmetry the out-of-plane shear stresses and strains vanish. The stress–elastic strain relation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{33} \end{bmatrix} = \begin{bmatrix} \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ {2\varepsilon}_{12}^{e} \\ \varepsilon_{33}^{e} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.23)</span></div>
+<p>When thermal strain is present, total strain is related to elastic strain by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ {2\varepsilon}_{12} \\ \varepsilon_{33} \end{bmatrix} = \begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ {2\varepsilon}_{12}^{e} \\ \varepsilon_{33}^{e} \end{bmatrix} + \begin{bmatrix} \alpha\Delta T \\ \alpha\Delta T \\ 0 \\ \alpha\Delta T \end{bmatrix} = \mathbf{\varepsilon}^{e}\mathbf{+}\mathbf{\varepsilon}^{\theta}
+
+\]</div><span class="equation-number">(13.24)</span></div>
+<p>In plane strain, the out-of-plane normal strain vanishes (<span class="math notranslate nohighlight">\(\varepsilon_{13} = \varepsilon_{23} = \varepsilon_{33} = 0\)</span>). With thermal strain, <span class="math notranslate nohighlight">\({\varepsilon_{33}}^{e} = - \alpha\Delta T\)</span>, so Eq. (13.23) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{33} \end{bmatrix} = \begin{bmatrix} \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \\ 0 &amp; 0 &amp; \frac{E}{2(1 + \nu)} &amp; 0 \\ \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} &amp; 0 &amp; \frac{E\nu}{(1 + \nu)(1 - 2\nu)} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ {2\varepsilon}_{12}^{e} \\  - \alpha\Delta T \end{bmatrix}
+
+\]</div><span class="equation-number">(13.25)</span></div>
+<p>For thermal strain, total strain follows Eq. (13.24). Only in-plane stresses and moduli are needed for the internal force and element stiffness. From Eq. (13.25), retain the stresses <span class="math notranslate nohighlight">\(\sigma_{11}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{22}\)</span>, and <span class="math notranslate nohighlight">\(\sigma_{12}\)</span> and the upper-left 3 × 3 modulus block. Partitioning Eq. (13.25) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{bmatrix} = \frac{E}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix} 1 - \nu &amp; \nu &amp; 0 \\ \nu &amp; 1 - \nu &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - 2\nu}{2} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ 2\varepsilon_{12}^{e} \end{bmatrix} - \frac{E\nu}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix} \alpha\Delta T \\ \alpha\Delta T \\ 0 \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{33} = \frac{E\nu}{(1 + \nu)(1 - 2\nu)}(\varepsilon_{11}^{e} + \varepsilon_{22}^{e}) - \frac{E(1 - \nu)}{(1 + \nu)(1 - 2\nu)}\alpha\Delta T&#92;)</span></td>
+<td class="equation-number">(13.26)</td>
+</tr>
+</table>
+</div><p>Plane stress excludes out-of-plane shear stress and strain and imposes zero out-of-plane normal stress (<span class="math notranslate nohighlight">\(\sigma_{33} = 0\)</span>). The stress–elastic strain relation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{bmatrix} = \frac{E}{1 - \nu^{2}}\begin{bmatrix} 1 &amp; \nu &amp; 0 \\ \nu &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1 - \nu}{2} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ 2\varepsilon_{12}^{e} \end{bmatrix}&#92;)</span><span class="math notranslate nohighlight">&#92;(\varepsilon_{33}^{e} = - \frac{\nu}{E}(\sigma_{11} + \sigma_{22}) = - \frac{\nu}{1 - \nu}(\varepsilon_{11}^{e} + \varepsilon_{22}^{e})&#92;)</span></td>
+<td class="equation-number">(13.27)</td>
+</tr>
+</table>
+</div><p>When thermal strain is present, total strain follows Eq. (13.24).</p>
+</section>
+</section>
+<section id="orthotropic-linear-elasticity">
+<span id="133-orthotropic-linear-elasticity"></span><h2>13.3 Orthotropic Linear Elasticity<a class="headerlink" href="#orthotropic-linear-elasticity" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="1331-overview"></span><h3>13.3.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>An orthotropic material has nine elastic constants (<span class="math notranslate nohighlight">\(E_{1}\)</span>, <span class="math notranslate nohighlight">\(E_{2}\)</span>, <span class="math notranslate nohighlight">\(E_{3}\)</span>, <span class="math notranslate nohighlight">\(G_{12}\)</span>, <span class="math notranslate nohighlight">\(G_{23}\)</span>, <span class="math notranslate nohighlight">\(G_{31}\)</span>, <span class="math notranslate nohighlight">\(\nu_{12}\)</span>, <span class="math notranslate nohighlight">\(\nu_{23}\)</span>, <span class="math notranslate nohighlight">\(\nu_{31}\)</span>) and three thermal expansion coefficients (<span class="math notranslate nohighlight">\(\alpha_{1}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{2}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{3}\)</span>). The shear moduli satisfy <span class="math notranslate nohighlight">\(G_{ij} = G_{ji}\)</span>. The Poisson parameters obey <span class="math notranslate nohighlight">\(\nu_{ij} \neq \nu_{ji}\)</span> and the following relations.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\nu_{ij}}{E_{i}} = \frac{\nu_{ji}}{E_{j}}
+
+\]</div><span class="equation-number">(13.28)</span></div>
+<p>The Poisson parameters are defined by uniaxial tests along the individual material directions as follows.</p>
+<ul class="simple">
+<li><p>1-directional tension</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\nu_{12} = - \varepsilon_{2/}\varepsilon_{1}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\nu_{13} = - \varepsilon_{3/}\varepsilon_{1}&#92;)</span></td>
+<td class="equation-number">(13.29)</td>
+</tr>
+</table>
+</div><ul class="simple">
+<li><p>2-directional tension</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\nu_{21} = - \varepsilon_{1/}\varepsilon_{2}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\nu_{23} = - \varepsilon_{3/}\varepsilon_{2}&#92;)</span></td>
+<td class="equation-number">(13.30)</td>
+</tr>
+</table>
+</div><ul class="simple">
+<li><p>3-directional tension</p></li>
+</ul>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\nu_{31} = - \varepsilon_{1/}\varepsilon_{3}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\nu_{32} = - \varepsilon_{2/}\varepsilon_{3}&#92;)</span></td>
+<td class="equation-number">(13.31)</td>
+</tr>
+</table>
+</div><p>In <span class="math notranslate nohighlight">\(\nu_{ij}\)</span>, <span class="math notranslate nohighlight">\(i\)</span> denotes the loading direction and <span class="math notranslate nohighlight">\(j\)</span> the transverse deformation produced by that load. In material coordinates 1, 2, 3 the constitutive relation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\bar{\mathbf{\varepsilon}}}^{e} = \begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix} = \begin{bmatrix} \frac{1}{E_{1}} &amp; - \frac{\nu_{21}}{E_{2}} &amp; - \frac{\nu_{31}}{E_{3}} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu_{12}}{E_{1}} &amp; \frac{1}{E_{2}} &amp; - \frac{\nu_{32}}{E_{3}} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu_{13}}{E_{1}} &amp; - \frac{\nu_{23}}{E_{2}} &amp; \frac{1}{E_{3}} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{G_{12}} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{G_{23}} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{G_{31}} \end{bmatrix}\begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = {\bar{\mathbf{D}}}^{e}\bar{\mathbf{\sigma}}
+
+\]</div><span class="equation-number">(13.32)</span></div>
+<p><span class="math notranslate nohighlight">\(\bar{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \begin{bmatrix} \frac{E_{1}}{D}(1 - \frac{E_{3}}{E_{2}}\nu_{23}^{2}) &amp; \frac{E_{2}}{D}(\nu_{12} + \frac{E_{3}}{E_{2}}\nu_{13}\nu_{23}) &amp; \frac{E_{3}}{D}(\nu_{13} + \nu_{12}\nu_{23}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{E_{2}}{D}(\nu_{12} + \frac{E_{3}}{E_{2}}\nu_{13}\nu_{23}) &amp; \frac{E_{2}}{D}(1 - \frac{E_{3}}{E_{1}}\nu_{13}^{2}) &amp; \frac{E_{3}}{D}(\nu_{23} + \frac{E_{2}}{E_{1}}\nu_{12}\nu_{13}) &amp; 0 &amp; 0 &amp; 0 \\ \frac{E_{3}}{D}(\nu_{13} + \nu_{12}\nu_{23}) &amp; \frac{E_{3}}{D}(\nu_{23} + \frac{E_{2}}{E_{1}}\nu_{12}\nu_{13}) &amp; \frac{E_{3}}{D}(1 - \frac{E_{2}}{E_{1}}\nu_{12}^{2}) &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; G_{12} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; G_{23} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; G_{31} \end{bmatrix}\begin{bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{bmatrix} = {\bar{\mathbf{C}}}^{e}{\bar{\mathbf{\varepsilon}}}^{e}\)</span><span class="math notranslate nohighlight">\(D = \frac{E_{1}E_{2}E_{3} - \nu_{23}^{2}E_{1}E_{3}^{2} - \nu_{12}^{2}E_{2}^{2}E_{3} - 2\nu_{12}\nu_{13}\nu_{23}E_{2}E_{3}^{2} - \nu_{13}^{2}E_{2}E_{3}^{2}}{E_{1}E_{2}E_{3}}\)</span></p>
+<p>(13.33)</p>
+<p>The notation <span class="math notranslate nohighlight">\(\overline{}\)</span> indicates material coordinates. A transformation is required for use in the finite element.</p>
+<p>Thermal expansion can likewise differ in the three material directions. Total, elastic, and thermal strains are related by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ 2\varepsilon_{12} \\ 2\varepsilon_{23} \\ 2\varepsilon_{31} \end{Bmatrix} = \begin{Bmatrix} \varepsilon_{11}^{e} \\ \varepsilon_{22}^{e} \\ \varepsilon_{33}^{e} \\ 2\varepsilon_{12}^{e} \\ 2\varepsilon_{23}^{e} \\ 2\varepsilon_{31}^{e} \end{Bmatrix} + \begin{Bmatrix} \alpha_{1}\Delta T \\ \alpha_{2}\Delta T \\ \alpha_{3}\Delta T \\ 0 \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(13.34)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\alpha_{i}\)</span> gives the directional expansion coefficients.</p>
+</section>
+<section id="coordinate-transformation">
+<span id="1332-coordinate-transformation"></span><h3>13.3.2 Coordinate transformation<a class="headerlink" href="#coordinate-transformation" title="Link to this heading"></a></h3>
+<p>The specification of material axes depends on the element type.</p>
+<ul class="simple">
+<li><p>Solid elements: specify the material axes in global coordinates. The default material axes are the global axes.</p></li>
+<li><p>Continuum shells (CS6 and CS8): material axes specified in global coordinates are transformed to shell-local axes at each integration point before evaluating stiffness and thermal expansion. The default material axes are the shell-local axes.</p></li>
+<li><p>S3F and S4F shells: for a layered CompositePlate section, project material axis 1 into the shell plane to obtain the reference direction. Rotate it by each ply’s layup angle to obtain its material axes. The default reference is shell-local axis 1. A specified material axis 1 normal to the shell plane is an input error because its projection has no direction. Apply the same transformation to each ply’s thermal and total strains.</p></li>
+</ul>
+</section>
+<section id="id2">
+<span id="1333-constrained-stress-or-strain-conditions"></span><h3>13.3.3 Constrained stress or strain conditions<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+</section>
+<section id="laminar-linear-elasticity">
+<span id="1334-laminar-linear-elasticity"></span><h3>13.3.4 Laminar Linear Elasticity<a class="headerlink" href="#laminar-linear-elasticity" title="Link to this heading"></a></h3>
+<p>An orthotropic material in a laminated shell can be represented by six material constants <span class="math notranslate nohighlight">\(E_{1}\)</span>, <span class="math notranslate nohighlight">\(E_{2}\)</span>, <span class="math notranslate nohighlight">\(G_{12}\)</span>, <span class="math notranslate nohighlight">\(G_{23}\)</span>, <span class="math notranslate nohighlight">\(G_{31}\)</span>, and <span class="math notranslate nohighlight">\(\nu_{12}\)</span>. To calculate thermal strain and <span class="math notranslate nohighlight">\(\varepsilon_{33}^{e}\)</span>, also specify <span class="math notranslate nohighlight">\(\nu_{13}\)</span>, <span class="math notranslate nohighlight">\(\nu_{23}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{1}\)</span>, and <span class="math notranslate nohighlight">\(\alpha_{2}\)</span>. This is the orthotropic material under the shell stress condition.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\bar{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{1} \\ \sigma_{2} \\ \tau_{12} \\ \tau_{13} \\ \tau_{23} \end{bmatrix} = \begin{bmatrix} \frac{E_{1}}{D} &amp; \frac{\nu_{12}E_{2}}{D} &amp; 0 &amp; 0 &amp; 0 \\  &amp; \frac{E_{2}}{D} &amp; 0 &amp; 0 &amp; 0 \\  &amp; &amp; G_{12} &amp; 0 &amp; 0 \\  &amp; &amp; &amp; G_{13} &amp; 0 \\ sym. &amp; &amp; &amp; &amp; G_{23} \end{bmatrix}\begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ 2\varepsilon_{12} \\ 2\varepsilon_{13} \\ 2\varepsilon_{23} \end{bmatrix} = \bar{\mathbf{E}}\bar{\mathbf{\varepsilon}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(D = 1 - \frac{E_{2}}{E_{1}}{\nu_{12}}^{2} = 1 - \nu_{12}\nu_{21}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{33}^{e} = - \frac{\nu_{13}}{E_{1}}\sigma_{11} - \frac{\nu_{23}}{E_{2}}\sigma_{22} = - \frac{\nu_{31}}{E_{3}}\sigma_{11} - \frac{\nu_{23}}{E_{2}}\sigma_{22}&#92;)</span></td>
+<td class="equation-number">(13.35)</td>
+</tr>
+</table>
+</div><p><img alt="" src="../../Theory/media/TM-13/image001.png" /></p>
+<p class="caption-below"><strong>Figure 13.1</strong> Material axes of a ply in a laminated shell</p>
+<p>As <strong class="tm-ref">Figure 13.1</strong> shows, rotate the shell-local axes (<span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span>) about <span class="math notranslate nohighlight">\(z\)</span> (the <span class="math notranslate nohighlight">\(= x_{3}\)</span> axis) by the ply angle <span class="math notranslate nohighlight">\(\theta\)</span> to obtain the ply material axes (<span class="math notranslate nohighlight">\(x_{1}\)</span>, <span class="math notranslate nohighlight">\(x_{2}\)</span>, <span class="math notranslate nohighlight">\(x_{3}\)</span>). Setting <span class="math notranslate nohighlight">\(c = \cos\theta\)</span> and <span class="math notranslate nohighlight">\(s = \sin\theta\)</span>, transform shell-local stresses and strains into material coordinates (1, 2, 3) as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\bar{\mathbf{\sigma}} = \begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \\ \sigma_{13} \\ \sigma_{23} \end{bmatrix} = \begin{bmatrix} c^{2} &amp; s^{2} &amp; 2cs &amp; 0 &amp; 0 \\ s^{2} &amp; c^{2} &amp; - 2cs &amp; 0 &amp; 0 \\  - cs &amp; cs &amp; c^{2} - s^{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; c &amp; s \\ 0 &amp; 0 &amp; 0 &amp; - s &amp; c \end{bmatrix}\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \\ \sigma_{xz} \\ \sigma_{yz} \end{bmatrix} = \begin{bmatrix} \mathbf{T}_{\sigma 1} &amp; 0 \\ 0 &amp; \mathbf{T}_{2} \end{bmatrix}\mathbf{\sigma} = \mathbf{T}_{\sigma}\mathbf{\sigma}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\bar{\mathbf{\varepsilon}} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ 2\varepsilon_{12} \\ 2\varepsilon_{13} \\ 2\varepsilon_{23} \end{bmatrix} = \begin{bmatrix} c^{2} &amp; s^{2} &amp; cs &amp; 0 &amp; 0 \\ s^{2} &amp; c^{2} &amp; - cs &amp; 0 &amp; 0 \\  - 2cs &amp; 2cs &amp; c^{2} - s^{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; c &amp; s \\ 0 &amp; 0 &amp; 0 &amp; - s &amp; c \end{bmatrix}\begin{bmatrix} \varepsilon_{x} \\ \varepsilon_{y} \\ 2\varepsilon_{xy} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \end{bmatrix} = \begin{bmatrix} \mathbf{T}_{\varepsilon 1} &amp; 0 \\ 0 &amp; \mathbf{T}_{2} \end{bmatrix}\mathbf{\sigma} = \mathbf{T}_{\varepsilon}\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(13.36)</td>
+</tr>
+</table>
+</div><p>The transformation matrices satisfy <span class="math notranslate nohighlight">\(\mathbf{T}_{\sigma}^{- 1} = \mathbf{T}_{\varepsilon}^{T}\)</span>. Thus the constitutive law in xyz coordinates is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = ({\mathbf{T}_{\varepsilon}}^{T}\bar{\mathbf{E}}\mathbf{T}_{\varepsilon})\mathbf{\varepsilon} = \mathbf{E\varepsilon}
+
+\]</div><span class="equation-number">(13.37)</span></div>
+<p>The section force–deformation relation follows from the definitions and the preceding constitutive law. Rewriting the orthotropic material relation gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \\ \sigma_{xz} \\ \sigma_{yz} \end{bmatrix} = \begin{bmatrix} \mathbf{Q} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{G} \end{bmatrix}\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \end{bmatrix}
+
+\]</div><span class="equation-number">(13.38)</span></div>
+</section>
+<section id="treatment-of-direction-dependent-materials">
+<span id="1335-treatment-of-direction-dependent-materials"></span><h3>13.3.5 Treatment of direction-dependent materials<a class="headerlink" href="#treatment-of-direction-dependent-materials" title="Link to this heading"></a></h3>
+<p>Transform the stress components needed in the analysis. Stress <span class="math notranslate nohighlight">\(\sigma_{ij}\)</span> in the material basis and stress <span class="math notranslate nohighlight">\(\sigma_{ij}^{'}\)</span> in the basis used to calculate section resultants are related by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{ij}{\widehat{\mathbf{e}}}_{i} \otimes {\widehat{\mathbf{e}}}_{j} = \sigma_{ij}^{'}{\widehat{\mathbf{e}}}_{i}^{'} \otimes {\widehat{\mathbf{e}}}_{j}^{'}
+
+\]</div><span class="equation-number">(13.39)</span></div>
+<p>Using <span class="math notranslate nohighlight">\((\mathbf{a} \otimes \mathbf{b}) \cdot \mathbf{c} = (\mathbf{b} \cdot \mathbf{c})\mathbf{a}\)</span>, the tensor component transformation is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{ij}^{'} = ({\widehat{\mathbf{e}}}_{i}^{'} \cdot {\widehat{\mathbf{e}}}_{k})\sigma_{kl}({\widehat{\mathbf{e}}}_{l} \cdot {\widehat{\mathbf{e}}}_{j}^{'})
+
+\]</div><span class="equation-number">(13.40)</span></div>
+<p>In matrix notation,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\sigma\ }}}^{\mathbf{&#x27;}} = \mathbf{T}\widehat{\mathbf{\sigma\ }}&#92;)</span></td>
+<td class="equation-number">(13.41)</td>
+</tr>
+<tr>
+<td></td>
+<td colspan="2"><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \sigma_{xx}^{&#x27;} \\ \sigma_{yy}^{&#x27;} \\ \sigma_{zz}^{&#x27;} \\ 2\sigma_{xy}^{&#x27;} \\ 2\sigma_{yz}^{&#x27;} \\ 2\sigma_{zx}^{&#x27;} \end{bmatrix} = \begin{bmatrix} l_{xx}^{2} &amp; l_{yx}^{2} &amp; l_{zx}^{2} &amp; l_{xx}l_{yx} &amp; l_{yx}l_{zx} &amp; l_{zx}l_{xx} \\ l_{xy}^{2} &amp; l_{yy}^{2} &amp; l_{zy}^{2} &amp; l_{xy}l_{yy} &amp; l_{yy}l_{zy} &amp; l_{zy}l_{xy} \\ l_{xz}^{2} &amp; l_{yz}^{2} &amp; l_{zz}^{2} &amp; l_{xz}l_{yz} &amp; l_{yz}l_{zz} &amp; l_{zz}l_{xz} \\ 2l_{xx}l_{xy} &amp; 2l_{yx}l_{yy} &amp; 2l_{zx}l_{zy} &amp; l_{xx}l_{yy} + l_{yx}l_{xy} &amp; l_{yx}l_{zy} + l_{zx}l_{yy} &amp; l_{zx}l_{xy} + l_{xx}l_{zy} \\ 2l_{xy}l_{xz} &amp; 2l_{yy}l_{yz} &amp; 2l_{zy}l_{zz} &amp; l_{xy}l_{yz} + l_{yy}l_{xz} &amp; l_{yy}l_{zz} + l_{zy}l_{yz} &amp; l_{zy}l_{xz} + l_{xy}l_{zz} \\ 2l_{xz}l_{xx} &amp; 2l_{yz}l_{yx} &amp; 2l_{zz}l_{zx} &amp; l_{xz}l_{yx} + l_{yz}l_{xx} &amp; l_{yz}l_{zx} + l_{zz}l_{yx} &amp; l_{zz}l_{xx} + l_{xz}l_{zx} \end{bmatrix}\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ 2\sigma_{xy} \\ 2\sigma_{yz} \\ 2\sigma_{zx} \end{bmatrix}&#92;)</span></td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(l_{ij} = {\widehat{\mathbf{e}}}_{i} \cdot {\widehat{\mathbf{e}}}_{j}^{'}\)</span> (<span class="math notranslate nohighlight">\(i,j = x,y,z\)</span>). The first subscript identifies the original axis and the second the transformed axis. The vector in Eq. (13.41) uses doubled shear components, so the same matrix transforms a strain vector with engineering shear strains.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{\varepsilon}}}^{'} = \mathbf{T}\widehat{\mathbf{\varepsilon}},\quad\widehat{\mathbf{\varepsilon}} = \begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{yy} &amp; \varepsilon_{zz} &amp; 2\varepsilon_{xy} &amp; 2\varepsilon_{yz} &amp; 2\varepsilon_{zx} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(13.42)</span></div>
+<p>For the stress vector <span class="math notranslate nohighlight">\(\mathbf{\sigma} = \begin{bmatrix} \sigma_{xx} &amp; \sigma_{yy} &amp; \sigma_{zz} &amp; \sigma_{xy} &amp; \sigma_{yz} &amp; \sigma_{zx} \end{bmatrix}^{T}\)</span> with undoubled shear components, the transformation matrix is <span class="math notranslate nohighlight">\(\mathbf{T}_{\sigma} = \mathbf{R}^{- 1}\mathbf{TR}\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{R} = diag(1,1,1,2,2,2)\)</span>. It satisfies <span class="math notranslate nohighlight">\(\mathbf{T}_{\sigma}^{- 1} = \mathbf{T}^{T}\)</span>, so the stress–strain product <span class="math notranslate nohighlight">\(\mathbf{\sigma}^{T}\widehat{\mathbf{\varepsilon}}\)</span> is invariant under a change of coordinates.</p>
+</section>
+</section>
+<section id="references">
+<span id="134-references"></span><h2>13.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>L. P. Kollár, G. S. Springer (2003), Mechanics of Composite Structures, Cambridge University Press.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-12.html" class="btn btn-neutral float-left" title="TM-12 EmbeddedLine Elements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-14.html" class="btn btn-neutral float-right" title="TM-14 Fundamentals of Plasticity" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

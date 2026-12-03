@@ -1,0 +1,898 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-26 Fluid-Structure Interaction &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-26.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-27 Soil-Structure Interaction" href="TM-27.html" />
+    <link rel="prev" title="TM-25 Vehicle–Bridge Interaction Analysis" href="TM-25.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-26.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-26.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-26 Fluid–Structure Interaction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#theory">26.1 Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nonconforming-interface-meshes">26.2 Nonconforming Interface Meshes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#using-distinct-shape-functions-integration-of-a-nonsmooth-function">26.2.1 Using distinct shape functions (integration of a nonsmooth function)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-constraints">26.2.2 Using constraints</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#eigenmodes-and-modal-analysis">26.3 Eigenmodes and Modal Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#fluid">26.3.1 Fluid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#coupled-fluidstructure-system">26.3.2 Coupled fluid–structure system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#identifying-sloshing-modes">26.3.3 Identifying sloshing modes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#acoustic-far-field">26.4 Acoustic Far Field</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#layer-reflection-coefficient">26.4.1 Layer reflection coefficient</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#element-matrices">26.4.2 Element matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#superelement-construction">26.4.3 Superelement construction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#elements-and-boundary-conditions">26.5 Elements and Boundary Conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sensors">26.6 Sensors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#visual-displacement">26.7 Visual Displacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#notes">26.8 Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">26.9 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-26 Fluid-Structure Interaction</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-26-fluid-structure-interaction">
+<h1>TM-26 Fluid-Structure Interaction<a class="headerlink" href="#tm-26-fluid-structure-interaction" title="Link to this heading"></a></h1>
+<!-- Source: TM-26.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T05:22:11.213768Z -->
+<section id="theory">
+<span id="261-theory"></span><h2>26.1 Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h2>
+<p>Wave propagation in an inviscid compressible fluid is described by the wave equation</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\nabla^{2}p = \frac{1}{c^{2}}\frac{\partial^{2}p}{\partial t^{2}}
+
+\]</div><span class="equation-number">(26.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(p = p(x,y,z;t)\)</span> is hydrodynamic pressure, positive in compression. The compressional wave speed c is <span class="math notranslate nohighlight">\(\sqrt{K/\rho}\)</span> (for water, <span class="math notranslate nohighlight">\(K = 2.1904E9\ Pa,\ \rho = 1000\ kg/m^{3},\)</span> c = 1,480 m/s). Fluid particle motion <span class="math notranslate nohighlight">\((u,v,w)\)</span> and hydrodynamic pressure are related by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\ddot{\mathbf{u}} = - \frac{1}{\rho}\nabla p,\ \ \ \ or&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ddot{u} = - \frac{1}{\rho}\frac{\partial p}{\partial x},\ \ \ \ \ \ddot{v} = - \frac{1}{\rho}\frac{\partial p}{\partial y},\ \ \ \ \ \ddot{w} = - \frac{1}{\rho}\frac{\partial p}{\partial z}&#92;)</span></td>
+<td class="equation-number">(26.2)</td>
+</tr>
+</table>
+</div><p>Fluid boundaries may prescribe the field <span class="math notranslate nohighlight">\(p\)</span> (essential condition) or its flux <span class="math notranslate nohighlight">\(\frac{\partial p}{\partial n}\)</span> (natural condition). Impedance is a further boundary condition (Cook et al., 2002).</p>
+<div class="theory-table"><table>
+<tr>
+<td>Essential boundary condition</td>
+<td><span class="math notranslate nohighlight">&#92;(p\left( \mathbf{x} \right) = p_{0}\left( \mathbf{x} \right)&#92;)</span></td>
+<td class="equation-number">(26.3)</td>
+</tr>
+<tr>
+<td>Natural boundary condition</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = \left( \frac{\partial p}{\partial n} \right)_{0}&#92;)</span></td>
+<td class="equation-number">(26.4)</td>
+</tr>
+<tr>
+<td>Impedance boundary condition</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - a\ddot{p} - b\dot{p}&#92;)</span></td>
+<td class="equation-number">(26.5)</td>
+</tr>
+</table>
+</div><p>Appropriate impedance coefficients a and b can represent free-surface sloshing or a nonreflecting boundary for an unbounded domain, as shown below.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Sloshing on free surface</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - \frac{1}{g}\ddot{p}&#92;)</span></td>
+<td class="equation-number">(26.6)</td>
+</tr>
+<tr>
+<td>Non-reflecting boundary<br>(boundary absorption)</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - \frac{\beta}{c}\dot{p}&#92;)</span></td>
+<td class="equation-number">(26.7)</td>
+</tr>
+</table>
+</div><p>At a fluid–solid interface, the following condition must hold.</p>
+<div class="theory-table"><table>
+<tr>
+<td>Fluid-solid interface</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial p}{\partial n} = - \rho{\ddot{u}}_{n}&#92;)</span></td>
+<td class="equation-number">(26.8)</td>
+</tr>
+</table>
+</div><p>Applying the weighted residual method gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{w\left( \mathbf{x} \right)\left\lbrack \nabla^{2}p\left( \mathbf{x} \right) - \frac{1}{c^{2}}\ddot{p}(\mathbf{x}) \right\rbrack d\Omega} = 0
+
+\]</div><span class="equation-number">(26.9)</span></div>
+<p>where <span class="math notranslate nohighlight">\(w\left( \mathbf{x} \right)\)</span> is the weighting function. Integration by parts in several variables</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{f\left( \mathbf{x} \right)\nabla \cdot \mathbf{v}\left( \mathbf{x} \right)d\Omega} = \int_{\Gamma}^{}{f\left( \mathbf{x} \right)\mathbf{v}\left( \mathbf{x} \right)\mathbf{\cdot n}d\Gamma} - \int_{\Omega}^{}{\nabla f\left( \mathbf{x} \right) \cdot \mathbf{v}\left( \mathbf{x} \right)d\Omega}
+
+\]</div><span class="equation-number">(26.10)</span></div>
+<p>gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega}^{}{w\left( \mathbf{x} \right)\nabla^{2}p\left( \mathbf{x} \right)d\Omega} = \int_{\Gamma}^{}{w\nabla p \cdot \mathbf{n}d\Gamma} - \int_{\Omega}^{}{\nabla w \cdot \nabla pd\Omega}
+
+\]</div><span class="equation-number">(26.11)</span></div>
+<p>Rearranging Eq. (26.9) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{c^{2}}\int_{\Omega}^{}{w\left( \mathbf{x} \right)\ddot{p}(\mathbf{x})d\Omega} + \int_{\Omega}^{}{\nabla w \cdot \nabla pd\Omega} = \int_{\Gamma}^{}{w\left( \mathbf{x} \right)\frac{\partial p}{\partial n}d\Gamma}
+
+\]</div><span class="equation-number">(26.12)</span></div>
+<p>After meshing and discretizing each element,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p^{e} = N_{I}\left( \mathbf{x} \right)p_{I}^{e},\ \ w^{e} = N_{I}\left( \mathbf{x} \right)w_{I}^{e},
+
+\]</div><span class="equation-number">(26.13)</span></div>
+<p>Superscript e denotes an element, <span class="math notranslate nohighlight">\(\ N_{I}\left( \mathbf{x} \right)\)</span> the shape functions, and subscript I an element node. Substitute into Eq. (26.12) and require the result for arbitrary parameters <span class="math notranslate nohighlight">\(w_{I}\)</span> to obtain the finite element equations</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}^{e}{\ddot{\mathbf{p}}}^{e} + \mathbf{K}^{e}\mathbf{p}^{e} = \mathbf{F}^{e}
+
+\]</div><span class="equation-number">(26.14)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{IJ}^{e} = \frac{1}{c^{2}}\int_{\Omega}^{}{N_{I}N_{J}d\Omega} = \frac{\rho}{K}\int_{\Omega}^{}{N_{I}N_{J}d\Omega}
+
+\]</div><span class="equation-number">(26.15)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+K_{IJ}^{e} = \int_{\Omega}^{}{\left( \frac{dN_{I}}{dx}\frac{dN_{J}}{dx} + \frac{dN_{I}}{dy}\frac{dN_{J}}{dy} + \frac{dN_{I}}{dz}\frac{dN_{J}}{dz} \right)d\Omega}
+
+\]</div><span class="equation-number">(26.16)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma}
+
+\]</div><span class="equation-number">(26.17)</span></div>
+<p>Assembly gives the global equations of motion</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{p}\ddot{\mathbf{p}} + \mathbf{K}_{p}\mathbf{p} = \mathbf{F}_{p}
+
+\]</div><span class="equation-number">(26.18)</span></div>
+<p>where subscript p denotes fluid wave propagation and the assembled terms include <span class="math notranslate nohighlight">\(\mathbf{M}_{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{M}^{e}\mathbf{,}\mathbf{K}_{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{K}^{e}\mathbf{,}\mathbf{F}_{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{F}^{e}\mathbf{\ }\mathbf{p}\mathbf{=}\bigcup_{\mathbf{e}}^{}\mathbf{p}^{e}\)</span>.</p>
+<p>An admissible discrete pressure field already satisfies the essential condition. The natural condition gives Eq. (26.17). An impedance boundary changes the form of the governing equation, contributing the following load.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma} = - a\int_{\Gamma}^{}{N_{I}\ddot{p}\ d\Gamma} - b\int_{\Gamma}^{}{N_{I}\dot{p}\ d\Gamma} = - a\int_{\Gamma}^{}{N_{I}N_{J}\ d\Gamma}{\ddot{p}}_{J} - b\int_{\Gamma}^{}{N_{I}N_{J}\ d\Gamma}{\dot{p}}_{J} = - \mathbf{M}_{i}^{e}{\ddot{\mathbf{p}}}^{e} - \mathbf{C}_{i}^{e}{\dot{\mathbf{p}}}^{e}
+
+\]</div><span class="equation-number">(26.19)</span></div>
+<p>The governing equation therefore includes boundary contributions to mass and damping.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{(}\mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)}\ddot{\mathbf{p}} + \mathbf{C}_{i}\dot{\mathbf{p}}\mathbf{+}\mathbf{K}_{p}\mathbf{p} = \mathbf{F}_{p}
+
+\]</div><span class="equation-number">(26.20)</span></div>
+<p>For coupling to a solid, account for the solid–fluid interface. Assume the solid equations are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}\ddot{\mathbf{u}} + \mathbf{C}\dot{\mathbf{u}} + \mathbf{Ku} = \mathbf{F}
+
+\]</div><span class="equation-number">(26.21)</span></div>
+<p>and interpolate the interface displacements as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}\left( \mathbf{x} \right) = \begin{bmatrix} u &amp; v &amp; w \end{bmatrix}^{T} = N_{I}\mathbf{u}_{I}
+
+\]</div><span class="equation-number">(26.22)</span></div>
+<p>The solid uses the same interface shape functions as the fluid here. With unit normal <span class="math notranslate nohighlight">\(\mathbf{n =}\begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}^{T}\)</span>, the normal displacement <span class="math notranslate nohighlight">\(u_{n}\left( \mathbf{x} \right)\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u_{n}\left( \mathbf{x} \right) = \begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}\begin{bmatrix} u(\mathbf{x}) \\ v(\mathbf{x}) \\ w(\mathbf{x}) \end{bmatrix} = \begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}N_{I}\begin{bmatrix} u_{I} \\ v_{I} \\ w_{I} \end{bmatrix} = {\widetilde{\mathbf{N}}}_{I}\mathbf{u}_{I}
+
+\]</div><span class="equation-number">(26.23)</span></div>
+<p>In the fluid equation (26.17), solid motion contributes the load</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}{\ddot{u}}_{n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}{\widetilde{\mathbf{N}}}_{J}d\Gamma}{\ddot{\mathbf{u}}}_{J} = - \rho\mathbf{S}_{IJ}{\ddot{\mathbf{u}}}_{J}
+
+\]</div><span class="equation-number">(26.24)</span></div>
+<p>Conversely, in the solid equation (26.21), fluid pressure contributes the load</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F}_{I} = \begin{bmatrix} F_{xI} \\ F_{yI} \\ F_{zI} \end{bmatrix} = \int_{\Gamma}^{}{N_{I}\mathbf{n}pd\Gamma} = \int_{\Gamma}^{}{{\widetilde{\mathbf{N}}}_{I}^{T}N_{J}d\Gamma}p_{J} = \mathbf{S}_{IJ}^{T}p_{J}
+
+\]</div><span class="equation-number">(26.25)</span></div>
+<p>The coupled equations are therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{F}_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.26)</span></div>
+<p>For earthquake analysis, with <span class="math notranslate nohighlight">\(\mathbf{F}_{p}\mathbf{= 0}\)</span> and motion <span class="math notranslate nohighlight">\(\mathbf{u}^{r}\)</span> relative to ground motion <span class="math notranslate nohighlight">\({\ddot{u}}_{g}\)</span>, use</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{r} = \mathbf{u - r}u_{g}
+
+\]</div><span class="equation-number">(26.27)</span></div>
+<p>The relative-motion equations under seismic excitation are therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{r} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ 0 &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{r} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{r} \\ \mathbf{p} \end{bmatrix} = - \begin{bmatrix} \mathbf{M} \\ \rho\mathbf{S} \end{bmatrix}\mathbf{r}{\ddot{u}}_{g}
+
+\]</div><span class="equation-number">(26.28)</span></div>
+<p>For a fluid-only seismic model, ground excitation acts at interfaces with solids assumed rigid. The governing equation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\lbrack \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \right\rbrack\ddot{\mathbf{p}}\mathbf{+}\mathbf{C}_{i}\dot{\mathbf{p}}\mathbf{+}\mathbf{K}_{p}\mathbf{p} = - \rho\mathbf{Sr}{\ddot{u}}_{g}&#92;)</span></td>
+<td></td>
+<td class="equation-number">(26.29)</td>
+</tr>
+</table>
+</div><p>Remark.</p>
+<div class="theory-table"><table>
+<tr>
+<td>1. The infinite-domain treatment uses a Sommerfeld radiation condition with experimentally determined coefficient <span class="math notranslate nohighlight">&#92;(\beta&#92;)</span> to form added damping. One can use the nonreflecting boundary (26.7) alone, or apply Eq. (26.7) with <span class="math notranslate nohighlight">&#92;(\beta = 1&#92;)</span> at the end of acoustic layers integrated at their midpoints in the propagation direction. Section 26.4 describes the acoustic far field.<br>2. ABAQUS writes the impedance condition in the form <span class="math notranslate nohighlight">&#92;({\dot{u}}_{n} = \frac{1}{k_{1}}\ \dot{p} + \frac{1}{c_{1}}p&#92;)</span>. Comparison using Eq. (26.8) gives <span class="math notranslate nohighlight">&#92;(a = \frac{\rho}{k_{1}},\ b = \frac{\rho}{c_{1}}&#92;)</span> for the present impedance factor.<br>3. An incompressible fluid (<span class="math notranslate nohighlight">&#92;(K \rightarrow \infty&#92;)</span>) satisfies <span class="math notranslate nohighlight">&#92;(\nabla^{2}p = 0&#92;)</span>, giving no fluid mass matrix in the finite element formulation.<br>4. For incompressible fluid (<span class="math notranslate nohighlight">&#92;(K \rightarrow \infty&#92;)</span>) without impedance boundaries, hydrodynamic pressure has neither mass nor damping matrix. The following fluid equations therefore do not support the usual mass-based eigenvalue analysis.<br><div class="numbered-equation"><div class="math notranslate nohighlight">&#92;[\mathbf{K}_{p}\mathbf{p} = \mathbf{F}_{p}&#92;]</div><span class="equation-number">(26.30)</span></div><br>5. The coupled equations also become<br><div class="numbered-equation"><div class="math notranslate nohighlight">&#92;[\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{0} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{F}_{p} \end{bmatrix}&#92;]</div><span class="equation-number">(26.31)</span></div><br>Rearrangement shows that the fluid contributes added mass to the solid system.<br><div class="numbered-equation"><div class="math notranslate nohighlight">&#92;[(\mathbf{M} + \rho\mathbf{S}^{T}\mathbf{K}_{p}^{- 1}\mathbf{S})\ddot{\mathbf{u}} + \mathbf{C}\dot{\mathbf{u}} + \mathbf{Ku} = \mathbf{F} + \mathbf{S}^{T}\mathbf{K}_{p}^{- 1}\mathbf{F}_{p}&#92;]</div><span class="equation-number">(26.32)</span></div></td>
+</tr>
+</table>
+</div></section>
+<section id="nonconforming-interface-meshes">
+<span id="262-nonconforming-interface-meshes"></span><h2>26.2 Nonconforming Interface Meshes<a class="headerlink" href="#nonconforming-interface-meshes" title="Link to this heading"></a></h2>
+<p>Equations (26.22)–(26.28) assume coincident solid and fluid meshes at the interface. Independently modeled domains often have nonmatching meshes. One may (1) integrate the distinct shape functions or (2) introduce constraints.</p>
+<section id="using-distinct-shape-functions-integration-of-a-nonsmooth-function">
+<span id="2621-using-distinct-shape-functions-integration-of-a-nonsmooth-function"></span><h3>26.2.1 Using distinct shape functions (integration of a nonsmooth function)<a class="headerlink" href="#using-distinct-shape-functions-integration-of-a-nonsmooth-function" title="Link to this heading"></a></h3>
+<p>Denote the solid shape functions by <span class="math notranslate nohighlight">\(N_{I}^{s}\)</span>, distinguishing them from Eqs. (26.22)–(26.28). Repeating that derivation changes only the coupling matrix S:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{S}_{IJ} = \int_{\Gamma}^{}{N_{I}{\widetilde{\mathbf{N}}}_{J}^{s}d\Gamma}
+
+\]</div><span class="equation-number">(26.33)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(N_{I}\)</span> is the fluid interface shape function and <span class="math notranslate nohighlight">\({\widetilde{\mathbf{N}}}_{J}^{s} = \begin{bmatrix} n_{x} &amp; n_{y} &amp; n_{z} \end{bmatrix}N_{J}^{s}\)</span> the solid interface shape function multiplied by the direction vector. Integrate over the interface. Each side has piecewise continuous shape functions; their product is piecewise continuous but generally nonsmooth. Use higher integration accuracy. The present method integrates over individual fluid-side faces, using five points for a two-node edge, 5 × 5 Gauss–Legendre points for a four-node face, and twelve points for a triangular face.</p>
+</section>
+<section id="using-constraints">
+<span id="2622-using-constraints"></span><h3>26.2.2 Using constraints<a class="headerlink" href="#using-constraints" title="Link to this heading"></a></h3>
+<p>Create an internal normal displacement DOF for each fluid interface pressure node, then constrain it to the solid interface DOFs. The fluid-side normal displacement DOFs <span class="math notranslate nohighlight">\(u_{I}^{n}\)</span> give the following contribution of solid motion to the fluid load.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{I}^{e} = \int_{\Gamma}^{}{N_{I}\frac{\partial p}{\partial n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}{\ddot{u}}_{n}d\Gamma} = - \rho\int_{\Gamma}^{}{N_{I}N_{J}d\Gamma}{\ddot{u}}_{nJ} = - \rho Q_{IJ}{\ddot{u}}_{nJ}
+
+\]</div><span class="equation-number">(26.34)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(N_{I}\)</span> is the fluid interface shape function. Fluid pressure contributes the following load to the solid.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F_{nI} = \int_{\Gamma}^{}{N_{I}pd\Gamma} = \int_{\Gamma}^{}{N_{I}N_{J}d\Gamma}p_{J} = Q_{IJ}p_{J}
+
+\]</div><span class="equation-number">(26.35)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(F_{nI}\)</span> is the fluid pressure contribution, a normal interface load on the solid. The equations including the fluid and its interface are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{0} &amp; \mathbf{0} \\ \rho\mathbf{Q} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{n} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{0} &amp; \mathbf{0} \\ 0 &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{n} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{0} &amp; \mathbf{-}\mathbf{Q}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{n} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{F}_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.36)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{Q =}\lbrack Q_{IJ}\rbrack\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{Q}^{T}\mathbf{= Q}\)</span> is symmetric. The transpose <span class="math notranslate nohighlight">\(\mathbf{Q}^{T}\)</span> retains the preceding notation. The full system is therefore</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \rho\mathbf{Q} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ {\ddot{\mathbf{u}}}^{n} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ 0 &amp; \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ {\dot{\mathbf{u}}}^{n} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-}\mathbf{Q}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{u}^{n} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{0} \\ \mathbf{F}_{p} \end{bmatrix}&#92;)</span></td>
+<td></td>
+<td class="equation-number">(26.37)</td>
+</tr>
+</table>
+</div><p>and must also satisfy the constraints</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(26.38)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{u}^{n} = \left\lbrack u_{I}^{n} \right\rbrack^{T}\)</span> and T is the constraint matrix. Construct it from</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u_{I}^{n} = \begin{bmatrix} n_{Ix} &amp; n_{Iy} &amp; n_{Iz} \end{bmatrix}\begin{bmatrix} u(\mathbf{x}) \\ v(\mathbf{x}) \\ w(\mathbf{x}) \end{bmatrix} = \begin{bmatrix} n_{Ix} &amp; n_{Iy} &amp; n_{Iz} \end{bmatrix}N_{J}^{s}\left( \mathbf{r} \right)\begin{bmatrix} u_{J} \\ v_{J} \\ w_{J} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.39)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{n}_{I}\mathbf{=}\begin{bmatrix} n_{Ix} &amp; n_{Iy} &amp; n_{Iz} \end{bmatrix}^{T}\)</span> is the normal at I, <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> the position where fluid pressure is defined, <span class="math notranslate nohighlight">\(N_{J}^{s}\)</span> the solid face shape functions, and <span class="math notranslate nohighlight">\(\begin{bmatrix} u_{J} &amp; v_{J} &amp; w_{J} \end{bmatrix}^{T}\)</span> the nodal DOFs of the solid face connected to I. In expanded form,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+u_{I}^{n} = \begin{bmatrix} n_{Ix}N_{1} &amp; n_{Iy}N_{1} &amp; n_{Iz}N_{1} &amp; n_{Ix}N_{2} &amp; n_{Iy}N_{2} &amp; n_{Iz}N_{2} &amp; \ldots \end{bmatrix}\left\lbrack \begin{array}{r} \begin{array}{r} \begin{matrix} u_{1} \\ v_{1} \\ w_{1} \end{matrix} \\ \begin{matrix} u_{2} \\ v_{2} \\ w_{2} \end{matrix} \end{array} \\ \begin{matrix}  \\  \vdots \\  \end{matrix} \end{array} \right\rbrack
+
+\]</div><span class="equation-number">(26.40)</span></div>
+<p>For a seismic analysis without applied fluid load (<span class="math notranslate nohighlight">\(\mathbf{F}_{p}\mathbf{= 0}\)</span>), using <span class="math notranslate nohighlight">\(\mathbf{u}^{r}\)</span> relative to ground motion <span class="math notranslate nohighlight">\({\ddot{u}}_{g}\)</span> gives <span class="math notranslate nohighlight">\(\mathbf{u}^{r} = \mathbf{u - r}u_{g}\)</span>. The relative motion <span class="math notranslate nohighlight">\(\mathbf{u}^{rn}\)</span> corresponding to <span class="math notranslate nohighlight">\(\mathbf{u}^{n}\)</span> can be expressed as <span class="math notranslate nohighlight">\(\mathbf{u}^{rn}\mathbf{=}\mathbf{T}\mathbf{u}^{r}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{u}^{n}\mathbf{=}\mathbf{u}^{rn}\mathbf{+}\mathbf{Tr}u_{g}\)</span>. The relative seismic equations become</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \rho\mathbf{Q} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{r} \\ {\ddot{\mathbf{u}}}^{rn} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ 0 &amp; \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{r} \\ {\dot{\mathbf{u}}}^{rn} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-}\mathbf{Q}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{r} \\ \mathbf{u}^{rn} \\ \mathbf{p} \end{bmatrix} = - \begin{bmatrix} \mathbf{M} \\ \mathbf{0} \\ \rho\mathbf{QT} \end{bmatrix}\mathbf{r}{\ddot{u}}_{g}&#92;)</span></td>
+<td></td>
+<td class="equation-number">(26.41)</td>
+</tr>
+</table>
+</div><p>and must simultaneously satisfy the constraints</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{rn}\mathbf{=}\mathbf{T}\mathbf{u}^{r}
+
+\]</div><span class="equation-number">(26.42)</span></div>
+<p><img alt="" src="../../Theory/media/TM-26/image001.png" /></p>
+<p class="caption-below"><strong>Figure 26.1</strong> Schematic drawings on nodal directors and constraints</p>
+</section>
+</section>
+<section id="eigenmodes-and-modal-analysis">
+<span id="263-eigenmodes-and-modal-analysis"></span><h2>26.3 Eigenmodes and Modal Analysis<a class="headerlink" href="#eigenmodes-and-modal-analysis" title="Link to this heading"></a></h2>
+<section id="fluid">
+<span id="2631-fluid"></span><h3>26.3.1 Fluid<a class="headerlink" href="#fluid" title="Link to this heading"></a></h3>
+<p>For an undamped fluid, define the eigenproblem from the unforced system</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{(}\mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)}\ddot{\mathbf{p}} + \mathbf{K}_{p}\mathbf{p} = \mathbf{0}
+
+\]</div><span class="equation-number">(26.43)</span></div>
+<p>Form and solve the eigenproblem as for a solid.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{p}\mathbf{\phi}_{p} = \lambda\mathbf{(}\mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)}\mathbf{\phi}_{p}\mathbf{\ }
+
+\]</div><span class="equation-number">(26.44)</span></div>
+<p>Define modal mass (modal acoustic inertia) and modal stiffness (modal compressible energy), analogous to a structural system.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(I_{p,r} = \mathbf{\phi}_{p,r}^{T}\left( \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \right)\mathbf{\phi}_{p,r}&#92;)</span></td>
+<td class="equation-number">(26.45)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(C_{p,r} = \mathbf{\phi}_{p,r}^{T}\mathbf{K}_{p}\mathbf{\phi}_{p,r}&#92;)</span></td>
+<td class="equation-number">(26.46)</td>
+</tr>
+</table>
+</div><p>With mass orthogonalization (<span class="math notranslate nohighlight">\(\mathbf{\phi}_{p,s}^{T}\left( \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \right)\mathbf{\phi}_{p,s}\mathbf{=}\delta_{rs})\)</span>), <span class="math notranslate nohighlight">\(I_{p,r} = 1\)</span>. The symmetric system permits the same modal solution procedure as a structure.</p>
+</section>
+<section id="coupled-fluidstructure-system">
+<span id="2632-coupled-fluidstructure-system"></span><h3>26.3.2 Coupled fluid–structure system<a class="headerlink" href="#coupled-fluidstructure-system" title="Link to this heading"></a></h3>
+<p>For the undamped coupled system, the eigenproblem is based on the unforced equations</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.47)</span></div>
+<p>The corresponding eigenproblem is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\mathbf{-}\omega^{2}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix} \right)\begin{bmatrix} \mathbf{\phi}_{u} \\ \mathbf{\phi}_{p} \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.48)</span></div>
+<p>Although a nonsymmetric matrix can have complex eigenvalues, a transformation shows that Eq. (26.48) has real eigenvalues (Abaqus, 2016). Introduce auxiliary variables <span class="math notranslate nohighlight">\(\mathbf{\psi} = \mathbf{\phi}_{u}/\omega^{2}\)</span> and use <span class="math notranslate nohighlight">\(\mathbf{K}_{p}\mathbf{\psi} = \mathbf{K}_{p}\mathbf{\phi}_{p}/\omega^{2}\)</span> to augment the equations:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} &amp; \mathbf{0} \\ \mathbf{-}\mathbf{S} &amp; \mathbf{- (M}_{p}\mathbf{+}\mathbf{M}_{i}\mathbf{)/}\rho &amp; \mathbf{K}_{p}/\rho \\ \mathbf{0} &amp; \mathbf{K}_{p}/\rho &amp; \mathbf{0} \end{bmatrix}\mathbf{-}\omega^{2}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{K}_{p}/\rho \end{bmatrix} \right)\begin{bmatrix} \mathbf{\phi}_{u} \\ \mathbf{\phi}_{p} \\ \mathbf{\ \psi\ } \end{bmatrix} = \begin{bmatrix} \mathbf{0} \\ \mathbf{0} \\ \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.49)</span></div>
+<p>Since <span class="math notranslate nohighlight">\(\mathbf{K}_{p}\)</span> is symmetric, the augmented system mass and stiffness matrices are symmetric, yielding real eigenvalues in this formulation.</p>
+<p>HYFEAST solves Eq. (26.48) directly using ARPACK’s nonsymmetric eigensolver without the transformation (26.49). Define the right and left eigenproblems as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{c}\mathbf{\phi =}\lambda\mathbf{M}_{c}\mathbf{\phi,\ \ }\mathbf{\ }\mathbf{\psi}^{T}\mathbf{K}_{c}\mathbf{=}\lambda\mathbf{\psi}^{T}\mathbf{M}_{c}
+
+\]</div><span class="equation-number">(26.50)</span></div>
+<p>Use the following definitions.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{K}_{c}\mathbf{=}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{T} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\mathbf{,\ \ }\mathbf{M}_{c}\mathbf{=}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\mathbf{\ }&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\phi =}\begin{bmatrix} \mathbf{\phi}_{u} \\ \mathbf{\phi}_{p} \end{bmatrix}\mathbf{,\ }\mathbf{\psi =}\begin{bmatrix} \mathbf{\psi}_{u} \\ \mathbf{\psi}_{p} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(26.51)</td>
+</tr>
+</table>
+</div><p>Solve the eigenproblems and apply biorthogonalization.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\psi}_{r}^{T}\mathbf{M}_{c}\mathbf{\phi}_{s}\mathbf{=}\mathbf{\delta}_{rs}
+
+\]</div><span class="equation-number">(26.52)</span></div>
+<p>Equivalently,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{\psi}_{u,r}^{T}\mathbf{\ } &amp; \mathbf{\psi}_{p,r}^{T}\mathbf{\ \ } \end{bmatrix}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \mathbf{\phi}_{u,r} \\ \mathbf{\phi}_{p,r} \end{bmatrix}\mathbf{=}\mathbf{\delta}_{rs}
+
+\]</div><span class="equation-number">(26.53)</span></div>
+<p>The original coupled fluid–structure equations are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \ddot{\mathbf{u}} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} \dot{\mathbf{u}} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u} \\ \mathbf{p} \end{bmatrix} = \begin{bmatrix} \mathbf{F} \\ \mathbf{F}_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(26.54)</span></div>
+<p>For seismic response relative to ground motion, use relative structural displacements and retain fluid pressure. Inertial loading from ground acceleration appears on the right of Eq. (26.54), giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} {\ddot{\mathbf{u}}}^{r} \\ \ddot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{C} &amp; \mathbf{0} \\ 0 &amp; \mathbf{C}_{i} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}^{r} \\ \dot{\mathbf{p}} \end{bmatrix}\mathbf{+}\begin{bmatrix} \mathbf{K} &amp; \mathbf{-}\mathbf{S}^{\mathbf{T}} \\ \mathbf{0} &amp; \mathbf{K}_{p} \end{bmatrix}\begin{bmatrix} \mathbf{u}^{r} \\ \mathbf{p} \end{bmatrix} = - \begin{bmatrix} \mathbf{M} \\ \rho\mathbf{S} \end{bmatrix}\mathbf{r}{\ddot{u}}_{g}
+
+\]</div><span class="equation-number">(26.55)</span></div>
+<p>Removing rigid ground motion in Eq. (26.55) leaves the same mass and stiffness operators as Eq. (26.54). Thus the left and right modes of Eq. (26.48) remain a basis for relative response. Expand in right eigenvectors, substitute into Eq. (26.55), and project with the corresponding left eigenvectors. Biorthogonal normalization (26.52) and modal damping ratios give the following equation for each modal coordinate.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\overset{¨}{q}}_{r}(t) + 2\omega_{r}\xi_{r}{\overset{˙}{q}}_{r}(t) + \omega_{r}^{2}q_{r}(t) = - \Gamma_{j,r}^{L}{\ddot{u}}_{g}(t)
+
+\]</div><span class="equation-number">(26.56)</span></div>
+<p>The left modal participation factor in Eq. (26.56) measures direct excitation of a mode by the ground-acceleration load pattern. With the normalization in Eq. (26.52), it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Gamma_{j,r}^{L} = \mathbf{\psi}_{r}^{T}\mathbf{M}_{c}\mathbf{r}_{c,j}\mathbf{=}\begin{bmatrix} \mathbf{\psi}_{u,r}^{T}\mathbf{\ } &amp; \mathbf{\psi}_{p,r}^{T}\mathbf{\ \ } \end{bmatrix}\begin{bmatrix} \mathbf{M} &amp; \mathbf{0} \\ \rho\mathbf{S} &amp; \mathbf{M}_{p}\mathbf{+}\mathbf{M}_{i} \end{bmatrix}\begin{bmatrix} \mathbf{r}_{j} \\ \mathbf{0} \end{bmatrix}\mathbf{=}\mathbf{\psi}_{u,r}^{T}\mathbf{M}\mathbf{r}_{j}\mathbf{+}\mathbf{\psi}_{p,r}^{T}\rho\mathbf{S}\mathbf{r}_{j}
+
+\]</div><span class="equation-number">(26.57)</span></div>
+<p>Equation (26.57) shows how the left eigenvector projects ground-acceleration loading into modal coordinates. The load pattern <span class="math notranslate nohighlight">\(\mathbf{s}_{j} = \mathbf{M}_{c}\mathbf{r}_{c,j}\)</span> is the coupled mass matrix times the influence vector in the excitation direction. In the nonsymmetric system, left eigenvectors determine excitation and right eigenvectors recover physical response.</p>
+<p>Within a frequency band, use the modal participation ratio (MPR), the relative magnitude of the left participation factor, to screen weakly excited modes.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{MPR}_{j,r} = \frac{\left| \Gamma_{j,r}^{L} \right|}{\max_{m \in M_{b}}\left| \Gamma_{j,m}^{L} \right|\mathbf{\ }}\mathbf{=}\frac{\left| \mathbf{\psi}_{r}^{T}\mathbf{s}_{j} \right|}{\max_{m \in M_{b}}\left| \mathbf{\psi}_{m}^{T}\mathbf{s}_{j} \right|\mathbf{\ }}\mathbf{\ \ }
+
+\]</div><span class="equation-number">(26.58)</span></div>
+<p>The denominator of Eq. (26.58) is the largest absolute left participation factor in each direction among candidate modes in the frequency band before filtering. Compare MPR values only for the same coordinate units and left/right normalization. It measures relative excitation, with no interpretation as a physical mass fraction or a bound on response error. Generalized effective modal mass can be defined algebraically for nonsymmetric systems, but individual contributions may have either sign and partial sums need not increase monotonically. Accordingly, cumulative EMMR is not used for truncation, nor is MPR accumulated. Report the band and candidate set because they determine the denominator.</p>
+</section>
+<section id="identifying-sloshing-modes">
+<span id="2633-identifying-sloshing-modes"></span><h3>26.3.3 Identifying sloshing modes<a class="headerlink" href="#identifying-sloshing-modes" title="Link to this heading"></a></h3>
+<p>In coupled systems with free-surface gravity restoration, different modal damping ratios may be assigned to convective and other modes. To classify modes without visual inspection, evaluate the free-surface share of total stored energy from the recovered right eigenvector.</p>
+<p>Sum elastic and stored energy from active elements and conservative constraints once. Sum free-surface energy over all active AcousticImpedance surfaces with positive restoring terms. A gravity free surface uses a = 1/g and b = 0. The damping term b stores no energy. At a common modal amplitude, the maximum stored energies are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{V,r} = \sum_{e\mathcal{\in E}}^{}ESE_{e,r} + \sum_{c\mathcal{\in C}}^{}E_{c,r},\quad E_{fs,r} = \frac{1}{2}\int_{\Gamma_{f}}^{}\frac{p_{r}^{2}}{\rho_{f}g}\, d\Gamma
+
+\]</div><span class="equation-number">(26.59)</span></div>
+<p>The first value in Eq. (26.59) is ALLESE and the second FSE. Total energy includes structural elastic energy, acoustic compression energy, and storage in conservative constraints including the free surface. An ideal fluid–structure link transfers energy between domains and adds no separate stored energy. Sum physical contributions from elements and constraints; the quadratic form of the nonsymmetric global stiffness is unsuitable as a physical energy.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+r_{fs,r} = \frac{E_{fs,r}}{E_{V,r}} = \frac{FSE_{r}}{ALLESE_{r}}
+
+\]</div><span class="equation-number">(26.60)</span></div>
+<p>The numerator and denominator in Eq. (26.60) are quadratic in the same right eigenvector. The ratio is invariant under sign and uniform scaling. Classify a mode as Sloshing when the ratio meets or exceeds the user threshold, otherwise as Non-sloshing. The latter designation means only that its free-surface energy share lies below the threshold; it need not be an impulsive mode.</p>
+<p>In modal analysis using *Modal, …, ByType, assign the specified damping to each class. The Sloshing row sets both the threshold and the sloshing damping ratio. The Default row sets damping for the remaining classifiable modes.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\xi_{r} = \left\{ \begin{matrix} \xi_{S}, &amp; \text{Sloshing}, \\ \xi_{N}, &amp; \text{Non-sloshing} \end{matrix} \right.
+
+\]</div><span class="equation-number">(26.61)</span></div>
+<p>The two damping ratios in Eq. (26.61) come from the Sloshing and Default rows. Assign them to the final basis used by the analysis. With frequency filtering or a reduced basis, reevaluate Eqs. (26.59) and (26.60) on the returned basis rather than matching mode numbers to an earlier analysis.</p>
+</section>
+</section>
+<section id="acoustic-far-field">
+<span id="264-acoustic-far-field"></span><h2>26.4 Acoustic Far Field<a class="headerlink" href="#acoustic-far-field" title="Link to this heading"></a></h2>
+<p>An acoustic far field is a homogeneous fluid extending to infinity along one axis. Nonreflecting condition (26.7) alone does not absorb evanescent waves and must be placed sufficiently far from the structure. The acoustic far field stacks midpoint-integrated layers in the propagation direction and terminates them with Eq. (26.7) at <span class="math notranslate nohighlight">\(\beta = 1\)</span>. The layers absorb evanescent waves and the terminal condition absorbs propagating acoustic waves. This applies the Simple PMDL of TM-27 to pressure, with Eq. (26.7) corresponding to a solid viscous boundary. Midpoint integration in the propagation direction characterizes PMDL layers. Simple PMDL uses real layer thicknesses in place of complex ones.</p>
+<p>Integrate a layer at one midpoint in the propagation direction and as an ordinary acoustic element transversely. Rather than creating individual elements, AcousticFarField combines the layers and termination in one superelement constraint (<strong class="tm-ref">Figure 26.2</strong>). Only inlet grid pressures <span class="math notranslate nohighlight">\(\mathbf{p}_{b}\)</span> are shared with the near field. Interior and terminal pressures <span class="math notranslate nohighlight">\(\mathbf{p}_{e}\)</span> are internal DOFs owned by the constraint.</p>
+<p><img alt="" src="../../Theory/media/TM-26/image002.png" /></p>
+<p class="caption-below"><strong>Figure 26.2</strong> Acoustic far field represented as a super element</p>
+<section id="layer-reflection-coefficient">
+<span id="2641-layer-reflection-coefficient"></span><h3>26.4.1 Layer reflection coefficient<a class="headerlink" href="#layer-reflection-coefficient" title="Link to this heading"></a></h3>
+<p>Let the local <span class="math notranslate nohighlight">\(x\)</span> axis be the propagation direction and <span class="math notranslate nohighlight">\(y\)</span> transverse. Seek a solution of Eq. (26.1) in the form</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(x,y,t) = \widetilde{p}(x)\, e^{- i(k_{2}y - \omega t)},\quad\quad k_{1}^{2} + k_{2}^{2} = \left( \frac{\omega}{c} \right)^{2}
+
+\]</div><span class="equation-number">(26.62)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(k_{1}\)</span> and <span class="math notranslate nohighlight">\(k_{2}\)</span> are the longitudinal and transverse wavenumbers. The value <span class="math notranslate nohighlight">\(k_{1}\)</span> is positive real for a propagating wave and has negative imaginary part for an evanescent wave. With transverse finite element discretization replace <span class="math notranslate nohighlight">\(k_{2}^{2}\)</span> by the generalized eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span> of the assembled one-dimensional matrices <span class="math notranslate nohighlight">\(\mathbf{K}_{T}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{M}_{T}\)</span>. Thus <span class="math notranslate nohighlight">\(\mathbf{K}_{T}\mathbf{\phi} = \lambda\mathbf{M}_{T}\mathbf{\phi}\)</span> and <span class="math notranslate nohighlight">\(k_{1}^{2} = (\omega/c)^{2} - \lambda\)</span>, and the relations below apply mode by mode. With a free surface, <span class="math notranslate nohighlight">\(\mathbf{K}_{T}\)</span> includes the term <span class="math notranslate nohighlight">\(- \omega^{2}/g\)</span> at the surface node. A solution <span class="math notranslate nohighlight">\(\widetilde{p} = Ae^{- ik_{1}x}\)</span> traveling only in direction <span class="math notranslate nohighlight">\(+ x\)</span> satisfies the following at boundary <span class="math notranslate nohighlight">\(x = x_{0}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{d\widetilde{p}}{dx}(x_{0}) + K_{exact}\,\widetilde{p}(x_{0}) = 0,\quad\quad K_{exact} = ik_{1}
+
+\]</div><span class="equation-number">(26.63)</span></div>
+<p>Discretize one layer between <span class="math notranslate nohighlight">\(x_{0}\)</span> and <span class="math notranslate nohighlight">\(x_{1} = x_{0} + L\)</span> with linear shape functions and midpoint integration along propagation. Here <span class="math notranslate nohighlight">\(K_{1}\)</span> is the stiffness exerted at <span class="math notranslate nohighlight">\(x_{1}\)</span> by the region beyond <span class="math notranslate nohighlight">\(x_{1}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} K_{0}{\widetilde{p}}_{0} \\ 0 \end{bmatrix} = \begin{bmatrix} a &amp; b \\ b &amp; a \end{bmatrix}\begin{bmatrix} {\widetilde{p}}_{0} \\ {\widetilde{p}}_{1} \end{bmatrix} + \begin{bmatrix} 0 \\ K_{1}{\widetilde{p}}_{1} \end{bmatrix},\quad\quad a = \frac{1}{L} - \frac{k_{1}^{2}L}{4},\quad b = - \frac{1}{L} - \frac{k_{1}^{2}L}{4}
+
+\]</div><span class="equation-number">(26.64)</span></div>
+<p>Eliminating <span class="math notranslate nohighlight">\({\widetilde{p}}_{1}\)</span> gives <span class="math notranslate nohighlight">\(K_{0} = a - b^{2}/(a + K_{1})\)</span>. Since <span class="math notranslate nohighlight">\(a^{2} - b^{2} = K_{exact}^{2}\)</span>, <span class="math notranslate nohighlight">\(K_{1} = K_{exact}\)</span> implies <span class="math notranslate nohighlight">\(K_{0} = K_{exact}\)</span>. Thus the layer transmits the exact half-space stiffness for any length <span class="math notranslate nohighlight">\(L\)</span>. This requires midpoint integration of all terms along propagation, including mass, transverse stiffness, and boundary matrices on longitudinal faces such as the free surface. Lumped mass changes <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> in Eq. (26.64), invalidating <span class="math notranslate nohighlight">\(a^{2} - b^{2} = K_{exact}^{2}\)</span>. For <span class="math notranslate nohighlight">\(n\)</span> layers and a terminal condition, the reflection coefficient follows by the derivation of TM-27, Eqs. (27.294)–(27.302):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R = R_{n + 1}\prod_{j = 1}^{n}{\frac{a_{j} - K_{exact}}{a_{j} + K_{exact}},}\quad\quad R_{n + 1} = \frac{K_{exact} - K_{n + 1}}{K_{exact} + K_{n + 1}}
+
+\]</div><span class="equation-number">(26.65)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(a_{j}\)</span> is <span class="math notranslate nohighlight">\(a\)</span> calculated from length <span class="math notranslate nohighlight">\(L_{j}\)</span> of layer <span class="math notranslate nohighlight">\(j\)</span>, and <span class="math notranslate nohighlight">\(K_{n + 1}\)</span> is terminal stiffness. For an evanescent wave, <span class="math notranslate nohighlight">\(k_{1} = - i\kappa\)</span> <span class="math notranslate nohighlight">\((\kappa &gt; 0)\)</span> and <span class="math notranslate nohighlight">\(K_{exact} = \kappa\)</span>, giving the layer factor</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{a_{j} - K_{exact}}{a_{j} + K_{exact}} = \left( \frac{1 - \kappa L_{j}/2}{1 + \kappa L_{j}/2} \right)^{2}
+
+\]</div><span class="equation-number">(26.66)</span></div>
+<p>This factor lies between zero and one and vanishes at <span class="math notranslate nohighlight">\(L_{j} = 2/\kappa\)</span>. Different layer lengths can therefore absorb different decay rates. For a propagating wave, <span class="math notranslate nohighlight">\(k_{1}\)</span> is real and each layer factor has unit magnitude, transmitting the wave without reflection. The terminal condition (26.7) absorbs propagating waves. For <span class="math notranslate nohighlight">\(\beta = 1\)</span> it is <span class="math notranslate nohighlight">\(K_{n + 1} = i\omega/c\)</span> in frequency space. For incidence angle <span class="math notranslate nohighlight">\(\theta\)</span> <span class="math notranslate nohighlight">\((k_{1} = (\omega/c)\cos\theta)\)</span>, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{n + 1} = \frac{\cos\theta - 1}{\cos\theta + 1}
+
+\]</div><span class="equation-number">(26.67)</span></div>
+<p>Reflection vanishes at normal incidence and increases with incidence angle. The terminal condition alone reflects evanescent waves fully with <span class="math notranslate nohighlight">\(|R_{n + 1}| = 1\)</span>, requiring a remote boundary. Midpoint layers attenuate them and permit a closer boundary. Equation (26.67) concerns acoustic waves with <span class="math notranslate nohighlight">\(0 &lt; k_{1} \leq \omega/c\)</span>. A free surface also supports a gravity-wave mode with <span class="math notranslate nohighlight">\(\lambda &lt; 0\)</span>. For this mode <span class="math notranslate nohighlight">\(k_{1} &gt; \omega/c\)</span>, so <span class="math notranslate nohighlight">\(R_{n + 1} = (k_{1} - \omega/c)/(k_{1} + \omega/c)\)</span> in Eq. (26.65) is near one. The termination <span class="math notranslate nohighlight">\(\beta = 1\)</span> thus reflects almost all of this surface wave. At depth <span class="math notranslate nohighlight">\(H\)</span> its phase speed <span class="math notranslate nohighlight">\(c_{s} = \omega/k_{1}\)</span> is at most <span class="math notranslate nohighlight">\(\sqrt{gH}\)</span>, giving <span class="math notranslate nohighlight">\(R_{n + 1} = (c - c_{s})/(c + c_{s})\)</span>. For water 100 m deep, <span class="math notranslate nohighlight">\(R_{n + 1} \geq 0.958\)</span>. Since the propagation speed is also at most <span class="math notranslate nohighlight">\(\sqrt{gH}\)</span>, use a far-field length of at least <span class="math notranslate nohighlight">\(\sqrt{gH}\, T/2\)</span> to prevent a reflection from returning to the inlet during analysis time <span class="math notranslate nohighlight">\(T\)</span>.</p>
+</section>
+<section id="element-matrices">
+<span id="2642-element-matrices"></span><h3>26.4.2 Element matrices<a class="headerlink" href="#element-matrices" title="Link to this heading"></a></h3>
+<p>Start with a four-node acoustic rectangle or eight-node rectangular brick. Integrate Eqs. (26.15) and (26.16) at one midpoint in selected directions and exactly in the others. The two-dimensional variants are Mx, My, Mxy; the three-dimensional variants are Mx, My, Mz, Mxy, Mxz, Myz, Mxyz. The names identify midpoint directions. Opposite a near-field face, integrate at the midpoint normal to that face. At edges or corners where two or three faces meet, use midpoint integration in all corresponding directions (<strong class="tm-ref">Figure 26.3</strong>). Impose Eq. (26.7) with <span class="math notranslate nohighlight">\(\beta = 1\)</span> on the outer boundary.</p>
+<p><img alt="" src="../../Theory/media/TM-26/image003.png" /></p>
+<p class="caption-below"><strong>Figure 26.3</strong> Placement of midpoint integrated acoustic elements: (a) two-dimensional model, (b) three-dimensional quarter model</p>
+<p>For an element with edge lengths <span class="math notranslate nohighlight">\(h_{x}\)</span>, <span class="math notranslate nohighlight">\(h_{y}\)</span>, and <span class="math notranslate nohighlight">\(h_{z}\)</span>, let the local coordinates of node <span class="math notranslate nohighlight">\(I\)</span> be <span class="math notranslate nohighlight">\((x_{I},y_{I},z_{I})\)</span>. For direction <span class="math notranslate nohighlight">\(d\)</span> <span class="math notranslate nohighlight">\((d = x,y,z)\)</span>, define the coefficients for nodes <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(J\)</span> as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mu_{d}(I,J) = \left\{ \begin{matrix} 1/4, &amp; midpoint \\ 1/3, &amp; d_{I} = d_{J} \\ 1/6, &amp; d_{I} \neq d_{J} \end{matrix} \right.\ ,\quad\quad\sigma_{d}(I,J) = \left\{ \begin{matrix} 1, &amp; d_{I} = d_{J} \\  - 1, &amp; d_{I} \neq d_{J} \end{matrix} \right.
+
+\]</div><span class="equation-number">(26.68)</span></div>
+<p>The first case of <span class="math notranslate nohighlight">\(\mu_{d}\)</span> applies to midpoint integration in direction <span class="math notranslate nohighlight">\(d\)</span>. For thickness <span class="math notranslate nohighlight">\(t\)</span> in two dimensions, the element matrix components are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{IJ}^{e} = \frac{t\, h_{x}h_{y}}{c^{2}}\,\mu_{x}\mu_{y},\quad\quad K_{IJ}^{e} = t\, h_{x}h_{y}\left( \frac{\sigma_{x}\mu_{y}}{h_{x}^{2}} + \frac{\mu_{x}\sigma_{y}}{h_{y}^{2}} \right)
+
+\]</div><span class="equation-number">(26.69)</span></div>
+<p>In three dimensions the components are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{IJ}^{e} = \frac{h_{x}h_{y}h_{z}}{c^{2}}\,\mu_{x}\mu_{y}\mu_{z},\quad\quad K_{IJ}^{e} = h_{x}h_{y}h_{z}\left( \frac{\sigma_{x}\mu_{y}\mu_{z}}{h_{x}^{2}} + \frac{\mu_{x}\sigma_{y}\mu_{z}}{h_{y}^{2}} + \frac{\mu_{x}\mu_{y}\sigma_{z}}{h_{z}^{2}} \right)
+
+\]</div><span class="equation-number">(26.70)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mu_{d}\)</span> and <span class="math notranslate nohighlight">\(\sigma_{d}\)</span> are evaluated for <span class="math notranslate nohighlight">\((I,J)\)</span>. With no midpoint directions the matrices are those of an ordinary acoustic element. For two-dimensional nodes ordered <span class="math notranslate nohighlight">\((0,0)\)</span>, <span class="math notranslate nohighlight">\((h_{x},0)\)</span>, <span class="math notranslate nohighlight">\((h_{x},h_{y})\)</span>, <span class="math notranslate nohighlight">\((0,h_{y})\)</span>, the Mx matrices are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{x}^{e} = \frac{t\, h_{x}h_{y}}{24c^{2}}\begin{bmatrix} 2 &amp; 2 &amp; 1 &amp; 1 \\ 2 &amp; 2 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 2 &amp; 2 \\ 1 &amp; 1 &amp; 2 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.71)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{x}^{e} = \frac{t\, h_{y}}{6h_{x}}\begin{bmatrix} 2 &amp; - 2 &amp; - 1 &amp; 1 \\  - 2 &amp; 2 &amp; 1 &amp; - 1 \\  - 1 &amp; 1 &amp; 2 &amp; - 2 \\ 1 &amp; - 1 &amp; - 2 &amp; 2 \end{bmatrix} + \frac{t\, h_{x}}{4h_{y}}\begin{bmatrix} 1 &amp; 1 &amp; - 1 &amp; - 1 \\ 1 &amp; 1 &amp; - 1 &amp; - 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.72)</span></div>
+<p>The My matrices are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{y}^{e} = \frac{t\, h_{x}h_{y}}{24c^{2}}\begin{bmatrix} 2 &amp; 1 &amp; 1 &amp; 2 \\ 1 &amp; 2 &amp; 2 &amp; 1 \\ 1 &amp; 2 &amp; 2 &amp; 1 \\ 2 &amp; 1 &amp; 1 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.73)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{y}^{e} = \frac{t\, h_{y}}{4h_{x}}\begin{bmatrix} 1 &amp; - 1 &amp; - 1 &amp; 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\ 1 &amp; - 1 &amp; - 1 &amp; 1 \end{bmatrix} + \frac{t\, h_{x}}{6h_{y}}\begin{bmatrix} 2 &amp; 1 &amp; - 1 &amp; - 2 \\ 1 &amp; 2 &amp; - 2 &amp; - 1 \\  - 1 &amp; - 2 &amp; 2 &amp; 1 \\  - 2 &amp; - 1 &amp; 1 &amp; 2 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.74)</span></div>
+<p>The Mxy matrices are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}_{xy}^{e} = \frac{t\, h_{x}h_{y}}{16c^{2}}\begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.75)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{xy}^{e} = \frac{t\, h_{y}}{4h_{x}}\begin{bmatrix} 1 &amp; - 1 &amp; - 1 &amp; 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\  - 1 &amp; 1 &amp; 1 &amp; - 1 \\ 1 &amp; - 1 &amp; - 1 &amp; 1 \end{bmatrix} + \frac{t\, h_{x}}{4h_{y}}\begin{bmatrix} 1 &amp; 1 &amp; - 1 &amp; - 1 \\ 1 &amp; 1 &amp; - 1 &amp; - 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \\  - 1 &amp; - 1 &amp; 1 &amp; 1 \end{bmatrix}
+
+\]</div><span class="equation-number">(26.76)</span></div>
+<p>For Mx, the mass coefficient <span class="math notranslate nohighlight">\(h_{x}/4\)</span> and stiffness coefficient <span class="math notranslate nohighlight">\(\pm 1/h_{x}\)</span> in direction <span class="math notranslate nohighlight">\(x\)</span> are the propagation components in <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> of Eq. (26.64). Both <span class="math notranslate nohighlight">\(\mathbf{M}_{xy}^{e}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{K}_{xy}^{e}\)</span> vanish for the hourglass mode with nodal pressures <span class="math notranslate nohighlight">\((1, - 1,1, - 1)\)</span>. With lumped mass, distribute element mass <span class="math notranslate nohighlight">\(t\, h_{x}h_{y}/c^{2}\)</span> (<span class="math notranslate nohighlight">\(h_{x}h_{y}h_{z}/c^{2}\)</span> in three dimensions) equally among the diagonal entries at the vertices.</p>
+</section>
+<section id="superelement-construction">
+<span id="2643-superelement-construction"></span><h3>26.4.3 Superelement construction<a class="headerlink" href="#superelement-construction" title="Link to this heading"></a></h3>
+<p>Divide the far field into an orthogonal grid from inlet to radiation boundary and assign one pressure DOF per grid point. Each cell is Mx, My, or Mz with a midpoint only along propagation. Variable grid spacing selects the layer lengths <span class="math notranslate nohighlight">\(L_{j}\)</span> in Eq. (26.65). A matching inlet and near-field mesh share pressure DOFs. For nonmatching grids, constrain each inlet pressure by interpolation from near-field face pressures.</p>
+<p>Assemble boundary contributions as in Eq. (26.19). Let <span class="math notranslate nohighlight">\(\mathbf{G}^{f}\)</span> be the integral of the shape-function product on face <span class="math notranslate nohighlight">\(f\)</span>. The free surface and radiation termination contribute added mass and damping:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}^{f} = \int_{\Gamma^{f}}^{}{\mathbf{N}^{T}\mathbf{N}\, d\Gamma,}\quad\quad\mathbf{M}_{i} = \frac{1}{g}\bigcup_{f \in \Gamma_{s}}^{}{\mathbf{G}^{f},}\quad\quad\mathbf{C}_{i} = \frac{1}{c}\bigcup_{f \in \Gamma_{r}}^{}\mathbf{G}^{f}
+
+\]</div><span class="equation-number">(26.77)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\Gamma_{s}\)</span> is the free surface and <span class="math notranslate nohighlight">\(\Gamma_{r}\)</span> the radiation termination. Each component of <span class="math notranslate nohighlight">\(\mathbf{G}^{f}\)</span> is the product over the face directions of <span class="math notranslate nohighlight">\(\mu_{d}\)</span> from Eq. (26.68). On a longitudinal free surface use midpoint integration in the propagation direction as in the cells. Integrate the perpendicular radiation termination exactly. The quantity <span class="math notranslate nohighlight">\(\mathbf{M}_{i}\)</span> corresponds to <span class="math notranslate nohighlight">\(a = 1/g\)</span> of Eq. (26.6), and <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span> to <span class="math notranslate nohighlight">\(b = 1/c\)</span> in Eq. (26.7) for <span class="math notranslate nohighlight">\(\beta = 1\)</span>. Use Eq. (26.3) for zero-pressure faces and zero flux in Eq. (26.17) on unspecified side walls and the bottom.</p>
+<p>At a structural interface assemble coupling matrix <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> from Eqs. (26.24) and (26.25). For nonmatching structural nodes and fluid grid points, obtain <span class="math notranslate nohighlight">\(\mathbf{S}\)</span> by one of two methods. First, project fluid-face integration points onto the structure and integrate as in Eq. (26.33). Second, substitute <span class="math notranslate nohighlight">\(\mathbf{u}^{n} = \mathbf{Tu}\)</span> from Eq. (26.38) and use <span class="math notranslate nohighlight">\(\mathbf{S} = \mathbf{QT}\)</span> after eliminating <span class="math notranslate nohighlight">\(\mathbf{u}^{n}\)</span>. Here <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span> is the matrix of Eq. (26.34), and <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> contains shape functions at structural projections of the grid points (Eq. (26.40)). In the far field, <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span> uses the same integration as <span class="math notranslate nohighlight">\(\mathbf{G}^{f}\)</span> in Eq. (26.77), including midpoint integration along longitudinal faces. The first method uses Gauss integration at projected structural points.</p>
+<p>For the coupled system with far field, use the pressure, coupling matrix, and fluid matrices below in Eq. (26.26).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{p} = \begin{bmatrix} \mathbf{p}_{b} \\ \mathbf{p}_{e} \end{bmatrix},\quad\quad\mathbf{S} = \begin{bmatrix} \mathbf{S}_{b} \\ \mathbf{S}_{e} \end{bmatrix},\quad\quad\mathbf{M}_{p} = \bigcup_{e}^{}{\mathbf{M}^{e},}\quad\quad\mathbf{K}_{p} = \bigcup_{e}^{}\mathbf{K}^{e}
+
+\]</div><span class="equation-number">(26.78)</span></div>
+<p>The matrices <span class="math notranslate nohighlight">\(\mathbf{M}_{i}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span> are from Eq. (26.77). Rows for inlet pressures <span class="math notranslate nohighlight">\(\mathbf{p}_{b}\)</span> also receive contributions from near-field acoustic elements sharing the inlet. The solver retains <span class="math notranslate nohighlight">\(\mathbf{p}_{e}\)</span> in the same system as the structural displacements and near-field pressures, without static condensation.</p>
+<p>For relative-motion seismic loading, apply the coupling load <span class="math notranslate nohighlight">\(- \rho\mathbf{Sr}{\ddot{u}}_{g}\)</span> to the pressure rows as in Eq. (26.28). At rigid walls moving with the ground apply the load from Eq. (26.29), distributing the normal-acceleration contribution equally by tributary face area to the vertices.</p>
+<p>For natural frequencies, omit <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span> at the radiation termination and solve Eq. (26.48). Direct time integration uses the full equations including <span class="math notranslate nohighlight">\(\mathbf{C}_{i}\)</span>. Fluid Rayleigh damping may apply only to the cell matrices <span class="math notranslate nohighlight">\(\bigcup_{e}^{}\mathbf{M}^{e}\)</span> and <span class="math notranslate nohighlight">\(\bigcup_{e}^{}\mathbf{K}^{e}\)</span> or to the entire coupled matrix including free-surface and structural coupling terms.</p>
+</section>
+</section>
+<section id="elements-and-boundary-conditions">
+<span id="265-elements-and-boundary-conditions"></span><h2>26.5 Elements and Boundary Conditions<a class="headerlink" href="#elements-and-boundary-conditions" title="Link to this heading"></a></h2>
+<p>Available elements are</p>
+<ul class="simple">
+<li><p><strong>Acoustic continuum element</strong></p>
+<ul>
+<li><p>AC2D3: two-dimensional three-node triangle</p></li>
+<li><p>AC2D4: two-dimensional four-node quadrilateral</p></li>
+<li><p>AC3D4: three-dimensional four-node tetrahedron</p></li>
+<li><p>AC3D6: three-dimensional six-node prism</p></li>
+<li><p>AC3D8: three-dimensional eight-node hexahedron</p></li>
+</ul>
+</li>
+<li><p><strong>Constraints (boundary conditions here)</strong></p>
+<ul>
+<li><p>Support: imposes zero pressure.</p></li>
+<li><p>AcousticImpedance: imposes an impedance boundary.</p></li>
+<li><p>AcousticSolidLink: defines a solid–fluid interface or transforms seismic loading.</p></li>
+<li><p>AcousticFarField: defines a homogeneous acoustic far field extending in one direction and its radiation termination.</p></li>
+</ul>
+</li>
+<li><p><strong>Load</strong></p>
+<ul>
+<li><p>Concentric: applies concentrated flux at a node.</p></li>
+<li><p>Displacement: prescribes nonzero pressure.</p></li>
+<li><p>SurfaceDistributed: applies flux on an element surface.</p></li>
+<li><p>SeismicRelative: applies seismic excitation in a model with AcousticSolidLink and a rigid structure.</p></li>
+</ul>
+</li>
+<li><p><strong>Section</strong></p>
+<ul>
+<li><p>Use a Solid section with an Acoustic material.</p></li>
+</ul>
+</li>
+<li><p><strong>Material</strong></p>
+<ul>
+<li><p>Acoustic: specify bulk modulus and density. An explicit zero bulk modulus is interpreted as infinite, giving an incompressible fluid.</p></li>
+</ul>
+</li>
+</ul>
+<p><strong class="tm-ref">Figure 26.4</strong> shows a dam–reservoir seismic interaction model. Use solid elements for the dam and acoustic elements for the reservoir. Use AcousticImpedance with <span class="math notranslate nohighlight">\(a = 1/g,\ \ b = 0\)</span> at the free surface for sloshing, AcousticImpedance with <span class="math notranslate nohighlight">\(a = 0,\ \ b = \beta/c\)</span> at the far boundary, and AcousticSolidLink at the fluid–solid interface.</p>
+<p><img alt="" src="../../Theory/media/TM-26/image004.png" /></p>
+<p class="caption-below"><strong>Figure 26.4</strong> Fluid-structure interaction analysis of dam</p>
+<p>The reservoir far end may instead use AcousticFarField from Section 26.4. In <strong class="tm-ref">Figure 26.5(a)</strong>, a Port connects the end face of the near-field acoustic elements to the inlet. In (b), the inlet connects directly to the upstream dam face without near-field elements. In (b) specify a Solid boundary on the inlet to couple by Eq. (26.33) or <span class="math notranslate nohighlight">\(\mathbf{S} = \mathbf{QT}\)</span>. AcousticFarField includes its free-surface and radiation conditions.</p>
+<p><img alt="" src="../../Theory/media/TM-26/image005.png" /></p>
+<p class="caption-below"><strong>Figure 26.5</strong> Dam–reservoir model with AcousticFarField: (a) connected to near-field acoustic elements, (b) connected to the dam face</p>
+<p>For nonmatching meshes specify both the fluid and structural surfaces in AcousticSolidLink. Assemble the coupling matrix with UseConstraint or UseIntegration (Section 26.2). Even if the dam is rigid and no solid elements are present, an AcousticSolidLink on the contacting fluid surface is required to apply seismic loading there.</p>
+<p><img alt="" src="../../Theory/media/TM-26/image006.png" /></p>
+<p class="caption-below"><strong>Figure 26.6</strong> Unaligned modeling for Fluid-structure interaction</p>
+<p><img alt="" src="../../Theory/media/TM-26/image007.png" /></p>
+<p class="caption-below"><strong>Figure 26.7</strong> Analysis of dam when rigid assumption</p>
+</section>
+<section id="sensors">
+<span id="266-sensors"></span><h2>26.6 Sensors<a class="headerlink" href="#sensors" title="Link to this heading"></a></h2>
+<p>Displacement-based continuum elements can report directional strain, displacement, velocity, or acceleration at an arbitrary point. An acoustic element reports pressure and its first and second time derivatives, corresponding to displacement, velocity, and acceleration fields. These fields are scalar, and there is no corresponding strain output.</p>
+<p>Find natural coordinates <span class="math notranslate nohighlight">\(\mathbf{r} = (r,s,t)\)</span> from <span class="math notranslate nohighlight">\(\mathbf{x}_{GCS}\)</span> as for a displacement-based solid. The sensor pressure is then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{r}) = \mathbf{N(r)p}
+
+\]</div><span class="equation-number">(26.79)</span></div>
+</section>
+<section id="visual-displacement">
+<span id="267-visual-displacement"></span><h2>26.7 Visual Displacement<a class="headerlink" href="#visual-displacement" title="Link to this heading"></a></h2>
+<p>Nodal displacements are needed to display a deformed shape in postprocessing. HYFEAST calculates a visual displacement. First evaluate acceleration at any point in an element from</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\ddot{\mathbf{u}} = - \frac{1}{\rho}\nabla p = - \frac{1}{\rho}\left\lbrack \ \begin{matrix} \frac{\partial N_{I}}{\partial x}p_{I} \\ \frac{\partial N_{I}}{\partial y}p_{I} \\ \frac{\partial N_{I}}{\partial z}p_{I} \end{matrix} \right\rbrack
+
+\]</div><span class="equation-number">(26.80)</span></div>
+<p>Integration in time gives velocity and displacement. Denoting the pressure time integral by <span class="math notranslate nohighlight">\(\widehat{p}\mathbf{=}\int_{}^{}{pdt}\mathbf{,\ \ \ }\widetilde{p}\mathbf{=}\int_{}^{}{\widehat{p}dt}\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{u}}\mathbf{=}\int_{}^{}{\ddot{\mathbf{u}}dt}\mathbf{=} - \frac{1}{\rho}\left\lbrack \ \begin{matrix} \frac{\partial N_{I}}{\partial x}{\widehat{p}}_{I} \\ \frac{\partial N_{I}}{\partial y}{\widehat{p}}_{I} \\ \frac{\partial N_{I}}{\partial z}{\widehat{p}}_{I} \end{matrix} \right\rbrack\mathbf{,\ \ \ \ \ }\mathbf{u =}\int_{}^{}{\dot{\mathbf{u}}dt}\mathbf{=} - \frac{1}{\rho}\left\lbrack \ \begin{matrix} \frac{\partial N_{I}}{\partial x}{\widetilde{p}}_{I} \\ \frac{\partial N_{I}}{\partial y}{\widetilde{p}}_{I} \\ \frac{\partial N_{I}}{\partial z}{\widetilde{p}}_{I} \end{matrix} \right\rbrack
+
+\]</div><span class="equation-number">(26.81)</span></div>
+<p>Here <span class="math notranslate nohighlight">\({\widehat{p}}_{I}\mathbf{=}\int_{}^{}{p_{I}dt}\mathbf{,\ \ \ }{\widetilde{p}}_{I}\mathbf{=}\int_{}^{}{{\widehat{p}}_{I}dt}\)</span> contains time integrals of nodal hydrodynamic pressures. Nodal acceleration, velocity, and displacement obtained from neighboring elements need not be continuous. Evaluate each at the nodes of individual elements and average the contributions from adjacent elements.</p>
+<p>For a pressure eigenmode p, obtain its acceleration mode by the same procedure.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\ddot{\mathbf{u}}}^{\alpha} = - \frac{1}{\rho}\nabla p^{\alpha}
+
+\]</div><span class="equation-number">(26.82)</span></div>
+<p>Superscript <span class="math notranslate nohighlight">\(\alpha\)</span> is the mode number. Define the velocity and displacement modes by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{u}}}^{\alpha}\mathbf{= -}\frac{1}{\omega_{\alpha}}{\ddot{\mathbf{u}}}^{\alpha} = \frac{1}{\rho\omega_{\alpha}}\nabla p^{\alpha}\mathbf{,\ \ \ \ \ }\mathbf{u}^{\alpha}\mathbf{= -}\frac{1}{\omega_{\alpha}^{2}}{\ddot{\mathbf{u}}}^{\alpha} = \frac{1}{\rho\omega_{\alpha}^{2}}\nabla p^{\alpha}\ \ \ \ (no\ sum)
+
+\]</div><span class="equation-number">(26.83)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\omega_{\alpha}\)</span> is the natural frequency of mode <span class="math notranslate nohighlight">\(\alpha\)</span>. The velocity expression uses <span class="math notranslate nohighlight">\(\omega_{\alpha}\)</span> in place of the imaginary factor <span class="math notranslate nohighlight">\(i\omega_{\alpha}\)</span> in the denominator, so only its magnitude is meaningful.</p>
+</section>
+<section id="notes">
+<span id="268-notes"></span><h2>26.8 Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>Thermal loads and self-weight are unavailable.</p>
+</section>
+<section id="references">
+<span id="269-references"></span><h2>26.9 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2016), Abaqus Theory Guide, Dassault Systèmes.</p></li>
+<li><p>R. D. Cook, D. S. Malkus, M. E. Plesha, R. J. Witt (2002), Concepts and Applications of Finite Element Analysis, 4th ed., Wiley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-25.html" class="btn btn-neutral float-left" title="TM-25 Vehicle–Bridge Interaction Analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-27.html" class="btn btn-neutral float-right" title="TM-27 Soil-Structure Interaction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

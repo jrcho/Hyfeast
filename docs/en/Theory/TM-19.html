@@ -1,0 +1,1457 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-19 Concrete Plastic Damage Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-19.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-20 Uniaxial Concrete" href="TM-20.html" />
+    <link rel="prev" title="TM-18 Drucker–Prager Material Model" href="TM-18.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-19.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-19.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-19 Concrete Plastic Damage Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">19.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#concrete-plastic-damage-model">19.2 Concrete Plastic Damage Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#governing-equations">19.2.1 Governing equations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#yield-function-barcelona-model">19.2.2 Yield function: Barcelona model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#flow-rule">19.2.3 Flow rule</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#internal-variables-and-constitutive-relations">19.2.4 Internal variables and constitutive relations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#numerical-integration">19.3 Numerical Integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#internal-variables">19.3.1 Internal variables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#integration-equations">19.3.2 Integration equations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#elastic-state-calculation">19.3.3 Elastic state calculation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hyperbolic-drucker-prager-potential">19.3.4 Hyperbolic Drucker-Prager Potential</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#calibration">19.3.5 Calibration</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#viscoplastic-regularization">19.3.6 Viscoplastic regularization</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">19.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-19 Concrete Plastic Damage Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-19-concrete-plastic-damage-model">
+<h1>TM-19 Concrete Plastic Damage Model<a class="headerlink" href="#tm-19-concrete-plastic-damage-model" title="Link to this heading"></a></h1>
+<!-- Source: TM-19.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T10:53:12.095819Z -->
+<section id="overview">
+<span id="191-overview"></span><h2>19.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Crack models for brittle structures can represent a crack explicitly as a new boundary (fracture mechanics) or indirectly through changes in continuum properties such as strain softening (continuum crack models) (ABAQUS, 2006). Fracture mechanics resolves stress concentrations and behavior at the crack tip and has been successful in crack propagation analysis. Cyclic and seismic loading require opening and closure, making crack-face contact analysis necessary and increasing complexity. Explicit fracture models also have difficulty describing microcrack initiation and coalescence into larger cracks.</p>
+<p>Plastic damage models combine continuum damage mechanics with plasticity to represent inelastic cracking (Lee et al., 1998; Lubliner et al., 1989; Mazars et al., 1989; Simo et al., 1987). Conventional continuum damage represents cracking by stiffness loss. Plastic damage separates the stress response into stiffness degradation and effective stress. Effective stress depends on total strain minus the plastic strain representing permanent crack deformation. Common state variables couple stiffness loss and permanent deformation, enabling simulation of crack damage under complex loading.</p>
+<p>The current program implements numerical integration of the basic plastic damage model and three-dimensional viscoplastic regularization.</p>
+</section>
+<section id="concrete-plastic-damage-model">
+<span id="192-concrete-plastic-damage-model"></span><h2>19.2 Concrete Plastic Damage Model<a class="headerlink" href="#concrete-plastic-damage-model" title="Link to this heading"></a></h2>
+<section id="governing-equations">
+<span id="1921-governing-equations"></span><h3>19.2.1 Governing equations<a class="headerlink" href="#governing-equations" title="Link to this heading"></a></h3>
+<p>Lee and Fenves (1998) extended Lubliner et al. (1989) to model cracking of brittle materials such as concrete and rock under cyclic loading. This is referred to below as the Lee–Fenves model. ABAQUS introduced a modified version, referred to as the ABAQUS model.</p>
+<p>In concrete plastic damage, stress is expressed in terms of stiffness degradation and effective stress:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = (1 - D(\mathbf{\kappa}))\bar{\mathbf{\sigma}} = (1 - D)\mathbf{E}_{0}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})
+
+\]</div><span class="equation-number">(19.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> is stress, <span class="math notranslate nohighlight">\(E_{0}\)</span> the initial undamaged elasticity tensor, and <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{p}\)</span> the total and plastic strain tensors. The scalar degradation factor <span class="math notranslate nohighlight">\(0 \leqq D(\kappa)\langle 1\)</span> depends on the internal variables <span class="math notranslate nohighlight">\(\mathbf{\kappa}\)</span>. The vector <span class="math notranslate nohighlight">\(\mathbf{\kappa}\)</span> has separate tensile and compressive components:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\kappa} = \begin{bmatrix} \kappa_{t} &amp; \kappa_{c} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(19.2)</span></div>
+<p>In effective stress space, the evolution equations for plastic strain and the damage variables take the form</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\mathbf{m}(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \dot{\lambda}\frac{\partial\Phi(\bar{\mathbf{\sigma}},\mathbf{\kappa})}{\partial\bar{\mathbf{\sigma}}}&#92;)</span></td>
+<td class="equation-number">(19.3)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\mathbf{\kappa}} = \dot{\lambda}\mathbf{h}(\bar{\mathbf{\sigma}},\mathbf{\kappa})&#92;)</span></td>
+<td class="equation-number">(19.4)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span> is the plastic consistency parameter, <span class="math notranslate nohighlight">\(\Phi\)</span> the plastic potential, <span class="math notranslate nohighlight">\(\mathbf{m}\)</span> the flow vector, and <span class="math notranslate nohighlight">\(\mathbf{h}\)</span> the plastic modulus vector. The parameter <span class="math notranslate nohighlight">\(\overset{˙}{\lambda}\)</span> satisfies the loading/unloading conditions</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\dot{\lambda} \geq 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;(F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) \leq 0&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\dot{\lambda}F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) \leq 0&#92;)</span></td>
+<td class="equation-number">(19.5)</td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(F(\overline{\mathbf{\sigma}},\kappa)\)</span> is the yield function in effective stress space.</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>In general plastic damage theory, a fourth-order tensor <span class="math notranslate nohighlight">\(D\)</span> represents stiffness degradation:</p></li>
+</ol>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\bar{\mathbf{\sigma}} = \mathbf{D}:\mathbf{\sigma}
+
+\]</div><span class="equation-number">(19.6)</span></div>
+<p>Equation (19.1) introduces the scalar <span class="math notranslate nohighlight">\(D\)</span>, corresponding to <span class="math notranslate nohighlight">\(D = 1/(1 - D)I\)</span>. This is a scalar damage model.</p>
+</section>
+<section id="yield-function-barcelona-model">
+<span id="1922-yield-function-barcelona-model"></span><h3>19.2.2 Yield function: Barcelona model<a class="headerlink" href="#yield-function-barcelona-model" title="Link to this heading"></a></h3>
+<p>Concrete plastic damage uses the failure surface of Lubliner et al. (1989), also called the Barcelona model:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack\alpha{\bar{\mathbf{I}}}_{1} + \sqrt{3{\bar{J}}_{2}} + \beta(\mathbf{\kappa})\left\langle {\bar{\sigma}}_{\max} \right\rangle - \gamma\left\langle - {\bar{\sigma}}_{\max} \right\rangle\rbrack - c(\mathbf{\kappa})
+
+\]</div><span class="equation-number">(19.7)</span></div>
+<p>Here <span class="math notranslate nohighlight">\({\overline{\mathbf{I}}}_{1}\)</span> is the first effective stress invariant, <span class="math notranslate nohighlight">\({\overline{J}}_{2}\)</span> the second invariant of its deviator, <span class="math notranslate nohighlight">\(\overline{\mathbf{\sigma}}\,_{\max}\)</span> the maximum principal stress, and angle brackets denote the ramp function. The shape parameters <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\gamma\)</span>, and <span class="math notranslate nohighlight">\(c(\kappa)\)</span> can be determined from uniaxial tension and compression, biaxial compression, and triaxial compression. Lee and Fenves omitted <span class="math notranslate nohighlight">\(\gamma\)</span>, whereas ABAQUS includes <span class="math notranslate nohighlight">\(\gamma\)</span>. The determination of <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\gamma\)</span>, and <span class="math notranslate nohighlight">\(c(\kappa)\)</span> from tests follows.</p>
+<ul class="simple">
+<li><p>Under uniaxial compression (<span class="math notranslate nohighlight">\(\sigma_{1} = - {\overline{f}}_{c}(\kappa_{c})\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2} = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{3} = 0\)</span>),</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack - \alpha{\bar{f}}_{c}(\kappa) + {\bar{f}}_{c}(\kappa)\rbrack - c(\kappa_{c}) = 0
+
+\]</div><span class="equation-number">(19.8)</span></div>
+<p>so <span class="math notranslate nohighlight">\(c(\kappa)\)</span> is the effective compressive strength:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+c(\mathbf{\kappa}) = {\bar{f}}_{c}(\kappa_{c})
+
+\]</div><span class="equation-number">(19.9)</span></div>
+<ul class="simple">
+<li><p>Under uniaxial tension (<span class="math notranslate nohighlight">\(\sigma_{1} = {\overline{f}}_{t}(\kappa_{t})\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2} = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{3} = 0\)</span>),</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack\alpha{\bar{f}}_{t}(\kappa_{t}) + {\bar{f}}_{t}(\kappa_{t}) + \beta{\bar{f}}_{t}(\kappa_{t})\rbrack - {\bar{f}}_{c}(\kappa_{c}) = 0
+
+\]</div><span class="equation-number">(19.10)</span></div>
+<p>so <span class="math notranslate nohighlight">\(\beta(\kappa)\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(\mathbf{\kappa}) = \frac{{\bar{f}}_{c}(\kappa_{c})}{{\bar{f}}_{t}(\kappa_{t})}(1 - \alpha) - (1 + \alpha)
+
+\]</div><span class="equation-number">(19.11)</span></div>
+<p>Determine <span class="math notranslate nohighlight">\(\alpha\)</span> from an equibiaxial compression test. Lee and Fenves (1998) assume a constant based on initial biaxial compressive yield:</p>
+<ul class="simple">
+<li><p>Under biaxial compression (<span class="math notranslate nohighlight">\(\sigma_{1} = - f_{b0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{2} = - f_{b0}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{3} = 0\)</span>),</p></li>
+</ul>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \frac{1}{1 - \alpha}\lbrack - 2\alpha f_{b0} + f_{b0}\rbrack - f_{c0} = 0
+
+\]</div><span class="equation-number">(19.12)</span></div>
+<p>so the constant <span class="math notranslate nohighlight">\(\alpha\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = \frac{f_{b0} - f_{c0}}{2f_{b0} - f_{c0}}
+
+\]</div><span class="equation-number">(19.13)</span></div>
+<p>The ratio <span class="math notranslate nohighlight">\(f_{b0}/f_{c0}\)</span> is generally 1.10–1.16, typically 1.14, giving <span class="math notranslate nohighlight">\(\alpha\)</span> between 0.08 and 0.12 (Lubliner et al., 1989). CEB-FIB Model Code 90 proposes <span class="math notranslate nohighlight">\(f_{b0}/f_{c0}\)</span> = 1.2, corresponding to <span class="math notranslate nohighlight">\(\alpha = 0.14\)</span>.</p>
+<ul class="simple">
+<li><p>Under triaxial compression (<span class="math notranslate nohighlight">\(0\rangle\sigma_{1}\rangle\sigma_{2}\rangle\sigma_{3}\)</span>),</p></li>
+</ul>
+<p>Additional explanation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\gamma = \frac{3(1 - K_{c})}{2K_{c} - 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(0.5\langle K_{c} \leqq 1.0&#92;)</span></td>
+<td class="equation-number">(19.14)</td>
+</tr>
+</table>
+</div><p>The default is <span class="math notranslate nohighlight">\(K_{c} = 2/3\)</span>. For <span class="math notranslate nohighlight">\(K_{c} = 1.\)</span> the result coincides with the Lee–Fenves model.</p>
+<p><img alt="" src="../../Theory/media/TM-19/image001.png" /></p>
+<p class="caption-below"><strong>Figure 19.1</strong> Comparison of the Drucker–Prager and Lubliner expressions</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>Equation (19.13) uses total stress because no damage exists at initial yield, giving <span class="math notranslate nohighlight">\({\overline{f}}_{b0} = f_{b0}\)</span>.</p></li>
+<li><p>The condition <span class="math notranslate nohighlight">\(f_{c0} \geqq f_{t0}\)</span> must hold.</p></li>
+</ol>
+</section>
+<section id="flow-rule">
+<span id="1923-flow-rule"></span><h3>19.2.3 Flow rule<a class="headerlink" href="#flow-rule" title="Link to this heading"></a></h3>
+<p>Lee and Fenves use nonassociated flow with a Drucker–Prager plastic potential <span class="math notranslate nohighlight">\(\Phi\)</span>:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Phi(\bar{\mathbf{\sigma}}) = ||\bar{\mathbf{s}}|| + \alpha_{p}{\bar{\mathbf{I}}}_{1} = \sqrt{2{\bar{J}}_{2}} + \alpha_{p}{\bar{\mathbf{I}}}_{1}
+
+\]</div><span class="equation-number">(19.15)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\overline{\mathbf{s}}\)</span> is the deviatoric effective stress tensor and <span class="math notranslate nohighlight">\(\alpha_{p}\)</span> a Drucker–Prager parameter. The potential in Eq. (19.15) is nondifferentiable at the apex. ABAQUS avoids this singularity with the hyperbolic Drucker–Prager potential:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Phi(\bar{\mathbf{\sigma}}) = \sqrt{\frac{2}{3}(\rho f_{t0}\tan\psi)^{2} + 2{\bar{J}}_{2}} + (\sqrt{\frac{2}{3}}\frac{\tan\psi}{3}){\bar{\mathbf{I}}}_{1}
+
+\]</div><span class="equation-number">(19.16)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\rho\)</span> is the eccentricity parameter (ABAQUS default 0.1). For <span class="math notranslate nohighlight">\(\rho = 0\)</span>, Eq. (19.16) reduces to the original Drucker–Prager expression. The initial tensile strength is <span class="math notranslate nohighlight">\(f_{t0}\)</span> and the dilatancy angle <span class="math notranslate nohighlight">\(\psi\)</span>. The relation between <span class="math notranslate nohighlight">\(\alpha_{p}\)</span> and <span class="math notranslate nohighlight">\(\psi\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha_{p} = \sqrt{\frac{2}{3}}\frac{\tan\psi}{3}
+
+\]</div><span class="equation-number">(19.17)</span></div>
+<p>A typical value for concrete is <span class="math notranslate nohighlight">\(\alpha_{p} = 0.2\)</span> (<span class="math notranslate nohighlight">\(\psi = 36{^\circ}\)</span>).</p>
+<p>Rewrite the evolution equation (19.3) as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\mathbf{m}(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = \dot{\lambda}\frac{\partial\Phi(\bar{\mathbf{\sigma}}(\mathbf{\kappa}))}{\partial\bar{\mathbf{\sigma}}}
+
+\]</div><span class="equation-number">(19.18)</span></div>
+<p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}(\bar{\mathbf{\sigma}}) = \frac{\bar{\mathbf{s}}}{||\bar{\mathbf{s}}||} + \alpha_{p}\mathbf{1}&#92;)</span> for linear Drucker-Prager flow potential</td>
+<td class="equation-number">(19.19)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}(\bar{\mathbf{\sigma}}) = \frac{\bar{\mathbf{s}}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||\bar{\mathbf{s}}||^{2}}} + \alpha_{p}\mathbf{1}&#92;)</span> (hyperbolic Drucker-Prager flow potential)</td>
+<td class="equation-number">(19.20)</td>
+</tr>
+</table>
+</div><p>where <span class="math notranslate nohighlight">\(1\)</span> is the second-order identity tensor.</p>
+</section>
+<section id="internal-variables-and-constitutive-relations">
+<span id="1924-internal-variables-and-constitutive-relations"></span><h3>19.2.4 Internal variables and constitutive relations<a class="headerlink" href="#internal-variables-and-constitutive-relations" title="Link to this heading"></a></h3>
+<p>(1) Internal variables and uniaxial constitutive relations</p>
+<p>The Lee–Fenves model uses separate internal variables for the different tensile and compressive responses of concrete. It defines the uniaxial tensile and compressive strengths independently as functions of their respective internal variables:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{t} = f_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{c} = f_{c}(\kappa_{c})&#92;)</span></td>
+<td class="equation-number">(19.21)</td>
+</tr>
+</table>
+</div><p>Introducing the undamaged uniaxial strengths <span class="math notranslate nohighlight">\(\overline{f}\,_{t}\)</span> and <span class="math notranslate nohighlight">\(\overline{f}\,_{c}\)</span> and the uniaxial stiffness degradation factors <span class="math notranslate nohighlight">\(D_{t}\)</span> and <span class="math notranslate nohighlight">\(D_{c}\)</span> gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{t} = (1 - D_{t}(\kappa_{t})){\bar{f}}_{t}(\kappa_{t}) = (1 - D_{t}(\kappa_{t}))E_{0}(\varepsilon - \varepsilon_{t}^{p})&#92;)</span></td>
+<td class="equation-number">(19.22)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = (1 - D_{c}(\kappa_{c})){\bar{f}}_{c}(\kappa_{c}) = (1 - D_{c}(\kappa_{c}))E_{0}(\varepsilon - \varepsilon_{c}^{p})&#92;)</span></td>
+<td class="equation-number">(19.23)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\({\varepsilon_{t}}^{p}\)</span> and <span class="math notranslate nohighlight">\({\varepsilon_{c}}^{p}\)</span> are the tensile and compressive plastic strains, in one-to-one correspondence with the internal variables <span class="math notranslate nohighlight">\(\kappa_{t}\)</span> and <span class="math notranslate nohighlight">\(\kappa_{c}\)</span>. Generally, the user calibrates <span class="math notranslate nohighlight">\(f_{t}\)</span>, <span class="math notranslate nohighlight">\(f_{c}\)</span>, <span class="math notranslate nohighlight">\(D_{t}\)</span>, and <span class="math notranslate nohighlight">\(D_{c}\)</span> against test data and supplies them as functions of <span class="math notranslate nohighlight">\(\kappa_{t}\)</span> and <span class="math notranslate nohighlight">\(\kappa_{c}\)</span>.</p>
+<p>Lee and Fenves define the internal variables <span class="math notranslate nohighlight">\(\kappa_{t}\)</span> and <span class="math notranslate nohighlight">\(\kappa_{c}\)</span> as the fractions of fracture energy per unit volume dissipated by inelastic deformation, calling them damage variables (Lubliner et al., 1989):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\kappa_{\aleph} = \frac{1}{g_{\aleph}}\int_{0}^{\infty}{\sigma_{\aleph}d\varepsilon_{\aleph}^{p}}
+
+\]</div><span class="equation-number">(19.24)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\aleph = \{ t,c\}\)</span>, and <span class="math notranslate nohighlight">\(g_{t}\)</span> and <span class="math notranslate nohighlight">\(g_{c}\)</span> are fracture energies per unit volume based on a characteristic length related to crack bandwidth (Oliver, 1989):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+g_{\aleph} = \frac{G_{\aleph}}{l_{\aleph}}
+
+\]</div><span class="equation-number">(19.25)</span></div>
+<p>The ABAQUS concrete plastic damage model uses <span class="math notranslate nohighlight">\({\varepsilon_{t}}^{pl}\)</span> and <span class="math notranslate nohighlight">\({\varepsilon_{c}}^{pl}\)</span> as internal variables in place of the damage variables of Eq. (19.24). The two descriptions are equivalent. <strong class="tm-ref">Figure 19.2</strong> shows the uniaxial stress–strain curves and internal variables.</p>
+<p><img alt="" src="../../Theory/media/TM-19/image002.png" /></p>
+<p class="caption-below"><strong>Figure 19.2</strong> Uniaxial stress–strain relations and internal variables</p>
+<p>(2) Multiaxial evolution equations</p>
+<p>For a multiaxial state, Lee and Fenves assume the following relations for the equivalent uniaxial tensile and compressive plastic strains:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\varepsilon}}_{t}^{p} = r(\bar{\mathbf{\sigma}}){\dot{\varepsilon}}_{\max}^{p}&#92;)</span></td>
+<td class="equation-number">(19.26)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\varepsilon}}_{c}^{p} = - (1 - r(\bar{\mathbf{\sigma}})){\dot{\varepsilon}}_{\min}^{p}&#92;)</span></td>
+<td class="equation-number">(19.27)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\({{\overset{˙}{\varepsilon}}_{\max}}^{p}\)</span> and <span class="math notranslate nohighlight">\({{\overset{˙}{\varepsilon}}_{\min}}^{p}\)</span> are the maximum and minimum principal plastic strain rates in the multiaxial state, and <span class="math notranslate nohighlight">\(r\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+r(\widehat{\bar{\mathbf{\sigma}}}) = \left\{ \begin{matrix} \frac{\sum_{i = 1}^{3}\left\langle {\widehat{\bar{\sigma}}}_{i} \right\rangle}{\sum_{i = 1}^{3}\left| {\widehat{\bar{\sigma}}}_{i} \right|}\text{       if }\sum_{i = 1}^{3}\left| {\widehat{\bar{\sigma}}}_{i} \right| \neq 0 \\ 0\text{             if }\sum_{i = 1}^{3}\left| {\widehat{\bar{\sigma}}}_{i} \right| = 0 \end{matrix} \right.
+
+\]</div><span class="equation-number">(19.28)</span></div>
+<p>The Macaulay bracket <span class="math notranslate nohighlight">\(\langle*\rangle\)</span> is defined by <span class="math notranslate nohighlight">\(\langle\mathbf{x}\rangle\, = \, 0.5(|x| + x)\)</span>. The stress weight <span class="math notranslate nohighlight">\(r\)</span> ranges from zero to one. It is one when all principal stresses are positive and zero when all are negative.</p>
+<p>Equation (19.27) gives the internal variable evolution. With uniaxial plastic strains as internal variables (ABAQUS model), its matrix form is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} {\dot{\varepsilon}}_{t}^{p} \\ {\dot{\varepsilon}}_{c}^{p} \end{Bmatrix} = \begin{bmatrix} r(\bar{\mathbf{\sigma}}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}})) \end{bmatrix}\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix} = \dot{\lambda}\begin{bmatrix} r(\bar{\mathbf{\sigma}}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}})) \end{bmatrix}\frac{\partial\Phi}{\partial\widehat{\bar{\mathbf{\sigma}}}}
+
+\]</div><span class="equation-number">(19.29)</span></div>
+<p>where <span class="math notranslate nohighlight">\({\overset{˙}{\widehat{\mathbf{\varepsilon}}}}^{p} = \lbrack{{\overset{˙}{\varepsilon}}_{1}}^{p}\ \,\,{{\overset{˙}{\varepsilon}}_{2}}^{p}\ \,\,{{\overset{˙}{\varepsilon}}_{3}}^{p}\rbrack^{T}\)</span> denotes the principal plastic strain rates.</p>
+<p>With damage variables as internal variables, use</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} {\dot{\kappa}}_{t} \\ {\dot{\kappa}}_{c} \end{Bmatrix} = \begin{bmatrix} r(\bar{\mathbf{\sigma}})f_{t}(\kappa_{t})/g_{t} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}}))f_{c}(\kappa_{c})/g_{c} \end{bmatrix}\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \dot{\lambda}\begin{bmatrix} r(\bar{\mathbf{\sigma}})f_{t}(\kappa_{t})/g_{t} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r(\bar{\mathbf{\sigma}}))f_{c}(\kappa_{c})/g_{c} \end{bmatrix}\frac{\partial\Phi}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span></td>
+<td class="equation-number">(19.30)</td>
+</tr>
+</table>
+</div><p>Equation (19.30) uses the following relation:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\kappa}}_{\aleph} = \frac{1}{g_{\aleph}}f_{\aleph}(\kappa_{\aleph}){\dot{\varepsilon}}_{\aleph}^{p}
+
+\]</div><span class="equation-number">(19.31)</span></div>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>Differentiating the flow potential with respect to the principal effective stresses gives the vector</p></li>
+</ol>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\Phi(\bar{\mathbf{\sigma}})}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \frac{\widehat{\mathbf{s}}}{||\widehat{\mathbf{s}}||} + \alpha_{p}\mathbf{1} = \frac{1}{||\widehat{\mathbf{s}}||}\begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} + \alpha_{p}\begin{Bmatrix} 1 \\ 1 \\ 1 \end{Bmatrix}
+
+\]</div><span class="equation-number">(19.32)</span></div>
+<p>(3) Stiffness degradation in multiaxial loading</p>
+<p>The multiaxial degradation factor <span class="math notranslate nohighlight">\(D\)</span> in Eq. (19.1) combines the uniaxial factors as follows (ABAQUS):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D(\bar{\mathbf{\sigma}},\mathbf{\kappa}) = 1 - (1 - s_{t}(\bar{\mathbf{\sigma}})D_{c}(\kappa_{c}))(1 - s_{c}(\bar{\mathbf{\sigma}})D_{t}(\kappa_{t}))
+
+\]</div><span class="equation-number">(19.33)</span></div>
+<p>In Eq. (19.33), <span class="math notranslate nohighlight">\(s_{t}\)</span> and <span class="math notranslate nohighlight">\(s_{c}\)</span> account for partial stiffness recovery under cyclic loading:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(s_{t}(\bar{\mathbf{\sigma}}) = 1 - w_{t}r(\bar{\mathbf{\sigma}})&#92;)</span></td>
+<td class="equation-number">(19.34)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(s_{c}(\bar{\mathbf{\sigma}}) = 1 - w_{c}(1 - r(\bar{\mathbf{\sigma}}))&#92;)</span></td>
+<td class="equation-number">(19.35)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(w_{t}\)</span> and <span class="math notranslate nohighlight">\(w_{c}\)</span> are constants between zero and one. The factors <span class="math notranslate nohighlight">\(s_{t}\)</span> and <span class="math notranslate nohighlight">\(w_{t}\)</span> describe recovery on changing from compression to tension, and <span class="math notranslate nohighlight">\(s_{c}\)</span> and <span class="math notranslate nohighlight">\(w_{c}\)</span> on changing from tension to compression. Concrete tests generally show recovery when tensile microcracks close in compression, with little recovery on the reverse change. Hence <span class="math notranslate nohighlight">\(w_{c} = 1\)</span> and <span class="math notranslate nohighlight">\(w_{t} = 0\)</span> are commonly used. <strong class="tm-ref">Figure 19.3</strong> shows a uniaxial cyclic stress–strain curve for <span class="math notranslate nohighlight">\(w_{c} = 1\)</span> and <span class="math notranslate nohighlight">\(w_{t} = 0\)</span>.</p>
+<p><img alt="" src="../../Theory/media/TM-19/image003.png" /></p>
+<p class="caption-below"><strong>Figure 19.3</strong> Stiffness recovery under uniaxial cyclic loading (<span class="math notranslate nohighlight">\(w_{c} = 1\)</span>, <span class="math notranslate nohighlight">\(w_{t} = 0\)</span>)</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>Lee and Fenves omit stiffness recovery on changing from compression to tension. Omitting <span class="math notranslate nohighlight">\(s_{t}\)</span> corresponds to <span class="math notranslate nohighlight">\(w_{t} = 0\)</span> and <span class="math notranslate nohighlight">\(s_{t} = 1\)</span>.</p></li>
+</ol>
+</section>
+</section>
+<section id="numerical-integration">
+<span id="193-numerical-integration"></span><h2>19.3 Numerical Integration<a class="headerlink" href="#numerical-integration" title="Link to this heading"></a></h2>
+<section id="internal-variables">
+<span id="1931-internal-variables"></span><h3>19.3.1 Internal variables<a class="headerlink" href="#internal-variables" title="Link to this heading"></a></h3>
+<p>The present formulation adopts ABAQUS’s uniaxial plastic strain variables in place of the original Lee–Fenves internal variables.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\kappa} = \begin{bmatrix} \kappa_{t} &amp; \kappa_{c} \end{bmatrix}^{T}: = \begin{bmatrix} \varepsilon_{t}^{p} &amp; \varepsilon_{c}^{p} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(19.36)</span></div>
+<p>This choice simplifies the evolution equations and their derivation. The input properties are the damaged strengths <span class="math notranslate nohighlight">\(f_{t}(\kappa_{t})\)</span> and <span class="math notranslate nohighlight">\(f_{c}(\kappa_{c})\)</span> and damage factors <span class="math notranslate nohighlight">\(D_{t}(\kappa_{t})\)</span> and <span class="math notranslate nohighlight">\(D_{c}(\kappa_{c})\)</span> as functions of the tensile and compressive plastic strains in Eq. (19.36). The undamaged strengths <span class="math notranslate nohighlight">\({\overline{f}}_{t}\)</span> and <span class="math notranslate nohighlight">\({\overline{f}}_{c}\)</span> and their derivatives for numerical integration follow from</p>
+<p>The HYFEAST integration-point outputs DAMAGET and DAMAGEC are the tensile and compressive damage histories in Eq. (20.33). DAMAGE combines these histories with the stress weight in Eq. (20.28) and stiffness recovery in Eqs. (20.34)–(20.35). DAMAGE is the factor actually applied to the undamaged effective stress. Both recovery coefficients default to one, so in pure tension and pure compression DAMAGE equals DAMAGET and DAMAGEC, respectively.</p>
+<p>Only the compressive part of the minimum principal plastic strain increment advances the compressive internal variable. If even the minimum principal increment is tensile, the compressive increment is zero. This application of Eq. (20.27) keeps the history nondecreasing and is used consistently in the six-variable residual, its derivatives, and the reduced multiplier formulation.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\bar{f}}_{\aleph}(\kappa_{\aleph}) = \frac{f_{\aleph}(\kappa_{\aleph})}{1 - D_{\aleph}(\kappa_{\aleph})}&#92;)</span></td>
+<td class="equation-number">(19.37)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d{\bar{f}}_{\aleph}}{d\kappa_{\aleph}} = \frac{f_{\aleph}&#x27;(1 - D_{\aleph}) + f_{\aleph}D_{\aleph}&#x27;}{(1 - D_{\aleph})^{2}}&#92;)</span></td>
+<td class="equation-number">(19.38)</td>
+</tr>
+</table>
+</div><p>For numerical stability, the damaged tensile strength used in calculations is bounded below by 1% of the initial tensile strength. Evaluate the undamaged tensile strength and its derivative from Eqs. (19.37) and (19.38) after imposing this bound, so the derivative still reflects changes in the damage factor while the bound is active.</p>
+<p>Optionally specify damaged strength and damage as functions of cracking displacement <span class="math notranslate nohighlight">\(w_{\aleph}\)</span>. The conversion to internal variables is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{\aleph}^{p} = \frac{w_{\aleph}}{l_{\aleph}}
+
+\]</div><span class="equation-number">(19.39)</span></div>
+<div class="tm-algorithm">
+<p>Given : <span class="math notranslate nohighlight">&#92;(f_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{t}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{c}&#92;)</span><br><span class="math notranslate nohighlight">&#92;({\bar{f}}_{\aleph}(\kappa_{\aleph}) = \frac{f_{\aleph}(\kappa_{\aleph})}{1 - D_{\aleph}(\kappa_{\aleph})}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{d{\bar{f}}_{\aleph}}{d\kappa_{\aleph}} = \frac{f_{\aleph}&#x27;(1 - D_{\aleph}) + f_{\aleph}D_{\aleph}&#x27;}{(1 - D_{\aleph})^{2}}&#92;)</span></p>
+</div>
+<p class="caption-below"><strong>Figure 19.4</strong> Effective strength and its derivative</p>
+</section>
+<section id="integration-equations">
+<span id="1932-integration-equations"></span><h3>19.3.2 Integration equations<a class="headerlink" href="#integration-equations" title="Link to this heading"></a></h3>
+<p>Return mapping takes place in effective stress space, after which the damage coefficient can be calculated separately. Scalar damage and isotropic elasticity are assumed. Since the flow potential is an isotropic scalar function of the effective stress invariants, <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\sigma}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({{\overline{\mathbf{\sigma}}}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{n + 1}}^{e}\)</span>, and <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{n + 1}}^{p} = {\mathbf{\varepsilon}_{n + 1}}^{p} - {\mathbf{\varepsilon}_{n}}^{p}\)</span> share eigenvectors. The return mapping can therefore be carried out in principal effective stress space.</p>
+<p>Backward Euler integration gives the following equations for the concrete plastic damage model.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n})){\bar{\mathbf{\sigma}}}_{n + 1}&#92;)</span> or <span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\sigma}}}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n})){\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.40)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = {\bar{\mathbf{\sigma}}}_{n + 1}^{tr} - \Delta\lambda\mathbf{E}_{0}:\mathbf{m}({\bar{\mathbf{\sigma}}}_{n + 1})&#92;)</span> or <span class="math notranslate nohighlight">&#92;({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} = {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} - \Delta\lambda{\widehat{\mathbf{E}}}_{0}\widehat{\mathbf{m}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.41)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\kappa}_{n + 1} = \mathbf{\kappa}_{n} + \Delta\lambda\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.42)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = \alpha{\bar{\mathbf{I}}}_{1,n + 1} + \sqrt{\frac{3}{2}}||{\bar{\mathbf{s}}}_{n + 1}|| + \beta(\mathbf{\kappa}_{n + 1})\left\langle {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - \gamma\left\langle - {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - (1 - \alpha)c(\mathbf{\kappa}_{n + 1}) = 0&#92;)</span></td>
+<td class="equation-number">(19.43)</td>
+</tr>
+</table>
+</div><p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})
+
+\]</div><span class="equation-number">(19.44)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} = \begin{bmatrix} {\bar{\sigma}}_{1}^{tr} &amp; {\bar{\sigma}}_{2}^{tr} &amp; {\bar{\sigma}}_{3}^{tr} \end{bmatrix}_{n + 1}&#92;)</span></td>
+<td>, where</td>
+<td><span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \sum_{\alpha = 1}^{3}{{\bar{\mathbf{\sigma}}}_{\alpha,n + 1}^{tr}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span></td>
+<td class="equation-number">(19.45)</td>
+</tr>
+</table>
+</div><div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{m}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \frac{\partial\Phi}{\partial\widehat{\bar{\mathbf{\sigma}}}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \frac{{\widehat{\bar{\mathbf{s}}}}_{n + 1}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}||^{2}}} + \alpha_{p}\widehat{\mathbf{1}}&#92;)</span></td>
+<td class="equation-number">(19.46)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \begin{bmatrix} r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})) \end{bmatrix}\widehat{\mathbf{m}}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.47)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\widehat{}\)</span> denotes principal stress space and <span class="math notranslate nohighlight">\(\overline{}\)</span> effective stress space. Equations (19.40) and (19.41) give the relations in both original and principal stress space. Equation (19.45) decomposes the trial stress. The eigenvectors <span class="math notranslate nohighlight">\(n^{\alpha}\)</span> are shared by <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\sigma}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\({{\overline{\mathbf{\sigma}}}_{n + 1}}^{tr}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{n + 1}}^{e}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{n + 1}}^{e,tr}\)</span>, and <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{n + 1}}^{p} = {\mathbf{\varepsilon}_{n + 1}}^{p} - {\mathbf{\varepsilon}_{n}}^{p}\)</span>.</p>
+<p>Calculate trial effective stress from Eq. (19.44), decompose it by Eq. (19.45), and, assuming <span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span>, test the trial yield condition <span class="math notranslate nohighlight">\(F_{n + 1} \leqq 0\)</span> (elastic predictor). If elastic (<span class="math notranslate nohighlight">\(F_{n + 1} \leqq 0\)</span>), accept trial effective stress and leave the internal variables and plastic strain unchanged. If plastic (<span class="math notranslate nohighlight">\(F_{n + 1}\rangle 0\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda\rangle 0\)</span>, so calculate the effective stress, internal variables, and <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> satisfying Eqs. (19.41)–(19.43) (plastic corrector). Then perform the damage correction and use Eq. (19.40) to calculate total stress. This separates effective stress integration from damage evaluation. Even for elastic effective stress, damage is stress dependent and must be included consistently in the tangent. Principal effective stress space is efficient for the plastic corrector. <strong class="tm-ref">Figure 19.5</strong> summarizes the integration.</p>
+<p>Use a hyperbolic Drucker–Prager flow potential.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{m}(\bar{\mathbf{\sigma}}) = \frac{\bar{\mathbf{s}}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||\bar{\mathbf{s}}||^{2}}} + \alpha_{p}\mathbf{1}
+
+\]</div><span class="equation-number">(19.48)</span></div>
+<p>For <span class="math notranslate nohighlight">\(\rho = 0\)</span> this reduces to the linear Drucker–Prager expression of Lee and Fenves.</p>
+<p>Spectral return mapping is appropriate because elasticity is isotropic, the yield and flow functions depend on effective stress invariants, and internal variable evolution is defined in principal space.</p>
+<p>For <span class="math notranslate nohighlight">\(\rho = 0\)</span> (linear Drucker–Prager flow potential), the apex is nondifferentiable. Treat smooth and apex returns separately. Properties of the Drucker–Prager potential reduce the number of unknowns. The hyperbolic potential with <span class="math notranslate nohighlight">\(\rho \neq 0\)</span> is differentiable and permits six-variable CPPM (three principal stresses, two internal variables, one multiplier). Strong curvature changes near the apex can prevent convergence for large strain increments, so substepping is used.</p>
+<div class="tm-algorithm">
+<p>Properties: <span class="math notranslate nohighlight">&#92;(E&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\nu&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha_{p}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{t}(\kappa_{t})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{t}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(D_{c}(\kappa_{c})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(w_{c}&#92;)</span><br>State variables (database in Gauss points):</p>
+<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\sigma}_{n} = \lbrack\sigma_{11}\ \,\sigma_{22}\ \,\sigma_{33}\ \,\sigma_{12}\ \,\sigma_{23}\ \,\sigma_{31}\rbrack^{T} \\ &amp;{\mathbf{\varepsilon}_{n}}^{e} = \lbrack{\varepsilon_{11}}^{e}\ \,{\varepsilon_{22}}^{e}\ \,{\varepsilon_{33}}^{e}\ \, 2{\varepsilon_{12}}^{e}\ \, 2{\varepsilon_{23}}^{e}\ \, 2{\varepsilon_{31}}^{e}\rbrack^{T},\quad {\mathbf{\varepsilon}_{n}}^{p} = \lbrack{\varepsilon_{11}}^{p}\ \,{\varepsilon_{22}}^{p}\ \,{\varepsilon_{33}}^{p}\ \, 2{\varepsilon_{12}}^{p}\ \, 2{\varepsilon_{23}}^{p}\ \, 2{\varepsilon_{31}}^{p}\rbrack^{T} \\ &amp;\mathbf{\kappa}_{n} = \lbrack\kappa_{t}\ \,\kappa_{c}\rbrack^{T} \end{aligned}&#92;]</div>
+<p>Remark. One of <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n}}^{e}&#92;)</span> and <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n}}^{p}&#92;)</span> can be taken alternatively.<br>Given: <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}&#92;)</span></p>
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[{\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;({{\widehat{\overline{\mathbf{\sigma}}}}_{n + 1}}^{tr} = \lbrack{\overline{\sigma}}_{1}\ \,{\overline{\sigma}}_{2}\ \,{\overline{\sigma}}_{3}\rbrack^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(n^{\alpha}&#92;)</span> by spectral decomposition,<div class="math notranslate nohighlight">&#92;[{\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \sum_{\alpha = 1}^{3}{{\bar{\mathbf{\sigma}}}_{\alpha,n + 1}^{tr}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span></li>
+<li>IF <span class="math notranslate nohighlight">&#92;(F \leqq 0&#92;)</span>, GO TO <strong class="tm-ref">Figure 19.6</strong>.<br>ELSE, GO TO <strong class="tm-ref">Figure 19.8</strong>.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 19.5</strong> Algorithm for Concrete Damage Plasticity</p>
+</section>
+<section id="elastic-state-calculation">
+<span id="1933-elastic-state-calculation"></span><h3>19.3.3 Elastic state calculation<a class="headerlink" href="#elastic-state-calculation" title="Link to this heading"></a></h3>
+<p>When effective stress is elastic (<span class="math notranslate nohighlight">\(F_{n + 1} \leqq 0\)</span>), the stress is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D({\bar{\mathbf{\sigma}}}_{n + 1},\mathbf{\kappa}_{n})){\bar{\mathbf{\sigma}}}_{n + 1}&#92;)</span>where <span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = {\bar{\mathbf{\sigma}}}_{n + 1}^{tr} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})&#92;)</span></td>
+<td class="equation-number">(19.49)</td>
+</tr>
+</table>
+</div><p>The damage coefficient <span class="math notranslate nohighlight">\(D\)</span> depends on stress and internal variables. The consistent tangent is therefore</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma}_{n + 1} = (1 - D)d{\bar{\mathbf{\sigma}}}_{n + 1} - {\bar{\mathbf{\sigma}}}_{n + 1}dD = (1 - D)\mathbf{E}_{0}:d\mathbf{\varepsilon}_{n + 1} - \left\lbrack {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{:\mathbf{E}}_{0}) \right\rbrack:d\mathbf{\varepsilon}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.50)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = (1 - D)\mathbf{E}_{0} - {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{:\mathbf{E}}_{0}) = \left\lbrack (1 - D)\mathbf{I} - ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}) \right\rbrack{:\mathbf{E}}_{0}{}&#92;)</span></td>
+<td class="equation-number">(19.51)</td>
+</tr>
+</table>
+</div><p>Since <span class="math notranslate nohighlight">\(D\)</span> depends on the eigenvalues of <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>, the derivative of <span class="math notranslate nohighlight">\(D\)</span> in Eq. (19.51) is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \sum_{i = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\mathbf{n}^{\alpha} \otimes}\mathbf{n}^{\alpha}
+
+\]</div><span class="equation-number">(19.52)</span></div>
+<p>where, <span class="math notranslate nohighlight">\({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} = \left\lbrack {\bar{\mathbf{\sigma}}}_{\alpha = 1,2,3} \right\rbrack\)</span></p>
+<p>In matrix notation, Eqs. (19.51) and (19.52) become</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\lbrack ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0}{} \right\rbrack_{ijkl} = {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{11}}E_{11kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{22}}E_{22kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{33}}E_{33kl}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{12}}E_{12kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{23}}E_{23kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{31}}E_{31kl}&#92;)</span></td>
+<td class="equation-number">(19.53)</td>
+</tr>
+</table>
+</div><p>hence,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0} = {\bar{\mathbf{\sigma}}}_{n + 1}\left\lbrack \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} \right\rbrack^{T}\mathbf{E}_{0}&#92;)</span></td>
+<td class="equation-number">(19.54)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \begin{bmatrix} \partial D/\partial{\bar{\sigma}}_{11} \\ \partial D/\partial{\bar{\sigma}}_{22} \\ \partial D/\partial{\bar{\sigma}}_{33} \\ \partial D/\partial{\bar{\sigma}}_{12} \\ \partial D/\partial{\bar{\sigma}}_{13} \\ \partial D/\partial{\bar{\sigma}}_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span>, and <span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = \begin{bmatrix} {\bar{\sigma}}_{11} \\ {\bar{\sigma}}_{22} \\ {\bar{\sigma}}_{33} \\ {\bar{\sigma}}_{12} \\ {\bar{\sigma}}_{13} \\ {\bar{\sigma}}_{31} \end{bmatrix}&#92;)</span>and <span class="math notranslate nohighlight">&#92;(\mathbf{E}_{0}&#92;)</span> is matrix form</td>
+<td class="equation-number">(19.55)</td>
+</tr>
+</table>
+</div><p><strong class="tm-ref">Figure 19.6</strong> summarizes the elastic calculation.</p>
+<p>Remark. The differential of D is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} \cdot \frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \frac{\partial D}{\partial{\bar{\sigma}}_{1}}\frac{\partial{\bar{\sigma}}_{1}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} + \frac{\partial D}{\partial{\bar{\sigma}}_{2}}\frac{\partial{\bar{\sigma}}_{2}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} + \frac{\partial D}{\partial{\bar{\sigma}}_{3}}\frac{\partial{\bar{\sigma}}_{3}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}
+
+\]</div><span class="equation-number">(19.56)</span></div>
+<p>The eigenvalue derivatives are (Itskov, 2009; Carlson and Hoger, 1986)</p>
+<div class="theory-table"><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial{\bar{\sigma}}_{i}}{\partial\bar{\mathbf{\sigma}}} = \mathbf{m}^{i} = \sum_{k = 1}^{r^{(i)}}{\mathbf{n}^{k} \otimes \mathbf{n}^{k}}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(i = 1,...,s&#92;)</span>, and <span class="math notranslate nohighlight">&#92;(k = 1,...,r^{i}&#92;)</span></td>
+<td class="equation-number">(19.57)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(s\)</span> is the number of distinct eigenvalues, <span class="math notranslate nohighlight">\(\mathbf{m}^{i}\)</span> a spectral projector, and <span class="math notranslate nohighlight">\(r^{(i)}\)</span> the multiplicity of its eigenvalue. Using eigenvectors, Eq. (19.57) becomes the following expression regardless of multiplicity.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \frac{\partial D}{\partial{\bar{\sigma}}_{1}}\mathbf{n}^{1} \otimes \mathbf{n}^{1} + \frac{\partial D}{\partial{\bar{\sigma}}_{2}}\mathbf{n}^{2} \otimes \mathbf{n}^{2} + \frac{\partial D}{\partial{\bar{\sigma}}_{3}}\mathbf{n}^{3} \otimes \mathbf{n}^{3}
+
+\]</div><span class="equation-number">(19.58)</span></div>
+<div class="tm-algorithm">
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[{\bar{\mathbf{\sigma}}}_{n + 1} = {\bar{\mathbf{\sigma}}}_{n + 1}^{tr}&#92;]</div></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(D,\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}&#92;)</span> by <strong class="tm-ref">Figure 19.7</strong>.</li>
+<li>Compute<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\sigma}_{n + 1} = (1 - D({\bar{\mathbf{\sigma}}}_{n + 1},\mathbf{\kappa}_{n})){\bar{\mathbf{\sigma}}}_{n + 1} \\ &amp;\mathbf{\varepsilon}_{n + 1}^{e} = \mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p},\quad \mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p},\quad \mathbf{\kappa}_{n + 1} = \mathbf{\kappa}_{n} \end{aligned}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{C}^{ep} = \frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = (1 - D)\mathbf{E}_{0} - {\bar{\mathbf{\sigma}}}_{n + 1}(\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}})^{T}\mathbf{E}_{0}&#92;]</div>(matrix notation and unsymmetric)</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 19.6</strong> Computation in elastic phase</p>
+<div class="tm-algorithm">
+<p><span class="math notranslate nohighlight">&#92;(D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) = 1 - (1 - s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{c}(\kappa_{c}))(1 - s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{t}(\kappa_{t}))&#92;)</span><br>where, <span class="math notranslate nohighlight">&#92;(s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{t}r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{c}(1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}))&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \left\lbrack - w_{t}D_{c}(1 - s_{c}D_{t}) + (1 - s_{t}D_{c})w_{c}D_{t} \right\rbrack\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\mathbf{\kappa}} = \begin{Bmatrix} \frac{\partial D}{\partial\kappa_{t}} \\ \frac{\partial D}{\partial\kappa_{c}} \end{Bmatrix} = \begin{Bmatrix} s_{t}\frac{\partial D_{c}}{\partial\kappa_{c}}(1 - s_{c}D_{t}) \\ (1 - s_{t}D_{c})s_{c}\frac{\partial D_{t}}{\partial\kappa_{t}} \end{Bmatrix}&#92;)</span></p>
+</div>
+<p class="caption-below"><strong>Figure 19.7</strong> Computation of damage variable and its derivatives</p>
+</section>
+<section id="hyperbolic-drucker-prager-potential">
+<span id="1934-hyperbolic-drucker-prager-potential"></span><h3>19.3.4 Hyperbolic Drucker-Prager Potential<a class="headerlink" href="#hyperbolic-drucker-prager-potential" title="Link to this heading"></a></h3>
+<p>For the smooth-region plastic corrector, a six-variable formulation enforces Eqs. (19.41)–(19.43) for effective stress. The residual is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} - {{\widehat{\mathbf{E}}}_{0}}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} + \Delta\lambda\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ \mathbf{\kappa}_{n + 1} - \mathbf{\kappa}_{n} - \Delta\lambda\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ F({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(19.59)</span></div>
+<p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} &amp; \mathbf{\kappa}_{n + 1} &amp; \Delta\lambda \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.60)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \frac{{\widehat{\bar{\mathbf{s}}}}_{n + 1}}{\sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}||^{2}}} + \alpha_{p}\widehat{\mathbf{1}}&#92;)</span></td>
+<td class="equation-number">(19.61)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \begin{bmatrix} r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})) \end{bmatrix}\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.62)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) = \alpha{\bar{\mathbf{I}}}_{1,n + 1} + \sqrt{\frac{3}{2}}||{\bar{\mathbf{s}}}_{n + 1}|| + \beta(\mathbf{\kappa}_{n + 1})\left\langle {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - \gamma\left\langle - {\bar{\mathbf{\sigma}}}_{1,n + 1} \right\rangle - (1 - \alpha)c(\mathbf{\kappa}_{n + 1})&#92;)</span></td>
+<td class="equation-number">(19.63)</td>
+</tr>
+</table>
+</div><p>Newton’s method gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span></td>
+<td class="equation-number">(19.64)</td>
+</tr>
+</table>
+</div><p>The residual derivative <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J} = \begin{bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1} + \Delta\lambda\frac{\partial\mathbf{m}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{0} &amp; \mathbf{m} \\  - \Delta\lambda\frac{\partial\mathbf{h}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{I}_{\mathbf{\kappa}} &amp; - \mathbf{h} \\ (\frac{\partial F}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T} &amp; (\frac{\partial F}{\partial\mathbf{\kappa}_{n + 1}})^{T} &amp; \mathbf{0} \end{bmatrix}
+
+\]</div><span class="equation-number">(19.65)</span></div>
+<p>Equations (19.59) and (19.65) are the unscaled residual and Jacobian. In the computation, divide the stress-valued yield residual and the last Jacobian row by the initial elastic modulus to put all six residuals on a strain scale. This row scaling preserves the equilibrium solution and Newton correction but affects the residual-norm convergence test and step-size selection.</p>
+<p>A term-by-term expansion of Eq. (19.65) follows, omitting subscript <span class="math notranslate nohighlight">\(n + 1\)</span> for convenience.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\widehat{\bar{\mathbf{s}}}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = {\widehat{\mathbf{I}}}^{dev} = \frac{1}{3}\begin{bmatrix} 2 &amp; - 1 &amp; - 1 \\  - 1 &amp; 2 &amp; - 1 \\  - 1 &amp; - 1 &amp; 2 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.66)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial||\widehat{\bar{\mathbf{s}}}||}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \frac{\widehat{\bar{\mathbf{s}}}}{||\widehat{\bar{\mathbf{s}}}||}&#92;)</span></td>
+<td class="equation-number">(19.67)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m} = \begin{bmatrix} m_{1} \\ m_{2} \\ m_{3} \end{bmatrix} = \frac{1}{A}\begin{bmatrix} {\bar{s}}_{1} \\ {\bar{s}}_{2} \\ {\bar{s}}_{3} \end{bmatrix} + \begin{bmatrix} \alpha_{p} \\ \alpha_{p} \\ \alpha_{p} \end{bmatrix}\text{    for  }A \neq 0&#92;)</span></td>
+<td class="equation-number">(19.68)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{m}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \frac{1}{A}({\widehat{\mathbf{I}}}^{dev} - \frac{\widehat{\bar{\mathbf{s}}}}{A}(\frac{\widehat{\bar{\mathbf{s}}}}{A})^{T})&#92;)</span></td>
+<td class="equation-number">(19.69)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(A = \sqrt{9(\rho f_{t0}\alpha_{p})^{2} + ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}||^{2}}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(r = \left\{ \begin{matrix} 0\text{                               if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| = 0 \\ \frac{1}{2}\frac{{\bar{\sigma}}_{1} + {\bar{\sigma}}_{2} + {\bar{\sigma}}_{3}}{|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}|} + \frac{1}{2}\text{          if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| \neq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.70)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial r}{\partial{\bar{\sigma}}_{i}} = \left\{ \begin{matrix} 0\text{                                               if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| = 0 \\ \frac{1}{2}\frac{(|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}|) - ({\bar{\sigma}}_{1} + {\bar{\sigma}}_{2} + {\bar{\sigma}}_{3}){sgn}({\bar{\sigma}}_{i})}{(|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}|)^{2}}\text{         if }|{\bar{\sigma}}_{1}| + |{\bar{\sigma}}_{2}| + |{\bar{\sigma}}_{3}| \neq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.71)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \left\lbrack \frac{\partial r}{\partial{\bar{\sigma}}_{i}} \right\rbrack_{3 \times 1}&#92;)</span></td>
+<td class="equation-number">(19.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = \begin{bmatrix} r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})) \end{bmatrix}\mathbf{m} = \begin{bmatrix} rm_{1} \\  - (1 - r)m_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.73)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{h}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \begin{bmatrix} r &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; - (1 - r) \end{bmatrix}\frac{\partial\mathbf{m}}{\partial\widehat{\bar{\mathbf{\sigma}}}} + \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\mathbf{m}(\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}})^{T}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \begin{bmatrix} r\frac{\partial m_{1}}{\partial{\bar{\sigma}}_{1}} + \frac{\partial r}{\partial{\bar{\sigma}}_{1}}m_{1} &amp; r\frac{\partial m_{1}}{\partial{\bar{\sigma}}_{2}} + \frac{\partial r}{\partial{\bar{\sigma}}_{2}}m_{1} &amp; r\frac{\partial m_{1}}{\partial{\bar{\sigma}}_{3}} + \frac{\partial r}{\partial{\bar{\sigma}}_{3}}m_{1} \\  - (1 - r)\frac{\partial m_{3}}{\partial{\bar{\sigma}}_{1}} + \frac{dr}{\partial{\bar{\sigma}}_{1}}m_{3} &amp; - (1 - r)\frac{\partial m_{3}}{\partial{\bar{\sigma}}_{2}} + \frac{dr}{\partial{\bar{\sigma}}_{2}}m_{3} &amp; - (1 - r)\frac{\partial m_{3}}{\partial{\bar{\sigma}}_{3}} + \frac{\partial r}{\partial{\bar{\sigma}}_{3}}m_{3} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.74)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}_{\mathbf{\kappa}} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.75)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(c = {\bar{f}}_{c}(\kappa_{c})&#92;)</span></td>
+<td class="equation-number">(19.76)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\beta(\mathbf{\kappa}) = \frac{{\bar{f}}_{c}(\kappa_{c})}{{\bar{f}}_{t}(\kappa_{t})}(1 - \alpha) - (1 + \alpha)&#92;)</span></td>
+<td class="equation-number">(19.77)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial c}{\partial\mathbf{\kappa}} = \begin{bmatrix} 0 \\ {\bar{f}}_{c}&#x27; \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.78)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\beta}{\partial\mathbf{\kappa}} = \begin{bmatrix} \frac{\partial\beta}{\partial\kappa_{t}} \\ \frac{\partial\beta}{\partial\kappa_{c}} \end{bmatrix} = \begin{bmatrix}  - \frac{{\bar{f}}_{c}{\bar{f}}_{t}&#x27;}{({\bar{f}}_{t})^{2}}(1 - \alpha) \\ \frac{{\bar{f}}_{c}&#x27;}{{\bar{f}}_{t}}(1 - \alpha) \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.79)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{I}_{1}}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \widehat{\mathbf{1}} = \begin{bmatrix} 1 &amp; 1 &amp; 1 \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.80)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\langle {\bar{\sigma}}_{1} \right\rangle = \left\{ \begin{matrix} {\bar{\sigma}}_{1}\text{if }{\bar{\sigma}}_{1} &gt; 0 \\ 0\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\left\langle - {\bar{\sigma}}_{1} \right\rangle = \left\{ \begin{matrix} 0\text{if }{\bar{\sigma}}_{1} &gt; 0 \\  - {\bar{\sigma}}_{1}\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.81)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} = \left\{ \begin{matrix} 1\text{if }{\bar{\sigma}}_{1} &gt; 0 \\ 0\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} = \left\{ \begin{matrix} 0\text{if }{\bar{\sigma}}_{1} &gt; 0 \\  - 1\text{if }{\bar{\sigma}}_{1} \leq 0 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(19.82)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\mathbf{\sigma}}} = \begin{bmatrix} \frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} &amp; 0 &amp; 0 \end{bmatrix}^{T}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\mathbf{\sigma}}} = \begin{bmatrix} \frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial{\bar{\sigma}}_{1}} &amp; 0 &amp; 0 \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.83)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \alpha\widehat{\mathbf{1}} + \sqrt{\frac{3}{2}}\frac{\widehat{\bar{\mathbf{s}}}}{||\widehat{\bar{\mathbf{s}}}||} + \beta\frac{\partial\left\langle {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\bar{\mathbf{\sigma}}}} - \gamma\frac{\partial\left\langle - {\bar{\sigma}}_{1} \right\rangle}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span></td>
+<td class="equation-number">(19.84)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\kappa}} = \frac{\partial\beta}{\partial\mathbf{\kappa}}\left\langle {\bar{\sigma}}_{1} \right\rangle - (1 - \alpha)\frac{\partial c}{\partial\mathbf{\kappa}}&#92;)</span></td>
+<td class="equation-number">(19.85)</td>
+</tr>
+</table>
+</div><p>A full Newton correction from Eq. (19.64) can increase the six-component residual norm. Keep the correction direction and vary its magnitude η. Here x contains the three principal effective stresses, two internal variables, and multiplier. The computational residual Rₛ is Eq. (19.59) with the yield component divided by the initial elastic modulus E.</p>
+<p>Starting at η = 1, test at most 24 candidates, halving η successively. Recalculate the scaled residual for each candidate and accept the first correction satisfying</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left\| \mathbf{R}ₛ\left( \mathbf{x}^{k} + \eta\Delta\mathbf{x}^{k} \right) \right\|_{2} \leq \left( 1 - 10^{- 4} \cdot \eta \right)\left\| \mathbf{R}ₛ\left( \mathbf{x}^{k} \right) \right\|_{2}
+
+\]</div><span class="equation-number">(19.86)</span></div>
+<p>Newton linearization predicts first-order residual reduction for a sufficiently small correction. This Armijo backtracking test requires a fraction of the predicted decrease. If a candidate residual cannot be evaluated or all candidates fail, leave the coupled Newton iteration and try a scalar solve for the nonnegative multiplier in the same backward Euler equations. At convergence, verify principal stress ordering, nondecreasing internal variables, and a nonnegative multiplier.</p>
+<p>Plastic-multiplier-based scalar return mapping solves the six equations of Eq. (19.59) in a different order. For a trial nonnegative multiplier, determine the mean effective principal stress and solve a scalar equation for the deviatoric stress magnitude between zero and the elastic trial magnitude. Obtain the three effective principal stresses and two internal variables, then evaluate the yield function in Eq. (19.63) as a function of the multiplier. The outer solve finds the yield root. Each candidate multiplier requires an inner solve for the deviatoric magnitude.</p>
+<p>Set the first positive multiplier candidate to 1/64 of the larger of the initial effective compressive strength divided by E and the norm of the trial principal elastic strains. Double the candidate until the yield function is nonpositive, allowing up to 40 bracket searches. Solve the bracketed multiplier with Brent’s method and each deviatoric magnitude with bracket-preserving Newton iteration. Recheck all six residuals, stress ordering, nondecreasing internal variables, and multiplier nonnegativity. If both local solvers fail, restore the initial state and substep the material point, applying the same solver sequence to every subincrement.</p>
+<p>After principal effective stress return mapping, determine damage independently in the following damage corrector.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) = 1 - (1 - s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{c}(\kappa_{c}))(1 - s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})D_{t}(\kappa_{t}))&#92;)</span></td>
+<td class="equation-number">(19.87)</td>
+</tr>
+<tr>
+<td></td>
+<td>Here <span class="math notranslate nohighlight">&#92;(s_{t}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{t}r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1})&#92;)</span>, <span class="math notranslate nohighlight">&#92;(s_{c}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) = 1 - w_{c}(1 - r({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}))&#92;)</span></td>
+<td class="equation-number">(19.88)</td>
+</tr>
+</table>
+</div><p>The derivatives of plastic damage <span class="math notranslate nohighlight">\(D\)</span> with respect to effective principal stresses and internal variables are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\widehat{\bar{\mathbf{\sigma}}}} = \left\lbrack - w_{t}D_{c}(1 - s_{c}D_{t}) + (1 - s_{t}D_{c})w_{c}D_{t} \right\rbrack\frac{\partial r}{\partial\widehat{\bar{\mathbf{\sigma}}}}&#92;)</span></td>
+<td class="equation-number">(19.89)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial\mathbf{\kappa}} = \begin{Bmatrix} \frac{\partial D}{\partial\kappa_{t}} \\ \frac{\partial D}{\partial\kappa_{c}} \end{Bmatrix} = \begin{Bmatrix} (1 - s_{t}D_{c})s_{c}\frac{\partial D_{t}}{\partial\kappa_{t}} \\ s_{t}\frac{\partial D_{c}}{\partial\kappa_{c}}(1 - s_{c}D_{t}) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.90)</td>
+</tr>
+</table>
+</div><p>The plastic corrector for effective stress and the damage corrector give the principal stresses as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widehat{\mathbf{\sigma}}}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1})){\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}
+
+\]</div><span class="equation-number">(19.91)</span></div>
+<p>Derive the consistent tangent in principal space and transform it back. First obtain the derivatives of effective stress and the internal variables by linearizing the residual (19.59), including <span class="math notranslate nohighlight">\({{\widehat{\mathbf{\varepsilon}}}_{n + 1}}^{e,tr}\)</span>:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} \\ d\mathbf{\kappa}_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} \mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}} &amp; * &amp; * \\ \mathbf{C}_{\mathbf{\kappa}\widehat{\mathbf{\varepsilon}}} &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(19.92)</span></div>
+<p>Equation (19.92) gives the derivatives of effective stress and the internal variables:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} = \mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}};{}\frac{\partial\mathbf{\kappa}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} = \mathbf{C}_{\mathbf{\kappa}\widehat{\mathbf{\varepsilon}}}
+
+\]</div><span class="equation-number">(19.93)</span></div>
+<p>One can use Eq. (19.92) to derive a principal-space tangent and then transform it, or first transform Eq. (19.92) into effective stress space and calculate there. Substepping requires the latter approach.</p>
+<p>Method 1. Calculate the tangent in principal space and transform it back</p>
+<p>Linearization of Eq. (19.91) gives the principal-space consistent tangent:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d{\widehat{\mathbf{\sigma}}}_{n + 1} = \left\lbrack (1 - D)\frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T}\frac{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}})^{T}\frac{\partial\mathbf{\kappa}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} \right\rbrack d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} = {\widehat{\mathbf{C}}}^{ep}d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}
+
+\]</div><span class="equation-number">(19.94)</span></div>
+<p>The principal-space consistent tangent is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widehat{\mathbf{C}} = \frac{\partial{\widehat{\mathbf{\sigma}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr}} = (1 - D)\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T}\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\widehat{\mathbf{\varepsilon}}} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}})^{T}\mathbf{C}_{\mathbf{\kappa}\widehat{\mathbf{\varepsilon}}}
+
+\]</div><span class="equation-number">(19.95)</span></div>
+<p>Transform the principal stresses and consistent tangent to the original stress space. For stress,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \sum_{\alpha = 1}^{3}{\sigma_{\alpha}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span>where <span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\sigma}}}_{n + 1} = \left\lbrack \sigma_{\alpha} \right\rbrack_{\alpha = 1,2,3}&#92;)</span></td>
+<td class="equation-number">(19.96)</td>
+</tr>
+</table>
+</div><p>The elastic strain can be calculated as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}&#92;)</span>, where <span class="math notranslate nohighlight">&#92;({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = \begin{bmatrix} \varepsilon_{1}^{e} &amp; \varepsilon_{2}^{e} &amp; \varepsilon_{3}^{e} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.97)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{e} = \sum_{\alpha = 1}^{3}{\varepsilon_{\alpha}^{e}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span></td>
+<td class="equation-number">(19.98)</td>
+</tr>
+</table>
+</div><p>Transform the principal-space tangent from Eq. (19.95) to the original space by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \sum_{a = 1}^{3}{\sum_{\beta = 1}^{3}\frac{\partial\sigma_{\alpha}}{\partial\varepsilon_{\beta}^{e,tr}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ \frac{1}{2}\sum_{\alpha = 1}^{3}{\sum_{\beta \neq \alpha}^{}\frac{\sigma_{\beta} - \sigma_{\alpha}}{\varepsilon_{\beta}^{e,tr} - \varepsilon_{\alpha}^{e,tr}}(\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} + \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha})}&#92;)</span></td>
+<td class="equation-number">(19.99)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\sigma}}}_{n + 1} = \left\lbrack \sigma_{\alpha} \right\rbrack_{\alpha = 1,2,3}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial} = \left\lbrack \varepsilon_{\alpha}^{e,tr} \right\rbrack_{\alpha = 1,2,3} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr}\)</span>,</p>
+<p>For repeated eigenvalues, replace the second term on the right of Eq. (19.99) by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\sigma_{\beta} - \sigma_{\alpha}}{\varepsilon_{\beta}^{e,tr} - \varepsilon_{\alpha}^{e,tr}} \rightarrow \frac{\partial(\sigma_{\beta} - \sigma_{\alpha})}{\partial\varepsilon_{\beta}^{e,tr}}&#92;)</span>if <span class="math notranslate nohighlight">&#92;({\varepsilon_{\alpha}}^{e,tr} = {\varepsilon_{\beta}}^{e,tr}&#92;)</span></td>
+<td class="equation-number">(19.100)</td>
+</tr>
+</table>
+</div><p>Compare the difference between two principal trial elastic strains with a relative tolerance based on strain magnitude. Use Eq. (19.99) if the difference exceeds the tolerance and the repeated-value limit in Eq. (19.100) otherwise.</p>
+<p>The matrix forms of Eqs. (19.96), (19.98), and (19.99) are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \begin{bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{23} \\ \sigma_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\sigma_{\alpha}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span>,<span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{e} = \begin{bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ 2\varepsilon_{12} \\ 2\varepsilon_{23} \\ 2\varepsilon_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\varepsilon_{\alpha}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span></td>
+<td class="equation-number">(19.101)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}\frac{\partial\sigma_{a}}{\partial\varepsilon_{b}^{e,tr}}\mathbf{m}^{a}(\mathbf{m}^{b})^{T}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{\sigma_{b} - \sigma_{a}}{\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr}}(\mathbf{m}^{ab}(\mathbf{m}^{ab})^{T} + \mathbf{m}^{ab}(\mathbf{m}^{ba})^{T})}&#92;)</span></td>
+<td class="equation-number">(19.102)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(\mathbf{m}^{\alpha} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}^{T}\)</span></p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{m}^{\alpha\beta} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\beta} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(19.103)</span></div>
+<p>METHOD 2. Substepping method</p>
+<p>Substepping requires full stress-space equations. Derive the following relations in effective stress space.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d{\bar{\mathbf{\sigma}}}_{n + 1} \\ d\mathbf{\kappa}_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \begin{bmatrix} \mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} &amp; \mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}} &amp; * \\ \mathbf{C}_{\mathbf{\kappa\varepsilon}} &amp; \mathbf{C}_{\mathbf{\kappa\kappa}} &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1}^{e,tr} \\ d\mathbf{\kappa}_{n + 1} \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(19.104)</span></div>
+<p>The matrices are obtained as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} = \sum_{a = 1}^{3}{\sum_{\beta = 1}^{3}\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\varepsilon_{\beta}^{e,tr}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta}}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ \frac{1}{2}\sum_{\alpha = 1}^{3}{\sum_{\beta \neq \alpha}^{}\frac{{\bar{\sigma}}_{\beta} - {\bar{\sigma}}_{\alpha}}{\varepsilon_{\beta}^{e,tr} - \varepsilon_{\alpha}^{e,tr}}(\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} + \mathbf{n}^{\alpha} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta} \otimes \mathbf{n}^{\alpha})}&#92;)</span></td>
+<td class="equation-number">(19.105)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}} = \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\mathbf{\kappa}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}} = \begin{bmatrix} \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{t}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}} &amp; \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{c}}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.106)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\mathbf{\kappa\varepsilon}} = \sum_{\beta = 1}^{3}{\frac{\partial\mathbf{\kappa}}{\partial\varepsilon_{\beta}^{e,tr}}\mathbf{n}^{\beta} \otimes \mathbf{n}^{\beta}}&#92;)</span></td>
+<td class="equation-number">(19.107)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\({\bar{\mathbf{\sigma}}}_{n + 1} = \left\lbrack {\bar{\sigma}}_{\alpha} \right\rbrack_{\alpha = 1,2,3}\)</span>, <span class="math notranslate nohighlight">\({\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tri} = \left\lbrack \varepsilon_{\alpha}^{e,tr} \right\rbrack_{\alpha = 1,2,3} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr}\)</span>,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\varepsilon_{\beta}^{e,tr}} = (\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\mathbf{\varepsilon}})_{\alpha\beta}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\mathbf{\kappa}} = \alpha\text{-th row vector of }\mathbf{C}_{\widehat{\bar{\mathbf{\sigma}}}\mathbf{\kappa}}&#92;)</span></td>
+<td class="equation-number">(19.108)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{\kappa}}{\partial\varepsilon_{\beta}^{e,tr}} = \beta\text{-th column vector of }\mathbf{C}_{\mathbf{\kappa}\bar{\mathbf{\varepsilon}}}&#92;)</span></td>
+<td class="equation-number">(19.109)</td>
+</tr>
+</table>
+</div><p>Matrix notation</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}\frac{\partial{\bar{\sigma}}_{a}}{\partial\varepsilon_{b}^{e,tr}}\mathbf{m}^{a}(\mathbf{m}^{b})^{T}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{{\bar{\sigma}}_{b} - {\bar{\sigma}}_{a}}{\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr}}(\mathbf{m}^{ab}(\mathbf{m}^{ab})^{T} + \mathbf{m}^{ab}(\mathbf{m}^{ba})^{T})}&#92;)</span></td>
+<td class="equation-number">(19.110)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}} = \begin{bmatrix} \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{t}}\mathbf{m}^{a}} &amp; \sum_{\alpha = 1}^{3}{\frac{\partial{\bar{\sigma}}_{\alpha}}{\partial\kappa_{c}}\mathbf{m}^{a}} \end{bmatrix}_{(6 \times 2)}&#92;)</span></td>
+<td class="equation-number">(19.111)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}_{\mathbf{\kappa\varepsilon}} = \begin{bmatrix} \sum_{\alpha = 1}^{3}{\frac{\partial\kappa_{t}}{\partial\varepsilon_{\beta}^{e,tr}}(\mathbf{m}_{\mathbf{\varepsilon}}^{\alpha})^{T}} \\ \sum_{\alpha = 1}^{3}{\frac{\partial\kappa_{t}}{\partial\varepsilon_{\beta}^{e,tr}}(\mathbf{m}_{\mathbf{\varepsilon}}^{\alpha})^{T}} \end{bmatrix}_{(2 \times 6)}&#92;)</span></td>
+<td class="equation-number">(19.112)</td>
+</tr>
+</table>
+</div><p>where, <span class="math notranslate nohighlight">\(\mathbf{m}^{\alpha} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}^{T}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}_{\mathbf{\varepsilon}}^{\alpha} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} &amp; 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} &amp; 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.113)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}^{\alpha\beta} = \begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\beta} &amp; \mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\beta} &amp; \mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\beta} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(19.114)</td>
+</tr>
+</table>
+</div><p>The consistent tangent after substepping is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D({\bar{\mathbf{\sigma}}}_{n + 1},\mathbf{\kappa}_{n + 1})){\bar{\mathbf{\sigma}}}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.115)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma}_{n + 1} = (1 - D)d{\bar{\mathbf{\sigma}}}_{n + 1} - {\bar{\mathbf{\sigma}}}_{n + 1}dD&#92;)</span><span class="math notranslate nohighlight">&#92;(= (1 - D)\mathbf{E}_{0}:d\mathbf{\varepsilon}_{n + 1} - \left\lbrack {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}:\mathbf{C}) \right\rbrack:d\mathbf{\varepsilon}_{n + 1} - {\bar{\mathbf{\sigma}}}_{n + 1} \otimes (\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}}\frac{\partial\mathbf{\kappa}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}):d\mathbf{\varepsilon}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(19.116)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = \left\lbrack (1 - D)\mathbf{I} - ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}) \right\rbrack{:C}_{\bar{\mathbf{\sigma}}\mathbf{\varepsilon}} - \left\lbrack {\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}} \right\rbrack\mathbf{C}_{\bar{\mathbf{\sigma}}\mathbf{\kappa}}&#92;)</span></td>
+<td class="equation-number">(19.117)</td>
+</tr>
+</table>
+</div><p>Since <span class="math notranslate nohighlight">\(D\)</span> depends on eigenvalues of <span class="math notranslate nohighlight">\({\overline{\mathbf{\sigma}}}_{n + 1}\)</span>, the differential of <span class="math notranslate nohighlight">\(D\)</span> in Eq. (19.117) is (see Remark)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \sum_{i = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\mathbf{n}^{\alpha} \otimes}\mathbf{n}^{\alpha}
+
+\]</div><span class="equation-number">(19.118)</span></div>
+<p>where, <span class="math notranslate nohighlight">\({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} = \left\lbrack {\bar{\mathbf{\sigma}}}_{\alpha = 1,2,3} \right\rbrack\)</span></p>
+<p>The matrix forms of Eqs. (19.117) and (19.118) are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\left\lbrack ({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0}{} \right\rbrack_{ijkl} = {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{11}}E_{11kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{22}}E_{22kl} + {\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{33}}E_{33kl}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{12}}E_{12kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{23}}E_{23kl} + 2{\bar{\mathbf{\sigma}}}_{ij}\frac{\partial D}{\partial{\bar{\sigma}}_{31}}E_{31kl}&#92;)</span></td>
+<td class="equation-number">(19.119)</td>
+</tr>
+</table>
+</div><p>hence,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(({\bar{\mathbf{\sigma}}}_{n + 1} \otimes \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}){:\mathbf{E}}_{0} = {\bar{\mathbf{\sigma}}}_{n + 1}\left\lbrack \frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} \right\rbrack^{T}\mathbf{E}_{0}&#92;)</span></td>
+<td class="equation-number">(19.120)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial D}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}} = \begin{bmatrix} \partial D/\partial{\bar{\sigma}}_{11} \\ \partial D/\partial{\bar{\sigma}}_{22} \\ \partial D/\partial{\bar{\sigma}}_{33} \\ \partial D/\partial{\bar{\sigma}}_{12} \\ \partial D/\partial{\bar{\sigma}}_{13} \\ \partial D/\partial{\bar{\sigma}}_{31} \end{bmatrix} = \sum_{\alpha = 1}^{3}{\frac{\partial D}{\partial{\bar{\sigma}}_{\alpha}}\begin{bmatrix} \mathbf{n}_{1}^{\alpha}\mathbf{n}_{1}^{\alpha} \\ \mathbf{n}_{2}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ \mathbf{n}_{3}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{1}^{\alpha}\mathbf{n}_{2}^{\alpha} \\ 2\mathbf{n}_{2}^{\alpha}\mathbf{n}_{3}^{\alpha} \\ 2\mathbf{n}_{3}^{\alpha}\mathbf{n}_{1}^{\alpha} \end{bmatrix}}&#92;)</span>, and <span class="math notranslate nohighlight">&#92;({\bar{\mathbf{\sigma}}}_{n + 1} = \begin{bmatrix} {\bar{\sigma}}_{11} \\ {\bar{\sigma}}_{22} \\ {\bar{\sigma}}_{33} \\ {\bar{\sigma}}_{12} \\ {\bar{\sigma}}_{13} \\ {\bar{\sigma}}_{31} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(19.121)</td>
+</tr>
+</table>
+</div><p>and <span class="math notranslate nohighlight">\(\mathbf{E}_{0}\)</span> is matrix form</p>
+<p><strong class="tm-ref">Figure 19.8</strong> summarizes six-variable return mapping in principal effective stress space.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;({{\widehat{\mathbf{E}}}_{0}}^{- 1}&#92;)</span> and<div class="math notranslate nohighlight">&#92;[{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr},\quad \text{where}\quad {\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} = \begin{bmatrix} \varepsilon_{1}^{e,tr} &amp; \varepsilon_{2}^{e,tr} &amp; \varepsilon_{3}^{e,tr} \end{bmatrix}^{T}&#92;]</div></li>
+<li>Initialize <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}^{tr} &amp; \mathbf{\kappa}_{n} &amp; \Delta\lambda \end{bmatrix}^{T}&#92;)</span></li>
+<li>Loop<br>3.1 IF <span class="math notranslate nohighlight">&#92;(||{\widehat{\bar{\mathbf{s}}}}_{n + 1}|| = ||{\widehat{\bar{\mathbf{s}}}}_{n + 1}^{tr}|| - 2G\Delta\lambda &lt; 0&#92;)</span>, GO TO apex return<br>3.2 Compute<div class="math notranslate nohighlight">&#92;[\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} - {\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,tr} + \Delta\lambda\mathbf{m}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ \mathbf{\kappa}_{n + 1} - \mathbf{\kappa}_{n} - \Delta\lambda\mathbf{h}({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}) \\ F({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1}) \end{Bmatrix}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{J} = \begin{bmatrix} {{\widehat{\mathbf{E}}}_{0}}^{- 1} + \Delta\lambda\frac{\partial\mathbf{m}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{0} &amp; \mathbf{m} \\  - \Delta\lambda\frac{\partial\mathbf{h}}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}} &amp; \mathbf{I}_{\mathbf{\kappa}} &amp; - \mathbf{h} \\ (\frac{\partial F}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T} &amp; (\frac{\partial F}{\partial\mathbf{\kappa}_{n + 1}})^{T} &amp; \mathbf{0} \end{bmatrix}&#92;]</div>where, <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \begin{bmatrix} {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} &amp; \mathbf{\kappa}_{n + 1} &amp; \Delta\lambda \end{bmatrix}^{T}&#92;)</span><br>3.3 IF <span class="math notranslate nohighlight">&#92;(R = 0&#92;)</span>, GOTO 3<br>3.4 Update <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}\mathbf{R}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{x} = \mathbf{x} + \Delta\mathbf{x}&#92;)</span></li>
+<li>Compute stress and tangent in principal stress space<div class="math notranslate nohighlight">&#92;[\begin{Bmatrix} d{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} \\ d\mathbf{\kappa}_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} {\widehat{\mathbf{C}}}_{\mathbf{\sigma}}^{ep} &amp; * &amp; * \\ {\widehat{\mathbf{C}}}_{\mathbf{\kappa}}^{ep} &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial} \\ 0 \\ 0 \end{Bmatrix}&#92;]</div>Compute <span class="math notranslate nohighlight">&#92;(D,\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}},\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}}&#92;)</span> by <strong class="tm-ref">Figure 19.7</strong>.<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = {\widehat{\mathbf{E}}}_{0}^{- 1}{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\quad \text{where}\quad {\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e} = \begin{bmatrix} \varepsilon_{1}^{e} &amp; \varepsilon_{2}^{e} &amp; \varepsilon_{3}^{e} \end{bmatrix}^{T} \\ &amp;{\widehat{\mathbf{\sigma}}}_{n + 1} = (1 - D({\widehat{\bar{\mathbf{\sigma}}}}_{n + 1},\mathbf{\kappa}_{n + 1})){\widehat{\bar{\mathbf{\sigma}}}}_{n + 1} \\ &amp;{\widehat{\mathbf{C}}}^{ep} = \frac{\partial{\widehat{\mathbf{\sigma}}}_{n + 1}}{\partial{\widehat{\mathbf{\varepsilon}}}_{n + 1}^{e,trial}} = (1 - D){\widehat{\mathbf{C}}}_{\mathbf{\sigma}}^{ep} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial{\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}})^{T}{\widehat{\mathbf{C}}}_{\mathbf{\sigma}}^{ep} - {\widehat{\bar{\mathbf{\sigma}}}}_{n + 1}(\frac{\partial D}{\partial\mathbf{\kappa}_{n + 1}})^{T}{\widehat{\mathbf{C}}}_{\mathbf{\kappa}}^{ep} \end{aligned}&#92;]</div></li>
+<li>Compute stress and tangent modulus<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma}_{n + 1} = \sum_{\alpha = 1}^{3}{\sigma_{\alpha}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}},\quad \mathbf{\varepsilon}_{n + 1}^{e} = \sum_{\alpha = 1}^{3}{\varepsilon_{\alpha}^{e}\mathbf{n}^{\alpha} \otimes \mathbf{n}^{\alpha}},\quad \mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{p}&#92;]</div><div class="math notranslate nohighlight">&#92;[\mathbf{C}^{ep} = \sum_{a = 1}^{3}{\sum_{b = 1}^{3}\frac{\partial\sigma_{a}}{\partial\varepsilon_{b}^{e,tr}}\mathbf{m}^{a}(\mathbf{m}^{b})^{T}} + \frac{1}{2}\sum_{a = 1}^{3}{\sum_{b \neq a}^{}\frac{\sigma_{b} - \sigma_{a}}{\varepsilon_{b}^{e,tr} - \varepsilon_{a}^{e,tr}}(\mathbf{m}^{ab}(\mathbf{m}^{ab})^{T} + \mathbf{m}^{ab}(\mathbf{m}^{ba})^{T})}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 19.8</strong> CPPM of concrete damage model</p>
+<p>Remark.</p>
+<ol class="arabic simple">
+<li><p>Test <span class="math notranslate nohighlight">\({\varepsilon_{\alpha}}^{e,tr} = {\varepsilon_{\beta}}^{e,tr}\)</span> with a relative tolerance of 1E-5. The implementation uses fcmp().</p></li>
+<li><p>The yield check (<span class="math notranslate nohighlight">\(F \leqq 0\)</span>) is</p></li>
+</ol>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F/\mathbf{\sigma}_{c0}\langle 1E - 10
+
+\]</div><span class="equation-number">(19.122)</span></div>
+<ol class="arabic simple" start="3">
+<li><p>The CPPM convergence check is</p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(||R||/\sigma_{c}\langle 1E - 10\)</span> … <span class="math notranslate nohighlight">\(\sigma_{c}\)</span> denotes the current value.</p>
+<p>NOTE.</p>
+<ol class="arabic simple">
+<li><p>How should a zero denominator be detected at the two relevant locations?</p></li>
+<li><p>Should the input abscissa refer to the damaged or undamaged state?</p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{p}\)</span> or <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{i}\)</span></p>
+<ol class="arabic simple" start="3">
+<li><p>How should fracture energy be included?</p></li>
+<li><p>What is the derivative of |x|?</p></li>
+</ol>
+<p>→ When calculating <span class="math notranslate nohighlight">\(r\)</span>, how should <span class="math notranslate nohighlight">\(\sigma_{1} = 0\)</span> be handled?</p>
+</section>
+<section id="calibration">
+<span id="1935-calibration"></span><h3>19.3.5 Calibration<a class="headerlink" href="#calibration" title="Link to this heading"></a></h3>
+<section id="exponential-uniaxial-stressstrain-curve">
+<span id="1-exponential-uniaxial-stressstrain-curve"></span><h4>(1) Exponential uniaxial stress–strain curve<a class="headerlink" href="#exponential-uniaxial-stressstrain-curve" title="Link to this heading"></a></h4>
+<p>Following Lubliner et al. (1989), Lee and Fenves use the following exponential uniaxial stress–strain and stiffness degradation curves:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{\aleph}(\varepsilon_{\aleph}^{p}) = f_{\aleph 0}\left\lbrack (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) - a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.123)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(D_{\aleph}(\varepsilon_{\aleph}^{p}) = 1 - \exp( - d_{\aleph}\varepsilon_{\aleph}^{p})&#92;)</span></td>
+<td class="equation-number">(19.124)</td>
+</tr>
+</table>
+</div><p>The constants <span class="math notranslate nohighlight">\(a_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(b_{\aleph}\)</span>, and <span class="math notranslate nohighlight">\(d_{\aleph}\)</span> are calibrated against experimental data. Equations (19.123) and (19.124) apply directly with internal variables <span class="math notranslate nohighlight">\({\varepsilon_{t}}^{p}\)</span> and <span class="math notranslate nohighlight">\({\varepsilon_{c}}^{p}\)</span>. Integrating and differentiating Eq. (19.123) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(g_{\aleph} = \int_{0}^{\infty}{f_{\aleph}(\varepsilon_{\aleph}^{p})d\varepsilon_{\aleph}^{p}} = \frac{f_{\aleph 0}}{b_{\aleph}}(1 + \frac{a_{\aleph}}{2})&#92;)</span></td>
+<td class="equation-number">(19.125)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}}(\varepsilon_{\aleph}^{p}) = f_{\aleph 0}b_{\aleph}\left\lbrack - (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) + 2a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.126)</td>
+</tr>
+</table>
+</div><p>As plastic strain increases, stress and the damage quantity shown approach zero, requiring <span class="math notranslate nohighlight">\(b_{\aleph}\rangle 0\)</span> and <span class="math notranslate nohighlight">\(d_{\aleph} \geqq 0\)</span>. Since <span class="math notranslate nohighlight">\(g_{\aleph}\rangle 0\)</span>, <span class="math notranslate nohighlight">\(a_{\aleph}\rangle - 2\)</span>. Setting <span class="math notranslate nohighlight">\(d_{\aleph} = 0\)</span> suppresses damage. The initial slope in Eq. (19.126) is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}}(\varepsilon_{\aleph}^{p} = 0) = f_{\aleph 0}b_{\aleph}(a_{\aleph} - 1)
+
+\]</div><span class="equation-number">(19.127)</span></div>
+<p>In Eq. (19.127), <span class="math notranslate nohighlight">\(a_{\aleph}\rangle 1\)</span> gives initial hardening after yield and <span class="math notranslate nohighlight">\(a_{\aleph}\langle 1\)</span> gives initial softening.</p>
+<p>Test data are usually given in <span class="math notranslate nohighlight">\(\varepsilon_{\aleph} - f_{\aleph}\)</span> or <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i} - f_{\aleph}\)</span> space instead of <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{p} - f_{\aleph}\)</span> space. Here <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i}\)</span> is the plastic strain calculated assuming no damage. <strong class="tm-ref">Figure 19.9</strong> relates the stress–strain spaces. The <span class="math notranslate nohighlight">\(w_{\aleph} - f_{\aleph}\)</span> relation is particularly accessible in tensile testing. Dividing <span class="math notranslate nohighlight">\(w_{\aleph}\)</span> by the characteristic length <span class="math notranslate nohighlight">\(l_{\aleph}\)</span> converts it to the <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i} - f_{\aleph}\)</span> relation.</p>
+<p><img alt="" src="../../Theory/media/TM-19/image004.png" /></p>
+<p class="caption-below"><strong>Figure 19.9</strong> Stress–strain curves</p>
+<p>At an arbitrary point in the figure, the strains satisfy</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{\aleph} = \varepsilon_{\aleph}^{p} + \frac{f_{\aleph}}{(1 - D_{\aleph})E_{0}} = \varepsilon_{\aleph}^{i} + \frac{f_{\aleph}}{E_{0}}
+
+\]</div><span class="equation-number">(19.128)</span></div>
+<p>By the chain rule and Eq. (19.128), the plastic-strain derivative <span class="math notranslate nohighlight">\({df}_{\aleph}/d{\varepsilon_{\aleph}}^{p}\)</span> relates to slope <span class="math notranslate nohighlight">\(E_{T} \equiv {df}_{\aleph}/d\varepsilon_{\aleph}\)</span> on curve <span class="math notranslate nohighlight">\(\varepsilon_{\aleph} - f_{\aleph}\)</span>, or slope <span class="math notranslate nohighlight">\(K \equiv {df}_{\aleph}/d{\varepsilon_{\aleph}}^{i}\)</span> on curve <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{i} - f_{\aleph}\)</span>, as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}} = \frac{E_{T}\left\lbrack f_{\aleph}d_{\aleph} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack}{E_{T} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p})} = \frac{K\left\lbrack f_{\aleph}d_{\aleph} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack}{K - (E_{o} + K)\exp( - d_{\aleph}\varepsilon_{\aleph}^{p})}
+
+\]</div><span class="equation-number">(19.129)</span></div>
+<p>Equation (19.129) shows that <span class="math notranslate nohighlight">\({df}_{\aleph}/d\varepsilon_{\aleph} = 0\)</span>, <span class="math notranslate nohighlight">\({df}_{\aleph}/d{\varepsilon_{\aleph}}^{i} = 0\)</span>, and <span class="math notranslate nohighlight">\({df}_{\aleph}/d{\varepsilon_{\aleph}}^{p} = 0\)</span> are equivalent conditions. At initial yield (<span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{p} = {\varepsilon_{\aleph}}^{i} = 0\)</span>), it reduces to</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left. \ \frac{df_{\aleph}}{d\varepsilon_{\aleph}^{p}} \right|_{0} = \frac{E_{T0}\left\lbrack f_{\aleph 0}d_{\aleph} - E_{0} \right\rbrack}{E_{T0} - E_{0}} = \frac{K\left\lbrack f_{\aleph 0}d_{\aleph} - E_{0} \right\rbrack}{- E_{0}}
+
+\]</div><span class="equation-number">(19.130)</span></div>
+<p>Equation (19.129) does not apply for yield slope <span class="math notranslate nohighlight">\(E_{T0} \equiv f_{\aleph 0}/d\varepsilon_{\aleph} = E_{0}\)</span> (i.e., when <span class="math notranslate nohighlight">\(f_{\aleph}(\varepsilon_{\aleph})\)</span> is continuous).</p>
+<p>(1) Given <span class="math notranslate nohighlight">\(f_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{\aleph}\)</span>, <span class="math notranslate nohighlight">\({\varepsilon_{\aleph}}^{p}\)</span>, and <span class="math notranslate nohighlight">\({df}_{\aleph}/d\varepsilon_{\aleph}\)</span> at an arbitrary point</p>
+<p>This method applies to tension and compression. Determine <span class="math notranslate nohighlight">\(a_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(b_{\aleph}\)</span>, and <span class="math notranslate nohighlight">\(c_{\aleph}\)</span> satisfying Eqs. (19.123), (19.127), and (19.128). The resulting nonlinear equations for <span class="math notranslate nohighlight">\(a_{\aleph}\)</span>, <span class="math notranslate nohighlight">\(b_{\aleph}\)</span>, and <span class="math notranslate nohighlight">\(c_{\aleph}\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{R}(\mathbf{x}) = \begin{bmatrix} R_{1} &amp; R_{2} &amp; R_{3} \end{bmatrix}^{T} = \mathbf{0}&#92;)</span></td>
+<td class="equation-number">(19.131)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{1} = f_{\aleph} - f_{\aleph 0}\left\lbrack (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) - a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.132)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{2} = f_{\aleph} - \exp( - d_{\aleph}\varepsilon_{\aleph}^{p})E_{0}(\varepsilon_{\aleph} - \varepsilon_{\aleph}^{p})&#92;)</span></td>
+<td class="equation-number">(19.133)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R_{3} = f_{\aleph 0}b_{\aleph}\left\lbrack - (1 + a_{\aleph})\exp( - b_{\aleph}\varepsilon_{\aleph}^{p}) + 2a_{\aleph}\exp( - 2b_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack\left\lbrack E_{T} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span><span class="math notranslate nohighlight">&#92;(- E_{T}\left\lbrack f_{\aleph}d_{\aleph} - E_{0}\exp( - d_{\aleph}\varepsilon_{\aleph}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.134)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(x = \lbrack a_{\aleph}\,\ b_{\aleph}\,\ d_{\aleph}\rbrack^{T}\)</span>. To solve by Newton–Raphson,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}^{i + 1} = \mathbf{x}^{i} - \left\lbrack \frac{\partial\mathbf{R}}{\partial\mathbf{x}}(\mathbf{x}^{i}) \right\rbrack^{- 1}\mathbf{R}(\mathbf{x}^{i})
+
+\]</div><span class="equation-number">(19.135)</span></div>
+<p>repeat until <span class="math notranslate nohighlight">\(R \rightarrow 0\)</span>.</p>
+<p>(2) Compression calibration given <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>, and related quantities</p>
+<p>A typical compressive concrete curve yields at <span class="math notranslate nohighlight">\(f_{c0}\)</span>, reaches its peak <span class="math notranslate nohighlight">\(f_{cm}\)</span> at <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span>, then softens. Under these assumptions, use <span class="math notranslate nohighlight">\(df/d{\varepsilon_{c}}^{p} = 0\)</span> at <span class="math notranslate nohighlight">\((\mathbf{\varepsilon}_{cm},f_{cm})\)</span> to calibrate the compressive response. Equations (19.123) and (19.125) give</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{cm} = f_{c0}\left\lbrack (1 + a_{c})\exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) - a_{c}\exp( - 2b_{c}\mathbf{\varepsilon}_{cm}^{p}) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(19.136)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(- (1 + a_{c})\exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) + 2a_{c}\exp( - 2b_{c}\mathbf{\varepsilon}_{cm}^{p}) = 0&#92;)</span></td>
+<td class="equation-number">(19.137)</td>
+</tr>
+</table>
+</div><p>The two equations give <span class="math notranslate nohighlight">\(a_{c}\)</span> and <span class="math notranslate nohighlight">\(b_{c}\)</span> as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(a_{c} = 2\frac{f_{cm}}{f_{c0}} - 1 + 2\sqrt{(\frac{f_{cm}}{f_{c0}})^{2} - \frac{f_{cm}}{f_{c0}}};{}a_{c} &gt; 1&#92;)</span></td>
+<td class="equation-number">(19.138)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) = \frac{1 + a_{c}}{2a_{c}}&#92;)</span></td>
+<td class="equation-number">(19.139)</td>
+</tr>
+</table>
+</div><p>Given <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span>, and <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{cm}}^{p}\)</span>, use Eqs. (19.138), (19.139), and the following relation to determine <span class="math notranslate nohighlight">\(a_{c}\)</span>, <span class="math notranslate nohighlight">\(b_{c}\)</span>, and <span class="math notranslate nohighlight">\(d_{c}\)</span> in sequence.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm} = (1 - D_{cm})E_{0}(\mathbf{\varepsilon}_{cm} - \mathbf{\varepsilon}_{cm}^{p}) = \exp( - d_{c}\mathbf{\varepsilon}_{cm}^{p})E_{0}(\mathbf{\varepsilon}_{cm} - \mathbf{\varepsilon}_{cm}^{p})
+
+\]</div><span class="equation-number">(19.140)</span></div>
+<p>Given <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span>, and <span class="math notranslate nohighlight">\(D_{cm}\)</span>, Eq. (19.138) gives <span class="math notranslate nohighlight">\(a_{c}\)</span> directly. Solve the following nonlinear equation to find <span class="math notranslate nohighlight">\(b_{c}\)</span> and <span class="math notranslate nohighlight">\(d_{c}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} \exp( - b_{c}\mathbf{\varepsilon}_{cm}^{p}) - \frac{1 + a_{c}}{2a_{c}} \\ (1 - D_{cm}) - \exp( - d_{c}\mathbf{\varepsilon}_{cm}^{p}) \\ f_{cm} - (1 - D_{cm})E_{0}(\mathbf{\varepsilon}_{cm} - \mathbf{\varepsilon}_{cm}^{p}) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(19.141)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(x = \lbrack{\mathbf{\varepsilon}_{cm}}^{p}\,\ b_{c}\,\ d_{c}\rbrack^{T}\)</span>.</p>
+<p>Given <span class="math notranslate nohighlight">\(f_{c0}\)</span>, <span class="math notranslate nohighlight">\(f_{cm}\)</span>, <span class="math notranslate nohighlight">\(G_{c}\)</span>, and <span class="math notranslate nohighlight">\(l_{c}\)</span>, first calculate <span class="math notranslate nohighlight">\(a_{c}\)</span> from Eq. (19.138) and then <span class="math notranslate nohighlight">\(b_{c}\)</span> from</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{G_{c}}{l_{c}} = \frac{f_{c0}}{b_{c}}(1 + \frac{a_{c}}{2})
+
+\]</div><span class="equation-number">(19.142)</span></div>
+<p>In this case, <span class="math notranslate nohighlight">\(d_{c}\)</span> can be calculated if <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{cm}\)</span> or <span class="math notranslate nohighlight">\(D_{cm}\)</span> is also given. Calculate <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{cm}}^{p}\)</span> from Eq. (19.139), then use Eq. (19.140) or the relation <span class="math notranslate nohighlight">\(D_{cm} = 1 - exp( - d_{c}{\mathbf{\varepsilon}_{cm}}^{p})\)</span>. If fracture energy is specified, Eq. (19.139) determines <span class="math notranslate nohighlight">\({\mathbf{\varepsilon}_{cm}}^{p}\)</span> and it is no longer an independent calibration input.</p>
+<p>(3) Tension calibration</p>
+<p>The concrete tensile curve is generally calibrated using fracture energy and the <span class="math notranslate nohighlight">\(\sigma_{t} - w\)</span> curve. The essential fracture energy conditions (<span class="math notranslate nohighlight">\(G_{t}\)</span>, <span class="math notranslate nohighlight">\(l_{t}\)</span>) are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{G_{t}}{l_{t}} = \frac{f_{t0}}{b_{t}}(1 + \frac{a_{t}}{2})
+
+\]</div><span class="equation-number">(19.143)</span></div>
+<p>Given <span class="math notranslate nohighlight">\(G_{t}/l_{t}\)</span> and the values <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(w^{p}\)</span>, and <span class="math notranslate nohighlight">\(f_{t}\)</span> at an arbitrary point, combine Eq. (19.143) with the following expression to find <span class="math notranslate nohighlight">\(a_{t}\)</span> and <span class="math notranslate nohighlight">\(b_{t}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{t} = f_{t0}\left\lbrack (1 + a_{t})\exp( - b_{t}w^{p}/l_{t}) - a_{t}\exp( - 2b_{t}w^{p}/l_{t}) \right\rbrack
+
+\]</div><span class="equation-number">(19.144)</span></div>
+<p>Calculate <span class="math notranslate nohighlight">\(d_{t}\)</span> from</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{t} = \exp( - d_{t}w^{p}/l_{t})(w/l_{t} + f_{t}/E_{0} - w^{p}/l_{t})
+
+\]</div><span class="equation-number">(19.145)</span></div>
+<p>To include the initial slope <span class="math notranslate nohighlight">\({df}_{t}/dw(0)\)</span> in calibration, use <span class="math notranslate nohighlight">\(w^{p}\)</span> and <span class="math notranslate nohighlight">\(f_{t}\)</span> at an arbitrary point as inputs.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{K\left\lbrack f_{t0}d_{t} - E_{0} \right\rbrack}{- E_{0}} = f_{t0}b_{t}(a_{t} - 1)
+
+\]</div><span class="equation-number">(19.146)</span></div>
+<p>Then <span class="math notranslate nohighlight">\(w\)</span> is dependent and does not enter calibration independently.</p>
+<p>Piecewise linear curve</p>
+<p><strong class="tm-ref">Figure 19.10</strong> (Lee et al., 1998) illustrates a case in which characteristic length and fracture energy give a plastic damage response insensitive to finite element size.</p>
+<p>Choose Strain, Displacement, or GFI for HYFEAST CDP tensile input. For Strain, the abscissa of both tensile strength and damage curves is equivalent tensile plastic strain. For Displacement, specify both curves against crack opening displacement. GFI constructs a linear softening curve from the initial tensile strength and fracture energy per unit crack area. Its optional damage curve also uses crack opening displacement.</p>
+<p>For Displacement and GFI, the characteristic length is the cube root of the element volume. The conversion from crack opening displacement to equivalent tensile plastic strain accounts for the damage-induced change in elastic strain. Transform the strength and damage slopes consistently. GFI is a shorthand for linear Displacement softening. Omitting the damage curve leaves tensile stiffness undamaged.</p>
+<p>The current calculation enforces a tensile strength floor of 1% of the initial strength. The GFI fracture energy is the area under the linear strength–opening curve before imposing this floor. After the specified line reaches zero, the calculation retains 1% strength. Further opening therefore increases the area under the computational curve. The floor guards against division by zero in local return mapping, so total dissipation can differ from the specified energy.</p>
+<p>The degradation factor <span class="math notranslate nohighlight">\(D(\kappa)\)</span> in Eq. (19.1) is also defined by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+D = 1 - (1 - D_{c}(\mathbf{\kappa}))(1 - \mathbf{s}D_{t}(\mathbf{\kappa}))
+
+\]</div><span class="equation-number">(19.147)</span></div>
+<p>Here s is the following effective stress weight representing crack closure.</p>
+<p><img alt="" src="../../Theory/media/TM-19/image005.png" /></p>
+<p class="caption-below"><strong>Figure 19.10</strong> Sensitivity of the plastic damage response to element size</p>
+</section>
+</section>
+<section id="viscoplastic-regularization">
+<span id="1936-viscoplastic-regularization"></span><h3>19.3.6 Viscoplastic regularization<a class="headerlink" href="#viscoplastic-regularization" title="Link to this heading"></a></h3>
+<p>Rate-independent plasticity and damage models with strain softening can lose uniqueness. Finite element analyses can then lose convergence or become strongly mesh dependent (Needleman, 1988). A fundamental source of instability in unregularized continuum cracking is the absence of a length representing the crack bandwidth. One proposed remedy introduces a characteristic length related to the crack-tip element size as a material parameter. The plastic damage model in Section 3 uses this length to calculate fracture energy per unit volume.</p>
+<p>A prescribed fixed bandwidth can be effective for simple quasi-static loading such as uniaxial cycling but does not generally resolve instability under complex cyclic or dynamic loading. The present approach regularizes the plastic damage model by introducing artificial viscoplasticity.</p>
+<p>The Duvaut–Lions (1976) model defines inelastic strain <span class="math notranslate nohighlight">\(\varepsilon{}^{vp}\)</span> and stress by</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;({\dot{\mathbf{\varepsilon}}}^{vp} = \frac{1}{\mu}\mathbf{E}^{- 1}:(\mathbf{\sigma} - \mathbf{\sigma}*)&#92;)</span></td>
+<td class="equation-number">(19.148)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \mathbf{E}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{vp})&#92;)</span></td>
+<td class="equation-number">(19.149)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\sigma*\)</span> is the projection of the viscoplastic stress tensor onto the yield or failure envelope, E the elastic stiffness tensor, and <span class="math notranslate nohighlight">\(\mu\)</span> the viscosity parameter. To regularize Lee–Fenves plastic damage, set the stress from Section 3 to <span class="math notranslate nohighlight">\(\widetilde{\mathbf{\sigma}}\)</span> and substitute <span class="math notranslate nohighlight">\(E = (1 - D)\mathbf{E}_{0}\)</span> into Eq. (19.149). This gives the following ordinary differential equation for inelastic strain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{vp} = \frac{1}{\mu}(\mathbf{\varepsilon}^{p} - \mathbf{\varepsilon}^{vp})
+
+\]</div><span class="equation-number">(19.150)</span></div>
+<p>Stability requires regularizing damage evolution as well as plastic strain in Eq. (19.150). For the degradation variable D, use a viscous evolution equation similar to Eq. (19.4):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{D}}^{v} = \frac{1}{\mu}(D - D^{v})
+
+\]</div><span class="equation-number">(19.151)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(D^{v}\)</span> is the regularized degradation variable. Equation (19.149) gives the regularized counterpart of the plastic damage stress relation (19.1):</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = (1 - D^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{vp})
+
+\]</div><span class="equation-number">(19.152)</span></div>
+<p>Evaluate <span class="math notranslate nohighlight">\(\varepsilon{}^{i}\)</span> and <span class="math notranslate nohighlight">\(D^{v}\)</span> in Eq. (19.152) by inserting <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(\varepsilon{}^{p}\)</span> from the Section 3 plastic damage model as forcing terms in the differential equations (19.150) and (19.151).</p>
+<p>Viscoplastic regularization introduces a time scale affecting localization width and mesh sensitivity. Assess the viscosity and use a sufficiently fine mesh when seeking a mesh-independent response. The current implementation uses a user-specified viscosity. Automatic mesh-size adjustment and general mesh independence have not been validated.</p>
+<p>For numerical evaluation of regularized stress, discretize the expressions of Eqs. (19.150) and (19.152) as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = (1 - D_{n + 1}^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{i})&#92;)</span></td>
+<td class="equation-number">(19.153)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{i} = \frac{\Delta t}{\mu + \Delta t}\mathbf{\varepsilon}_{n + 1}^{p} + \frac{\mu}{\mu + \Delta t}\mathbf{\varepsilon}_{n}^{i}&#92;)</span></td>
+<td class="equation-number">(19.154)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(D_{n + 1}^{v} = \frac{\Delta t}{\mu + \Delta t}D_{n + 1} + \frac{\mu}{\mu + \Delta t}D_{n}^{v}&#92;)</span></td>
+<td class="equation-number">(19.155)</td>
+</tr>
+</table>
+</div><p>In Eq. (19.154), the plastic rate <span class="math notranslate nohighlight">\({\varepsilon{}_{n + 1}}^{p}\)</span> is calculated by the return mapping in Section 3. Nonlinear analysis also needs the tangent matrix. Rearranging Eq. (19.153) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma}_{n + 1} = \frac{\mu}{\mu + \Delta t}(1 - D_{n + 1}^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{i}) + \frac{\Delta t}{\mu + \Delta t}(1 - D_{n + 1}^{v})\mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{p})
+
+\]</div><span class="equation-number">(19.156)</span></div>
+<p>The consistent tangent is therefore</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{\sigma}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}} = \frac{\mu}{\mu + \Delta t}(1 - D_{n + 1}^{v})\mathbf{E}_{0} + \frac{\Delta t}{\mu + \Delta t}(1 - D_{n + 1}^{v})\frac{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}&#92;)</span><span class="math notranslate nohighlight">&#92;(- \left\lbrack \frac{\mu}{\mu + \Delta t}\mathbf{\sigma}_{n + 1}^{*} - \frac{\Delta t}{\mu + \Delta t}{\bar{\mathbf{\sigma}}}_{n + 1} \right\rbrack\frac{\partial D_{n + 1}^{v}}{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}\frac{\partial{\bar{\mathbf{\sigma}}}_{n + 1}}{\partial\mathbf{\varepsilon}_{n + 1}}&#92;)</span></td>
+<td class="equation-number">(19.157)</td>
+</tr>
+</table>
+</div><p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\widetilde{\mathbf{\sigma}} = \mathbf{E}_{0}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{i})
+
+\]</div><span class="equation-number">(19.158)</span></div>
+<p>as given above.</p>
+<p>Implementation</p>
+<p>Duvaut–Lions (1976) regularization can be implemented separately from the rate-independent model. The additional state variables are <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}^{vp}\)</span> and <span class="math notranslate nohighlight">\(D^{v}\)</span>. HYFEAST uses plastic strain and damage from the inviscid return mapping as targets, integrates Eqs. (19.150) and (19.151) by backward Euler, and evaluates stress from Eq. (19.152). Static and Static, Arclength use step-time increments. Static, Quasi and Dynamic use physical time increments. Zero viscosity recovers the inviscid solution.</p>
+</section>
+</section>
+<section id="references">
+<span id="194-references"></span><h2>19.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Abaqus (2006), ABAQUS Theory Manual, ABAQUS Inc.</p></li>
+<li><p>A. J. Abbo, S. W. Sloan (1995), A smooth hyperbolic approximation to the Mohr–Coulomb yield criterion, Computers &amp; Structures, 54(3), 427–441.</p></li>
+<li><p>R. I. Borja, K. M. Sama, P. F. Sanz (2003), On the numerical integration of three-invariant elastoplastic constitutive models, Computer Methods in Applied Mechanics and Engineering, 192(9–10), 1227–1258.</p></li>
+<li><p>D. E. Carlson, A. Hoger (1986), The derivative of a tensor-valued function of a tensor, Quarterly of Applied Mathematics, 44(3), 409–423.</p></li>
+<li><p>A. K. Chopra, P. Chakrabarti (1973), The Koyna earthquake and the damage to Koyna Dam, Bulletin of the Seismological Society of America, 63(2), 381–397.</p></li>
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+<li><p>G. Hofstetter, R. L. Taylor (1991), Treatment of the corner region for Drucker–Prager type plasticity, ZAMM – Zeitschrift für Angewandte Mathematik und Mechanik, 71, 589–591.</p></li>
+<li><p>M. Itskov (2009), Tensor Algebra and Tensor Analysis for Engineers, 2nd ed., Springer.</p></li>
+<li><p>J. Lee, G. L. Fenves (1998), Plastic-damage model for cyclic loading of concrete structures, Journal of Engineering Mechanics, 124(8), 892–900.</p></li>
+<li><p>J. Lee, G. L. Fenves (1998), A plastic-damage concrete model for earthquake analysis of dams, Earthquake Engineering &amp; Structural Dynamics, 27(9), 937–956.</p></li>
+<li><p>J. Lee, G. L. Fenves (2001), A return-mapping algorithm for plastic-damage models: 3-D and plane stress formulation, International Journal for Numerical Methods in Engineering, 50(2), 487–506.</p></li>
+<li><p>J. Lubliner, J. Oliver, S. Oller, E. Oñate (1989), A plastic-damage model for concrete, International Journal of Solids and Structures, 25(3), 299–326.</p></li>
+<li><p>J. Mazars, G. Pijaudier-Cabot (1989), Continuum damage theory – application to concrete, Journal of Engineering Mechanics, 115(2), 345–365.</p></li>
+<li><p>J. Oliver (1989), A consistent characteristic length for smeared cracking models, International Journal for Numerical Methods in Engineering, 28(2), 461–474.</p></li>
+<li><p>L. Sanavia, F. Pesavento, B. A. Schrefler (2006), Finite element analysis of non-isothermal multiphase geomaterials with application to strain localization simulation, Computational Mechanics, 37(4), 331–348.</p></li>
+<li><p>J. C. Simo (1991), Nonlinear stability of the time-discrete variational problem of evolution in nonlinear heat conduction, plasticity and viscoplasticity, Computer Methods in Applied Mechanics and Engineering, 88(1), 111–131.</p></li>
+<li><p>J. C. Simo, J. W. Ju (1987), Strain- and stress-based continuum damage models – I. Formulation, International Journal of Solids and Structures, 23(7), 821–840.</p></li>
+<li><p>J. C. Simo, R. L. Taylor (1986), A return mapping algorithm for plane stress elastoplasticity, International Journal for Numerical Methods in Engineering, 22(3), 649–670.</p></li>
+<li><p>R. L. Taylor (1996–2008), FEAP: A Finite Element Analysis Program, University of California, Berkeley.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-18.html" class="btn btn-neutral float-left" title="TM-18 Drucker–Prager Material Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-20.html" class="btn btn-neutral float-right" title="TM-20 Uniaxial Concrete" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

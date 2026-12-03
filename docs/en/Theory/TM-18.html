@@ -1,0 +1,1214 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-18 Drucker–Prager Material Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-18.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-19 Concrete Plastic Damage Model" href="TM-19.html" />
+    <link rel="prev" title="TM-17 Mohr–Coulomb Material Model" href="TM-17.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-18.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-18.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-18 Drucker–Prager Material Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">18.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hardening-functions">18.2 Hardening Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#numerical-integration">18.3 Numerical Integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#return-mapping-in-the-smooth-region">18.3.1 Return mapping in the smooth region</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#return-mapping-at-the-apex">18.3.2 Return mapping at the apex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selection-of-return-mapping">18.3.3 Selection of return mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#implementation-for-three-dimensional-stress-axisymmetry-and-plane-strain">18.3.4 Implementation for three-dimensional stress, axisymmetry, and plane strain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#implementation-for-shell-stress-and-plane-stress">18.3.5 Implementation for shell stress and plane stress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cppm">18.3.6 CPPM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#references">18.4 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-18 Drucker–Prager Material Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-18-druckerprager-material-model">
+<h1>TM-18 Drucker–Prager Material Model<a class="headerlink" href="#tm-18-druckerprager-material-model" title="Link to this heading"></a></h1>
+<!-- Source: TM-18.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T10:53:12.079412Z -->
+<section id="overview">
+<span id="181-overview"></span><h2>18.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The Drucker–Prager model (1952) is widely used for soils. It approximates the Mohr–Coulomb yield surface by the smooth criterion</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F\left( \mathbf{\sigma},\kappa \right) = \left| \left| \mathbf{s} \right| \right| + \alpha(\kappa)I_{1} - \beta c(\kappa)
+
+\]</div><span class="equation-number">(18.1)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{\sigma}\)</span> is stress, <span class="math notranslate nohighlight">\(\kappa\)</span> the internal variable, <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span> a function of the friction angle, <span class="math notranslate nohighlight">\(\beta\)</span> a constant determined by the initial friction angle, and <span class="math notranslate nohighlight">\(c(\kappa)\)</span> cohesion. Equation (18.1) rearranges Eq. (14.46) for numerical integration.</p>
+<p>The more general nonassociated flow rule uses the plastic potential</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+G(\mathbf{\sigma},\kappa) = ||\mathbf{s}|| + \alpha_{p}(\kappa)I_{1}
+
+\]</div><span class="equation-number">(18.2)</span></div>
+<p>The resulting flow rule is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{\varepsilon}}}^{p} = \dot{\lambda}\frac{\partial G}{\partial\mathbf{\sigma}} = \dot{\lambda}\left\lbrack \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha_{p}(\kappa)\mathbf{1} \right\rbrack
+
+\]</div><span class="equation-number">(18.3)</span></div>
+<p>For associated flow, the dilatancy angle <span class="math notranslate nohighlight">\(\psi\)</span> need not be specified separately. Use <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span> in place of <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa)\)</span> (<strong class="tm-ref">Figure 18.1(a)</strong>). At the nondifferentiable apex in <strong class="tm-ref">Figure 18.1(b)</strong>, the subdifferential represents the flow direction as a combination of vectors originating at the apex. Since <span class="math notranslate nohighlight">\(s = 0\)</span>, the relation can be expressed in volumetric plastic strain.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\varepsilon}}_{v}^{p} = {\dot{\varepsilon}}_{1}^{p} + {\dot{\varepsilon}}_{2}^{p} + {\dot{\varepsilon}}_{3}^{p} = 3\alpha_{p}(\kappa)\dot{\lambda}
+
+\]</div><span class="equation-number">(18.4)</span></div>
+<p>Isotropic hardening can use strain hardening or associative isotropic hardening. Because tension and compression have different yield strengths, work hardening is not defined here.</p>
+<p>Strain hardening follows from the assumption</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \sqrt{\frac{2}{3}}||{\dot{\mathbf{\varepsilon}}}^{p}||
+
+\]</div><span class="equation-number">(18.5)</span></div>
+<p><img alt="" src="../../Theory/media/TM-18/image001.png" /></p>
+<p class="caption-below"><strong>Figure 18.1</strong> Flow rule for the Drucker-Prager model</p>
+<p>Substituting Eq. (18.3) gives the following internal variable evolution in the smooth region.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \dot{\lambda}\sqrt{\frac{2}{3}}\sqrt{1 + 3\lbrack\alpha_{p}(\kappa)\rbrack^{2}}
+
+\]</div><span class="equation-number">(18.6)</span></div>
+<p>At the apex apply Eq. (18.5) directly.</p>
+<p>Associative isotropic hardening applies when cohesion <span class="math notranslate nohighlight">\(c(\kappa)\)</span> alone depends on the internal variable (<span class="math notranslate nohighlight">\(\alpha(\kappa) = const.\)</span>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = - \dot{\lambda}\frac{\partial F}{\partial c} = \beta\dot{\lambda}\ \ \ \ (associative\ isotropic\ hardening)
+
+\]</div><span class="equation-number">(18.7)</span></div>
+<p>Using Eq. (18.4) to eliminate the plastic multiplier in favor of volumetric plastic strain gives the apex relation below for <span class="math notranslate nohighlight">\(\alpha_{p} \neq 0\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \frac{\beta}{3\alpha_{p}}{\dot{\varepsilon}}_{v}^{p}\ \ (associative\ isotropic\ hardening\ –\ apex)
+
+\]</div><span class="equation-number">(18.8)</span></div>
+</section>
+<section id="hardening-functions">
+<span id="182-hardening-functions"></span><h2>18.2 Hardening Functions<a class="headerlink" href="#hardening-functions" title="Link to this heading"></a></h2>
+<p>When Drucker–Prager approximates Mohr–Coulomb, express its parameters using the Mohr–Coulomb friction angle <span class="math notranslate nohighlight">\(\varphi(\kappa)\)</span>, cohesion <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, and dilatancy angle <span class="math notranslate nohighlight">\(\psi(\kappa)\)</span>.</p>
+<p>(1) Fitting by compression meridian of Mohr-Coulomb model</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\varphi(\kappa)}}{3 - \sin{\varphi(\kappa)}},\ \alpha_{p}(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\psi(\kappa)}}{3 - \sin{\psi(\kappa)}},\beta = 2\sqrt{6}\frac{\cos\varphi_{0}}{3 - \sin\varphi_{0}}
+
+\]</div><span class="equation-number">(18.9)</span></div>
+<p>(2) Fitting by tension meridian of Mohr-Coulomb model</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\varphi(\kappa)}}{3 + \sin{\varphi(\kappa)}},\alpha_{p}(\kappa) = 2\sqrt{\frac{2}{3}}\frac{\sin{\psi(\kappa)}}{3 + \sin{\psi(\kappa)}},\beta = 2\sqrt{6}\frac{\cos\varphi_{0}}{3 + \sin\varphi_{0}}
+
+\]</div><span class="equation-number">(18.10)</span></div>
+<p>(3) Fitting by plane strain condition of Mohr-Coulomb model</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha(\kappa) = \frac{\sqrt{2}\tan{\varphi(\kappa)}}{\sqrt{9 + 12\tan^{2}{\varphi(\kappa)}}},\alpha_{p}(\kappa) = \frac{\sqrt{2}\tan{\psi(\kappa)}}{\sqrt{9 + 12\tan^{2}{\psi(\kappa)}}},\beta = \frac{3\sqrt{2}}{\sqrt{9 + 12\tan^{2}\varphi_{0}}}
+
+\]</div><span class="equation-number">(18.11)</span></div>
+<p>In these equations <span class="math notranslate nohighlight">\(\varphi_{0} = \varphi(\kappa = 0)\)</span>. For associated flow, <span class="math notranslate nohighlight">\(\psi(\kappa) = \varphi(\kappa)\)</span>.</p>
+<p>In terms of uniaxial or biaxial strengths, the expressions are</p>
+<p>(4) Fitting by uniaxial strengths</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = \sqrt{\frac{2}{3}}\sin{\varphi(\kappa)} = \sqrt{\frac{2}{3}}\frac{f_{c}(\kappa) - f_{t}(\kappa)}{f_{c}(\kappa) + f_{t}(\kappa)},\beta = 2\sqrt{\frac{2}{3}}{\cos\varphi_{0}} = 4\sqrt{\frac{2}{3}}\frac{\sqrt{f_{c}(0)f_{t}(0)}}{f_{c}(0) + f_{t}(0)}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(c(\kappa) = \frac{2}{\beta}\sqrt{\frac{2}{3}}\frac{f_{c}(\kappa)f_{t}(\kappa)}{f_{c}(\kappa) + f_{t}(\kappa)}&#92;)</span></td>
+<td class="equation-number">(18.12)</td>
+</tr>
+</table>
+</div><p>(5) Fitting by biaxial strengths</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = \frac{1}{\sqrt{6}}\sin{\varphi(\kappa)} = \frac{1}{\sqrt{6}}\frac{f_{bc}(\kappa) - f_{bt}(\kappa)}{f_{bc}(\kappa) + f_{bt}(\kappa)},\beta = 2\sqrt{\frac{2}{3}}{cos\varphi}_{0} = 4\sqrt{\frac{2}{3}}\frac{\sqrt{f_{bc}(0)f_{bt}(0)}}{f_{bc}(0) + f_{bt}(0)}&#92;)</span><span class="math notranslate nohighlight">&#92;(c(\kappa) = \frac{2}{\beta}\sqrt{\frac{2}{3}}\frac{f_{bc}(\kappa)f_{bt}(\kappa)}{f_{bc}(\kappa) + f_{bt}(\kappa)}&#92;)</span></td>
+<td class="equation-number">(18.13)</td>
+</tr>
+</table>
+</div><p>The internal variable <span class="math notranslate nohighlight">\(\kappa\)</span> no longer coincides with uniaxial plastic strain. The following example relates it to plastic strain <span class="math notranslate nohighlight">\({\varepsilon_{3}}^{p}\)</span> for uniaxial compression, <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = \alpha_{p0}\)</span>, and strain hardening.</p>
+<p>The principal components of stress and deviatoric stress are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{Bmatrix} \sigma_{1} \\ \sigma_{2} \\ \sigma_{3} \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ \mathbf{\sigma} \end{Bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{Bmatrix} s_{1} \\ s_{2} \\ s_{3} \end{Bmatrix} = \frac{1}{3}\begin{Bmatrix}  - \sigma_{3} \\  - \sigma_{3} \\ 2\sigma_{3} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.14)</td>
+</tr>
+</table>
+</div><p>Here <span class="math notranslate nohighlight">\(\sigma_{3} &lt; 0\)</span>, so the plastic strain is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} {\dot{\varepsilon}}_{1}^{p} \\ {\dot{\varepsilon}}_{2}^{p} \\ {\dot{\varepsilon}}_{3}^{p} \end{Bmatrix} = \dot{\lambda}\left\lbrack \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha_{p}(\kappa)\mathbf{1} \right\rbrack = \dot{\lambda}\begin{bmatrix} \frac{1}{\sqrt{6}} + \alpha_{p} \\ \frac{1}{\sqrt{6}} + \alpha_{p} \\  - \frac{2}{\sqrt{6}} + \alpha_{p} \end{bmatrix}
+
+\]</div><span class="equation-number">(18.15)</span></div>
+<p>Using Eqs. (18.6) and (18.7) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\kappa} = \frac{\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p0}^{2}}}{- \sqrt{\frac{2}{3}} + \alpha_{p0}}{\dot{\varepsilon}}_{3}^{p}
+
+\]</div><span class="equation-number">(18.16)</span></div>
+<div class="tm-remark">
+<p><strong>Remark.</strong> The currently supported material constants are limited to the following forms.</p>
+<p><span class="math notranslate nohighlight">&#92;(\alpha(\kappa) = \alpha_{0}&#92;)</span> , <span class="math notranslate nohighlight">&#92;(\beta(\kappa) = \beta_{0} + H_{k}\kappa&#92;)</span> where, <span class="math notranslate nohighlight">&#92;(\beta(\kappa) = qc(\kappa)&#92;)</span></p>
+<p>Two forms of material input are available.</p>
+<p>Case 1: <span class="math notranslate nohighlight">&#92;(\alpha_{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\beta_{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(H_{k}&#92;)</span> form, specifying the three constants in the preceding expression.</p>
+<p>Case 2 : <span class="math notranslate nohighlight">&#92;(f_{c0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(f_{t0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(k_{f}(\kappa) = 1 + H_{f}\kappa&#92;)</span></p>
+<p><span class="math notranslate nohighlight">&#92;(\alpha_{0} = \sqrt{\frac{2}{3}}\frac{f_{c0} - f_{t0}}{f_{c0} + f_{t0}}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\beta(\kappa) = \frac{2f_{c0}f_{t0}}{f_{t0} + f_{c0}}(1 + H_{f}\kappa)&#92;)</span></p>
+</div>
+</section>
+<section id="numerical-integration">
+<span id="183-numerical-integration"></span><h2>18.3 Numerical Integration<a class="headerlink" href="#numerical-integration" title="Link to this heading"></a></h2>
+<p>Return mapping distinguishes the smooth region and the apex. The integration procedure depends on <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = const.\)</span>. Strain hardening uses <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\alpha(\kappa)\)</span>, and <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa)\)</span>; associative isotropic hardening uses <span class="math notranslate nohighlight">\(c(\kappa)\)</span>, <span class="math notranslate nohighlight">\(\alpha(\kappa) = const.\)</span>, and <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = const.\)</span>.</p>
+<section id="return-mapping-in-the-smooth-region">
+<span id="1831-return-mapping-in-the-smooth-region"></span><h3>18.3.1 Return mapping in the smooth region<a class="headerlink" href="#return-mapping-in-the-smooth-region" title="Link to this heading"></a></h3>
+<p>Backward Euler discretization gives the following equations for <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{n + 1} = \mathbf{\varepsilon}_{n} + \Delta\mathbf{\varepsilon}_{n + 1}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n + 1}^{p})&#92;)</span></td>
+<td class="equation-number">(18.17)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda\left\lbrack \frac{\mathbf{s}_{n + 1}}{||\mathbf{s}_{n + 1}||} + \alpha_{p}\mathbf{1} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(18.18)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}(\kappa_{n + 1})}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.19a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \beta\Delta\lambda&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(18.19b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = ||\mathbf{s}_{n + 1}|| + \alpha(\kappa_{n + 1})I_{1,n + 1} - \beta c(\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.20)</td>
+</tr>
+</table>
+</div><p>The elasticity tensor is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = K\mathbf{1} \otimes \mathbf{1} + 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})
+
+\]</div><span class="equation-number">(18.21)</span></div>
+<p>Assuming no plastic flow (<span class="math notranslate nohighlight">\(\Delta\lambda = 0\)</span>), define the trial stress by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma}_{n + 1}^{tr} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})
+
+\]</div><span class="equation-number">(18.22)</span></div>
+<p>If the trial stress satisfies <span class="math notranslate nohighlight">\({F_{n + 1}}^{tr}: = F({\mathbf{\sigma}_{n + 1}}^{tr}) \leqq 0\)</span>, it is elastic. Plastic strain and internal variables remain unchanged, completing the elastic predictor. If <span class="math notranslate nohighlight">\({F_{n + 1}}^{tr}\rangle 0\)</span>, then <span class="math notranslate nohighlight">\(F_{n + 1} = 0\)</span>. In the plastic corrector, find <span class="math notranslate nohighlight">\(\mathbf{\sigma}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(\kappa_{n + 1}\)</span>, and <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> satisfying Eqs. (18.17), (18.18), (18.19a), and <span class="math notranslate nohighlight">\(F_{n + 1} = 0\)</span>. Below the subscript <span class="math notranslate nohighlight">\(n + 1\)</span> is omitted and <span class="math notranslate nohighlight">\(n\)</span> is written as 0. Combining Eqs. (18.17) and (18.18) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \mathbf{\sigma}^{tr} - \Delta\lambda\mathbf{C}:\left\lbrack \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha_{p}\mathbf{1} \right\rbrack = \mathbf{\sigma}^{tr} - \Delta\lambda\left\lbrack 2G\frac{\mathbf{s}}{||\mathbf{s}||} + 3K\alpha_{p}\mathbf{1} \right\rbrack
+
+\]</div><span class="equation-number">(18.23)</span></div>
+<p>Split Eq. (18.23) into deviatoric and volumetric parts:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \mathbf{s}^{tr} - 2G\Delta\lambda\frac{\mathbf{s}}{||\mathbf{s}||}&#92;)</span></td>
+<td class="equation-number">(18.24)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(I_{1} = I_{1}^{tr} - 9\Delta\lambda K\alpha_{p}&#92;)</span></td>
+<td class="equation-number">(18.25)</td>
+</tr>
+</table>
+</div><p>Equation (18.24) gives two identities.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><table>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(||\mathbf{s}|| = ||\mathbf{s}^{tr}|| - 2G\Delta\lambda&#92;)</span> ;</td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\mathbf{s}}{||\mathbf{s}||} = \frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||}&#92;)</span></td>
+</tr>
+</table></td>
+<td class="equation-number">(18.26)</td>
+</tr>
+</table>
+</div><p>Equation (18.26) can therefore be written as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\sigma} = \mathbf{\sigma}^{tr} - \Delta\lambda\left\lbrack 2G\frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||} + 3K\alpha_{p}\mathbf{1} \right\rbrack
+
+\]</div><span class="equation-number">(18.27)</span></div>
+<p>Substituting Eqs. (18.25) and (18.26) into <span class="math notranslate nohighlight">\(F = 0\)</span> gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F = ||\mathbf{s}^{tr}|| + \alpha(\kappa)I_{1}^{tr} - \beta c(\kappa) - 2G\Delta\lambda - 9K\alpha(\kappa)\alpha_{p}(\kappa)\Delta\lambda = 0
+
+\]</div><span class="equation-number">(18.28)</span></div>
+<p>Equations (18.19a) and (18.28) must hold simultaneously for <span class="math notranslate nohighlight">\(\kappa\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>.</p>
+<section id="non-constant-dilatancy">
+<span id="1-non-constant-dilatancy"></span><h4>(1) Non-constant dilatancy<a class="headerlink" href="#non-constant-dilatancy" title="Link to this heading"></a></h4>
+<p>For strain hardening with a dilatancy measure <span class="math notranslate nohighlight">\(\alpha_{p}(\kappa)\)</span> depending on the internal variable, solve Eqs. (18.19a) and (18.28) by Newton iteration in <span class="math notranslate nohighlight">\(\kappa\)</span> and <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix} = - \begin{Bmatrix} R \\ F \end{Bmatrix}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} \kappa \\ \Delta\lambda \end{Bmatrix} = \begin{Bmatrix} \kappa \\ \Delta\lambda \end{Bmatrix} + \begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.29)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(R = \kappa - \kappa_{0} - \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}(\kappa)} = 0&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.30)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{J} = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix} = \begin{bmatrix} \frac{\partial R}{\partial\kappa} &amp; \frac{\partial R}{\partial\Delta\lambda_{1}} \\ \frac{\partial F_{1}}{\partial\kappa} &amp; \frac{\partial F_{1}}{\partial\Delta\lambda_{1}} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.31)</td>
+</tr>
+</table>
+</div><p>The components of <span class="math notranslate nohighlight">\(J\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{11} = \frac{\partial R}{\partial\kappa} = 1 - \Delta\lambda\sqrt{\frac{2}{3}}\frac{3\alpha_{p}}{\sqrt{1 + 3\alpha_{p}^{2}}}\frac{d\alpha_{p}}{d\kappa}&#92;)</span></td>
+<td class="equation-number">(18.32a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{12} = \frac{\partial R}{\partial(\Delta\lambda)} = - \sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span></td>
+<td class="equation-number">(18.32b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{21} = \frac{\partial F}{\partial\kappa} = I_{1}^{tr}\frac{d\alpha}{d\kappa} - \beta\frac{dc}{d\kappa} - 9K(\frac{d\alpha}{d\kappa}\alpha_{p} + \alpha\frac{d\alpha_{p}}{d\kappa})\Delta\lambda&#92;)</span></td>
+<td class="equation-number">(18.32c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(J_{22} = \frac{\partial F}{\partial(\Delta\lambda)} = - 2G - 9K\alpha\alpha_{p}&#92;)</span></td>
+<td class="equation-number">(18.32d)</td>
+</tr>
+</table>
+</div><p>Differentiate the discrete governing equations with <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> as the independent variable to derive the consistent tangent. The differential identities used below are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{s}^{tr}}{\partial\mathbf{\varepsilon}} = 2G\frac{\partial\mathbf{e}}{\partial\mathbf{\varepsilon}} = 2G(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(18.33a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{s}^{tr}} = \frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||} = \mathbf{n}&#92;)</span></td>
+<td class="equation-number">(18.33b)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{n}}{\partial\mathbf{s}^{tr}} = \frac{\partial}{\partial\mathbf{s}^{tr}}(\frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||}) = \frac{\mathbf{I}}{||\mathbf{s}^{tr}||} - \frac{\mathbf{s}^{tr}}{||\mathbf{s}^{tr}||^{2}} \otimes \frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{s}^{tr}} = \frac{1}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n})&#92;)</span></td>
+<td class="equation-number">(18.33c)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{n}}{\partial\mathbf{\varepsilon}} = \frac{\partial\mathbf{n}}{\partial\mathbf{s}^{tr}}:\frac{\partial\mathbf{s}^{tr}}{\partial\mathbf{\varepsilon}} = \frac{2G}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n}):(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) = \frac{2G}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span></td>
+<td class="equation-number">(18.33d)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{\varepsilon}} = \frac{\partial(||\mathbf{s}^{tr}||)}{\partial\mathbf{s}^{tr}}:\frac{\partial\mathbf{s}^{tr}}{\partial\mathbf{\varepsilon}} = 2G\mathbf{n}:(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) = 2G\mathbf{n}&#92;)</span></td>
+<td class="equation-number">(18.33e)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial I_{1}^{tr}}{\partial\mathbf{\varepsilon}} = \frac{\partial I_{1}^{tr}}{\partial\mathbf{\sigma}^{tr}}:\frac{\partial\mathbf{\sigma}^{tr}}{\partial\mathbf{\varepsilon}} = \mathbf{1}:\mathbf{C} = 3K\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.33f)</td>
+</tr>
+</table>
+</div><p>Differentiating Eq. (18.27) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{C}:d\mathbf{\varepsilon} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon} - 3K\frac{d\alpha_{p}}{d\kappa}\Delta\lambda\mathbf{1}d\kappa - \left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack d(\Delta\lambda)
+
+\]</div><span class="equation-number">(18.34)</span></div>
+<p>At convergence <span class="math notranslate nohighlight">\(dR = dF = 0\)</span> holds, giving</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dR \\ dF \end{Bmatrix} = \begin{Bmatrix} \frac{\partial R}{\partial\mathbf{\varepsilon}}: \\ \frac{\partial F}{\partial\mathbf{\varepsilon}}: \end{Bmatrix}d\mathbf{\varepsilon} + \mathbf{J}\begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{0}
+
+\]</div><span class="equation-number">(18.35)</span></div>
+<p>The differentials of <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial R}{\partial\mathbf{\varepsilon}} = \mathbf{0}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\varepsilon}} = 2G\mathbf{n} + 3K\alpha\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.36)</td>
+</tr>
+</table>
+</div><p>Equation (18.35) therefore becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\kappa \\ d(\Delta\lambda) \end{Bmatrix} = \begin{Bmatrix}  - J_{12}^{- 1}(2G\mathbf{n} + 3K\alpha\mathbf{1}):d\mathbf{\varepsilon} \\  - J_{22}^{- 1}(2G\mathbf{n} + 3K\alpha\mathbf{1}):d\mathbf{\varepsilon} \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.37)</span></div>
+<p>Here <span class="math notranslate nohighlight">\({J_{12}}^{- 1}\)</span> and <span class="math notranslate nohighlight">\({J_{22}}^{- 1}\)</span> are the following components of the inverse Jacobian.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}^{- 1} = \begin{bmatrix} J_{11}^{- 1} &amp; J_{12}^{- 1} \\ J_{21}^{- 1} &amp; J_{22}^{- 1} \end{bmatrix}
+
+\]</div><span class="equation-number">(18.38)</span></div>
+<p>Substituting Eq. (18.37) into Eq. (18.34) and collecting terms gives the consistent tangent.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma} = \mathbf{C}^{ep}:d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(18.39)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \mathbf{C} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1})&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 3J_{12}^{- 1}K\frac{d\alpha_{p}}{d\kappa}\Delta\lambda\mathbf{1} \otimes \lbrack 2G\mathbf{n} + 3K\alpha\mathbf{1}\rbrack + J_{22}^{- 1}\left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack \otimes \left\lbrack 2G\mathbf{n} + 3K\alpha\mathbf{1} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(18.40)</td>
+</tr>
+</table>
+</div><p>Substituting the elasticity tensor of Eq. (18.21) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \left\lbrack 4G^{2}J_{22}^{- 1} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + 9\alpha\alpha_{p}K^{2}J_{22}^{- 1} + 9K^{2}\alpha\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1} \right\rbrack\mathbf{1} \otimes \mathbf{1}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ 6\alpha KGJ_{22}^{- 1}\mathbf{n} \otimes \mathbf{1} + (6\alpha_{p}KGJ_{22}^{- 1} + 6KG\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1})\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I}&#92;)</span></td>
+<td class="equation-number">(18.41)</td>
+</tr>
+</table>
+</div><p>Associated flow (<span class="math notranslate nohighlight">\(\varphi = \psi\)</span>) gives <span class="math notranslate nohighlight">\(H_{\psi} = H_{\varphi}\)</span>, but <span class="math notranslate nohighlight">\(J\)</span> may be nonsymmetric. In that case the consistent tangent is nonsymmetric.</p>
+</section>
+<section id="constant-dilatancy">
+<span id="2-constant-dilatancy"></span><h4>(2) Constant dilatancy<a class="headerlink" href="#constant-dilatancy" title="Link to this heading"></a></h4>
+<p>For strain hardening with constant dilatancy measure (<span class="math notranslate nohighlight">\(\alpha_{p}(\kappa) = const.\)</span>), <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> determines <span class="math notranslate nohighlight">\(\kappa\)</span>. Associative isotropic hardening satisfies <span class="math notranslate nohighlight">\(d\varphi/d\kappa = d\psi/d\kappa = 0\)</span>, so <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> determines <span class="math notranslate nohighlight">\(\kappa\)</span>. The Newton iteration thus has only <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> as an unknown. Solve Eq. (18.28) by iteration in <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span></td>
+<td class="equation-number">(18.42)</td>
+</tr>
+<tr>
+<td></td>
+<td>with <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span>,</td>
+<td class="equation-number">(18.43)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.44a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \beta\Delta\lambda&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(18.45b)</td>
+</tr>
+</table>
+</div><p>where,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J: = \frac{dF}{d(\Delta\lambda)} = - 2G - 9\alpha\alpha_{p}K + \left\lbrack \frac{d\alpha}{d\kappa}I_{1}^{tr} - \beta\frac{dc}{d\kappa} - 9K\frac{d\alpha}{d\kappa}\alpha_{p}\Delta\lambda \right\rbrack\frac{d\kappa}{d\Delta\lambda}
+
+\]</div><span class="equation-number">(18.46)</span></div>
+<p>Differentiating Eq. (18.46) gives <span class="math notranslate nohighlight">\(d\kappa/d\Delta\lambda\)</span> as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d\Delta\lambda} = \sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.47a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d\Delta\lambda} = \beta&#92;)</span> (associative isotropic hardening)</td>
+<td class="equation-number">(18.47b)</td>
+</tr>
+</table>
+</div><p>For associative isotropic hardening, <span class="math notranslate nohighlight">\(d\alpha/d\kappa = d\alpha_{p}/d\kappa = 0\)</span>.</p>
+<p>Differentiate the discrete equations with <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> as the independent variable. Differentiating Eq. (18.27) for the consistent tangent gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{C}:d\mathbf{\varepsilon}_{n + 1} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon} - \left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack d(\Delta\lambda)
+
+\]</div><span class="equation-number">(18.48)</span></div>
+<p>Obtain the differential of <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> from <span class="math notranslate nohighlight">\(dF = 0\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = \frac{\partial F}{\partial\mathbf{\varepsilon}}:d\mathbf{\varepsilon} + Jd(\Delta\lambda) = 0
+
+\]</div><span class="equation-number">(18.49)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\lambda) = - \frac{1}{J}\frac{\partial F}{\partial\mathbf{\varepsilon}}:d\mathbf{\varepsilon} = - \frac{1}{J}(2G\mathbf{n} + 3K\alpha\mathbf{1}):d\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(18.50)</span></div>
+<p>Substituting Eq. (18.50) into Eq. (18.48) gives the consistent tangent</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(d\mathbf{\sigma} = \mathbf{C}^{ep}:d\mathbf{\varepsilon}&#92;)</span></td>
+<td class="equation-number">(18.51)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \mathbf{C} - \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||}(\mathbf{I} - \mathbf{n} \otimes \mathbf{n} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}) + \frac{1}{J}\left\lbrack 2G\mathbf{n} + 3K\alpha_{p}\mathbf{1} \right\rbrack \otimes \left\lbrack 2G\mathbf{n} + 3K\alpha\mathbf{1} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(18.52)</td>
+</tr>
+</table>
+</div><p>Substituting the elasticity tensor of Eq. (18.21) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep} = \left\lbrack \frac{4G^{2}}{J} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + \frac{9\alpha\alpha_{p}K^{2}}{J} \right\rbrack\mathbf{1} \otimes \mathbf{1}&#92;)</span><span class="math notranslate nohighlight">&#92;(+ \frac{6\alpha KG}{J}\mathbf{n} \otimes \mathbf{1} + \frac{6\alpha_{p}KG}{J}\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I}&#92;)</span></td>
+<td class="equation-number">(18.53)</td>
+</tr>
+</table>
+</div><p>Here nonassociated flow gives a nonsymmetric consistent tangent. Associated flow (<span class="math notranslate nohighlight">\(\alpha = \alpha_{p}\)</span>) gives a symmetric tangent for either hardening rule.</p>
+</section>
+</section>
+<section id="return-mapping-at-the-apex">
+<span id="1832-return-mapping-at-the-apex"></span><h3>18.3.2 Return mapping at the apex<a class="headerlink" href="#return-mapping-at-the-apex" title="Link to this heading"></a></h3>
+<p>At the apex, deviatoric stress vanishes. For strain hardening use the volumetric plastic strain increment <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p}\)</span> as the unknown. For associative isotropic hardening (IsotropicHardening in the input), use the plastic multiplier increment <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>. Split the elastic relation into volumetric and deviatoric parts:</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(p = p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p}&#92;)</span></td>
+<td class="equation-number">(18.54a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \mathbf{s}^{tr} - 2G\Delta\mathbf{e}^{p}&#92;)</span>,</td>
+<td class="equation-number">(18.54b)</td>
+</tr>
+</table>
+</div><p>Stress satisfies <span class="math notranslate nohighlight">\(\sigma = p1 + s\)</span> and strain satisfies <span class="math notranslate nohighlight">\(\varepsilon = (\mathbf{\varepsilon}_{v}/3)1 + e\)</span>. Since <span class="math notranslate nohighlight">\(s = 0\)</span>, Eq. (18.54b) becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\mathbf{e}^{p} = \frac{1}{2G}\mathbf{s}^{tr}
+
+\]</div><span class="equation-number">(18.55)</span></div>
+<p>The plastic strain increment is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta\mathbf{\varepsilon}^{p} = \Delta\mathbf{e}^{p} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1} = \frac{1}{2G}\mathbf{s}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1}
+
+\]</div><span class="equation-number">(18.56)</span></div>
+<p>Using Eq. (18.56), the discrete strain-hardening equation is</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \sqrt{\frac{2}{3}}||\Delta\mathbf{\varepsilon}^{p}|| = \kappa_{0} + \sqrt{\frac{2}{3}}\sqrt{\frac{||\mathbf{s}^{tr}||^{2}}{4G^{2}} + \frac{1}{3}(\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.57)</td>
+</tr>
+</table>
+</div><p>For associative isotropic hardening with <span class="math notranslate nohighlight">\(\alpha_{p} \neq 0\)</span>, Eq. (18.8) gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa = \kappa_{0} + \frac{\beta}{3\alpha_{p}}\Delta\mathbf{\varepsilon}_{v}^{p}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(18.58)</td>
+</tr>
+</table>
+</div><p>The yield condition can be written in terms of <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span> as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+F = 3\alpha(\kappa)(p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p}) - \beta c(\kappa) = 0
+
+\]</div><span class="equation-number">(18.59)</span></div>
+<p>Solve Eq. (18.59) by Newton iteration in <span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p}\)</span>.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(Jd(\Delta\mathbf{\varepsilon}_{v}^{p}) = - F&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{v}^{p} = \Delta\mathbf{\varepsilon}_{v}^{p} + d(\Delta\mathbf{\varepsilon}_{v}^{p})&#92;)</span></td>
+<td class="equation-number">(18.60)</td>
+</tr>
+</table>
+</div><p>The Jacobian is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J: = \frac{dF}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \left\lbrack 3(p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p})\frac{d\alpha}{d\kappa} - \beta\frac{dc}{d\kappa} \right\rbrack\frac{d\kappa}{d\Delta\mathbf{\varepsilon}_{v}^{p}} - 3\alpha K
+
+\]</div><span class="equation-number">(18.61)</span></div>
+<p>Equations (18.57) and (18.58) give <span class="math notranslate nohighlight">\(d\kappa/d(\Delta{\mathbf{\varepsilon}_{v}}^{p})\)</span> as follows.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{1}{3}\sqrt{\frac{2}{3}}\frac{\Delta\mathbf{\varepsilon}_{v}^{p}}{\sqrt{\frac{||\mathbf{s}^{tr}||^{2}}{4G^{2}} + \frac{1}{3}(\Delta\mathbf{\varepsilon}_{v}^{p})^{2}}}&#92;)</span> (strain hardening)</td>
+<td class="equation-number">(18.62a)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{\beta}{3\alpha_{p}}&#92;)</span>(associative isotropic hardening)</td>
+<td class="equation-number">(18.62b)</td>
+</tr>
+</table>
+</div><p>For associative isotropic hardening, <span class="math notranslate nohighlight">\(d\alpha/d\kappa = d\alpha_{p}/d\kappa = 0\)</span>. For <span class="math notranslate nohighlight">\(\mathbf{s}^{tr} = 0\)</span> at the first iteration (<span class="math notranslate nohighlight">\(\Delta{\mathbf{\varepsilon}_{v}}^{p} = 0\)</span>), use the following expression.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{d\kappa}{d(\Delta\mathbf{\varepsilon}_{v}^{p})} = \frac{\sqrt{2}}{3}&#92;)</span> (strain hardening, with <span class="math notranslate nohighlight">&#92;(\mathbf{s}^{tr} = 0&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\Delta{\mathbf{\varepsilon}_{v}}^{p} = 0&#92;)</span>)</td>
+<td class="equation-number">(18.63c)</td>
+</tr>
+</table>
+</div><p>Equation (18.58) divides by <span class="math notranslate nohighlight">\(\alpha_{p}\)</span> and is undefined for <span class="math notranslate nohighlight">\(\alpha_{p} = 0\)</span>. For associative isotropic hardening use <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> as the unknown. Substitute <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p} = 3\alpha_{p}\Delta\lambda\)</span> and <span class="math notranslate nohighlight">\(\Delta\kappa = \beta\Delta\lambda\)</span> into Eq. (18.59) and iterate in <span class="math notranslate nohighlight">\(\Delta\lambda\)</span>. The Jacobian is <span class="math notranslate nohighlight">\(J_{\lambda} = dF/d\Delta\lambda = - \beta^{2}c^{'} - 9\alpha\alpha_{p}K\)</span>. For <span class="math notranslate nohighlight">\(J_{\lambda} \neq 0\)</span>, the consistent tangent is <span class="math notranslate nohighlight">\(\mathbf{C}^{ep} = (K + 9\alpha\alpha_{p}K^{2}/J_{\lambda})\,\mathbf{1} \otimes \mathbf{1}\)</span>, where <span class="math notranslate nohighlight">\(c^{'} = dc/d\kappa\)</span>. If <span class="math notranslate nohighlight">\(\alpha_{p} = 0\)</span>, then <span class="math notranslate nohighlight">\(\Delta\varepsilon_{v}^{p} = 0\)</span> and pressure equals trial pressure. With cohesion hardening, determine the hardening increment from the yield condition (18.59).</p>
+<p>After convergence, update stress and plastic strain from</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = p\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.64)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\mathbf{s}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.65)</td>
+</tr>
+</table>
+</div><p>The relation <span class="math notranslate nohighlight">\(\sigma = s + p1\)</span> gives <span class="math notranslate nohighlight">\(s = 0\)</span>, permitting the representation <span class="math notranslate nohighlight">\(d\sigma = dp1\)</span>. Treat <span class="math notranslate nohighlight">\(\mathbf{\varepsilon}\)</span> as the independent variable and differentiate the discrete equations for the consistent tangent. Differentiating Eq. (18.54a) with respect to volumetric strain or trial elastic volumetric strain gives the following relation (<span class="math notranslate nohighlight">\(d\mathbf{\varepsilon}_{v} = d{\mathbf{\varepsilon}_{v}}^{e,tr}\)</span>).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp = Kd\mathbf{\varepsilon}_{v} - Kd(\Delta\mathbf{\varepsilon}_{v}^{p})
+
+\]</div><span class="equation-number">(18.66)</span></div>
+<p>Differentiate the yield function with respect to volumetric strain, requiring <span class="math notranslate nohighlight">\(dF = 0\)</span>, to obtain</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dF = 3\alpha Kd\mathbf{\varepsilon}_{v} + Jd(\Delta\mathbf{\varepsilon}_{v}^{p}) = 0
+
+\]</div><span class="equation-number">(18.67)</span></div>
+<p>It follows that</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d(\Delta\mathbf{\varepsilon}_{v}^{p}) = - \frac{3\alpha K}{J}d\mathbf{\varepsilon}_{v}
+
+\]</div><span class="equation-number">(18.68)</span></div>
+<p>Substituting Eq. (18.68) into Eq. (18.66) gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp = (K + \frac{3\alpha K^{2}}{J})d\mathbf{\varepsilon}_{v}
+
+\]</div><span class="equation-number">(18.69)</span></div>
+<p>Substituting the relations <span class="math notranslate nohighlight">\(d\sigma = dp1\)</span> and <span class="math notranslate nohighlight">\(d\mathbf{\varepsilon}_{v} = 1:d\varepsilon\)</span> into Eq. (18.69) gives the consistent tangent</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma} = \mathbf{C}^{ep}:d\mathbf{\varepsilon} = (K + \frac{3\alpha K^{2}}{J})\mathbf{1} \otimes \mathbf{1}:d\mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(18.70)</span></div>
+<p>This tangent is singular. Material points returning to the apex can therefore impair global convergence. If there are several such points, the global system matrix can become singular.</p>
+<p>Equations (18.67)–(18.70) vary volumetric strain at fixed trial deviatoric strain. For strain hardening, Eq. (18.57) also depends on deviatoric plastic strain <span class="math notranslate nohighlight">\(\Delta\mathbf{e}^{p} = \mathbf{s}^{tr}/(2G)\)</span> from Eq. (18.55). For mixed loading with changing deviatoric strain and <span class="math notranslate nohighlight">\(\Delta\kappa &gt; 0\)</span>, add <span class="math notranslate nohighlight">\((KF_{\kappa}/J)\,\lbrack 2/(3\Delta\kappa)\rbrack\,\Delta\mathbf{e}^{p}:d\mathbf{e}\)</span> to the right of Eq. (18.69). Here <span class="math notranslate nohighlight">\(J\)</span> is the Jacobian in Eq. (18.61), <span class="math notranslate nohighlight">\(F_{\kappa} = 3p\alpha^{'} - \beta c^{'}\)</span> is the yield-function derivative with respect to <span class="math notranslate nohighlight">\(\kappa\)</span>, a prime denotes differentiation with respect to <span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(p\)</span> is the pressure in Eq. (18.54a), and <span class="math notranslate nohighlight">\(d\mathbf{e}\)</span> is the deviatoric part of the total strain variation. This term can make the mixed-loading tangent nonsymmetric even at the apex.</p>
+</section>
+<section id="selection-of-return-mapping">
+<span id="1833-selection-of-return-mapping"></span><h3>18.3.3 Selection of return mapping<a class="headerlink" href="#selection-of-return-mapping" title="Link to this heading"></a></h3>
+<p>Check <span class="math notranslate nohighlight">\(||\mathbf{s}^{tr}|| = 0\)</span> before attempting a smooth return. If it holds, return directly to the apex. Otherwise perform the smooth return and use the converged <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> to check admissibility as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+||\mathbf{s}^{tr}|| - 2G\Delta\lambda \geq 0
+
+\]</div><span class="equation-number">(18.71)</span></div>
+<p>If Eq. (18.71) fails, return to the apex. <strong class="tm-ref">Figure 18.2</strong> illustrates both cases. Trial state A in the smooth region returns to B. Assuming a smooth return from C would give D, which violates Eq. (18.71), so the correct return is to F. <strong class="tm-ref">Figure 18.3</strong> summarizes the procedure.</p>
+<p><img alt="" src="../../Theory/media/TM-18/image002.png" /></p>
+<p class="caption-below"><strong>Figure 18.2</strong> Return mapping to the apex of the Drucker-Prager yield surface</p>
+<div class="tm-algorithm">
+<ol>
+<li>If <span class="math notranslate nohighlight">&#92;(\|\mathbf{s}^{tr}\| = 0&#92;)</span>, go to step 4.</li>
+<li>Return mapping to the smooth region - GOTO <strong class="tm-ref">Figure 18.5</strong></li>
+<li>If <span class="math notranslate nohighlight">&#92;(\|\mathbf{s}^{tr}\| - 2G\Delta\lambda \geq 0&#92;)</span>, return.</li>
+<li>Return mapping to the apex - GOTO <strong class="tm-ref">Figure 18.6</strong></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.3</strong> Selection of return mapping</p>
+</section>
+<section id="implementation-for-three-dimensional-stress-axisymmetry-and-plane-strain">
+<span id="1834-implementation-for-three-dimensional-stress-axisymmetry-and-plane-strain"></span><h3>18.3.4 Implementation for three-dimensional stress, axisymmetry, and plane strain<a class="headerlink" href="#implementation-for-three-dimensional-stress-axisymmetry-and-plane-strain" title="Link to this heading"></a></h3>
+<p>The implementation uses matrix notation. <strong class="tm-ref">Table 18.1</strong> gives the notation for stress, strain, and other tensors. <strong class="tm-ref">Table 18.2</strong> lists matrix forms of the main operations, and <strong class="tm-ref">Table 18.3</strong> gives the tensor terms in the consistent tangent.</p>
+<p class="caption-above"><strong>Table 18.1</strong> Matrix notation for different stress conditions</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Stress condition</th>
+<th>Matrix notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three dimensions</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{23} &amp; \sigma_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{bmatrix} s_{11} &amp; s_{22} &amp; s_{33} &amp; s_{12} &amp; s_{23} &amp; s_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \mathbf{s}/||\mathbf{s}|| = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; 2\varepsilon_{12} &amp; 2\varepsilon_{23} &amp; 2\varepsilon_{31} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \varepsilon_{11}^{p} &amp; \varepsilon_{22}^{p} &amp; \varepsilon_{33}^{p} &amp; 2\varepsilon_{12}^{p} &amp; 2\varepsilon_{23}^{p} &amp; 2\varepsilon_{31}^{p} \end{bmatrix}^{T}&#92;)</span></td>
+</tr>
+<tr>
+<td>Axisymmetry and plane strain</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{12} &amp; \sigma_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{s} = \begin{bmatrix} s_{11} &amp; s_{22} &amp; s_{12} &amp; s_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \mathbf{s}/||\mathbf{s}|| = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; 2\varepsilon_{12} &amp; \varepsilon_{33} \end{bmatrix}^{T}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \begin{bmatrix} \varepsilon_{11}^{p} &amp; \varepsilon_{22}^{p} &amp; 2\varepsilon_{12}^{p} &amp; \varepsilon_{33}^{p} \end{bmatrix}^{T}&#92;)</span><br>Noting that <span class="math notranslate nohighlight">&#92;(\varepsilon_{33} = 0&#92;)</span> for plane strain</td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 18.2</strong> Principal operations in matrix notation</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td colspan="2">Tensor notation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda(\mathbf{n}_{n + 1} + \alpha_{p}\mathbf{1})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\mathbf{s}^{tr} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\mathbf{1}&#92;)</span></td>
+</tr>
+<tr>
+<td rowspan="2">Matrix<br>Notation</td>
+<td>Three dimensions</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda(\begin{Bmatrix} n_{11} \\ n_{22} \\ n_{33} \\ 2n_{12} \\ 2n_{23} \\ 2n_{31} \end{Bmatrix} + \alpha_{p}\begin{Bmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{Bmatrix})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\begin{Bmatrix} s_{11}^{tr} \\ s_{22}^{tr} \\ s_{33}^{tr} \\ 2s_{12}^{tr} \\ 2s_{23}^{tr} \\ 2s_{31}^{tr} \end{Bmatrix} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\begin{Bmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{Bmatrix}&#92;)</span></td>
+</tr>
+<tr>
+<td>Axisymmetry and<br>plane strain</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda(\begin{Bmatrix} n_{11} \\ n_{22} \\ 2n_{12} \\ n_{33} \end{Bmatrix} + \alpha_{p}\begin{Bmatrix} 1 \\ 1 \\ 0 \\ 1 \end{Bmatrix})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}_{0}^{p} + \frac{1}{2G}\begin{Bmatrix} s_{11}^{tr} \\ s_{22}^{tr} \\ 2s_{12}^{tr} \\ s_{33}^{tr} \end{Bmatrix} + \frac{1}{3}\Delta\mathbf{\varepsilon}_{v}^{p}\begin{Bmatrix} 1 \\ 1 \\ 0 \\ 1 \end{Bmatrix}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="caption-above"><strong>Table 18.3</strong> Matrix representation of tensor operations</p>
+<table class="docutils align-default theory-data">
+<tbody>
+<tr>
+<td colspan="2">Tensor<br>Notation</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} \otimes \mathbf{n}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{1}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} \otimes \mathbf{1}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1} \otimes \mathbf{n}&#92;)</span></td>
+</tr>
+<tr>
+<td rowspan="3">Matrix<br>Notation</td>
+<td>Expression</td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}\mathbf{n}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1}\mathbf{1}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{I}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n}\mathbf{1}^{T}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{1}\mathbf{n}^{T}&#92;)</span></td>
+</tr>
+<tr>
+<td>Three dimensions</td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11}n_{11} &amp; n_{11}n_{22} &amp; n_{11}n_{33} &amp; n_{11}n_{12} &amp; n_{11}n_{23} &amp; n_{11}n_{31} \\ n_{22}n_{11} &amp; n_{22}n_{22} &amp; n_{22}n_{33} &amp; n_{22}n_{12} &amp; n_{22}n_{23} &amp; n_{22}n_{31} \\ n_{33}n_{11} &amp; n_{33}n_{22} &amp; n_{33}n_{33} &amp; n_{33}n_{12} &amp; n_{33}n_{23} &amp; n_{33}n_{31} \\ n_{12}n_{11} &amp; n_{12}n_{22} &amp; n_{12}n_{33} &amp; n_{12}n_{12} &amp; n_{12}n_{23} &amp; n_{12}n_{31} \\ n_{23}n_{11} &amp; n_{23}n_{22} &amp; n_{23}n_{33} &amp; n_{23}n_{12} &amp; n_{23}n_{23} &amp; n_{23}n_{31} \\ n_{31}n_{11} &amp; n_{31}n_{22} &amp; n_{31}n_{33} &amp; n_{31}n_{12} &amp; n_{31}n_{23} &amp; n_{31}n_{31} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{2} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{11} &amp; n_{11} &amp; 0 &amp; 0 &amp; 0 \\ n_{22} &amp; n_{22} &amp; n_{22} &amp; 0 &amp; 0 &amp; 0 \\ n_{33} &amp; n_{33} &amp; n_{33} &amp; 0 &amp; 0 &amp; 0 \\ n_{12} &amp; n_{12} &amp; n_{12} &amp; 0 &amp; 0 &amp; 0 \\ n_{23} &amp; n_{23} &amp; n_{23} &amp; 0 &amp; 0 &amp; 0 \\ n_{31} &amp; n_{31} &amp; n_{31} &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \\ n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \\ n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}&#92;)</span></td>
+</tr>
+<tr>
+<td>Axisymmetry<br>/<br>plane strain</td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11}n_{11} &amp; n_{11}n_{22} &amp; n_{11}n_{12} &amp; n_{11}n_{33} \\ n_{22}n_{11} &amp; n_{22}n_{22} &amp; n_{22}n_{12} &amp; n_{22}n_{33} \\ n_{12}n_{11} &amp; n_{12}n_{22} &amp; n_{12}n_{12} &amp; n_{12}n_{33} \\ n_{33}n_{11} &amp; n_{33}n_{22} &amp; n_{33}n_{12} &amp; n_{33}n_{33} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{11} &amp; 0 &amp; n_{11} \\ n_{22} &amp; n_{22} &amp; 0 &amp; n_{22} \\ n_{12} &amp; n_{12} &amp; 0 &amp; n_{12} \\ n_{33} &amp; n_{33} &amp; 0 &amp; n_{33} \end{bmatrix}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \\ n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ n_{11} &amp; n_{22} &amp; n_{12} &amp; n_{33} \end{bmatrix}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong class="tm-ref">Figure 18.4</strong>–<strong class="tm-ref">Figure 18.6</strong> summarize the algorithms. Special care is required for <span class="math notranslate nohighlight">\(||\mathbf{s}^{tr}|| = 0\)</span>.</p>
+<p>The elastic test is <span class="math notranslate nohighlight">\(F \leq \varepsilon S_{ref}\)</span>. The return-mapping yield residual must satisfy <span class="math notranslate nohighlight">\(|F| \leq \varepsilon S_{ref}\)</span>, with <span class="math notranslate nohighlight">\(\varepsilon = 10^{- 10}\)</span>. A smooth return with variable dilatancy must also satisfy the hardening residual <span class="math notranslate nohighlight">\(|R| &lt; \varepsilon\max(\kappa_{0},0.001)\)</span>. Use the same yield residual for an apex return. The reference stress <span class="math notranslate nohighlight">\(S_{ref}\)</span> is the cohesion <span class="math notranslate nohighlight">\(c(\kappa_{0})\)</span> at the start of the increment. At zero cohesion use the larger of the trial deviatoric stress norm <span class="math notranslate nohighlight">\(\|\mathbf{s}^{tr}\|\)</span> and the absolute trial pressure <span class="math notranslate nohighlight">\(|I_{1}^{tr}|/3\)</span>.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{n + 1}&#92;)</span>; Database: <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span><br>Computing <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C}_{n + 1}&#92;)</span> and updating database</p>
+<ol>
+<li>Calculate trial stress. (Use followings instead of <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}^{tr} = \mathbf{C}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span>)<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\varepsilon} = \mathbf{\varepsilon} + \Delta\mathbf{\varepsilon} \\ &amp;\mathbf{e} = \mathbf{\varepsilon} - \frac{1}{3}tr\lbrack\mathbf{\varepsilon}\rbrack\mathbf{1},\quad \mathbf{e}^{p} = \mathbf{\varepsilon}^{p} - \frac{1}{3}tr\lbrack\mathbf{\varepsilon}^{p}\rbrack\mathbf{1},\quad \mathbf{\varepsilon}_{v}^{p} = tr\lbrack\mathbf{\varepsilon}^{p}\rbrack \\ &amp;\mathbf{s}^{tr} = 2G(\mathbf{e} - \mathbf{e}^{p}),\quad I_{1}^{tr} = 3K(tr\lbrack\mathbf{\varepsilon}\rbrack - \varepsilon_{v}^{p}) \\ &amp;\mathbf{\sigma}^{tr} = \frac{1}{3}I_{1}^{tr}\mathbf{1} + \mathbf{s}^{tr} \end{aligned}&#92;]</div>* Use <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}^{tr} = \mathbf{C}:(\mathbf{\varepsilon} - \mathbf{\varepsilon}^{p})&#92;)</span></li>
+<li>Check the yield criterion.<div class="math notranslate nohighlight">&#92;[F = ||\mathbf{s}^{tr}|| + \alpha(\kappa)I_{1}^{tr} - \beta c(\kappa)&#92;]</div>If <span class="math notranslate nohighlight">&#92;(F \leq \varepsilon S_{ref}&#92;)</span>, <span class="math notranslate nohighlight">&#92;((*) = (*)^{tr}&#92;)</span></li>
+<li>Perform return mapping.<br>(a) Return to smooth region - GOTO <strong class="tm-ref">Figure 18.5</strong><br>(b) If <span class="math notranslate nohighlight">&#92;(||\mathbf{s}^{tr}|| - 2G\Delta\lambda \geq 0&#92;)</span>, return<br>(c) Return to apex region - GOTO <strong class="tm-ref">Figure 18.6</strong></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.4</strong> Drucker-Prager return mapping algorithm</p>
+<div class="tm-algorithm">
+<ol>
+<li>Initial guess<div class="math notranslate nohighlight">&#92;[\Delta\lambda = 0,\quad \kappa_{0} = \kappa&#92;]</div></li>
+<li>Newton iteration (nonconstant dilatancy)<br>2.1 Compute <span class="math notranslate nohighlight">&#92;(R = \lbrack R\ F\,\rbrack^{T}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>2.2 IF <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span>, break<br>2.3 Compute <span class="math notranslate nohighlight">&#92;(dx = \lbrack d\kappa\ d(\Delta\lambda)\,\rbrack^{T}&#92;)</span> using <span class="math notranslate nohighlight">&#92;(Jx = - R&#92;)</span><br>2.4 Update <span class="math notranslate nohighlight">&#92;(x = x + dx&#92;)</span>, where <span class="math notranslate nohighlight">&#92;(x = \lbrack\kappa\ \Delta\lambda\,\rbrack^{T}&#92;)</span><br>Newton iteration (constant dilatancy)<br>2.1 Compute <span class="math notranslate nohighlight">&#92;(F&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>2.2 IF <span class="math notranslate nohighlight">&#92;(F \rightarrow 0&#92;)</span>, break<br>2.3 Compute <span class="math notranslate nohighlight">&#92;(d(\Delta\lambda)&#92;)</span> using <span class="math notranslate nohighlight">&#92;(Jd(\Delta\lambda) = - F&#92;)</span><br>2.4 Update <span class="math notranslate nohighlight">&#92;(\Delta\lambda = \Delta\lambda + d(\Delta\lambda)&#92;)</span>, and compute<div class="math notranslate nohighlight">&#92;[\kappa = \kappa_{0} + \Delta\lambda\sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}\quad \text{or}\quad \kappa = \kappa_{0} + \beta\Delta\lambda&#92;]</div></li>
+<li>Update plastic strain and stress<div class="math notranslate nohighlight">&#92;[\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}^{p} + \Delta\lambda(\mathbf{n} + \alpha_{p}\mathbf{1}),\quad \mathbf{\sigma} = \mathbf{\sigma}^{tr} - \Delta\lambda(2G\mathbf{n} + 3\alpha_{p}K\mathbf{1})&#92;]</div></li>
+<li>Compute consistent tangent modulus<br>&lt;Nonconstant dilatancy&gt;<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{C}^{ep} = {} &amp; \left\lbrack 4G^{2}J_{22}^{- 1} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} \\ &amp; + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + 9\alpha\alpha_{p}K^{2}J_{22}^{- 1} + 9K^{2}\alpha\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1} \right\rbrack\mathbf{1} \otimes \mathbf{1} \\ &amp; + 6\alpha KGJ_{22}^{- 1}\mathbf{n} \otimes \mathbf{1} + (6\alpha_{p}KGJ_{22}^{- 1} + 6KG\frac{d\alpha_{p}}{d\kappa}\Delta\lambda J_{12}^{- 1})\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I} \end{aligned}&#92;]</div>&lt;Constant dilatancy&gt;<div class="math notranslate nohighlight">&#92;[\begin{aligned} \mathbf{C}^{ep} = {} &amp; \left\lbrack \frac{4G^{2}}{J} + \frac{4G^{2}\Delta\lambda}{||\mathbf{s}^{tr}||} \right\rbrack\mathbf{n} \otimes \mathbf{n} + \left\lbrack K - \frac{2G}{3} + \frac{4G^{2}\Delta\lambda}{3||\mathbf{s}^{tr}||} + \frac{9\alpha\alpha_{p}K^{2}}{J} \right\rbrack\mathbf{1} \otimes \mathbf{1} \\ &amp; + \frac{6\alpha KG}{J}\mathbf{n} \otimes \mathbf{1} + \frac{6\alpha_{p}KG}{J}\mathbf{1} \otimes \mathbf{n} + 2G(1 - \frac{2G\Delta\lambda}{||\mathbf{s}^{tr}||})\mathbf{I} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.5</strong> Return mapping to the smooth region</p>
+<div class="tm-algorithm">
+<ol>
+<li>Initial guess<br>Reset <span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span> to <span class="math notranslate nohighlight">&#92;(\kappa_{0}&#92;)</span>, its value at the start of the increment (discard any <span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span> updated in <strong class="tm-ref">Figure 18.5</strong>), and set <span class="math notranslate nohighlight">&#92;(x = 0&#92;)</span>, where <span class="math notranslate nohighlight">&#92;(x = \Delta\varepsilon_{v}^{p}&#92;)</span> for strain hardening and <span class="math notranslate nohighlight">&#92;(x = \Delta\lambda&#92;)</span> for isotropic hardening.</li>
+<li>Newton iteration<br>2.1 Strain hardening: set <span class="math notranslate nohighlight">&#92;({\Delta\varepsilon}_{v}^{p}\  = \ x&#92;)</span>, compute <span class="math notranslate nohighlight">&#92;(\kappa&#92;)</span> from (18.57) and use <span class="math notranslate nohighlight">&#92;(r\  = \ 1&#92;)</span>.<br>Isotropic hardening: set <span class="math notranslate nohighlight">&#92;(r\  = \ 3\alpha_{p}&#92;)</span>, <span class="math notranslate nohighlight">&#92;({\Delta\varepsilon}_{v}^{p}\  = \ r\ x&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\kappa\  = \ \kappa_{0}\  + \ \beta x&#92;)</span>.<br>2.2 Evaluate <span class="math notranslate nohighlight">&#92;(F&#92;)</span> from (18.59) and <span class="math notranslate nohighlight">&#92;(J_{x}\  = \ dF/dx&#92;)</span>. Use (18.61) for strain hardening or <span class="math notranslate nohighlight">&#92;(J_{x}\  = \  - \beta^{2}\ dc/d\kappa\  - \ 9\alpha\alpha_{p}K&#92;)</span> for isotropic hardening.<br>2.3 If converged, go to step 3. For isotropic hardening, reject a negative <span class="math notranslate nohighlight">&#92;(x&#92;)</span>.<br>2.4 Otherwise, fail if <span class="math notranslate nohighlight">&#92;(J_{x}\  = \ 0&#92;)</span>. Else solve <span class="math notranslate nohighlight">&#92;(J_{x}\ dx\  = \  - F&#92;)</span>, update <span class="math notranslate nohighlight">&#92;(x\  \leftarrow \ x\  + \ dx&#92;)</span> and repeat from 2.1.</li>
+<li>Update plastic strain and stress<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}^{p} + \Delta\mathbf{\varepsilon}^{p} = \mathbf{\varepsilon}^{p} + \frac{1}{2G}\mathbf{s}^{tr} + \frac{\Delta\mathbf{\varepsilon}_{v}^{p}}{3}\mathbf{1} \\ &amp;\mathbf{\sigma} = p\mathbf{1} = (p^{tr} - K\Delta\mathbf{\varepsilon}_{v}^{p})\mathbf{1} \end{aligned}&#92;]</div></li>
+<li>Compute consistent tangent modulus<br>For <span class="math notranslate nohighlight">&#92;(J_{x}\  \neq \ 0&#92;)</span>, set <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}\  = \ (K\  + \ 3\alpha K^{2}r/J_{x})\ \mathbf{1}\  \otimes \ \mathbf{1}&#92;)</span>. For strain hardening with <span class="math notranslate nohighlight">&#92;(\Delta\kappa\  &gt; \ 0&#92;)</span>, add <span class="math notranslate nohighlight">&#92;(\lbrack KF_{\kappa}/(3G\ \Delta\kappa\ J_{x})\rbrack\ \mathbf{1}\  \otimes \ \mathbf{s}^{tr}&#92;)</span>.<br>If <span class="math notranslate nohighlight">&#92;(J_{x}\  = \ 0&#92;)</span> at convergence (allowed only for isotropic hardening with <span class="math notranslate nohighlight">&#92;(r\  = \ 0&#92;)</span>; otherwise the return fails), set <span class="math notranslate nohighlight">&#92;(\kappa\  = \ \kappa_{0}\  + \ \beta\| s^{tr}\|/(2G)&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}\  = \ K\ \mathbf{1}\  \otimes \ \mathbf{1}&#92;)</span>.</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.6</strong> Return mapping to the apex</p>
+</section>
+<section id="implementation-for-shell-stress-and-plane-stress">
+<span id="1835-implementation-for-shell-stress-and-plane-stress"></span><h3>18.3.5 Implementation for shell stress and plane stress<a class="headerlink" href="#implementation-for-shell-stress-and-plane-stress" title="Link to this heading"></a></h3>
+<p>The implementation uses matrix notation. <strong class="tm-ref">Table 18.1</strong> gives the notation for stress, strain, and other tensors. <strong class="tm-ref">Table 18.2</strong> lists matrix forms of the main operations, and <strong class="tm-ref">Table 18.3</strong> gives the tensor terms in the consistent tangent.</p>
+</section>
+<section id="cppm">
+<span id="1836-cppm"></span><h3>18.3.6 CPPM<a class="headerlink" href="#cppm" title="Link to this heading"></a></h3>
+<p>The preceding return mapping rearranges the equations to minimize the number of Newton unknowns. The closest point projection method (CPPM) below uses stress, internal variables, and plastic multiplier directly. Its unreduced system illustrates the structure of the integration problem.</p>
+<p>In the smooth region the plastic corrector must satisfy three equations.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = \mathbf{\sigma}_{n + 1}^{tr} - \Delta\lambda\mathbf{C}:\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.72)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\kappa_{n + 1} = \kappa_{n} + \Delta\lambda h(\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.73)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = ||\mathbf{s}_{n + 1}|| + \alpha(\kappa_{n + 1})I_{1} - \beta c(\kappa_{n + 1}) = 0&#92;)</span></td>
+<td class="equation-number">(18.74)</td>
+</tr>
+</table>
+</div><p>where</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}^{trial} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p})&#92;)</span></td>
+<td class="equation-number">(18.75)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(h(\kappa_{n + 1}) = \sqrt{\frac{2}{3}}\sqrt{1 + 3\alpha_{p}^{2}}&#92;)</span></td>
+<td class="equation-number">(18.76)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) = \frac{\mathbf{s}_{n + 1}}{||\mathbf{s}_{n + 1}||} + \alpha_{p}(\kappa_{n + 1})\mathbf{1}&#92;)</span>,</td>
+<td class="equation-number">(18.77)</td>
+</tr>
+</table>
+</div><p>The plastic strain is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n}^{p} + \Delta\lambda\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1})
+
+\]</div><span class="equation-number">(18.78)</span></div>
+<p>The residual for Eqs. (18.72), (18.73), and (18.74) is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} \mathbf{C}^{- 1}{:\mathbf{\sigma}}_{n + 1} - \mathbf{C}^{- 1}{:\mathbf{\sigma}}_{n + 1}^{trial} + \Delta\lambda\mathbf{m}(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) \\ \kappa_{n + 1} - \kappa_{n} - \Delta\lambda h(\kappa_{n + 1}) \\ F(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) \end{Bmatrix} = \begin{Bmatrix} \mathbf{0} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.79)</span></div>
+<p>where, <span class="math notranslate nohighlight">\(x = \{\mathbf{\sigma}_{n + 1},\kappa_{n + 1},\Delta\lambda\}\)</span></p>
+<p>Newton’s method gives</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span>with <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span></td>
+<td class="equation-number">(18.80)</td>
+</tr>
+</table>
+</div><p>The residual derivative <span class="math notranslate nohighlight">\(J\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}(\mathbf{x}) = \frac{\partial\mathbf{R}}{\partial\mathbf{x}} = \begin{bmatrix} (\mathbf{C}^{- 1} + \Delta\lambda\frac{\partial\mathbf{m}}{\partial\mathbf{\sigma}}) &amp; \Delta\lambda\frac{\partial\mathbf{m}}{\partial\kappa} &amp; \mathbf{m} \\ \mathbf{0} &amp; 1 - \Delta\lambda\frac{\partial h}{\partial\kappa} &amp; - h \\ \frac{\partial F}{\partial\mathbf{\sigma}} &amp; \frac{\partial F}{\partial\kappa} &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(18.81)</span></div>
+<p>Subscript <span class="math notranslate nohighlight">\(n + 1\)</span> is omitted for convenience. The dot emphasizes the tensor operation. Both sides of the residual equation are multiplied by <span class="math notranslate nohighlight">\(\mathbf{C}^{- 1}\)</span> to make the convergence tolerance dimensionless. The initial iterate is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}^{(0)} = \begin{bmatrix} \mathbf{\sigma}_{n + 1}^{trial} &amp; \kappa_{n} &amp; 0 \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(18.82)</span></div>
+<p>The terms in Eq. (18.81) have the following tensor forms.</p>
+<p><span class="math notranslate nohighlight">\(\frac{\partial I_{1}}{\partial\mathbf{\sigma}} = \mathbf{1}\)</span> , <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{s}}{\partial\mathbf{\sigma}} = \mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1}\)</span> , <span class="math notranslate nohighlight">\(\frac{\partial||\mathbf{s}||}{\partial\mathbf{\sigma}} = \frac{\mathbf{s}}{||\mathbf{s}||}\)</span></p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{m}}{\partial\mathbf{\sigma}} = \frac{\partial}{\partial\mathbf{\sigma}}(\frac{\mathbf{s}}{||\mathbf{s}||}) = \frac{1}{||\mathbf{s}||}(\mathbf{I} - \frac{1}{3}\mathbf{1} \otimes \mathbf{1} - \mathbf{n} \otimes \mathbf{n})&#92;)</span></td>
+<td class="equation-number">(18.83)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{m}}{\partial\kappa} = \frac{\partial\alpha_{p}}{\partial\kappa}\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.84)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial h}{\partial\kappa} = \sqrt{\frac{2}{3}}\frac{3\alpha_{p}}{\sqrt{1 + 3\alpha_{p}^{2}}}\frac{\partial\alpha_{p}}{\partial\kappa}&#92;)</span></td>
+<td class="equation-number">(18.85)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\sigma}} = \frac{\partial||\mathbf{s}||}{\partial\mathbf{\sigma}} + \alpha(\kappa_{n + 1})\frac{\partial I_{1}}{\partial\mathbf{\sigma}} = \frac{\mathbf{s}}{||\mathbf{s}||} + \alpha\mathbf{1}&#92;)</span></td>
+<td class="equation-number">(18.86)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\kappa} = \frac{\partial\alpha}{\partial\kappa}I_{1} - \beta\frac{\partial c}{\partial\kappa}&#92;)</span></td>
+<td class="equation-number">(18.87)</td>
+</tr>
+</table>
+</div><p>Convert these terms to matrix notation before using Eq. (18.81). The consistent tangent follows from the converged <span class="math notranslate nohighlight">\(J\)</span> through the relation</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} d\mathbf{\sigma}_{n + 1} \\ d\kappa_{n + 1} \\ d\lambda_{n + 1} \end{Bmatrix} = \begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.88)</span></div>
+<p>Thus <span class="math notranslate nohighlight">\(\mathbf{C}^{ep}\)</span> is obtained from the upper-left block of <span class="math notranslate nohighlight">\(J^{- 1}\)</span>.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} d\mathbf{\sigma}_{n + 1} \\ d\kappa_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} \mathbf{C}^{ep} &amp; * &amp; * \\ * &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} d\mathbf{\varepsilon}_{n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.89)</span></div>
+<p>In matrix notation with six-component stress and strain vectors, account for the factor of two in engineering shear strains when using Eqs. (18.79), (18.81), and (18.89). The principal components in matrix notation are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma} = \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{23} &amp; \sigma_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(18.90)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon} = \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; 2\varepsilon_{12} &amp; 2\varepsilon_{23} &amp; 2\varepsilon_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(18.91)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{C}^{- 1} = \begin{bmatrix} \frac{1}{E} &amp; - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; \frac{1}{E} &amp; - \frac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\  - \frac{\nu}{E} &amp; - \frac{\nu}{E} &amp; \frac{1}{E} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2(1 + \nu)}{E} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.92)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{n} = \begin{bmatrix} n_{11} &amp; n_{22} &amp; n_{33} &amp; n_{12} &amp; n_{23} &amp; n_{31} \end{bmatrix}^{T}&#92;)</span></td>
+<td class="equation-number">(18.93)</td>
+</tr>
+</table>
+</div><div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{m} = \begin{bmatrix} m_{11} &amp; m_{22} &amp; m_{33} &amp; 2m_{12} &amp; 2m_{23} &amp; 2m_{31} \end{bmatrix}^{T}  = \begin{bmatrix} n_{11} + \alpha_{p} &amp; n_{22} + \alpha_{p} &amp; n_{33} + \alpha_{p} &amp; 2n_{12} &amp; 2n_{23} &amp; 2n_{31} \end{bmatrix}^{T}
+
+\]</div><span class="equation-number">(18.94)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{m}}{\partial\mathbf{\sigma}} = \begin{bmatrix} \frac{\partial m_{11}}{\partial\sigma_{11}} &amp; \frac{\partial m_{11}}{\partial\sigma_{22}} &amp; \frac{\partial m_{11}}{\partial\sigma_{33}} &amp; 2\frac{\partial m_{11}}{\partial\sigma_{12}} &amp; 2\frac{\partial m_{11}}{\partial\sigma_{23}} &amp; 2\frac{\partial m_{11}}{\partial\sigma_{31}} \\ \frac{\partial m_{22}}{\partial\sigma_{11}} &amp; \frac{\partial m_{22}}{\partial\sigma_{22}} &amp; \frac{\partial m_{22}}{\partial\sigma_{33}} &amp; 2\frac{\partial m_{22}}{\partial\sigma_{12}} &amp; 2\frac{\partial m_{22}}{\partial\sigma_{23}} &amp; 2\frac{\partial m_{22}}{\partial\sigma_{31}} \\ \frac{\partial m_{33}}{\partial\sigma_{11}} &amp; \frac{\partial m_{33}}{\partial\sigma_{22}} &amp; \frac{\partial m_{33}}{\partial\sigma_{33}} &amp; 2\frac{\partial m_{33}}{\partial\sigma_{12}} &amp; 2\frac{\partial m_{33}}{\partial\sigma_{23}} &amp; 2\frac{\partial m_{33}}{\partial\sigma_{31}} \\ 2\frac{\partial m_{12}}{\partial\sigma_{11}} &amp; 2\frac{\partial m_{12}}{\partial\sigma_{22}} &amp; 2\frac{\partial m_{12}}{\partial\sigma_{33}} &amp; 4\frac{\partial m_{12}}{\partial\sigma_{12}} &amp; 4\frac{\partial m_{12}}{\partial\sigma_{23}} &amp; 4\frac{\partial m_{12}}{\partial\sigma_{31}} \\ 2\frac{\partial m_{23}}{\partial\sigma_{11}} &amp; 2\frac{\partial m_{23}}{\partial\sigma_{22}} &amp; 2\frac{\partial m_{23}}{\partial\sigma_{33}} &amp; 4\frac{\partial m_{23}}{\partial\sigma_{12}} &amp; 4\frac{\partial m_{23}}{\partial\sigma_{23}} &amp; 4\frac{\partial m_{23}}{\partial\sigma_{31}} \\ 2\frac{\partial m_{31}}{\partial\sigma_{11}} &amp; 2\frac{\partial m_{31}}{\partial\sigma_{22}} &amp; 2\frac{\partial m_{31}}{\partial\sigma_{33}} &amp; 4\frac{\partial m_{31}}{\partial\sigma_{12}} &amp; 4\frac{\partial m_{31}}{\partial\sigma_{23}} &amp; 4\frac{\partial m_{31}}{\partial\sigma_{31}} \end{bmatrix}  = \frac{1}{||\mathbf{s}||}\begin{bmatrix} \frac{2}{3} - n_{11}n_{11} &amp; - \frac{1}{3} - n_{11}n_{22} &amp; - \frac{1}{3} - n_{11}n_{33} &amp; - 2n_{11}n_{12} &amp; - 2n_{11}n_{23} &amp; - 2n_{11}n_{13} \\  - \frac{1}{3} - n_{22}n_{11} &amp; \frac{2}{3} - n_{22}n_{22} &amp; - \frac{1}{3} - n_{22}n_{33} &amp; - 2n_{22}n_{12} &amp; - 2n_{22}n_{23} &amp; - 2n_{22}n_{13} \\  - \frac{1}{3} - n_{33}n_{11} &amp; - \frac{1}{3} - n_{33}n_{22} &amp; \frac{2}{3} - n_{33}n_{33} &amp; - 2n_{33}n_{12} &amp; - 2n_{33}n_{23} &amp; - 2n_{33}n_{13} \\  - 2n_{12}n_{11} &amp; - 2n_{12}n_{22} &amp; - 2n_{12}n_{33} &amp; 2 - 4n_{12}n_{12} &amp; - 2n_{12}n_{23} &amp; - 2n_{12}n_{13} \\  - 2n_{23}n_{11} &amp; - 2n_{23}n_{22} &amp; - 2n_{23}n_{33} &amp; - 4n_{23}n_{12} &amp; 2 - 4n_{23}n_{23} &amp; - 2n_{23}n_{13} \\  - 2n_{31}n_{11} &amp; - 2n_{31}n_{22} &amp; - 2n_{31}n_{33} &amp; - 4n_{31}n_{12} &amp; - 2n_{31}n_{23} &amp; 2 - 4n_{31}n_{13} \end{bmatrix}
+
+\]</div><span class="equation-number">(18.95)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\mathbf{\sigma}} = \begin{bmatrix} \frac{\partial F}{\partial\sigma_{11}} &amp; \frac{\partial F}{\partial\sigma_{22}} &amp; \frac{\partial F}{\partial\sigma_{33}} &amp; 2\frac{\partial F}{\partial\sigma_{12}} &amp; 2\frac{\partial F}{\partial\sigma_{23}} &amp; 2\frac{\partial F}{\partial\sigma_{31}} \end{bmatrix}&#92;)</span><span class="math notranslate nohighlight">&#92;(= \begin{bmatrix} n_{11} + \alpha &amp; n_{22} + \alpha &amp; n_{33} + \alpha &amp; 2n_{12} &amp; 2n_{23} &amp; 2n_{31} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(18.96)</td>
+</tr>
+</table>
+</div><p>In the apex region, enforce return to the apex by adding the constraint <span class="math notranslate nohighlight">\(\mathbf{s}_{n + 1} = 0\)</span> to the nonlinear residual. Since <span class="math notranslate nohighlight">\(\mathbf{s}_{n + 1} = 0\)</span> must hold, formulate the following residual equations.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1} = p_{n + 1}\mathbf{1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{s}_{n + 1} = \mathbf{0}&#92;)</span></td>
+<td class="equation-number">(18.97)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{v,n + 1}^{p} = \mathbf{\varepsilon}_{v,n}^{p} + 3\alpha_{p}\Delta\lambda&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{e}_{n + 1}^{p} = \mathbf{e}_{n + 1}&#92;)</span></td>
+<td class="equation-number">(18.98)</td>
+</tr>
+</table>
+</div><p>Therefore,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p_{n + 1} = K(\mathbf{\varepsilon}_{v,n + 1} - \mathbf{\varepsilon}_{v,n + 1}^{p}) = K(\mathbf{\varepsilon}_{v,n + 1} - \mathbf{\varepsilon}_{v,n}^{p}) - 3K\alpha_{p}\Delta\lambda = p_{n + 1}^{trial} - 3K\alpha_{p}\Delta\lambda
+
+\]</div><span class="equation-number">(18.99)</span></div>
+<p>The residual is thus</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R}(\mathbf{x}) = \begin{Bmatrix} p_{n + 1} - p_{n + 1}^{trial} + 3K\alpha_{p}\Delta\lambda \\ \kappa_{n + 1} - \kappa_{n} - \Delta\lambda h(\kappa_{n + 1}) \\ F(\mathbf{\sigma}_{n + 1},\kappa_{n + 1}) \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.100)</span></div>
+<p>where, <span class="math notranslate nohighlight">\(x = (p_{n + 1},\kappa_{n + 1},\Delta\lambda)\)</span></p>
+<p>For Newton iteration on Eq. (18.100), <span class="math notranslate nohighlight">\(J\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}(\mathbf{x}) = \frac{\partial\mathbf{R}}{\partial\mathbf{x}} = \begin{bmatrix} 1 &amp; 3K\Delta\lambda\frac{\partial\alpha_{p}}{\partial\kappa} &amp; 3K\alpha_{p} \\ 0 &amp; 1 - \Delta\lambda\frac{\partial h}{\partial\kappa} &amp; - h \\ \frac{\partial F}{\partial p} &amp; \frac{\partial F}{\partial\kappa} &amp; 0 \end{bmatrix}
+
+\]</div><span class="equation-number">(18.101)</span></div>
+<p>The apex yield function and its partial derivatives are</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(F_{n + 1} = \alpha(\kappa_{n + 1})I_{1} - \beta c(\kappa_{n + 1})&#92;)</span></td>
+<td class="equation-number">(18.102)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial p} = \alpha(\kappa_{n + 1})\frac{\partial I_{1}}{\partial p} = 3\alpha&#92;)</span></td>
+<td class="equation-number">(18.103)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\frac{\partial F}{\partial\kappa} = \frac{\partial\alpha}{\partial\kappa}I_{1} - \beta\frac{\partial c}{\partial\kappa}&#92;)</span></td>
+<td class="equation-number">(18.104)</td>
+</tr>
+</table>
+</div><p>The plastic strain is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\varepsilon}_{n + 1}^{p} = \mathbf{\varepsilon}_{n + 1} - \frac{p_{n + 1}}{3K}\mathbf{1}
+
+\]</div><span class="equation-number">(18.105)</span></div>
+<p>At the converged <span class="math notranslate nohighlight">\(J\)</span>, the relation used to derive the consistent tangent is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{J}\begin{Bmatrix} dp_{n + 1} \\ d\kappa_{n + 1} \\ d\lambda_{n + 1} \end{Bmatrix} = \begin{Bmatrix} Kd\mathbf{\varepsilon}_{v,n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.106)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{Bmatrix} dp_{n + 1} \\ d\kappa_{n + 1} \\ d(\Delta\lambda) \end{Bmatrix} = \mathbf{J}^{- 1}\begin{Bmatrix} Kd\mathbf{\varepsilon}_{v,n + 1} \\ 0 \\ 0 \end{Bmatrix} = \begin{bmatrix} K^{ep} &amp; * &amp; * \\ * &amp; * &amp; * \\ * &amp; * &amp; * \end{bmatrix}\begin{Bmatrix} Kd\mathbf{\varepsilon}_{v,n + 1} \\ 0 \\ 0 \end{Bmatrix}
+
+\]</div><span class="equation-number">(18.107)</span></div>
+<p>Hence</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+dp_{n + 1} = K^{ep}Kd\mathbf{\varepsilon}_{v,n + 1}
+
+\]</div><span class="equation-number">(18.108)</span></div>
+<p>Also,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+d\mathbf{\sigma}_{n + 1} = dp_{n + 1}\mathbf{1} = K^{ep}Kd\mathbf{\varepsilon}_{v,n + 1}\mathbf{1} = (K^{ep}K\mathbf{1} \otimes \mathbf{1}):d\mathbf{\varepsilon}_{n + 1}
+
+\]</div><span class="equation-number">(18.109)</span></div>
+<p>so the consistent tangent at the apex is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C}^{ep} = K^{ep}K\mathbf{1} \otimes \mathbf{1}
+
+\]</div><span class="equation-number">(18.110)</span></div>
+<p>In the preceding scalar return mapping, evaluate <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> and test the following condition to determine whether an apex return is required.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+||\mathbf{s}_{n + 1}|| = ||\mathbf{s}_{n + 1}^{trial}|| - 2G\Delta\lambda &lt; 0
+
+\]</div><span class="equation-number">(18.111)</span></div>
+<p>In CPPM, if the trial stress is in the apex region, the smooth return cannot converge to an admissible solution. Check Eq. (18.111) during the smooth return iteration. <strong class="tm-ref">Figure 18.7</strong> gives the CPPM procedure.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\varepsilon}_{n + 1}&#92;)</span>; Database: <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\varepsilon}_{n}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\alpha&#92;)</span><br>Computing <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{C}_{n + 1}&#92;)</span> and updating database</p>
+<ol>
+<li>Calculate trial stress.<div class="math notranslate nohighlight">&#92;[\mathbf{\varepsilon}_{n + 1} = \mathbf{\varepsilon}_{n} + \Delta\mathbf{\varepsilon}_{n + 1},\quad \mathbf{\sigma}_{n + 1}^{trial} = \mathbf{C}:(\mathbf{\varepsilon}_{n + 1} - \mathbf{\varepsilon}_{n}^{p}),\quad I_{1,n + 1}^{trial} = tr(\mathbf{\sigma}_{n + 1}^{trial})&#92;]</div></li>
+<li>Check the yield criterion.<div class="math notranslate nohighlight">&#92;[F_{n + 1}^{trial} = ||\mathbf{s}_{n + 1}^{trial}|| + \alpha(\kappa_{n})I_{1,n + 1}^{trial} - \beta c(\kappa_{n})&#92;]</div>If <span class="math notranslate nohighlight">&#92;(F_{n + 1}^{trial} \leq 0&#92;)</span>, <span class="math notranslate nohighlight">&#92;((*)_{n + 1} = (*)_{n + 1}^{trial}&#92;)</span> EXIT</li>
+<li>Perform return mapping.<br>(a) Smooth return<br>DO UNTIL <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span><br>(1) Compute <span class="math notranslate nohighlight">&#92;(R&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>(2) Check convergency. If <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span>, Compute <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n + 1}}^{p}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}&#92;)</span> and return<br>(3) Update <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span> where, <span class="math notranslate nohighlight">&#92;(x = \{\mathbf{\sigma}_{n + 1},\kappa_{n + 1},\Delta\lambda\}&#92;)</span><br>If <span class="math notranslate nohighlight">&#92;(||\mathbf{s}_{n + 1}^{trial}|| - 2G\Delta\lambda &lt; 0&#92;)</span>, GOTO apex return mapping(3.(b))<br>(b) Apex return<br>DO UNTIL <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span><br>Compute <span class="math notranslate nohighlight">&#92;(R&#92;)</span>, <span class="math notranslate nohighlight">&#92;(J&#92;)</span><br>Check convergency. If <span class="math notranslate nohighlight">&#92;(R \rightarrow 0&#92;)</span>, Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\sigma}_{n + 1}&#92;)</span>, <span class="math notranslate nohighlight">&#92;({\mathbf{\varepsilon}_{n + 1}}^{p}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{C}^{ep}&#92;)</span> and return<br>Update <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{x} = - \mathbf{J}^{- 1}(\mathbf{x}^{(k)})\mathbf{R}(\mathbf{x}^{(k)})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{x}^{(k + 1)} = \mathbf{x}^{(k)} + \Delta\mathbf{x}&#92;)</span> where, <span class="math notranslate nohighlight">&#92;(x = \{ p_{n + 1},\kappa_{n + 1},\Delta\lambda\}&#92;)</span></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 18.7</strong> CPPM return mapping for the Drucker-Prager model</p>
+</section>
+</section>
+<section id="references">
+<span id="184-references"></span><h2>18.4 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>W. F. Chen (1994), Constitutive Equations for Engineering Materials, Vol. 2: Plasticity and Modeling, Elsevier.</p></li>
+<li><p>E. A. de Souza Neto, D. Perić, D. R. J. Owen (2009), Computational Methods for Plasticity: Theory and Applications, Wiley.</p></li>
+<li><p>DIANA, DIANA User’s Manual, Release 8.3, TNO.</p></li>
+<li><p>D. C. Drucker, W. Prager (1952), Soil mechanics and plastic analysis or limit design, Quarterly of Applied Mathematics, 10(2), 157–165.</p></li>
+<li><p>G. Hofstetter, R. L. Taylor (1991), Treatment of the corner region for Drucker–Prager type plasticity, ZAMM – Zeitschrift für Angewandte Mathematik und Mechanik, 71, 589–591.</p></li>
+<li><p>L. Sanavia, F. Pesavento, B. A. Schrefler (2006), Finite element analysis of non-isothermal multiphase geomaterials with application to strain localization simulation, Computational Mechanics, 37(4), 331–348.</p></li>
+<li><p>J. C. Simo, T. J. R. Hughes (1998), Computational Inelasticity, Springer.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-17.html" class="btn btn-neutral float-left" title="TM-17 Mohr–Coulomb Material Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-19.html" class="btn btn-neutral float-right" title="TM-19 Concrete Plastic Damage Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

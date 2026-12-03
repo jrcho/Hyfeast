@@ -1,0 +1,1764 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-20 일축 콘크리트 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-20.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-21 일축 강재 모델" href="TM-21.html" />
+    <link rel="prev" title="TM-19 콘크리트 소성 손상 재료" href="TM-19.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-20.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-20.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-20 Uniaxial Concrete</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">20.1 개요</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">20.2 역학적 모델</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">20.2.1 개요</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">20.2.2 콘크리트의 압축 거동 모델</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">20.2.3 콘크리트의 인장 거동 모델</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">20.3 시간종속적 모델</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id9">20.3.1 개요</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#id14">20.3.2 크리프 변형률의 수치적분</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15">20.3.3 재령 효과의 고려</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16">20.3.4 시간종속적 콘크리트 모델의 수치적분</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">20.4 설계기준별 콘크리트 모델</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id18">20.4.1 EC2</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#kds">20.4.2 KDS</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#aci">20.4.3 ACI</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id35">20.5 모델 검증</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id36">20.6 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-20 일축 콘크리트</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-20">
+<h1>TM-20 일축 콘크리트<a class="headerlink" href="#tm-20" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-20 1축 콘크리트.docx | LastWriteTimeUtc: 2026-12-03T11:31:17.967875Z -->
+<section id="id1">
+<span id="201"></span><h2>20.1 개요<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>콘크리트 재료는 소성, 점탄성을 모두 가지고 있는 복잡한 재료이며, 주로 철근콘크리트 구조물에서 사용된다. 이번장에서는 비선형 보요소의 재료모델로 사용될 수 있는 일축 콘크리트 재료 모델인 UGeneric, UConcrete에 대해 기술한다. UGeneric은 소성 거동 등의 역학적 거동을 자유롭게 표현할 수 있는 모델이며, UConcrete는 UGeneric에 크리프(creep), 건조수축(shrinkage), 재령 효과(aging effect)같은 시간 의존 특성까지 추가한 모델을 의미한다.</p>
+</section>
+<section id="id2">
+<span id="202"></span><h2>20.2 역학적 모델<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<span id="2021"></span><h3>20.2.1 개요<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 20.1</strong>은 일반콘크리트의 압축 및 인장측 파괴 포락선을 나타낸 것이다. 보통 압축강도 <span class="math notranslate nohighlight">\(f_{co}\)</span>에 도달할 때의 변형률 <span class="math notranslate nohighlight">\(\varepsilon_{co}\)</span>는 0.002 정도이고 극한 변형률 <span class="math notranslate nohighlight">\(\varepsilon_{cu}\)</span>는 0.003-0.004 정도이다. 콘크리트 인장강도는 압축강도의 1/10 정도이며 이때의 변형률은 초기기울기로부터 역산할 수 있다. 콘크리트는 인장강도에 도달한 후 응력-변형률 곡선은 그림과 같이 변형률 연화가 발생하는 것으로 가정한다.</p>
+<p><a class="reference internal" href="media/TM-20/image001.png"><img alt="" src="media/TM-20/image001.png" style="width: 43em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.1</strong> Failure envelope of concrete</p>
+<p>철근 콘크리트 기둥의 경우 지진시 연성 거동을 확보하기 위해 횡방향 철근인 후프철근이나 나선철근을 배근하게 된다. 횡방향 철근은 부재 축방향의 1축 재료 모델을 사용하는 보요소에서는 직접적으로 모델링 될 수 없다. 대신 횡방향 철근으로 인한 횡방향 구속압을 고려한 콘크리트 파괴포락선을 사용함으로써 횡방향 철근을 간접적으로 고려하게 된다. <strong class="tm-ref">Figure 20.2</strong>는 횡방향 구속압으로 콘크리트 파괴강도와 연성이 증가된 파괴곡선을 나타낸 것이다.</p>
+<p><a class="reference internal" href="media/TM-20/image002.png"><img alt="" src="media/TM-20/image002.png" style="width: 51.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.2</strong> Failure envelope of confined concrete</p>
+<p><strong class="tm-ref">Figure 20.3</strong>은 콘크리트의 하중 제하(unloading)과 재재하(reloading) 거동을 나타낸 것이다. 실험에 의하면 압축부에서 하중 제하와 재재하는 그림과 같이 에너지 소산이 발생하는 형태이다. 콘크리트 압축과 인장부 모두 파괴포락선 내의 탄성 상태( 하중 제하와 재재하 상태 )에서의 기울기가 초기 기울기 보다 손상으로 인해 작은 값을 가지게 된다.</p>
+<p><a class="reference internal" href="media/TM-20/image003.png"><img alt="" src="media/TM-20/image003.png" style="width: 43.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.3</strong> Unloading and reloading of concrete</p>
+<p>Hyfeast는 인장과 압축 거동을 독립적으로 정의할 수 있는 범용 일축 재료모델로 UGeneric을 제공한다. UGeneric은 각 방향의 파괴 포락선과 제하·재재하 규칙을 사용자가 조합할 수 있으며, 단순 소성, secant 제하, 또는 별도 inelastic function을 이용한 소성손상형 거동을 표현할 수 있다. UGeneric에서는 압축파괴포락선(compressible failure envelope), 인장파괴포락선(tensile failure envelope), 압축소성변형률함수(compressible plastic strain function), 인장소성변형률함수(tensile plastic strain function)가 정의되어야 한다. 이들 함수들은 전체변형률(total strain)에 대한 함수로 표현된다. <strong class="tm-ref">Figure 20.4</strong>에 나타낸 것과 같이 단조재하(monotonic loading)는 압축파괴포락선과 인장파괴포락선을 따라 재하가 발생한다. 제하/재제하(unloading/reloading)에 대해서는 마지막으로 현재의 변형률(<span class="math notranslate nohighlight">\(\varepsilon_{cun}\)</span> 또는 <span class="math notranslate nohighlight">\(\varepsilon_{tun}\)</span>)에 대응하는 점(<span class="math notranslate nohighlight">\((\varepsilon_{cun},\sigma_{cun})\)</span> 또는 <span class="math notranslate nohighlight">\((\varepsilon_{tun},\varepsilon_{cun})\)</span>과 소성변형률함수에서 지정된 소성변형률(<span class="math notranslate nohighlight">\(\varepsilon_{cpl}\)</span> 또는 <span class="math notranslate nohighlight">\(\varepsilon_{tpl}\)</span>)에 대응하는 점을 잇는 선분을 따라 압축제하 및 재재하(compressive unloading or reloading)이 발생한다. 제하/재재하시의 기울기는 손상을 고려하여 초기기울기보다 작게된다. 반복하중(cyclic loading) 조건에서는 <strong class="tm-ref">Figure 20.5</strong>과 같이 소성변형률에 대응하는 항복값까지 탄성거동을 이후 파괴포락선을 따라 항복한다.</p>
+<p><a class="reference internal" href="media/TM-20/image004.png"><img alt="" src="media/TM-20/image004.png" style="width: 45em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.4</strong> Unloading and reloading of UGeneric model</p>
+<p><a class="reference internal" href="media/TM-20/image005.png"><img alt="" src="media/TM-20/image005.png" style="width: 43.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.5</strong> Cyclic loading of UGeneric model</p>
+<p>UGeneric 모델은 간편화된 소성손상모델이다. 원래의 Concrete Damage Plasticity 모델에서는 내부변수로 압축소성변형률(<span class="math notranslate nohighlight">\(\varepsilon_{cpl}\)</span>), 인장소성변형율(<span class="math notranslate nohighlight">\(\varepsilon_{tpl}\)</span>)을 선택하였다. UGeneric 모델은 대신 이에 대응하는 <span class="math notranslate nohighlight">\(\varepsilon_{cun}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{tun}\)</span>를 내부변수로 선택한다. 이로 인한 장점은 복잡한 수치계산을 현재 변형률증분으로 계산할 수 있는 단순한 경로찾기문제로 단순화할 수 있다는 점이다. 하지만 근원적으로 동등한 모델이다.</p>
+<p>UGeneric 모델에서 unloading/reloading은 plastic, damage-plastic, secant 방식이 가능하다. 이중 secant 방식은 <strong class="tm-ref">Figure 20.6</strong>과 같이 인장 및 압축이 시작한 원점을 잇는 직선으로 제하/재재하는 이루어지는 것을 의미한다. <strong class="tm-ref">Figure 20.7</strong>과 같이 압축부는 damage-plastic, 인장부는 secant 를 사용한 예를 나타낸 것이다.</p>
+<p><a class="reference internal" href="media/TM-20/image006.png"><img alt="" src="media/TM-20/image006.png" style="width: 39.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.6</strong> Secant unloading and reloading of UGeneric model</p>
+<p><a class="reference internal" href="media/TM-20/image007.png"><img alt="" src="media/TM-20/image007.png" style="width: 44em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.7</strong> Damage plastic unloading/reloading in compression and secant unloading/reloading in tension</p>
+</section>
+<section id="id4">
+<span id="2022"></span><h3>20.2.2 콘크리트의 압축 거동 모델<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Hyfeast에서 콘크리트 압축 거동은 크게 파괴 포락선과 소성변형률 곡선으로 나누어 설명할 수 있다. Hognestad 모델과 EC2 계열 모델은 주로 압축 파괴 포락선을 정의한다. 반면 MPP 모델은 압축 파괴 포락선뿐 아니라 이에 대응하는 소성변형률 곡선까지 함께 제공한다.</p>
+<section id="id5">
+<span id="_1"></span><h4>탄성계수의 정의<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>압축 파괴 포락선을 논의하기 전에 먼저 탄성계수의 정의를 명확히 할 필요가 있다. 일반적으로 설계기준에서 제시하는 Ec는 원점과 압축강도의 약 40-50% 수준을 잇는 할선탄성계수로 정의된다. 실제 응력-변형률 곡선의 초기 접선기울기는 보통 이보다 5-20% 정도 크다. 이러한 차이를 명확하게 제시하는 기준은 EC2이며, ACI 계열에서는 별도의 초기 접선탄성계수 개념을 명시적으로 도입하지 않는다. 한편 콘크리트 인장 거동은 보통 초기 접선기울기가 아니라 기준 탄성계수 Ec를 사용해 인장강도까지 선형으로 증가한다고 본다. 따라서 EC2와 같은 접근을 그대로 적용하면, <strong class="tm-ref">Figure 20.8(a)</strong>와 같이 한 재료 안에서 압축측 초기기울기와 인장측 탄성계수의 정의가 달라지는 구간이 생긴다. 한편 다축 콘크리트 모델링에서는 압축 영역의 초기 구간에 일관된 선형탄성 구간이 필요하다. Hyfeast는 Ec를 압축강도 fco의 40% 지점에 대한 할선탄성계수로 정의한다. 압축 포락선은 기준식의 비선형 초기 형상을 그대로 사용할 수도 있고, 0.4 fco까지를 Ec 기울기의 선형 구간으로 직선화할 수도 있다. Hyfeast의 기본 정책은 , <strong class="tm-ref">Figure 20.8(b)</strong>기 압축 구간을 0.4 fco까지 직선화하는 것이다.</p>
+<p><a class="reference internal" href="media/TM-20/image008.png"><img alt="" src="media/TM-20/image008.png" style="width: 51.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.8</strong> Linearization of early part of compressive envelope</p>
+</section>
+<section id="hognestad">
+<span id="1-hognestad"></span><h4>(1) Hognestad 모델<a class="headerlink" href="#hognestad" title="Link to this heading"></a></h4>
+<p>Hognestad 모델(김영진(1999), Kang(1989))은 <strong class="tm-ref">Figure 20.9</strong>과 같이 세 구간으로 나누어 압축측 파괴포락선을 정의한다. 수식으로 표현하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td rowspan="3"></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = f_{co}\left\lbrack \ 2\frac{\varepsilon{}_{c}}{\varepsilon{}_{co}} - (\frac{\varepsilon{}_{c}}{\varepsilon{}_{co}})^{2} \right\rbrack\ \ \ for\ \ \ \varepsilon{}_{c} &lt; \varepsilon{}_{co}&#92;)</span></td>
+<td rowspan="3" class="equation-number">(20.1)</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = f_{co} - 0.15f_{co}\frac{\varepsilon{} - \varepsilon{}_{co}}{\varepsilon{}_{20} - \varepsilon{}_{co}}\ \ \ for\ \ \ \varepsilon{}_{co} &lt; \varepsilon{}_{c} &lt; \varepsilon{}_{20}&#92;)</span></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(f_{c} = 0.85f_{co}\ \ \ \ for\ \ \ \varepsilon{}_{20} &lt; \varepsilon{}_{c} &lt; \varepsilon{}_{cu}&#92;)</span></td>
+</tr>
+</table>
+</div><p><a class="reference internal" href="media/TM-20/image009.png"><img alt="" src="media/TM-20/image009.png" style="width: 35.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.9</strong> Hognestad’s failure envelope</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span>는 압축강도 <span class="math notranslate nohighlight">\(f_{co}\)</span>에 대응하는 변형률이다. SPCFRAME(Kang (1989))에서는 <span class="math notranslate nohighlight">\(\varepsilon_{cu} = 0.0031\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{20} = 0.003\)</span>의 디폴트 값이 사용된다. <span class="math notranslate nohighlight">\(\varepsilon{}_{c} &lt; \varepsilon{}_{co}\)</span>에 대해 미분하면 초기탄성계수는 다음식을 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = \frac{2f_{co}}{\varepsilon{}_{co}}
+
+\]</div><span class="equation-number">(20.2)</span></div>
+<p>0<span class="math notranslate nohighlight">\(.4f_{co}\)</span>에 해당하는 변형률 <span class="math notranslate nohighlight">\(\varepsilon{}_{0.4}\)</span>과 할선탄성계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{0.4} = \left( 1 - \sqrt{0.6} \right)\varepsilon{}_{co}
+
+\]</div><span class="equation-number">(20.3)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = \frac{(1 - \sqrt{0.6})}{0.2}E_{c} \approx 1.127E_{c}
+
+\]</div><span class="equation-number">(20.4)</span></div>
+<p>만약 Ec로부터 <span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span>를 구하는 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{co} = \frac{2f_{co}}{E_{ci}} = \frac{0.4f_{co}}{(1 - \sqrt{0.6})E_{c}}
+
+\]</div><span class="equation-number">(20.5)</span></div>
+</section>
+<section id="ec2">
+<span id="2-ec2"></span><h4>(2) EC2 모델<a class="headerlink" href="#ec2" title="Link to this heading"></a></h4>
+<p>EC2와 KDS LSD는 FIB 모델(CEB-FIP(1991), fib(1999))에 영향을 받은 모델을 사용한다. 차이점은 <strong class="tm-ref">Figure 20.10</strong>에서 나타낸 바와 같이 FIB 모델은 압축부의 꼬리 부분을 강도가 0이 될 때 부드럽게 처리하지만, EC2는 극한변형률까지만 처리한다는 점이다. Hyfeast는 EC2만 지원하며 그 포락선은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c} = f_{cm}\left\lbrack \frac{k(\frac{\varepsilon_{c}}{\varepsilon_{co}}) - (\frac{\varepsilon_{c}}{\varepsilon_{co}})^{2}}{1 + (k - 2)\left( \frac{\varepsilon_{c}}{\varepsilon_{co}} \right)} \right\rbrack\ for\ \varepsilon{}_{c} \leq \varepsilon{}_{cu}
+
+\]</div><span class="equation-number">(20.6)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+k = \frac{E_{ci}}{E_{\sec}} = \frac{E_{ci}\varepsilon_{co}}{f_{cm}}
+
+\]</div><span class="equation-number">(20.7)</span></div>
+<p><a class="reference internal" href="media/TM-20/image010.png"><img alt="" src="media/TM-20/image010.png" style="width: 47em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.10</strong> Failure envelopes of FIB and EC2</p>
+<figure class="align-center" id="id37">
+<a class="reference internal image-reference" href="media/TM-20/image011.png"><img alt="../_images/image0118.png" src="media/TM-20/image011.png" style="width: 28em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure 20.11</strong> Characteristic strains on the concrete stress–strain curve</span><a class="headerlink" href="#id37" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span>는 <span class="math notranslate nohighlight">\(f_{cm}\)</span>는 peak 변형률과 강도, <span class="math notranslate nohighlight">\(\varepsilon{}_{cu}E_{ci}\)</span>는 초기울기, <span class="math notranslate nohighlight">\(E_{\sec}\)</span>을 <span class="math notranslate nohighlight">\(f_{cm}\)</span>에 대응하는 할선기울기이다. 곡선식을 미분하여 확인하면 다음을 확인할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = \frac{{df}_{c}}{d\varepsilon{}_{c}}(\varepsilon{}_{c} = 0) = \frac{f_{cm}}{\varepsilon{}_{co}}k = E_{\sec}k
+
+\]</div><span class="equation-number">(20.8)</span></div>
+<p>EC2와 KDS LSD 모두 0.4fcm에 대응하는 할선기울기의 식으로 <span class="math notranslate nohighlight">\(E_{c}\)</span>를 기준으로 제공하는데 이로부터 초기기울기는 다르게 정의하고 있다(EC2에서는 <span class="math notranslate nohighlight">\(1.05E_{c}\)</span>, KDS-LSD에선 <span class="math notranslate nohighlight">\(1.1E_{c}\)</span>를 초기기술기로 가정)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{0.4} = \frac{0.6k + 0.8 - \sqrt{(0.6k + 0.8)^{2} - 1.6}}{2}\varepsilon{}_{co}
+
+\]</div><span class="equation-number">(20.9)</span></div>
+</section>
+<section id="mpp">
+<span id="3-mpp"></span><h4>(3) MPP 모델<a class="headerlink" href="#mpp" title="Link to this heading"></a></h4>
+<p>MPP 모델(Mander, Priestley, Park 등(1988a))는 철근콘크리트 기둥의 휭방향 철근에 의한 심부구속 효과까지 효과적으로 모델링할 수 있는 콘크리트 모델을 제안하였다. <strong class="tm-ref">Figure 20.12</strong>에서 아래 곡선은 휭방향 구속압이 없는 보통콘크리트에 대한 모델이고, 위 곡선은 구속압에 의해 강도가 증가된 응력-변형률 곡선이다.</p>
+<p><a class="reference internal" href="media/TM-20/image012.png"><img alt="" src="media/TM-20/image012.png" style="width: 46.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.12</strong> Failure envelopes of MPP Model</p>
+<p>응력-변형도 곡선은 구속압 여부와 상관없이 다음의 단일 곡선식으로 표현한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c} = \frac{f_{cc}xr}{r - 1 + x^{r}}
+
+\]</div><span class="equation-number">(20.10)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+x = \frac{\varepsilon{}_{c}}{\varepsilon{}_{cc}},\ \ \varepsilon{}_{cc} = \varepsilon{}_{co}\left\lbrack 1 + 5\left( \frac{f_{cc}}{f_{co}} - 1. \right) \right\rbrack,E_{\sec} = \frac{f_{ccp}}{\varepsilon{}_{ccp}},\ r = \frac{E_{ci}}{E_{ci} - E_{\sec}\ }
+
+\]</div><span class="equation-number">(20.11)</span></div>
+<p>위 식에서 <span class="math notranslate nohighlight">\(f_{co}\)</span>는 비구속(unconfined) 압축강도, <span class="math notranslate nohighlight">\(f_{cc}\)</span>는 구속(confined) 압축강도로 구속압이 없은 경우 <span class="math notranslate nohighlight">\(f_{co}\)</span>와 같다. <span class="math notranslate nohighlight">\(\varepsilon{}_{co}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon{}_{cc}\)</span>는 각각 <span class="math notranslate nohighlight">\(f_{co}\)</span>, <span class="math notranslate nohighlight">\(f_{cc}\)</span>에 대응하는 변형률이다. <span class="math notranslate nohighlight">\(\varepsilon_{co}\)</span>는 보통 0.002이다. <span class="math notranslate nohighlight">\(\varepsilon{}_{cu}\)</span>는 최대변형률이다. <span class="math notranslate nohighlight">\(\varepsilon{}_{sp}\)</span>는 심부구속철근 외부에 있는 덥개 콘크리트(cover concrete)의 탈락(spalling)을 고려하기 위한 변형률로서 <span class="math notranslate nohighlight">\(2\varepsilon_{co}\)</span>이상의 값으로 정의된다. 식 (1.5)에 대한 미분을 수행하면 구속콘크리트의 초기탄성계수는 비구속콘크리트의 초기탄성계수가 같음을 확인할 수 있다.</p>
+<p>제시한 응력-변형률 곡선에서 구속효과를 고려하기 위해서는 <span class="math notranslate nohighlight">\(f_{ccp}\)</span>를 산정할 수 있어야 한다. 구속압을 <span class="math notranslate nohighlight">\(f_{l}\)</span>이라고 한다면 원형단면에 대한 <span class="math notranslate nohighlight">\(f_{ccp}\)</span>는 다음과 같이 결정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cc} = f_{co}\left( - 1.254 + 2.254\sqrt{1 + 7.94\frac{f_{l}}{f_{co}}} - 2\frac{f_{l}}{f_{co}} \right)
+
+\]</div><span class="equation-number">(20.12)</span></div>
+<p>구속압의 결정과 단면형상에 따른 <span class="math notranslate nohighlight">\(f_{l}\)</span> 및 <span class="math notranslate nohighlight">\(f_{ccp}\)</span>의 결정은 Mander 등(1988a)를 참고하여야 한다.</p>
+<p>Mander,Priestley, Park 모델은 압축측 제하 및 재제하에 대한 이력거동을 정의하고 있다. <strong class="tm-ref">Figure 20.13</strong>와 같이 에너지 소산을 고려할 수 있도록 제안하고 있지만, 본 연구의 소성손상콘크리트 모델에서는 제하 및 재제하 경로가 같은 기울기를 갖는 것으로 가정한다. 이때의 소성변형률은 다음과 같이 정의된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{cpl} = max(0,\varepsilon{}_{un} - \frac{(\varepsilon{}_{un} - \varepsilon{}_{a})f_{un}}{f_{un} - E_{c}\varepsilon{}_{a}})
+
+\]</div><span class="equation-number">(20.13)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{a} = max(\frac{\varepsilon_{cc}}{\varepsilon_{cc} + \varepsilon_{un}},\frac{0.09\varepsilon_{un}}{\varepsilon_{cc}})\sqrt{\varepsilon_{un}\varepsilon_{cc}}
+
+\]</div><span class="equation-number">(20.14)</span></div>
+<p>위에서, <span class="math notranslate nohighlight">\(\varepsilon{}_{un}\)</span>, <span class="math notranslate nohighlight">\(f_{un}\)</span>은 최근의 제하점(unloading point)을 의미한다.</p>
+<p><a class="reference internal" href="media/TM-20/image013.png"><img alt="" src="media/TM-20/image013.png" style="width: 50em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.13</strong> Loading and unloading of MPP Model</p>
+<p>비구속 상태에서의 할선탄성계수 <span class="math notranslate nohighlight">\(E_{c}\)</span>가 주어진 경우 비구속 모델에 대한 <span class="math notranslate nohighlight">\(E_{ci}\)</span>와 <span class="math notranslate nohighlight">\(\varepsilon_{0.4}\)</span>를 다음의 과정을 통해 계산할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td>Set <span class="math notranslate nohighlight">&#92;(x_{0.4} = \frac{\varepsilon_{0.4}}{\varepsilon_{co}} = \frac{0.4E_{\sec}}{E_{c}};\ \ E_{\sec} = \frac{f_{co}}{\varepsilon_{co}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Solve }r\ ;\ 0.4 = \frac{x_{0.4}r}{r - 1 + {x_{0.4}}^{r}}\ \ \text{with }1 \leq r &lt; \infty&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Set }\varepsilon_{0.4} = x_{0.4}\varepsilon_{co},\ \text{  }E_{ci} = \frac{r}{r - 1}E_{\sec}&#92;)</span></td>
+<td class="equation-number">(20.15)</td>
+</tr>
+</table>
+</div><p>위에서 r의 해를 Bisection method를 이용해 안정적으로 얻기 위해서는 다음과 같이 bounded transform을 적용하면 된다(s=[0,1])</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+s = \frac{r - 1}{r}
+
+\]</div><span class="equation-number">(20.16)</span></div>
+<p>구속된 경우는 위에서 구한 비구속상태의 초기탄성계수가 구속상태의 초기 탄성상태와 동일하다는 가정을 통해 구할 수 있다. 절차는 다음과 같아.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\text{Set }r = \frac{E_{ci}}{E_{ci} - E_{\sec}\ };\ \ E_{\sec} = \frac{f_{cc}}{\varepsilon_{cc}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Solve }x_{0.4}\ ;\ 0.4 = \frac{x_{0.4}r}{r - 1 + {x_{0.4}}^{r}}\text{  with }0 \leq x_{0.4} \leq 1&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\text{Set  }\varepsilon_{0.4} = x_{0.4}\varepsilon_{cc},\ \text{  }E_{c} = \frac{0.4f_{cc}}{\varepsilon_{0.4}}&#92;)</span></td>
+<td class="equation-number">(20.17)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(x_{0.4}\)</span>는 bisection method를 직접 적용할 수 있다.</p>
+</section>
+<section id="parabola-rectangle">
+<span id="4-parabola-rectangle"></span><h4>(4) Parabola-Rectangle 모델<a class="headerlink" href="#parabola-rectangle" title="Link to this heading"></a></h4>
+<p>EC2는 단면 설계를 위한 목적의 압축 응력-변형률 곡선을 제시한다. 이 곡선은 관계로 상승부 포물선과 이후 수평 직선으로 구성된 곡선이다. KDS, KDS-LSD에서도 EC2의 영향은 같은 형식의 곡선을 제시하고 있다. 형상은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{c} = \alpha f_{ck}\left\lbrack 1 - \left( 1 - \frac{\varepsilon_{c}}{\varepsilon_{0}} \right)^{n} \right\rbrack\quad\quad 0 \leq \varepsilon_{c} \leq \varepsilon_{0}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\sigma_{c} = f_{co}\quad\quad\varepsilon_{co} \leq \varepsilon_{c} \leq \varepsilon_{u}&#92;)</span></td>
+<td class="equation-number">(20.18)</td>
+</tr>
+</table>
+</div><p>여기서 <span class="math notranslate nohighlight">\(\alpha\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{co}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{u}\)</span>, <span class="math notranslate nohighlight">\(n\)</span>은 기준별로 다르게 정의한다. Parabola-Rectangle 곡선은 단면 강도 산정을 위한 설계용 응력분포 모델이며, 기준에서 별도로 제시하는 탄성계수 체계와 독립적으로 사용한다. 따라서 이 곡선의 초기 기울기나 할선 기울기를 이용해 <span class="math notranslate nohighlight">\(E_{c}\)</span>, <span class="math notranslate nohighlight">\(E_{ci}\)</span> 등을 해석하지 않는다.</p>
+<p><a class="reference internal" href="media/TM-20/image014.png"><img alt="" src="media/TM-20/image014.png" style="width: 51.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.14</strong> Parabola-Rectangle envelope for sectional analysis</p>
+<p>KDS와 KDS-LSD에서는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = 0.85\text{   for KDS}
+
+\]</div><span class="equation-number">(20.19)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = 0.85\phi_{c}\text{   for KDS-LSD}
+
+\]</div><span class="equation-number">(20.20)</span></div>
+<p><span class="math notranslate nohighlight">\(\phi_{c}\)</span>는 재료 계수로 한계상태설계법에서 사용하는 재료계수로 극한하중조합에서는 0.65, 극단상황하중조합, 사용하중조합, 피로하중조합에서는 1.0이다. 나머지 계수는 <span class="math notranslate nohighlight">\(f_{ck} \leq 40\ MPa\)</span>이면 다음 값을 사용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+n = 2.0,\ \varepsilon_{co} = 0.002,\ \varepsilon_{cu} = 0.0033
+
+\]</div><span class="equation-number">(20.21)</span></div>
+<p><span class="math notranslate nohighlight">\(40 &lt; f_{ck} \leq 90\ MPa\)</span>이면 다음 값을 사용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(n = 1.2 + 1.5\left( \frac{100 - f_{ck}}{60} \right)^{4}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{co} = \max\left\lbrack 0.002,\ 0.002 + \frac{f_{ck} - 40}{100000} \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{cu} = \min\left\lbrack 0.0033,0.0033 - \frac{f_{ck} - 40}{100000} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.22)</td>
+</tr>
+</table>
+</div><p>EC2 역시 한계상태설계법이므로 다음과 같이 강도를 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = \frac{\alpha_{cc}}{\gamma_{C}}
+
+\]</div><span class="equation-number">(20.23)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\alpha_{cc}\)</span>는 압축강도에 장기적인 부정적 영향을 고려한 계수로서 0.8-1.0사이의 값으로 국가별로 결정하는 값이다. KDS는 <span class="math notranslate nohighlight">\(\alpha_{cc} = 0.85\)</span>로 이해할 수 있다. 부분안전계수(partial safety factor) <span class="math notranslate nohighlight">\(\gamma_{C}\)</span>는 KDS-LSD의 재료계수 <span class="math notranslate nohighlight">\(\phi_{c}\)</span>의 역수에 해당하는 값이다. Persistent &amp; Transient 조건에서 1.5, Accidental 조건에서는 1.2를 적용한다.</p>
+<p>나머지 계수는 <span class="math notranslate nohighlight">\(f_{ck} \leq 50\ MPa\)</span>이면 다음 값을 사용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+n = 2.0,\ \varepsilon_{co} = 0.002,\ \varepsilon_{cu} = 0.0035
+
+\]</div><span class="equation-number">(20.24)</span></div>
+<p><span class="math notranslate nohighlight">\(50 &lt; f_{ck} \leq 90\ MPa\)</span>이면 다음 값을 사용한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(n = 1.4 + 23.4\left( \frac{90 - f_{ck}}{100} \right)^{4}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{co} = \left\lbrack 2.0 + 0.085\left( f_{ck} - 50 \right)^{0.53} \right\rbrack*0.001&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{cu} = \left\lbrack 2.6 + 35\left( \frac{90 - f_{ck}}{100} \right)^{4} \right\rbrack*0.001&#92;)</span></td>
+<td class="equation-number">(20.25)</td>
+</tr>
+</table>
+</div></section>
+</section>
+<section id="id6">
+<span id="2023"></span><h3>20.2.3 콘크리트의 인장 거동 모델<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<section id="id7">
+<span id="1"></span><h4>(1) 개요<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>콘크리트의 인장거동은 인장강도에 도달한후 변형률 연화(strain softening)가 발생하는 것으로 알려져 있다. 유한요소모델에서 콘크리트의 인장 거동을 콘크리트 만의 특성(보통콘크리트)으로 정의하는냐 주변 철근을 고려하느냐(철근콘크리트)에 따라 변형률 연화 곡선이 의미가 다르게 되므로 여기에 유의해서 모델링을 수행해야 한다.</p>
+<section id="plain-concrete">
+<h5>보통콘크리트(plain concrete)의 인장 모델<a class="headerlink" href="#plain-concrete" title="Link to this heading"></a></h5>
+<p>무근이거나 철근이 거의 없는 경우, 다시 말해 보통콘크리트에서는 한개의 균열이 계속해서 벌어지며 에너지가 소산되는 거동을 보인다. <strong class="tm-ref">Figure 20.15</strong>과 같이 균열이 발생하게 되면 균열면에 대해서는 응력-균열폭(stress-crack opening) 관계를 따르게 되며 주변의 균열이 없는 영역에서는 탄성 제하(elastic unloading) 된다. 응력-균열개구변위 곡선에서 곡선아래의 면적을 파괴에너지(fracture energy, <span class="math notranslate nohighlight">\(G_{F}\)</span>)라고 한다. 응력-균열폭 곡선이나 파괴에너지는 실험을 통해 구할 수 있는 콘크리트 고유의 특성치이다. 분산균열모형(smeared crack model)을 도입하면 이러한 관계식을 응력-변형률 관계 곡선으로 변환하여 균열부와 그 주변 콘크리트부를 모델링하게 된다.</p>
+<p><a class="reference internal" href="media/TM-20/image015.png"><img alt="" src="media/TM-20/image015.png" style="width: 55.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.15</strong> Crack behavior of plain concrete (Maekawa et al., 2003)</p>
+<p>응력-변형률 관계는 유한요소모델에 도입할 때 반드시 동일한 에너지 소산이 발생하도록 요소 크기에 의존하도록 결정해야 한다. 일반적으로 사용되는 방법은 파괴에너지 <span class="math notranslate nohighlight">\(G_{F}\)</span>를 요소특성길이(element characteristic length)로 나눈 면적이 동일하도록 평균응력-평균변형률 곡선의 변형률 연화구간을 결정하는 것이다(Oliver(1989)). <strong class="tm-ref">Figure 20.16</strong>는 예를 나타내고 있다. 수식으로 표현할 경우 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{f_{t}(\varepsilon)d\,\varepsilon} = \frac{G_{F}}{l_{c}}
+
+\]</div><span class="equation-number">(20.26)</span></div>
+<p><a class="reference internal" href="media/TM-20/image016.png"><img alt="" src="media/TM-20/image016.png" style="width: 46em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.16</strong> Tensile softening curve corresponding to the finite element length</p>
+<p>요소특성길이(element characteristic length, 또는 reference length) <span class="math notranslate nohighlight">\(l_{c}\)</span>는 연구자에 따라 요소의 장변, 단면, 요소 면적 또는 체적으로부터 구한 등가길이(<span class="math notranslate nohighlight">\(\sqrt{A}\)</span> 또는 <span class="math notranslate nohighlight">\(\sqrt[3]{V}\)</span>)를 선택한다. 또한 적분점 사이의 거리나 적분점이 대표하는 면적으로부터 계산된 길이를 채택하여기도 한다.</p>
+</section>
+<section id="reinforced-concrete">
+<h5>철근콘크리트(reinforced concrete)의 인장모델<a class="headerlink" href="#reinforced-concrete" title="Link to this heading"></a></h5>
+<p>철근이 적절히 배근된 철근콘크리트의 콘크리트의 인장모델은 보통콘크리트와 달리 유한요소모델을 구성할 때 콘크리트에 균열 발생시 주변의 철근으로 인한 효과를 고려하여 인장연화곡선을 구성할 수 있다. <strong class="tm-ref">Figure 20.17(a)</strong>와 같은 인장부재를 고려해 보면 철근의 영향으로 인해 한개의 균열이 아닌 여러개의 균열이 형성되게 된다. 그림에서와 같이 철근의 응력분포는 균열면에 크고 주변부에서 작게 된다. 콘크리트의 응력분포는 균열면에서 0이고 주변부는 철근과의 부착으로 응력을 전달하는 탄성상태이다. 이와 같이 철근 부착을 고려하여 균열이 발생한 콘크리트가 분담하는 응력이 증가하는 현상을 인장경화(tension stiffening)이라 한다.</p>
+<p>철근콘크리트를 모델링할 때 콘크리트는 인장경화를 반영하여 균열 발생 후 큰 응력을 분담하게 하고, 반대로 철근은 평균응력 개념을 도입하여 항복강도는 낮추고, 항복고원(yield pleateu) 대신 2차강성을 적절히 부여하도록 한다. <strong class="tm-ref">Figure 20.17(b)</strong>는 Maekawa 등(2003)에 소개된 예를 나타낸 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td><img src="media/TM-20/image017.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+<td><img src="media/TM-20/image018.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.17</strong> Tension stiffening</p>
+</section>
+</section>
+<section id="maekawa">
+<span id="2-maekawa"></span><h4>(2) Maekawa 모델<a class="headerlink" href="#maekawa" title="Link to this heading"></a></h4>
+<p>Maekawa 등(2003)는 보통콘크리트와 인장연화, 철근콘크리트의 인장강화를 위한 모델로 다음과 같은 멱함수 형태의 식을 제시하였다(<strong class="tm-ref">Figure 20.18</strong>)</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma = f_{t}(\frac{\varepsilon_{tu}}{\varepsilon_{t}})^{c}
+
+\]</div><span class="equation-number">(20.27)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(c\)</span>는 곡선형상을 결정하는 인자이다. 보통콘크리트로 사용할 때는 파괴에너지와 요소특성길이에 따라 다음 식으로부터 결정해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{\sigma_{t}d\varepsilon_{t} = \int_{}^{}{f_{t}(\frac{\varepsilon_{tu}}{\varepsilon_{t}})^{c}d\varepsilon_{t} = \frac{G_{F}}{l_{r}}}}
+
+\]</div><span class="equation-number">(20.28)</span></div>
+<p>적분범위를 [0,1]로 설정하면 위 식에서 좌측항은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\int_{}^{}{\sigma_{t}d\varepsilon_{t} = \left\{ \begin{matrix} \frac{1}{2}\varepsilon_{cr}f_{cr} + \frac{f_{cr}{\varepsilon_{cr}}^{c}}{(1 - c)} - \frac{f_{cr}\varepsilon_{cr}}{1 - c}, &amp; \ \ c \neq 1 \\ \frac{1}{2}\varepsilon_{cr}f_{cr} - f_{cr}\varepsilon_{cr}ln(\varepsilon_{cr}), &amp; \ \ c = 1 \end{matrix} \right.\ }
+
+\]</div><span class="equation-number">(20.29)</span></div>
+<p>위 식의 첫 번째 수식에서 <span class="math notranslate nohighlight">\(c \rightarrow 1\)</span>이면 두 번째 식으로 접근한다. 즉, 연속함수이다. (1.23)을 통해 c를 결정할 수 있는데 주의할점은 c=1 일 때 특이점이 있으므로 Newton법을 사용하기 힘들다는 점이다. Bisection method를 이용해 성공적으로 계산할 수 있다. 해가 구해질 조건은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{G_{F}}{l_{r}}\  &gt; \frac{1}{2}\varepsilon_{cr}f_{cr}
+
+\]</div><span class="equation-number">(20.30)</span></div>
+<p>Bisection method에서 초기 범위는 [0,1E20]을 적용할 수 있다. upper bound를 큰 값을 쓰는 것은 주어진 <span class="math notranslate nohighlight">\(G_{F}/l_{r}\)</span>이 <span class="math notranslate nohighlight">\(0.5\varepsilon_{cr}f_{cr}\)</span>에 접근하는 경우 큰 c가 계산되기 때문이다. 한편 철근콘크리트에서는 매개변수 분석을 통해 이형철근의 경우 0.4, 용접강선망(welded wire mesh)의 경우 0.2를 제시하고 있다</p>
+<div class="theory-table"><table>
+<tr>
+<td><img src="media/TM-20/image019.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+<td><img src="media/TM-20/image020.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.18</strong> Maekawa model : (a) plain concrete, (b) reinforced concrete considering tension stiffnening</p>
+<p>철근콘크리트에서 콘크리트에 인장경화를 반영한 경우 철근 모델은 수정하여 적용한다. Maekawa 등(2003)에 의하면 큰 변형이 없다는 가정하에 다음과 같이 이중선형곡선을 제안하였다. 평균항복강도는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\overline{f}}_{y} = f_{y} - \frac{f_{t}}{2\rho}
+
+\]</div><span class="equation-number">(20.31)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\rho\)</span>는 철근비이다. 항복이후의 항복고원은 다음과 같은 2차 강성을 갖는다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{sh} = 100(f_{y} - {\overline{f}}_{y})K_{p}K_{y}K_{h}K_{a}K_{c}K_{k}
+
+\]</div><span class="equation-number">(20.32)</span></div>
+<p>여기에서,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(K_{p} = {\rho_{x}}^{0.5\rho_{x}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{h} = (\rho_{y}/\rho_{x})^{0.067}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{y} = (400/f_{y})^{0.1(\rho_{y}/\rho_{x})csc\theta}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{a} = (csc\theta)^{0.2}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(K_{c} = (30/f_{c}^{&#x27;)^{0.25}}\text{where }f_{c}^{&#x27;}&#92;)</span> in MPa<br><span class="math notranslate nohighlight">&#92;(K_{k} = 1\ \text{for deformed bar, 0.72 for welded wire mehses}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\rho_{x},\ \rho_{y}\text{ }\text{: reinforcement ratio in each direction}\ (\rho_{x} \geq \rho_{y})&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\theta&#92;)</span> : anle between bar and cracks.</td>
+<td class="equation-number">(20.33)</td>
+</tr>
+</table>
+</div><p>이형철근의 배근된 철근콘크리트 보 부재의 경우 <span class="math notranslate nohighlight">\(\rho_{x}\)</span>는 주철근 방향의 철근비이고, <span class="math notranslate nohighlight">\(\theta = 90^{o}\)</span>, 스터럽을 무시하면 <span class="math notranslate nohighlight">\(\rho_{y}\)</span>=0이므로 식 (1.25)는 다음과 같이 간략화될 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{sh} = 100(f_{y} - {\overline{f}}_{y})K_{p}K_{c}
+
+\]</div><span class="equation-number">(20.34)</span></div>
+<p>인장경화를 고려하기 위해서는 그 영역을 결정하여 해당 영역에 인장경화를 고려한 콘크리트 모델을 적용해야 한다. 또한 철근비를 결정할 때도 이를 콘크리트 영역의 계산이 필요하다. An, Maekawa, Okamura (1997)에 따르면 다음과 같은 과정을 통해 인장강성구역을 계산하다.</p>
+<ul class="simple">
+<li><p>철근 1개를 대상으로 최대인장강성구역: <span class="math notranslate nohighlight">\(A_{c,max} = \frac{A_{s}f_{y}}{f_{t}}\)</span></p></li>
+<li><p>2차원 해석의 경우 정사각형 형태의 영역 설정 <span class="math notranslate nohighlight">\(h_{\max} = \sqrt{A_{c,nax}}\)</span> (3차원이면 지름으로 산정)</p></li>
+<li><p>콘크리트 덮개(<span class="math notranslate nohighlight">\(t_{c}\)</span>)가 불충분할 경우에 대해 다음의 계수로 <span class="math notranslate nohighlight">\(h_{\max}\)</span>에 곱하여 조정: <span class="math notranslate nohighlight">\(K = \left\{ \begin{matrix} 0, &amp; \ \ t_{c} &lt; d_{b} \\ (\frac{t_{c} - d_{b}}{5.5d_{b}})^{0.5}, &amp; \ \ d_{b} &lt; t_{c} &lt; 6.5d_{b} \\ 1, &amp; \ \ t_{c} &gt; 6.5d_{b} \end{matrix} \right.\)</span></p></li>
+<li><p>철근이 여러개 있는 경우 영역을 중첩하여 산정한다.</p></li>
+</ul>
+</section>
+<section id="wang-and-hsu">
+<span id="3-wang-and-hsu"></span><h4>(3) Wang and Hsu 모델<a class="headerlink" href="#wang-and-hsu" title="Link to this heading"></a></h4>
+<p>Wang and Hsu (2001)도 Maekawa 모델과 유사한 철근 콘크리트 모델을 제시하였다. 철근콘크리트에서 콘크리트의 인장경화를 반영한 응력-변형률 곡선은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma = \left\{ \begin{matrix} E_{c}\varepsilon\text{                  for }\varepsilon \leq \varepsilon_{cr} \\ f_{cr}\left( \frac{\varepsilon_{cr}}{\varepsilon} \right)^{0.4}\text{    for }\varepsilon &gt; \varepsilon_{cr} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.35)</span></div>
+<div class="theory-table"><table>
+<tr>
+<td><img src="media/TM-20/image021.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+<td><img src="media/TM-20/image022.png" style="width:25em; max-width:100%; height:auto" alt=""></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.19</strong> Wang and Hsu model : (a) average tensile stress-strain curve of concrete (b) average tensile stress-strain curve of steel bars embedded in concrete</p>
+<p>Tension stiffening을 고려한 철근 모델로는 다음을 제안하였다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{s} = \left\{ \begin{matrix} E_{s}\varepsilon_{s}\text{,                                                                    }\text{f}\text{or}\text{ }\varepsilon_{s} \leq \varepsilon_{n} \\ f_{y}\left\lbrack (0.91 - 2B) + (0.02 + 0.25B)\frac{\varepsilon_{s}}{\varepsilon_{y}} \right\rbrack\text{,    for }\varepsilon_{s} &gt; \varepsilon_{n} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.36)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\varepsilon_{n} = \varepsilon_{y}(0.93 - 2B)\)</span> 이고, <span class="math notranslate nohighlight">\(B = (f_{cr}/f_{y})^{1.5}/\rho\)</span>이고, <span class="math notranslate nohighlight">\(\rho\)</span>는 철근비로 0.5% 이상의 값이다. 콘크리트 균열강도 <span class="math notranslate nohighlight">\(f_{cr\,} = 0.31\sqrt{f'_{c}}\)</span>를 적용하였다. 제시된 식에서 수정된 항복점인 (<span class="math notranslate nohighlight">\(\varepsilon_{n}\)</span>, <span class="math notranslate nohighlight">\(f_{n}\)</span>)에서 post-failure 식이 미세하게 차이가 난다. 이를 수정하여 다시 이중선형형태식으로 제안하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{s} = \left\{ \begin{matrix} E_{s}\varepsilon_{s}\text{,                                                        }\text{f}\text{or}\text{ }\varepsilon_{s} \leq \varepsilon_{n} \\ f_{n} + E_{s}(0.02 + 0.25B)(\varepsilon_{s} - \varepsilon_{n})\text{,    for }\varepsilon_{s} &gt; \varepsilon_{n} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.37)</span></div>
+<p>즉, 수정된 항복강도 <span class="math notranslate nohighlight">\(f_{n} = (0.93 - 2B)f_{y}\)</span>이고, 이차강성으로 <span class="math notranslate nohighlight">\(E_{t} = (0.02 + 0.25B)E_{s}\)</span>로 생각할 수 있다. 그림은 <span class="math notranslate nohighlight">\(f_{y}\)</span>=400MPa, <span class="math notranslate nohighlight">\(\rho = 0.5\%\)</span>, <span class="math notranslate nohighlight">\(f_{cr}\)</span>= 2.5MPa일 때 원식과 제안식의 차이를 나타낸 것이다.</p>
+<p><a class="reference internal" href="media/TM-20/image023.png"><img alt="" src="media/TM-20/image023.png" style="width: 52.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.20</strong> Comparisons of tensile stress-strain curve of steel bars embedded in concrete</p>
+<p>KDS 14 20 30 (콘크리트구조 사용성 설계기준)에서는 인장강성구역를 <span class="math notranslate nohighlight">\(A_{cte} = {bd}_{cte}\)</span>로 정의하는데 이때 유효인장깊이 <span class="math notranslate nohighlight">\(d_{cte}\)</span>는 휨모멘트를 받는 부재는 <span class="math notranslate nohighlight">\(2.5(h - d),\ (h - x)/3\)</span> 중 작은 값으로 정의하고, 직접인장력을 받는 부재는 <span class="math notranslate nohighlight">\(2.5(h - d),\ h/2\)</span> 중 작은 값으로 한다. 이때 h는 부재의 전체 높이, d는 압축연단에서 인장철근까지의 깊이, x는 압축연단에서 중립축 깊이이다. 또한 KDS 24 14 21 [콘크리트교 설계기준(한계상태설계법)]에서는 부재 유형에 따라 그림과 같이 정의한다.</p>
+<p><a class="reference internal" href="media/TM-20/image024.png"><img alt="" src="media/TM-20/image024.png" style="width: 46em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.21</strong> Effective tensile area in KDS 24 14 21</p>
+</section>
+</section>
+</section>
+<section id="id8">
+<span id="203"></span><h2>20.3 시간종속적 모델<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="id9">
+<span id="2031"></span><h3>20.3.1 개요<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>콘크리트(hardened concrete)는 주어진 하중에 반응하여 발생하는 역학적 변형률(mechanical strain)이외에도 크리프(creep), 수축(shrinkage), 재령효과(aging effect), 온도(temperature) 등의 비역학적 변형률(non-mechanical strain)이 발생한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{} = \varepsilon{}^{m} + \varepsilon{}^{nm} = (\varepsilon{}^{e} + \varepsilon{}^{p}) + (\varepsilon{}^{cr} + \varepsilon{}^{sh} + \varepsilon{}^{a} + \varepsilon{}^{\theta})
+
+\]</div><span class="equation-number">(20.38)</span></div>
+<p>위 식에서 <span class="math notranslate nohighlight">\(\varepsilon{}^{m}\)</span>은 역학적 변형률, <span class="math notranslate nohighlight">\(\varepsilon{}^{nm}\)</span>은 비역학적변형률을 의미한다. 역학적변형률에는 탄성변형률 <span class="math notranslate nohighlight">\(\varepsilon{}^{e}\)</span>, 소성변형률과 같은 비탄성변형률 <span class="math notranslate nohighlight">\(\varepsilon{}^{p}\)</span> 등이 있으며, 비역학적변형률로는 크리프변형률(<span class="math notranslate nohighlight">\(\varepsilon{}^{cr}\)</span>), 수축변형률(<span class="math notranslate nohighlight">\(\varepsilon{}^{sh}\)</span>), 재령변형률(<span class="math notranslate nohighlight">\(\varepsilon{}^{a}\)</span>), 률(<span class="math notranslate nohighlight">\(\varepsilon{}^{\theta}\)</span>) 등이 존재한다. 이중 크리프, 수축변형률, 재령변형률은 시에 의존하는 변형률(time-dependent strain)이다. <strong class="tm-ref">Figure 20.22</strong>은 시간단계 <span class="math notranslate nohighlight">\(t_{0}\)</span>에 하중을 재하하였을 때 임의시간 <span class="math notranslate nohighlight">\(t\)</span>에서 콘크리트의 변형률 <span class="math notranslate nohighlight">\(\varepsilon{}(t)\)</span>를 온도변형률을 제외하고 나타낸 것이다.</p>
+<p><a class="reference internal" href="media/TM-20/image025.png"><img alt="" src="media/TM-20/image025.png" style="width: 56.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.22</strong> Schematic representation of time-dependent strain components of concrete under sustained compressive stress, shown in terms of strain magnitude</p>
+<p>인장을 양(+), 압축을 음(-)으로 정의하면, 크리프변형률과 수축변형률은 음(-), 재령변형률 εᵃ는 양(+)의 부호를 갖는다. 여기서 재령변형률 εᵃ는 재령에 따른 강성 증가로 인해 압축변형률의 증가를 완화하는 등가 변형률 성분으로 정의된다. 다만 본 절에서는 크리프변형률과 수축변형률을 시간에 따라 발생하는 변형률 성분의 크기로 나타낸다.</p>
+<section id="id10">
+<span id="1_1"></span><h4>(1) 수축변형률<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>수축(shrinkage)는 시간에 따라 콘크리트의 부피가 줄어드는 현상을 의미한다. 콘크리트 외부에 가력되는 하중으로 인한 응력과 관계없이 콘크리트내의 수분이 변화하거나 물리화학적 변화에 기인하는데 다음과 같은 세가지 수축이 존재할 수 있다.</p>
+<ul class="simple">
+<li><p>건조수축(dry shrinkage): 콘크리트내의 수분이 감소하면서 나타나는 수축</p></li>
+<li><p>자기수축(autogenous shrinkage): 시멘트의 수화반응(hydration)에 의한 수축</p></li>
+<li><p>탄화수축(carbonation shrinkage): 콘크리트가 외기에 노출되어 있을 때 시멘트 수화물이 이산화탄소에 의해 탄화되면서 발생하는 수축</p></li>
+</ul>
+<p>일반콘크리트의 수축은 건조수축이 대부분을 차지하며, 온도 및 상대습도(즉 양생조건)와 콘크리트의 재령등에 의존하며 건조수축변형률은 양생완료시점 또는 건조수축이 시작하는 시점 <span class="math notranslate nohighlight">\(t_{s}\)</span>로부터의 경과시간 <span class="math notranslate nohighlight">\(t - t_{s}\)</span> (<span class="math notranslate nohighlight">\(t\)</span>는 현 시간, <span class="math notranslate nohighlight">\(t &gt; t_{s}\)</span>)에 의존하는 시간함수 <span class="math notranslate nohighlight">\(\varepsilon^{sh}(t)\)</span>로 표현된다. ACI 209와 CEB-FIP MC90 등의 식을 소개하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}^{s}\left( t - t_{s} \right) = \ \frac{\left( t - t_{s} \right)}{f + \left( t - t_{s} \right)}\varepsilon{}_{\infty}^{s}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.39)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}^{s}(t - t_{s}) = \lbrack\frac{(t - t_{s})/t_{1}}{350(h/h_{0})^{2} + (t - t_{s})/t_{1}}\rbrack^{0.5}\varepsilon{}_{\infty}^{s}\ \ \ \ \ \text{for  }\text{CEB-FIP MC90}
+
+\]</div><span class="equation-number">(20.40)</span></div>
+<p>식에서 <span class="math notranslate nohighlight">\(\varepsilon{}_{u}^{s}\)</span>는 극한 건조수축계수이고, <span class="math notranslate nohighlight">\(f\)</span>, <span class="math notranslate nohighlight">\(h\)</span>, <span class="math notranslate nohighlight">\(h_{0}\)</span>, <span class="math notranslate nohighlight">\(t_{1}\)</span> 등은 각 기준에서 제시하는 상수들이다.</p>
+</section>
+<section id="id11">
+<span id="2"></span><h4>(2) 크리프 변형률<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>크리프(creep)는 유지되고 있는 응력(sustained stress)하에서 콘크리트의 변형률이 증가하는 현상을 의미한다. 연속적으로 응력이 변화되는 상황에서의 크리프 변형률은 다음과 같은 중첩적분식(convolution integral)으로 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}^{c}(t) = \int_{0}^{t}{C(t,\tau)d\sigma(\tau) = \int_{0}^{t}{C(t,\tau)\frac{d\sigma}{d\tau}d\tau}}
+
+\]</div><span class="equation-number">(20.41)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\tau\)</span>는 하중재하시의 콘크리트 재령이며 <span class="math notranslate nohighlight">\(t\)</span>는 현 시간(<span class="math notranslate nohighlight">\(t &gt; \tau\)</span>)이다. <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>은 비크리프 계수(specific creep coefficient) 또는 크리프 컴플라이언스(creep compliance)이며, 가력된 응력에 대한 크리프변형률의 비(또는 시각 <span class="math notranslate nohighlight">\(\tau\)</span>에 가력된 단위응력에 크리프 변형률)을 의미한다. 비크리프계수는 실험데이터로부터 결정하거나 실험데이터가 없을 경우 각종 기준에서 제시하는 값을 사용한다. ACI 209와 CEB-FIP MC90은 다음과 같이 예측값을 제시하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\varphi(t,\tau)}{E_{c}(\tau)};\ \ \phi(t,\tau)\, = \ \frac{(t - \tau)^{0.6}}{10 + (t - \tau)^{0.6}}\phi_{\infty}(\tau)\ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.42)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\varphi(t,\tau)}{E_{c}(28)};\ \ \phi(t,\tau) = \lbrack\frac{t - \tau}{\beta_{H} + t - \tau}\rbrack^{0.3}\phi_{\infty}(\tau)\ \ \ \ \ \ \ \ \ \ \text{for  }\text{CEB-FIP MC90}
+
+\]</div><span class="equation-number">(20.43)</span></div>
+<p><span class="math notranslate nohighlight">\(\varphi(t,t_{0})\)</span>는 크리프계수(creep coefficient)로는 ACI 209에서는 재하시 초기탄성변형률(instantaneous elastic strain)에 대한 크리프변형률의 비(또는 단위 초기탄성변형률에 대한 크리프변형률)로 정의되어 있으며, CEB-FIP MC90는 28일 재하시 탄성변형률에 대한 크리프변형률의 비로 정의하고 있다. <span class="math notranslate nohighlight">\(\beta_{H}\)</span>는 CEB-FIP MC 90에서 제시하는 재료 상수이고, <span class="math notranslate nohighlight">\(\varphi_{u}(\tau)\)</span>는 재하시점에 대한 극한 크리프 계수이다. 각 기준에서는 극한 크리프 계수를 예측하는 식 역시 제공하고 있다.</p>
+<p>식 (2.4)에서 크리프변형률은 시간에 대한 비선형을 고려하고 있으나 응력수준에 대해서는 선형으로 가정하고 있다. 만약 응력수준이 높은 경우(실험적으로 콘크리트 압축강도의 40%를 넘는 경우)에는 유지되는 응력수준에 대해서도 크리프변형률이 비선형성을 보일 수 있다. 또한 크리프는 큰 온도의존성을 지니고 있으나 콘크리트의 경우 상온에서 사용되므로 그 효과를 무시하고 있다.</p>
+</section>
+<section id="id12">
+<span id="3"></span><h4>(3) 재령효과<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<p>재령효과(aging effect)는 시간이 흐름에 따라 콘크리트의 강도와 강성이 증가하는 현상을 의미한다. ACI 209와 CEB-FIP MC90은 다음과 같이 예측값을 제시하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c}^{'}(t)\, = \ \beta(t)f_{c}^{'}(28)\text{,  }\ E_{c}(t) = \sqrt{\beta(t)}E_{c}(28)\text{,  }\ f_{t}'(t) = \sqrt{\beta(t)}f_{t}'(28)
+
+\]</div><span class="equation-number">(20.44)</span></div>
+<p>여기에서,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(t) = \frac{t}{a + bt}\ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.45)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(t) = e^{s\lbrack 1 - (28/t)^{\frac{1}{2}}\rbrack}\ \ \ \ \ \ \ \ \ \ \text{for  }\text{CEB-FIP MC90}
+
+\]</div><span class="equation-number">(20.46)</span></div>
+<p>콘크리트 압축강도 <span class="math notranslate nohighlight">\(f_{c}'(t)\)</span>는 28일 강도 <span class="math notranslate nohighlight">\(f_{c}'(28)\)</span>에 재령함수 <span class="math notranslate nohighlight">\(\beta(t)\)</span>를 곱해서 계산한다. 탄성계수와 인장강도는 재령함수의 제곱근을 28일 탄성계수와 인장강도에 곱해서 계산하고 있다. 인장강도에 대한 재령효과에 대해서 CEB-FIP MC90은 명확하게 정의되어 있지 않다. 식 (2.7)-(2.9)에서 a, b, s는 기준에서 제시하는 재료 상수들이다.</p>
+</section>
+<section id="id13">
+<span id="4"></span><h4>(4) 함수식을 이용한 일반화된 표현방식<a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
+<p>시간 의존 효과는 각종 기준에서 상세히 정의하지만, 일반화하여 표현한다면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{c}(t) = a_{c}(t)f_{c}(28)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(f_{t}(t) = a_{t}(t)f_{t}(28)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(E_{c}(t) = a_{E}(t)E_{c}(28)&#92;)</span><span class="math notranslate nohighlight">&#92;(C(t,\tau) = c_{r}(t - \tau)c_{l}(\tau)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon^{sh}(t) = \varepsilon^{sh}(t)&#92;)</span></td>
+<td class="equation-number">(20.47)</td>
+</tr>
+</table>
+</div></section>
+</section>
+<section id="id14">
+<span id="2032"></span><h3>20.3.2 크리프 변형률의 수치적분<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>식 (20.41)에서 <span class="math notranslate nohighlight">\(t_{n + 1}\)</span>, <span class="math notranslate nohighlight">\(t_{n}\)</span> 단계의 크리프변형률을 다음과 같이 정의할 수 있다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{n + 1}^{c} = \int_{0}^{t_{n + 1}}{C\left( t_{n + 1},\tau \right)\frac{d\sigma}{d\tau}d\tau}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{n}^{c} = \int_{0}^{t_{n}}{C\left( t_{n},\tau \right)\frac{d\sigma}{d\tau}d\tau}&#92;)</span></td>
+<td class="equation-number">(20.48)</td>
+</tr>
+</table>
+</div><p>따라서 현단계의 증분크리프변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \varepsilon{}_{n + 1}^{c} - \varepsilon{}_{n}^{c} = \int_{0}^{t_{n}}{\left\lbrack C\left( t_{n + 1},\tau \right) - C\left( t_{n},\tau \right) \right\rbrack\frac{d\sigma}{d\tau}d\tau + \int_{t_{n}}^{t_{n + 1}}{C\left( t_{n + 1},\tau \right)\frac{d\sigma}{d\tau}d\tau}}
+
+\]</div><span class="equation-number">(20.49)</span></div>
+<p>만약 후방오일러법(backword euler method)으로 <span class="math notranslate nohighlight">\(t_{n} &lt; \tau &lt; t_{n + 1}\)</span> 구간에 대한 적분식인 마지막 항은 적분하면 다음과 같이 소거될 수 있다.</p>
+<p><span class="math notranslate nohighlight">\(\int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)\frac{d\sigma}{d\tau}d\tau} = \frac{\Delta\sigma_{n}}{\Delta t_{n}}\int_{t_{n}}^{t_{n + 1}}{C(t_{n + 1},\tau)d\tau = \frac{\Delta\sigma_{n}}{\Delta t_{n}}C(t_{n + 1},t_{n + 1})\Delta t_{n + 1} = 0}\)</span></p>
+<p>위에서 <span class="math notranslate nohighlight">\(\Delta\sigma_{n} = \sigma_{n + 1} - \sigma_{n}\)</span>, <span class="math notranslate nohighlight">\(\Delta t_{n} = t_{n + 1} - t_{n}\)</span>이고, <span class="math notranslate nohighlight">\(C(t_{n + 1},t_{n + 1}) = 0\)</span> 관계식이 사용되었다. 따라서 현단계의 증분크리프변형률은 이전단계까지의 응력으로 적분가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \varepsilon{}_{n + 1}^{c} - \varepsilon{}_{n}^{c} = \int_{0}^{t_{n}}{\lbrack C(t_{n + 1},\tau) - C(t_{n},\tau)\rbrack\frac{d\sigma}{d\tau}d\tau}
+
+\]</div><span class="equation-number">(20.50)</span></div>
+<p>만약 일반화된 중간점법칙(mid-point rule)을 선택하면 식 (20.49)의 마지막 항을 소거되지 않으며 현단계의 증분크리프변형률은 현단계의 응력에 의존하는 값으로 식의 변경이 필요하다. 여기에서는 후방오일러법을 적용하는 것으로 한다.</p>
+<p>증분크리프변형률을 계산하기 위해 적분식 (20.50)을 적용하려면 이전 시점의 모든 응력이력을 저장하고 있어야 한다. 예를 들어</p>
+<p>[]]]]]</p>
+<p>응력이력의 변화가 작다면 상관없으나 콘크리트 처럼 재령에 따라 연속적으로 변화되는 경우 응력이력을 모든 재료점에 저장하기 위해서는 많은 데이터 저장 공간과 긴 계산시간이 필요하다. 이러한 단점을 보완하기 위해 보통 사용되는 방법은 비크리프 계수 <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>를 Dirichlet 급수(또는 Prony 급수)로 표현하는 것이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\lbrack 1 - e^{- (t - \tau)/\lambda_{\alpha}}\rbrack
+
+\]</div><span class="equation-number">(20.51)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>, <span class="math notranslate nohighlight">\(\lambda_{k}\)</span>는 일종의 재료 상수이다. 위와 같이 Dirichlet 급수로 표현하는 것은 Kelvin chain에 대한 리올로지(rheology) 모델을 도입한 것과 같다.</p>
+<p><a class="reference internal" href="media/TM-20/image026.png"><img alt="" src="media/TM-20/image026.png" style="width: 38em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.23</strong> Kelvin chain model for creep behavior</p>
+<p>참고: Derivation of Kelvin chain</p>
+<p>Kelvin chain에 대해 다음과 같은 평형방정식과 적합조건이 만족한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma(t) = E_{0}\varepsilon^{e}(t) = E_{1}\varepsilon_{1}^{c}(t) + \eta_{1}{\dot{\varepsilon}}_{1}^{c}(t) = \ldots = E_{m}\varepsilon_{m}^{c}(t) + \eta_{m}{\dot{\varepsilon}}_{m}^{c}(t)
+
+\]</div><span class="equation-number">(20.52)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon(t) = \varepsilon^{e}(t) + \varepsilon^{c}(t) = \varepsilon^{e}(t) + \sum_{\alpha = 1}^{m}{\varepsilon_{\alpha}^{c}(t)}
+
+\]</div><span class="equation-number">(20.53)</span></div>
+<p>일정 응력 <span class="math notranslate nohighlight">\(\sigma(t) = \sigma_{0} = const.\ (t \geq \tau)\)</span>를 적용하면 각 Kelvin 요소별로</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{0} = E_{\alpha}\varepsilon_{\alpha}^{c}(t) + \eta_{\alpha}{\dot{\varepsilon}}_{\alpha}^{c}(t);\ \ \ \ \ \alpha = 1,\ldots,m
+
+\]</div><span class="equation-number">(20.54)</span></div>
+<p>이므로 <span class="math notranslate nohighlight">\(\lambda_{\alpha} = \eta_{\alpha}/E_{\alpha}\)</span>로 정의하면</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{\alpha}^{c}(t) + \lambda_{\alpha}{\dot{\varepsilon}}_{\alpha}^{c}(t) = \frac{\sigma_{0}}{E_{\alpha}}
+
+\]</div><span class="equation-number">(20.55)</span></div>
+<p>이고, 초기조건 <span class="math notranslate nohighlight">\(\varepsilon_{\alpha}^{c}(\tau) = 0\)</span>이다. 따라서 Kelvin chain에서 creep 변형률은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon^{c}(t) = \sigma_{0}\sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{t - \tau}{\lambda_{\alpha}}} \right\rbrack = \sigma_{0}C(t,\tau)
+
+\]</div><span class="equation-number">(20.56)</span></div>
+<p>식 (20.51)를 식 (20.50)에 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \sum_{\alpha = 1}^{m}(1 - e^{- \frac{\Delta t_{n}}{\lambda_{\alpha}}})\int_{0}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau}
+
+\]</div><span class="equation-number">(20.57)</span></div>
+<p>위 식에서 적분항을 내부변수로 새로 정의하여 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta \varepsilon{}_{n}^{c} = \sum_{\alpha = 1}^{m}(1 - e^{- \frac{\Delta t_{n}}{\lambda_{\alpha}}}){\widetilde{\varepsilon{}}}_{n}^{\alpha}
+
+\]</div><span class="equation-number">(20.58)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\text{where,}\text{  }{\widetilde{\varepsilon{}}}_{n}^{\alpha}\  = \int_{0}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau}
+
+\]</div><span class="equation-number">(20.59)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\({\widetilde{\varepsilon{}}}_{n}^{\alpha}\)</span>는 <span class="math notranslate nohighlight">\(t_{n}\)</span>까지의 응력 이력을 압축하여 저장하기 위해 도입된 m개의 내부변수(internal state variable)이다. 이 내부변수는 <span class="math notranslate nohighlight">\(t_{n}\)</span>에서 <span class="math notranslate nohighlight">\(t_{n + 1}\)</span> 까지의 증분크리프변형률 <span class="math notranslate nohighlight">\(\Delta \varepsilon{}_{n}^{c}\)</span>을 계산하는 데 사용된다 <span class="math notranslate nohighlight">\({\widetilde{\varepsilon{}}}_{n}^{\alpha}\)</span>는 다음과 같이 점화식을 통해 계산가능하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon{}}}_{n}^{\alpha} = \int_{0}^{t_{n - 1}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau} + \int_{t_{n - 1}}^{t_{n}}{\frac{1}{E_{\alpha}(\tau)}e^{- \frac{t_{n} - \tau}{\lambda_{\alpha}}}\,\,\overset{˙}{\sigma}d\tau}
+
+\]</div><span class="equation-number">(20.60)</span></div>
+<p>따라서 위식의 마지막 적분항에 후방오일러법(backward Euler method)을 적용하면 다음과 같이 점화식으로 정리할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon{}}}_{n}^{\alpha} = {\widetilde{\varepsilon{}}}_{n - 1}^{\alpha}e^{- \frac{\Delta t_{n - 1}}{\lambda_{\alpha}}} + \frac{\Delta\sigma_{n - 1}}{E_{\alpha}(t_{n})}\text{,    where }{\widetilde{\varepsilon{}}}_{0}^{\alpha} = \text{ }0
+
+\]</div><span class="equation-number">(20.61)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\Delta t_{n - 1} = t_{n} - t_{n - 1}\)</span>이고, <span class="math notranslate nohighlight">\(\Delta\sigma_{n - 1} = \sigma_{n} - \sigma_{n - 1}\)</span>이다. 식 (20.60)의 마지막항을 적분할 때 <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(\overset{˙}{\sigma}\)</span>에는 후방오일러법을 적용하고 나머지 항을 해석적 적분을 수행하면 다음과 같이 보다 정밀한 수치적분식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\widetilde{\varepsilon{}}}_{n}^{\alpha} = {\widetilde{\varepsilon{}}}_{n - 1}^{\alpha}e^{- \frac{\Delta t_{n - 1}}{\lambda_{\alpha}}} + \frac{\Delta\sigma_{n - 1}}{E_{\alpha}\left( t_{n} \right)}\frac{\lambda_{\alpha}}{\Delta t_{n - 1}}\left( 1 - e^{- \frac{\Delta t_{n - 1}}{\lambda_{\alpha}}} \right)\text{, where }{\widetilde{\varepsilon{}}}_{0}^{\alpha} = 0
+
+\]</div><span class="equation-number">(20.62)</span></div>
+<p>식 (20.61) 또는 식 (20.62)을 통해 현 증분간의 응력 변화를 반영하여 내부변수를 갱신한다. 갱신된 내부변수는 다음 증분구간의 증분크리프변형률 계산에 사용된다. 따라서 전체 응력이력을 저장하는 대신 내부변수 <span class="math notranslate nohighlight">\({\widehat{\varepsilon}}^{\alpha}\)</span>를 상태변수로 저장하는 것으로 써 계산의 효율과 저장공간을 최소화할 수 있다.</p>
+<p>Dirichlet 급수를 사용할 경우 m, <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span>, <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>를 결정해야 한다. 다수의 연구자(Bazant등(1982), Kang(1989), Ketchum(1986))에 의해 m=4이고, <span class="math notranslate nohighlight">\(\lambda_{\alpha}\)</span>는 다음과 같이 정의하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\lambda_{\alpha} = \lambda_{1} \times 10^{\alpha - 1}
+
+\]</div><span class="equation-number">(20.63)</span></div>
+<p>ACI 209 모델에서는 <span class="math notranslate nohighlight">\(\lambda_{1} = 5\)</span>가 적합하다고 알려져 있지만, CEB-FIP MC 90에 대해서는 적합한 <span class="math notranslate nohighlight">\(\lambda_{1}\)</span>이 제시되지 않고 있다. 김영진(2005)에 의하면 CEB-FIB MC 90에 대해 <span class="math notranslate nohighlight">\(\lambda_{1} = 1\)</span>이 일정하중하에서 해석적으로 구한 크리프변형률의 해와 가장 잘 일치한다고 보고하고 있다. Hyfeast에서는 m과 <span class="math notranslate nohighlight">\(\lambda_{1}\)</span>은 사용자 입력 변수이고 디폴트로 ACI 209에서는 <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(\lambda_{1} = 5\)</span>day을, EC2와 KDS처럼 CEB-FIP MC 90 계열에서는 <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(\lambda_{1} = 1\)</span>day를 사용한다.</p>
+<p>한편 <span class="math notranslate nohighlight">\(E_{\alpha}(\tau)\)</span>는 특정 재령 <span class="math notranslate nohighlight">\(\tau\)</span>에서 결정해야 할 값으로 실험테이터나 기준에서 제시하는 크리프 곡선ㄹ과 일치시켜 결정한다. 일반적으로 변수의 개수 <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>보다 일반적으로 많기 때문에 최소제곱법(least square method)로 결정한다. 특정 재령 <span class="math notranslate nohighlight">\(\tau\)</span>에서의 타설 후 <span class="math notranslate nohighlight">\(n\)</span>번 계측을 통해 비크리프 계수를 구하였다면 다음과 같이 시각 (<span class="math notranslate nohighlight">\(x_{i} = t_{i} - \tau\)</span>, <span class="math notranslate nohighlight">\(C_{i}\)</span>) (<span class="math notranslate nohighlight">\(i = 1,...,n\)</span>)의 실험에서 <span class="math notranslate nohighlight">\(n\)</span>개의 비크리프 계수를 구하였다면 다음과 같이 표현할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C_{i} = \sum_{k = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{x_{i}}{\lambda_{\alpha}}} \right\rbrack\text{    for }i = 1,\ldots,n
+
+\]</div><span class="equation-number">(20.64)</span></div>
+<p>행렬식으로 표현하면 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{c} = \mathbf{Ax}\text{ }\text{,  or}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\begin{Bmatrix} c_{1} \\ c_{2} \\  \vdots \\ c_{n} \end{Bmatrix} = \begin{bmatrix} 1 - e^{- x_{1}/\lambda_{1}} &amp; 1 - e^{- x_{1}/\lambda_{2}} &amp; \cdots &amp; 1 - e^{- x_{1}/\lambda_{m}} \\ 1 - e^{- x_{2}/\lambda_{1}} &amp; 1 - e^{- x_{2}/\lambda_{2}} &amp; \cdots &amp; 1 - e^{- x_{2}/\lambda_{m}} \\  \vdots &amp; \vdots &amp; \vdots &amp; \vdots \\ 1 - e^{- x_{n}/\lambda_{1}} &amp; 1 - e^{- x_{n}/\lambda_{2}} &amp; \cdots &amp; 1 - e^{- x_{n}/\lambda_{m}} \end{bmatrix}\begin{Bmatrix} 1/E_{1} \\ 1/E_{2} \\  \vdots \\ 1/E_{m} \end{Bmatrix}&#92;)</span></td>
+<td class="equation-number">(20.65)</td>
+</tr>
+</table>
+</div><p>위 식에서 방정식의 개수 <span class="math notranslate nohighlight">\(n\)</span>이 미지수의 개수 m보다 많다. 따라서 오차제곱의 합이 최소화되도록 최소제곱법(least square method)를 사용하여 <span class="math notranslate nohighlight">\(E_{\alpha}\)</span>를 결정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+minimize\ f(\mathbf{x}) = {(\mathbf{c} - \mathbf{Ax})}^{T}(\mathbf{c} - \mathbf{Ax})
+
+\]</div><span class="equation-number">(20.66)</span></div>
+<p>최소화하기 위해 1차 미분이 0이므로 이를 정리하면 다음과 같은 행렬식이 계산된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{A}^{T}\mathbf{Ax =}\mathbf{A}^{T}\mathbf{c}
+
+\]</div><span class="equation-number">(20.67)</span></div>
+<p>실험데이터가 없는 경우에는 설계기준 등에서 제시하는 크리프식으로부터 목표 creep compliance를 생성한다. 설계기준 creep curve를 Kelvin chain으로 근사할 때에는 재하 후 경과시간 <span class="math notranslate nohighlight">\(x_{i} = t_{i} - \tau\)</span>에 대한 sampling point를 로그 시간축에서 배치한다. 이는 DIANA(2015)의 creep curve fitting에서 logarithmic distributed sampling ages를 사용하는 방식과, Ribeiro et al.(2023)이 aging compliance function fitting에서 각 compliance curve의 data point를 logarithmic scale에서 균등 sampling해야 한다고 제시한 방법을 참고한 것이다. 따라서 본 연구에서는 설계기준 creep curve의 sampling point를 다음과 같이 선정한다.</p>
+<p><span class="math notranslate nohighlight">\(\log_{10}x_{i} = \log_{10}x_{\min} + \frac{i - 1}{n - 1}\left( \log_{10}x_{\max} - \log_{10}x_{\min} \right),\quad\quad i = 1,\ldots,n\)</span></p>
+<p>또는 동등하게,</p>
+<p><span class="math notranslate nohighlight">\(x_{i} = x_{\min}\left( \frac{x_{\max}}{x_{\min}} \right)^{\frac{i - 1}{n - 1}},\quad\quad i = 1,\ldots,n\)</span></p>
+<p>여기서 <span class="math notranslate nohighlight">\(x_{\min}\)</span>은 curve fitting을 시작하는 최소 재하 후 경과시간이고, <span class="math notranslate nohighlight">\(x_{\max}\)</span>는 fitting 대상 최대 재하 후 경과시간이다. Ribeiro et al.은 최소 관심 시간지연 <span class="math notranslate nohighlight">\(\tau_{\min}\)</span>과 최대 관심 시간지연 <span class="math notranslate nohighlight">\(\tau_{\max}\)</span>에 대해 retardation time이 <span class="math notranslate nohighlight">\(\tau_{2} \leq 3\tau_{\min}\)</span>, <span class="math notranslate nohighlight">\(\tau_{n} \geq 0.5\tau_{\max}\)</span>를 만족하도록 선정하는 기준을 제시하였다. 이를 본 연구의 retardation time 배치 <span class="math notranslate nohighlight">\(\lambda_{\alpha} = \lambda_{1}10^{\alpha - 1}\)</span>에 적용하여 기본값을 다음과 같이 둔다.</p>
+<p><span class="math notranslate nohighlight">\(x_{\min} = \frac{\lambda_{1}}{3},\quad\quad x_{\max} = 2\lambda_{m},\ \ \lambda_{m} = \lambda_{1}10^{m - 1}\)</span></p>
+<p>Sampling point의 개수는 구현의 단순성을 위해 기본적으로 <span class="math notranslate nohighlight">\(n = 10m\)</span>으로 둔다. 이는 DIANA에서 사용하는 logarithmic distributed sampling ages와 Ribeiro et al.의 logarithmic sampling 원칙을 참고하되, Kelvin 요소 수 <span class="math notranslate nohighlight">\(m\)</span>이 증가할수록 sampling point 수도 함께 증가하도록 정한 본 연구의 기본값이다.</p>
+<p>한편, 사용자가 sampling point의 개수를 직접 지정하는 경우에는 최소자승 문제가 과소결정되지 않도록 <span class="math notranslate nohighlight">\(n &gt; m\)</span> 을 만족해야 한다.</p>
+<div class="tm-algorithm">
+<p>Given: loading age <span class="math notranslate nohighlight">&#92;(\tau&#92;)</span>, <span class="math notranslate nohighlight">&#92;(C(t,\tau)&#92;)</span>, number of Kelvin units <span class="math notranslate nohighlight">&#92;(m&#92;)</span>, and first retardation time <span class="math notranslate nohighlight">&#92;(\lambda_{1}&#92;)</span></p>
+<ol>
+<li>Construct the sampling times in terms of elapsed time after loading:<div class="math notranslate nohighlight">&#92;[x_{i} = t_{i} - \tau &gt; 0,\quad i = 1,\ldots,n,\quad \text{where}\quad n &gt; m&#92;]</div></li>
+<li>Construct the retardation times of the Kelvin units:<div class="math notranslate nohighlight">&#92;[\lambda_{\alpha} = \lambda_{1} \times 10^{\alpha - 1},\quad \alpha = 1,\ldots,m&#92;]</div></li>
+<li>Evaluate the target creep compliance at the sampling times:<div class="math notranslate nohighlight">&#92;[c_{i} = C\left( x_{i};\tau \right),\quad i = 1,\ldots,n&#92;]</div></li>
+<li>Construct the coefficient matrix <span class="math notranslate nohighlight">&#92;(\mathbf{A}&#92;)</span>:<div class="math notranslate nohighlight">&#92;[A_{i\alpha} = 1 - \exp\left( - \frac{x_{i}}{\lambda_{\alpha}} \right),\quad i = 1,\ldots,n,\quad \alpha = 1,\ldots,m&#92;]</div></li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(\mathbf{x}&#92;)</span> by the least-square method:<div class="math notranslate nohighlight">&#92;[\mathbf{x} = \underset{\mathbf{x}}{\arg\min}\left( \mathbf{c} - \mathbf{Ax} \right)^{T}\left( \mathbf{c} - \mathbf{Ax} \right)&#92;]</div></li>
+<li>Check the physical admissibility of the identified coefficients:<div class="math notranslate nohighlight">&#92;[x_{\alpha} &gt; 0,\quad \alpha = 1,\ldots,m&#92;]</div>If any coefficient satisfies <span class="math notranslate nohighlight">&#92;(x_{\alpha} \leq 0&#92;)</span>, the selected Kelvin chain configuration is regarded as physically inadmissible, and an error is reported.</li>
+<li>Compute the elastic modulus of each Kelvin unit:<div class="math notranslate nohighlight">&#92;[E_{\alpha}(\tau) = \frac{1}{x_{\alpha}},\quad \alpha = 1,\ldots,m&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 20.24</strong> Algorithm for approximating creep using Kelvin chain</p>
+</section>
+<section id="id15">
+<span id="2033"></span><h3>20.3.3 재령 효과의 고려<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>재령효과는 식 (20.44)에 나타낸 것처럼 강도와 강성이 시간에 따라 증가하는 현상을 의미한다. 탄성재료의 경우 시간에 따른 강성 증가를 고려해야 하는 데 후방오일러법(backward Euler method)의 적분개념을 도입하여 수식으로 표현할 경우 다음과 같이 증분식 형태로 표현된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{n + 1} = \sigma_{n} + E_{n + 1}(\varepsilon_{n + 1}^{ae} - \varepsilon_{n}^{ae})
+
+\]</div><span class="equation-number">(20.68)</span></div>
+<p>위에서 탄성변형률 <span class="math notranslate nohighlight">\(\varepsilon^{ae}\)</span>는 누적탄성변형률(accumulated elastic strain)이다. 식에서 증분변형률에 대해 증분응력이 발생하게 되는 데 이때 증분응력은 현상태의 탄성계수에 비례함을 의미한다. 만약 <span class="math notranslate nohighlight">\(\sigma = E\varepsilon\)</span> 형태로 표현하고자 한다면 다음과 같이 재령변형률(aging strain)이라는 가상의 변형률을 도입해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\sigma_{n + 1} = E_{n + 1}\varepsilon_{n + 1}^{e}
+
+\]</div><span class="equation-number">(20.69)</span></div>
+<p>여기에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{e} = \varepsilon_{n + 1}^{ae} - \varepsilon_{n + 1}^{a}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{ae} - \sigma_{n}/E_{n + 1} = \varepsilon_{n}^{a} + \sigma_{n}/E_{n} - \sigma_{n}/E_{n + 1}&#92;)</span></td>
+<td class="equation-number">(20.70)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\varepsilon^{e}\)</span>는 <span class="math notranslate nohighlight">\(\sigma = E\varepsilon\)</span> 형태의 수식을 만족하는 변형률이다. 재령변형률(aging strain)은 수치적분의 편의를 위해 도입된 가상의 변형률로 영구변형률이다. 만약 현재 상태에 응력이 0이라면 다음 단계 계산에 재령변형률에 추가적인 증분이 없다. <strong class="tm-ref">Figure 20.25</strong>는 시간에 따라 응력이 변화되는 조건에 탄성재료의 재령효과를 두가지 개념에 따라 나타낸 것이다.</p>
+<p><a class="reference internal" href="media/TM-20/image027.png"><img alt="" src="media/TM-20/image027.png" style="width: 39.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.25</strong> Aging effect of elastic materials</p>
+<p>비탄성 재료의 경우 탄성계수의 변화뿐만아니라 파괴 강도 변화로 인한 파괴 포락선의 변화를 고려해 주어야 한다. 예를 들어 (20.44)에서 정의한 바와 같이 재령 <span class="math notranslate nohighlight">\(\tau\)</span>에서의 압축강도는 함수 <span class="math notranslate nohighlight">\(\beta(t)\)</span>에 비례하고 탄성계수는 <span class="math notranslate nohighlight">\(\sqrt{\beta(t)}\)</span>에 비례한다. 이 개념을 확장할 경우 임의 재령 <span class="math notranslate nohighlight">\(\tau\)</span>에서의 압축포락선은 <strong class="tm-ref">Figure 20.27</strong>과 같이 기준재령(여기서는 28일)에 주어진 파괴포락선을 기준으로 응력축으로는 <span class="math notranslate nohighlight">\(\beta(t)\)</span>만큼, 변형률축으로는 <span class="math notranslate nohighlight">\(\sqrt{\beta(t)}\)</span>만큼 스케일링된 것으로 가정할 수 있다. 그림에는 소성손상을 고려할 때의 기울기 역시 같은 방식으로 가정하였다.</p>
+<p><a class="reference internal" href="media/TM-20/image028.png"><img alt="" src="media/TM-20/image028.png" style="width: 44.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.26</strong> Aging effect of nonlinear materials</p>
+<p><a class="reference internal" href="media/TM-20/image029.png"><img alt="" src="media/TM-20/image029.png" style="width: 28.5em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.27</strong> Concrete failure envelope with age</p>
+<p>탄성 재료처럼 콘크리트의 재령효과를 반영하여 수치적분하는 것은 누적탄성변형률을 이용하는 방법과 재령변형률 개념을 도입하는 방법이 있다. 본 연구에서는 별도의 재령변형률을 정의하는 방식을 사용한다.</p>
+<p class="caption-above"><strong>Table 20.1</strong> Aging effect of concrete</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th></th>
+<th>Accumulated elastic strain</th>
+<th>Aging strain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strain decomposition</td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon = \varepsilon^{ae} + \varepsilon^{p} + \varepsilon^{c} + \varepsilon^{s} + \varepsilon^{\theta}&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon = \varepsilon^{e} + \varepsilon^{p} + \varepsilon^{c} + \varepsilon^{s} + \varepsilon^{\theta} + \varepsilon^{a}&#92;)</span></td>
+</tr>
+<tr>
+<td>Elastic stress-strain relation in nonlinear constitutive relation</td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = \sigma_{n} + E_{n + 1}(\varepsilon_{n + 1}^{ae} - \varepsilon_{n + 1}^{ae})&#92;)</span></td>
+<td><span class="math notranslate nohighlight">&#92;(\sigma_{n + 1} = E_{n + 1}\varepsilon_{n + 1}^{e}&#92;)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<span id="2034"></span><h3>20.3.4 시간종속적 콘크리트 모델의 수치적분<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p><strong class="tm-ref">Figure 20.28</strong>는 시간종속적 콘크리트 모델의 수치적분 알고리즘을 정리한 것이다. 입력으로 주어진 변형률과 증분시간에 대해 내부의 상태변수(state variable)를 갱신해야 하고, 적분점을 포함하는 요소에서 적분가능하도록 응력과 접선탄성계를 계산해야 한다. 표에서는 재령효과에 의한 영구변형률을 식 (3.119)와 식 (3.120)의 방식을 선택하고 있으며, 식 (3.121)의 방식은 추후 연구를 통해 보완할 예정이다.</p>
+<p>제시한 알고리즘에서 특징적인 사항은 증분크리프 변형률을 계산하기 위한 내부변수 <span class="math notranslate nohighlight">\({\widehat{\varepsilon}}^{\alpha}\)</span>를 다음 단계 계산을 위해 미리 계산해 두는 것이다. 이리한 접근법을 통해 시공단계해석을 수행할 경우 전단계의 증분응력(또는 전전단계의 응력)을 저장할 필요가 없게 된다. 또한 시간의존적 해석(quasi-static analysis)와 시간에 의존하지 않는 정해석(static analysis)이 혼합되는 경우에도 합리적으로 적용할 수 있다. 만약 비시간의존해석인 경우에는 <span class="math notranslate nohighlight">\(\Delta t = 0\)</span>이다. 이 경우에도 <strong class="tm-ref">Figure 20.28</strong>의 단계 4를 수행하여 <span class="math notranslate nohighlight">\({\widehat{\varepsilon}}^{\alpha}\)</span>를 갱신하도록 해야 한다.</p>
+<p>이 알고리즘에서 콘크리트 크리프는 압축응력상태에서만 발생한다고 가정한다. 따라서 크리프 내부변수 계산시 <span class="math notranslate nohighlight">\(\Delta\sigma_{n} = \sigma_{n + 1} - \sigma_{n}\)</span> 대신, <span class="math notranslate nohighlight">\(\Delta\sigma_{n}^{c} = \min{(\sigma_{n + 1}},0) - \min{(\sigma_{n},0)}\)</span>을 사용하낟.</p>
+<div class="tm-algorithm">
+<p>State variable: <span class="math notranslate nohighlight">&#92;(t_{n},\ \sigma_{n},\varepsilon_{n},\ \varepsilon_{n}^{c},\varepsilon_{n}^{sh},\ \varepsilon_{n}^{ag},\varepsilon_{n}^{\theta},q_{n}^{\alpha}&#92;)</span>, …<br>Given: <span class="math notranslate nohighlight">&#92;(t_{n + 1},\ \varepsilon_{n + 1}&#92;)</span></p>
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[\Delta t_{n} = t_{n + 1} - t_{n}&#92;]</div></li>
+<li>Compute nonmechanical strain increment<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\varepsilon_{n + 1}^{c} = \varepsilon_{n}^{c} + \sum_{\alpha = 1}^{m}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack q_{n}^{\alpha} \\ &amp;\varepsilon_{n + 1}^{sh} = \varepsilon^{sh}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{\theta} = \varepsilon^{\theta}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{a} + \frac{\sigma_{n}}{E_{n}} - \frac{\sigma_{n}}{E_{n + 1}},\quad \text{where}\quad E_{n} = E\left( t_{n} \right),\ E_{n + 1} = E\left( t_{n + 1} \right) \end{aligned}&#92;]</div></li>
+<li>Mechanical stress update<div class="math notranslate nohighlight">&#92;[\varepsilon_{n + 1}^{m} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{sh} - \varepsilon_{n + 1}^{a} - \varepsilon_{n + 1}^{\theta}&#92;]</div>Compute <span class="math notranslate nohighlight">&#92;(\sigma_{n + 1}&#92;)</span> using <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{m}&#92;)</span>, noting that <span class="math notranslate nohighlight">&#92;(\sigma&#92;)</span> state in <span class="math notranslate nohighlight">&#92;(t = t_{n + 1}&#92;)</span></li>
+<li>Update internal variables relating creep for the next increment<br><div class="math notranslate nohighlight">&#92;[\Delta\sigma_{n}^{c} = \min(\sigma_{n + 1},0) - \min(\sigma_{n},0)&#92;]</div>[Compression-driving stress increment for creep]<br>If <span class="math notranslate nohighlight">&#92;(\Delta\sigma_{n}^{c} = 0&#92;)</span><div class="math notranslate nohighlight">&#92;[q_{n + 1}^{\alpha} = q_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right),\quad \alpha = 1,\ldots,m&#92;]</div>Else<br>Fitting <span class="math notranslate nohighlight">&#92;(E_{\alpha}(\tau)&#92;)</span> by least square method (<span class="math notranslate nohighlight">&#92;(\tau = t_{n + 1}&#92;)</span>)<div class="math notranslate nohighlight">&#92;[C\left( x_{i},\tau \right)\sim\sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{x_{i}}{\lambda_{\alpha}}} \right\rbrack,\quad x_{i} = t_{i} - \tau &gt; 0,\ i = 1,\ldots,n&#92;]</div>⇒ <strong class="tm-ref">Figure 20.24</strong><div class="math notranslate nohighlight">&#92;[q_{n + 1}^{\alpha} = q_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) + \frac{\Delta\sigma_{n}^{c}}{E_{\alpha}\left( t_{n + 1} \right)\Delta t_{n}}\lambda_{\alpha}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack,\quad \alpha = 1,\ldots,m&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 20.28</strong> Algorithm for numerical integration of time-dependent concrete material model</p>
+<div class="tm-algorithm">
+<p>State variable: <span class="math notranslate nohighlight">&#92;(t_{n},\ \mathbf{\sigma}_{n},\mathbf{\varepsilon}_{n},\ \mathbf{\varepsilon}_{n}^{c},\mathbf{\varepsilon}_{n}^{sh},\ \mathbf{\varepsilon}_{n}^{ag},\mathbf{\varepsilon}_{n}^{\theta},q_{n}^{\alpha}&#92;)</span>, …<br>Given: <span class="math notranslate nohighlight">&#92;(t_{n + 1},\ \mathbf{\varepsilon}_{n + 1}&#92;)</span></p>
+<ol>
+<li><div class="math notranslate nohighlight">&#92;[\Delta t_{n} = t_{n + 1} - t_{n}&#92;]</div></li>
+<li>Compute nonmechanical strain increment<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{\varepsilon}_{n + 1}^{c} = \mathbf{\varepsilon}_{n}^{c} + \sum_{\alpha = 1}^{m}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack \mathbf{q}_{n}^{\alpha} \\ &amp;\varepsilon_{n + 1}^{sh} = \varepsilon^{sh}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{\theta} = \varepsilon^{\theta}(t_{n + 1}) \\ &amp;\varepsilon_{n + 1}^{a} = \varepsilon_{n}^{a} + \mathbf{D}_{n}^{- 1}\mathbf{\sigma}_{n} - \mathbf{D}_{n + 1}^{- 1}\sigma_{n},\quad \text{where}\quad \mathbf{D}_{n} = \mathbf{D}\left( t_{n} \right),\ \mathbf{D}_{n + 1} = \mathbf{D}\left( t_{n + 1} \right) \end{aligned}&#92;]</div></li>
+<li>Mechanical stress update<div class="math notranslate nohighlight">&#92;[\mathbf{\varepsilon}_{n + 1}^{m} = \varepsilon_{n + 1} - \varepsilon_{n + 1}^{c} - \varepsilon_{n + 1}^{sh} - \varepsilon_{n + 1}^{a} - \varepsilon_{n + 1}^{\theta}&#92;]</div>Compute <span class="math notranslate nohighlight">&#92;(\sigma_{n + 1}&#92;)</span> using <span class="math notranslate nohighlight">&#92;(\varepsilon_{n + 1}^{m}&#92;)</span>, noting that <span class="math notranslate nohighlight">&#92;(\sigma&#92;)</span> state in <span class="math notranslate nohighlight">&#92;(t = t_{n + 1}&#92;)</span></li>
+<li>Update internal variables relating creep for the next increment<br>[Compression-driving stress increment for creep]<br>Decompose<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma} = \sum_{i}^{}{\sigma_{i}\mathbf{n}_{i} \otimes \mathbf{n}_{i}}&#92;]</div>Define compressive part:<div class="math notranslate nohighlight">&#92;[\mathbf{\sigma}^{c} = \sum_{i}^{}{\min(\sigma_{i},0)\mathbf{n}_{i} \otimes \mathbf{n}_{i}}&#92;]</div>Then<div class="math notranslate nohighlight">&#92;[\Delta\mathbf{\sigma}_{n}^{c} = \min(\mathbf{\sigma}_{n + 1},0) - \min(\mathbf{\sigma}_{n},0)&#92;]</div><br>If <span class="math notranslate nohighlight">&#92;(\Delta\mathbf{\sigma}_{n}^{c} = 0&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{q}_{n + 1}^{\alpha} = \mathbf{q}_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right),\quad \alpha = 1,\ldots,m&#92;]</div>Else<br>Fitting <span class="math notranslate nohighlight">&#92;(E_{\alpha}(\tau)&#92;)</span> by least square method (<span class="math notranslate nohighlight">&#92;(\tau = t_{n + 1}&#92;)</span>)<div class="math notranslate nohighlight">&#92;[C\left( x_{i},\tau \right)\sim\sum_{\alpha = 1}^{m}\frac{1}{E_{\alpha}(\tau)}\left\lbrack 1 - e^{- \frac{x_{i}}{\lambda_{\alpha}}} \right\rbrack,\quad x_{i} = t_{i} - \tau &gt; 0,\ i = 1,\ldots,n&#92;]</div>⇒ <strong class="tm-ref">Figure 20.24</strong><div class="math notranslate nohighlight">&#92;[\mathbf{q}_{n + 1}^{\alpha} = \mathbf{q}_{n}^{\alpha}\exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) + \frac{\Delta\mathbf{\sigma}_{n}^{c}}{E_{\alpha}\left( t_{n + 1} \right)\Delta t_{n}}\lambda_{\alpha}\left\lbrack 1 - \exp\left( - \frac{\Delta t_{n}}{\lambda_{\alpha}} \right) \right\rbrack,\quad \alpha = 1,\ldots,m&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 20.29</strong> Algorithm for numerical integration of time-dependent concrete material model(multiaxial version)</p>
+</section>
+</section>
+<section id="id17">
+<span id="204"></span><h2>20.4 설계기준별 콘크리트 모델<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
+<section id="id18">
+<span id="2041-ec2"></span><h3>20.4.1 EC2<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>Eurocode 2(EC2)는 유럽 표준화위원회(CEN)가 제정한 콘크리트구조 설계기준으로, 무근콘크리트, 철근콘크리트 및 프리스트레스트 콘크리트 구조의 강도, 사용성, 내구성 검토를 한계상태설계법에 따라 규정한다. 관련 기준은 다음과 같다.</p>
+<ul class="simple">
+<li><p>CEN, EN 1992-1-1:2004, Eurocode 2: Design of concrete structures — Part 1-1: General rules and rules for buildings, European Committee for Standardization, 2004.</p></li>
+<li><p>CEN, EN 1992-1-1:2004/AC:2010, Eurocode 2: Design of concrete structures — Part 1-1: General rules and rules for buildings, Corrigendum, European Committee for Standardization, 2010.</p></li>
+</ul>
+<section id="id19">
+<span id="1_2"></span><h4>(1) 역학특성<a class="headerlink" href="#id19" title="Link to this heading"></a></h4>
+<p>EC2는 재령 28일에 평가한 원주형 공시체의 기준압축강도 <span class="math notranslate nohighlight">\(f_{ck}\)</span>가 90 MPa까지 적용가능하다. 평균압축강도 <span class="math notranslate nohighlight">\(f_{cm}\)</span>와는 다음의 관계식을 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm} = f_{ck} + 8\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.71)</span></div>
+<p>재령 28일의 할선탄성계수 <span class="math notranslate nohighlight">\(E_{c}\)</span>(<span class="math notranslate nohighlight">\(\sigma_{c} = 0\)</span>과 <span class="math notranslate nohighlight">\(\sigma_{c} = 0.4f_{cm}\)</span> 을 연결한 기울기)는 다음과 같다(원문은 <span class="math notranslate nohighlight">\(E_{cm}\)</span>으로 표기하나 여기서는 <span class="math notranslate nohighlight">\(E_{c}\)</span>로 표기).</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 22,000\left( \frac{f_{cm}}{10} \right)^{1/3}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.72)</span></div>
+<p>탄성계수는 규암 골재(Quartzite) 기준이며, 석회암(Limestone) 및 사암(Sandstone) 골재를 사용하는 경우 10% 및 30% 감소시켜야 한다. 현무암(Basalt) 골재는 20% 증가시켜야 한다. 초기탄성계수 <span class="math notranslate nohighlight">\(E_{ci}\)</span>는 5% 더 큰 값을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = 1.05E_{c}
+
+\]</div><span class="equation-number">(20.73)</span></div>
+<p>비선형 해석을 응력-변형률 곡선(식 (20.6) )의 계수값으로 <strong class="tm-ref">Table 20.2</strong>를 사용한다. 식을 적용하는 경우 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{co}\ \lbrack ‰\rbrack = \min\left( 0.7f_{cm}^{0.31},2.8 \right)&#92;)</span></td>
+<td class="equation-number">(20.74)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{cu}\ \lbrack ‰\rbrack = \left\{ \begin{matrix} 3.5 &amp; \text{for  }f_{ck} \leq 50 \\ 2.8 + 27\left( \frac{98 - f_{cm}}{100} \right)^{4} &amp; \text{for  }f_{ck} &gt; 50 \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(20.75)</td>
+</tr>
+</table>
+</div><p class="caption-above"><strong>Table 20.2</strong> Coefficient of stress-strain curve for nonlinear analysis in EC2</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(f_{ck}&#92;)</span>(MPa)</th>
+<th>12</th>
+<th>16</th>
+<th>20</th>
+<th>25</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+<th>45</th>
+<th>50</th>
+<th>55</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(f_{cm}&#92;)</span>(MPa)</td>
+<td>20</td>
+<td>24</td>
+<td>28</td>
+<td>33</td>
+<td>38</td>
+<td>43</td>
+<td>48</td>
+<td>53</td>
+<td>58</td>
+<td>63</td>
+<td>68</td>
+<td>78</td>
+<td>88</td>
+<td>98</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{co,r}&#92;)</span> (‰)</td>
+<td>1.8</td>
+<td>1.9</td>
+<td>2.0</td>
+<td>2.1</td>
+<td>2.2</td>
+<td>2.25</td>
+<td>2.3</td>
+<td>2.4</td>
+<td>2.45</td>
+<td>2.5</td>
+<td>2.6</td>
+<td>2.7</td>
+<td>2.8</td>
+<td>2.8</td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{cu,r}&#92;)</span> (‰)</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>3.2</td>
+<td>3.0</td>
+<td>2.8</td>
+<td>2.8</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table>
+<p>평균 일축인장강도(mean axial tensile strength) <span class="math notranslate nohighlight">\(f_{ctm}\)</span>의 다음 식으로 평가한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{ctm} = \left\{ \begin{matrix} 0.30{f_{cm}}^{2/3}\text{  [MPa]                    }\text{f}\text{or }f_{ck}\text{  ≤50 MPa                 } \\ 2.12\ln{(1} + f_{cm}/10)\text{  [MPa]   }\text{f}\text{or 50 MPa&lt;}f_{ck}\text{  ≤90 MPa} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.76)</span></div>
+<p>EC2에서는 특성 인장강도(characteristic tensile strength)로 5% 및 95% 분위값에 해당하는 <span class="math notranslate nohighlight">\(f_{ctk,0.05}\)</span>, <span class="math notranslate nohighlight">\(f_{ctk,0.95}\)</span>를 다음과 같이 정의한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(f_{ctk,0.05} = 0.7f_{ctm}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(f_{ctk,0.95} = 1.3f_{ctm}&#92;)</span></td>
+<td class="equation-number">(20.77)</td>
+</tr>
+</table>
+</div><p>사용성 검토와 평균 거동 평가에는 주로 <span class="math notranslate nohighlight">\(f_{ctm}\)</span>을 사용하고, 콘크리트 인장강도가 저항으로 작용하는 강도 검토에는<span class="math notranslate nohighlight">\(f_{ctk,0.05}\)</span>를 바탕으로 한 설계값 <span class="math notranslate nohighlight">\(f_{ctd}\)</span>를 사용한다. <span class="math notranslate nohighlight">\(f_{ctk,0.95}\)</span>는 큰 인장강도가 불리하게 작용하는 검토에서 필요한 경우에만 사용한다.</p>
+</section>
+<section id="id20">
+<span id="2_1"></span><h4>(2) 시간의존특성<a class="headerlink" href="#id20" title="Link to this heading"></a></h4>
+<section id="id21">
+<span id="1_3"></span><h5>① 시간에 따른 강도 및 강성 발현<a class="headerlink" href="#id21" title="Link to this heading"></a></h5>
+<p>재령 <span class="math notranslate nohighlight">\(t\)</span>[days]에서의 강도 발현과 강성 발현은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm}(t)\, = \beta_{cc}(t)f_{cm}\text{,  ,  }\ f_{ctm}(t) = \left\lbrack \beta_{cc}(t) \right\rbrack^{\alpha}f_{ctm},\ \ \ \ E_{c}(t) = \left( \frac{f_{cm}(t)}{f_{cm}} \right)^{0.3}E_{c}
+
+\]</div><span class="equation-number">(20.78)</span></div>
+<p>여기에서,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta_{cc}(t) = \exp\left\lbrack s(1 - \sqrt{28/t}\ ) \right\rbrack
+
+\]</div><span class="equation-number">(20.79)</span></div>
+<p>이고, <span class="math notranslate nohighlight">\(s\)</span>는 시멘트 유형에 따라 결정되는데 class R은 0.20, class N은 0.25, class S는 0.38이다. <span class="math notranslate nohighlight">\(\alpha\)</span>은 <span class="math notranslate nohighlight">\(t &lt; 28\ \text{d}\text{ays}\)</span> 인경우 1, <span class="math notranslate nohighlight">\(t \geq 28\ \text{d}\text{ays}\)</span> 인 경우 2/3 이다.</p>
+</section>
+<section id="id22">
+<span id="2_2"></span><h5>② 크리프<a class="headerlink" href="#id22" title="Link to this heading"></a></h5>
+<p>비크리프 계수 <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>와 크리프계수 <span class="math notranslate nohighlight">\(\phi(t,\tau)\)</span>는 양생온도가 20 ℃이고, 하중이 작용하는 동안의 대기온도 20 ℃인 경우를 기준으로 한 것으로서 다음과 같이 정의하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\phi(t,\tau)}{E_{ci}(28)};\ \ \phi(t,\tau) = \lbrack\frac{t - \tau}{\beta_{H} + t - \tau}\rbrack^{0.3}\phi_{\infty}(\tau)
+
+\]</div><span class="equation-number">(20.80)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(E_{ci} = 1.05E_{sm}\)</span>이고,</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi_{\infty}(\tau) = \phi_{RH}\beta\left( f_{cm} \right)\beta(\tau)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{H} = \left\{ \begin{matrix} \, 1.5\,\lbrack 1 + (0.012RH)^{18}\rbrack h_{0}\, + \, 250\, \leq \, 1,500\ days\text{,                      }f_{cm} \leq 35 \\ \, 1.5\,\lbrack 1 + (0.012RH)^{18}\rbrack h_{0} + \, 250\alpha_{3}\, \leq \, 1,500\alpha_{3}\ days\ \text{,            }f_{cm} &gt; 35 \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{RH}\, ＝\,\left\{ \begin{matrix} \, 1 + \frac{1－0.01RH}{0.10\sqrt[3]{h_{0}}}\text{,                        }\text{f}\text{or  }f_{cm} \leq 35 \\ \,\left\lbrack 1 + \frac{1－0.01RH}{0.10\sqrt[3]{h_{0}}}\alpha_{1} \right\rbrack\alpha_{2}\text{,            }\text{f}\text{or }f_{cm} &gt; 35 \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\ \beta\left( f_{cm} \right) = \frac{16.8}{\sqrt{f_{cm}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta(\tau) = \frac{1}{1 + \tau^{0.2}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(h_{0} = \frac{2A_{c}}{u},\ \ \alpha_{1} = \left\lbrack \frac{35}{f_{cm}} \right\rbrack^{0.7},\alpha_{2} = \left\lbrack \frac{35}{f_{cm}} \right\rbrack^{0.2},\alpha_{3} = \left\lbrack \frac{35}{f_{cm}} \right\rbrack^{0.5}&#92;)</span></td>
+<td class="equation-number">(20.81)</td>
+</tr>
+</table>
+</div><p>위에서 RH는 상대습도[%]와 <span class="math notranslate nohighlight">\(h_{0}\)</span>는 개념부재치수[mm], <span class="math notranslate nohighlight">\(A_{c}\)</span>는 콘크리트 면적[<span class="math notranslate nohighlight">\(mm^{2}\)</span>], <span class="math notranslate nohighlight">\(u\)</span>는 부재의 둘레(perimeter)이다.</p>
+<p>가. 양생온도 및 시멘트 종류에 따른 보정계수</p>
+<p>양생 동안 온도의 변화가 있거나 20 ℃가 아닌 대기에 노출되어 있는 경우, 재하할 때의 콘크리트 재령 <span class="math notranslate nohighlight">\(\tau\)</span>는 온도와 시멘트 종류를 고려하여 다음과 같이 보정하여야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\tau = \tau_{T}\lbrack\frac{9}{2 + (\tau_{T})^{1.2}} + 1\rbrack^{\alpha} \geq 0.5\ day&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\tau_{T}＝\sum_{i = 1}^{n}{\Delta t_{i}\,\exp\left( - \frac{4,000}{273＋T\left( \Delta t_{i} \right)} + 13.65 \right)}&#92;)</span></td>
+<td class="equation-number">(20.82)</td>
+</tr>
+</table>
+</div><p>여기서, <span class="math notranslate nohighlight">\(T\left( \Delta t_{i} \right)\)</span>는 <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span>일 동안 지속된 온도(℃), <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span>는 일정한 온도가 지속된 기간(일)이고, <span class="math notranslate nohighlight">\(n\)</span>은 일정한 온도를 유지한 단계의 수이고, <span class="math notranslate nohighlight">\(\alpha\)</span>는 시멘트에 따른 계수로, Class S 시멘트는 <span class="math notranslate nohighlight">\(- 1\)</span>, Class N 시멘트는 0, Class R 시멘트는 1이다.</p>
+<p>나. 작용 응력의 크기에 따른 보정계수</p>
+<p>작용 응력 <span class="math notranslate nohighlight">\(f_{c}(\tau)\)</span>가 <span class="math notranslate nohighlight">\(\left| f_{c}(\tau) \right| &gt; 0.45f_{ck}(\tau)\)</span>인 경우(<span class="math notranslate nohighlight">\(f_{ck}(\tau) = f_{cm}(\tau) - 8\)</span> 로 계산) 극한 크리프 계수 <span class="math notranslate nohighlight">\(\phi_{u}(\tau)\)</span>를 다음과 같이 보정하여 크리프의 비선형성을 고려하여야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi_{u,k}＝\,\phi_{u}\exp\left\lbrack 1.5\left( \frac{\left. ｜f_{c}(\tau) \right.｜}{f_{cm}(\tau)}－0.4 \right) \right\rbrack
+
+\]</div><span class="equation-number">(20.83)</span></div>
+</section>
+<section id="id23">
+<span id="3_1"></span><h5>③ 수축<a class="headerlink" href="#id23" title="Link to this heading"></a></h5>
+<p>EC2는 수축은 건조수축과 자기수축의 총합으로 정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_{sh}(t) = \varepsilon_{cd}(t) + \varepsilon_{ca}(t)
+
+\]</div><span class="equation-number">(20.84)</span></div>
+<p>건조수축 발현식은 다음이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{cd}(t) = \left\{ \begin{matrix} 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for }t &lt; t_{s} \\ \beta_{ds}\left( t - t_{s} \right)\varepsilon_{cd,\infty}\ \ \text{for }t \geq t_{s} \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{ds}\left( t - t_{s} \right) = \frac{t - t_{s}}{\left( t - t_{s} \right) + 0.04\sqrt{h_{0}^{3}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{cd,\infty} = 0.85k_{h}\left\lbrack \left( 220 + 110\alpha_{ds1} \right)\exp\left( - \alpha_{ds2}\frac{f_{cm}}{10} \right) \right\rbrack 10^{- 6}\beta_{RH}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{RH} = 1.55\left\lbrack 1 - \left( \frac{RH}{100} \right)^{3} \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.85)</td>
+</tr>
+</table>
+</div><p>여기에서 <span class="math notranslate nohighlight">\(k_{h}\)</span>는 크기보정계수이고, <span class="math notranslate nohighlight">\(\alpha_{ds1}\)</span>, <span class="math notranslate nohighlight">\(\alpha_{ds2}\)</span>는 시멘트 계수로 아래의 표에 따른다.</p>
+<p class="caption-above"><strong>Table 20.3</strong> Coefficients of drying shrinkages in EC2</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th colspan="2">Size factor</th>
+<th colspan="3">Cement-class coefficients</th>
+</tr>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(h_{0}&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(k_{h}&#92;)</span></th>
+<th>Cement class</th>
+<th><span class="math notranslate nohighlight">&#92;(\alpha_{ds1}&#92;)</span></th>
+<th><span class="math notranslate nohighlight">&#92;(\alpha_{ds2}&#92;)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>1.00</td>
+<td>Class S</td>
+<td>3</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.85</td>
+<td>Class N</td>
+<td>4</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0.75</td>
+<td>Class R</td>
+<td>6</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>&gt;=500</td>
+<td>0.70</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>자기수축은 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon_{ca}(t) = \beta_{as}(t)\varepsilon_{ca,\infty}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{as}(t) = 1 - exp\left( - 0.2t^{0.5} \right)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon_{ca,\infty} = 2.5\left( f_{ck} - 10 \right)10^{- 6}&#92;)</span></td>
+<td class="equation-number">(20.86)</td>
+</tr>
+</table>
+</div><p>구현 입력값은 최소한 RH, h0 또는 Ac/u, t, t0, ts, cement class, 온도이력을 받아야 한다.</p>
+</section>
+</section>
+</section>
+<section id="kds">
+<span id="2042-kds"></span><h3>20.4.2 KDS<a class="headerlink" href="#kds" title="Link to this heading"></a></h3>
+<p>한국의 콘크리트 관련 설계기준은 기본적으로 강도설계법을 따르고 있으며, 도로교량에 한하여 한계상태설계법을 따른다. 관련 기준은 다음과 같다.</p>
+<p>KDS 14 20 00 콘크리트 구조 설계(강도설계법)</p>
+<ul class="simple">
+<li><p>KDS 14 20 01:2021 콘크리트구조 설계(강도설계법) 일반사항</p></li>
+<li><p>KDS 14 20 10:2021 콘크리트구조 해석과 설계 원칙</p></li>
+<li><p>KDS 14 20 20:2022 콘크리트구조 휨 및 압축 설계기준</p></li>
+<li><p>KDS 14 20 30:2021 콘크리트구조 사용성 설계기준</p></li>
+</ul>
+<p>KDS 24 14 21 : 2025 콘크리트교 설계기준(한계상태설계법)</p>
+<p>두 기준은 설계법은 다르나 역학적 물성치와 시간의존 물성치가 동일하며 EC2의 영향을 받았다.</p>
+<section id="id24">
+<span id="1_4"></span><h4>(1) 역학특성<a class="headerlink" href="#id24" title="Link to this heading"></a></h4>
+<p>KDS와 KDS-LSD는 재령 28일에 평가한 원주형 공시체의 기준압축강도 <span class="math notranslate nohighlight">\(f_{ck}\)</span>가 90 MPa까지 적용가능하다. 평균압축강도 <span class="math notranslate nohighlight">\(f_{cm}\)</span> 와는 다음의 관계식을 제시한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{cm} = f_{ck} + \Delta f\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.87)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\Delta f\)</span>는 8 MPa를 일률적으로 적용하는 EC2와 달리 KDS, KDS-LSD는 <span class="math notranslate nohighlight">\(f_{ck}\)</span>가 40 MPa이하에서는 <span class="math notranslate nohighlight">\(\Delta f\)</span> = 4 MPa, <span class="math notranslate nohighlight">\(f_{ck}\)</span>가 60MPa 이상이면 <span class="math notranslate nohighlight">\(\Delta f\)</span> = 6 MPa, 그사이는 보간하도록 규정하고 있다. 탄성계수를 할선탄성계수 <span class="math notranslate nohighlight">\(E_{c}\)</span>(<span class="math notranslate nohighlight">\(\sigma_{c} = 0\)</span>과 <span class="math notranslate nohighlight">\(\sigma_{c} = 0.4f_{cm}\)</span> 을 연결한 기울기)를 정의하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 0.077{m_{c}}^{1.5}\sqrt[3]{f_{cm}}\ \text{  [MPa]}
+
+\]</div><span class="equation-number">(20.88)</span></div>
+<p>여기서 <span class="math notranslate nohighlight">\(m_{c}\)</span>는 밀도[kg/m<sup>3</sup>]로 위 식은 <span class="math notranslate nohighlight">\(m_{c} = 1,450 \sim 2,500\ kg/m^{3}\)</span> 에서만 적용가능하다. 보통골재를 이용한 콘크리트(<span class="math notranslate nohighlight">\(m_{c} = 2,300\ kg/m^{3}\)</span>) 에 대해서 다음과 같은 간편식을 제공하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 8,500\sqrt[3]{f_{cm}}\text{  [}\text{MPa] }\text{ for}\text{ }\text{ }m_{c}\text{ =2,300 kg/}\text{m}^{\text{3}}
+
+\]</div><span class="equation-number">(20.89)</span></div>
+<p>초기탄성계수 <span class="math notranslate nohighlight">\(E_{ci}\)</span>는 <span class="math notranslate nohighlight">\(E_{c}\)</span>보다 18% 더 큰 값을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{ci} = 1.18E_{c}
+
+\]</div><span class="equation-number">(20.90)</span></div>
+<p>초기탄성계수는 크리프 해석에서 명시적으로 사용한다.</p>
+<p>KDS-LSD에서는 비선형 해석을 위한 응력-변형률 곡선으로 식 (20.6)의 EC2 모델 곡선을 적용하도록 규정하고 있다(KDS는 규정 없음). 이때 식 (20.7)에 대하여</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+k = 1.1\frac{E_{c}\varepsilon_{co}}{f_{cm}}
+
+\]</div><span class="equation-number">(20.91)</span></div>
+<p>를 제시하는데, 이식은 은연중에 <span class="math notranslate nohighlight">\(E_{ci} = 1.1E_{c}\)</span>을 사용하는 것이다. 따라서 식 (20.90)에서 제시하는 초기탄성계수와 비교하면 일관성이 부족하다. 비선형 해석을 응력-변형률 곡선(식 (20.6) )의 계수값으로 <strong class="tm-ref">Table 20.4</strong>를 사용한다.</p>
+<p class="caption-above"><strong>Table 20.4</strong> Coefficient of stress-strain curve for nonlinear analysis in KDS-LSD</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(f_{ck}&#92;)</span> (MPa)</th>
+<th>18</th>
+<th>21</th>
+<th>24</th>
+<th>27</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+<th colspan="2">50</th>
+<th colspan="2">60</th>
+<th colspan="2">70</th>
+<th colspan="2">80</th>
+<th colspan="2">90</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{co}&#92;)</span> (‰)</td>
+<td>1.83</td>
+<td>1.90</td>
+<td>1.97</td>
+<td>2.03</td>
+<td>2.09</td>
+<td>2.18</td>
+<td>2.26</td>
+<td colspan="2">2.42</td>
+<td colspan="2">2.57</td>
+<td colspan="2">2.68</td>
+<td colspan="2">2.79</td>
+<td colspan="2">2.80</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{cu}&#92;)</span> (‰)</td>
+<td colspan="8">3.3</td>
+<td colspan="2">3.2</td>
+<td colspan="2">3.1</td>
+<td colspan="2">3.0</td>
+<td colspan="2">2.9</td>
+<td colspan="2">2.8</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>KDS와 KDS-LSD 모두 균열 검토를 위해서 평균 일축인장강도(mean axial tensile strength) <span class="math notranslate nohighlight">\(f_{ctm}\)</span>를 정의하는데 실험결과가 없을 경우 다음식으로 평가하도록 하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{ctm} = 0.3{f_{cm}}^{2/3}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.92)</span></div>
+<p>KDS는 처짐계산시 균열휨모멘트 <span class="math notranslate nohighlight">\(M_{cr}\)</span> 계산에는 <span class="math notranslate nohighlight">\(f_{ctm}\)</span> 대신 ACI의 영향받는 파괴계수(modulus of rupture, 또는 휨인장강도) <span class="math notranslate nohighlight">\(f_{r}\)</span>를 사용한다는 점이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+M_{cr} = \frac{f_{r}I_{g}}{y_{t}},\ \ \ where\ f_{r} = 0.6\lambda\sqrt{f_{ck}}
+
+\]</div><span class="equation-number">(20.93)</span></div>
+<p><span class="math notranslate nohighlight">\(\lambda\)</span>는 경량콘크리트를 위한 보정계수로서 보통콘크리트는 1.0이다.</p>
+</section>
+<section id="id25">
+<span id="2_3"></span><h4>(2) 시간의존특성<a class="headerlink" href="#id25" title="Link to this heading"></a></h4>
+<section id="id26">
+<span id="4_1"></span><h5>④ 시간에 따른 강도 및 강성 발현<a class="headerlink" href="#id26" title="Link to this heading"></a></h5>
+<p>재령 <span class="math notranslate nohighlight">\(t\)</span>[days]에서의 강도발현과 강성발현은 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(f_{cm}(t)＝\beta_{cc}(t)\, f_{cm}\)</span>, <span class="math notranslate nohighlight">\(E_{ci}(t)\, ＝\,\sqrt{\beta_{cc}(t)}E_{ci}\)</span></p>
+<p>여기에서,</p>
+<p><span class="math notranslate nohighlight">\(\beta_{cc}(t) = \exp\left\lbrack \beta_{sc}(1 - \sqrt{28/t}\ ) \right\rbrack\)</span></p>
+<p>여기에서 <span class="math notranslate nohighlight">\(\beta_{sc}\)</span>는 시멘트 유형에 따라 결정되는데 1종 시멘트 습윤양생시 0.35, 1종 시멘트 증기양생시 0.15, 3종시메트 습윤양생시 0.25, 3종 시멘트 증기양생시 0.12, 2종 시멘트는 0.40이다.</p>
+</section>
+<section id="id27">
+<span id="5"></span><h5>⑤ 크리프<a class="headerlink" href="#id27" title="Link to this heading"></a></h5>
+<p>비크리프 계수 <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>와 크리프계수 <span class="math notranslate nohighlight">\(\phi(t,\tau)\)</span>는 양생온도가 20 ℃이고, 하중이 작용하는 동안의 대기온도 20 ℃인 경우를 기준으로 한 것으로서 다음과 같이 정의하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\phi(t,\tau)}{E_{ci}(28)};\ \ \phi(t,\tau) = \beta_{c}(t - \tau)\phi_{\infty}(\tau)
+
+\]</div><span class="equation-number">(20.94)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(E_{ci}(28) = 1.18E_{sm}(28)\)</span>이고, 나머지는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\beta_{c}(t - \tau)＝\lbrack\frac{t - \tau}{\beta_{H} + t - \tau}\rbrack^{0.3}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{\infty}(\tau) = \phi_{RH}\beta\left( f_{cm} \right)\beta(\tau)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{H}\, ＝\, 1.5\,\lbrack 1 + (0.012RH)^{18}\rbrack h_{0}\, + \, 250\, \leq \, 1,500\ days&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{RH}\, ＝\, 1 + \frac{1－0.01RH}{0.10\,\,\sqrt[3]{h_{0}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta\left( f_{cm} \right) = \frac{16.8}{\sqrt{f_{cm}}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta(\tau) = \frac{1}{1 + \tau^{0.2}}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(h_{0} = \frac{2A_{c}}{u}&#92;)</span></td>
+<td class="equation-number">(20.95)</td>
+</tr>
+</table>
+</div><p>위에서 RH는 외기의 상대습도[%], <span class="math notranslate nohighlight">\(h_{0}\)</span>는 개념부재치수[mm], <span class="math notranslate nohighlight">\(A_{c}\)</span>는 콘크리트 면적[<span class="math notranslate nohighlight">\(mm^{2}\)</span>], <span class="math notranslate nohighlight">\(u\)</span>는 부재의 둘레(perimeter)이다.</p>
+<p>앞서 계산한 크리프계수 작용 응력의 크기, 온도 및 시멘트의 종류에 따라 보정하여야 한다.</p>
+<p>가. 양생온도 및 시멘트 종류에 따른 보정계수</p>
+<p>양생 동안 온도의 변화가 있거나 20 ℃가 아닌 대기에 노출되어 있는 경우, 재하할 때의 콘크리트 재령 <span class="math notranslate nohighlight">\(t'\)</span>는 온도와 시멘트 종류를 고려하여 다음과 같이 보정하여야 한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\tau = \tau_{T}\lbrack\frac{9}{2 + (\tau_{T})^{1.2}} + 1\rbrack^{\alpha} \geq 0.5\ day&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\tau_{T}＝\sum_{i = 1}^{n}{\Delta t_{i}\,\exp\left( - \frac{4,000}{273＋T\left( \Delta t_{i} \right)} + 13.65 \right)}&#92;)</span></td>
+<td class="equation-number">(20.96)</td>
+</tr>
+</table>
+</div><p>여기서, <span class="math notranslate nohighlight">\(T\left( \Delta t_{i} \right)\)</span>는 <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span>일 동안 지속된 온도(℃), <span class="math notranslate nohighlight">\(\Delta t_{i}\)</span>는 일정한 온도가 지속된 기간(일)이고, <span class="math notranslate nohighlight">\(n\)</span>은 일정한 온도를 유지한 단계의 수이고, <span class="math notranslate nohighlight">\(\alpha\)</span>는 시멘트에 따른 계수로, 2종시멘트는 <span class="math notranslate nohighlight">\(- 1\)</span>, 1종과 5종 시멘트는 0, 3종 시멘트는 1이다.</p>
+<p>나. 작용 응력의 크기에 따른 보정계수</p>
+<p>작용 응력 <span class="math notranslate nohighlight">\(f_{c}(\tau)\)</span>가 <span class="math notranslate nohighlight">\(0.4f_{cm}(\tau) &lt; \left| f_{c}(\tau) \right| &lt; \,\, 0.6f_{cm}(\tau)\)</span>인 경우 극한 크리프 계수 <span class="math notranslate nohighlight">\(\phi_{u}(\tau)\)</span>를 다음과 같이 보정하여 크리프의 비선형성을 고려하여야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi_{u,k}＝\,\phi_{u}\exp\left\lbrack 1.5\left( \frac{\left. ｜f_{c}(\tau) \right.｜}{f_{cm}(\tau)}－0.4 \right) \right\rbrack
+
+\]</div><span class="equation-number">(20.97)</span></div>
+<p>다. 온도변화에 따른 보정계수</p>
+<p>지속하중이 작용하는 동안 온도가 5℃에서 80℃까지 변화할 때 크리프계수는 다음 식으로 구해야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi(t,\tau)＝\beta_{c}(t - \tau)\phi_{o} + 0.0004(T－20)^{2}
+
+\]</div><span class="equation-number">(20.98)</span></div>
+<p>또한 다음과 같이 온도 보정을 수행한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\phi_{RH,T}＝\phi_{T} + \left( \phi_{RH} - 1.0 \right){\phi_{T}}^{1.2}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\phi_{T} = \exp{\lbrack 0.015(T－20)\rbrack}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{H,T} = \exp{\lbrack\frac{1,500}{273 + T} - 5.12\rbrack}\beta_{H}&#92;)</span></td>
+<td class="equation-number">(20.99)</td>
+</tr>
+</table>
+</div></section>
+<section id="id28">
+<span id="6"></span><h5>⑥ 수축<a class="headerlink" href="#id28" title="Link to this heading"></a></h5>
+<p>KDS에는 건조수축과 자기수축을 모두 고려해야한다고 명시되어 있지만, 실제로는 건조수축에서 대한 식만 제시하고 있다. 다만 증기양생시 자기수축을 0으로 취급한다고 명시하고 있다. 건조수축(drying shrinkage)은 다음과 같이 정의하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{sh}(t)\, ＝\left\{ \begin{matrix} 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for }t &lt; t_{s} \\ \varepsilon{}_{sho}\,\beta_{s}\left( t - t_{s} \right)\ \ \text{for }t \geq t_{s} \end{matrix} \right.\ \,
+
+\]</div><span class="equation-number">(20.100)</span></div>
+<p>여기서, <span class="math notranslate nohighlight">\(t_{s}\)</span>는 콘크리트가 대기 중에 노출되었을 때의 재령(일)이며, <span class="math notranslate nohighlight">\(\varepsilon{}_{sho}\)</span>와 <span class="math notranslate nohighlight">\(\beta_{s}(t - t_{s})\)</span>는 다음에 구한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{sho}\, ＝\varepsilon{}_{s}(f_{cm})\,\,\beta_{RH}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\varepsilon{}_{s}(f_{cm})\, ＝\,\lbrack 160＋10\beta_{sc}(9－f_{cm}/10)\rbrack \times 10^{－6}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{RH}\, ＝\,\left\{ \begin{matrix} －1.55\left\lbrack 1－\left( \frac{RH}{100} \right)^{3} \right\rbrack\text{    for }40\,\% \leq RH &lt; 99\,\% &amp; \text{   } &amp; \\ 0.25\text{                         for  }\text{RH} \geq 99\,\%\ \ \ \ \  &amp; &amp;  \end{matrix} \right.&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{s}(t - t_{s})\, ＝\ \sqrt{\frac{(t - t_{s})}{0.035\,\, h^{2}＋(t - t_{s})}}&#92;)</span></td>
+<td class="equation-number">(20.101)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\beta_{sc}\)</span>는 시멘트에 따른 보정계수로 2종 시멘트는 4, 1종과 5종 시멘는 5, 3종 시멘트는 8이다. 외기의 온도가 20 ℃가 아닌 경우 <span class="math notranslate nohighlight">\(\beta_{RH}\)</span> 및 <span class="math notranslate nohighlight">\(\beta_{s}(t - t_{s})\,\)</span>는 다음 식 (3.1-35)와 식 (3.1-36)에 의해 보정하여야 한다</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\beta_{RH,T} = \left\lbrack 1 + \left( \frac{8}{103 - RH} \right)\left( \frac{T - 20}{40} \right) \right\rbrack\beta_{RH}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\beta_{s}(t - t_{s})\, ＝\,\sqrt{\frac{(t - t_{s})}{0.035h^{2}\, exp\lbrack －0.06(T - 20)\rbrack ＋(t - t_{s})}}&#92;)</span></td>
+<td class="equation-number">(20.102)</td>
+</tr>
+</table>
+</div></section>
+</section>
+</section>
+<section id="aci">
+<span id="2043-aci"></span><h3>20.4.3 ACI<a class="headerlink" href="#aci" title="Link to this heading"></a></h3>
+<p>ACI 관련 기준으로는 구조용 콘크리트의 재료강도, 탄성계수, 휨인장강도 등 역학특성을 규정하는 ACI 318과, 크리프·건조수축·온도효과 등 시간의존특성을 다루는 ACI 209가 있다. 본 절에서는 ACI 318-19(22) 및 ACI PRC-209-92를 기준으로 정리하였다.</p>
+<ul class="simple">
+<li><p>ACI Committee 318, ACI CODE-318-19(22), Building Code Requirements for Structural Concrete and Commentary, American Concrete Institute, 2019, Reapproved 2022.</p></li>
+<li><p>ACI Committee 209, ACI PRC-209-92, Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures, American Concrete Institute, 1992, Reapproved 2008.</p></li>
+</ul>
+<section id="id29">
+<span id="1_5"></span><h4>(1) 역학특성<a class="headerlink" href="#id29" title="Link to this heading"></a></h4>
+<p>ACI의 기본 압축강도는 기준압축강도(specified compressive strength of concrete) <span class="math notranslate nohighlight">\(f_{c}^{'}\)</span>이다. 특별히 지정하지 않으면 28일 시험강도이다. 탄성계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 33w^{1.5}\sqrt{f_{c}^{'}}\text{  [}\text{p}\text{si],  or  }E_{c} = 0.043w^{1.5}\sqrt{f_{c}^{'}}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.103)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(w\)</span>는 밀도로 psi 단위에서는 [lb/ft<sup>3</sup>] 이고 SI 단위계에서는 [kg/m<sup>3</sup>]이다. 다음은 보통중량 콘크리트에 대한 간편식이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E_{c} = 57,000\sqrt{f_{c}^{'}}\text{  [}\text{p}\text{si],  or  }E_{c} = 4,700\sqrt{f_{c}^{'}}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.104)</span></div>
+<p>휨인장강도 또는 파괴계수(modulus of rupture) fr은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{r} = 7.5\lambda\sqrt{f_{c}^{'}}\text{  [}\text{p}\text{si],  or  }f_{r} = 0.62\lambda\sqrt{f_{c}^{'}}\text{  [MPa]}
+
+\]</div><span class="equation-number">(20.105)</span></div>
+<p><span class="math notranslate nohighlight">\(\lambda\)</span>는 경량콘크리트를 위한 보정계수로서 보통콘크리트는 1.0이다.</p>
+</section>
+<section id="id30">
+<span id="2_4"></span><h4>(2) 시간의존특성<a class="headerlink" href="#id30" title="Link to this heading"></a></h4>
+<p>ACI 209에서는 1종/3종 시멘트와 습윤/증기 양생 조건에 대해 기술하고 있다.</p>
+<p class="caption-above"><strong>Table 20.5</strong> Coeeficients of time-dependent behavior of concrete in ACI 209</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Curing</th>
+<th>Cement</th>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>d</th>
+<th>f</th>
+<th>t<sub>0,min</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2">Moist</td>
+<td>Type I</td>
+<td>4.0</td>
+<td>0.85</td>
+<td>1.25</td>
+<td>0.118</td>
+<td rowspan="2">35</td>
+<td rowspan="2">7</td>
+</tr>
+<tr>
+<td>Type III</td>
+<td>2.3</td>
+<td>0.92</td>
+<td>1.25</td>
+<td>0.118</td>
+</tr>
+<tr>
+<td rowspan="2">Steam</td>
+<td>Type I</td>
+<td>1.0</td>
+<td>0.95</td>
+<td>1.13</td>
+<td>0.094</td>
+<td rowspan="2">55</td>
+<td rowspan="2">1~3</td>
+</tr>
+<tr>
+<td>Type III</td>
+<td>0.7</td>
+<td>0.98</td>
+<td>1.13</td>
+<td>0.094</td>
+</tr>
+</tbody>
+</table>
+<section id="id31">
+<span id="7"></span><h5>⑦ 시간에 따른 강도 및 강성 발현<a class="headerlink" href="#id31" title="Link to this heading"></a></h5>
+<p>재령 <span class="math notranslate nohighlight">\(t\)</span>[days]에서의 강도발현과 강성발현은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+f_{c}^{'}(t)\, = \ \beta(t)f_{c}^{'}\text{,  }\ E_{c}(t) = \sqrt{\beta(t)}E_{c}
+
+\]</div><span class="equation-number">(20.106)</span></div>
+<p>여기에서,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\beta(t) = \frac{t}{a + bt}\ \ \ \ \ \ \ \text{for  ACI 209}
+
+\]</div><span class="equation-number">(20.107)</span></div>
+<p>상수 <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span>는 시멘트 종류과 양생조건에 따라 정의되는 상수로 <strong class="tm-ref">Table 20.5</strong>에 제시되어 있다.</p>
+</section>
+<section id="id32">
+<span id="8"></span><h5>⑧ 크리프<a class="headerlink" href="#id32" title="Link to this heading"></a></h5>
+<p>ACI 209에서는 비크리프 계수 <span class="math notranslate nohighlight">\(C(t,\tau)\)</span>를 다음과 같이 정의하고 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+C(t,\tau) = \frac{\phi(t,\tau)}{E_{c}(\tau)}\text{,   where }\phi(t,\tau)\, = \ \frac{(t - \tau)^{0.6}}{10 + (t - \tau)^{0.6}}\phi_{\infty}(\tau)
+
+\]</div><span class="equation-number">(20.108)</span></div>
+<p>재령 <span class="math notranslate nohighlight">\(\tau\)</span>에서의 극한크리프계수는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\phi_{\infty}(\tau) = 2.35\varphi_{LA}\varphi_{RH}\varphi_{VS}\varphi_{SL}\varphi_{FA}\varphi_{AC}
+
+\]</div><span class="equation-number">(20.109)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\varphi_{LA}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{RH}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{VS}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{SL}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{FA}\)</span>, <span class="math notranslate nohighlight">\(\varphi_{AC}\)</span>는 보정계수이다.</p>
+</section>
+<section id="id33">
+<span id="9"></span><h5>⑨ 수축<a class="headerlink" href="#id33" title="Link to this heading"></a></h5>
+<p>ACI 209에서는 수축은 건조수축, 자기수축, 탄화수축을 포함한 총괄 수축으로 다음과 같다. 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varepsilon{}_{sh}(t)\, ＝\left\{ \begin{matrix} 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \text{for }t &lt; t_{0} \\ \frac{\left( t - t_{s} \right)}{f + \left( t - t_{s} \right)}\varepsilon_{\infty}^{sh}\ \ \text{for }t \geq t_{0} \end{matrix} \right.\ \,
+
+\]</div><span class="equation-number">(20.110)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(t_{s}\)</span>는 초기 양생이 종료되어 수축이 시작하는 재령[days]이다. 습윤양생에서는 7일, 증기양생에서는 실제 초기양생 종료 재령을 사용하며, 기준 예측식의 표준 범위가 보통 1-3일이다. <span class="math notranslate nohighlight">\(\varepsilon_{\infty}^{sh}\)</span>는 극한수축변형률로 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\varepsilon_{\infty}^{sh} = 780 \times 10^{- 6}\gamma_{MC}\gamma_{RH}\gamma_{VS}\gamma_{SL}\gamma_{FA}\gamma_{CC}\gamma_{AC}\)</span> (2.15)</p>
+<p>여기에서 <span class="math notranslate nohighlight">\(\gamma_{MC}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{RH}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{VS}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{SL}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{FA}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{CC}\)</span>, <span class="math notranslate nohighlight">\(\gamma_{AC}\)</span>는 보정계수이다.</p>
+</section>
+<section id="id34">
+<span id="10"></span><h5>⑩ 보정계수<a class="headerlink" href="#id34" title="Link to this heading"></a></h5>
+<p>재하시간(loading age)에 따라 다음과 같이 보정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\varphi_{LA}\, = \left\{ \begin{matrix} 1.25\tau^{- 0.118}\ \text{   for }\text{moist}\text{ }\text{cured}\text{ }\text{concret}\text{e} \\ 1.13\tau^{- 0.094}\ \text{     for steam }\text{cured}\text{ }\text{concret}\text{e} \end{matrix} \right.
+
+\]</div><span class="equation-number">(20.111)</span></div>
+<p>습윤양생시 초기습윤양생(initial moist curing) 기간이 표준양생시간인 7일과 다를 경우 <strong class="tm-ref">Table 20.6</strong> 에 따라 보정한다.</p>
+<p class="caption-above"><strong>Table 20.6</strong> Correction factor for duration of moist curing</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th><span class="math notranslate nohighlight">&#92;(t_{0}&#92;)</span>[days]</th>
+<th>1</th>
+<th>3</th>
+<th>7</th>
+<th>14</th>
+<th>28</th>
+<th>90</th>
+<th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math notranslate nohighlight">&#92;(\gamma_{MC}&#92;)</span></td>
+<td>1.20</td>
+<td>1.10</td>
+<td>1.00</td>
+<td>0.93</td>
+<td>0.86</td>
+<td>0.75</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>주변상대습도(ambient relative humidity)에 따라 다음과 같이 보정한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{RH} = 1.27 - 0.0067RH&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{RH} = \left\{ \begin{matrix} 1.4 - 0.01RH &amp; \ \ \ for\ \ 40\% \leq RH \leq 80\% \\ 3.0 - 0.03RH &amp; \ \ \ for\ \ 80\%\langle RH \leq 100\% \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(20.112)</td>
+</tr>
+</table>
+</div><p>위에서 RH는 상대습도[%]이다.</p>
+<p>부재 크기(member size)에 따른 보정은 부재의 건조 특성을 반영하기 위한 것이다. ACI 209R은 평균두께법(average-thickness mthod) 또는 체적-표면비법(volume-surface ratio method)에 따라 부재 크기 효과를 보정할 수 있도록 제시한다. 평균두께법(Average-thickness method)은 부재의 건조 영향을 대표 평균두께 h로 표현하는 수계산형 방법이다. Hyfeast에서는 체적-표면비 방법(volume-surface ratio method) 만 지원하며, 이때의 보정계수는 다음과 같다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{VS} = \frac{2}{3}\left\lbrack 1 + 1.13\exp\left( - 0.54\frac{V}{S} \right) \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{VS} = \max\left\lbrack 0.2,1.2\exp\left( - 0.12\frac{V}{S} \right) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.113)</td>
+</tr>
+</table>
+</div><p>위식의 단위는 inch이고, mm 단위는 다음식을 쓴다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{VS} = \frac{2}{3}\left\lbrack 1 + 1.13\exp\left( - 0.0213\frac{V}{S} \right) \right\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{VS} = \max\left\lbrack 0.2,1.2\exp\left( - 0.00472\frac{V}{S} \right) \right\rbrack&#92;)</span></td>
+<td class="equation-number">(20.114)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(V/S\)</span>는 부재의 체적-표면비이다. 프리즘형 부재에서는 단위길이 기준으로 <span class="math notranslate nohighlight">\(V/S\  = \ A_{c}/u\)</span>로 계산할 수 있다. 따라서 EC2/KDS의 개념부재치수 <span class="math notranslate nohighlight">\(h_{0} = 2A_{c}/u\)</span>와 비교하면 <span class="math notranslate nohighlight">\(V/S = h_{0}/2\)</span>의 관계를 갖는다.</p>
+<p>슬럼프(Slump) 값에 따라 다음과 같이 보정한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{SL} = 0.82 + 0.067s\ \left\lbrack \text{s in inch} \right\rbrack\text{,  }\varphi_{SL} = 0.82 + 0.00264s\ \lbrack s\ in\ mm\rbrack&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{SL} = 0.89 + 0.041s\ \ \left\lbrack \text{s in inch} \right\rbrack\text{,  }\ \gamma_{SL} = 0.89 + 0.00161s\ \ \lbrack s\ in\ mm\rbrack&#92;)</span></td>
+<td class="equation-number">(20.115)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(s\)</span>는 슬럼프값이다.</p>
+<p>미소골재량(Fine agregated percentage)에 따라 다음과 같이 보정한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{FA} = 0.88 + 0.0024f&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{FA} = \left\{ \begin{matrix} 0.30 + 0.014f &amp; \ \ \ for\ \ f \leq 50\% \\ 0.90 + 0.002f &amp; \ \ \ for\ \ f &gt; 50\% \end{matrix} \right.&#92;)</span></td>
+<td class="equation-number">(20.116)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(f\)</span>는 전체 골재 대비 미소 골재의 무게 비(ratio of the fine aggregate to total aggregate by weight) [%]이다.</p>
+<p>시멘트량(Cement content)에 따라 다음과 같이 보정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\gamma_{CC} = 0.75 + 0.00036c\text{  [c: lb/}\text{yd}^{\text{3}}\text{]     ,}\gamma_{CC} = 0.75 + 0.00061c\text{ [c: kg/}\text{m}^{\text{3}}\text{]   }
+
+\]</div><span class="equation-number">(20.117)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(c\)</span>는 단위시멘트량이다.</p>
+<p>공기량(Air content)에 따라 다음과 같이 보정한다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\varphi_{AC} = \max(1,0.46 + 0.09a)&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\gamma_{AC} = 0.95 + 0.008a&#92;)</span></td>
+<td class="equation-number">(20.118)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(a\)</span>는 공기량[%]이다.</p>
+</section>
+</section>
+</section>
+</section>
+<section id="id35">
+<span id="205"></span><h2>20.5 모델 검증<a class="headerlink" href="#id35" title="Link to this heading"></a></h2>
+<p>당해연도에 시간종속적 모델은 전체적인 수정이 이루어졌기 때문에 이를 검증하기 위해 김영진(2005)의 연구에서 도입된 <strong class="tm-ref">Figure 20.30</strong>의 지속하중 조건에서의 크리프 검증 예제를 수행하여 그 결과를 비교하였다. 김영진(2005)은 ACI 209 모델에 대한 수계산 결과와 SPCFRAME을 확장한 SPCOM 프로그램의 실행 결과를 비교 검증하였다. <strong class="tm-ref">Figure 20.31</strong>는 본 연구에서 개발한 프로그램의 실행결과와 SPCOM의 결과를 비교한 것이다.</p>
+<div class="theory-table"><table>
+<tr>
+<td><img src="media/TM-20/image034.png" style="width:10em; max-width:100%; height:auto" alt="">(단위 : mm)</td>
+<td>- 보통콘크리트(1종 시멘트, 습윤양생)<br>- 28일 강도, <span class="math notranslate nohighlight">&#92;(f_{ck}&#92;)</span> = 30MPa<br>- 단위중량, w = 2400kgf/m<sup>3</sup><br>- 재하 지속하중, P = 100kN<br>- 최종 크리프계수, <span class="math notranslate nohighlight">&#92;(\varphi_{u}(28)&#92;)</span> = 3.0</td>
+</tr>
+</table>
+</div><p class="caption-below"><strong>Figure 20.30</strong> Model under uniaxial stress</p>
+<p><a class="reference internal" href="media/TM-20/image035.png"><img alt="" src="media/TM-20/image035.png" style="width: 28em;" /></a></p>
+<p class="caption-below"><strong>Figure 20.31</strong> Comparison of creep results under uniaxial stress (ACI 209, <span class="math notranslate nohighlight">\(\lambda_{1} = 5\)</span>)</p>
+</section>
+<section id="id36">
+<span id="206"></span><h2>20.6 참고 문헌<a class="headerlink" href="#id36" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>국토교통부 (2021), KDS 14 20 01:2021 콘크리트구조 설계(강도설계법) 일반사항.</p></li>
+<li><p>국토교통부 (2021), KDS 14 20 10:2021 콘크리트구조 해석과 설계 원칙.</p></li>
+<li><p>국토교통부 (2022), KDS 14 20 20:2022 콘크리트구조 휨 및 압축 설계기준.</p></li>
+<li><p>국토교통부 (2021), KDS 14 20 30:2021 콘크리트구조 사용성 설계기준.</p></li>
+<li><p>국토교통부 (2025), KDS 24 14 21:2025 콘크리트교 설계기준(한계상태설계법).</p></li>
+<li><p>김영진 (2005), 종방향 및 연직방향 시공단계를 갖는 프리스트레스트 콘크리트 박스거더 교량의 휨거동에 관한 연구, 박사학위논문, 서울대학교.</p></li>
+<li><p>ACI Committee 209 (1992), Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures, ACI PRC-209-92 (Reapproved 2008), American Concrete Institute.</p></li>
+<li><p>ACI Committee 318 (2019), Building Code Requirements for Structural Concrete and Commentary, ACI CODE-318-19 (Reapproved 2022), American Concrete Institute.</p></li>
+<li><p>Z. P. Bažant (1988), Mathematical Modeling of Creep and Shrinkage of Concrete, Wiley.</p></li>
+<li><p>CEB-FIP (1991), CEB-FIP Model Code 1990, Comité Euro-International du Béton, Thomas Telford.</p></li>
+<li><p>CEN (2004), EN 1992-1-1:2004, Eurocode 2: Design of Concrete Structures – Part 1-1: General Rules and Rules for Buildings, European Committee for Standardization.</p></li>
+<li><p>CEN (2010), EN 1992-1-1:2004/AC:2010, Eurocode 2: Design of Concrete Structures – Part 1-1: General Rules and Rules for Buildings, Corrigendum, European Committee for Standardization.</p></li>
+<li><p>DIANA FEA BV (2015), DIANA-10.0 User’s Manual: Material Library, 1st ed., DIANA FEA BV.</p></li>
+<li><p>fib (1999), Structural Concrete: Textbook on Behaviour, Design and Performance, Vol. 1, fib Bulletin 1, International Federation for Structural Concrete.</p></li>
+<li><p>Y. J. Kang (1989), SPCFRAME – Computer Program for Nonlinear Segmental Analysis of Planar Prestressed Concrete Frames, SEMM Report, University of California, Berkeley.</p></li>
+<li><p>M. A. Ketchum (1986), Redistribution of Stresses in Segmentally Erected Prestressed Concrete Bridges, Report UCB/SESM-86/07, University of California, Berkeley.</p></li>
+<li><p>K. Maekawa, X. An (2000), Shear failure and ductility of RC columns after yielding of main reinforcement, Engineering Fracture Mechanics, 65(2–3), 335–368.</p></li>
+<li><p>K. Maekawa, A. Pimanmas, H. Okamura (2003), Nonlinear Mechanics of Reinforced Concrete, Spon Press.</p></li>
+<li><p>J. B. Mander, M. J. N. Priestley, R. Park (1988a), Theoretical stress-strain model for confined concrete, Journal of Structural Engineering, 114(8), 1804–1826.</p></li>
+<li><p>J. B. Mander, M. J. N. Priestley, R. Park (1988b), Observed stress-strain behavior of confined concrete, Journal of Structural Engineering, 114(8), 1827–1849.</p></li>
+<li><p>J. Oliver (1989), A consistent characteristic length for smeared cracking models, International Journal for Numerical Methods in Engineering, 28(2), 461–474.</p></li>
+<li><p>R. R. Ribeiro, M. M. L. Pereira, V. M. S. Capuzzo, R. Lameiras, J. Granja, M. Azenha (2023), An algorithm to compute the parameters of a generalized Kelvin chain model to represent aging creep of concrete, Proceedings of CILAMCE 2023, Porto.</p></li>
+<li><p>N. J. Stevens, S. M. Uzumeri, M. P. Collins, G. T. Will (1991), Constitutive model for reinforced concrete finite element analysis, ACI Structural Journal, 88(1), 49–59.</p></li>
+<li><p>T. Wang, T. T. C. Hsu (2001), Nonlinear finite element analysis of concrete structures using new constitutive models, Computers &amp; Structures, 79(32), 2781–2791.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-19.html" class="btn btn-neutral float-left" title="TM-19 콘크리트 소성 손상 재료" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-21.html" class="btn btn-neutral float-right" title="TM-21 일축 강재 모델" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

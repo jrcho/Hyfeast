@@ -1,0 +1,605 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16. Modelling &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/FE-Commands/16-Modelling.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="17. Etc." href="17-Etc.html" />
+    <link rel="prev" title="15. Step Result" href="15-Step-result.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../FE-Commands/16-Modelling.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../FE-Commands/16-Modelling.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="1-Introduction.html">FE Commands</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1-Introduction.html#introduction">1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-Node.html">2. Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-Element.html">3. Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-Element-Specification/4.1-Introduction.html">4. Element Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-Constraint.html">5. *Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6-Load.html">6. *Load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7-Material.html">7. *Material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-Function.html">8. *Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9-Surface.html">9. *Surface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-Geometry.html">10. *Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-CoordinateSystem.html">11. *CoordinateSystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-Sensor.html">12. *Sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-ParametricModel.html">13. *ParametricModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-Step.html">14. Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-Step-result.html">15. Step Result</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">16. Modelling Convenience</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#include">16.1 *Include</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parameter">16.2 *Parameter</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#distribution">16.3 *Distribution</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-section">16.3.1 *Distribution, Type=Section</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-beamcs">16.3.2 *Distribution, Type=BeamCS</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-beamendrelease">16.3.3 *Distribution, Type=BeamEndRelease</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-embeddedlinespline">16.3.4 *Distribution, Type=EmbeddedLineSpline</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-embeddedlinehostelset">16.3.5 *Distribution, Type=EmbeddedLineHostElset</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-mckelementscalefactor">16.3.6 *Distribution, Type=MCKElementScaleFactor</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-mckelementcs">16.3.7 *Distribution, Type=MCKElementCS</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-movingspringinitialposition">16.3.8 *Distribution, Type=MovingSpringInitialPosition</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distribution-type-shellthickness">16.3.9 *Distribution, Type=ShellThickness</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#restart">16.4 *Restart</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="17-Etc.html">17. Etc.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-Special-step.html">18. Special Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-HDB-file-structure.html">19. HDB File Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="1-Introduction.html">FE Commands</a></li>
+      <li class="breadcrumb-item active">16. Modelling</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="modelling">
+<span id="16-modelling"></span><h1>16. Modelling<a class="headerlink" href="#modelling" title="Link to this heading"></a></h1>
+<section id="include">
+<span id="161-include"></span><h2>16.1 *Include<a class="headerlink" href="#include" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">*INCLUDE</span></code> command inserts an external text file. It is used to manage complexity in input files.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Include, File=file, [P=parameters]
+</pre></div>
+</div>
+<p class="command-detail" id="keyword-line"><strong>Keyword line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>File=file:</strong> file name</p></li>
+<li><p><strong>parameters:</strong> parameter expression. Must be enclosed in double quotes (<code class="docutils literal notranslate"><span class="pre">&quot;</span></code>). Optional.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="example"><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*INCLUDE, File=concrete.inp
+
+*INCLUDE, File=model.inp, P="&lt;S&gt;=100., &lt;T&gt;=15.3, &lt;Solver&gt;={A,10}"
+</pre></div>
+</div>
+<p class="command-detail" id="unitsystem-notes"><strong>UnitSystem notes</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*Include</span></code> inserts the included text into the current input stream.</p></li>
+<li><p>hfAnalyzer and hfStudio use the same UnitSystem interpretation rule for <code class="docutils literal notranslate"><span class="pre">*Include</span></code>.</p></li>
+<li><p>If the current input or host DB already has a global <code class="docutils literal notranslate"><span class="pre">*Environment,</span> <span class="pre">Type=UnitSystem</span></code>, the global UnitSystem inside the included file is treated as the source unit, and the imported values are converted to the current global UnitSystem.</p></li>
+<li><p>If the current input or host DB does not have a global UnitSystem, the global UnitSystem inside the included file is not adopted automatically, and the values are read as raw numbers without conversion.</p></li>
+<li><p>If sections, functions, or special definitions need to carry their own units, use each command’s local <code class="docutils literal notranslate"><span class="pre">UnitSystem</span></code> or the equivalent local-unit field.</p></li>
+<li><p>hfStudio <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Import</span> <span class="pre">File</span></code>, <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">From</span> <span class="pre">Clipboard</span></code>, and <code class="docutils literal notranslate"><span class="pre">Inp</span> <span class="pre">Text</span> <span class="pre">&gt;</span> <span class="pre">Apply</span></code> follow the same rule. See <a class="reference external" href="../hfStudio/2.2-File.html">GUI Guide - File</a> for the details.</p></li>
+</ul>
+</section>
+<section id="parameter">
+<span id="162-parameter"></span><h2>16.2 *Parameter<a class="headerlink" href="#parameter" title="Link to this heading"></a></h2>
+<p>Defines a parameter expression.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Parameter, Name=name, "key=val, ..." [,Default]
+</pre></div>
+</div>
+<p class="command-detail" id="id1"><span id="keyword-line_1"></span><strong>Keyword line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>Name=name:</strong> Name of the parameter expression</p></li>
+<li><p><strong>“key=value, …”:</strong> Parameter expression, enclosed in double quotation marks (” “).</p></li>
+<li><p><strong>Default:</strong> If specified, designates this parameter expression as the default (optional).</p></li>
+</ul>
+</div>
+<p>The name of a <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> expression must be unique and cannot be duplicated.
+When multiple <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> statements are present, <code class="docutils literal notranslate"><span class="pre">Default</span></code> can be used only once.
+Additionally, the <code class="docutils literal notranslate"><span class="pre">*Parameter</span></code> statement can only appear in the top-level input file
+—it is not allowed within included files (e.g., those added via <code class="docutils literal notranslate"><span class="pre">*Include</span></code>).</p>
+<p>The parameter expression must be enclosed in double quotation marks (“”) and written in the form <code class="docutils literal notranslate"><span class="pre">key=value,</span> <span class="pre">....</span></code>. When applied, each key is replaced with the corresponding value.</p>
+<p>To avoid accidental replacement of unintended substrings, it is recommended to enclose the parameter key using characters that are not commonly used in normal text—such as <code class="docutils literal notranslate"><span class="pre">&lt;A&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">$A$</span></code>. For example, in <code class="docutils literal notranslate"><span class="pre">&quot;&lt;E&gt;=20E9,</span> <span class="pre">&lt;B&gt;=7.3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;E&gt;</span></code> is replaced with <code class="docutils literal notranslate"><span class="pre">20E9</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;B&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">7.3</span></code>. Also, tokens inside a parameter expression may be grouped using braces <code class="docutils literal notranslate"><span class="pre">{}</span></code>. For example, in <code class="docutils literal notranslate"><span class="pre">&quot;&lt;K&gt;={R,12.3},</span> <span class="pre">&lt;B&gt;=7.3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;K&gt;</span></code> is replaced with <code class="docutils literal notranslate"><span class="pre">R,12.3</span></code>.</p>
+<p>For more details on the use of parameter expressions, refer to the <a class="reference external" href="1-Introduction.html#parameter-input">overview</a> section.</p>
+<p class="command-detail" id="id2"><span id="example_1"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Parameter, Name=VM, "&lt;E&gt;=2E9, &lt;nu&gt;=0.18", Default
+*Parameter, Name=CM, "&lt;E&gt;=2E9, &lt;nu&gt;=0.18"
+
+*Material, Type=IsoElasticity, Name=myMat
+ &lt;E&gt;, &lt;nu&gt;
+</pre></div>
+</div>
+</section>
+<section id="distribution">
+<span id="163-distribution"></span><h2>16.3 *Distribution<a class="headerlink" href="#distribution" title="Link to this heading"></a></h2>
+<p>Assigns, clears, or resets element properties.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=type[, Remove]
+  target, ...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id3"><span id="keyword-line_2"></span><strong>Keyword line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>TYPE=type:</strong> Distribution type (required)</p>
+<ul>
+<li><p><strong>Section:</strong> Assign or clear element sections</p></li>
+<li><p><strong>BeamCS:</strong> Assign or clear beam element coordinate systems</p></li>
+<li><p><strong>BeamEndRelease:</strong> Assign or clear beam end-release codes</p></li>
+<li><p><strong>EmbeddedLineSpline:</strong> Assign or clear EmbeddedLine spline references</p></li>
+<li><p><strong>EmbeddedLineHostElset:</strong> Assign or clear EmbeddedLine host elsets</p></li>
+<li><p><strong>MCKElementScaleFactor:</strong> Assign or reset the scale factor for Spring, EarthSpring, and PointMass elements</p></li>
+<li><p><strong>MCKElementCS:</strong> Assign or clear the element coordinate system for Spring, EarthSpring, and PointMass elements</p></li>
+<li><p><strong>MovingSpringInitialPosition:</strong> Assign or reset the initial position of MovingSpring elements</p></li>
+<li><p><strong>ShellThickness:</strong> Derive and assign shell nodal thicknesses from a projection plane</p></li>
+</ul>
+</li>
+<li><p><strong>Remove:</strong> Optional. When present, each data line contains only targets and the selected property is cleared or reset to its default value.</p></li>
+</ul>
+</div>
+<p>General rules:</p>
+<ul class="simple">
+<li><p>Target tokens can be element numbers, elsets, or element number patterns such as <code class="docutils literal notranslate"><span class="pre">start:end[:spacing]</span></code>. Exception: <code class="docutils literal notranslate"><span class="pre">Type=ShellThickness</span></code> targets nodes and follows different target rules (see <a class="reference external" href="#1639-distribution-typeshellthickness">16.3.9</a>).</p></li>
+<li><p>Duplicate target tokens in one data line are not allowed.</p></li>
+<li><p>When a target id pattern references missing elements, those elements are ignored without error.</p></li>
+<li><p>Clear and reset flows must use <code class="docutils literal notranslate"><span class="pre">Remove</span></code> on the keyword line. Omitting the last token on a normal data line is no longer a clear syntax.</p></li>
+</ul>
+<section id="distribution-type-section">
+<span id="1631-distribution-typesection"></span><h3>16.3.1 *Distribution, Type=Section<a class="headerlink" href="#distribution-type-section" title="Link to this heading"></a></h3>
+<p>Assigns or clears the section of target elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=Section
+  target1,target2,..., section
+  ...
+
+*Distribution, Type=Section, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="data-lines"><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns (required)</p></li>
+<li><p><strong>section:</strong> Section name (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p>Sections may be assigned in <code class="docutils literal notranslate"><span class="pre">*Element</span></code>, but they can also be assigned or cleared later with <code class="docutils literal notranslate"><span class="pre">*Distribution,</span> <span class="pre">Type=Section</span></code>.</p>
+<p class="command-detail" id="id4"><span id="example_2"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=Section
+ left, section1
+ right, middle, section2
+ 1,2,3,4, section3
+
+*Distribution, Type=Section, Remove
+ 2:10
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-beamcs">
+<span id="1632-distribution-typebeamcs"></span><h3>16.3.2 *Distribution, Type=BeamCS<a class="headerlink" href="#distribution-type-beamcs" title="Link to this heading"></a></h3>
+<p>Assigns or clears the ECS (Element Coordinate System) for three-dimensional beam elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=BeamCS
+  target1,target2,..., beamcs
+  ...
+
+*Distribution, Type=BeamCS, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id5"><span id="data-lines_1"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for three-dimensional beam elements (required)</p></li>
+<li><p><strong>beamcs:</strong> BeamCS name (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id6"><span id="example_3"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*CoordinateSystem, Type=Beam, Name=beamcs
+ 90
+
+*Distribution, Type=BeamCS
+ 1, 2, 3, beamcs
+ beamSet, beamcs
+
+*Distribution, Type=BeamCS, Remove
+ beamSet2, beamSet3
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-beamendrelease">
+<span id="1633-distribution-typebeamendrelease"></span><h3>16.3.3 *Distribution, Type=BeamEndRelease<a class="headerlink" href="#distribution-type-beamendrelease" title="Link to this heading"></a></h3>
+<p>Assigns or clears end-release conditions for beam elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=BeamEndRelease
+  target1,target2,..., releaseCode
+  ...
+
+*Distribution, Type=BeamEndRelease, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id7"><span id="data-lines_2"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for beam elements (required)</p></li>
+<li><p><strong>releaseCode:</strong> Combination of <code class="docutils literal notranslate"><span class="pre">Rx1</span></code>, <code class="docutils literal notranslate"><span class="pre">Ry1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rz1</span></code>, <code class="docutils literal notranslate"><span class="pre">Rx2</span></code>, <code class="docutils literal notranslate"><span class="pre">Ry2</span></code>, <code class="docutils literal notranslate"><span class="pre">Rz2</span></code> (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used). For two-dimensional beam elements, only <code class="docutils literal notranslate"><span class="pre">Rz1</span></code> and <code class="docutils literal notranslate"><span class="pre">Rz2</span></code> are valid.</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id8"><span id="example_4"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=BeamEndRelease
+ 1, 2, 3, Rz1|Rz2
+ beamSet, Rx1|Ry1|Rz1
+
+*Distribution, Type=BeamEndRelease, Remove
+ 1:10
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-embeddedlinespline">
+<span id="1634-distribution-typeembeddedlinespline"></span><h3>16.3.4 *Distribution, Type=EmbeddedLineSpline<a class="headerlink" href="#distribution-type-embeddedlinespline" title="Link to this heading"></a></h3>
+<p>Assigns or clears the spline for EmbeddedLine elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineSpline
+  target1,target2,..., spline
+  ...
+
+*Distribution, Type=EmbeddedLineSpline, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id9"><span id="data-lines_3"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for EmbeddedLine elements (required)</p></li>
+<li><p><strong>spline:</strong> Spline name (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id10"><span id="example_5"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineSpline
+ 1,2,3, curve1
+ tendonSet, curve2
+
+*Distribution, Type=EmbeddedLineSpline, Remove
+ tendonSet1,tendonSet2
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-embeddedlinehostelset">
+<span id="1635-distribution-typeembeddedlinehostelset"></span><h3>16.3.5 *Distribution, Type=EmbeddedLineHostElset<a class="headerlink" href="#distribution-type-embeddedlinehostelset" title="Link to this heading"></a></h3>
+<p>Assigns or clears the host elset for EmbeddedLine elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineHostElset
+  target1,target2,..., hostElset
+  ...
+
+*Distribution, Type=EmbeddedLineHostElset, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id11"><span id="data-lines_4"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for EmbeddedLine elements (required)</p></li>
+<li><p><strong>hostElset:</strong> Host elset name (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id12"><span id="example_6"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=EmbeddedLineHostElset
+ 1,2,3, girder
+ tendonSet, crossbeam
+
+*Distribution, Type=EmbeddedLineHostElset, Remove
+ tendonSet1,tendonSet2
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-mckelementscalefactor">
+<span id="1636-distribution-typemckelementscalefactor"></span><h3>16.3.6 *Distribution, Type=MCKElementScaleFactor<a class="headerlink" href="#distribution-type-mckelementscalefactor" title="Link to this heading"></a></h3>
+<p>Assigns or resets the scale factor for Spring, EarthSpring, and PointMass elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MCKElementScaleFactor
+  target1,target2,..., sf
+  ...
+
+*Distribution, Type=MCKElementScaleFactor, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id13"><span id="data-lines_5"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for Spring, EarthSpring, and PointMass elements (required)</p></li>
+<li><p><strong>sf:</strong> Scale factor (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Remove</span></code> resets the scale factor to the default value <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p>
+<p class="command-detail" id="id14"><span id="example_7"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MCKElementScaleFactor
+ 1, 2, 3, 2.5
+ wall, 2.5
+
+*Distribution, Type=MCKElementScaleFactor, Remove
+ wall
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-mckelementcs">
+<span id="1637-distribution-typemckelementcs"></span><h3>16.3.7 *Distribution, Type=MCKElementCS<a class="headerlink" href="#distribution-type-mckelementcs" title="Link to this heading"></a></h3>
+<p>Assigns or clears the ECS (Element Coordinate System) for Spring, EarthSpring, and PointMass elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MCKElementCS
+  target1,target2,..., orientation
+  ...
+
+*Distribution, Type=MCKElementCS, Remove
+  target1,target2,...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id15"><span id="data-lines_6"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for Spring, EarthSpring, and PointMass elements (required)</p></li>
+<li><p><strong>orientation:</strong> Name of a coordinate system defined with <code class="docutils literal notranslate"><span class="pre">*CoordinateSystem,</span> <span class="pre">Type=Orientation</span></code> (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p class="command-detail" id="id16"><span id="example_8"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*CoordinateSystem, Type=Orientation, Name=springCS
+ 1, 1, 0
+ 0, 1, 0
+
+*Distribution, Type=MCKElementCS
+ 1, 2, 3, springCS
+ springSet, springCS
+
+*Distribution, Type=MCKElementCS, Remove
+ springSet2, springSet3
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-movingspringinitialposition">
+<span id="1638-distribution-typemovingspringinitialposition"></span><h3>16.3.8 *Distribution, Type=MovingSpringInitialPosition<a class="headerlink" href="#distribution-type-movingspringinitialposition" title="Link to this heading"></a></h3>
+<p>Assigns or resets the initial position of MovingSpring elements.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MovingSpringInitialPosition
+  target1,target2, ..., x, y
+  ...
+
+*Distribution, Type=MovingSpringInitialPosition, Remove
+  target1,target2, ...
+  ...
+</pre></div>
+</div>
+<p class="command-detail" id="id17"><span id="data-lines_7"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> Element numbers, elsets, or element number patterns for MovingSpring elements (required)</p></li>
+<li><p><strong>x, y:</strong> Initial position values (required unless <code class="docutils literal notranslate"><span class="pre">Remove</span></code> is used)</p></li>
+</ul>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Remove</span></code> resets the initial position to <code class="docutils literal notranslate"><span class="pre">0,0</span></code>. For moving springs targeting beam elements, only the <code class="docutils literal notranslate"><span class="pre">x</span></code> value is referenced.</p>
+<p class="command-detail" id="id18"><span id="example_9"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=MovingSpringInitialPosition
+ 100, -5, 0.
+
+*Distribution, Type=MovingSpringInitialPosition, Remove
+ 101:110
+</pre></div>
+</div>
+</section>
+<section id="distribution-type-shellthickness">
+<span id="1639-distribution-typeshellthickness"></span><h3>16.3.9 *Distribution, Type=ShellThickness<a class="headerlink" href="#distribution-type-shellthickness" title="Link to this heading"></a></h3>
+<p>Derives and assigns nodal thicknesses of shell elements (S3, S3F, S4, S4F) from a projection plane.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=ShellThickness
+  target1,target2,...
+  n1, h1
+  n2, h2
+  n3, h3
+ [n4, h4]
+
+*Distribution, Type=ShellThickness
+  target1,target2,...
+  x1, y1, z1, h1
+  x2, y2, z2, h2
+  x3, y3, z3, h3
+ [x4, y4, z4, h4]
+</pre></div>
+</div>
+<p class="command-detail" id="id19"><span id="data-lines_8"></span><strong>Data lines</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>target1,target2,…:</strong> First data line. Node numbers, node number patterns, node sets, or surfaces to which the thickness is applied (required). A node number pattern is in the form of <code class="docutils literal notranslate"><span class="pre">start:end:spacing</span></code>, where spacing can be omitted if it is 1. If a surface is specified, the nodes within the surface are the targets.</p></li>
+<li><p><strong>n, h:</strong> Anchor node number and the thickness at that location (required) [L]</p></li>
+<li><p><strong>x, y, z, h:</strong> Anchor position coordinates [L] and the thickness at that location (required) [L]</p></li>
+</ul>
+</div>
+<p>This type is block structured. For other <code class="docutils literal notranslate"><span class="pre">*Distribution</span></code> types each data line is an independent assignment, but here one block is one projection. The first data line lists the projection targets, and the following 3 to 4 anchor lines define the projection plane and its thickness distribution. The plane is evaluated at each target node and the interpolated thickness is stored per node; export writes only the resolved <code class="docutils literal notranslate"><span class="pre">*Nprop,</span> <span class="pre">Type=ShellThickness</span></code> form.</p>
+<ul class="simple">
+<li><p>All anchors in one block must use the same form, either node form (<code class="docutils literal notranslate"><span class="pre">n,</span> <span class="pre">h</span></code>) or coordinate form (<code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">h</span></code>); mixing is not allowed.</p></li>
+<li><p>Each anchor thickness must be zero or greater, and a negative interpolated nodal thickness is an error.</p></li>
+<li><p>Collinear anchors are an error.</p></li>
+<li><p>The foot of the perpendicular from each target node must lie within the face region defined by the anchors; otherwise it is an error. Extrapolation is not supported. A foot that lies outside the region by no more than <code class="docutils literal notranslate"><span class="pre">BoundaryTolerance</span></code> in natural coordinates (see <a class="reference external" href="17-Etc.html#1713-environment-typecontrol">17.1.3</a>) is moved onto the boundary.</p></li>
+<li><p>If any target node of a block fails, no nodal thickness of that block is changed.</p></li>
+<li><p>If the four anchors do not lie on the same plane (warped), the projection uses the bilinear surface interpolated from the four anchors by shape functions.</p></li>
+<li><p>Use multiple blocks when multiple planes are needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Remove</span></code> is not supported for this type. Use <code class="docutils literal notranslate"><span class="pre">*Nprop,</span> <span class="pre">Type=ShellThickness,</span> <span class="pre">Remove</span></code> to remove nodal thicknesses (see <a class="reference external" href="2-Node.html#261-nprop-typeshellthickness">2.6.1</a>).</p></li>
+</ul>
+<p class="command-detail" id="id20"><span id="example_10"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Distribution, Type=ShellThickness
+ slab
+ 1, 0.1
+ 100, 0.2
+ 105, 0.3
+
+*Distribution, Type=ShellThickness
+ 1:200:5, wall
+ 0., 0., 0., 0.1
+ 10., 0., 0., 0.2
+ 10., 5., 0., 0.3
+ 0., 5., 0., 0.4
+</pre></div>
+</div>
+</section>
+</section>
+<section id="restart">
+<h2>16.4 *Restart<a class="headerlink" href="#restart" title="Link to this heading"></a></h2>
+<p>Specifies the source HDB file for a restart input.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=file.hdb
+</pre></div>
+</div>
+<p class="command-detail" id="id21"><span id="keyword-line_3"></span><strong>Keyword line</strong></p>
+<div class="field-spec docutils container">
+<ul class="simple">
+<li><p><strong>File=file:</strong> HDB file containing the source execution model and saved states. Relative paths use the top-level inp folder.</p></li>
+</ul>
+</div>
+<p>Use as the first command. The entire source HDB is copied to a separate HDB, and new Steps and definitions are added. Original definitions cannot change and new names must be unique. Select each new Step’s starting state with <a class="reference external" href="14-Step.html#restart-state"><code class="docutils literal notranslate"><span class="pre">Prev</span></code></a>.</p>
+<p class="command-detail" id="id22"><span id="example_11"></span><strong>Example</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*Restart, File=A.hdb
+*Step, Type=Static, Name=C, Prev=0.4@B
+ Uniform, 0.1, 10
+</pre></div>
+</div>
+<p>The parent generation and frame boundary are frozen into the new path. Ordinary Step lists and explicit PostStep/History target ranges retain their semantics; C-only History does not automatically gain ancestor rows. New requests for past observations should use PostHistory when saved fields support them. New Restart requests do not automatically continue original interrupted paths (<a class="reference external" href="../hfAnalyzer/3.1-Running.html#new-step-restart">execution</a>).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="15-Step-result.html" class="btn btn-neutral float-left" title="15. Step Result" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="17-Etc.html" class="btn btn-neutral float-right" title="17. Etc." accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

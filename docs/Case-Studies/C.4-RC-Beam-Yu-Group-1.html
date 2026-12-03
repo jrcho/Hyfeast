@@ -1,0 +1,496 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.4 Yu Group 1 철근콘크리트 보의 정적 휨 실험 비교 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.4-RC-Beam-Yu-Group-1.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석" href="C.5-Concrete-Girder-Railway-Bridge.html" />
+    <link rel="prev" title="C.3 Earij U2 철근콘크리트 보의 실험 비교" href="C.3-RC-Beam-Earij-U2.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.4-RC-Beam-Yu-Group-1.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.4-RC-Beam-Yu-Group-1.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.4 Yu Group 1 RC Beam</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 시험체와 모델</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 재료</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 하중–처짐 비교</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4 솔리드 모델의 균열 후 강성</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5 탄성 검산과 계산 기록</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">6 실험 곡선 추출</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">7 전체 수치 자료</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">8 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">9 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.4 Yu Group 1 철근콘크리트 보의 정적 휨 실험 비교</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-4-yu-group-1">
+<span id="c4-yu-group-1"></span><h1>C.4 Yu Group 1 철근콘크리트 보의 정적 휨 실험 비교<a class="headerlink" href="#c-4-yu-group-1" title="Link to this heading"></a></h1>
+<p><strong>실험 비교.</strong> Yu 외 (2023)의 무손상 보 E30-C40-H6-M0의 4점 휨 실험을 보요소 모델과 CDP 솔리드 모델로 비교한다. 재료 변수는 논문의 공시체·쿠폰 시험값과 논문에 없는 값의 가정으로 정했으며, 보 실험의 하중–처짐 곡선에 맞춰 조정하지 않았다. 충격 손상 보는 대상이 아니다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 시험체와 모델<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>전체 길이 4,000 mm, 경간 3,300 mm, 폭 400 mm, 높이 600 mm이다. 두 가력점 사이 거리는 300 mm, 지점–가력점 거리는 1,500 mm이다. 하부에 D32 3개, 상부에 D32 2개를 콘크리트 면에서 70 mm 위치에 두고, D10 폐합 스터럽을 100 mm 간격으로 배치한다. 하중은 두 가력점 하중의 합인 총하중이고, 처짐은 경간 중앙의 값이다.</p>
+<p class="caption-above"><strong>Table C.4.5</strong> Yu 보 시험체의 유한요소 모델 구성</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p>구성</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>보요소</p></td>
+<td><p>지점 사이 전경간, B2D2H 36개, 24층 단면과 철근 Point 셀, <code class="docutils literal notranslate"><span class="pre">UGeneric</span></code> 콘크리트</p></td>
+</tr>
+<tr class="row-odd"><td><p>솔리드</p></td>
+<td><p>길이·폭 대칭의 1/4 모델, C3D8 40×12×4 (50 mm), <code class="docutils literal notranslate"><span class="pre">ConcreteDamage</span></code>, 완전부착 매입 주철근·스터럽</p></td>
+</tr>
+</tbody>
+</table>
+<p>B2D2H는 전단변형이 없는 Bernoulli 보이다. 솔리드 모델은 폭 100 mm로 가정한 지점·가력판의 표면 절점을 회전이 자유인 기준 절점에 <code class="docutils literal notranslate"><span class="pre">BeamLink</span></code>로 연결하고, 가력 기준 절점에 수직변위 16 mm를 준다. 폭 대칭면에 놓인 하부 중앙 철근과 경간 중앙의 스터럽은 단면적의 절반을 사용한다. 자중은 고려하지 않는다.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.4.1.png"><img alt="../_images/C.4.1.png" class="study-figure labelled-figure" src="media/C.4.1.png" style="width: 64.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.1</strong> Specimen, Section, Solid Quarter Model and Beam Model</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 재료<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>콘크리트는 Table 1의 <span class="math notranslate nohighlight">\(f'_c=41.7\)</span> MPa, <span class="math notranslate nohighlight">\(E_c=18{,}934\)</span> MPa를 쓰고 포아송비는 0.2로 가정한다. 압축은 논문의 단면해석과 같은 Thorenfeldt 곡선이다.</p>
+<div class="math notranslate nohighlight">
+\[
+\sigma_c=f'_c\,\frac{n\,(\varepsilon/\varepsilon_0)}{n-1+(\varepsilon/\varepsilon_0)^{nk}},\qquad
+n=0.8+\frac{f'_c}{17},\qquad
+\varepsilon_0=\frac{f'_c}{E_c}\frac{n}{n-1}
+\]</div>
+<p><span class="math notranslate nohighlight">\(k\)</span>는 <span class="math notranslate nohighlight">\(\varepsilon\le\varepsilon_0\)</span>에서 1, 그 뒤에는 <span class="math notranslate nohighlight">\(0.67+f'_c/62\)</span>이다. <span class="math notranslate nohighlight">\(n=3.253\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_0=0.00318\)</span>이며 변형률 0.01 이후에는 강도를 일정하게 둔다. 보요소에는 전체 변형률 축의 포락선을, 솔리드에는 소성변형률 <span class="math notranslate nohighlight">\(\kappa_c=\varepsilon-\sigma_c/E_c\)</span> 축의 표를 입력하고 압축 손상은 지정하지 않는다.</p>
+<p>논문은 인장강도를 제시하지 않는다. 두 모델 모두 <span class="math notranslate nohighlight">\(f_t=0.33\sqrt{f'_c}=2.131\)</span> MPa로 가정하고, 균열 후 법칙은 모델에 따라 다르게 둔다.</p>
+<p class="caption-above"><strong>Table C.4.6</strong> 보 모델별 균열 후 콘크리트 인장 법칙</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>모델</p></th>
+<th class="head"><p>균열 후 인장 법칙</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>보요소</p></td>
+<td><p>논문의 단면해석과 같이 균열변형률 <span class="math notranslate nohighlight">\(\varepsilon_{cr}=f_t/E_c\)</span>의 6배에서 0이 되는 직선</p></td>
+</tr>
+<tr class="row-odd"><td><p>솔리드</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma_t=f_t(\varepsilon_{cr}/\varepsilon)^{0.4}\)</span>의 인장강화 곡선. 변형률 0.11 이후 일정</p></td>
+</tr>
+</tbody>
+</table>
+<p>솔리드의 인장 입력은 <code class="docutils literal notranslate"><span class="pre">Strain</span></code>이며 가로축은 <span class="math notranslate nohighlight">\(\kappa_t=\varepsilon-\sigma_t/E_c\)</span>이다. 인장 손상은 지정하지 않는다. CDP 형상 변수는 <span class="math notranslate nohighlight">\(a=0.12\)</span>, <span class="math notranslate nohighlight">\(K_c=2/3\)</span>, <span class="math notranslate nohighlight">\(a_p=0.2\)</span>, 편심률 0.1이고, 점성계수는 단계 시간 1에 대해 <span class="math notranslate nohighlight">\(10^{-5}\)</span>이다.</p>
+<p>철근은 Table 2의 항복점과 파단점을 잇는 이선형으로 가정한다. D32는 (0.00217, 430 MPa)와 (0.188, 603 MPa), D10은 (0.00255, 460 MPa)와 (0.137, 570 MPa)이다.</p>
+<figure class="align-center" id="id11">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.4.2.png"><img alt="../_images/C.4.2.png" class="study-figure labelled-figure" src="media/C.4.2.png" style="width: 70.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.2</strong> Uniaxial Laws of the Beam and Solid Models</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 하중–처짐 비교<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>최대하중 오차는 논문 Table 3의 735 kN을, 곡선 오차는 논문 Fig. 5에서 추출한 실험 곡선을 기준으로 한다. 할선강성은 총하중 500 kN을 그 하중에 처음 도달한 중앙 처짐으로 나눈 값이다. NRMSE는 중앙 처짐 0.25∼14.55 mm의 RMSE를 735 kN으로 나눈 값이다.</p>
+<p class="caption-above"><strong>Table C.4.1</strong> Peak Load, Secant Stiffness and Curve Error</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>구분</p></th>
+<th class="head text-right"><p>최대 총하중</p></th>
+<th class="head text-right"><p>최대하중 오차</p></th>
+<th class="head text-right"><p>500 kN 할선강성</p></th>
+<th class="head text-right"><p>곡선 NRMSE</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>실험</p></td>
+<td class="text-right"><p>735 kN</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>109.3 kN/mm</p></td>
+<td class="text-right"><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>논문의 단면해석</p></td>
+<td class="text-right"><p>692.2 kN</p></td>
+<td class="text-right"><p>−5.82%</p></td>
+<td class="text-right"><p>115.0 kN/mm</p></td>
+<td class="text-right"><p>3.60%</p></td>
+</tr>
+<tr class="row-even"><td><p>beam</p></td>
+<td class="text-right"><p>696.0 kN</p></td>
+<td class="text-right"><p>−5.30%</p></td>
+<td class="text-right"><p>108.4 kN/mm</p></td>
+<td class="text-right"><p>4.45%</p></td>
+</tr>
+<tr class="row-odd"><td><p>solid3d-50</p></td>
+<td class="text-right"><p>726.4 kN</p></td>
+<td class="text-right"><p>−1.18%</p></td>
+<td class="text-right"><p>84.4 kN/mm</p></td>
+<td class="text-right"><p>9.19%</p></td>
+</tr>
+</tbody>
+</table>
+<p>보요소는 균열 후 강성과 항복 시점이 실험과 가깝고, 항복 이후 하중은 실험보다 낮다. 솔리드는 300 kN 부근까지 실험과 비슷하고 최대하중이 실험과 가장 가깝지만, 그 사이 구간의 강성이 낮아 500 kN에서의 처짐이 5.92 mm로 실험 4.57 mm보다 크다. 하부 철근이 항복하여 곡선이 꺾이는 처짐은 보요소 약 6.2 mm, 솔리드 약 10.4 mm이다.</p>
+<figure class="align-center" id="id12">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.4.3.png"><img alt="../_images/C.4.3.png" class="study-figure labelled-figure" src="media/C.4.3.png" style="width: 49em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.3</strong> Experiment, Published Analysis, Beam and Solid Results</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.4.2</strong> Total Load at Selected Midspan Deflections (kN)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>중앙 처짐 (mm)</p></th>
+<th class="head text-right"><p>실험</p></th>
+<th class="head text-right"><p>논문의 단면해석</p></th>
+<th class="head text-right"><p>beam</p></th>
+<th class="head text-right"><p>solid3d-50</p></th>
+<th class="head text-right"><p>solid3d-50-linear</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td class="text-right"><p>139.1</p></td>
+<td class="text-right"><p>161.9</p></td>
+<td class="text-right"><p>185.9</p></td>
+<td class="text-right"><p>175.3</p></td>
+<td class="text-right"><p>157.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td class="text-right"><p>242.6</p></td>
+<td class="text-right"><p>251.8</p></td>
+<td class="text-right"><p>266.3</p></td>
+<td class="text-right"><p>258.1</p></td>
+<td class="text-right"><p>200.6</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td class="text-right"><p>344.1</p></td>
+<td class="text-right"><p>353.2</p></td>
+<td class="text-right"><p>350.6</p></td>
+<td class="text-right"><p>326.0</p></td>
+<td class="text-right"><p>255.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td class="text-right"><p>444.3</p></td>
+<td class="text-right"><p>461.0</p></td>
+<td class="text-right"><p>441.8</p></td>
+<td class="text-right"><p>388.7</p></td>
+<td class="text-right"><p>318.9</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td class="text-right"><p>543.1</p></td>
+<td class="text-right"><p>572.6</p></td>
+<td class="text-right"><p>537.2</p></td>
+<td class="text-right"><p>448.2</p></td>
+<td class="text-right"><p>361.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td class="text-right"><p>633.0</p></td>
+<td class="text-right"><p>665.2</p></td>
+<td class="text-right"><p>635.1</p></td>
+<td class="text-right"><p>504.1</p></td>
+<td class="text-right"><p>403.9</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td class="text-right"><p>698.7</p></td>
+<td class="text-right"><p>677.4</p></td>
+<td class="text-right"><p>655.6</p></td>
+<td class="text-right"><p>555.7</p></td>
+<td class="text-right"><p>448.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td class="text-right"><p>698.7</p></td>
+<td class="text-right"><p>682.6</p></td>
+<td class="text-right"><p>663.8</p></td>
+<td class="text-right"><p>605.3</p></td>
+<td class="text-right"><p>493.2</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td class="text-right"><p>714.8</p></td>
+<td class="text-right"><p>689.6</p></td>
+<td class="text-right"><p>674.9</p></td>
+<td class="text-right"><p>700.7</p></td>
+<td class="text-right"><p>574.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td class="text-right"><p>721.8</p></td>
+<td class="text-right"><p>692.2</p></td>
+<td class="text-right"><p>683.4</p></td>
+<td class="text-right"><p>721.5</p></td>
+<td class="text-right"><p>652.0</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td class="text-right"><p>730.8</p></td>
+<td class="text-right"><p>689.6</p></td>
+<td class="text-right"><p>689.7</p></td>
+<td class="text-right"><p>725.5</p></td>
+<td class="text-right"><p>689.3</p></td>
+</tr>
+</tbody>
+</table>
+<p>실험 곡선은 처짐 2.08∼3.01 mm에서 다른 곡선에 가려 추출하지 못했으므로, 표의 2 mm와 3 mm 실험값은 양쪽 점을 직선으로 이은 값이다. 초기 1 mm 이내에서는 세 해석 모두 실험보다 하중이 크다.</p>
+</section>
+<section id="id4">
+<span id="_4"></span><h2>4 솔리드 모델의 균열 후 강성<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>솔리드의 강성 저하는 전단경간에서 생긴다. 휨 균열이 사인장 방향으로 이어지고, 하부 철근 바로 위 요소층에 수평 방향의 압축 소성변형률 띠가 나타난다. 균열이 생긴 요소가 철근과 복부 사이의 전단력을 전달하면서 소성 변형하는 것이며, 등방성인 CDP에는 균열면의 전단 전달을 따로 유지하는 변수가 없다. 최대하중 시점의 스터럽 응력은 최대 368 MPa로 항복하지 않았고, 하부 철근은 444 MPa로 항복했다.</p>
+<figure class="align-center" id="id13">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.4.4.png"><img alt="../_images/C.4.4.png" class="study-figure labelled-figure" src="media/C.4.4.png" style="width: 56.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.4</strong> Solid Model: Plastic Strains at the Largest Load</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>이 현상은 균열 후 인장 법칙에 민감하다. <code class="docutils literal notranslate"><span class="pre">solid3d-50-linear</span></code>은 솔리드에 보요소의 직선 법칙을 그대로 적용한 입력이다. 인장강도가 변형률 0.00068에서 1%로 떨어져 수평 띠의 변형률이 네 배가량 커지고, 스터럽이 항복하며, 500 kN 할선강성이 61.3 kN/mm로 낮아진다.</p>
+<p class="caption-above"><strong>Table C.4.3</strong> Sensitivity of the Solid Model to the Tension Law</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>입력</p></th>
+<th class="head text-right"><p>최대 총하중</p></th>
+<th class="head text-right"><p>최대하중 오차</p></th>
+<th class="head text-right"><p>500 kN 할선강성</p></th>
+<th class="head text-right"><p>곡선 NRMSE</p></th>
+<th class="head text-right"><p>스터럽 최대 응력</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>solid3d-50</p></td>
+<td class="text-right"><p>726.4 kN</p></td>
+<td class="text-right"><p>−1.18%</p></td>
+<td class="text-right"><p>84.4 kN/mm</p></td>
+<td class="text-right"><p>9.19%</p></td>
+<td class="text-right"><p>368 MPa</p></td>
+</tr>
+<tr class="row-odd"><td><p>solid3d-50-linear</p></td>
+<td class="text-right"><p>692.6 kN</p></td>
+<td class="text-right"><p>−5.77%</p></td>
+<td class="text-right"><p>61.3 kN/mm</p></td>
+<td class="text-right"><p>19.50%</p></td>
+<td class="text-right"><p>471 MPa</p></td>
+</tr>
+</tbody>
+</table>
+<p>단면해석에 맞는 인장 법칙을 솔리드에 그대로 옮기면 전단경간의 변형을 과대평가한다. 솔리드의 <code class="docutils literal notranslate"><span class="pre">Strain</span></code> 입력은 요소 크기를 반영하지 않으므로, 위 결과는 50 mm 메시에 대한 것이다.</p>
+<figure class="align-center" id="id14">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.4.5.png"><img alt="../_images/C.4.5.png" class="study-figure labelled-figure" src="media/C.4.5.png" style="width: 56.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.5</strong> Solid Model with the Linear Tension Law: Plastic Strains at the Largest Load</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id5">
+<span id="_5"></span><h2>5 탄성 검산과 계산 기록<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>보요소의 첫 증분 강성은 240.24 kN/mm로, 철근을 환산한 비균열 단면의 Bernoulli 보 이론값 240.25 kN/mm와 같다. 솔리드의 첫 증분 강성은 223.1 kN/mm이다. 같은 단면에 전단변형을 더한 보 이론값 215.6 kN/mm와 Bernoulli 값 사이에 있다.</p>
+<p class="caption-above"><strong>Table C.4.4</strong> Completion Records</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>입력</p></th>
+<th class="head text-right"><p>최종 중앙 처짐 (mm)</p></th>
+<th class="head text-right"><p>증분 / cutback</p></th>
+<th class="head text-right"><p>최대 반력 불평형</p></th>
+<th class="head text-right"><p>해석 시간</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>beam</p></td>
+<td class="text-right"><p>16.46</p></td>
+<td class="text-right"><p>207 / 0</p></td>
+<td class="text-right"><p>0.112%</p></td>
+<td class="text-right"><p>1초 미만</p></td>
+</tr>
+<tr class="row-odd"><td><p>solid3d-50</p></td>
+<td class="text-right"><p>16.58</p></td>
+<td class="text-right"><p>239 / 5</p></td>
+<td class="text-right"><p>0.000%</p></td>
+<td class="text-right"><p>약 2분 30초</p></td>
+</tr>
+<tr class="row-even"><td><p>solid3d-50-linear</p></td>
+<td class="text-right"><p>16.77</p></td>
+<td class="text-right"><p>471 / 13</p></td>
+<td class="text-right"><p>0.000%</p></td>
+<td class="text-right"><p>약 6분</p></td>
+</tr>
+</tbody>
+</table>
+<p>세 입력 모두 지정 가력 변위까지 완료했다. 실험의 마지막 처짐은 14.68 mm이므로 그 뒤의 해석 결과는 비교 대상이 아니다. 보요소는 힘 허용치 <span class="math notranslate nohighlight">\(10^{-6}\)</span>과 선탐색 없는 Newton을 사용한다. 해석 시간은 당시 실행파일과 계산 환경의 기록이다.</p>
+</section>
+<section id="id6">
+<span id="_6"></span><h2>6 실험 곡선 추출<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>논문 Fig. 5는 래스터 그림이다. Group 1 그림에서 파란 실선(E30-C40-H6-M0)과 굵은 검은 실선(논문의 단면해석)을 색으로 분리하고, 화소 열마다 선의 중심을 읽었다. 축 눈금에서 구한 해상도는 한 화소가 0.021 mm, 1.29 kN이다. 추출한 실험 곡선의 최고점은 734.7 kN으로 Table 3의 735 kN과 같다.</p>
+<p>논문 Table 5의 휨강성 147 kN/mm와 Table 6의 변위 연성도 2.93은 산정에 쓴 항복점이 제시되지 않아 비교하지 않는다.</p>
+<figure class="align-center" id="id15">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.4.6.png"><img alt="../_images/C.4.6.png" class="study-figure labelled-figure" src="media/C.4.6.png" style="width: 40em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.4.6</strong> Digitized Curves over the Group 1 Panel of Fig. 5</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id7">
+<span id="_7"></span><h2>7 전체 수치 자료<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="media/C.4-validation-summary.csv">해석 요약</a>, <a class="reference external" href="media/C.4-validation-points.csv">처짐별 하중</a></p></li>
+</ul>
+<p>시간·중앙 처짐·총하중·지점 반력의 전체 이력은 사례 폴더 <code class="docutils literal notranslate"><span class="pre">Result/</span></code>의 <code class="docutils literal notranslate"><span class="pre">beam-curve.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">solid3d-50-curve.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">solid3d-50-linear-curve.csv</span></code>에 있다. HDB와 로그는 보존하지 않으며, 이 CSV는 실행파일 SHA-256 <code class="docutils literal notranslate"><span class="pre">a0285d3906cd3086a0bcf072bbb1f769437ea2808e5a4d4c5686388b836d93f9</span></code>로 계산했다.</p>
+</section>
+<section id="id8">
+<span id="_8"></span><h2>8 입력 파일과 실행<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>입력은 <code class="docutils literal notranslate"><span class="pre">Examples/C.4</span> <span class="pre">Yu</span> <span class="pre">Group</span> <span class="pre">1</span> <span class="pre">RC</span> <span class="pre">Beam/</span></code>에 있다.</p>
+<ol class="arabic">
+<li><p>이 폴더를 작업 폴더로 복사한다.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HyfeastCmd.bat</span></code>으로 환경을 설정한 창에서 입력을 실행한다. <code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code>은 입력 3개를 입력 이름의 폴더에서 차례로 실행한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer beam.inp -n 4
+</pre></div>
+</div>
+</li>
+<li><p>생성된 CSV를 <code class="docutils literal notranslate"><span class="pre">Result/</span></code>의 같은 이름 파일과 비교한다. 같은 실행파일이면 두 파일이 같다. 실행파일이 다르면 증분 수가 달라 행이 어긋날 수 있으므로 위 표의 최대 총하중과 비교한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>fc.exe Result\beam.csv beam.csv
+</pre></div>
+</div>
+</li>
+</ol>
+<p>보요소의 총하중은 <code class="docutils literal notranslate"><span class="pre">FN.Y&#64;16</span></code>과 <code class="docutils literal notranslate"><span class="pre">FN.Y&#64;22</span></code>의 합이고, 1/4 모델인 솔리드의 총하중은 <code class="docutils literal notranslate"><span class="pre">FN.Y&#64;300002</span></code>의 네 배이다. <code class="docutils literal notranslate"><span class="pre">Result/</span></code>에는 해석기 출력과 곡선·요약 CSV가 있다.</p>
+</section>
+<section id="id9">
+<span id="_9"></span><h2>9 참고문헌<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>Yu, Y., Lee, S., Ahn, H., and Cho, J.-Y. (2023). “Residual Performance of Reinforced Concrete Beams Damaged by Low-Velocity Impact Loading.” <em>Journal of Structural Engineering</em>, 149(3), 04022267. https://doi.org/10.1061/JSENDH.STENG-11697</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.3-RC-Beam-Earij-U2.html" class="btn btn-neutral float-left" title="C.3 Earij U2 철근콘크리트 보의 실험 비교" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.5-Concrete-Girder-Railway-Bridge.html" class="btn btn-neutral float-right" title="C.5 고속철도 콘크리트 거더교의 KTX 이동하중 해석" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.10 정상 불포화 침투해석의 수렴성과 계산효율 &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Case-Studies/C.10-Steady-Unsaturated-Seepage.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과" href="C.11-Cable-Stayed-Footbridge.html" />
+    <link rel="prev" title="C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답" href="C.9-FSSI-Rectangular-Tank.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Case-Studies/C.10-Steady-Unsaturated-Seepage.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Case-Studies/C.10-Steady-Unsaturated-Seepage.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id1">1 비교 기준 표시</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id2">2 번호와 입력 파일</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#id3">3 사례 목록</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.8-FSSI-Over-Constraint.html">C.8 FSSI Over-Constraint Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.10 Steady Unsaturated Seepage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1 모델과 재료</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2 비교 조건</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3 논문 기준 결과</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4 대표 최종 압력장</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5 입력 파일과 실행</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">6 보존 결과</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">7 참고문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.10 정상 불포화 침투해석의 수렴성과 계산효율</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-10">
+<span id="c10"></span><h1>C.10 정상 불포화 침투해석의 수렴성과 계산효율<a class="headerlink" href="#c-10" title="Link to this heading"></a></h1>
+<p><strong>적용 사례.</strong> 정상 불포화 침투 문제에서 접선 처리, 스텝 크기 제어 및 정상해에 접근하는 증분 방식을 비교한다. 조정래·김동찬·이두한의 「정상 불포화 침투해석을 위한 비선형 해법의 수렴성과 계산효율」 최종 원고와 2026-09-14 통합 결과를 기준으로 한다. 실험 비교 사례는 아니며, 아래 전수시험 수치는 당시 실행파일과 장비에서 얻은 논문 결과이다.</p>
+<section id="id1">
+<span id="_1"></span><h2>1 모델과 재료<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Paniconi and Putti(1994)의 문제를 바탕으로 폭과 높이가 각각 100 m인 정사각형을 모델링한다. 좌측에는 총수두 100 m를 적용하고, 상·하부는 무유량 경계, 우측은 잠재 침윤면(PSF)으로 둔다. 우측 10 m 영역은 주영역과 같은 수분특성곡선을 사용하고 포화투수계수만 C배로 지정한다.</p>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.10.1.png"><img alt="../_images/C.10.1.png" class="study-figure labelled-figure" src="media/C.10.1.png" style="width: 27.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.1</strong> Geometry and Boundary Conditions of the Steady Seepage Benchmark</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table C.10.1</strong> 정상 침투류 모델의 형상·재료·경계조건</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>조건</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>요소</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SC2D4</span></code>, 두께 1 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>요소망 계수 M</p></td>
+<td><p>1: <span class="math notranslate nohighlight">\(10\times10\)</span> 요소, 5: <span class="math notranslate nohighlight">\(50\times50\)</span> 요소</p></td>
+</tr>
+<tr class="row-even"><td><p>포화투수계수비 C</p></td>
+<td><p>1, 1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>주영역 포화투수계수</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-6}\)</span> m/s</p></td>
+</tr>
+<tr class="row-even"><td><p>물의 단위중량</p></td>
+<td><p>9810 N/m³</p></td>
+</tr>
+<tr class="row-odd"><td><p>잔류·포화 함수비</p></td>
+<td><p>0.05, 0.40</p></td>
+</tr>
+<tr class="row-even"><td><p>VGM <span class="math notranslate nohighlight">\(\alpha\)</span></p></td>
+<td><p>0.5, 1, 2, 5, 10 m⁻¹</p></td>
+</tr>
+<tr class="row-odd"><td><p>VGM n</p></td>
+<td><p>1.3, 1.5, 1.8, 2.2, 2.8</p></td>
+</tr>
+</tbody>
+</table>
+<p>입력의 <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;</span></code>는 수두 기준 <span class="math notranslate nohighlight">\(\alpha\)</span>이다. 압력 기준 재료에는 <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;/9810</span></code>으로 지정한다. <code class="docutils literal notranslate"><span class="pre">AirEntry=Relative,0.05</span></code>는 <span class="math notranslate nohighlight">\(n\le2\)</span>에서 적용되고 <span class="math notranslate nohighlight">\(n&gt;2\)</span>에서는 원 VGM 관계를 사용한다. 두 영역에서 M과 C를 바꿔도 동일한 형상과 경계조건을 유지한다. 저류계수는 재료에 지정되어 있지만 정상상태 평형에는 저류항이 없다.</p>
+</section>
+<section id="id2">
+<span id="_2"></span><h2>2 비교 조건<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>2개 요소망, 2개 투수계수비와 25개 VGM 조합으로 100개 모델 조건을 만든다. 각 조건에 9개 접선–스텝 크기 제어 조합과 4개 증분 방식을 적용하여 총 3,600건을 비교했다.</p>
+<p class="caption-above"><strong>Table C.10.2</strong> 접선 처리 및 증분 크기 제어 조합</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>접선 처리</p></th>
+<th class="head"><p>스텝 크기 제어</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Picard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>적응형 HNewton</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Newton</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code>, <code class="docutils literal notranslate"><span class="pre">ArmijoBack</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>적응형 HNewton의 입력은 <code class="docutils literal notranslate"><span class="pre">HNewton,0,0.2,0.3,0.1,1000</span></code>이다. <code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code>는 <code class="docutils literal notranslate"><span class="pre">0.01,0.65,10</span></code>, <code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code>은 <code class="docutils literal notranslate"><span class="pre">35,1E-9,1,0.5</span></code>를 사용한다. Newton의 <code class="docutils literal notranslate"><span class="pre">ArmijoBack</span></code>은 당시 기본 설정을 사용했다.</p>
+<p class="caption-above"><strong>Table C.10.3</strong> 증분 전략별 Steady 단계 입력</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>방식</p></th>
+<th class="head"><p>정상상태 Step dataline</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One: 단일 증분 직접해석</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,1,1,1,1,1000,Path=Load,OutFreq=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Load: 하중 연속화</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,0.1,1,0.01,0.1,1000,Path=Load,OutFreq=0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Auto-PTC: 의사시간 연속화</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,0.1,1,0.01,0.1,1000,Path=PTC,OutFreq=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Material: 재료 연속화</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto,0.1,1,0.01,0.1,1000,Path=Material,OutFreq=0</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>정상상태의 진행값은 물리시간이 아니다. 모든 방식이 최종 진행값 1에서 같은 정상상태 문제를 풀도록 구성한다. One은 최소·최대 진행 증분을 1로 고정하여 작은 증분으로 후퇴하지 않는다.</p>
+<p>논문 전수시험은 PARDISO를 사용해 4개 프로세스, 프로세스당 4개 스레드로 수행했다. 사례당 실행시간 상한은 180초, 증분당 평형반복 상한은 1,000회이다. 압력 보정량 허용값은 10 Pa로 고정하고, 초기 100회는 수렴추세 판정을 유예했다. 유량평형의 수용조건은 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[
+e_Q=\frac{|Q_{out}-Q_{in}|}{\max(Q_{in},Q_{out})}\le10^{-4}.
+\]</div>
+<p>PSF가 2-cycle을 보이면 전역 유량평형에 더해 절점별 유입량과 양압 위반을 검사한다. 2026-09-14에는 이 검사와 관련된 10건을 재실행하여 최종 원표에 반영했다.</p>
+</section>
+<section id="id3">
+<span id="_3"></span><h2>3 논문 기준 결과<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>3,600건 중 성공은 1,029건, 일반 실패는 2,456건, 시간초과는 115건이다. 각 접선–스텝 크기 제어 조합에는 동일한 400개 시도가 포함된다.</p>
+<p class="caption-above"><strong>Table C.10.4</strong> 접선 처리와 선탐색 방법별 수렴 건수</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>접선 처리</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">SchedRelax</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">RelaxBack</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">ArmijoBack</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Picard</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>340</p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>적응형 HNewton</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>288</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>77</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id9">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.10.2.png"><img alt="../_images/C.10.2.png" class="study-figure labelled-figure" src="media/C.10.2.png" style="width: 54em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.2</strong> Converged Cases for the Nine Tangent and Step-Control Combinations</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>계산시간은 Picard+SchedRelax과 비교 대상이 <strong>함께 수렴한 조건</strong>에서 비교한다. 적응형 HNewton+SchedRelax은 공통 277건에서 누적시간비 1.145, Newton+RelaxBack은 공통 103건에서 11.556이다. 두 비교의 공통 조건 집합은 서로 다르며, 실패·시간초과를 포함한 전체 실행시간의 비가 아니다.</p>
+<figure class="align-center" id="id10">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.10.3.png"><img alt="../_images/C.10.3.png" class="study-figure labelled-figure" src="media/C.10.3.png" style="width: 35em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.3</strong> Cumulative Wall-Time Ratios on the Common-Success Sets</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Picard+SchedRelax에서 각 증분 방식의 성공 수는 다음과 같다.</p>
+<p class="caption-above"><strong>Table C.10.5</strong> 증분 전략별 수렴 건수</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>One</p></th>
+<th class="head text-right"><p>Auto-Load</p></th>
+<th class="head text-right"><p>Auto-PTC</p></th>
+<th class="head text-right"><p>Auto-Material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>74/100</p></td>
+<td class="text-right"><p>90/100</p></td>
+<td class="text-right"><p>77/100</p></td>
+<td class="text-right"><p>99/100</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id11">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.10.4.png"><img alt="../_images/C.10.4.png" class="study-figure labelled-figure" src="media/C.10.4.png" style="width: 34.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.4</strong> Coverage of the Four Increment Strategies with Picard and Scheduled Relaxation</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>공통 수렴한 Picard+SchedRelax의 448개 경로쌍에서 PSF 활성집합이 일치했다. 압력장·통과유량 비교의 상세 수치는 <code class="docutils literal notranslate"><span class="pre">Result/results-endpoint-pair-summary.csv</span></code>와 <code class="docutils literal notranslate"><span class="pre">Result/results-endpoint-pair-outliers.csv</span></code>에 보존한다. 이 CSV는 다른 접선 처리의 비교도 포함하므로, 논문 비교에는 <code class="docutils literal notranslate"><span class="pre">TanReg=0</span></code>, <code class="docutils literal notranslate"><span class="pre">StepCtrl=SchedRelax</span></code>인 행을 사용한다. 작은 차이가 있다는 사실과 다른 정상해에 도달했다는 판단을 구분한다.</p>
+</section>
+<section id="id4">
+<span id="_4"></span><h2>4 대표 최종 압력장<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;=2</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;=1.8</span></code>에서 Auto-Material과 Picard+SchedRelax을 사용한 네 <span class="math notranslate nohighlight">\((M,C)\)</span> 조건의 결과이다. 검은 등치선은 압력수두 0, 우측의 점은 압력고정 PSF 절점이다. 이 결과는 압력 기준 재료식을 사용해 구한 최종 절점값에서 직접 그렸다.</p>
+<figure class="align-center" id="id12">
+<a class="study-figure labelled-figure reference internal image-reference" href="media/C.10.5.png"><img alt="../_images/C.10.5.png" class="study-figure labelled-figure" src="media/C.10.5.png" style="width: 51.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.10.5</strong> Representative Pressure-Head Fields and Active Seepage-Face Nodes</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>본 문제 계열에서는 Picard+SchedRelax을 기본 비교 조합으로 사용하고, 수렴이 어려운 조건에는 Material continuation을 적용하는 것이 효과적이었다. 이 결론은 시험한 재료·요소망·경계조건의 범위에 해당한다.</p>
+</section>
+<section id="id5">
+<span id="_5"></span><h2>5 입력 파일과 실행<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>설치 폴더의 <code class="docutils literal notranslate"><span class="pre">Examples/C.10</span> <span class="pre">Steady</span> <span class="pre">Unsaturated</span> <span class="pre">Seepage/</span></code>에 입력이 있다. 입력을 별도 작업 폴더로 복사한 뒤 <code class="docutils literal notranslate"><span class="pre">hfAnalyzer</span></code>를 실행한다. <a class="reference external" href="../hfAnalyzer/3.1-Running.html">hfAnalyzer 실행 안내</a>에 따라 PATH를 설정한다.</p>
+<p class="caption-above"><strong>Table C.10.6</strong> 증분 전략과 접선 방법별 예제 입력 파일</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>방식</p></th>
+<th class="head"><p>Picard</p></th>
+<th class="head"><p>적응형 HNewton</p></th>
+<th class="head"><p>Newton</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-newton.inp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load-newton.inp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Auto-PTC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ptc-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ptc-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ptc-newton.inp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto-Material</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material-picard.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material-hnewton.inp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material-newton.inp</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>12개 입력은 모두 독립적으로 실행된다. 기본 조건은 <code class="docutils literal notranslate"><span class="pre">&lt;M&gt;=1</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;C&gt;=1</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;aVG&gt;=0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;=1.5</span></code>이다. Picard와 HNewton의 기본 스텝 크기 제어는 SchedRelax, Newton은 RelaxBack이다. 대표 최종 압력장의 조건은 파라미터로 지정한다.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer material-picard.inp
+hfAnalyzer material-picard.inp -p <span class="s2">"&lt;M&gt;=5,&lt;C&gt;=1000,&lt;aVG&gt;=2,&lt;n&gt;=1.8"</span> -o representative-M5-C1000
+hfAnalyzer load-newton.inp -p <span class="s2">"&lt;StepCtrl&gt;={ArmijoBack}"</span>
+</pre></div>
+</div>
+<p>다른 재료·해법을 비교할 때는 실행별 작업 폴더를 구분한다. <code class="docutils literal notranslate"><span class="pre">*Print</span></code>는 입력별 이름의 절점 결과 CSV를 작업 폴더에 쓰므로, 같은 입력을 같은 폴더에서 다시 실행하면 이전 CSV를 덮어쓴다. <code class="docutils literal notranslate"><span class="pre">-o</span></code>는 HDB 등의 결과 이름을 바꾸며 <code class="docutils literal notranslate"><span class="pre">*Print,</span> <span class="pre">File=...</span></code>의 이름은 바꾸지 않는다.</p>
+</section>
+<section id="id6">
+<span id="_6"></span><h2>6 보존 결과<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Result/seepage-final-results.xlsx</span></code>에는 전체 집계, 3,600건 원표, 경로쌍 비교 및 대표 네 조건의 절점 결과가 있다. <code class="docutils literal notranslate"><span class="pre">Result/case-results.csv</span></code>는 원래 통합 원표를 그대로 보존한 파일이며, <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code>에는 실행 출처와 해시가 있다. <code class="docutils literal notranslate"><span class="pre">Result/grids/</span></code>의 144개 SVG는 조건별 25재료의 성공·실패·시간초과를 보여준다.</p>
+<p>예제에는 <code class="docutils literal notranslate"><span class="pre">hdb/rst/chk/log</span></code>와 전체 원시 압력장 파일을 보관하지 않는다. 원표의 <code class="docutils literal notranslate"><span class="pre">field_file</span></code>과 <code class="docutils literal notranslate"><span class="pre">output</span></code> 열은 당시 원자료의 식별 경로이며 현재 파일 링크가 아니다. 대표 압력장은 <code class="docutils literal notranslate"><span class="pre">representative-fields.csv</span></code>로 재생성할 수 있고, 전체 경로쌍 압력장 비교를 새로 계산하려면 해석을 다시 수행해야 한다. 현재 실행파일로 얻은 결과와 실행시간은 논문의 보존 결과와 구분해서 비교한다.</p>
+</section>
+<section id="id7">
+<span id="_7"></span><h2>7 참고문헌<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>조정래·김동찬·이두한, 「정상 불포화 침투해석을 위한 비선형 해법의 수렴성과 계산효율」, 최종 원고. 보존 결과 기준일: 2026-09-14.</p></li>
+<li><p>Paniconi, C., Putti, M. (1994), A Comparison of Picard and Newton Iteration in the Numerical Solution of Multidimensional Variably Saturated Flow Problems, Water Resources Research, 30(12), 3357–3374.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.9-FSSI-Rectangular-Tank.html" class="btn btn-neutral float-left" title="C.9 유연한 지반 위 직사각형 액체저장탱크의 지진 응답" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.11-Cable-Stayed-Footbridge.html" class="btn btn-neutral float-right" title="C.11 보도사장교의 보행·도약 진동과 동조질량감쇠기의 효과" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

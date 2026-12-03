@@ -1,0 +1,800 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-28 Model Updating &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/Theory/TM-28.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e5311415"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=afa94a99"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="TM-29 Seepage" href="TM-29.html" />
+    <link rel="prev" title="TM-27 Soil-Structure Interaction" href="TM-27.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="en" href="../en/Theory/TM-28.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../en/Theory/TM-28.html">English</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">시작하기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-10.html">TM-10 Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-28 Model Updating</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#static-model-updating">28.1 Static Model Updating</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-updating-using-modal-measurement">28.2 Model Updating Using Modal Measurement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">28.2.1 이론</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modal-pairing-scaling">28.2.2 Modal Pairing/Scaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">28.2.3 이종센서에 대한 고려 사항</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">28.2.4 설계 변수와 시스템 행렬 미분</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bayesian-model-updating-using-modal-measurement">28.3 Bayesian Model Updating Using Modal Measurement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">28.3.1 베이즈 정리 및 확률 분포</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bayesian-model-updating">28.3.2 Bayesian Model Updating</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#deformed-shape-estimation">28.4 Deformed Shape Estimation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">28.5 참고 문헌</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">이론 매뉴얼</a></li>
+      <li class="breadcrumb-item active">TM-28 Model Updating</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-28-model-updating">
+<h1>TM-28 Model Updating<a class="headerlink" href="#tm-28-model-updating" title="Link to this heading"></a></h1>
+<!-- DOCX: TM-28 모델업데이트.docx | LastWriteTimeUtc: 2026-12-03T06:51:35.396504Z -->
+<section id="static-model-updating">
+<span id="281-static-model-updating"></span><h2>28.1 Static Model Updating<a class="headerlink" href="#static-model-updating" title="Link to this heading"></a></h2>
+<p>주어진 하중에 대해 임의 측정점에서 계측된 정적 데이터를 통해 선형 탄성계의 물성치를 결정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{z}^{\mathbf{*}} = \left( \mathbf{\epsilon}^{*},\mathbf{u}^{*} \right) \leftrightarrow \ \mathbf{z(\theta)} = (\mathbf{\epsilon(\theta)},\mathbf{u(\theta)})
+
+\]</div><span class="equation-number">(28.1)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{z}^{*}\)</span>는 센서에서 측정된 물리량이고, <span class="math notranslate nohighlight">\(\mathbf{\epsilon}^{*}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{u}^{*}\)</span>는 각각 측정된 변형률 및 변위이다. <span class="math notranslate nohighlight">\(\mathbf{z = z(\theta)}\)</span>는 설치된 센서와 동일한 위치에서의 해석모델에서 계산되는 물리량을 의미하고, 탄성계수, 받침 스프링 상수 등과 같이 모델에서 결정하고자하는 설계변수(design variable) <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>의 함수이다. 해석 모델에서 센서의 물리량은 센서 특성에 따라 다음과 같이 자유도에 대한 변위의 변환으로 구할 수 있다고 가정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{z}(\mathbf{\theta}) = \mathbf{Td}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.2)</span></div>
+<p>예를 들어 변형률 센서의 경우 <span class="math notranslate nohighlight">\(\mathbf{\epsilon}(\mathbf{\theta}) = \mathbf{Bd}(\mathbf{\theta})\)</span>, 변위센서의 경우 <span class="math notranslate nohighlight">\(\mathbf{u}(\mathbf{\theta}) = \mathbf{Nd}(\mathbf{\theta})\)</span> 형태이다. <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>는 해석 모델의 자유도에서의 변위벡터이고, <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>와 N은 측정점 위치의 변형률과 변위에 대한 기여분을 나타낸 행렬로 설계변수와 무관하다.</p>
+<p>설계변수를 결정하기 위해 다음과 같이 최소화 문제를 구성할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}) \right\|
+
+\]</div><span class="equation-number">(28.3)</span></div>
+<p>최소화 문제를 풀기 위해 잔차를 정의하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.4)</span></div>
+<p>Newton 법 적용하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{k + 1}\mathbf{\ } = \mathbf{r}^{k}\mathbf{+}\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = 0} \rightarrow \frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = -}\mathbf{r}^{k} \rightarrow \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}d\mathbf{\theta =}\mathbf{r}^{k}
+
+\]</div><span class="equation-number">(28.5)</span></div>
+<p>따라서 다음 과정을 통해 해를 구할 수 있다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>compute r, <span class="math notranslate nohighlight">&#92;(\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}&#92;)</span></li><li>solve <span class="math notranslate nohighlight">&#92;(\frac{d\mathbf{z}}{d\mathbf{\theta}}d\mathbf{\theta} = \mathbf{r}&#92;)</span> as least square sense</li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta\ }&#92;)</span>~ 0</li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta\  = \ \theta +}d\mathbf{\theta}&#92;)</span></li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Table 28.1</strong> Newton iteration for static model updating</p>
+<p>Newton 법을 적용하기 위해서는 설계변수 <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>에 대한 미분이 필요하다. 다시 쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=}\mathbf{T}\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}
+
+\]</div><span class="equation-number">(28.6)</span></div>
+<p>한편 선형계의 평형방정식은</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K(\theta)d(\theta)}\mathbf{=}\mathbf{R}
+
+\]</div><span class="equation-number">(28.7)</span></div>
+<p>이므로 설계변수에 대해 미분하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{K}}{\partial\mathbf{\theta}}\mathbf{d + K}\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}\mathbf{= 0}
+
+\]</div><span class="equation-number">(28.8)</span></div>
+<p>따라서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}\mathbf{= -}\mathbf{K}^{- 1}\frac{\partial\mathbf{K}}{\partial\mathbf{\theta}}\mathbf{d}
+
+\]</div><span class="equation-number">(28.9)</span></div>
+<p>이제 설계변수에 대한 미분을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=}\mathbf{T}\frac{\partial\mathbf{d}}{\partial\mathbf{\theta}}\mathbf{= -}\mathbf{T}\mathbf{K}^{- 1}\frac{\partial\mathbf{K}}{\partial\mathbf{\theta}}\mathbf{d}
+
+\]</div><span class="equation-number">(28.10)</span></div>
+<p>또는</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{z}}{\partial\theta_{j}}\mathbf{=}\mathbf{T}\frac{\partial\mathbf{d}}{\partial\theta_{j}}\mathbf{= -}\mathbf{T}\mathbf{K}^{- 1}\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{d}
+
+\]</div><span class="equation-number">(28.11)</span></div>
+<p>설계변수 <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>는 요소의 탄성계수 등과 같이 선형 모델 가정을 위반하지 않는 한도내에서 결정할 수 있다. 구현의 편의상 이러한 물리량을 직접 설계변수로 가정하기 보다는 기준값으로부터의 비를 설계변수로 잡는 것이 좋다. 또한 물리적인 의미를 유지하기 위해서 0보다 큰 값이어야 한다. 본 연구에서는 강성비의 제곱근을 설계변수로 설정하였다. 예를 들어<span class="math notranslate nohighlight">\(\ j\)</span>번째 설계변수 <span class="math notranslate nohighlight">\(\theta_{j}\)</span>가 강성비를 대상으로 설정했다면 <span class="math notranslate nohighlight">\(\theta_{j}^{2}E_{0}\)</span>이 모델업데이팅이 모델업데이팅 결과에 의해 계산되는 탄성계수이다. 질량비인 경우 <span class="math notranslate nohighlight">\(\theta_{j}^{2}\rho_{0}\)</span> 이다. 여기에서 <span class="math notranslate nohighlight">\(E_{0}\)</span> 및 <span class="math notranslate nohighlight">\(\rho_{0}\)</span>는 기준값으로 설정된 탄성계수이다. 시스템 행렬의 미분은 <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{=}2\theta_{j}\mathbf{K}_{0}\)</span>등과 같이 계산된다. 예기에서 <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span> 는 <span class="math notranslate nohighlight">\(E_{0}\)</span>를 기준으로 계산된 강성행렬이다.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;(z^{*} = \begin{bmatrix} \mathbf{\epsilon}^{*} &amp; \mathbf{u}^{*} \end{bmatrix}^{T}&#92;)</span></p>
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{1}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K},\ \mathbf{R},\ \frac{\partial\mathbf{K}}{\partial\theta_{j}}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{d}&#92;)</span> by solving the linear system <span class="math notranslate nohighlight">&#92;(\mathbf{Kd} = \mathbf{R}&#92;)</span></li><li>Compute<div class="math notranslate nohighlight">&#92;[\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}),\quad \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}} = -\mathbf{T}\mathbf{K}^{-1}\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{d}&#92;]</div></li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta},\ \mathbf{r} \sim 0&#92;)</span></li><li>solve <span class="math notranslate nohighlight">&#92;(\frac{d\mathbf{z}}{d\mathbf{\theta}}d\mathbf{\theta} = \mathbf{r}&#92;)</span></li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{\theta} + d\mathbf{\theta}&#92;)</span></li></ol>end do</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 28.1</strong> Model Updating Algorithm</p>
+<p>수렴성 검토는 다음식을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\left| \mathbf{\theta}^{i} - \mathbf{\theta}^{i - 1} \right|}{1 + |\mathbf{\theta}^{i - 1}|} &lt; \epsilon_{d},\ \ and\ \frac{\left| J^{i} - J^{i - 1} \right|}{1 + |J^{i - 1}|} &lt; \epsilon_{f},\ where\ J = ||\mathbf{r}||
+
+\]</div><span class="equation-number">(28.12)</span></div>
+<p>디폴트 허용치는 <span class="math notranslate nohighlight">\(\epsilon_{d}\)</span> = <span class="math notranslate nohighlight">\(\epsilon_{f}\)</span> = 1E-8 이다.</p>
+</section>
+<section id="model-updating-using-modal-measurement">
+<span id="282-model-updating-using-modal-measurement"></span><h2>28.2 Model Updating Using Modal Measurement<a class="headerlink" href="#model-updating-using-modal-measurement" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="2821"></span><h3>28.2.1 이론<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>하중을 모르는 상태에서 임의 측정점에서 계측된 동적 데이터에 대한 modal idenfication 결과가 존재한다고 가정할 때, 이를 통해 선형 탄성계의 물성치를 결정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \ \lambda_{i}^{*}\ ,\xi_{i}^{*},\mathbf{u}_{i}^{*} \right)\  \leftrightarrow \ \left( \ \lambda_{i}(\mathbf{\theta})\ ,\xi_{i}(\mathbf{\theta}),\mathbf{u}_{i}(\mathbf{\theta}) \right)
+
+\]</div><span class="equation-number">(28.13)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\lambda_{i}\)</span>, <span class="math notranslate nohighlight">\(\xi_{i}\)</span>는 고유치와 등가감쇠비이고, , <span class="math notranslate nohighlight">\(\mathbf{u}_{i}\)</span>는 센서에서 측정하는 물리량에 대한 고유벡터이다. 아래 첨자 i는 모드번호이다. 위첨자 *는 계측값을 의미하며 modal idenficaiton 결과로부터 유도된 값을 의미하며, 위첨자 없는 경우 해석모델에서 결정되는 값이다. <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>는 탄성계수, 밀도 등과 같이 모델에서 결정하고자하는 설계변수(design variable)이다. 해석 모델에 대한 센서 측정 물리량에 대한 고유벡터는 센서 특성에 따라 다음과 같이 자유도에 대한 고유벡터의 변환으로 구할 수 있다고 가정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{i}(\mathbf{\theta}) = \mathbf{T}\mathbf{\phi}_{i}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.14)</span></div>
+<p>예를 들어 변형률 센서의 경우 <span class="math notranslate nohighlight">\(\mathbf{\epsilon}_{i}(\mathbf{\theta}) = \mathbf{B}\mathbf{\phi}_{i}(\mathbf{\theta})\)</span>, 가속도 센서의 경우 <span class="math notranslate nohighlight">\(\mathbf{a}_{i}(\mathbf{\theta}) = \mathbf{N}\mathbf{\phi}_{i}(\mathbf{\theta})\)</span> 형태이며, <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span>는 해석 모델에서 구할 수 있는 자유도에 대한 고유벡터이다.</p>
+<p>설계변수를 결정하기 위해 다음과 같이 감쇠비를 제외한 고유치와 고유모드에 대한 최소화 문제를 구성할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}) \right\|,\ where\ \ \mathbf{z =}\begin{bmatrix} \lambda_{i} \\ \mathbf{u}_{i} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.15)</span></div>
+<p>최소화 문제를 풀기 위해 잔차를 정의하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta})
+
+\]</div><span class="equation-number">(28.16)</span></div>
+<p>Newton 법 적용하면 다음과 같은 반복단계의 식을 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r}^{k + 1}\mathbf{\ } = \mathbf{r}^{k}\mathbf{+}\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = 0} \rightarrow \frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}d\mathbf{\theta = -}\mathbf{r}^{k} \rightarrow \mathbf{G}d\mathbf{\theta =}\mathbf{r}^{k}\mathbf{,}\ where\mathbf{\ }\mathbf{G} = \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}
+
+\]</div><span class="equation-number">(28.17)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{G}d\mathbf{\theta =}\mathbf{r}^{k}\)</span> 등의 식은 최소제곱식 개념으로 쓴 것으로 엄밀하게는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{G\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{r}}^{k}
+
+\]</div><span class="equation-number">(28.18)</span></div>
+<p>따라서 다음 과정을 통해 해를 구할 수 있다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>compute r, G</li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta\ }&#92;)</span>~ 0</li><li>solve <span class="math notranslate nohighlight">&#92;(\mathbf{G}d\mathbf{\theta} = \mathbf{r}&#92;)</span> as least square sense (i.e. <span class="math notranslate nohighlight">&#92;(\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{G\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{r}}^{k}\mathbf{)}&#92;)</span></li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta\  = \ \theta +}d\mathbf{\theta}&#92;)</span></li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Table 28.2</strong> Iteration for modal model updating</p>
+<p>가중치를 도입하는 경우 (28.15)의 최소화 문제는 다음과 같이 변경된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}{f\left( \mathbf{\theta} \right)\mathbf{=}\mathbf{r}^{\mathbf{T}}\mathbf{Wr}},\ where\ \ \mathbf{r} = \mathbf{z}^{*} - \mathbf{z}\left( \mathbf{\theta} \right)
+
+\]</div><span class="equation-number">(28.19)</span></div>
+<p>가중치 행렬은 대각행렬로서 단위행렬이면 위식은 (28.15)과 동일하다. 위식이 최소화되기위해서 한번 미분하면 0이 되어야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial f}{\partial\mathbf{\theta}}\mathbf{=}\frac{\partial\mathbf{r}^{\mathbf{T}}}{\partial\mathbf{\theta}}\mathbf{Wr +}\mathbf{r}^{\mathbf{T}}\mathbf{W}\frac{\partial\mathbf{r}}{\partial\mathbf{\theta}}\mathbf{= 0\ }
+
+\]</div><span class="equation-number">(28.20)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{W}\)</span>가 대각 행렬이고, <span class="math notranslate nohighlight">\(\mathbf{G} = \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=} - \frac{\partial r}{\partial\mathbf{\theta}}\)</span>을 도입하여 정리하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}^{T}\mathbf{Wr = 0\ }
+
+\]</div><span class="equation-number">(28.21)</span></div>
+<p>Newton 법 적용시 반복단계의 식은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{WG\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{Wr}}^{k}
+
+\]</div><span class="equation-number">(28.22)</span></div>
+<p>수렴성 문제를 해결하기 위해 정규화(regularization)를 도입하면 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\lbrack}\mathbf{G}^{T}\mathbf{WG +}\lambda^{2}\mathbf{W}_{\theta}\mathbf{\rbrack}d\mathbf{\theta =}{\mathbf{G}^{T}\mathbf{Wr}}^{k}
+
+\]</div><span class="equation-number">(28.23)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\lambda\)</span>와 <span class="math notranslate nohighlight">\(\ \mathbf{W}_{\theta}\)</span> 정규화에 사용되는 penalty parameter와 가중치 행렬이다. <span class="math notranslate nohighlight">\(\mathbf{W}_{\theta}\)</span>는 반복단계마다 계산되는 값이며 (28.23)는 반복단계를 대상으로 다음과 같은 최소화 문제를 적용한 것과 동일하다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}{f\left( \mathbf{\theta} \right)\mathbf{=}\mathbf{r}^{\mathbf{T}}\mathbf{Wr}} + \lambda^{2}d\mathbf{\theta}^{T}\mathbf{W}_{\theta}d\mathbf{\theta},\ where\ \ d\mathbf{\theta} = \mathbf{\theta -}\mathbf{\theta}^{k}
+
+\]</div><span class="equation-number">(28.24)</span></div>
+<p>가중치 행렬 <span class="math notranslate nohighlight">\(\mathbf{W =}diag\mathbf{\lbrack}\mathbf{W}_{\lambda_{i}}\mathbf{,}\mathbf{W}_{\mathbf{u}_{\mathbf{i}}}\mathbf{\rbrack}\)</span> 는 다음과 같이 결정할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+W_{\lambda_{i}}\mathbf{=}\frac{1}{\lambda_{i}^{2}},\ \mathbf{W}_{\mathbf{u}_{\mathbf{i}}}\mathbf{=}\frac{c}{\mathbf{u}_{i}^{T}\mathbf{u}_{i}}\mathbf{I}
+
+\]</div><span class="equation-number">(28.25)</span></div>
+<p>정규화는 사용하는 경우 <span class="math notranslate nohighlight">\(\lambda\)</span>는 보통 0, 0.3 사이의 값이다. <span class="math notranslate nohighlight">\(\mathbf{W}_{\theta}\)</span>는 다음과 같이 결정한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{W}_{\theta} = \frac{mean\left( \mathbf{\Gamma} \right)}{mean\left( \mathbf{\Gamma}^{- 1} \right)}diag\left( \mathbf{\Gamma}^{- 1} \right)\mathbf{=}\frac{\sum_{}^{}\Gamma_{i}}{\sum_{}^{}{1\mathbf{/}\Gamma_{i}}}diag\left( \frac{1}{\Gamma_{i}} \right)
+
+\]</div><span class="equation-number">(28.26)</span></div>
+<p>여기에서 벡터 <span class="math notranslate nohighlight">\(\mathbf{\Gamma}\)</span>는 <span class="math notranslate nohighlight">\(\mathbf{G}^{T}\mathbf{WG}\)</span> 행렬의 대각 성분으로 구성되는 벡터이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\Gamma =}diag\mathbf{(}\mathbf{G}^{T}\mathbf{WG}\mathbf{)}
+
+\]</div><span class="equation-number">(28.27)</span></div>
+<p>Newton 법을 적용하기 위해서는 설계변수 <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>에 대한 미분이 필요하다. 다시 쓰면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{G}\mathbf{=}\frac{\partial\mathbf{z}}{\partial\mathbf{\theta}}\mathbf{=}\begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \frac{\partial\mathbf{u}_{i}}{\partial\mathbf{\theta}} \end{bmatrix}\mathbf{=}\begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \mathbf{T}\frac{\partial\mathbf{\phi}_{i}}{\partial\mathbf{\theta}} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.28)</span></div>
+<p>Left eigenvector와 right eigenvector가 동일하고(M과 K가 symmetric), 고유벡터 <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span>는 질량행렬에 대해 정규화된 고유벡터(<span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}^{T}\mathbf{M}\mathbf{\phi}_{j}^{T} = 1,\ iff\ i = j\)</span>)라고 가정하면 다음과 같이 각각이 미분을 구할 수 있다.</p>
+<p>고유치에 대한 미분은 다음과 같이 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\lambda_{i}}{\partial\theta_{j}}\mathbf{=}\mathbf{\phi}_{i}^{T}\left( \frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{-}\lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}} \right)\mathbf{\phi}_{i}
+
+\]</div><span class="equation-number">(28.29)</span></div>
+<p>고유벡터에 대한 미분은 다음과 같이 구할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathbf{\phi}_{i}}{\partial\theta_{j}}\mathbf{=}\mathbf{x}_{ij}\mathbf{+}c_{ij}\mathbf{\phi}_{i}
+
+\]</div><span class="equation-number">(28.30)</span></div>
+<p>여기에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{F}_{i}\mathbf{x}_{ij}\mathbf{=}\mathbf{h}_{ij},\ where\ \ \mathbf{F}_{i} = \mathbf{K}\mathbf{-}\lambda_{i}\mathbf{M}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{h}_{ij}\mathbf{= -}\left\lbrack \frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{-}\lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{-}\frac{\partial\lambda_{i}}{\partial\theta_{j}}\mathbf{M} \right\rbrack\mathbf{\phi}_{i}&#92;)</span></td>
+<td class="equation-number">(28.31)</td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(c_{ij}\mathbf{= -}\mathbf{\phi}_{i}^{T}\mathbf{M}\mathbf{x}_{ij} - \frac{1}{2}\mathbf{\phi}_{i}^{T}\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{\phi}_{i}&#92;)</span></td>
+<td class="equation-number">(28.32)</td>
+</tr>
+</table>
+</div><p>위에서 <span class="math notranslate nohighlight">\(\mathbf{F}_{i}\)</span>의 역행렬은 구할 수 없다. 따라서 <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span>의 절대값 최대가 되는 위치를 기준 <span class="math notranslate nohighlight">\(\mathbf{x}_{ij}\)</span>의 대응 항이 0이 되는 구속조건을 부과한다. 수식으로 표현할 경우 <span class="math notranslate nohighlight">\(x_{ij(2)}\mathbf{=}0\)</span>의 조건을 부과하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{F}_{i(11)} &amp; \mathbf{0} &amp; \mathbf{F}_{i(13)} \\ \mathbf{0} &amp; 1 &amp; \mathbf{0} \\ \mathbf{F}_{i(31)} &amp; \mathbf{0} &amp; \mathbf{F}_{i(33)} \end{bmatrix}\begin{bmatrix} \mathbf{x}_{ij(1)} \\ x_{ij(2)} \\ \mathbf{x}_{ij(1)} \end{bmatrix}\mathbf{=}\begin{bmatrix} \mathbf{h}_{ij(1)} \\ 0 \\ \mathbf{h}_{ij(3)} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.33)</span></div>
+</section>
+<section id="modal-pairing-scaling">
+<span id="2822-modal-pairingscaling"></span><h3>28.2.2 Modal Pairing/Scaling<a class="headerlink" href="#modal-pairing-scaling" title="Link to this heading"></a></h3>
+<p>실제 모델업데이팅을 수행하기 위해서는 계측 데이터 모드와 비교할 해석 모드를 선택하는 modal pairing, modal scaling 과정이 필요하다. 여기에서는 MSF(Modal Scaling Factor)와 MAC(Mode Assurance Criteria)를 이용한다. 두개의 실수 모드 벡터 <span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span>, <span class="math notranslate nohighlight">\(,\mathbf{\phi}_{j}\)</span>에 대해 다음과 같이 정의된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+MSF\left( \mathbf{\phi}_{i},\mathbf{\phi}_{j} \right) = \frac{\mathbf{\phi}_{i}^{T}\mathbf{\phi}_{j}}{\mathbf{\phi}_{j}^{T}\mathbf{\phi}_{j}} = \frac{\left\| \mathbf{\phi}_{i} \right\|\cos\theta}{\left\| \mathbf{\phi}_{j} \right\|}
+
+\]</div><span class="equation-number">(28.34)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+MAC\left( \mathbf{\phi}_{i},\mathbf{\phi}_{j} \right) = \frac{\mathbf{\phi}_{i}^{T}\mathbf{\phi}_{j}}{\mathbf{\phi}_{j}^{T}\mathbf{\phi}_{j}} \cdot \frac{\mathbf{\phi}_{j}^{T}\mathbf{\phi}_{i}}{\mathbf{\phi}_{i}^{T}\mathbf{\phi}_{i}} = MSF\left( \mathbf{\phi}_{i},\mathbf{\phi}_{j} \right) \cdot MSF\left( \mathbf{\phi}_{j},\mathbf{\phi}_{i} \right) = \cos^{2}\theta
+
+\]</div><span class="equation-number">(28.35)</span></div>
+<p>물리적으로 MSF는 한 모드 벡터(<span class="math notranslate nohighlight">\(\mathbf{\phi}_{i}\)</span>)가 기준이 되는 모드벡트(<span class="math notranslate nohighlight">\(\mathbf{\phi}_{j}\)</span>)로 투영되었을 때의 크기 비이다. 따라서 두 모드간의 스케일링에 흔히 사용된다. MAC은 두 모드의 차이를 나타내는 지표로 사용된다( [0, 1] 사이의 값이며 1이면 일치). MSF 대신 모드 비교에 사용되는 이유는 복소 모드 벡터를 확장할 경우 MSF는 복소수인 반면 MAC은 항상 실수이다.</p>
+<p>계측 모드 <span class="math notranslate nohighlight">\(\mathbf{u}_{i}^{*}\)</span>에 대응하는 <span class="math notranslate nohighlight">\(\mathbf{u}_{i}(\mathbf{\theta})\)</span>를 선택하는 modal pairing은 MAC을 통해 이루어진다. 계측 모드 개수를 m, 해석 모드 개수를 n이라고 하면 다음의 알고리즘을 통해 modal pairing을 수행할 수 있다.</p>
+<div class="tm-algorithm">
+<ol>
+<li>do i = 1,…,m<ol><li>Compute <span class="math notranslate nohighlight">&#92;(MAC_{j} = MAC(\mathbf{u}_{j},\mathbf{u}_{i}^{*})&#92;)</span> for <span class="math notranslate nohighlight">&#92;(j = 1,\ldots,n&#92;)</span></li><li>Take <span class="math notranslate nohighlight">&#92;(\mathbf{u}_{i}&#92;)</span> for lowest i in range of maximum MAC within 1% tolerance, except already taken mode.</li></ol></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 28.2</strong> Mode Pairing Algorithm</p>
+<p>Modal scaling은 계측 모드와 해석 모드간의 스케일을 의미한다. Mode pairing을 완료한 후 두 모드는 MSF를 통해 스케일링을 수행한다. 이를 위해서 다음과 같이 최소화 함수를 재정의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r =}\mathbf{z}^{*} - \mathbf{z}\left( \mathbf{\theta} \right) = \begin{bmatrix} \lambda_{i}^{*} \\ {s_{i}\mathbf{u}}_{i}^{*} \end{bmatrix}\mathbf{-}\begin{bmatrix} \lambda_{i} \\ \mathbf{u}_{i} \end{bmatrix}\mathbf{,\ }where\mathbf{\ }s_{i} = MSF(\mathbf{u}_{i},\mathbf{u}_{i}^{*})
+
+\]</div><span class="equation-number">(28.36)</span></div>
+<figure class="align-center" id="id6">
+<img alt="../_images/image00125.png" src="media/TM-28/image001.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 28.3</strong> Modal pairing and scaling procedure</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>다음은 지금까지의 논의를 정리한 모델업데이팅 알고리즘을 나타낸 것이다.</p>
+<div class="tm-algorithm">
+<p>Given: <span class="math notranslate nohighlight">&#92;((\lambda_{i}^{*},\ \mathbf{u}_{i}^{*})&#92;)</span></p>
+<ol>
+<li>assume <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{1}&#92;)</span></li>
+<li>do iter = 1,maxIter<ol><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{M},\ \mathbf{K},\ \frac{\partial\mathbf{M}}{\partial\theta_{j}},\ \frac{\partial\mathbf{K}}{\partial\theta_{j}}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;((\lambda_{i},\ \mathbf{\phi}_{i})&#92;)</span> by solving the eigensystem <span class="math notranslate nohighlight">&#92;((\mathbf{K} - \lambda\mathbf{M})\mathbf{\phi} = \mathbf{0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{u}_{i} = \mathbf{T}\mathbf{\phi}_{i}&#92;)</span></li><li>Modal Pairing <span class="math notranslate nohighlight">&#92;(\mathbf{u}_{i}^{*} \leftrightarrow \mathbf{u}_{i}(\mathbf{\theta})&#92;)</span> by <span class="math notranslate nohighlight">&#92;(MAC(\mathbf{u}_{j},\mathbf{u}_{i}^{*})&#92;)</span></li><li>Set scaling factor <span class="math notranslate nohighlight">&#92;(s_{i} = MSF(\mathbf{u}_{i},\mathbf{u}_{i}^{*})&#92;)</span></li><li>Compute<div class="math notranslate nohighlight">&#92;[\mathbf{r} = \mathbf{z}^{*} - \mathbf{z}(\mathbf{\theta}) = \begin{bmatrix} \lambda_{i}^{*} \\ s_{i}\mathbf{u}_{i}^{*} \end{bmatrix} - \begin{bmatrix} \lambda_{i} \\ \mathbf{u}_{i} \end{bmatrix},\quad \mathbf{G} = \frac{\partial\mathbf{z}}{\partial\mathbf{\theta}} = \begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \frac{\partial\mathbf{u}_{i}}{\partial\mathbf{\theta}} \end{bmatrix} = \begin{bmatrix} \frac{\partial\lambda_{i}}{\partial\mathbf{\theta}} \\ \mathbf{T}\frac{\partial\mathbf{\phi}_{i}}{\partial\mathbf{\theta}} \end{bmatrix}&#92;]</div><div class="math notranslate nohighlight">&#92;[\text{where}\quad \frac{\partial\lambda_{i}}{\partial\theta_{j}} = \mathbf{\phi}_{i}^{T}\left( \frac{\partial\mathbf{K}}{\partial\theta_{j}} - \lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}} \right)\mathbf{\phi}_{i},\quad \frac{\partial\mathbf{\phi}_{i}}{\partial\theta_{j}} = \mathbf{x}_{ij} + c_{ij}\mathbf{\phi}_{i}&#92;]</div><div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;\mathbf{x}_{ij}:\ \mathbf{F}_{i}\mathbf{x}_{ij} = \mathbf{h}_{ij},\quad \text{where}\quad \mathbf{F}_{i} = \mathbf{K} - \lambda_{i}\mathbf{M},\quad \mathbf{h}_{ij} = -\left[ \frac{\partial\mathbf{K}}{\partial\theta_{j}} - \lambda_{i}\frac{\partial\mathbf{M}}{\partial\theta_{j}} - \frac{\partial\lambda_{i}}{\partial\theta_{j}}\mathbf{M} \right]\mathbf{\phi}_{i} \\ &amp;c_{ij}:\ c_{ij} = -\mathbf{\phi}_{i}^{T}\mathbf{M}\mathbf{x}_{ij} - \frac{1}{2}\mathbf{\phi}_{i}^{T}\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{\phi}_{i} \end{aligned}&#92;]</div></li><li>check convergency, if <span class="math notranslate nohighlight">&#92;(d\mathbf{\theta},\ \mathbf{r} \sim 0&#92;)</span></li><li>solve<div class="math notranslate nohighlight">&#92;[\mathbf{G}d\mathbf{\theta} = \mathbf{r}\quad (\text{i.e.}\ [\mathbf{G}^{T}\mathbf{G}]d\mathbf{\theta} = \mathbf{G}^{T}\mathbf{r})\quad \text{or}\quad [\mathbf{G}^{T}\mathbf{W}\mathbf{G} + \lambda^{2}\mathbf{W}_{\theta}]d\mathbf{\theta} = \mathbf{G}^{T}\mathbf{W}\mathbf{r}&#92;]</div></li><li>update <span class="math notranslate nohighlight">&#92;(\mathbf{\theta} = \mathbf{\theta} + d\mathbf{\theta}&#92;)</span></li></ol>end do</li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 28.4</strong> Model Updating Algorithm</p>
+<p>수렴성 검토는 다음식을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\left| \mathbf{\theta}^{i} - \mathbf{\theta}^{i - 1} \right|}{1 + |\mathbf{\theta}^{i - 1}|} &lt; \epsilon_{d},\ \ and\ \frac{\left| J^{i} - J^{i - 1} \right|}{1 + |J^{i - 1}|} &lt; \epsilon_{f},\ where\ J = ||\mathbf{r}||
+
+\]</div><span class="equation-number">(28.37)</span></div>
+<p>디폴트 허용치는 <span class="math notranslate nohighlight">\(\epsilon_{d}\)</span> = <span class="math notranslate nohighlight">\(\epsilon_{f}\)</span> = 1E-8 이다.</p>
+</section>
+<section id="id2">
+<span id="2823"></span><h3>28.2.3 이종센서에 대한 고려 사항<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>시간 차원이 동일한 센서를 적용하는 경우(동종센서만 사용하건, 변형률 센서+변위 센서를 혼합하는 경우 등)에서는 상기에서 소개한 알고리즘을 그대로 적용가능하다. 변형률 센서+가속도 센서 드오가 같이 시간차원이 다른 이종센서를 같이 고려하는 경우에는 아래와 같이 추가적인 고려가 필요하다. 여기에서는 B방법을 적용한다.</p>
+<figure class="align-center" id="id7">
+<img alt="../_images/image00223.png" src="media/TM-28/image002.png" />
+<figcaption>
+<p><span class="caption-text"><strong>Figure 28.5</strong> Combining measurements from different sensor types</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \ \lambda_{i}^{*}\ ,\xi_{i}^{*},\mathbf{u}_{i}^{*} \right)\  \leftrightarrow \ \left( \ \lambda_{i}(\mathbf{\theta})\ ,\xi_{i}(\mathbf{\theta}),\mathbf{u}_{i}(\mathbf{\theta}) \right)
+
+\]</div><span class="equation-number">(28.38)</span></div>
+</section>
+<section id="id3">
+<span id="2824"></span><h3>28.2.4 설계 변수와 시스템 행렬 미분<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>설계변수 <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>는 요소의 탄성계수, 밀도 등과 같이 선형 모델 가정을 위반하지 않는 한도내에서 결정할 수 있다. 구현의 편의상 이러한 물리량을 직접 설계변수로 가정하기 보다는 기준값으로부터의 비를 설계변수로 잡는 것이 좋다. 또한 물리적인 의미를 유지하기 위해서 0보다 큰 값이어야 한다. 본 연구에서는 강성비 또는 질량비의 제곱근을 설계변수로 설정하였다. 예를 들어<span class="math notranslate nohighlight">\(\ j\)</span>번째 설계변수 <span class="math notranslate nohighlight">\(\theta_{j}\)</span>가 강성비를 대상으로 설정했다면 <span class="math notranslate nohighlight">\(\theta_{j}^{2}E_{0}\)</span>이 모델업데이팅이 모델업데이팅 결과에 의해 계산되는 탄성계수이다. 질량비인 경우 <span class="math notranslate nohighlight">\(\theta_{j}^{2}\rho_{0}\)</span> 이다. 여기에서 <span class="math notranslate nohighlight">\(E_{0}\)</span> 및 <span class="math notranslate nohighlight">\(\rho_{0}\)</span>는 기준값으로 설정된 탄성계수와 밀도이다.</p>
+<p>시스템 행렬의 미분은 <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{K}}{\partial\theta_{j}}\mathbf{=}2\theta_{j}\mathbf{K}_{0}\)</span>, <span class="math notranslate nohighlight">\(\frac{\partial\mathbf{M}}{\partial\theta_{j}}\mathbf{=}2\theta_{j}\mathbf{M}_{0}\)</span> 등과 같이 계산된다. 예기에서 <span class="math notranslate nohighlight">\(\mathbf{K}_{0}\)</span>와 <span class="math notranslate nohighlight">\(\mathbf{M}_{0}\)</span>는 <span class="math notranslate nohighlight">\(E_{0}\)</span>와 <span class="math notranslate nohighlight">\(\rho_{0}\)</span>는 기준으로 계산된 강성행렬 및 질량행렬이다.</p>
+</section>
+</section>
+<section id="bayesian-model-updating-using-modal-measurement">
+<span id="283-bayesian-model-updating-using-modal-measurement"></span><h2>28.3 Bayesian Model Updating Using Modal Measurement<a class="headerlink" href="#bayesian-model-updating-using-modal-measurement" title="Link to this heading"></a></h2>
+<section id="id4">
+<span id="2831"></span><h3>28.3.1 베이즈 정리 및 확률 분포<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>조건부 확률(또는 베이즈 확률, Bayesian probability)은 다음과 같이 정의된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P\left( A \middle| B \right) = \frac{P(A \cap B)}{P(B)} = \frac{P(B|A)P(A)}{P(B)}
+
+\]</div><span class="equation-number">(28.39)</span></div>
+<p>많은 공학문제가 어떤 사건(결과, Result)이 관찰되었을 때 그 원인(Cause)은 찾는 것이다. 확률의 관점에서는 R이 관찰될 때 C일 조건부 확률을 규정하는 것으며, <span class="math notranslate nohighlight">\(P(C|R)\)</span>를 계산하는 것으로 이해야 할 수 있다. 이때 <span class="math notranslate nohighlight">\(P(C|R)\)</span>을 사후확률(posterior probability)이라고 하며 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P\left( C \middle| R \right) = \frac{P\left( R \middle| C \right)P(C)}{P(R)}
+
+\]</div><span class="equation-number">(28.40)</span></div>
+<p>위에서 확률 <span class="math notranslate nohighlight">\(P(R|C)\)</span>는 원인(C)가 발생했다는 조건하에서 결과(R)이 발생할 우도확률(likelihood probability), 확률 <span class="math notranslate nohighlight">\(P(C)\)</span>을 결과(R)와 나타나기 전에 결정되어 있는 원인 사건의 확률로 사전확률(prior probablity)이라고 한다 마지막으로 모든 원인의 결과로서 발생할 확률인 <span class="math notranslate nohighlight">\(P(R)\)</span>을 marginal probablity(또는 predictor prior prabablity)라고 한다. 원인이 여러 개의 배타적인 사건으로 분리되어 있다면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P(R) = \sum_{i = 1}^{n}{P\left( R \middle| C_{i} \right)P\left( C_{i} \right)},\ \ \ \ where\ \ C = C_{1} \cup \cdots \cup C_{n}
+
+\]</div><span class="equation-number">(28.41)</span></div>
+<p>일반적으로 사후확률(posterior probability) <span class="math notranslate nohighlight">\(P(C|R)\)</span>를 구할 때, 우도확률(likelihood probability)과 사전확률(prior probablity)을 쉽게 구할 수 있으나 marginal probablity는 구할 수 없는 경우가 많다. 하지만 <span class="math notranslate nohighlight">\(P(C|R)\)</span>이 가장 높을 때는 기준으로 한다면 marginal probablity를 상수 취급하여 문제를 풀게 된다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+P\left( C \middle| R \right) = \frac{P\left( R \middle| C \right)P(C)}{P(R)} = \kappa P\left( R \middle| C \right)P(C)
+
+\]</div><span class="equation-number">(28.42)</span></div>
+<p>다차원 정규분포(Normal distribution , Gaussian distribution) <span class="math notranslate nohighlight">\(\mathbf{x}\,\, \in \mathbb{R}^{n}\,\, \sim N(\mathbf{\mu},\mathbf{\Sigma})\)</span>에서 PDF는 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{x}) = \frac{1}{\sqrt{|2\pi\mathbf{\Sigma}|}}\exp{\lbrack - \frac{1}{2}\left( \mathbf{x} - \mathbf{\mu})^{T}\mathbf{\Sigma}^{- 1}\left( \mathbf{x} - \mathbf{\mu} \right) \right\rbrack}
+
+\]</div><span class="equation-number">(28.43)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mathbf{\Sigma}\)</span>는 covriance 행렬이다. <span class="math notranslate nohighlight">\(\mathbf{\Sigma}\)</span>는 대칭(symmetric) 행렬이고, 대각 term은 분산(variance), off-diagonal은 covariance이다. <span class="math notranslate nohighlight">\(\mathbf{A}\)</span>가 <span class="math notranslate nohighlight">\(n \times n\)</span> 행렬일 때, <span class="math notranslate nohighlight">\(|\alpha\mathbf{A}| = \alpha^{n}|\mathbf{A}|\)</span>, <span class="math notranslate nohighlight">\(1/\left| \mathbf{A} \right| = |\mathbf{A}^{- 1}|\)</span> 이므로, 다음임에 주의한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{\sqrt{|2\pi\mathbf{\Sigma}|}} = \frac{\left| \mathbf{\Sigma}^{- 1} \right|^{1/2}\ }{(2\pi)^{n/2}}
+
+\]</div><span class="equation-number">(28.44)</span></div>
+</section>
+<section id="bayesian-model-updating">
+<span id="2832-bayesian-model-updating"></span><h3>28.3.2 Bayesian Model Updating<a class="headerlink" href="#bayesian-model-updating" title="Link to this heading"></a></h3>
+<p>이 문서는 Yuen and Kuok (2011)에서서 제시한 방법으로 모델 업데이팅을 수행한다. 원 논문은 다른점은 강성 행렬뿐만 아니라 질량 행렬도 설계변수(design variable) <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>의 함수로 고려했다는 점과 임의 위치의 다양한 물리량에 대응하는 측정값을 모델 업데이팅에 적용할 수 있도록 확장했다는 점이다. Bayesian Model Updating 은 더 이상 mode pairing이 필요없다는 점이 장점이지만, 측정된 고유치와 고유벡터가 항상 쌍으로 존재해야 한다.</p>
+<p>모델 클래스(model class, C로 표기)로는 선형 동적시스템을 적용하였다. 계측 센서 <span class="math notranslate nohighlight">\(N_{o}\)</span> 개로부터 <span class="math notranslate nohighlight">\(N_{m}\)</span> 개의 모드가 계측되었고 모델업데이팅 대상이 되는 유한요소모델의 자유도 개수를 <span class="math notranslate nohighlight">\(N_{d}\)</span>이다. 계측된 고유치와 고유모드를 <span class="math notranslate nohighlight">\(\left( {\widehat{\lambda}}^{(i)},{\widehat{\mathbf{\psi}}}^{(i)} \right),\ where\ i = 1,\ldots,N_{m}\)</span>로 표기하로 한다. 고유모드 <span class="math notranslate nohighlight">\({\widehat{\mathbf{\psi}}}^{(i)}\)</span>의 크기는 <span class="math notranslate nohighlight">\(N_{o} \times 1\)</span>이다. 해석모델에서 대응하는 고유치와 고유모드는 <span class="math notranslate nohighlight">\(\left( \lambda^{(i)},\mathbf{\psi}^{(i)} \right)\)</span>라고 정의한다면, 해석모델의 시스템 고유치와 고유모드 <span class="math notranslate nohighlight">\(\left( \lambda^{(i)},\mathbf{\phi}^{(i)} \right)\)</span>와 비교할 때 고유치는 동일하지만, <span class="math notranslate nohighlight">\(N_{d} \times 1\)</span> 크기의 시스템 고유모드 <span class="math notranslate nohighlight">\(\mathbf{\phi}^{(i)}\)</span>는 센서유형에 따라 적절한 변환 <span class="math notranslate nohighlight">\(\mathbf{\psi}^{(i)} = \mathbf{T}_{o}\mathbf{\phi}^{(i)}\)</span>이 필요하다. 계측된 고유치 및 고유모드가 해석으로부터 구한 고유치 및 고유모드는 다음과 같이 오차를 도입하여 표기할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \widehat{\mathbf{\lambda}} \\ \widehat{\mathbf{\Psi}} \end{bmatrix} = \begin{bmatrix} \mathbf{\lambda} \\ \mathbf{T\Phi} \end{bmatrix} + \mathbf{\varepsilon}
+
+\]</div><span class="equation-number">(28.45)</span></div>
+<p>위에서</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{\lambda}}\mathbf{=}\begin{bmatrix} {\widehat{\lambda}}^{(1)} \\ \mathbf{\vdots} \\ {\widehat{\lambda}}^{(N_{m})} \end{bmatrix}\mathbf{,\ }\widehat{\mathbf{\Psi}}\mathbf{=}\begin{bmatrix} {\widehat{\mathbf{\psi}}}^{(1)} \\ \mathbf{\vdots} \\ {\widehat{\mathbf{\psi}}}^{(N_{m})} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\lambda =}\begin{bmatrix} \lambda^{(1)} \\ \mathbf{\vdots} \\ \lambda^{(N_{m})} \end{bmatrix}&#92;)</span>, <span class="math notranslate nohighlight">&#92;(\mathbf{\Phi =}\begin{bmatrix} \mathbf{\phi}^{(1)} \\ \mathbf{\vdots} \\ \mathbf{\phi}^{(N_{m})} \end{bmatrix}\mathbf{,\ T =}\begin{bmatrix} \mathbf{T}_{0} &amp; \mathbf{0} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{\ddots} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{T}_{0} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(28.46)</td>
+</tr>
+</table>
+</div><p><span class="math notranslate nohighlight">\(\mathbf{T}_{0}\)</span>의 크기는 <span class="math notranslate nohighlight">\(N_{o} \times N_{d}\)</span>이고, <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>의 크기는 <span class="math notranslate nohighlight">\(N_{o}N_{m} \times N_{d}N_{m}\)</span>이다. 변환 <span class="math notranslate nohighlight">\(\mathbf{T}_{0}\)</span>는 적용하는 센서에 따라 결정된다. 이종센서가 조합되어 있다면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{T}_{o} = \begin{bmatrix} {\widetilde{\mathbf{N}}}_{N_{od} \times N_{d}}\, \\ {\widetilde{\mathbf{B}}}_{N_{o\varepsilon} \times N_{d}} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.47)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\widetilde{\mathbf{N}}\)</span>은 변위 센서, <span class="math notranslate nohighlight">\(\widetilde{\mathbf{B}}\)</span>는 변형률 센서에 대한 변환행렬이다. 만약 가속도 센서인 경우에는 입력되는 모드벡터값을 <span class="math notranslate nohighlight">\(- \omega_{i}^{2}\)</span>으로 나누어 주어야 한다. 또한, 구속조건이 부과되어 있는 경우에는 구속된 공간에서 구성해야 한다. 구속조건식</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u} = \begin{bmatrix} \mathbf{u}_{m} \\ \mathbf{u}_{s} \end{bmatrix} = \begin{bmatrix} \mathbf{I} \\ \mathbf{C} \end{bmatrix}\mathbf{u}_{m}
+
+\]</div><span class="equation-number">(28.48)</span></div>
+<p>이 부과되어 있다면</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{T}_{0}\mathbf{u}\mathbf{=}\begin{bmatrix} \mathbf{T}_{0}^{m} &amp; \mathbf{T}_{0}^{n} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{m} \\ \mathbf{u}_{s} \end{bmatrix} = \left( \mathbf{T}_{0}^{m}\mathbf{+}\mathbf{T}_{0}^{n}\mathbf{C} \right)\mathbf{u}_{m} = \mathbf{T}_{0}^{c}\mathbf{u}_{m}
+
+\]</div><span class="equation-number">(28.49)</span></div>
+<p>이므로 <span class="math notranslate nohighlight">\(\mathbf{T}_{0}^{c}\)</span>를 사용한다.</p>
+<p>설계변수(design variable) <span class="math notranslate nohighlight">\(\mathbf{\theta}\)</span>은 강성 및 질량행렬에 대해 설계변수의 조합이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\theta} = \begin{bmatrix} \mathbf{\theta}^{M} \\ \mathbf{\theta}^{K} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.50)</span></div>
+<p>다음과 같이 강성 및 질량 행렬을 정의할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}\left( \mathbf{\theta}^{K} \right) = \mathbf{K}_{0} + \sum_{l = 1}^{N_{\theta}^{K}}\theta_{l}^{K}\mathbf{K}_{l},\ \ \ \ \ \mathbf{M}\left( \mathbf{\theta}^{M} \right) = \mathbf{M}_{0} + \sum_{l = 1}^{N_{\theta}^{M}}\theta_{l}^{M}\mathbf{M}_{l}
+
+\]</div><span class="equation-number">(28.51)</span></div>
+<p>설계변수의 개수는 <span class="math notranslate nohighlight">\(N_{\ \theta}\)</span>이고, 강성 및 질량에 대한 설계변수의 개수는 <span class="math notranslate nohighlight">\(N_{\theta}^{K}\)</span>, <span class="math notranslate nohighlight">\(N_{\theta}^{M}\)</span> 이고, <span class="math notranslate nohighlight">\(N_{\ \theta} = N_{\theta}^{K} + N_{\theta}^{M}\)</span>이다.</p>
+<p>Bayesian updating에서는 주어진 모델 클래스 C에서 계측 센서에서 고유치 및 고유모드라는 결과가 발생하였을때, 그 원인인 해석에서 구할 수 있는 고유치, 고유모드, 설계변수가 발생하는 확률인 사후확률 <span class="math notranslate nohighlight">\(p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|\,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}},C)\)</span>을 정의하고, 사후확률이 가장 클때의 미지수인 미지수인 고유치, 고유모드, 설계변수(<span class="math notranslate nohighlight">\(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\)</span>)를 구하는 문제로 모델링하게 된다. 사후확률분포(posterior PDF)은 다음과 같이 전개할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p\left( \mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\, \middle| \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}},C \right) = \kappa p(\,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}}|\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,,C)p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|C)
+
+\]</div><span class="equation-number">(28.52)</span></div>
+<p>우도확률분포(likelyhood PDF) <span class="math notranslate nohighlight">\(p(\,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}}|\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,,C)\)</span>는 (28.45)에서 계측 고유치 및 고유모드가 해석 고유치와 고유모드를 평균으로 하는 정규분포를 따른다고 가정하면(<span class="math notranslate nohighlight">\(\begin{bmatrix} {\widehat{\mathbf{\lambda}}}^{T} &amp; {\widehat{\mathbf{\Psi}}}^{T} \end{bmatrix}^{T}\sim N(\begin{bmatrix} \mathbf{\lambda}^{T} &amp; \mathbf{\Phi}^{T} \end{bmatrix}^{T},\ \mathbf{\Sigma}_{\varepsilon}\mathbf{)}\)</span>), 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p\left( \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}} \middle| \mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,,C \right) = p\left( \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}} \middle| \mathbf{\lambda},\mathbf{\Phi} \right) = \frac{1}{\sqrt{|2\pi\mathbf{\Sigma}_{\varepsilon}|}}\exp\left\lbrack - J_{\varepsilon}(\mathbf{\lambda,\Phi)} \right\rbrack
+
+\]</div><span class="equation-number">(28.53)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{\varepsilon}(\mathbf{\lambda,\Phi)} = \frac{1}{2}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix}^{T}\mathbf{\Sigma}_{\varepsilon}^{- 1}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.54)</span></div>
+<p>이고, <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\varepsilon}\)</span>는 covariance matrix이다. 모든 미지수에 대한 사전확률분포(prior probablity) <span class="math notranslate nohighlight">\(p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|C)\)</span>는 다음과 같이 두개의 사전확률분포의 곱이다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\,|C) = p(\mathbf{\lambda},\mathbf{\Phi}|\mathbf{\theta}\,,C)p(\mathbf{\theta}\,|C)
+
+\]</div><span class="equation-number">(28.55)</span></div>
+<p>사전확률분포 <span class="math notranslate nohighlight">\(p(\mathbf{\lambda},\mathbf{\Phi}|\mathbf{\theta}\,,C)\)</span>는 수식오류(equation error)에 대한 확률로서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p\left( \mathbf{\lambda},\mathbf{\Phi} \middle| \mathbf{\theta}\,,C \right) = \kappa_{8}\exp\left\lbrack - J_{g}(\mathbf{\lambda},\mathbf{\Phi;\theta)} \right\rbrack
+
+\]</div><span class="equation-number">(28.56)</span></div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\kappa_{8}\)</span>는 정규화 상수,</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{g}\left( \mathbf{\lambda},\mathbf{\Phi;\theta} \right) = \frac{1}{2}\begin{bmatrix} \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(1)} \\ \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(2)} \\  \vdots \\ {\left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{\left( N_{m} \right)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}}^{(N_{m})} \end{bmatrix}^{T}\mathbf{\Sigma}_{eq}^{- 1}\begin{bmatrix} \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(1)} \\ \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(2)} \\  \vdots \\ {\left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{\left( N_{m} \right)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}}^{(N_{m})} \end{bmatrix}
+
+\]</div><span class="equation-number">(28.57)</span></div>
+<p>이고, <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{eq}\)</span>는 수식오류(equation error)에 대한 covariance matrix로, <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{eq}\mathbf{=}\sigma_{eq}^{2}\mathbf{I}_{N_{d}N_{m}}\)</span>로 가정하면 다음과 같이 정리할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{g}\left( \mathbf{\lambda},\mathbf{\Phi;\theta} \right) = \frac{1}{2}\frac{1}{\sigma_{eq}^{2}}\sum_{m = 1}^{N_{m}}\left\| \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(m)} \right\|^{\mathbf{2}}
+
+\]</div><span class="equation-number">(28.58)</span></div>
+<p>사전확률분포 <span class="math notranslate nohighlight">\(p(\mathbf{\theta}\,|C)\)</span>는 정규분포를 따른다고 가정하면 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+p(\mathbf{\theta}\,|C) = p\left( \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}} \middle| \mathbf{\lambda},\mathbf{\Phi} \right) = \frac{1}{\sqrt{|2\pi\mathbf{\Sigma}_{\mathbf{\theta}}|}}\exp\left\lbrack - J_{\theta}(\mathbf{\theta)} \right\rbrack
+
+\]</div><span class="equation-number">(28.59)</span></div>
+<p>여기에서</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{\theta}(\mathbf{\theta)} = \frac{1}{2}\left( \mathbf{\theta} - \mathbf{\mu}_{\theta} \right)^{T}\mathbf{\Sigma}_{\mathbf{\theta}}^{- 1}(\mathbf{\theta} - \mathbf{\mu}_{\theta})
+
+\]</div><span class="equation-number">(28.60)</span></div>
+<p>이고, <span class="math notranslate nohighlight">\(\ \mathbf{\mu}_{\theta}\)</span>는 평균, <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\theta}\)</span>는 covariance matrix이다(<span class="math notranslate nohighlight">\(\mathbf{\theta\sim}N\mathbf{(}\mathbf{\mu}_{\theta}\mathbf{\Sigma}_{\theta}\mathbf{))},\)</span>.</p>
+<p>지금까지의 유도에서 사후확률분포(posterior PDF) <span class="math notranslate nohighlight">\(p\left( \mathbf{\lambda},\mathbf{\Phi},\mathbf{\theta}\, \middle| \,\widehat{\mathbf{\lambda}},\widehat{\mathbf{\Psi}},C \right)\)</span>가 최대가 되기 위해서는 다음의 목적함수 <span class="math notranslate nohighlight">\(J\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right)\)</span>가 최소화되어야 한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{matrix} J\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right) &amp; = &amp; J_{\varepsilon}\left( \mathbf{\lambda,\Phi} \right)\mathbf{+}J_{g}\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right)\mathbf{+}J_{\theta}\left( \mathbf{\theta} \right) \\  &amp; = &amp; \frac{1}{2}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix}^{T}\mathbf{\Sigma}_{\varepsilon}^{- 1}\begin{bmatrix} \widehat{\mathbf{\lambda}}\mathbf{-}\mathbf{\lambda} \\ \widehat{\mathbf{\Psi}}\mathbf{-}\mathbf{T\Phi} \end{bmatrix} \\  &amp; &amp; + \frac{1}{2}\frac{1}{\sigma_{eq}^{2}}\sum_{m = 1}^{N_{m}}\left\| \left( \mathbf{K}\left( \mathbf{\theta} \right)\mathbf{-}\mathbf{\lambda}^{(m)}\mathbf{M}\left( \mathbf{\theta} \right) \right)\mathbf{\phi}^{(m)} \right\|^{\mathbf{2}} \\  &amp; &amp; + \frac{1}{2}\left( \mathbf{\theta} - \mathbf{\mu}_{\theta} \right)^{T}\mathbf{\Sigma}_{\mathbf{\theta}}^{- 1}\left( \mathbf{\theta} - \mathbf{\mu}_{\theta} \right) \end{matrix}
+
+\]</div><span class="equation-number">(28.61)</span></div>
+<p>목적함수를 최소화하는 <span class="math notranslate nohighlight">\(\mathbf{\lambda},\mathbf{\Phi,\theta}\)</span> 를 구하는 것은 단계적으로 세 변수 중 2개의 변수를 고정하여 해를 갱신해 나가는 방법을 적용할 수 있다.</p>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\widehat{\mathbf{\lambda}},\ \widehat{\mathbf{\Psi}}&#92;)</span> (necessary), <span class="math notranslate nohighlight">&#92;(\sigma_{eq},\ \ \mathbf{\Sigma}_{\varepsilon},\ \ \mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{,\ \ }\mathbf{\mu}_{\theta}&#92;)</span> (optional)</p>
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K}_{0},\ \mathbf{K}_{1},\ldots,\mathbf{M}_{0},\ \mathbf{M}_{1},\ \ldots&#92;)</span></li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\mathbf{\mu}_{\theta}\mathbf{= 1}&#92;)</span> , if not given</li>
+<li>Set <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}^{\mathbf{*}}\mathbf{=}\mathbf{\mu}_{\theta}\mathbf{,\ \ \ }\mathbf{\lambda}^{\mathbf{*}} = \widehat{\mathbf{\lambda}}&#92;)</span></li>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\mathbf{*}} = \mathbf{K}\left( \mathbf{\theta}^{*} \right),\ \ \mathbf{M}^{\mathbf{*}} = \mathbf{M}\left( \mathbf{\theta}^{*} \right)&#92;)</span></li>
+<li>Estimate <span class="math notranslate nohighlight">&#92;(\sigma_{eq},\ \ \mathbf{\Sigma}_{\varepsilon},\ \ \mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{,\ \ }\mathbf{\mu}_{\theta}&#92;)</span>, if not given</li>
+<li>Do iter = 1,maxIter<ol><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\Phi}^{\mathbf{*}}\mathbf{=}{argmin}{J\left( \mathbf{\lambda}^{\mathbf{*}},\mathbf{\Phi,}\mathbf{\theta}^{\mathbf{*}} \right)}\ \ from\ \frac{\partial J}{\partial\mathbf{\Phi}}\mathbf{= 0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\lambda}^{\mathbf{*}}\mathbf{=}{argmin}{J\left( \mathbf{\lambda},\mathbf{\Phi}^{\mathbf{*}}\mathbf{,}\mathbf{\theta}^{\mathbf{*}} \right)}\ \ from\ \frac{\partial J}{\partial\mathbf{\lambda}}\mathbf{= 0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\theta}^{\mathbf{*}}\mathbf{=}{argmin}{J\left( \mathbf{\lambda}^{\mathbf{*}},\mathbf{\Phi}^{\mathbf{*}}\mathbf{,\theta} \right)}\ \ from\ \frac{\partial J}{\partial\mathbf{\theta}}\mathbf{= 0}&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{K}^{\mathbf{*}} = \mathbf{K}\left( \mathbf{\theta}^{*} \right),\ \ \mathbf{M}^{\mathbf{*}} = \mathbf{M}\left( \mathbf{\theta}^{*} \right)&#92;)</span></li><li>Compute <span class="math notranslate nohighlight">&#92;(J = J_{\varepsilon}\left( \mathbf{\lambda}^{\mathbf{*}}\mathbf{,\Phi} \right)\mathbf{+}J_{g}\left( \mathbf{\lambda},\mathbf{\Phi,\theta} \right)\mathbf{+}J_{\theta}\left( \mathbf{\theta} \right)&#92;)</span></li><li>If iter &gt; 1, convergency check</li></ol></li>
+</ol>
+</div>
+<p>관련 수식 다음과 같다.</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Phi}^{*} = \left\lbrack \sigma_{eq}^{- 2}\begin{bmatrix} ({\lambda^{(1)}}^{*}\mathbf{M}^{\mathbf{*}} - \mathbf{K}^{*})^{2} &amp; &amp; 0 \\  &amp; \ddots &amp; \\ 0 &amp; &amp; ({\lambda^{\left( N_{m} \right)}}^{*}\mathbf{M}^{\mathbf{*}} - \mathbf{K}^{*})^{2} \end{bmatrix} + \mathbf{T}^{T}{\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{22}\mathbf{T} \right\rbrack^{- 1} \times \mathbf{T}^{T}\lbrack{\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{21}(\widehat{\mathbf{\lambda}} - \mathbf{\lambda}^{*}) + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{22}\widehat{\mathbf{\Psi}}\rbrack\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\lambda}^{\mathbf{*}} = \left\lbrack \sigma_{eq}^{- 2}\begin{bmatrix} \mathbf{\phi}^{(1)*T}\mathbf{M}^{*2}\mathbf{\phi}^{(1)*} &amp; &amp; 0 \\  &amp; \ddots &amp; \\ 0 &amp; &amp; \mathbf{\phi}^{\left( N_{m} \right)*T}\mathbf{M}^{*2}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix} + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{11} \right\rbrack^{- 1} \times \left\{ \sigma_{eq}^{- 2}\begin{bmatrix} \mathbf{\phi}^{(1)*T}\mathbf{M}^{\mathbf{*}}\mathbf{K}^{\mathbf{*}}\mathbf{\phi}^{(1)*} \\  \vdots \\ \mathbf{\phi}^{\left( N_{m} \right)*T}\mathbf{M}^{\mathbf{*}}\mathbf{K}^{\mathbf{*}}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix} + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{11}\widehat{\mathbf{\lambda}} + {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{12}(\widehat{\mathbf{\Psi}} - \mathbf{T}\mathbf{\Phi}^{\mathbf{*}}) \right\}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\theta}^{\mathbf{*}} = \left\lbrack \sigma_{eq}^{- 2}\mathbf{G}_{\theta}^{T}\mathbf{G}_{\theta} + \ \mathbf{\Sigma}_{\mathbf{\theta}}^{- 1} \right\rbrack^{- 1} \times \left\{ \sigma_{eq}^{- 2}\mathbf{G}_{\theta}^{T}\begin{bmatrix} (\lambda^{(1)*}\mathbf{M}_{0} - \mathbf{K}_{0})\mathbf{\phi}^{(1)*} \\  \vdots \\ (\lambda^{(N_{m})*}\mathbf{M}_{0} - \mathbf{K}_{0})\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix} + \ \mathbf{\Sigma}_{\mathbf{\theta}}^{- 1}\mathbf{\mu}_{\theta} \right\}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{G}_{\theta} = \begin{bmatrix} \mathbf{G}_{\theta^{M}}\  &amp; \ \mathbf{G}_{\theta^{K}} \end{bmatrix}_{N_{m}N_{d} \times N_{\theta}}\)</span></p>
+<p>where,</p>
+<p><span class="math notranslate nohighlight">\(\mathbf{G}_{\theta^{M}} = \begin{bmatrix}  - \lambda^{(1)*}\mathbf{M}_{1}\mathbf{\phi}^{(1)*}\  &amp; \ \cdots\  &amp; - \lambda^{(1)*}\mathbf{M}_{N_{\theta}^{M}}\mathbf{\phi}^{(1)*} \\  \vdots \  &amp; \  \ddots \  &amp; \  \vdots \\  - \lambda^{\left( N_{m} \right)*}\mathbf{M}_{1}\mathbf{\phi}^{\left( N_{m} \right)*}\  &amp; \ \cdots\  &amp; - \lambda^{\left( N_{m} \right)*}\mathbf{M}_{N_{\theta}^{M}}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix}_{N_{m}N_{d} \times N_{\theta}^{M}}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{G}_{\theta^{K}} = \begin{bmatrix} \mathbf{K}_{1}\mathbf{\phi}^{(1)*}\  &amp; \ \cdots\  &amp; \ \mathbf{K}_{N_{\theta}^{K}}\mathbf{\phi}^{(1)*} \\  \vdots \  &amp; \  \ddots \  &amp; \  \vdots \\ \mathbf{K}_{1}\mathbf{\phi}^{\left( N_{m} \right)*}\  &amp; \ \cdots\  &amp; \ \mathbf{K}_{N_{\theta}^{K}}\mathbf{\phi}^{\left( N_{m} \right)*} \end{bmatrix}_{N_{m}N_{d} \times N_{\theta}^{K}}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\varepsilon}^{- 1} = \begin{bmatrix} {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{11}\  &amp; {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{12} \\ {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{21} &amp; {\mathbf{(\Sigma}_{\varepsilon}^{- 1})}_{22} \end{bmatrix}\)</span></p>
+<p>Assumption <span class="math notranslate nohighlight">\(\sigma_{eq},\ \ \mathbf{\Sigma}_{\varepsilon},\ \ \mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{,\ }\mathbf{\mu}_{\theta}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\mu}_{\theta} = \mathbf{1}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\sigma_{eq} = {mean}\left( \left\| \left( \widehat{\mathbf{K}}\mathbf{-}{\widehat{\lambda}}^{(k)}\widehat{\mathbf{M}} \right){\widehat{\mathbf{\psi}}}^{(k)} \right\| \right),\ where\ \widehat{\mathbf{K}}\mathbf{=}\mathbf{T}_{0}\mathbf{K}\mathbf{T}_{0}^{T}\mathbf{,\ \ \ }\widehat{\mathbf{M}}\mathbf{=}\mathbf{T}_{0}\mathbf{M}\mathbf{T}_{0}^{T},\ \ k = 1,\ldots,N_{m}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\mathbf{\theta}}\mathbf{=}\begin{bmatrix} a\mathbf{1}_{N_{\theta}^{M}\ } &amp; \mathbf{0} \\ \mathbf{0} &amp; b\mathbf{1}_{N_{\theta}^{K}\ } \end{bmatrix},\ \ where\ a = \ mean(diag\left( \mathbf{M} \right)),\ b = \ mean(diag\left( \mathbf{K} \right))\)</span></p>
+<p><span class="math notranslate nohighlight">\(\mathbf{\Sigma}_{\varepsilon} = \begin{bmatrix} \begin{matrix}  \ddots &amp; &amp; \\  &amp; \left( c{\widehat{\lambda}}^{(k)} \right)^{2} &amp; \\  &amp; &amp; \ddots  \end{matrix} &amp; \mathbf{0} \\ \mathbf{0} &amp; \begin{matrix}  \ddots &amp; &amp; \\  &amp; \left( c\left\| {\widehat{\mathbf{\psi}}}^{(k\mathbf{)}} \right\| \right)^{2}\mathbf{I} &amp; \\  &amp; &amp; \ddots  \end{matrix} \end{bmatrix}\)</span>, where c=0.01</p>
+<p>수렴성 검토는 다음식을 적용한다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\left| \mathbf{\theta}^{i} - \mathbf{\theta}^{i - 1} \right|}{1 + |\mathbf{\theta}^{i - 1}|} &lt; \epsilon_{d},\ \ and\ \frac{\left| J^{i} - J^{i - 1} \right|}{1 + |J^{i - 1}|} &lt; \epsilon_{f}
+
+\]</div><span class="equation-number">(28.62)</span></div>
+<p>디폴트 허용치는 <span class="math notranslate nohighlight">\(\epsilon_{d}\)</span> = <span class="math notranslate nohighlight">\(\epsilon_{f}\)</span> = 1E-8 이다.</p>
+<p><span class="math notranslate nohighlight">\(\widehat{\mathbf{K}}\)</span>와 <span class="math notranslate nohighlight">\(\widehat{\mathbf{M}}\)</span>은 강성행렬과 질량행렬을 센서 자유도로 변환한 <span class="math notranslate nohighlight">\(N_{o} \times N_{o}\)</span> 행렬이며, 일반적으로 대각행렬이 아니다.</p>
+</section>
+</section>
+<section id="deformed-shape-estimation">
+<span id="284-deformed-shape-estimation"></span><h2>28.4 Deformed Shape Estimation<a class="headerlink" href="#deformed-shape-estimation" title="Link to this heading"></a></h2>
+<p>많은 자유도를 가지는 수치 모델을 대상으로 몇 개의 센서에서 계측된 데이터로 변형형상을 추정하기 위해서는 수치 모델의 움직임을 몇 개의 형상으로 미리 가정할 필요가 있다. 여기에서는 고유진동모드를 사용하여 센서에서 계측된 데이터로부터 그 순간의 수치모델의 변형형상을 추정하는 알고리즘을 제시한다.</p>
+<p>임의 시각에 측정된 센서 데이터와 대응되는 수치모델에서 계산된 센터값은 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{z}^{\mathbf{*}}\mathbf{=}\begin{bmatrix} \mathbf{\epsilon}^{\mathbf{*}} \\ \mathbf{u}^{\mathbf{*}} \\ {\ddot{\mathbf{u}}}^{\mathbf{*}} \end{bmatrix} \leftrightarrow \mathbf{z(q)} = \begin{bmatrix} \mathbf{\epsilon} \\ \mathbf{u} \\ \ddot{\mathbf{u}} \end{bmatrix} = \begin{bmatrix} \mathbf{B\Phi} \\ \mathbf{N\Phi} \\ \mathbf{- N\Phi\Lambda} \end{bmatrix}\mathbf{q = \Psi q}
+
+\]</div><span class="equation-number">(28.63)</span></div>
+<p>위에서 <span class="math notranslate nohighlight">\(\mathbf{z}^{*}\)</span>는 센서에서 측정된 물리량이고, <span class="math notranslate nohighlight">\(\mathbf{\epsilon}^{*}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{u}^{*}\)</span>, <span class="math notranslate nohighlight">\({\ddot{\mathbf{u}}}^{\mathbf{*}}\)</span>는 각각 측정된 변형률 및 변위이다. <span class="math notranslate nohighlight">\(\mathbf{z(q)}\)</span>는 설치된 센서와 동일한 위치에서의 해석모델에서 계산되는 물리량을 의미한다. <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>는 <span class="math notranslate nohighlight">\(\mathbf{\epsilon} = \mathbf{Bd}\)</span>와 같이 수치모델의 자유도 d와 센서 위치에서의 변형률과의 관계를 표현하는 행렬이다. <span class="math notranslate nohighlight">\(\mathbf{N}\)</span> 역시 <span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{Nd}\)</span>와 같이 수치모델의 자유도 d와 센서 위치에서의 변위와의 관계를 표현하는 행렬이다. 가속도 센서의 경우 <span class="math notranslate nohighlight">\(\ddot{\mathbf{u}} = \mathbf{N}\ddot{\mathbf{d}}\)</span>이다. <span class="math notranslate nohighlight">\(\mathbf{\Lambda,\ \Phi,\ q}\)</span>는 자유진동에 대한 고유치, 고유진동모드, 일반화된 좌표이다. 자유진동 방정식을 다음과 같다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M}\ddot{\mathbf{d}}\mathbf{+ Kd = 0}
+
+\]</div><span class="equation-number">(28.64)</span></div>
+<p><span class="math notranslate nohighlight">\(\mathbf{d = \phi}q\)</span> 로 변수분리하면 다음과 같이 다음과 고유치 문제를 구성할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\left( \mathbf{-}\omega^{2}\mathbf{M + K} \right)\mathbf{\phi = 0}
+
+\]</div><span class="equation-number">(28.65)</span></div>
+<p>고유치 문제의 해로부터 (<span class="math notranslate nohighlight">\(\omega_{i},\ \mathbf{\phi}_{i}\)</span>) 를 구할 수 있다. 변위 자유도는 다음과 같이 구성된다.</p>
+<div class="theory-table"><table>
+<tr>
+<td></td>
+<td><span class="math notranslate nohighlight">&#92;(\mathbf{d = \Phi q}&#92;)</span><br>where,<br><span class="math notranslate nohighlight">&#92;(\mathbf{\Phi =}\begin{bmatrix} \mathbf{\phi}_{i} &amp; \mathbf{\cdots} &amp; \mathbf{\phi}_{n} \end{bmatrix}&#92;)</span><br><span class="math notranslate nohighlight">&#92;(\mathbf{\Lambda =}diag\begin{bmatrix} \omega_{i}^{2} &amp; \mathbf{\cdots} &amp; \omega_{n}^{2} \end{bmatrix}&#92;)</span></td>
+<td class="equation-number">(28.66)</td>
+</tr>
+</table>
+</div><p>일반화 좌표 <span class="math notranslate nohighlight">\(\mathbf{q}\)</span>를 결정하기 위해 다음과 같이 최소화 문제를 구성할 수 있다.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{z}(\mathbf{q}) \right\| = \min_{\mathbf{\theta}}\left\| \mathbf{z}^{*} - \mathbf{\Psi q} \right\|
+
+\]</div><span class="equation-number">(28.67)</span></div>
+<p>따라서 q를 구하는 최소제곱 문제이다.</p>
+<div class="tm-algorithm">
+<p>Given <span class="math notranslate nohighlight">&#92;(\mathbf{z}^{\mathbf{*}}&#92;)</span></p>
+<ol>
+<li>Compute <span class="math notranslate nohighlight">&#92;(\mathbf{\Psi}&#92;)</span></li>
+<li>Solve <span class="math notranslate nohighlight">&#92;(\mathbf{\Psi q} = \mathbf{z}^{\mathbf{*}}&#92;)</span> as least square sense</li>
+<li>Compute deformed shape <span class="math notranslate nohighlight">&#92;(\mathbf{d = \Phi q}&#92;)</span></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Table 28.3</strong> Least-squares procedure for deformed shape estimation</p>
+</section>
+<section id="id5">
+<span id="285"></span><h2>28.5 참고 문헌<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>K.-V. Yuen, S.-C. Kuok (2011), Bayesian methods for updating dynamic models, Applied Mechanics Reviews, 64(1), 010802.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-27.html" class="btn btn-neutral float-left" title="TM-27 Soil-Structure Interaction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-29.html" class="btn btn-neutral float-right" title="TM-29 Seepage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

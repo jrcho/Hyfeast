@@ -1,0 +1,452 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.8 Over-Constraint Handling in an FSSI Model &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Case-Studies/C.8-FSSI-Over-Constraint.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="C.9 Earthquake Response of a Rectangular Liquid Storage Tank on Flexible Soil" href="C.9-FSSI-Rectangular-Tank.html" />
+    <link rel="prev" title="C.7 Fluid-Structure Interface on Nonconformal Meshes" href="C.7-Nonconformal-FSI-Tank.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Case-Studies/C.8-FSSI-Over-Constraint.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Case-Studies/C.8-FSSI-Over-Constraint.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Case Studies</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#comparison-basis">1 Comparison Basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#numbering-and-input-files">2 Numbering and Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#case-list">3 Case List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.1-Concrete-Beam-Fracture.html">C.1 Plain Concrete Notched Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.2-RC-Beam-Model-Comparison.html">C.2 RC Beam Model Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.3-RC-Beam-Earij-U2.html">C.3 Earij U2 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.4-RC-Beam-Yu-Group-1.html">C.4 Yu Group 1 RC Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.5-Concrete-Girder-Railway-Bridge.html">C.5 Concrete Girder Railway Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.6-Infinite-Reservoir-Dam.html">C.6 Infinite Reservoir and Dam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.7-Nonconformal-FSI-Tank.html">C.7 Nonconformal FSI Tank</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C.8 FSSI Over-Constraint Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model">1 Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#comparison-conditions">2 Comparison Conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#over-constraint-counts">3 Over-Constraint Counts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#computation-time">4 Computation Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-the-paper">5 Differences from the Paper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">6 Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input-files-and-execution">7 Input Files and Execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">8 References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="C.9-FSSI-Rectangular-Tank.html">C.9 FSSI Rectangular Tank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.10-Steady-Unsaturated-Seepage.html">C.10 Steady Unsaturated Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.11-Cable-Stayed-Footbridge.html">C.11 Cable-Stayed Footbridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="C.12-JRC-EC8-Building.html">C.12 JRC EC8 Building</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Case Studies</a></li>
+      <li class="breadcrumb-item active">C.8 Over-Constraint Handling in an FSSI Model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="c-8-over-constraint-handling-in-an-fssi-model">
+<span id="c8-over-constraint-handling-in-an-fssi-model"></span><h1>C.8 Over-Constraint Handling in an FSSI Model<a class="headerlink" href="#c-8-over-constraint-handling-in-an-fssi-model" title="Link to this heading"></a></h1>
+<p><strong>Application.</strong> This case compares Q-less sparse QR and block-wise Gauss elimination for handling over-constraints in a fluid–structure–soil interaction (FSSI) model. Table 1 of Cho et al. (2025) is recalculated with the current hfAnalyzer, and the implementation changes made since the paper are stated together with their effects. The over-constraint counts match the paper. Computation times are from a single run on the PC used to measure this case.</p>
+<section id="model">
+<h2>1 Model<a class="headerlink" href="#model" title="Link to this heading"></a></h2>
+<p>The FSSI model consists of a rectangular tank, the internal fluid, near-field soil and far-field soil. The geometry is fixed and only the element size changes. 100% is the reference mesh, 50–90% are coarser meshes and 110% is a finer mesh.</p>
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.8.1.png"><img alt="../_images/C.8.1.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.8.1.png" style="width: 40em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.8.1</strong> FSSI Model at (a) 50% and (b) 100% Mesh, with the Values Published in Cho et al. (2025), CC BY 4.0</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Constraint equations arise at three interfaces. The counts below are for the 90% mesh.</p>
+<p class="caption-above"><strong>Table C.8.3</strong> Constraint counts by interface on the 90% mesh</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interface</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head text-right"><p>Equations at 90% mesh</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fluid–tank wall</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WaterToTank</span></code></p></td>
+<td class="text-right"><p>2,485</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tank–near-field soil</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TankToSoil</span></code></p></td>
+<td class="text-right"><p>7,335</p></td>
+</tr>
+<tr class="row-even"><td><p>Far-field–near-field soil</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FarFieldToNearField</span></code></p></td>
+<td class="text-right"><p>12,540</p></td>
+</tr>
+</tbody>
+</table>
+<p>A tank corner node has one equation for each adjacent soil face, so two or three equations share the same node. Some of these equations become over-constraints.</p>
+</section>
+<section id="comparison-conditions">
+<h2>2 Comparison Conditions<a class="headerlink" href="#comparison-conditions" title="Link to this heading"></a></h2>
+<p>The method is selected with <code class="docutils literal notranslate"><span class="pre">ConstraintHandler=QR</span></code> or <code class="docutils literal notranslate"><span class="pre">ConstraintHandler=Gauss</span></code> in <code class="docutils literal notranslate"><span class="pre">*Environment,</span> <span class="pre">TYPE=Control</span></code>. Seven meshes and two methods give 14 inputs. Each input performs constraint handling and one increment only (<code class="docutils literal notranslate"><span class="pre">Uniform,0.02,1</span></code>). The time is the <code class="docutils literal notranslate"><span class="pre">Result</span> <span class="pre">of</span> <span class="pre">constraint</span> <span class="pre">handling</span></code> value in the console output.</p>
+<p>Three results are compared. The labels on this page have the following meanings.</p>
+<ul class="simple">
+<li><p><strong>Paper</strong>: the values published in Cho et al. (2025)</p></li>
+<li><p><strong>beta.1</strong>: the <code class="docutils literal notranslate"><span class="pre">v1.0.0-beta.1</span></code> executable used for the paper. It was rerun on the current PC so that it can be compared with the current code, because the paper used a different PC. This version does not support <code class="docutils literal notranslate"><span class="pre">Uniform</span></code>, so only the Step was changed to <code class="docutils literal notranslate"><span class="pre">EquiTime,0.02,1</span></code>.</p></li>
+<li><p><strong>Current code</strong>: hfAnalyzer at the time this case was measured. It includes the changes listed under “<a class="reference external" href="#differences">Differences from the Paper</a>” below.</p></li>
+<li><p><strong>Current PC</strong>: the PC used to measure this case (CPU and memory in the table below). It is not the reader’s PC. Times differ on another PC.</p></li>
+</ul>
+<p class="caption-above"><strong>Table C.8.4</strong> Analysis conditions in the paper, earlier release and current version</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p>beta.1 rerun</p></th>
+<th class="head"><p>Current code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>Intel Core i9-14900K</p></td>
+<td><p>Intel Core Ultra 9 386H (16 cores)</p></td>
+<td><p>Intel Core Ultra 9 386H (16 cores)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>128 GB</p></td>
+<td><p>64 GB</p></td>
+<td><p>64 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Runs</p></td>
+<td><p>Average of 3</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eigen</p></td>
+<td><p>3.4.0 (per beta.1)</p></td>
+<td><p>3.4.0</p></td>
+<td><p>3.4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Threads</p></td>
+<td><p>No parallel processing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">8</span></code>, OpenMP and MKL 8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">8</span></code>, OpenMP and MKL 8</p></td>
+</tr>
+</tbody>
+</table>
+<p>The current PC runs Windows 11. Because each time is a single measurement, it includes run-to-run variation. For example, repeated 100% QR runs with the same algorithm ranged from about 19 to 32 s.</p>
+</section>
+<section id="over-constraint-counts">
+<h2>3 Over-Constraint Counts<a class="headerlink" href="#over-constraint-counts" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table C.8.1</strong> Constraint Counts Shared by the Paper, beta.1 and the Current Code</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Mesh</p></th>
+<th class="head text-right"><p>DOFs</p></th>
+<th class="head text-right"><p>Constraints</p></th>
+<th class="head text-right"><p>Over-constraints</p></th>
+<th class="head text-right"><p>Slave DOFs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>50%</p></td>
+<td class="text-right"><p>64,577</p></td>
+<td class="text-right"><p>7,580</p></td>
+<td class="text-right"><p>168</p></td>
+<td class="text-right"><p>7,412</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>60%</p></td>
+<td class="text-right"><p>101,765</p></td>
+<td class="text-right"><p>10,300</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p>10,108</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>70%</p></td>
+<td class="text-right"><p>159,240</p></td>
+<td class="text-right"><p>13,808</p></td>
+<td class="text-right"><p>216</p></td>
+<td class="text-right"><p>13,592</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>80%</p></td>
+<td class="text-right"><p>229,460</p></td>
+<td class="text-right"><p>17,408</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>17,168</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>90%</p></td>
+<td class="text-right"><p>320,295</p></td>
+<td class="text-right"><p>22,360</p></td>
+<td class="text-right"><p>276</p></td>
+<td class="text-right"><p>22,084</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>100%</p></td>
+<td class="text-right"><p>427,327</p></td>
+<td class="text-right"><p>26,888</p></td>
+<td class="text-right"><p>288</p></td>
+<td class="text-right"><p>26,600</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>110%</p></td>
+<td class="text-right"><p>556,979</p></td>
+<td class="text-right"><p>31,832</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>31,532</p></td>
+</tr>
+</tbody>
+</table>
+<p>Gauss and QR in the current code match these values at all seven meshes. All 14 cases completed the increment.</p>
+<p>These counts do not depend on the threshold. Singular values computed directly for the Gauss blocks with over-constraints are either below <span class="math notranslate nohighlight">\(10^{-12}\)</span>, corresponding to zero, or at least <span class="math notranslate nohighlight">\(10^{-3}\)</span>. The over-constraint count therefore stays the same for any threshold from <span class="math notranslate nohighlight">\(10^{-10}\)</span> to <span class="math notranslate nohighlight">\(10^{-3}\)</span>. In small blocks with more equations than DOFs, the equations beyond the DOF count are also counted as over-constraints.</p>
+</section>
+<section id="computation-time">
+<h2>4 Computation Time<a class="headerlink" href="#computation-time" title="Link to this heading"></a></h2>
+<p class="caption-above"><strong>Table C.8.2</strong> Constraint Handling Time in Seconds</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Mesh</p></th>
+<th class="head text-right"><p>Paper Gauss</p></th>
+<th class="head text-right"><p>Paper QR</p></th>
+<th class="head text-right"><p>beta.1 Gauss</p></th>
+<th class="head text-right"><p>beta.1 QR</p></th>
+<th class="head text-right"><p>Current Gauss</p></th>
+<th class="head text-right"><p>Current QR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>50%</p></td>
+<td class="text-right"><p>1.84</p></td>
+<td class="text-right"><p>3.07</p></td>
+<td class="text-right"><p>2.56</p></td>
+<td class="text-right"><p>3.76</p></td>
+<td class="text-right"><p>2.72</p></td>
+<td class="text-right"><p>1.78</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>60%</p></td>
+<td class="text-right"><p>4.89</p></td>
+<td class="text-right"><p>5.95</p></td>
+<td class="text-right"><p>7.24</p></td>
+<td class="text-right"><p>7.70</p></td>
+<td class="text-right"><p>6.49</p></td>
+<td class="text-right"><p>3.07</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>70%</p></td>
+<td class="text-right"><p>10.16</p></td>
+<td class="text-right"><p>11.48</p></td>
+<td class="text-right"><p>13.98</p></td>
+<td class="text-right"><p>14.67</p></td>
+<td class="text-right"><p>13.53</p></td>
+<td class="text-right"><p>4.84</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>80%</p></td>
+<td class="text-right"><p>20.85</p></td>
+<td class="text-right"><p>21.03</p></td>
+<td class="text-right"><p>30.85</p></td>
+<td class="text-right"><p>26.92</p></td>
+<td class="text-right"><p>29.04</p></td>
+<td class="text-right"><p>8.88</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>90%</p></td>
+<td class="text-right"><p>42.79</p></td>
+<td class="text-right"><p>38.72</p></td>
+<td class="text-right"><p>60.60</p></td>
+<td class="text-right"><p>47.54</p></td>
+<td class="text-right"><p>61.22</p></td>
+<td class="text-right"><p>13.93</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>100%</p></td>
+<td class="text-right"><p>68.45</p></td>
+<td class="text-right"><p>60.73</p></td>
+<td class="text-right"><p>95.76</p></td>
+<td class="text-right"><p>90.57</p></td>
+<td class="text-right"><p>115.82</p></td>
+<td class="text-right"><p>19.40</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>110%</p></td>
+<td class="text-right"><p>127.84</p></td>
+<td class="text-right"><p>97.36</p></td>
+<td class="text-right"><p>246.86</p></td>
+<td class="text-right"><p>170.14</p></td>
+<td class="text-right"><p>180.36</p></td>
+<td class="text-right"><p>27.57</p></td>
+</tr>
+</tbody>
+</table>
+<p>Absolute paper times are not compared directly because the PC and the run procedure differ. On the current PC, beta.1 shows a trend similar to the paper: Gauss is faster on small meshes and QR is faster on large meshes.</p>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Case-Studies/media/C.8.2.png"><img alt="../_images/C.8.2.png" class="study-figure labelled-figure" src="../../Case-Studies/media/C.8.2.png" style="width: 49.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure C.8.2</strong> Constraint Handling Time against the Number of Constraints on the Current PC, Single Run</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Compared with beta.1 on the same PC, current QR takes 0.16–0.47 times as long and Gauss is similar at 0.73–1.21 times. As a result, QR is faster than Gauss at every mesh in the current code. The paper’s conclusion that QR is advantageous on large meshes still holds, and the gap is larger. The earlier trend in which Gauss was faster or similar at 50–80% does not appear in the current code.</p>
+</section>
+<section id="differences-from-the-paper">
+<span id="differences"></span><h2>5 Differences from the Paper<a class="headerlink" href="#differences-from-the-paper" title="Link to this heading"></a></h2>
+<p>The structure of the over-constraint algorithm is the same as in the paper, and the threshold is still <span class="math notranslate nohighlight">\(10^{-5}\)</span>. Three things have changed.</p>
+<p class="caption-above"><strong>Table C.8.5</strong> Implementation changes since publication and their effects</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>At the time of the paper</p></th>
+<th class="head"><p>Current code</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Slave candidate selection (both methods)</p></td>
+<td><p>Takes the largest-coefficient DOF in equation order</p></td>
+<td><p>An equation whose largest DOF was already claimed by an earlier equation gets its candidate last</p></td>
+<td><p>Repeated equations of the same node are removed first as over-constraints</p></td>
+</tr>
+<tr class="row-odd"><td><p>Equation order passed to QR</p></td>
+<td><p>Order of generation</p></td>
+<td><p>Order in which candidates were taken</p></td>
+<td><p>Unrelated equations are not mixed, so fill-in and QR time decrease</p></td>
+</tr>
+<tr class="row-even"><td><p>Gauss pivot</p></td>
+<td><p>Largest value in the row</p></td>
+<td><p>Largest value in both row and column (rook pivoting)</p></td>
+<td><p>Multipliers are at most 1, so dependent rows are not judged independent</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Why the candidate order is needed: without this change, a 90% QR run diverged in the first increment, because the equation connecting a tank node to the soil was effectively lost instead of a redundant one.</p></li>
+<li><p>Why the equation order is needed: Eigen’s <code class="docutils literal notranslate"><span class="pre">SparseQR</span></code> always places the <span class="math notranslate nohighlight">\(k\)</span>-th pivot in row <span class="math notranslate nohighlight">\(k\)</span>. If the equation order and the candidate order differ, the reflections mix unrelated equations. At 90%, the nonzeros of R decreased from about 124 million to about 1.05 million.</p></li>
+<li><p>Why the Gauss pivot changed: choosing the pivot within the row alone allows large multipliers (up to 823 at 100%). Dependent rows that should be zero then remained at <span class="math notranslate nohighlight">\(2\times10^{-4}\)</span> and were judged independent, so depending on the elimination order the 100% mesh could give 285 over-constraints. The description in Section 3.2 of the paper, which selects the largest entry in each row as the pivot, differs from the current code.</p></li>
+</ul>
+<p>Which DOFs become slaves may differ from the paper. The solution should be the same as long as the same constraints are satisfied, but this case does not compare the time-history response of the FSSI model.</p>
+</section>
+<section id="limitations">
+<h2>6 Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Only one increment is calculated, so the dynamic response in the paper model is not compared. The model has the tank embedded 7.31 m; increasing the number of increments of the Step (<code class="docutils literal notranslate"><span class="pre">Uniform,0.02,1</span></code>) to 2670 gives the response to the <span class="math notranslate nohighlight">\(x\)</span>-direction El Centro earthquake. Changing the excavation depth of the soil block allows the responses for different embedment depths to be compared. The earthquake response of the same tank on the ground surface is in <a class="reference external" href="C.9-FSSI-Rectangular-Tank.html">C.9</a>.</p></li>
+<li><p>Pivots dropped by Gauss reach <span class="math notranslate nohighlight">\(8\times10^{-6}\)</span>, which is close to the <span class="math notranslate nohighlight">\(10^{-5}\)</span> threshold. The smallest kept pivot is <span class="math notranslate nohighlight">\(1.3\times10^{-2}\)</span>.</p></li>
+<li><p>The beta.1 110% QR run terminated abnormally during analysis preparation after constraint handling. The tabulated count and time were printed before that point.</p></li>
+</ul>
+</section>
+<section id="input-files-and-execution">
+<h2>7 Input Files and Execution<a class="headerlink" href="#input-files-and-execution" title="Link to this heading"></a></h2>
+<p>The inputs are in <code class="docutils literal notranslate"><span class="pre">Examples/C.8</span> <span class="pre">FSSI</span> <span class="pre">Over-Constraint</span> <span class="pre">Handling</span></code>. Copy the analysis inputs and ground-motion files (<code class="docutils literal notranslate"><span class="pre">BaseMotion*.inp</span></code>) to a working folder, then run:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>hfAnalyzer fssi100_QR.inp -n 8 -o result-QR
+hfAnalyzer fssi100_Gauss.inp -n 8 -o result-Gauss
+</pre></div>
+</div>
+<p>Use different <code class="docutils literal notranslate"><span class="pre">-o</span></code> names, because the same name overwrites the earlier HDB. The result files are large and take time to write even for one increment. A single 50% QR run wrote more than 1 GB of CSV and HDB files and did not finish within 30 s.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run-all.bat</span></code> runs the 14 inputs in turn, each in a folder named after the input. <code class="docutils literal notranslate"><span class="pre">Result/constraint-handling-results.csv</span></code> holds the values in the two tables, and <code class="docutils literal notranslate"><span class="pre">Result/block-singular-values.csv</span></code> holds the singular-value check.</p>
+</section>
+<section id="references">
+<h2>8 References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cho, J.-R., Cho, K., Yoon, H., Rhee, D.S., Lee, J.H. (2025), Application of the Q-Less QR Factorization to Resolve Sparse Linear Over-Constraints, Applied Sciences, 15, 13059. <a class="reference external" href="https://doi.org/10.3390/app152413059">https://doi.org/10.3390/app152413059</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="C.7-Nonconformal-FSI-Tank.html" class="btn btn-neutral float-left" title="C.7 Fluid-Structure Interface on Nonconformal Meshes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="C.9-FSSI-Rectangular-Tank.html" class="btn btn-neutral float-right" title="C.9 Earthquake Response of a Rectangular Liquid Storage Tank on Flexible Soil" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

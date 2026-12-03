@@ -1,0 +1,150 @@
+.wy-nav-content { max-width: none; }
+.wy-side-scroll { overflow-anchor: none; overscroll-behavior-y: contain; }
+.help-tree { width: 300px; }
+.help-tree li { position: relative; }
+.help-tree a {
+  display: block; padding: .4045em 1.618em .4045em calc(2em + var(--depth) * 1.618em);
+  line-height: 18px; font-size: 90%; color: #d9d9d9;
+}
+.help-tree li li > a { background: #e3e3e3; color: #404040; }
+.help-tree li li li > a { background: #c9c9c9; }
+.help-tree li li li li > a { background: #bdbdbd; }
+.help-tree a:hover, .help-tree a:focus-visible { background: #4e4a4a; color: white; }
+.help-tree a[aria-current] { background: #fcfcfc; color: #404040; box-shadow: inset 3px 0 #2980b9; }
+.help-tree button {
+  position: absolute; inset-inline-start: calc(var(--depth) * 1.618em); top: 0;
+  display: grid; place-items: center;
+  width: 2em; height: calc(18px + .809em); padding: 0; font-size: 90%; line-height: 1;
+  color: #d9d9d9; background: transparent; border: 0; cursor: pointer;
+}
+.help-tree li li > button { color: #555; }
+.help-tree button canvas { width: 12px; height: 12px; image-rendering: pixelated; }
+@media (max-width: 768px) { .help-tree { width: auto; } }
+.rst-content code.literal {
+  font-size: inherit;
+  font-weight: 700;
+  color: #405d6c; background: transparent; border: 0; padding: 0;
+}
+.rst-content a code.literal { color: inherit; }
+.rst-content div[class^="highlight"] pre,
+.rst-content .linenodiv pre,
+.rst-content pre.literal-block { font-size: 90%; }
+.rst-content p.command-detail { margin-bottom: .5rem; }
+.rst-content img.inline-img { height: 1.2em; width: auto; vertical-align: middle; }
+.video-icon { color: #bd1726; }
+.wy-side-nav-search .help-language, .help-version { display: inline-block; font-size: .85rem; color: white; }
+.rst-content mjx-container[jax="SVG"] { max-width: 100%; }
+.rst-content mjx-container[jax="SVG"] > svg { max-width: 100%; height: auto; }
+.rst-content .equation-run { display: inline-block; max-width: 100%; text-align: left; white-space: normal; }
+.rst-content .equation-run > svg { max-width: 100%; height: auto; overflow: hidden; }
+.rst-content .numbered-equation,
+.rst-content .theory-table { margin-block: 1em 1.5em; }
+.rst-content .numbered-equation {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr) 4.5em;
+  align-items: center;
+  break-inside: avoid;
+}
+.rst-content .numbered-equation > .math { grid-column: 2; padding-block: .5em; }
+.rst-content .numbered-equation mjx-container[display="true"] { margin: 0; }
+.rst-content .equation-number { font: inherit; text-align: right; white-space: nowrap; }
+.rst-content .theory-table:has(.math, .equation-number) table {
+  width: 100%; table-layout: fixed; overflow-wrap: anywhere;
+}
+.rst-content .theory-table:not(:has(.math, .equation-number)) { overflow-x: auto; }
+.rst-content .theory-table tr:has(> .equation-number) > td {
+  text-align: center; vertical-align: middle; padding-block: .35em;
+}
+.rst-content .theory-table tr > td.equation-number,
+.rst-content .theory-table tr:has(> .equation-number) > td:first-child:empty { width: 4.5em; }
+.rst-content .theory-table tr > td.equation-number { text-align: right; }
+.rst-content .tm-example { border-block: 1px solid #666; padding-block: .5em; margin-block: 1em; }
+.rst-content .tm-example > :last-child { margin-bottom: 0; }
+/* Algorithm figures: numbered steps between two rules, displays indented under each step. */
+.rst-content .tm-algorithm { border-block: 1px solid #666; padding: .5em .5em .5em 0; margin-block: 1em .25rem; }
+.rst-content .tm-algorithm ol { margin: 0 0 0 2em; }
+.rst-content .tm-algorithm li { margin: .15em 0; }
+/* Steps whose numbers (2.2.3, ...) are typed in the text because the body refers to them; nesting indents each level. */
+.rst-content .tm-algorithm ol.tm-steps { margin: 0 0 0 1em; }
+.rst-content .tm-algorithm ol.tm-steps ol.tm-steps { margin: 0 0 0 1.75em; }
+.rst-content .tm-algorithm ol.tm-steps > li { list-style: none; }
+.rst-content .tm-algorithm .math { overflow-x: auto; overflow-y: hidden; }
+.rst-content .tm-algorithm mjx-container[jax="SVG"][display="true"] { text-align: left; margin: .3em 0 .3em 1em; }
+/* Remarks set apart from the body in a framed box. */
+.rst-content .tm-remark { border: 1px solid #666; padding: .5em .75em; margin-block: 1em; }
+.rst-content .tm-remark p { margin: .25em 0; }
+@media (max-width: 600px) {
+  .rst-content .numbered-equation { grid-template-columns: 0 minmax(0, 1fr) max-content; column-gap: .4em; }
+  .rst-content .theory-table tr:has(> .equation-number) > td:first-child:empty { width: 0; }
+}
+.rst-content [role="main"]:has(.equation-run) { container-type: inline-size; }
+@container (max-width: 600px) {
+  .rst-content .wy-table-responsive table:has(.equation-run) :is(th, td) { white-space: normal; }
+  .rst-content .theory-table .equation-rows,
+  .rst-content .equation-rows > tbody { display: block; }
+  .rst-content .numbered-equation:has(.equation-run),
+  .rst-content .equation-rows > tbody > tr { display: flex; flex-wrap: wrap; align-items: center; }
+  .rst-content .equation-rows > tbody > tr > td:first-child { display: none; }
+  .rst-content .numbered-equation:has(.equation-run) > .math,
+  .rst-content .equation-rows > tbody > tr > td:nth-child(2) { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+  .rst-content .numbered-equation:has(.equation-run) > .equation-number,
+  .rst-content .equation-rows > tbody > tr > td.equation-number { margin-left: auto; }
+}
+.rst-content figure img { max-width: 100%; height: auto; }
+#parametricmodel figure img { width: 28em; }
+#parametricmodel-type-block2d figure img { width: 38em; }
+:is(#parametricmodel-type-block3d, #parametricmodel-type-rectangulartank) figure img { width: 44em; }
+.rst-content figure img[src$="/19.1.png"] { width: 65em; }
+.rst-content figure figcaption p,
+.rst-content p:is(.caption-above, .caption-below),
+.rst-content table.docutils > caption { font-weight: normal; font-style: normal; }
+.rst-content :is(figcaption, .caption-above, .caption-below, caption) :is(em, i, .caption-text) { font-style: normal; }
+.rst-content :is(figcaption, .caption-above, .caption-below, caption) strong { font-weight: bold; font-style: normal; }
+.rst-content p.caption-above,
+.rst-content :is(p, table, .wy-table-responsive, .theory-table):has(+ p.caption-below) { margin-bottom: .25rem; }
+.rst-content p.caption-above + .theory-table { margin-top: 0; }
+#tm-30-coupled-flow-stress-analysis :is(h2, h3) { margin-block-start: 1.5rem; }
+#tm-30-coupled-flow-stress-analysis .numbered-equation { margin-block: 1.5rem; }
+section[id^="tm-"] :is(.caption-above, .caption-below, figcaption, caption) strong:first-child,
+section[id^="tm-"] strong.tm-ref { color: #0070c0; }
+section[id^="tm-"] :is(p.caption-below, p:has(+ p.caption-below), figcaption) { text-align: center; }
+#tm-30-coupled-flow-stress-analysis table.docutils { border-inline-color: transparent; }
+#tm-30-coupled-flow-stress-analysis table.docutils tr > :first-child { border-inline-start-color: transparent; }
+#tm-30-coupled-flow-stress-analysis table.docutils tr > :last-child { border-inline-end-color: transparent; }
+.rst-content img:is(.study-figure, .tutorial-capture) { display: block; width: auto; height: auto; margin-inline: auto; }
+@media screen {
+  .rst-content img.study-figure { max-width: min(100%, 75rem); max-height: 64rem; }
+  .rst-content img.tutorial-capture { max-width: min(100%, 64rem); max-height: 45rem; }
+  .rst-content a.labelled-figure { display: block; max-width: 100%; overflow-x: auto; }
+  .rst-content img.labelled-figure { max-width: none; max-height: none; }
+}
+.wy-table-responsive table th { white-space: normal; min-width: 5em; }
+.wy-table-responsive table td { padding: 5px 12px; }
+.wy-table-responsive table.theory-data td { white-space: normal; }
+.rst-content .field-spec { border-left: 3px solid #d9e4ec; padding-left: 1em; }
+@media print {
+  @page { size: A4; margin: 16mm 14mm 20mm; }
+  .wy-nav-side, .wy-nav-top, .rst-footer-buttons, .rst-breadcrumbs, footer, .headerlink,
+  .rst-content [role="navigation"] { display: none !important; }
+  .wy-grid-for-nav, .wy-nav-content-wrap, .wy-nav-content, .wy-body-for-nav {
+    position: static; display: block; height: auto; overflow: visible; margin: 0; padding: 0; background: white;
+  }
+  .rst-content { font-size: 10pt; }
+  .rst-content p, .rst-content li { font-size: inherit; }
+  .rst-content pre { white-space: pre-wrap !important; overflow-wrap: anywhere; font-family: Consolas, monospace; }
+  .rst-content figure, .rst-content .math, .rst-content tr { break-inside: avoid; }
+  .rst-content figure img, .rst-content p img { max-height: 105mm; object-fit: contain; }
+  .rst-content img.study-figure { max-height: 185mm; }
+  .rst-content img.tutorial-capture { max-width: min(100%, 175mm); max-height: 115mm; }
+  .rst-content .wy-table-responsive, .rst-content .theory-table:not(:has(.math, .equation-number)) { overflow: visible; }
+  .rst-content table.docutils { width: auto; max-width: 100%; font-size: 8pt; }
+  .rst-content .wy-table-responsive { break-inside: avoid; }
+  .rst-content p:has(+ .wy-table-responsive) { break-after: avoid; }
+  .rst-content table.docutils td, .rst-content table.docutils th { min-width: 0; padding: 2px 3px; white-space: normal; overflow-wrap: anywhere; }
+  .rst-content table.docutils th p, .rst-content table.docutils td p { font-size: inherit; line-height: 1.18; }
+  .rst-content table.docutils:has(th:nth-child(12)) :is(td, th) {
+    font-size: 6.8pt; padding: 2px 1px; overflow-wrap: normal;
+  }
+  .rst-content h1, .rst-content h2, .rst-content h3, .rst-content h4 { break-after: avoid; }
+  .rst-content a:after { content: none !important; }
+}

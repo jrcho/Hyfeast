@@ -1,6703 +1,1706 @@
 
-<!doctype html>
-<html lang="en" class="no-js">
-  <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-      
-      
-      
-        <link rel="prev" href="Overview.html">
-      
-      
-        <link rel="next" href="V.2-Material-Nonlinear-Beam-Element.html">
-      
-      
-        
-          <link rel="alternate" href="../../Verification/V.1-Beam-Element.html" hreflang="ko">
-        
-          <link rel="alternate" href="V.1-Beam-Element.html" hreflang="en">
-        
-      
-      
-      <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
-    
-    
-      
-        <title>V.1 Beam Element - Hyfeast-v1.0.0-beta.5</title>
-      
-    
-    
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
-      
-      
 
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    
-    
-      
-        <script src="../../javascripts/iframe-worker-shim.js"></script>
-      
-    
-    
-      
-    
-    
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
-
-    
-    
-  </head>
-  
-  
-    <body dir="ltr">
-  
-    
-    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
-    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
-    <div data-md-component="skip">
-      
-        
-        <a href="#v11-cantilever" class="md-skip">
-          Skip to content
-        </a>
-      
-    </div>
-    <div data-md-component="announce">
-      
-    </div>
-    
-    
-      
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V.1 Beam Element &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
 
   
-
-<header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="Hyfeast-v1.0.0-beta.5" class="md-header__button md-logo" aria-label="Hyfeast-v1.0.0-beta.5" data-md-component="logo">
-      
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Verification/V.1-Beam-Element.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="V.2 Material Nonlinear Beam Element" href="V.2-Material-Nonlinear-Beam-Element.html" />
+    <link rel="prev" title="Verification" href="Overview.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <link rel="alternate" hreflang="ko" href="../../Verification/V.1-Beam-Element.html">
+  
 
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            Hyfeast-v1.0.0-beta.5
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              V.1 Beam Element
-            
-          </span>
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Verification/V.1-Beam-Element.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/Overview.html">Theory [Experimental]</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Verification</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#input-files-and-execution">1 Input Files and Execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overview.html#reference-by-section">2 Reference by Section</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">V.1 Beam Element</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#v-1-1-cantilever">V.1.1 Cantilever</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v-1-2-linedistributed-hydrostaticpressure">V.1.2 LineDistributed HydroStaticPressure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v-1-3-portal-frame">V.1.3 Portal Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v-1-4-space-frame">V.1.4 Space Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v-1-5-effect-of-mass-formulation-on-beam-natural-frequencies">V.1.5 Effect of Mass Formulation on Beam Natural Frequencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v-1-6-offset-of-beam">V.1.6 Offset of Beam</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="V.2-Material-Nonlinear-Beam-Element.html">V.2 Material Nonlinear Beam Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.3-Solid-Element-and-In-Plane-Behavior-of-Shell-Element.html">V.3 Solid Element and In-Plane Behavior of Shell Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.4-Shell-Element.html">V.4 Shell Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.5-Material-Nonlinear-Solid-and-Shell-Element.html">V.5 Material Nonlinear Solid and Shell Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.6-Dynamic-Analysis-using-Spring-and-Mass-Elements.html">V.6 Dynamic Analysis using Spring and Mass Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.7-Acoustic-Solid-Element-and-HydroStaticPressure-Loads.html">V.7 Acoustic Solid Element and HydroStaticPressure Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.8-Interface-Modeling-using-Spring-and-Interface-Elements.html">V.8 Interface Modeling using Spring and Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.9-Truss-and-Cable-Elements.html">V.9 Truss and Cable Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.10-Simple-Constraints.html">V.10 Simple Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.11-Advanced-Constraints.html">V.11 Advanced Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.12-Rebar-and-Tendon-Modeling.html">V.12 Rebar and Tendon Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.13-Moving-Load-Analysis-in-Simply-Supported-Beam.html">V.13 Moving Load Analysis in Simply Supported Beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.14-Stability-of-Rail-Track.html">V.14 Stability of Rail Track</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.15-Time-Dependent-Materials.html">V.15 Time Dependent Materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.16-ModelUpdating-and-ShapeEstimation-Steps.html">V.16 ModelUpdating and ShapeEstimation Steps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.17-Seepage-Element-and-Boundary-Conditions.html">V.17 Seepage Element and Boundary Conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.18-Seepage-Comparison-with-SEEPW.html">V.18 Seepage Comparison with SEEP/W</a></li>
+<li class="toctree-l2"><a class="reference internal" href="V.19-Concrete-Damage-Plasticity.html">V.19 Concrete Damage Plasticity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
         </div>
       </div>
-    </div>
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-      <div class="md-header__option">
-  <div class="md-select">
-    
-    <button class="md-header__button md-icon" aria-label="Select language">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
-    </button>
-    <div class="md-select__inner">
-      <ul class="md-select__list">
-        
-          <li class="md-select__item">
-            <a href="../../Verification/V.1-Beam-Element.html" hreflang="ko" class="md-select__link">
-              한국어
-            </a>
-          </li>
-        
-          <li class="md-select__item">
-            <a href="V.1-Beam-Element.html" hreflang="en" class="md-select__link">
-              English
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</div>
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
       </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-      
-    
-    
-  </nav>
-  
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-        
-          
-        
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-            
-              
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
 
-
-
-  
-
-<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="Hyfeast-v1.0.0-beta.5" class="md-nav__button md-logo" aria-label="Hyfeast-v1.0.0-beta.5" data-md-component="logo">
-      
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
-
-    </a>
-    Hyfeast-v1.0.0-beta.5
-  </label>
-  
-  <ul class="md-nav__list" data-md-scrollfix>
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    FE Tools
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    FE Tools
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Finite-Element-Analysis/1-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. hfStudio
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2. hfStudio
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.1-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.1 Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.2-File.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.2 File
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.3-View-and-Display.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.3 View and Display
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.4-Selection-and-Visibility.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.4 Selection and Visibility
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.5-Preprocessing.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.5 Preprocessing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.6-Analysis.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.6 Analysis
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.7-Postprocessing.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7 Postprocessing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfStudio/2.8-Workspace-Panels.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.8 Workspace Panels
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3. hfAnalyzer
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    3. hfAnalyzer
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfAnalyzer/3.1-Running.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.1 Running
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hfAnalyzer/3.2-Files-and-Results.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.2 Files and Results
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    FE Commands
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    FE Commands
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/1-Introduction.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Introduction
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/2-Node.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. Node
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/3-Element.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3. Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4. Element Library
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    4. Element Library
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.1-Introduction.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.1 Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.2-Beam.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.2 Beam
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.3-Truss.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.3 Truss
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.4-Cable.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.4 Cable
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.5-Shell.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.5 Shell
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.6-Solid.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.6 Solid
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.7-AcousticSolid.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.7 AcousticSolid
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.8-SeepageSolid.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.8 SeepageSolid
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.9-MCK.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.9 MCK
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.10-MovingSpring.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.10 MovingSpring
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.11-Interface.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.11 Interface
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/4-Element-Specification/4.12-EmbeddedLine.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.12 EmbeddedLine
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/5-Constraint.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5. Constraint
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/6-Load.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    6. Load
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/7-Material.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    7. Material
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/8-Function.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    8. Function
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/9-Surface.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    9. Surface
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/10-Geometry.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Geometry
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/11-CoordinateSystem.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    11. Coordinate System
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/12-Sensor.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    12. Sensor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/13-Step.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    13. Step
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/14-Step-result.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    14. Step Result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/15-Modelling.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    15. Modelling Convenience
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/16-Etc.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    16. Etc.
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/17-Special-step.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    17. Special Step
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../FE-Commands/18-HDB-file-structure.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    18. HDB File Structure
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2D & Section Tools
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2D & Section Tools
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/1-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. hf2DStudio
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2. hf2DStudio
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/hf2DStudio/2.1-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.1 Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/hf2DStudio/2.2-Window-and-File.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.2 Window and File
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/hf2DStudio/2.3-View-and-Display.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.3 View and Display
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/hf2DStudio/2.4-Geometry.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.4 Geometry
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/hf2DStudio/2.5-Definition.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.5 Definition
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/hf2DStudio/2.6-Operation-and-Analysis.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.6 Operation and Analysis
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/2.7-Mesh-Generation.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7 Mesh Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/3.1-Help.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3. hfSectAnalyzer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/3.2-Commands.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4. Commands
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/4-Examples.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5. Section Examples
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../2D-Section-Tools/5-Theory.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    6. Section Theory
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Remote Control
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Remote Control
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/1-Basics.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Basics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. hfStudio
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2. hfStudio
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.1-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.1 Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.2-Remote-only.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.2 Remote-only
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.3-View.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.3 View
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.4-File.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.4 File
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.5-Display.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.5 Display
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.6-Selection.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.6 Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_2_7" id="__nav_5_2_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7 Preprocessing
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2.7 Preprocessing
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.1-Environment.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.1 Environment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.2-CoordinateSystem.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.2 CoordinateSystem
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.3-Geometry.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.3 Geometry
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_7_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_2_7_4" id="__nav_5_2_7_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.4 Node and NSet
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_2_7_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2_7_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2.7.4 Node and NSet
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.4.1-Node.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.4.1 Node
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.4.2-NSet.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.4.2 NSet
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_7_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_2_7_5" id="__nav_5_2_7_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.5 Element and Elset
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_2_7_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2_7_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    2.7.5 Element and Elset
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.5.1-Element.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.5.1 Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.5.2-Elset.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.5.2 Elset
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.6-Load.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.6 Load
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.7-Surface.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.7 Surface
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.8-Sensor.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.8 Sensor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.9-NProp.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.9 NProp
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.10-Material.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.10 Material
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.11-Section.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.11 Section
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.12-Function.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.12 Function
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.13-Step.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.13 Step
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.14-History.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.14 History
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.15-Distribution.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.15 Assign
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.16-Model.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.16 Model
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.17-Renumber.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.17 Renumber
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.18-Undo-and-Redo.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.18 Undo and Redo
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.7.19-Constraint.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.7.19 Constraint
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.8-Analysis.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.8 Analysis
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hfStudio/2.9-Postprocessing.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.9 Postprocessing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/Recipes/2.10-hfStudio-Recipes.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.10 Recipes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3. hf2DStudio
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    3. hf2DStudio
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.1-2D-Modeling-Automation.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.1 2D Modeling Automation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.2-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.2 Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.3-Window-and-File.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.3 Window and File
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.4-View.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.4 View
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.5-Geometry.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.5 Geometry
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.6-Definition.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.6 Definition
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/hf2DStudio/3.7-Operation-and-Analysis.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.7 Operation and Analysis
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Remote-Control/Recipes/3.8-hf2DStudio-Recipes.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.8 Recipes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AI Agents (MCP)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    AI Agents (MCP)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../AI-Agents/1-Connection.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Connection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../AI-Agents/2-Examples.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. Examples
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tutorials
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Tutorials
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Tutorials/1-Getting-Started.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Getting Started
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Tutorials/2-Beam-Cantilever.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. Beam Cantilever
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Tutorials/3-Solid-Cantilever.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3. Solid Cantilever
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Tutorials/4-Automation.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4. Automation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Tutorials/5-AI-Agents.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5. AI Agents
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Verification
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Verification
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.1 Beam Element
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="V.1-Beam-Element.html" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.1 Beam Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#v11-cantilever" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V.1.1 Cantilever
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v12-linedistributed-hydrostaticpressure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V.1.2 LineDistributed HydroStaticPressure
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v13-portal-frame" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V.1.3 Portal Frame
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v14-space-frame" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V.1.4 Space Frame
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v15-effect-of-mass-formulation-on-beam-natural-frequencies" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V.1.5 Effect of Mass Formulation on Beam Natural Frequencies
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v16-offset-of-beam" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V.1.6 Offset of Beam
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.2-Material-Nonlinear-Beam-Element.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.2 Material Nonlinear Beam Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.3-Solid-Element-and-In-Plane-Behavior-of-Shell-Element.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.3 Solid Element and In-Plane Behavior of Shell Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.4-Shell-Element.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.4 Shell Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.5-Material-Nonlinear-Solid-and-Shell-Element.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.5 Material Nonlinear Solid and Shell Element
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.6-Dynamic-Analysis-using-Spring-and-Mass-Elements.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.6 Dynamic Analysis using Spring and Mass Elements
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.7-Acoustic-Solid-Element-and-HydroStaticPressure-Loads.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.7 Acoustic Solid Element and HydroStaticPressure Loads
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.8-Interface-Modeling-using-Spring-and-Interface-Elements.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.8 Interface Modeling using Spring and Interface Elements
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.9-Truss-and-Cable-Elements.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.9 Truss and Cable Elements
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.10-Simple-Constraints.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.10 Simple Constraints
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.11-Advanced-Constraints.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.11 Advanced Constraints
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.12-Rebar-and-Tendon-Modeling.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.12 Rebar and Tendon Modeling
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.13-Moving-Load-Analysis-in-Simply-Supported-Beam.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.13 Moving Load Analysis in Simply Supported Beam
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.14-Stability-of-Rail-Track.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.14 Stability of Rail Track
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.15-Time-Dependent-Materials.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.15 Time Dependent Materials
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.16-ModelUpdating-and-ShapeEstimation-Steps.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.16 ModelUpdating and ShapeEstimation Steps
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.17-Seepage-Element-and-Boundary-Conditions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.17 Seepage Element and Boundary Conditions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.18-Seepage-Comparison-with-SEEPW.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.18 Seepage Comparison with SEEP/W
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="V.19-Concrete-Damage-Plasticity.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    V.19 Concrete Damage Plasticity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Case Studies
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Case Studies
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Case-Studies/Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Case-Studies/C.1-Concrete-Beam-Fracture.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    C.1 Plain Concrete Notched Beam
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Case-Studies/C.2-RC-Beam-Model-Comparison.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    C.2 RC Beam Model Comparison
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Case-Studies/C.3-RC-Beam-Earij-U2.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    C.3 Earij U2 RC Beam
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Case-Studies/C.4-Steady-Unsaturated-Seepage.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    C.4 Steady Unsaturated Seepage
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    User Material (UMAT)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    User Material (UMAT)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../User-Material/1-Overview.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1. Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../User-Material/2-Input.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2. Input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../User-Material/3-Interface.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3. Plugin Interface
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../User-Material/4-Build.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4. Building Plugins
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../User-Material/5-Examples.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5. Examples
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Verification</a></li>
+      <li class="breadcrumb-item active">V.1 Beam Element</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
   </ul>
-</nav>
-                  </div>
-                </div>
-              </div>
-            
-            
-          
-          
-            <div class="md-content" data-md-component="content">
-              
-              <article class="md-content__inner md-typeset">
-                
-                  
-
-
-
-<h1 id="v1-beam-element">V.1 Beam Element</h1>
-<h2 id="v11-cantilever">V.1.1 Cantilever</h2>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="v-1-beam-element">
+<span id="v1-beam-element"></span><h1>V.1 Beam Element<a class="headerlink" href="#v-1-beam-element" title="Link to this heading"></a></h1>
+<p>The input files are in <code class="docutils literal notranslate"><span class="pre">Examples/V.1</span> <span class="pre">Beam</span> <span class="pre">Element/</span></code> under the installation folder. See the <a class="reference external" href="Overview.html#input-files">Verification overview</a> for how to run them.</p>
+<section id="v-1-1-cantilever">
+<span id="v11-cantilever"></span><h2>V.1.1 Cantilever<a class="headerlink" href="#v-1-1-cantilever" title="Link to this heading"></a></h2>
 <p>To verify the B2D2H, B2D2MH, B3D2H, and B3D2MH elements provided in Hyfeast, analyses were conducted on a cantilever beam, as shown in the figure, subjected to an end load, uniform distributed load, triangular distributed load, and temperature load. In addition, the boundary condition was changed to a simply supported configuration to examine the natural frequencies. The material was steel with an elastic modulus of 200 GPa, Poisson’s ratio of 0.3, and density of 7800 kg/m³. The member was discretized into either one or four elements, and the results were compared.</p>
-<p><img alt="" src="../../Verification/media/V.1.1.png" />
-<strong>Figure V.1.1</strong> Analysis Model</p>
-<p><img alt="" src="../../Verification/media/V.1.2.png" />
-<strong>Figure V.1.2</strong> Analytic solution (Friedman and Kosmatka (1993))</p>
-<p>The solutions for the end load, uniform distributed load, and triangular distributed load are presented in Figure V.1.1. For a Bernoulli beam, the coefficient <span class="arithmatex">\(\phi\)</span> is zero, while for a Timoshenko beam, it is given as follows.</p>
-<div class="arithmatex">\[
+<figure class="align-center" id="id1">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.1.png"><img alt="../_images/V.1.1.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.1.png" style="width: 38.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.1</strong> Analysis Model</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.2.png"><img alt="../_images/V.1.2.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.2.png" style="width: 38.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.2</strong> Analytic solution (Friedman and Kosmatka (1993))</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The solutions for the end load, uniform distributed load, and triangular distributed load are presented in Figure V.1.2. For a Bernoulli beam, the coefficient <span class="math notranslate nohighlight">\(\phi\)</span> is zero, while for a Timoshenko beam, it is given as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-\phi = \frac{12EI}{kGAL^{2}}\tag{V.1.1}
+\phi = \frac{12EI}{kGAL^{2}}
 \end{array}
-\]</div>
+\]</div><span class="equation-number">(V.1.1)</span></div>
 <p>For rectangular sections, a shear correction factor of 1/1.2 = 0.83333 is commonly used; however, when considering the effect of Poisson’s ratio, it is given as follows (Friedman and Kosmatka, 1993).</p>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-k = \frac{10(1 + \nu)}{12 + 11\nu}\tag{V.1.2}
+k = \frac{10(1 + \nu)}{12 + 11\nu}
 \end{array}
-\]</div>
-<p><strong>Table V.1.1</strong> Analysis Results under Different Load Conditions</p>
-<table>
+\]</div><span class="equation-number">(V.1.2)</span></div>
+<p class="caption-above"><strong>Table V.1.1</strong> Analysis Results under Different Load Conditions</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Load</th>
-<th>Analytic solution<br>Bernoulli</th>
-<th>Analytic solution<br>Timoshenko<br>Conventional k</th>
-<th>Analytic solution<br>Timoshenko<br>Exact k</th>
-<th>Analysis Results in Hyfeast<br>1 element<br>Bernoulli</th>
-<th>Analysis Results in Hyfeast<br>1 element<br>Timoshenko</th>
-<th>Analysis Results in Hyfeast<br>4 elements<br>Bernoulli</th>
-<th>Analysis Results in Hyfeast<br>4 elements<br>Timoshenko</th>
+<tr class="row-odd"><th class="head"><p>Load</p></th>
+<th class="head"><p>Analytic solution<br>Bernoulli</p></th>
+<th class="head"><p>Analytic solution<br>Timoshenko<br>Conventional k</p></th>
+<th class="head"><p>Analytic solution<br>Timoshenko<br>Exact k</p></th>
+<th class="head"><p>Analysis Results in Hyfeast<br>1 element<br>Bernoulli</p></th>
+<th class="head"><p>Analysis Results in Hyfeast<br>1 element<br>Timoshenko</p></th>
+<th class="head"><p>Analysis Results in Hyfeast<br>4 elements<br>Bernoulli</p></th>
+<th class="head"><p>Analysis Results in Hyfeast<br>4 elements<br>Timoshenko</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Tip Load</td>
-<td>1.25E-05</td>
-<td>1.29E-05</td>
-<td>1.29E-05</td>
-<td>1.2500E-05</td>
-<td>1.2890E-05</td>
-<td>1.2500E-05</td>
-<td>1.2890E-05</td>
+<tr class="row-even"><td><p>Tip Load</p></td>
+<td><p>1.25E-05</p></td>
+<td><p>1.29E-05</p></td>
+<td><p>1.29E-05</p></td>
+<td><p>1.2500E-05</p></td>
+<td><p>1.2890E-05</p></td>
+<td><p>1.2500E-05</p></td>
+<td><p>1.2890E-05</p></td>
 </tr>
-<tr>
-<td>Uniform Load</td>
-<td>4.69E-05</td>
-<td>4.88E-05</td>
-<td>4.88E-05</td>
-<td>4.6875E-05</td>
-<td>4.8825E-05</td>
-<td>4.6875E-05</td>
-<td>4.8825E-05</td>
+<tr class="row-odd"><td><p>Uniform Load</p></td>
+<td><p>4.69E-05</p></td>
+<td><p>4.88E-05</p></td>
+<td><p>4.88E-05</p></td>
+<td><p>4.6875E-05</p></td>
+<td><p>4.8825E-05</p></td>
+<td><p>4.6875E-05</p></td>
+<td><p>4.8825E-05</p></td>
 </tr>
-<tr>
-<td>Triangular Load</td>
-<td>1.25E-05</td>
-<td>1.32E-05</td>
-<td>1.31E-05</td>
-<td>1.2153E-05</td>
-<td>1.2803E-05</td>
-<td>1.2499E-05</td>
-<td>1.3149E-05</td>
+<tr class="row-even"><td><p>Triangular Load</p></td>
+<td><p>1.25E-05</p></td>
+<td><p>1.32E-05</p></td>
+<td><p>1.31E-05</p></td>
+<td><p>1.2500E-05</p></td>
+<td><p>1.3150E-05</p></td>
+<td><p>1.2500E-05</p></td>
+<td><p>1.3150E-05</p></td>
 </tr>
 </tbody>
 </table>
 <p>For the case of a temperature load, the calculated displacements are 0.001 in the axial direction and 0.05 in the vertical direction, regardless of the element formulation.</p>
 <p>The natural frequencies of a simply supported beam were compared between the Bernoulli beam and the Timoshenko beam. For the Timoshenko beam, which accounts for shear deformation, the results are compared with the solutions presented by Friedman and Kosmatka (1993).</p>
-<p><strong>Table V.1.2</strong> Analysis Results (Natural Frequencies)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.2</strong> Analysis Results (Natural Frequencies)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Mode</th>
-<th>Analytic solution<br>Bernoulli (Hz)</th>
-<th>Analytic solution<br>Timoshenko (Hz)</th>
-<th>4 Timoshenko elements in F&amp;K (1993).<br>Ratio to analytic solution</th>
-<th>4 Bernoulli elements<br>Frequency (Hz)</th>
-<th>4 Bernoulli elements<br>Ratio to analytic solution</th>
-<th>4 Timoshenko elements in Hyfeast<br>Frequency (Hz)</th>
-<th>4 Timoshenko elements in Hyfeast<br>Ratio to analytic solution</th>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Analytic solution<br>Bernoulli (Hz)</p></th>
+<th class="head"><p>Analytic solution<br>Timoshenko (Hz)</p></th>
+<th class="head"><p>4 Timoshenko elements in F&amp;K (1993).<br>Ratio to analytic solution</p></th>
+<th class="head"><p>4 Bernoulli elements<br>Frequency (Hz)</p></th>
+<th class="head"><p>4 Bernoulli elements<br>Ratio to analytic solution</p></th>
+<th class="head"><p>4 Timoshenko elements in Hyfeast<br>Frequency (Hz)</p></th>
+<th class="head"><p>4 Timoshenko elements in Hyfeast<br>Ratio to analytic solution</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>1</td>
-<td>45.9226505</td>
-<td>43.1856605</td>
-<td>1.0024</td>
-<td>45.1971</td>
-<td>0.984201</td>
-<td>43.2589</td>
-<td>1.001695921</td>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>45.9226505</p></td>
+<td><p>43.1856605</p></td>
+<td><p>1.0024</p></td>
+<td><p>45.1971</p></td>
+<td><p>0.984201</p></td>
+<td><p>43.2589</p></td>
+<td><p>1.001695921</p></td>
 </tr>
-<tr>
-<td>2</td>
-<td>183.690602</td>
-<td>150.038484</td>
-<td>1.0281</td>
-<td>173.358</td>
-<td>0.94375</td>
-<td>153.927</td>
-<td>1.025916793</td>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>183.690602</p></td>
+<td><p>150.038484</p></td>
+<td><p>1.0281</p></td>
+<td><p>173.358</p></td>
+<td><p>0.94375</p></td>
+<td><p>153.927</p></td>
+<td><p>1.025916793</p></td>
 </tr>
-<tr>
-<td>3</td>
-<td>413.303855</td>
-<td>287.080857</td>
-<td>1.0952</td>
-<td>369.538</td>
-<td>0.894107</td>
-<td>313.461</td>
-<td>1.091890985</td>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>413.303855</p></td>
+<td><p>287.080857</p></td>
+<td><p>1.0952</p></td>
+<td><p>369.538</p></td>
+<td><p>0.894107</p></td>
+<td><p>313.461</p></td>
+<td><p>1.091890985</p></td>
 </tr>
-<tr>
-<td>4</td>
-<td>734.762408</td>
-<td>436.127412</td>
-<td>1.5101</td>
-<td>658.597</td>
-<td>0.89634</td>
-<td>658.597</td>
-<td>1.510102282</td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>734.762408</p></td>
+<td><p>436.127412</p></td>
+<td><p>1.5101</p></td>
+<td><p>658.597</p></td>
+<td><p>0.89634</p></td>
+<td><p>658.597</p></td>
+<td><p>1.510102282</p></td>
 </tr>
-<tr>
-<td>5</td>
-<td>1148.06626</td>
-<td>589.449365</td>
-<td>1.4682</td>
-<td>955.606</td>
-<td>0.832361</td>
-<td>863.391</td>
-<td>1.46474159</td>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>1148.06626</p></td>
+<td><p>589.449365</p></td>
+<td><p>1.4682</p></td>
+<td><p>955.606</p></td>
+<td><p>0.832361</p></td>
+<td><p>863.391</p></td>
+<td><p>1.46474159</p></td>
 </tr>
-<tr>
-<td>6</td>
-<td>1653.21542</td>
-<td>743.859685</td>
-<td>1.2714</td>
-<td>1364.58</td>
-<td>0.82541</td>
-<td>934.81</td>
-<td>1.256702062</td>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>1653.21542</p></td>
+<td><p>743.859685</p></td>
+<td><p>1.2714</p></td>
+<td><p>1364.58</p></td>
+<td><p>0.82541</p></td>
+<td><p>934.81</p></td>
+<td><p>1.256702062</p></td>
 </tr>
 </tbody>
 </table>
-<h5 id="input-file">Input File</h5>
-<ul>
-<li>E1.inp: Input using one element each of B2D2H, B2D2MH, B3D2H, and B3D2MH</li>
-<li>E4.inp : Input using four elements each of B2D2H, B2D2MH, B3D2H, and B3D2MH</li>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>E1.inp: Input using one element each of B2D2H, B2D2MH, B3D2H, and B3D2MH</p></li>
+<li><p>E4.inp : Input using four elements each of B2D2H, B2D2MH, B3D2H, and B3D2MH</p></li>
 </ul>
-<h2 id="v12-linedistributed-hydrostaticpressure">V.1.2 LineDistributed HydroStaticPressure</h2>
-<p>The <code>HydroStaticPressure</code> option of <code>LineDistributed</code> was verified using a cantilever beam composed of multiple beam elements. The free surface is located at the element boundary at <span class="arithmatex">\(x = 9\,\mathrm{m}\)</span>, and the last element is above the free surface. The unit weight is <span class="arithmatex">\(\gamma = 9810\,\mathrm{N/m^3}\)</span>, the width is <span class="arithmatex">\(b = 2\,\mathrm{m}\)</span>, and the maximum equivalent triangular load on the wet region is <span class="arithmatex">\(q_{max} = \gamma H b = 176580\,\mathrm{N/m}\)</span>.</p>
-<p>Each input file contains two static steps. The first step uses <code>HydroStaticPressure</code>, and the second step applies the same triangular distribution to the wet elements using ordinary <code>LineDistributed, ECS</code> input. Both steps print <code>D@7</code> and <code>FN@1</code>, so the tip displacement and fixed-end reactions can be compared directly.</p>
-<p><strong>Table V.1.3</strong> LineDistributed HydroStaticPressure Verification</p>
-<table>
+</section>
+<section id="v-1-2-linedistributed-hydrostaticpressure">
+<span id="v12-linedistributed-hydrostaticpressure"></span><h2>V.1.2 LineDistributed HydroStaticPressure<a class="headerlink" href="#v-1-2-linedistributed-hydrostaticpressure" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">HydroStaticPressure</span></code> option of <code class="docutils literal notranslate"><span class="pre">LineDistributed</span></code> was verified using a cantilever beam composed of multiple beam elements. The free surface is located at the element boundary at <span class="math notranslate nohighlight">\(x = 9\,\mathrm{m}\)</span>, and the last element is above the free surface. The unit weight is <span class="math notranslate nohighlight">\(\gamma = 9810\,\mathrm{N/m^3}\)</span>, the width is <span class="math notranslate nohighlight">\(b = 2\,\mathrm{m}\)</span>, and the maximum equivalent triangular load on the wet region is <span class="math notranslate nohighlight">\(q_{max} = \gamma H b = 176580\,\mathrm{N/m}\)</span>.</p>
+<p>Each input file contains two static steps. The first step uses <code class="docutils literal notranslate"><span class="pre">HydroStaticPressure</span></code>, and the second step applies the same triangular distribution to the wet elements using ordinary <code class="docutils literal notranslate"><span class="pre">LineDistributed,</span> <span class="pre">ECS</span></code> input. Both steps print <code class="docutils literal notranslate"><span class="pre">D&#64;7</span></code> and <code class="docutils literal notranslate"><span class="pre">FN&#64;1</span></code>, so the tip displacement and fixed-end reactions can be compared directly.</p>
+<p class="caption-above"><strong>Table V.1.3</strong> LineDistributed HydroStaticPressure Verification</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th style="text-align: left;">Input file</th>
-<th style="text-align: left;">Step</th>
-<th style="text-align: left;">Load input</th>
-<th style="text-align: left;">Tip displacement</th>
-<th style="text-align: left;">Fixed-end force</th>
-<th style="text-align: left;">Fixed-end moment</th>
+<tr class="row-odd"><th class="head text-left"><p>Input file</p></th>
+<th class="head text-left"><p>Step</p></th>
+<th class="head text-left"><p>Load input</p></th>
+<th class="head text-left"><p>Tip displacement</p></th>
+<th class="head text-left"><p>Fixed-end force</p></th>
+<th class="head text-left"><p>Fixed-end moment</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">hydrostatic-line2d.inp</td>
-<td style="text-align: left;">HydroStaticPressure2D</td>
-<td style="text-align: left;"><code>HydroStaticPressure</code>, <code>+Y</code></td>
-<td style="text-align: left;"><code>D.Y@7</code> = 2.63890E-03</td>
-<td style="text-align: left;"><code>FN.Y@1</code> = -794610</td>
-<td style="text-align: left;"><code>FN.RZ@1</code> = -2.38383E+06</td>
+<tr class="row-even"><td class="text-left"><p>hydrostatic-line2d.inp</p></td>
+<td class="text-left"><p>HydroStaticPressure2D</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HydroStaticPressure</span></code>, <code class="docutils literal notranslate"><span class="pre">+Y</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">D.Y&#64;7</span></code> = 2.63890E-03</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.Y&#64;1</span></code> = -794610</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.RZ&#64;1</span></code> = -2.38383E+06</p></td>
 </tr>
-<tr>
-<td style="text-align: left;">hydrostatic-line2d.inp</td>
-<td style="text-align: left;">EquivalentLine2D</td>
-<td style="text-align: left;"><code>LineDistributed, ECS</code></td>
-<td style="text-align: left;"><code>D.Y@7</code> = 2.63876E-03</td>
-<td style="text-align: left;"><code>FN.Y@1</code> = -794610</td>
-<td style="text-align: left;"><code>FN.RZ@1</code> = -2.38383E+06</td>
+<tr class="row-odd"><td class="text-left"><p>hydrostatic-line2d.inp</p></td>
+<td class="text-left"><p>EquivalentLine2D</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LineDistributed,</span> <span class="pre">ECS</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">D.Y&#64;7</span></code> = 2.63890E-03</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.Y&#64;1</span></code> = -794610</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.RZ&#64;1</span></code> = -2.38383E+06</p></td>
 </tr>
-<tr>
-<td style="text-align: left;">hydrostatic-line3d.inp</td>
-<td style="text-align: left;">HydroStaticPressure3D</td>
-<td style="text-align: left;"><code>HydroStaticPressure</code>, <code>+Z</code></td>
-<td style="text-align: left;"><code>D.Z@7</code> = 2.63890E-03</td>
-<td style="text-align: left;"><code>FN.Z@1</code> = -794610</td>
-<td style="text-align: left;"><code>FN.RY@1</code> = 2.38383E+06</td>
+<tr class="row-even"><td class="text-left"><p>hydrostatic-line3d.inp</p></td>
+<td class="text-left"><p>HydroStaticPressure3D</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HydroStaticPressure</span></code>, <code class="docutils literal notranslate"><span class="pre">+Z</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">D.Z&#64;7</span></code> = 2.63890E-03</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.Z&#64;1</span></code> = -794610</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.RY&#64;1</span></code> = 2.38383E+06</p></td>
 </tr>
-<tr>
-<td style="text-align: left;">hydrostatic-line3d.inp</td>
-<td style="text-align: left;">EquivalentLine3D</td>
-<td style="text-align: left;"><code>LineDistributed, ECS</code></td>
-<td style="text-align: left;"><code>D.Z@7</code> = 2.63876E-03</td>
-<td style="text-align: left;"><code>FN.Z@1</code> = -794610</td>
-<td style="text-align: left;"><code>FN.RY@1</code> = 2.38383E+06</td>
+<tr class="row-odd"><td class="text-left"><p>hydrostatic-line3d.inp</p></td>
+<td class="text-left"><p>EquivalentLine3D</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LineDistributed,</span> <span class="pre">ECS</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">D.Z&#64;7</span></code> = 2.63890E-03</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.Z&#64;1</span></code> = -794610</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FN.RY&#64;1</span></code> = 2.38383E+06</p></td>
 </tr>
 </tbody>
 </table>
-<h5 id="input-file_1">Input File</h5>
-<ul>
-<li>hydrostatic-line2d.inp: LineDistributed HydroStaticPressure verification using multiple B2D2H elements</li>
-<li>hydrostatic-line3d.inp: LineDistributed HydroStaticPressure verification using multiple B3D2H elements</li>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>hydrostatic-line2d.inp: LineDistributed HydroStaticPressure verification using multiple B2D2H elements</p></li>
+<li><p>hydrostatic-line3d.inp: LineDistributed HydroStaticPressure verification using multiple B3D2H elements</p></li>
 </ul>
-<h2 id="v13-portal-frame">V.1.3 Portal Frame</h2>
-<p>Analyses were performed for the portal frame shown in the figure under three loading conditions, resulting in five analysis cases. In <strong>CASE 4</strong> and <strong>CASE 5</strong>, the same load condition LC4 was analyzed using <em>BeamDistributedLoad</em> and <em>BeamTractionLoad</em>, respectively. <strong>CASE 6</strong> was conducted to examine step-by-step analysis: after performing CASE 1 (self-weight analysis) and maintaining that state, load condition LC1 was applied. Since the system is linear, the solution for CASE 6 is identical to the superposition of the results from CASE 1 and CASE 2. The elements used in the analysis were B2D2H and B3D2H, with either a <em>Rectangle</em> or <em>Mesh</em> as the cross-section cell. Shear deformation was neglected in all cases.</p>
-<p><img alt="" src="../../Verification/media/V.1.3.png" />
-<strong>Figure V.1.3</strong> Analysis Model</p>
-<p><strong>Table V.1.4</strong> Load Cases</p>
-<table>
+</section>
+<section id="v-1-3-portal-frame">
+<span id="v13-portal-frame"></span><h2>V.1.3 Portal Frame<a class="headerlink" href="#v-1-3-portal-frame" title="Link to this heading"></a></h2>
+<p>Five static analyses and a natural frequency analysis were performed for the portal frame shown in the figure. The case numbers in the tables match the step names in the input files. <strong>Case 3</strong> and <strong>Case 4</strong> apply the same uniform load on beam 2 with the <code class="docutils literal notranslate"><span class="pre">GCS</span></code> and <code class="docutils literal notranslate"><span class="pre">ECS</span></code> forms of <code class="docutils literal notranslate"><span class="pre">LineDistributed</span></code>, respectively. Figure V.1.3 draws LC3 as a concentrated load, but LC3 in the inputs is this uniform load. <strong>Case 5</strong> was conducted to examine step-by-step analysis: after performing Case 1 (self-weight analysis) and maintaining that state, load condition LC2 was applied. Since the system is linear, the solution for Case 5 is identical to the superposition of the results from Case 1 and Case 2. The elements used in the analysis were B2D2H and B3D2H, with either a <em>Rectangle</em> or <em>Mesh</em> as the cross-section cell. Shear deformation was neglected in all cases.</p>
+<figure class="align-center" id="id3">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.3.png"><img alt="../_images/V.1.3.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.3.png" style="width: 39.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.3</strong> Analysis Model</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table V.1.4</strong> Load Cases</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th style="text-align: center;">Load case</th>
-<th style="text-align: center;">Load conditions</th>
-<th style="text-align: center;">Remark</th>
+<tr class="row-odd"><th class="head text-center"><p>Load case</p></th>
+<th class="head text-center"><p>Load conditions</p></th>
+<th class="head text-center"><p>Remark</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: center;">Case 1</td>
-<td style="text-align: center;">Self-Weight(LC1)</td>
-<td style="text-align: center;"></td>
+<tr class="row-even"><td class="text-center"><p>Case 1</p></td>
+<td class="text-center"><p>Self-Weight(LC1)</p></td>
+<td class="text-center"><p></p></td>
 </tr>
-<tr>
-<td style="text-align: center;">Case 2</td>
-<td style="text-align: center;">Nodal Loads(LC2)</td>
-<td style="text-align: center;"></td>
+<tr class="row-odd"><td class="text-center"><p>Case 2</p></td>
+<td class="text-center"><p>Nodal Loads(LC2)</p></td>
+<td class="text-center"><p></p></td>
 </tr>
-<tr>
-<td style="text-align: center;">Case 3</td>
-<td style="text-align: center;">Concentric Load within Element(LC3)</td>
-<td style="text-align: center;"></td>
+<tr class="row-even"><td class="text-center"><p>Case 3</p></td>
+<td class="text-center"><p>Distributed Load within Element (LC3)</p></td>
+<td class="text-center"><p>*Load, TYPE=LineDistributed, <code class="docutils literal notranslate"><span class="pre">GCS</span></code></p></td>
 </tr>
-<tr>
-<td style="text-align: center;">Case 4</td>
-<td style="text-align: center;">Distributed Load within Element (LC4)</td>
-<td style="text-align: center;">*Load, TYPE= BeamDistributed</td>
+<tr class="row-odd"><td class="text-center"><p>Case 4</p></td>
+<td class="text-center"><p>Distributed Load within Element (LC4)</p></td>
+<td class="text-center"><p>*Load, TYPE=LineDistributed, <code class="docutils literal notranslate"><span class="pre">ECS</span></code></p></td>
 </tr>
-<tr>
-<td style="text-align: center;">Case 5</td>
-<td style="text-align: center;">Distributed Load within Element (LC4)</td>
-<td style="text-align: center;">*Load, TYPE=BeamTraction</td>
+<tr class="row-even"><td class="text-center"><p>Case 5</p></td>
+<td class="text-center"><p>LC 1 → LC 2</p></td>
+<td class="text-center"><p>Step-by-Step Analysis (<code class="docutils literal notranslate"><span class="pre">Prev=Case1</span></code>)</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">Case 6</td>
-<td style="text-align: center;">LC 1 → LC 2</td>
-<td style="text-align: center;">Step-by-Step Analysis</td>
-</tr>
-<tr>
-<td style="text-align: center;">Case 7</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">Frequency Analysis</td>
+<tr class="row-odd"><td class="text-center"><p>Case 6</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p>Frequency Analysis</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.5</strong> Analysis Result (Case 1)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.5</strong> Analysis Result (Case 1)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>DOF<br>X</th>
-<th>DOF<br>Y</th>
-<th>DOF<br>RZ</th>
-<th>Remark</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>DOF<br>X</p></th>
+<th class="head"><p>DOF<br>Y</p></th>
+<th class="head"><p>DOF<br>RZ</p></th>
+<th class="head"><p>Remark</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement (m)</td>
-<td>2</td>
-<td>1.49815E-6</td>
-<td>-3.597E-5</td>
-<td>-0.000374837</td>
-<td></td>
+<tr class="row-even"><td><p>Displacement (m)</p></td>
+<td><p>2</p></td>
+<td><p>1.49815E-6</p></td>
+<td><p>-3.597E-5</p></td>
+<td><p>-0.000374837</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>1.49815E-6</td>
-<td>-3.597E-5</td>
-<td>0.000374837</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>-1.49815E-6</p></td>
+<td><p>-3.597E-5</p></td>
+<td><p>0.000374837</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td>Reaction (N)</td>
-<td>1</td>
-<td>2516.89</td>
-<td>45322.2</td>
-<td>-8386.29</td>
-<td></td>
+<tr class="row-even"><td><p>Reaction (N)</p></td>
+<td><p>1</p></td>
+<td><p>2516.89</p></td>
+<td><p>45322.2</p></td>
+<td><p>-8386.29</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>-2516.89</td>
-<td>45322.2</td>
-<td>8386.29</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>-2516.89</p></td>
+<td><p>45322.2</p></td>
+<td><p>8386.29</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.6</strong> Analysis Result (Case 2</p>
-<table>
+<p class="caption-above"><strong>Table V.1.6</strong> Analysis Result (Case 2)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>DOF<br>X</th>
-<th>DOF<br>Y</th>
-<th>DOF<br>RZ</th>
-<th>Remark</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>DOF<br>X</p></th>
+<th class="head"><p>DOF<br>Y</p></th>
+<th class="head"><p>DOF<br>RZ</p></th>
+<th class="head"><p>Remark</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement (m)</td>
-<td>2</td>
-<td>0.0532197</td>
-<td>5.09971E-5</td>
-<td>-0.00320049</td>
-<td></td>
+<tr class="row-even"><td><p>Displacement (m)</p></td>
+<td><p>2</p></td>
+<td><p>0.0532197</p></td>
+<td><p>5.09971E-5</p></td>
+<td><p>-0.00320049</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>0.0531602</td>
-<td>-5.09971E-5</td>
-<td>-0.00319454</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>0.0531602</p></td>
+<td><p>-5.09971E-5</p></td>
+<td><p>-0.00319454</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td>Reaction (N)</td>
-<td>1</td>
-<td>-50020</td>
-<td>-42837.6</td>
-<td>285945</td>
-<td></td>
+<tr class="row-even"><td><p>Reaction (N)</p></td>
+<td><p>1</p></td>
+<td><p>-50020</p></td>
+<td><p>-42837.6</p></td>
+<td><p>285945</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>-49980</td>
-<td>42837.6</td>
-<td>285679</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>-49980</p></td>
+<td><p>42837.6</p></td>
+<td><p>285679</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.7</strong> Analysis Result (Case 3)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.7</strong> Analysis Result (Case 3 and Case 4)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>DOF<br>X</th>
-<th>DOF<br>Y</th>
-<th>DOF<br>RZ</th>
-<th>Remark</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>DOF<br>X</p></th>
+<th class="head"><p>DOF<br>Y</p></th>
+<th class="head"><p>DOF<br>RZ</p></th>
+<th class="head"><p>Remark</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement (m)</td>
-<td>2</td>
-<td>7.4375E-06</td>
-<td>-5.95238E-5</td>
-<td>-0.00186086</td>
-<td></td>
+<tr class="row-even"><td><p>Displacement(m)</p></td>
+<td><p>2</p></td>
+<td><p>4.95833E-6</p></td>
+<td><p>-5.95238E-5</p></td>
+<td><p>-0.00124058</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>-7.4375E-06</td>
-<td>-5.95238E-5</td>
-<td>0.00186086</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>-4.95833E-6</p></td>
+<td><p>-5.95238E-5</p></td>
+<td><p>0.00124058</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td>Reaction (N)</td>
-<td>1</td>
-<td>12495</td>
-<td>50000</td>
-<td>-41633.3</td>
-<td></td>
+<tr class="row-even"><td><p>Reaction(N)</p></td>
+<td><p>1</p></td>
+<td><p>8330</p></td>
+<td><p>50000</p></td>
+<td><p>-27755.6</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>-12495</td>
-<td>50000</td>
-<td>41633.3</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>-8330</p></td>
+<td><p>50000</p></td>
+<td><p>27755.6</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.8</strong> Analysis Result (Case 4 and Case 5)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.8</strong> Analysis Result (Case 5)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>DOF<br>X</th>
-<th>DOF<br>Y</th>
-<th>DOF<br>RZ</th>
-<th>Remark</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>DOF<br>X</p></th>
+<th class="head"><p>DOF<br>Y</p></th>
+<th class="head"><p>DOF<br>RZ</p></th>
+<th class="head"><p>Remark</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement(m)</td>
-<td>2</td>
-<td>4.95833E-6</td>
-<td>-5.95238E-5</td>
-<td>-0.00124058</td>
-<td></td>
+<tr class="row-even"><td><p>Displacement(m)</p></td>
+<td><p>2</p></td>
+<td><p>0.0532212</p></td>
+<td><p>1.50271E-5</p></td>
+<td><p>-0.00357533</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>-4.95833E-6</td>
-<td>-5.95238E-5</td>
-<td>0.00124058</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>0.0531587</p></td>
+<td><p>-8.69671E-5</p></td>
+<td><p>-0.00281971</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td>Reaction(N)</td>
-<td>1</td>
-<td>8330</td>
-<td>50000</td>
-<td>-27755.6</td>
-<td></td>
+<tr class="row-even"><td><p>Reaction(N)</p></td>
+<td><p>1</p></td>
+<td><p>-47503.1</p></td>
+<td><p>2484.64</p></td>
+<td><p>277559</p></td>
+<td><p></p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>-8330</td>
-<td>50000</td>
-<td>27755.6</td>
-<td></td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>-52496.9</p></td>
+<td><p>88159.8</p></td>
+<td><p>294065</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.9</strong> Analysis Result (Case 6)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.9</strong> Analysis Result (Case 6) – Natural Frequencies</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>DOF<br>X</th>
-<th>DOF<br>Y</th>
-<th>DOF<br>RZ</th>
-<th>Remark</th>
+<tr class="row-odd"><th class="head"><p>Mode 1</p></th>
+<th class="head"><p>Mode 2</p></th>
+<th class="head"><p>Mode 3</p></th>
+<th class="head"><p>Mode 4</p></th>
+<th class="head"><p>Remark</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement(m)</td>
-<td>2</td>
-<td>0.0532212</td>
-<td>1.50271E-5</td>
-<td>-0.00357533</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>0.0531587</td>
-<td>-8.69671E-5</td>
-<td>-0.00281971</td>
-<td></td>
-</tr>
-<tr>
-<td>Reaction(N)</td>
-<td>1</td>
-<td>-47503.1</td>
-<td>2484.64</td>
-<td>277559</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>-52496.9</td>
-<td>88159.8</td>
-<td>294065</td>
-<td></td>
+<tr class="row-even"><td><p>2.78045Hz</p></td>
+<td><p>83.116Hz</p></td>
+<td><p>83.1692Hz</p></td>
+<td><p>117.567Hz</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.10</strong> Analysis Result (Case 7) – Natural Frequencies</p>
-<table>
-<thead>
-<tr>
-<th>Mode 1</th>
-<th>Mode 2</th>
-<th>Mode 3</th>
-<th>Mode 4</th>
-<th>Remark</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2.78045Hz</td>
-<td>83.116Hz</td>
-<td>83.1692Hz</td>
-<td>117.567Hz</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<h5 id="input-file_2">Input File</h5>
-<ul>
-<li>
-<p>portalEB2.inp : B2D2H + Rectangular Cell</p>
-</li>
-<li>
-<p>portalEB3.inp : B3D2H + Rectangular Cell</p>
-</li>
-<li>
-<p>portalDB2.inp : B2D2H + Meshed Cell</p>
-</li>
-<li>
-<p>portalDB3.inp : B3D2H + Meshed Cell</p>
-</li>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>portalEB2.inp : B2D2H + Rectangular Cell</p></li>
+<li><p>portalEB3.inp : B3D2H + Rectangular Cell</p></li>
+<li><p>portalDB2.inp : B2D2H + Meshed Cell</p></li>
+<li><p>portalDB3.inp : B3D2H + Meshed Cell</p></li>
 </ul>
-<h2 id="v14-space-frame">V.1.4 Space Frame</h2>
-<p>The three-dimensional beam elements (B3D2H and B3D2HM) and beam element loads are verified. For the space frame shown in the figure, the solutions and natural frequencies were calculated for three applied loading conditions.</p>
-<p><img alt="" src="../../Verification/media/V.1.4.png" />
-<strong>Figure V.1.4</strong> Analysis model</p>
-<p><img alt="" src="../../Verification/media/V.1.5.png" />
-<strong>Figure V.1.5</strong> Analysis model viewed in hfVisualzier</p>
-<p><strong>Table V.1.11</strong> Analysis Result (Case 1)</p>
-<table>
+</section>
+<section id="v-1-4-space-frame">
+<span id="v14-space-frame"></span><h2>V.1.4 Space Frame<a class="headerlink" href="#v-1-4-space-frame" title="Link to this heading"></a></h2>
+<p>The three-dimensional beam elements (B3D2H and B3D2MH) and beam element loads are verified. For the space frame shown in the figure, the solutions and natural frequencies were calculated for three applied loading conditions.</p>
+<figure class="align-center" id="id4">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.4.png"><img alt="../_images/V.1.4.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.4.png" style="width: 47em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.4</strong> Analysis model</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id5">
+<a class="study-figure reference internal image-reference" href="../../Verification/media/V.1.5.png"><img alt="../_images/V.1.5.png" class="study-figure" height="435" src="../../Verification/media/V.1.5.png" width="1241" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.5</strong> Analysis model viewed in hfStudio</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table V.1.10</strong> Analysis Result (Case 1)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>B3D2H<br>X</th>
-<th>B3D2H<br>Y</th>
-<th>B3D2H<br>Z</th>
-<th>B3D2H<br>RX</th>
-<th>B3D2H<br>RY</th>
-<th>B3D2H<br>RZ</th>
-<th>B3D2MH<br>X</th>
-<th>B3D2MH<br>Y</th>
-<th>B3D2MH<br>Z</th>
-<th>B3D2MH<br>RX</th>
-<th>B3D2MH<br>RY</th>
-<th>B3D2MH<br>RZ</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>B3D2H<br>X</p></th>
+<th class="head"><p>B3D2H<br>Y</p></th>
+<th class="head"><p>B3D2H<br>Z</p></th>
+<th class="head"><p>B3D2H<br>RX</p></th>
+<th class="head"><p>B3D2H<br>RY</p></th>
+<th class="head"><p>B3D2H<br>RZ</p></th>
+<th class="head"><p>B3D2MH<br>X</p></th>
+<th class="head"><p>B3D2MH<br>Y</p></th>
+<th class="head"><p>B3D2MH<br>Z</p></th>
+<th class="head"><p>B3D2MH<br>RX</p></th>
+<th class="head"><p>B3D2MH<br>RY</p></th>
+<th class="head"><p>B3D2MH<br>RZ</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement</td>
-<td>2</td>
-<td>0.514842</td>
-<td>-0.10838</td>
-<td>0.000479</td>
-<td>0.000592</td>
-<td>0.030721</td>
-<td>0.032236</td>
-<td>0.517226</td>
-<td>-0.10887</td>
-<td>0.000479</td>
-<td>0.000598</td>
-<td>0.030847</td>
-<td>0.03238</td>
+<tr class="row-even"><td><p>Displacement</p></td>
+<td><p>2</p></td>
+<td><p>0.514842</p></td>
+<td><p>-0.10838</p></td>
+<td><p>0.000479</p></td>
+<td><p>0.000592</p></td>
+<td><p>0.030721</p></td>
+<td><p>0.032236</p></td>
+<td><p>0.517226</p></td>
+<td><p>-0.10887</p></td>
+<td><p>0.000479</p></td>
+<td><p>0.000598</p></td>
+<td><p>0.030847</p></td>
+<td><p>0.03238</p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>0.514247</td>
-<td>0.108377</td>
-<td>-0.00048</td>
-<td>-0.00059</td>
-<td>0.030663</td>
-<td>0.032198</td>
-<td>0.516631</td>
-<td>0.108865</td>
-<td>-0.00048</td>
-<td>-0.0006</td>
-<td>0.030788</td>
-<td>0.032342</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>0.514247</p></td>
+<td><p>0.108377</p></td>
+<td><p>-0.00048</p></td>
+<td><p>-0.00059</p></td>
+<td><p>0.030663</p></td>
+<td><p>0.032198</p></td>
+<td><p>0.516631</p></td>
+<td><p>0.108865</p></td>
+<td><p>-0.00048</p></td>
+<td><p>-0.0006</p></td>
+<td><p>0.030788</p></td>
+<td><p>0.032342</p></td>
 </tr>
-<tr>
-<td></td>
-<td>6</td>
-<td>0.017355</td>
-<td>-0.10838</td>
-<td>3.06E-05</td>
-<td>0.000592</td>
-<td>0.001284</td>
-<td>0.032236</td>
-<td>0.01751</td>
-<td>-0.10887</td>
-<td>3.07E-05</td>
-<td>0.000598</td>
-<td>0.001294</td>
-<td>0.032332</td>
+<tr class="row-even"><td><p></p></td>
+<td><p>6</p></td>
+<td><p>0.017355</p></td>
+<td><p>-0.10838</p></td>
+<td><p>3.06E-05</p></td>
+<td><p>0.000592</p></td>
+<td><p>0.001284</p></td>
+<td><p>0.032236</p></td>
+<td><p>0.01751</p></td>
+<td><p>-0.10887</p></td>
+<td><p>3.07E-05</p></td>
+<td><p>0.000598</p></td>
+<td><p>0.001294</p></td>
+<td><p>0.03238</p></td>
 </tr>
-<tr>
-<td></td>
-<td>8</td>
-<td>0.017355</td>
-<td>0.108377</td>
-<td>-3.1E-05</td>
-<td>-0.00059</td>
-<td>0.001283</td>
-<td>0.032198</td>
-<td>0.01751</td>
-<td>0.108865</td>
-<td>-3.1E-05</td>
-<td>-0.0006</td>
-<td>0.001294</td>
-<td>0.032342</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>8</p></td>
+<td><p>0.017355</p></td>
+<td><p>0.108377</p></td>
+<td><p>-3.1E-05</p></td>
+<td><p>-0.00059</p></td>
+<td><p>0.001283</p></td>
+<td><p>0.032198</p></td>
+<td><p>0.01751</p></td>
+<td><p>0.108865</p></td>
+<td><p>-3.1E-05</p></td>
+<td><p>-0.0006</p></td>
+<td><p>0.001294</p></td>
+<td><p>0.032342</p></td>
 </tr>
-<tr>
-<td>Reaction</td>
-<td>1</td>
-<td>-48.5501</td>
-<td>0.885508</td>
-<td>-40.2654</td>
-<td>-4.46897</td>
-<td>-277.158</td>
-<td>-2.925</td>
-<td>-48.5438</td>
-<td>0.889093</td>
-<td>-40.2257</td>
-<td>-4.48729</td>
-<td>-277.268</td>
-<td>-2.93804</td>
+<tr class="row-even"><td><p>Reaction</p></td>
+<td><p>1</p></td>
+<td><p>-48.5501</p></td>
+<td><p>0.885508</p></td>
+<td><p>-40.2654</p></td>
+<td><p>-4.46897</p></td>
+<td><p>-277.158</p></td>
+<td><p>-2.925</p></td>
+<td><p>-48.5438</p></td>
+<td><p>0.889093</p></td>
+<td><p>-40.2257</p></td>
+<td><p>-4.48729</p></td>
+<td><p>-277.268</p></td>
+<td><p>-2.93804</p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>-48.5096</td>
-<td>-0.88551</td>
-<td>40.2654</td>
-<td>4.46897</td>
-<td>-276.89</td>
-<td>-2.92152</td>
-<td>-48.5034</td>
-<td>-0.88909</td>
-<td>40.2257</td>
-<td>4.48729</td>
-<td>-277</td>
-<td>-2.93455</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>-48.5096</p></td>
+<td><p>-0.88551</p></td>
+<td><p>40.2654</p></td>
+<td><p>4.46897</p></td>
+<td><p>-276.89</p></td>
+<td><p>-2.92152</p></td>
+<td><p>-48.5034</p></td>
+<td><p>-0.88909</p></td>
+<td><p>40.2257</p></td>
+<td><p>4.48729</p></td>
+<td><p>-277</p></td>
+<td><p>-2.93455</p></td>
 </tr>
-<tr>
-<td></td>
-<td>5</td>
-<td>-1.4699</td>
-<td>0.885508</td>
-<td>-2.57215</td>
-<td>-4.46897</td>
-<td>-8.78713</td>
-<td>-2.925</td>
-<td>-1.47609</td>
-<td>0.889093</td>
-<td>-2.58131</td>
-<td>-4.48729</td>
-<td>-8.83017</td>
-<td>-2.93804</td>
+<tr class="row-even"><td><p></p></td>
+<td><p>5</p></td>
+<td><p>-1.4699</p></td>
+<td><p>0.885508</p></td>
+<td><p>-2.57215</p></td>
+<td><p>-4.46897</p></td>
+<td><p>-8.78713</p></td>
+<td><p>-2.925</p></td>
+<td><p>-1.47609</p></td>
+<td><p>0.889093</p></td>
+<td><p>-2.58131</p></td>
+<td><p>-4.48729</p></td>
+<td><p>-8.83017</p></td>
+<td><p>-2.93804</p></td>
 </tr>
-<tr>
-<td></td>
-<td>7</td>
-<td>-1.47042</td>
-<td>-0.88551</td>
-<td>2.57215</td>
-<td>4.46897</td>
-<td>-8.78887</td>
-<td>-2.92152</td>
-<td>-1.47661</td>
-<td>-0.88909</td>
-<td>2.58131</td>
-<td>4.48729</td>
-<td>-8.8319</td>
-<td>-2.93455</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>7</p></td>
+<td><p>-1.47042</p></td>
+<td><p>-0.88551</p></td>
+<td><p>2.57215</p></td>
+<td><p>4.46897</p></td>
+<td><p>-8.78887</p></td>
+<td><p>-2.92152</p></td>
+<td><p>-1.47661</p></td>
+<td><p>-0.88909</p></td>
+<td><p>2.58131</p></td>
+<td><p>4.48729</p></td>
+<td><p>-8.8319</p></td>
+<td><p>-2.93455</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.12</strong> Analysis Result (Case 2)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.11</strong> Analysis Result (Case 2)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>B3D2H<br>X</th>
-<th>B3D2H<br>Y</th>
-<th>B3D2H<br>Z</th>
-<th>B3D2H<br>RX</th>
-<th>B3D2H<br>RY</th>
-<th>B3D2H<br>RZ</th>
-<th>B3D2MH<br>X</th>
-<th>B3D2MH<br>Y</th>
-<th>B3D2MH<br>Z</th>
-<th>B3D2MH<br>RX</th>
-<th>B3D2MH<br>RY</th>
-<th>B3D2MH<br>RZ</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>B3D2H<br>X</p></th>
+<th class="head"><p>B3D2H<br>Y</p></th>
+<th class="head"><p>B3D2H<br>Z</p></th>
+<th class="head"><p>B3D2H<br>RX</p></th>
+<th class="head"><p>B3D2H<br>RY</p></th>
+<th class="head"><p>B3D2H<br>RZ</p></th>
+<th class="head"><p>B3D2MH<br>X</p></th>
+<th class="head"><p>B3D2MH<br>Y</p></th>
+<th class="head"><p>B3D2MH<br>Z</p></th>
+<th class="head"><p>B3D2MH<br>RX</p></th>
+<th class="head"><p>B3D2MH<br>RY</p></th>
+<th class="head"><p>B3D2MH<br>RZ</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement</td>
-<td>2</td>
-<td>0.266099</td>
-<td>3.2E-05</td>
-<td>0.000255</td>
-<td>-5E-07</td>
-<td>0.016003</td>
-<td>-0.17642</td>
-<td>0.267368</td>
-<td>3.2E-05</td>
-<td>0.000255</td>
-<td>-5E-07</td>
-<td>0.016071</td>
-<td>-0.17644</td>
+<tr class="row-even"><td><p>Displacement</p></td>
+<td><p>2</p></td>
+<td><p>0.266099</p></td>
+<td><p>3.2E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>-5E-07</p></td>
+<td><p>0.016003</p></td>
+<td><p>-0.17642</p></td>
+<td><p>0.267368</p></td>
+<td><p>3.2E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>-5E-07</p></td>
+<td><p>0.016071</p></td>
+<td><p>-0.17644</p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>0.265801</td>
-<td>-3.2E-05</td>
-<td>-0.00025</td>
-<td>4.98E-07</td>
-<td>0.015973</td>
-<td>0.048355</td>
-<td>0.26707</td>
-<td>-3.2E-05</td>
-<td>-0.00025</td>
-<td>4.98E-07</td>
-<td>0.016041</td>
-<td>0.048342</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>0.265801</p></td>
+<td><p>-3.2E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>4.98E-07</p></td>
+<td><p>0.015973</p></td>
+<td><p>0.048355</p></td>
+<td><p>0.26707</p></td>
+<td><p>-3.2E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>4.98E-07</p></td>
+<td><p>0.016041</p></td>
+<td><p>0.048342</p></td>
 </tr>
-<tr>
-<td></td>
-<td>6</td>
-<td>0.266099</td>
-<td>-3.2E-05</td>
-<td>0.000255</td>
-<td>4.98E-07</td>
-<td>0.016003</td>
-<td>0.176423</td>
-<td>0.267368</td>
-<td>-3.2E-05</td>
-<td>0.000255</td>
-<td>4.98E-07</td>
-<td>0.016071</td>
-<td>0.176436</td>
+<tr class="row-even"><td><p></p></td>
+<td><p>6</p></td>
+<td><p>0.266099</p></td>
+<td><p>-3.2E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>4.98E-07</p></td>
+<td><p>0.016003</p></td>
+<td><p>0.176423</p></td>
+<td><p>0.267368</p></td>
+<td><p>-3.2E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>4.98E-07</p></td>
+<td><p>0.016071</p></td>
+<td><p>0.176436</p></td>
 </tr>
-<tr>
-<td></td>
-<td>8</td>
-<td>0.265801</td>
-<td>3.2E-05</td>
-<td>-0.00025</td>
-<td>-5E-07</td>
-<td>0.015973</td>
-<td>-0.04835</td>
-<td>0.26707</td>
-<td>3.2E-05</td>
-<td>-0.00025</td>
-<td>-5E-07</td>
-<td>0.016041</td>
-<td>-0.04834</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>8</p></td>
+<td><p>0.265801</p></td>
+<td><p>3.2E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>-5E-07</p></td>
+<td><p>0.015973</p></td>
+<td><p>-0.04835</p></td>
+<td><p>0.26707</p></td>
+<td><p>3.2E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>-5E-07</p></td>
+<td><p>0.016041</p></td>
+<td><p>-0.04834</p></td>
 </tr>
-<tr>
-<td>Reaction</td>
-<td>1</td>
-<td>-25.01</td>
-<td>-0.00025</td>
-<td>-21.4188</td>
-<td>0.001275</td>
-<td>-142.973</td>
-<td>16.008</td>
-<td>-25.01</td>
-<td>-0.00025</td>
-<td>-21.4035</td>
-<td>0.001274</td>
-<td>-143.049</td>
-<td>16.0091</td>
+<tr class="row-even"><td><p>Reaction</p></td>
+<td><p>1</p></td>
+<td><p>-25.01</p></td>
+<td><p>-0.00025</p></td>
+<td><p>-21.4188</p></td>
+<td><p>0.001275</p></td>
+<td><p>-142.973</p></td>
+<td><p>16.008</p></td>
+<td><p>-25.01</p></td>
+<td><p>-0.00025</p></td>
+<td><p>-21.4035</p></td>
+<td><p>0.001274</p></td>
+<td><p>-143.049</p></td>
+<td><p>16.0091</p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>-24.99</td>
-<td>0.000248</td>
-<td>21.4188</td>
-<td>-0.00127</td>
-<td>-142.839</td>
-<td>-4.38753</td>
-<td>-24.99</td>
-<td>0.000248</td>
-<td>21.4035</td>
-<td>-0.00127</td>
-<td>-142.916</td>
-<td>-4.38636</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>-24.99</p></td>
+<td><p>0.000248</p></td>
+<td><p>21.4188</p></td>
+<td><p>-0.00127</p></td>
+<td><p>-142.839</p></td>
+<td><p>-4.38753</p></td>
+<td><p>-24.99</p></td>
+<td><p>0.000248</p></td>
+<td><p>21.4035</p></td>
+<td><p>-0.00127</p></td>
+<td><p>-142.916</p></td>
+<td><p>-4.38636</p></td>
 </tr>
-<tr>
-<td></td>
-<td>5</td>
-<td>-25.01</td>
-<td>0.000248</td>
-<td>-21.4188</td>
-<td>-0.00127</td>
-<td>-142.973</td>
-<td>-16.008</td>
-<td>-25.01</td>
-<td>0.000248</td>
-<td>-21.4035</td>
-<td>-0.00127</td>
-<td>-142.916</td>
-<td>-16.0091</td>
+<tr class="row-even"><td><p></p></td>
+<td><p>5</p></td>
+<td><p>-25.01</p></td>
+<td><p>0.000248</p></td>
+<td><p>-21.4188</p></td>
+<td><p>-0.00127</p></td>
+<td><p>-142.973</p></td>
+<td><p>-16.008</p></td>
+<td><p>-25.01</p></td>
+<td><p>0.000248</p></td>
+<td><p>-21.4035</p></td>
+<td><p>-0.00127</p></td>
+<td><p>-143.049</p></td>
+<td><p>-16.0091</p></td>
 </tr>
-<tr>
-<td></td>
-<td>7</td>
-<td>-24.99</td>
-<td>-0.00025</td>
-<td>21.4188</td>
-<td>0.001275</td>
-<td>-142.839</td>
-<td>4.38753</td>
-<td>-24.99</td>
-<td>-0.00025</td>
-<td>21.4035</td>
-<td>0.001274</td>
-<td>-142.916</td>
-<td>4.38636</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>7</p></td>
+<td><p>-24.99</p></td>
+<td><p>-0.00025</p></td>
+<td><p>21.4188</p></td>
+<td><p>0.001275</p></td>
+<td><p>-142.839</p></td>
+<td><p>4.38753</p></td>
+<td><p>-24.99</p></td>
+<td><p>-0.00025</p></td>
+<td><p>21.4035</p></td>
+<td><p>0.001274</p></td>
+<td><p>-142.916</p></td>
+<td><p>4.38636</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.13</strong> Analysis Result (Case 3)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.12</strong> Analysis Result (Case 3)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Result Type</th>
-<th>Node</th>
-<th>B3D2H<br>X</th>
-<th>B3D2H<br>Y</th>
-<th>B3D2H<br>Z</th>
-<th>B3D2H<br>RX</th>
-<th>B3D2H<br>RY</th>
-<th>B3D2H<br>RZ</th>
-<th>B3D2MH<br>X</th>
-<th>B3D2MH<br>Y</th>
-<th>B3D2MH<br>Z</th>
-<th>B3D2MH<br>RX</th>
-<th>B3D2MH<br>RY</th>
-<th>B3D2MH<br>RZ</th>
+<tr class="row-odd"><th class="head"><p>Result Type</p></th>
+<th class="head"><p>Node</p></th>
+<th class="head"><p>B3D2H<br>X</p></th>
+<th class="head"><p>B3D2H<br>Y</p></th>
+<th class="head"><p>B3D2H<br>Z</p></th>
+<th class="head"><p>B3D2H<br>RX</p></th>
+<th class="head"><p>B3D2H<br>RY</p></th>
+<th class="head"><p>B3D2H<br>RZ</p></th>
+<th class="head"><p>B3D2MH<br>X</p></th>
+<th class="head"><p>B3D2MH<br>Y</p></th>
+<th class="head"><p>B3D2MH<br>Z</p></th>
+<th class="head"><p>B3D2MH<br>RX</p></th>
+<th class="head"><p>B3D2MH<br>RY</p></th>
+<th class="head"><p>B3D2MH<br>RZ</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Displacement</td>
-<td>2</td>
-<td>0.266099</td>
-<td>4.8E-05</td>
-<td>0.000255</td>
-<td>-7.5E-07</td>
-<td>0.016003</td>
-<td>-0.26464</td>
-<td>0.267368</td>
-<td>4.8E-05</td>
-<td>0.000255</td>
-<td>-7.5E-07</td>
-<td>0.016071</td>
-<td>-0.26465</td>
+<tr class="row-even"><td><p>Displacement</p></td>
+<td><p>2</p></td>
+<td><p>0.266099</p></td>
+<td><p>4.8E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>-7.5E-07</p></td>
+<td><p>0.016003</p></td>
+<td><p>-0.26464</p></td>
+<td><p>0.267368</p></td>
+<td><p>4.8E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>-7.5E-07</p></td>
+<td><p>0.016071</p></td>
+<td><p>-0.26465</p></td>
 </tr>
-<tr>
-<td></td>
-<td>4</td>
-<td>0.265801</td>
-<td>-4.8E-05</td>
-<td>-0.00025</td>
-<td>7.47E-07</td>
-<td>0.015973</td>
-<td>0.072532</td>
-<td>0.26707</td>
-<td>-4.8E-05</td>
-<td>-0.00025</td>
-<td>7.46E-07</td>
-<td>0.016041</td>
-<td>0.072513</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>4</p></td>
+<td><p>0.265801</p></td>
+<td><p>-4.8E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>7.47E-07</p></td>
+<td><p>0.015973</p></td>
+<td><p>0.072532</p></td>
+<td><p>0.26707</p></td>
+<td><p>-4.8E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>7.46E-07</p></td>
+<td><p>0.016041</p></td>
+<td><p>0.072513</p></td>
 </tr>
-<tr>
-<td></td>
-<td>6</td>
-<td>0.266099</td>
-<td>-4.8E-05</td>
-<td>0.000255</td>
-<td>7.47E-07</td>
-<td>0.016003</td>
-<td>0.264635</td>
-<td>0.267368</td>
-<td>-4.8E-05</td>
-<td>0.000255</td>
-<td>7.46E-07</td>
-<td>0.016041</td>
-<td>0.264654</td>
+<tr class="row-even"><td><p></p></td>
+<td><p>6</p></td>
+<td><p>0.266099</p></td>
+<td><p>-4.8E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>7.47E-07</p></td>
+<td><p>0.016003</p></td>
+<td><p>0.264635</p></td>
+<td><p>0.267368</p></td>
+<td><p>-4.8E-05</p></td>
+<td><p>0.000255</p></td>
+<td><p>7.46E-07</p></td>
+<td><p>0.016071</p></td>
+<td><p>0.264654</p></td>
 </tr>
-<tr>
-<td></td>
-<td>8</td>
-<td>0.265801</td>
-<td>4.8E-05</td>
-<td>-0.00025</td>
-<td>-7.5E-07</td>
-<td>0.015973</td>
-<td>-0.07253</td>
-<td>0.26707</td>
-<td>4.8E-05</td>
-<td>-0.00025</td>
-<td>-7.5E-07</td>
-<td>0.016041</td>
-<td>-0.07251</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>8</p></td>
+<td><p>0.265801</p></td>
+<td><p>4.8E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>-7.5E-07</p></td>
+<td><p>0.015973</p></td>
+<td><p>-0.07253</p></td>
+<td><p>0.26707</p></td>
+<td><p>4.8E-05</p></td>
+<td><p>-0.00025</p></td>
+<td><p>-7.5E-07</p></td>
+<td><p>0.016041</p></td>
+<td><p>-0.07251</p></td>
 </tr>
-<tr>
-<td>Reaction</td>
-<td>1</td>
-<td>-25.01</td>
-<td>-0.00037</td>
-<td>-21.4188</td>
-<td>0.001912</td>
-<td>-142.973</td>
-<td>24.012</td>
-<td>-25.01</td>
-<td>-0.00037</td>
-<td>-21.4037</td>
-<td>0.001912</td>
-<td>-143.049</td>
-<td>24.0137</td>
+<tr class="row-even"><td><p>Reaction</p></td>
+<td><p>1</p></td>
+<td><p>-25.01</p></td>
+<td><p>-0.00037</p></td>
+<td><p>-21.4188</p></td>
+<td><p>0.001912</p></td>
+<td><p>-142.973</p></td>
+<td><p>24.012</p></td>
+<td><p>-25.01</p></td>
+<td><p>-0.00037</p></td>
+<td><p>-21.4035</p></td>
+<td><p>0.001912</p></td>
+<td><p>-143.049</p></td>
+<td><p>24.0137</p></td>
 </tr>
-<tr>
-<td></td>
-<td>3</td>
-<td>-24.99</td>
-<td>0.000372</td>
-<td>21.4188</td>
-<td>-0.00191</td>
-<td>-142.839</td>
-<td>-6.5813</td>
-<td>-24.99</td>
-<td>0.000372</td>
-<td>21.4037</td>
-<td>-0.00191</td>
-<td>-142.916</td>
-<td>-6.57955</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>3</p></td>
+<td><p>-24.99</p></td>
+<td><p>0.000372</p></td>
+<td><p>21.4188</p></td>
+<td><p>-0.00191</p></td>
+<td><p>-142.839</p></td>
+<td><p>-6.5813</p></td>
+<td><p>-24.99</p></td>
+<td><p>0.000372</p></td>
+<td><p>21.4035</p></td>
+<td><p>-0.00191</p></td>
+<td><p>-142.916</p></td>
+<td><p>-6.57955</p></td>
 </tr>
-<tr>
-<td></td>
-<td>5</td>
-<td>-25.01</td>
-<td>0.000372</td>
-<td>-21.4188</td>
-<td>-0.00191</td>
-<td>-142.973</td>
-<td>-24.012</td>
-<td>-25.01</td>
-<td>0.000372</td>
-<td>-21.4037</td>
-<td>-0.00191</td>
-<td>-142.916</td>
-<td>-24.0137</td>
+<tr class="row-even"><td><p></p></td>
+<td><p>5</p></td>
+<td><p>-25.01</p></td>
+<td><p>0.000372</p></td>
+<td><p>-21.4188</p></td>
+<td><p>-0.00191</p></td>
+<td><p>-142.973</p></td>
+<td><p>-24.012</p></td>
+<td><p>-25.01</p></td>
+<td><p>0.000372</p></td>
+<td><p>-21.4035</p></td>
+<td><p>-0.00191</p></td>
+<td><p>-143.049</p></td>
+<td><p>-24.0137</p></td>
 </tr>
-<tr>
-<td></td>
-<td>7</td>
-<td>-24.99</td>
-<td>-0.00037</td>
-<td>21.4188</td>
-<td>0.001912</td>
-<td>-142.839</td>
-<td>6.5813</td>
-<td>-24.99</td>
-<td>-0.00037</td>
-<td>21.4037</td>
-<td>0.001912</td>
-<td>-142.916</td>
-<td>6.57955</td>
+<tr class="row-odd"><td><p></p></td>
+<td><p>7</p></td>
+<td><p>-24.99</p></td>
+<td><p>-0.00037</p></td>
+<td><p>21.4188</p></td>
+<td><p>0.001912</p></td>
+<td><p>-142.839</p></td>
+<td><p>6.5813</p></td>
+<td><p>-24.99</p></td>
+<td><p>-0.00037</p></td>
+<td><p>21.4035</p></td>
+<td><p>0.001912</p></td>
+<td><p>-142.916</p></td>
+<td><p>6.57955</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.14</strong> Analysis Result – Natural Frequencies</p>
-<table>
+<p class="caption-above"><strong>Table V.1.13</strong> Analysis Result – Natural Frequencies</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th style="text-align: center;">Mode number</th>
-<th style="text-align: center;">B3D2H</th>
-<th style="text-align: center;">B3D2MH</th>
+<tr class="row-odd"><th class="head text-center"><p>Mode number</p></th>
+<th class="head text-center"><p>B3D2H</p></th>
+<th class="head text-center"><p>B3D2MH</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0.685552</td>
-<td style="text-align: center;">0.685408</td>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0.685552</p></td>
+<td class="text-center"><p>0.685408</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">1.11262</td>
-<td style="text-align: center;">1.11236</td>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-center"><p>1.11262</p></td>
+<td class="text-center"><p>1.11236</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2.30255</td>
-<td style="text-align: center;">2.29755</td>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-center"><p>2.30255</p></td>
+<td class="text-center"><p>2.29755</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">2.83181</td>
-<td style="text-align: center;">2.82592</td>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-center"><p>2.83181</p></td>
+<td class="text-center"><p>2.82592</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">2.96413</td>
-<td style="text-align: center;">2.96413</td>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-center"><p>2.96413</p></td>
+<td class="text-center"><p>2.96413</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">6.06135</td>
-<td style="text-align: center;">6.06101</td>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-center"><p>6.06135</p></td>
+<td class="text-center"><p>6.06101</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">6.29894</td>
-<td style="text-align: center;">6.29773</td>
+<tr class="row-even"><td class="text-center"><p>7</p></td>
+<td class="text-center"><p>6.29894</p></td>
+<td class="text-center"><p>6.29773</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">8</td>
-<td style="text-align: center;">8.69497</td>
-<td style="text-align: center;">8.69498</td>
+<tr class="row-odd"><td class="text-center"><p>8</p></td>
+<td class="text-center"><p>8.69497</p></td>
+<td class="text-center"><p>8.69498</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">9</td>
-<td style="text-align: center;">9.00954</td>
-<td style="text-align: center;">9.00956</td>
+<tr class="row-even"><td class="text-center"><p>9</p></td>
+<td class="text-center"><p>9.00954</p></td>
+<td class="text-center"><p>9.00956</p></td>
 </tr>
-<tr>
-<td style="text-align: center;">10</td>
-<td style="text-align: center;">13.1401</td>
-<td style="text-align: center;">13.1419</td>
+<tr class="row-odd"><td class="text-center"><p>10</p></td>
+<td class="text-center"><p>13.1401</p></td>
+<td class="text-center"><p>13.1419</p></td>
 </tr>
 </tbody>
 </table>
-<h5 id="input-file_3">Input File</h5>
-<ul>
-<li>
-<p>SpaceFrame.inp : B3D2H elements are used for the model</p>
-</li>
-<li>
-<p>SpaceFrameS.inp : B3D2MH elements are used for the model</p>
-</li>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>SpaceFrame.inp : B3D2H elements are used for the model</p></li>
+<li><p>SpaceFrameS.inp : B3D2MH elements are used for the model</p></li>
 </ul>
-<h2 id="v15-effect-of-mass-formulation-on-beam-natural-frequencies">V.1.5 Effect of Mass Formulation on Beam Natural Frequencies</h2>
-<p>As shown in Figure V.1.6, the natural frequencies of a simply supported three-dimensional beam element were analyzed and compared with theoretical solutions. A simply supported beam has four types of vibration modes: bending about the strong axis, bending about the weak axis, axial mode, and torsional mode. The theoretical solutions for each mode are presented in the figure. Analyses were performed by varying the mass matrix formulation (consistent mass or lumped mass) and the number of elements (1, 4, and 10), and the results for each vibration mode were compared with the theoretical solutions. Tables V.1.15 through V.1.18 present the comparison of analysis results for each vibration mode.</p>
-<p><img alt="" src="../../Verification/media/V.1.6.png" />
-<strong>Figure V.1.6</strong> Natural frequencies of simply supported beam</p>
-<p><strong>Table V.1.15</strong> Natural Frequencies of Strong-Axis Bending Mode (Global XZ Plane, Local XY Plane)</p>
-<table>
+</section>
+<section id="v-1-5-effect-of-mass-formulation-on-beam-natural-frequencies">
+<span id="v15-effect-of-mass-formulation-on-beam-natural-frequencies"></span><h2>V.1.5 Effect of Mass Formulation on Beam Natural Frequencies<a class="headerlink" href="#v-1-5-effect-of-mass-formulation-on-beam-natural-frequencies" title="Link to this heading"></a></h2>
+<p>As shown in Figure V.1.6, the natural frequencies of a simply supported three-dimensional beam element were analyzed and compared with theoretical solutions. A simply supported beam has four types of vibration modes: bending about the strong axis, bending about the weak axis, axial mode, and torsional mode. The theoretical solutions for each mode are presented in the figure. Analyses were performed by varying the mass matrix formulation (consistent mass or lumped mass) and the number of elements (1, 4, and 10), and the results for each vibration mode were compared with the theoretical solutions. Tables V.1.14 through V.1.17 present the comparison of analysis results for each vibration mode. The numerical columns list the natural frequencies of each step in ascending order, so the bending tables also contain unconstrained axial modes (for example 21.2859 Hz), and a value may not correspond directly to the theoretical solution in the same row.</p>
+<figure class="align-center" id="id6">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.6.png"><img alt="../_images/V.1.6.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.6.png" style="width: 49em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.6</strong> Natural frequencies of simply supported beam</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="caption-above"><strong>Table V.1.14</strong> Natural Frequencies of Strong-Axis Bending Mode (Global XZ Plane, Local XY Plane)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Mode</th>
-<th>Analytic solution</th>
-<th>1 element<br>Consistent</th>
-<th>1 element<br>Lumped</th>
-<th>4 elements<br>Consistent</th>
-<th>4 elements<br>Lumped</th>
-<th>10 elements<br>Consistent</th>
-<th>10 elements<br>Lumped</th>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Analytic solution</p></th>
+<th class="head"><p>1 element<br>Consistent</p></th>
+<th class="head"><p>1 element<br>Lumped</p></th>
+<th class="head"><p>4 elements<br>Consistent</p></th>
+<th class="head"><p>4 elements<br>Lumped</p></th>
+<th class="head"><p>10 elements<br>Consistent</p></th>
+<th class="head"><p>10 elements<br>Lumped</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>1</td>
-<td>2.8771071</td>
-<td>3.18589</td>
-<td>19.0415</td>
-<td>2.87122</td>
-<td>2.87623</td>
-<td>2.87049</td>
-<td>2.87709</td>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>2.8771071</p></td>
+<td><p>3.18589</p></td>
+<td><p>19.0415</p></td>
+<td><p>2.87122</p></td>
+<td><p>2.87623</p></td>
+<td><p>2.87049</p></td>
+<td><p>2.87709</p></td>
 </tr>
-<tr>
-<td>2</td>
-<td>11.508428</td>
-<td>14.4918</td>
-<td></td>
-<td>11.4489</td>
-<td>11.4429</td>
-<td>11.4046</td>
-<td>11.5071</td>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>11.508428</p></td>
+<td><p>14.4918</p></td>
+<td><p></p></td>
+<td><p>11.4484</p></td>
+<td><p>11.4249</p></td>
+<td><p>11.4046</p></td>
+<td><p>11.5071</p></td>
 </tr>
-<tr>
-<td>3</td>
-<td>25.893964</td>
-<td>23.321</td>
-<td></td>
-<td>21.2859</td>
-<td>21.0141</td>
-<td>21.1715</td>
-<td>21.128</td>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>25.893964</p></td>
+<td><p>23.321</p></td>
+<td><p></p></td>
+<td><p>21.2859</p></td>
+<td><p>21.0141</p></td>
+<td><p>21.1715</p></td>
+<td><p>21.128</p></td>
 </tr>
-<tr>
-<td>4</td>
-<td>46.033713</td>
-<td></td>
-<td></td>
-<td>25.8331</td>
-<td>24.2575</td>
-<td>25.3847</td>
-<td>25.8765</td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>46.033713</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>25.8331</p></td>
+<td><p>24.2575</p></td>
+<td><p>25.3847</p></td>
+<td><p>25.8765</p></td>
 </tr>
-<tr>
-<td>5</td>
-<td>71.927677</td>
-<td></td>
-<td></td>
-<td>49.2791</td>
-<td>59.8432</td>
-<td>44.4925</td>
-<td>45.9199</td>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>71.927677</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>49.2791</p></td>
+<td><p>59.8432</p></td>
+<td><p>44.4925</p></td>
+<td><p>45.9199</p></td>
 </tr>
-<tr>
-<td>6</td>
-<td>103.57585</td>
-<td></td>
-<td></td>
-<td>67.1494</td>
-<td>89.5616</td>
-<td>64.0379</td>
-<td>62.8638</td>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>103.57585</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>67.1494</p></td>
+<td><p>89.5616</p></td>
+<td><p>64.0379</p></td>
+<td><p>62.8638</p></td>
 </tr>
-<tr>
-<td>7</td>
-<td>140.97825</td>
-<td></td>
-<td></td>
-<td>76.8024</td>
-<td>105.645</td>
-<td>68.3648</td>
-<td>71.4055</td>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>140.97825</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>76.8024</p></td>
+<td><p>105.645</p></td>
+<td><p>68.3648</p></td>
+<td><p>71.4055</p></td>
 </tr>
-<tr>
-<td>8</td>
-<td>184.13485</td>
-<td></td>
-<td></td>
-<td>118.392</td>
-<td></td>
-<td>96.6521</td>
-<td>101.654</td>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>184.13485</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>118.392</p></td>
+<td><p></p></td>
+<td><p>96.6521</p></td>
+<td><p>101.654</p></td>
 </tr>
-<tr>
-<td>9</td>
-<td>233.04567</td>
-<td></td>
-<td></td>
-<td>121.979</td>
-<td></td>
-<td>108.483</td>
-<td>103.052</td>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>233.04567</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>121.979</p></td>
+<td><p></p></td>
+<td><p>108.483</p></td>
+<td><p>103.052</p></td>
 </tr>
-<tr>
-<td>10</td>
-<td>287.71071</td>
-<td></td>
-<td></td>
-<td>171.617</td>
-<td></td>
-<td>129.065</td>
-<td>134.924</td>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>287.71071</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>171.617</p></td>
+<td><p></p></td>
+<td><p>129.065</p></td>
+<td><p>134.924</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.16</strong> Natural Frequencies of Weak-Axis Bending Mode (Global XY Plane, Local XZ Plane)</p>
-<table>
+<p class="caption-above"><strong>Table V.1.15</strong> Natural Frequencies of Weak-Axis Bending Mode (Global XY Plane, Local XZ Plane)</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Mode</th>
-<th>Analytic solution</th>
-<th>1 element<br>Consistent</th>
-<th>1 element<br>Lumped</th>
-<th>4 elements<br>Consistent</th>
-<th>4 elements<br>Lumped</th>
-<th>10 elements<br>Consistent</th>
-<th>10 elements<br>Lumped</th>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Analytic solution</p></th>
+<th class="head"><p>1 element<br>Consistent</p></th>
+<th class="head"><p>1 element<br>Lumped</p></th>
+<th class="head"><p>4 elements<br>Consistent</p></th>
+<th class="head"><p>4 elements<br>Lumped</p></th>
+<th class="head"><p>10 elements<br>Consistent</p></th>
+<th class="head"><p>10 elements<br>Lumped</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>1</td>
-<td>0.9590357</td>
-<td>1.06417</td>
-<td>19.0415</td>
-<td>0.959038</td>
-<td>0.958743</td>
-<td>0.958796</td>
-<td>0.959029</td>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>0.9590357</p></td>
+<td><p>1.06417</p></td>
+<td><p>19.0415</p></td>
+<td><p>0.959038</p></td>
+<td><p>0.958743</p></td>
+<td><p>0.958796</p></td>
+<td><p>0.959029</p></td>
 </tr>
-<tr>
-<td>2</td>
-<td>3.8361428</td>
-<td>4.8726</td>
-<td></td>
-<td>3.84733</td>
-<td>3.8083</td>
-<td>3.83262</td>
-<td>3.83569</td>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>3.8361428</p></td>
+<td><p>4.8726</p></td>
+<td><p></p></td>
+<td><p>3.84733</p></td>
+<td><p>3.8083</p></td>
+<td><p>3.83262</p></td>
+<td><p>3.83569</p></td>
 </tr>
-<tr>
-<td>3</td>
-<td>8.6313212</td>
-<td>23.321</td>
-<td></td>
-<td>8.76871</td>
-<td>8.08584</td>
-<td>8.61603</td>
-<td>8.62552</td>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>8.6313212</p></td>
+<td><p>23.321</p></td>
+<td><p></p></td>
+<td><p>8.76871</p></td>
+<td><p>8.08584</p></td>
+<td><p>8.61603</p></td>
+<td><p>8.62552</p></td>
 </tr>
-<tr>
-<td>4</td>
-<td>15.344571</td>
-<td>16.9607</td>
-<td></td>
-<td>21.0141</td>
-<td>15.3072</td>
-<td>15.3066</td>
-<td></td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>15.344571</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>16.9607</p></td>
+<td><p>21.0141</p></td>
+<td><p>15.3072</p></td>
+<td><p>15.3066</p></td>
 </tr>
-<tr>
-<td>5</td>
-<td>23.975892</td>
-<td></td>
-<td></td>
-<td>21.2859</td>
-<td></td>
-<td>21.1715</td>
-<td>21.128</td>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>23.975892</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>21.2859</p></td>
+<td><p>59.8432</p></td>
+<td><p>21.1715</p></td>
+<td><p>21.128</p></td>
 </tr>
-<tr>
-<td>6</td>
-<td>34.525285</td>
-<td></td>
-<td></td>
-<td>26.8951</td>
-<td></td>
-<td>23.9173</td>
-<td>23.8018</td>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>34.525285</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>26.8951</p></td>
+<td><p>89.5616</p></td>
+<td><p>23.9173</p></td>
+<td><p>23.8018</p></td>
 </tr>
-<tr>
-<td>7</td>
-<td>46.992749</td>
-<td></td>
-<td></td>
-<td>42.3952</td>
-<td></td>
-<td>34.4816</td>
-<td>33.8845</td>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>46.992749</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>42.3952</p></td>
+<td><p>105.645</p></td>
+<td><p>34.4816</p></td>
+<td><p>33.8845</p></td>
 </tr>
-<tr>
-<td>8</td>
-<td>61.378284</td>
-<td></td>
-<td></td>
-<td>63.2384</td>
-<td></td>
-<td>47.0686</td>
-<td>44.9746</td>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>61.378284</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>63.2384</p></td>
+<td><p></p></td>
+<td><p>47.0686</p></td>
+<td><p>44.9746</p></td>
 </tr>
-<tr>
-<td>9</td>
-<td>77.681891</td>
-<td></td>
-<td></td>
-<td>67.1494</td>
-<td></td>
-<td>61.7799</td>
-<td>55.7976</td>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>77.681891</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>67.1494</p></td>
+<td><p></p></td>
+<td><p>61.7799</p></td>
+<td><p>55.7976</p></td>
 </tr>
-<tr>
-<td>10</td>
-<td>95.903569</td>
-<td></td>
-<td></td>
-<td>76.7159</td>
-<td></td>
-<td>64.0379</td>
-<td>62.8638</td>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>95.903569</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>76.7159</p></td>
+<td><p></p></td>
+<td><p>64.0379</p></td>
+<td><p>62.8638</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.17</strong> Natural Frequencies of Axial Deformation Mode</p>
-<table>
+<p class="caption-above"><strong>Table V.1.16</strong> Natural Frequencies of Axial Deformation Mode</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Mode</th>
-<th>Analytic solution</th>
-<th>1 element<br>Consistent</th>
-<th>1 element<br>Lumped</th>
-<th>4 elements<br>Consistent</th>
-<th>4 elements<br>Lumped</th>
-<th>10 elements<br>Consistent</th>
-<th>10 elements<br>Lumped</th>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Analytic solution</p></th>
+<th class="head"><p>1 element<br>Consistent</p></th>
+<th class="head"><p>1 element<br>Lumped</p></th>
+<th class="head"><p>4 elements<br>Consistent</p></th>
+<th class="head"><p>4 elements<br>Lumped</p></th>
+<th class="head"><p>10 elements<br>Consistent</p></th>
+<th class="head"><p>10 elements<br>Lumped</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>1</td>
-<td>21.149764</td>
-<td>23.321</td>
-<td>19.0415</td>
-<td>21.2859</td>
-<td>21.0141</td>
-<td>21.1715</td>
-<td>21.128</td>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>21.149764</p></td>
+<td><p>23.321</p></td>
+<td><p>19.0415</p></td>
+<td><p>21.2859</p></td>
+<td><p>21.0141</p></td>
+<td><p>21.1715</p></td>
+<td><p>21.128</p></td>
 </tr>
-<tr>
-<td>2</td>
-<td>63.449291</td>
-<td></td>
-<td></td>
-<td>67.1494</td>
-<td>59.8432</td>
-<td>64.0379</td>
-<td>62.8638</td>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>63.449291</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>67.1494</p></td>
+<td><p>59.8432</p></td>
+<td><p>64.0379</p></td>
+<td><p>62.8638</p></td>
 </tr>
-<tr>
-<td>3</td>
-<td>105.77482</td>
-<td></td>
-<td></td>
-<td>121.979</td>
-<td>89.5616</td>
-<td>108.483</td>
-<td>103.052</td>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>105.74882</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>121.979</p></td>
+<td><p>89.5616</p></td>
+<td><p>108.483</p></td>
+<td><p>103.052</p></td>
 </tr>
-<tr>
-<td>4</td>
-<td>148.04835</td>
-<td></td>
-<td></td>
-<td>176.392</td>
-<td>105.645</td>
-<td>155.57</td>
-<td>140.702</td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>148.04835</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>176.392</p></td>
+<td><p>105.645</p></td>
+<td><p>155.57</p></td>
+<td><p>140.702</p></td>
 </tr>
-<tr>
-<td>5</td>
-<td>190.34787</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>206.278</td>
-<td>174.888</td>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>190.34787</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>206.278</p></td>
+<td><p>174.888</p></td>
 </tr>
-<tr>
-<td>6</td>
-<td>232.6474</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>261.212</td>
-<td>204.768</td>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>232.6474</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>261.212</p></td>
+<td><p>204.768</p></td>
 </tr>
-<tr>
-<td>7</td>
-<td>274.94693</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>319.842</td>
-<td>229.605</td>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>274.94693</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>319.842</p></td>
+<td><p>229.605</p></td>
 </tr>
-<tr>
-<td>8</td>
-<td>317.24645</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>378.975</td>
-<td>248.789</td>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>317.24645</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>378.975</p></td>
+<td><p>248.789</p></td>
 </tr>
-<tr>
-<td>9</td>
-<td>359.54598</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>430.669</td>
-<td>261.847</td>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>359.54598</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>430.669</p></td>
+<td><p>261.847</p></td>
 </tr>
-<tr>
-<td>10</td>
-<td>401.84551</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>462.145</td>
-<td>268.457</td>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>401.84551</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>462.145</p></td>
+<td><p>268.457</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table V.1.18</strong> Natural Frequencies of Torsional Mode</p>
-<table>
+<p class="caption-above"><strong>Table V.1.17</strong> Natural Frequencies of Torsional Mode</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Mode</th>
-<th>Analytic solution</th>
-<th>1 element<br>Consistent</th>
-<th>1 element<br>Lumped</th>
-<th>4 elements<br>Consistent</th>
-<th>4 elements<br>Lumped</th>
-<th>10 elements<br>Consistent</th>
-<th>10 elements<br>Lumped</th>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Analytic solution</p></th>
+<th class="head"><p>1 element<br>Consistent</p></th>
+<th class="head"><p>1 element<br>Lumped</p></th>
+<th class="head"><p>4 elements<br>Consistent</p></th>
+<th class="head"><p>4 elements<br>Lumped</p></th>
+<th class="head"><p>10 elements<br>Consistent</p></th>
+<th class="head"><p>10 elements<br>Lumped</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>1</td>
-<td>7.6754318</td>
-<td>8.4634</td>
-<td>6.91034</td>
-<td>7.72487</td>
-<td>7.62623</td>
-<td>7.68335</td>
-<td>7.66757</td>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>7.6754318</p></td>
+<td><p>8.4634</p></td>
+<td><p>6.91034</p></td>
+<td><p>7.72487</p></td>
+<td><p>7.62623</p></td>
+<td><p>7.68335</p></td>
+<td><p>7.66757</p></td>
 </tr>
-<tr>
-<td>2</td>
-<td>23.026295</td>
-<td></td>
-<td></td>
-<td>24.3692</td>
-<td>21.7177</td>
-<td>23.24</td>
-<td>22.8139</td>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>23.026295</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>24.3692</p></td>
+<td><p>21.7177</p></td>
+<td><p>23.24</p></td>
+<td><p>22.8139</p></td>
 </tr>
-<tr>
-<td>3</td>
-<td>38.377159</td>
-<td></td>
-<td></td>
-<td>44.2674</td>
-<td>32.5028</td>
-<td>39.3697</td>
-<td>37.3985</td>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>38.377159</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>44.2674</p></td>
+<td><p>32.5028</p></td>
+<td><p>39.3697</p></td>
+<td><p>37.3985</p></td>
 </tr>
-<tr>
-<td>4</td>
-<td>53.728022</td>
-<td></td>
-<td></td>
-<td>64.0145</td>
-<td>38.3397</td>
-<td>56.4578</td>
-<td>51.0622</td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>53.728022</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>64.0145</p></td>
+<td><p>38.3397</p></td>
+<td><p>56.4578</p></td>
+<td><p>51.0622</p></td>
 </tr>
-<tr>
-<td>5</td>
-<td>69.078886</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>74.8603</td>
-<td>63.4686</td>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>69.078886</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>74.8603</p></td>
+<td><p>63.4686</p></td>
 </tr>
-<tr>
-<td>6</td>
-<td>84.429749</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>94.7963</td>
-<td>74.3122</td>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>84.429749</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>94.7963</p></td>
+<td><p>74.3122</p></td>
 </tr>
-<tr>
-<td>7</td>
-<td>99.780613</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>116.074</td>
-<td>83.3259</td>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>99.780613</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>116.074</p></td>
+<td><p>83.3259</p></td>
 </tr>
-<tr>
-<td>8</td>
-<td>115.13148</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>137.534</td>
-<td>90.288</td>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>115.13148</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>137.534</p></td>
+<td><p>90.288</p></td>
 </tr>
-<tr>
-<td>9</td>
-<td>130.48234</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>156.294</td>
-<td>95.0268</td>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>130.48234</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>156.294</p></td>
+<td><p>95.0268</p></td>
 </tr>
-<tr>
-<td>10</td>
-<td>145.8332</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>167.717</td>
-<td>97.4257</td>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>145.8332</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>167.717</p></td>
+<td><p>97.4257</p></td>
 </tr>
 </tbody>
 </table>
-<h5 id="remark-derivation-of-natural-frequency">□ Remark : Derivation of natural frequency</h5>
+<p><strong>□ Remark : Derivation of natural frequency</strong></p>
 <p>In the absence of external forces, the governing equations and boundary conditions for bending, axial deformation, and torsion of a simply supported beam are as follows:</p>
-<ul>
-<li><strong>Bending mode</strong></li>
+<ul class="simple">
+<li><p><strong>Bending mode</strong></p></li>
 </ul>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-m\frac{\partial^{2}v}{\partial t^{2}} + EI\frac{\partial^{4}v}{\partial x^{4}}0;\ \ v = v(x,t)\tag{V.1.3a}
+m\frac{\partial^{2}v}{\partial t^{2}} + EI\frac{\partial^{4}v}{\partial x^{4}} = 0;\ \ v = v(x,t)
 \end{array}
-\]</div>
-<div class="arithmatex">\[
+\]</div><span class="equation-number">(V.1.3a)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-v(0,t) = 0,\ \ \ \frac{\partial v}{\partial x}(0,t) = 0,\ \ \ v(L,t) = 0,\ \ \ \frac{\partial v}{\partial x}(L,t) = 0\tag{V.1.3b}
+v(0,t) = 0,\ \ \ \frac{\partial^{2} v}{\partial x^{2}}(0,t) = 0,\ \ \ v(L,t) = 0,\ \ \ \frac{\partial^{2} v}{\partial x^{2}}(L,t) = 0
 \end{array}
-\]</div>
-<ul>
-<li><strong>Axial deformation mode</strong></li>
+\]</div><span class="equation-number">(V.1.3b)</span></div>
+<ul class="simple">
+<li><p><strong>Axial deformation mode</strong></p></li>
 </ul>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-m\frac{\partial^{2}u}{\partial t^{2}} - EA\frac{\partial^{2}u}{\partial x^{2}}0;\ \ u = u(x,t)\tag{V.1.4a}
+m\frac{\partial^{2}u}{\partial t^{2}} - EA\frac{\partial^{2}u}{\partial x^{2}} = 0;\ \ u = u(x,t)
 \end{array}
-\]</div>
-<div class="arithmatex">\[
+\]</div><span class="equation-number">(V.1.4a)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-u(0,t) = 0,\ \ \ \frac{\partial u}{\partial x}(L,t) = 0\tag{V.1.4b}
+u(0,t) = 0,\ \ \ \frac{\partial u}{\partial x}(L,t) = 0
 \end{array}
-\]</div>
-<ul>
-<li><strong>Torsional mode</strong></li>
+\]</div><span class="equation-number">(V.1.4b)</span></div>
+<ul class="simple">
+<li><p><strong>Torsional mode</strong></p></li>
 </ul>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-m_{r}\frac{\partial^{2}\theta}{\partial t^{2}} - GJ\frac{\partial^{2}\theta}{\partial x^{2}}0;\ \ \theta = \theta(x,t)\tag{V.1.5a}
+m_{r}\frac{\partial^{2}\theta}{\partial t^{2}} - GJ\frac{\partial^{2}\theta}{\partial x^{2}} = 0;\ \ \theta = \theta(x,t)
 \end{array}
-\]</div>
-<div class="arithmatex">\[
+\]</div><span class="equation-number">(V.1.5a)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-\theta(0,t) = 0,\ \ \ \frac{\partial\theta}{\partial x}(L,t) = 0\tag{V.1.5b}
+\theta(0,t) = 0,\ \ \ \frac{\partial\theta}{\partial x}(L,t) = 0
 \end{array}
-\]</div>
-<p>Here, <span class="arithmatex">\(m\)</span> is the mass per unit length (<span class="arithmatex">\(m = \rho A\)</span>), and <span class="arithmatex">\(m_{r}\)</span> is the rotary mass per unit length (<span class="arithmatex">\(m_{r} = \rho I_{p}\)</span>, where <span class="arithmatex">\(I_{p}\)</span> is the polar moment of inertia, <span class="arithmatex">\(I_{p} = I_{x} + I_{y}\)</span>). By applying separation of variables in the form <span class="arithmatex">\(u(x,t) = \phi(x)q(t)\)</span> and imposing the boundary conditions, the natural frequencies and mode shapes for each case can be derived as follows:</p>
-<ul>
-<li><strong>Bending mode</strong></li>
+\]</div><span class="equation-number">(V.1.5b)</span></div>
+<p>Here, <span class="math notranslate nohighlight">\(m\)</span> is the mass per unit length (<span class="math notranslate nohighlight">\(m = \rho A\)</span>), and <span class="math notranslate nohighlight">\(m_{r}\)</span> is the rotary mass per unit length (<span class="math notranslate nohighlight">\(m_{r} = \rho I_{p}\)</span>, where <span class="math notranslate nohighlight">\(I_{p}\)</span> is the polar moment of inertia, <span class="math notranslate nohighlight">\(I_{p} = I_{x} + I_{y}\)</span>). By applying separation of variables in the form <span class="math notranslate nohighlight">\(u(x,t) = \phi(x)q(t)\)</span> and imposing the boundary conditions, the natural frequencies and mode shapes for each case can be derived as follows:</p>
+<ul class="simple">
+<li><p><strong>Bending mode</strong></p></li>
 </ul>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-\omega_{n} = \frac{n^{2}\pi^{2}}{L^{2}}\sqrt{\frac{EI}{m}},\ \ \ \phi_{n}(x) = \sin\frac{n\pi x}{L}\tag{V.1.6}
+\omega_{n} = \frac{n^{2}\pi^{2}}{L^{2}}\sqrt{\frac{EI}{m}},\ \ \ \phi_{n}(x) = \sin\frac{n\pi x}{L}
 \end{array}
-\]</div>
-<ul>
-<li><strong>Axial deformation mode</strong></li>
+\]</div><span class="equation-number">(V.1.6)</span></div>
+<ul class="simple">
+<li><p><strong>Axial deformation mode</strong></p></li>
 </ul>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-\omega_{n} = \frac{(2n - 1)}{2}\frac{\pi}{L}\sqrt{\frac{EA}{m}},\ \ \ \phi_{n}(x) = \sin\frac{2(n - 1)\pi x}{2L}\tag{V.1.7}
+\omega_{n} = \frac{(2n - 1)}{2}\frac{\pi}{L}\sqrt{\frac{EA}{m}},\ \ \ \phi_{n}(x) = \sin\frac{(2n - 1)\pi x}{2L}
 \end{array}
-\]</div>
-<ul>
-<li><strong>Torsional mode</strong></li>
+\]</div><span class="equation-number">(V.1.7)</span></div>
+<ul class="simple">
+<li><p><strong>Torsional mode</strong></p></li>
 </ul>
-<div class="arithmatex">\[
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-\omega_{n} = \frac{(2n - 1)}{2}\frac{\pi}{L}\sqrt{\frac{GJ}{m_{r}}},\ \ \ \phi_{n}(x) = \sin\frac{2(n - 1)\pi x}{2L}\tag{V.1.8}
+\omega_{n} = \frac{(2n - 1)}{2}\frac{\pi}{L}\sqrt{\frac{GJ}{m_{r}}},\ \ \ \phi_{n}(x) = \sin\frac{(2n - 1)\pi x}{2L}
 \end{array}
-\]</div>
-<h5 id="input-file_4">Input File</h5>
-<ul>
-<li>
-<p>FrqBeam1C.inp : 1 element, consistent mass</p>
-</li>
-<li>
-<p>FrqBeam4C.inp : 4 elements, consistent mass</p>
-</li>
-<li>
-<p>FrqBeam10C.inp : 10 elements, consistent mass</p>
-</li>
-<li>
-<p>FrqBeam1L.inp : 1 element, lumped mass</p>
-</li>
-<li>
-<p>FrqBeam4L.inp : 4 elements, lumped mass</p>
-</li>
-<li>
-<p>FrqBeam10L.inp : 10 elements, lumped mass</p>
-</li>
+\]</div><span class="equation-number">(V.1.8)</span></div>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>FrqBeam1C.inp : 1 element, consistent mass</p></li>
+<li><p>FrqBeam4C.inp : 4 elements, consistent mass</p></li>
+<li><p>FrqBeam10C.inp : 10 elements, consistent mass</p></li>
+<li><p>FrqBeam1L.inp : 1 element, lumped mass</p></li>
+<li><p>FrqBeam4L.inp : 4 elements, lumped mass</p></li>
+<li><p>FrqBeam10L.inp : 10 elements, lumped mass</p></li>
 </ul>
-<h2 id="v16-offset-of-beam">V.1.6 Offset of Beam</h2>
-<p>As shown in Figure V.1.7, a comparison is made between two modeling approaches for a cantilever: one with the nodes located at the centroid and the other with an offset applied based on the bottom of the cross-section. Three loading conditions are considered, with a length of <span class="arithmatex">\(L = 10\,\mathrm{m}\)</span> and a rectangular cross-section of <span class="arithmatex">\(0.1\,\mathrm{m} \times 0.4\,\mathrm{m}\)</span>. When comparing the two models in the figure, points A and B must satisfy the following relationship.</p>
-<div class="arithmatex">\[
+</section>
+<section id="v-1-6-offset-of-beam">
+<span id="v16-offset-of-beam"></span><h2>V.1.6 Offset of Beam<a class="headerlink" href="#v-1-6-offset-of-beam" title="Link to this heading"></a></h2>
+<p>As shown in Figure V.1.7, a comparison is made between two modeling approaches for a cantilever: one with the nodes located at the centroid and the other with an offset applied based on the bottom of the cross-section. Three loading conditions are considered, with a length of <span class="math notranslate nohighlight">\(L = 10\,\mathrm{m}\)</span> and a rectangular cross-section of <span class="math notranslate nohighlight">\(0.1\,\mathrm{m} \times 0.4\,\mathrm{m}\)</span>. When comparing the two models in the figure, points A and B must satisfy the following relationship.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-u_{A} + \frac{h}{2}\theta_{A} = u_{B}\tag{V.1.9a}
+u_{A} + \frac{h}{2}\theta_{A} = u_{B}
 \end{array}
-\]</div>
-<div class="arithmatex">\[
+\]</div><span class="equation-number">(V.1.9a)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-v_{A} = v_{B}\tag{V.1.9b}
+v_{A} = v_{B}
 \end{array}
-\]</div>
-<div class="arithmatex">\[
+\]</div><span class="equation-number">(V.1.9b)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
 \begin{array}{r}
-\theta_{A} = \theta_{B}\tag{V.1.9c}
+\theta_{A} = \theta_{B}
 \end{array}
-\]</div>
-<p><img alt="" src="../../Verification/media/V.1.7.png" />
-<strong>Figure V.1.7</strong> Cantilever with or without offset</p>
-<p>Regardless of the offset coefficient, <span class="arithmatex">\(u_{A} = 0.00119048\)</span>, <span class="arithmatex">\(v_{A} = 0.0892857\)</span>, <span class="arithmatex">\(\theta_{A} = 0.0178571\)</span>, <span class="arithmatex">\(u_{B} = 0.0047619\)</span>, <span class="arithmatex">\(v_{B} = 0.0892857\)</span>, and <span class="arithmatex">\(\theta_{B} = 0.0178571\)</span>. These values satisfy the above equation.</p>
-<h5 id="input-file_5">Input File</h5>
-<ul>
-<li>
-<p>Offset-cant1c.inp : 1 element, without offset</p>
-</li>
-<li>
-<p>Offset-cant1b.inp : 1 element, with offset</p>
-</li>
-<li>
-<p>Offset-cant2c.inp : 2 elements, without offset</p>
-</li>
-<li>
-<p>Offset-cant2b.inp : 2 elements, with offset</p>
-</li>
-<li>
-<p>Offset-cant10c.inp : 10 elements, without offset</p>
-</li>
-<li>
-<p>Offset-cant10b.inp : 10 elements, with offset</p>
-</li>
+\]</div><span class="equation-number">(V.1.9c)</span></div>
+<figure class="align-center" id="id7">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.7.png"><img alt="../_images/V.1.7.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.7.png" style="width: 38.5em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.7</strong> Cantilever with or without offset</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Regardless of the offset coefficient, <span class="math notranslate nohighlight">\(u_{A} = 0.00119048\)</span>, <span class="math notranslate nohighlight">\(v_{A} = 0.0892857\)</span>, <span class="math notranslate nohighlight">\(\theta_{A} = 0.0178571\)</span>, <span class="math notranslate nohighlight">\(u_{B} = 0.0047619\)</span>, <span class="math notranslate nohighlight">\(v_{B} = 0.0892857\)</span>, and <span class="math notranslate nohighlight">\(\theta_{B} = 0.0178571\)</span>. These values satisfy the above equation.</p>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>Offset-cant1c.inp : 1 element, without offset</p></li>
+<li><p>Offset-cant1b.inp : 1 element, with offset</p></li>
+<li><p>Offset-cant2c.inp : 2 elements, without offset</p></li>
+<li><p>Offset-cant2b.inp : 2 elements, with offset</p></li>
+<li><p>Offset-cant10c.inp : 10 elements, without offset</p></li>
+<li><p>Offset-cant10b.inp : 10 elements, with offset</p></li>
 </ul>
-<p>For the simply supported beam condition shown in Figure V.1.7, unlike Equation V.1.9, <span class="arithmatex">\(v_{A} = v_{B}\)</span> and <span class="arithmatex">\(\theta_{A} = \theta_{B}\)</span>, but the condition for the axial displacement is not satisfied. Regardless of the number of elements, the results are <span class="arithmatex">\(v_{A} = v_{B} = 0.186012\)</span> and <span class="arithmatex">\(\theta_{A} = \theta_{B} = 0\)</span>.</p>
-<p><img alt="" src="../../Verification/media/V.1.8.png" />
-<strong>Figure V.1.8</strong> Simply suppoted beam with or without offset</p>
-<h5 id="input-file_6">Input File</h5>
-<ul>
-<li>
-<p>Offset-B2D2H-simple2c.inp : 2 B2D2H element, without offset</p>
-</li>
-<li>
-<p>Offset-B2D2H-simple2b.inp : 2 B2D2H element, with offset</p>
-</li>
-<li>
-<p>Offset-B2D2H-simple10c.inp : 10 B2D2H element, without offset</p>
-</li>
-<li>
-<p>Offset-B2D2H-simple10b.inp : 10 B2D2H element, with offset</p>
-</li>
-<li>
-<p>Offset-B3D2H-simple2c.inp : 2 B3D2H element, without offset</p>
-</li>
-<li>
-<p>Offset-B3D2H-simple2b.inp : 2 B3D2H element, with offset</p>
-</li>
-<li>
-<p>Offset-B3D2H-simple10c.inp : 10 B3D2H element, without offset</p>
-</li>
-<li>
-<p>Offset-B3D2H-simple10b.inp : 10 B3D2H element, with offset</p>
-</li>
+<p>For the simply supported beam condition shown in Figure V.1.8, unlike Equation V.1.9, <span class="math notranslate nohighlight">\(v_{A} = v_{B}\)</span> and <span class="math notranslate nohighlight">\(\theta_{A} = \theta_{B}\)</span>, but the condition for the axial displacement is not satisfied. Regardless of the number of elements, the results are <span class="math notranslate nohighlight">\(v_{A} = v_{B} = 0.186012\)</span> and <span class="math notranslate nohighlight">\(\theta_{A} = \theta_{B} = 0\)</span>.</p>
+<figure class="align-center" id="id8">
+<a class="study-figure labelled-figure reference internal image-reference" href="../../Verification/media/V.1.8.png"><img alt="../_images/V.1.8.png" class="study-figure labelled-figure" src="../../Verification/media/V.1.8.png" style="width: 33em;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Figure V.1.8</strong> Simply supported beam with or without offset</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>Input File</strong></p>
+<ul class="simple">
+<li><p>Offset-B2D2H-simple2c.inp : 2 B2D2H element, without offset</p></li>
+<li><p>Offset-B2D2H-simple2b.inp : 2 B2D2H element, with offset</p></li>
+<li><p>Offset-B2D2H-simple10c.inp : 10 B2D2H element, without offset</p></li>
+<li><p>Offset-B2D2H-simple10b.inp : 10 B2D2H element, with offset</p></li>
+<li><p>Offset-B3D2H-simple2c.inp : 2 B3D2H element, without offset</p></li>
+<li><p>Offset-B3D2H-simple2b.inp : 2 B3D2H element, with offset</p></li>
+<li><p>Offset-B3D2H-simple10c.inp : 10 B3D2H element, without offset</p></li>
+<li><p>Offset-B3D2H-simple10b.inp : 10 B3D2H element, with offset</p></li>
 </ul>
-<h5 id="references">References</h5>
-<ol>
-<li>Friedman, Z., &amp; Kosmatka, J. B. (1993). An improved two-node Timoshenko beam finite element. Computers &amp; structures, 47(3), 473-481.</li>
+<p><strong>References</strong></p>
+<ol class="arabic simple">
+<li><p>Friedman, Z., &amp; Kosmatka, J. B. (1993). An improved two-node Timoshenko beam finite element. Computers &amp; structures, 47(3), 473-481.</p></li>
 </ol>
+</section>
+</section>
 
 
-
-
-
-
-
-
-
-
-
-
-                
-              </article>
-            </div>
-          
-          
-<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
-        </div>
-        
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Back to top
-</button>
-        
-      </main>
-      
-        <footer class="md-footer">
-  
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
-      
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Overview.html" class="btn btn-neutral float-left" title="Verification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="V.2-Material-Nonlinear-Beam-Element.html" class="btn btn-neutral float-right" title="V.2 Material Nonlinear Beam Element" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
   </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
 </footer>
-      
-    </div>
-    <div class="md-dialog" data-md-component="dialog">
-      <div class="md-dialog__inner md-typeset"></div>
-    </div>
-    
-    
-    
-      
-      
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.integrate", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
-      
-        <script src="../../javascripts/mathjax.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
-      
-        <script src="../../javascripts/extra.js"></script>
-      
-    
-  </body>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
 </html>

@@ -1,0 +1,1107 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-10 Spring and Mass Elements &mdash; Hyfeast Help</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/help.css?v=bd93dd13" />
+
+  
+    <link rel="canonical" href="https://jrcho.github.io/Hyfeast/en/Theory/TM-10.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=367288ff"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TM-11 Interface Elements" href="TM-11.html" />
+    <link rel="prev" title="TM-09 Continuum Elements" href="TM-09.html" />
+   
+  <script src="../_static/help-tree.js"></script>
+  <script src="../_static/help-navigation.js"></script>
+  
+  <script defer src="../_static/theory-equations.js"></script>
+  
+  <link rel="alternate" hreflang="ko" href="../../Theory/TM-10.html">
+  
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hyfeast
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <a class="help-language" href="../../Theory/TM-10.html">한국어</a>
+  <span class="help-version">Hyfeast-v1.0.0-beta.6</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Finite-Element-Analysis/1-Overview.html">FE Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FE-Commands/1-Introduction.html">FE Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2D-Section-Tools/1-Overview.html">2D &amp; Section Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remote-Control/1-Basics.html">Remote Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI-Agents/Overview.html">AI Agents (MCP)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="Overview.html">Theory [Experimental]</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="TM-01.html">TM-01 General Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-02.html">TM-02 Mathematical Backgrounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-03.html">TM-03 Analysis Procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-04.html">TM-04 Element Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-05.html">TM-05 Truss Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-06.html">TM-06 Beam Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-07.html">TM-07 Elastic Catenary Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-08.html">TM-08 Shell Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-09.html">TM-09 Continuum Elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TM-10 Spring and Mass Elements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">10.1 Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spring-damper-element-spring">10.2 Spring/Damper Element (Spring)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#formulation">10.2.1 Formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sign-convention">10.2.2 Sign convention</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#applications-and-examples">10.2.3 Applications and examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ground-spring-damper-element-earthspring">10.3 Ground Spring/Damper Element (EarthSpring)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">10.3.1 Formulation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mass-element-pointmass">10.4 Mass Element (PointMass)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">10.4.1 Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#formulation-and-implementation">10.4.2 Formulation and implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#moving-spring-damper-element-movingspring">10.5 Moving Spring/Damper Element (MovingSpring)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#formulation-for-motion-along-a-line">10.5.1 Formulation for motion along a line</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#formulation-for-motion-over-a-surface">10.5.2 Formulation for motion over a surface</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#distributed-springs">10.6 Distributed Springs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#distributed-springs-on-beam-elements">10.6.1 Distributed springs on beam elements</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#distributed-springs-on-faces">10.6.2 Distributed springs on faces</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#geometric-stiffness-in-eigenvalue-buckling">10.7 Geometric Stiffness in Eigenvalue Buckling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#elements-without-rigid-arms">10.7.1 Elements without rigid arms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spring-with-rigid-arms">10.7.2 Spring with rigid arms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#earthspring-with-a-rigid-arm">10.7.3 EarthSpring with a rigid arm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pointmass-with-a-rigid-arm">10.7.4 PointMass with a rigid arm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#assembly-and-degrees-of-freedom">10.7.5 Assembly and degrees of freedom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#other-elements">10.7.6 Other elements</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="TM-11.html">TM-11 Interface Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-12.html">TM-12 Embedded Line Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-13.html">TM-13 Material Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-14.html">TM-14 Fundamentals of Plasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-15.html">TM-15 von Mises Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-16.html">TM-16 Tresca Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-17.html">TM-17 Mohr–Coulomb Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-18.html">TM-18 Drucker–Prager Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-19.html">TM-19 Concrete Plastic Damage Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-20.html">TM-20 Uniaxial Concrete</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-21.html">TM-21 Uniaxial Steel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-22.html">TM-22 Other Uniaxial Material Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-23.html">TM-23 Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-24.html">TM-24 Loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-25.html">TM-25 Vehicle–Bridge Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-26.html">TM-26 Fluid–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-27.html">TM-27 Soil–Structure Interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-28.html">TM-28 Model Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-29.html">TM-29 Seepage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-30.html">TM-30 Coupled Flow–Stress Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-31.html">TM-31 Numerical Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.1.html">TM-A.1 Viscoelasticity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TM-A.2.html">TM-A.2 Geometry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials/Overview.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Verification/Overview.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Case-Studies/Overview.html">Case Studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../User-Material/1-Overview.html">User Material (UMAT)</a></li>
+</ul>
+
+  <script>if (typeof helpTree !== 'undefined') initHelpNavigation(document.currentScript.parentElement, helpTree);</script>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hyfeast</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="Overview.html">Theory Manual</a></li>
+      <li class="breadcrumb-item active">TM-10 Spring and Mass Elements</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tm-10-spring-and-mass-elements">
+<h1>TM-10 Spring and Mass Elements<a class="headerlink" href="#tm-10-spring-and-mass-elements" title="Link to this heading"></a></h1>
+<!-- Source: TM-10.ko.md | DOCX LastWriteTimeUtc: 2026-12-03T05:03:38.061336Z -->
+<p>Springs, dampers, and masses are essential components of finite element models. This chapter derives one- and two-node discrete spring and damper elements and a one-node mass element. Rigid arms allow these elements to represent bridge bearings or simple rigid bodies connected by springs and dampers. A local coordinate system may be specified independently. A moving spring element is also formulated for vehicle–bridge interaction. Combining it with two-node springs and one-node masses allows an arbitrary vehicle model to be assembled for interaction analysis.</p>
+<section id="overview">
+<span id="101-overview"></span><h2>10.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Hyfeast provides four elements for discrete springs, dampers, and masses, as listed in <strong class="tm-ref">Table 10.1</strong>. Spring and EarthSpring support three translational and three rotational directions (X, Y, Z, RX, RY, RZ). Each element can have rigid offsets from its nodes and a local coordinate system defining the spring and damper directions. Spring connects two nodes. EarthSpring connects one node to ground. PointMass represents nodal mass in up to six directions and can also have a rigid offset.</p>
+<p>MovingSpring is a spring and damper that travels along a line of beam elements or over a plane formed by shell elements or faces of three-dimensional elements. In vehicle–bridge interaction analysis, it represents the part of the vehicle in contact with the bridge, typically a wheelset or tire. It can be combined with Spring and PointMass elements to build more complex vehicle models.</p>
+<p class="caption-above"><strong>Table 10.1</strong> Mass-Damper-Spring Element Family</p>
+<table class="docutils align-default theory-data">
+<thead>
+<tr>
+<th>Element Type</th>
+<th>Description</th>
+<th>Direction of spring/damper/mass</th>
+<th>Rigid arm</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spring</td>
+<td>Two-node spring/damper</td>
+<td>Local X, Y, Z, RX, RY, RZ</td>
+<td>○</td>
+<td>SpringSection</td>
+</tr>
+<tr>
+<td>EarthSpring</td>
+<td>One-node spring/damper</td>
+<td>Local X, Y, Z, RX, RY, RZ</td>
+<td>○</td>
+<td>SpringSection</td>
+</tr>
+<tr>
+<td>PointMass</td>
+<td>One-node mass</td>
+<td>Global X,Y,Z,RX,RY,RZ</td>
+<td>○</td>
+<td>PointMass</td>
+</tr>
+<tr>
+<td>MovingSpring</td>
+<td>Moving spring/damper</td>
+<td>Local Y, Z</td>
+<td>○</td>
+<td>MovingSpringSection</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="spring-damper-element-spring">
+<span id="102-springdamper-element-spring"></span><h2>10.2 Spring/Damper Element (Spring)<a class="headerlink" href="#spring-damper-element-spring" title="Link to this heading"></a></h2>
+<section id="formulation">
+<span id="1021-formulation"></span><h3>10.2.1 Formulation<a class="headerlink" href="#formulation" title="Link to this heading"></a></h3>
+<p>A Spring element combines springs or dampers acting independently in six directions (X, Y, Z, RX, RY, RZ) in its element coordinate system (ECS). <strong class="tm-ref">Figure 10.1</strong> shows the configurations with and without rigid arms. Rigid arms are used when the two nodes are reference points of rigid bodies.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image001.png" /></p>
+<p class="caption-below"><strong>Figure 10.1</strong> Spring element</p>
+<p>The derivation uses the more general case with rigid arms. The physical quantities are defined below.</p>
+<ul class="simple">
+<li><p>End-node displacements: <span class="math notranslate nohighlight">\(\mathbf{u}_{i} = \begin{bmatrix} u_{i} &amp; v_{i} &amp; w_{i} &amp; \theta_{xi} &amp; \theta_{yi} &amp; \theta_{zi} \end{bmatrix}^{T}\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (global coordinate system, GCS)</p></li>
+<li><p>Displacements at the spring attachment points: <span class="math notranslate nohighlight">\(\mathbf{u}_{i}^{c} = \begin{bmatrix} u_{i}^{c} &amp; v_{i}^{c} &amp; w_{i}^{c} &amp; \theta_{xi}^{c} &amp; \theta_{yi}^{c} &amp; \theta_{zi}^{c} \end{bmatrix}^{T}\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (ECS)</p></li>
+<li><p>Rigid arms: <span class="math notranslate nohighlight">\(\mathbf{x}_{i} = \begin{bmatrix} x_{i} &amp; y_{i} &amp; z_{i} \end{bmatrix}^{T}\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (GCS)</p></li>
+<li><p>Spring deformation: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{x} &amp; \delta_{y} &amp; \delta_{z} &amp; \phi_{x} &amp; \phi_{y} &amp; \phi_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring internal force: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{x} &amp; f_{y} &amp; f_{z} &amp; m_{x} &amp; m_{y} &amp; m_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring constitutive relation: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,\dots,6\)</span> (up to six independent springs)</p></li>
+</ul>
+<p>For arbitrary vector components <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span> defined in the ECS and GCS, the rotation matrix from global to local coordinates is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.1)</span></div>
+<p>Under the small-displacement assumption, the displacements of the two nodes and of the spring attachment points are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{i}^{c} = \begin{bmatrix} u_{i}^{c} \\ v_{i}^{c} \\ w_{i}^{c} \\ \theta_{xi}^{c} \\ \theta_{yi}^{c} \\ \theta_{zi}^{c} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; z_{i} &amp; - y_{i} \\ 0 &amp; 1 &amp; 0 &amp; - z_{i} &amp; 0 &amp; x_{i} \\ 0 &amp; 0 &amp; 1 &amp; y_{i} &amp; - x_{i} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} u_{i} \\ v_{i} \\ w_{i} \\ \theta_{xi} \\ \theta_{yi} \\ \theta_{zi} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA}(\mathbf{x}_{i}) \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u}_{i}
+
+\]</div><span class="equation-number">(10.2)</span></div>
+<p>The displacements of the attachment points determine the spring deformation vector. Combining the preceding equations expresses the deformation as a transformation of the end-node displacements.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta} = \mathbf{u}_{2}^{c} - \mathbf{u}_{1}^{c} = \mathbf{T}\begin{bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \end{bmatrix},\quad \text{where}\quad \mathbf{T} = \begin{bmatrix}  - \mathbf{R} &amp; -\mathbf{RA}(\mathbf{x}_{1}) &amp; \mathbf{R} &amp; \mathbf{RA}(\mathbf{x}_{2}) \\ \mathbf{0} &amp; - \mathbf{R} &amp; \mathbf{0} &amp; \mathbf{R} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.3)</span></div>
+<p>Applying the usual finite element procedure gives the algorithm in <strong class="tm-ref">Figure 10.2</strong>. Without rigid arms, <span class="math notranslate nohighlight">\(\mathbf{RA}(\mathbf{x}_{i})\)</span> is a zero matrix.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Construct transformation matrix <span class="math notranslate nohighlight">&#92;(\mathbf{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{T} = \begin{bmatrix} -\mathbf{R} &amp; -\mathbf{RA}(\mathbf{x}_{1}) &amp; \mathbf{R} &amp; \mathbf{RA}(\mathbf{x}_{2}) \\ \mathbf{0} &amp; -\mathbf{R} &amp; \mathbf{0} &amp; \mathbf{R} \end{bmatrix},\quad \text{where}\quad \mathbf{A}(\mathbf{x}_{i}) = \begin{bmatrix} 0 &amp; z_{i} &amp; -y_{i} \\ -z_{i} &amp; 0 &amp; x_{i} \\ y_{i} &amp; -x_{i} &amp; 0 \end{bmatrix}&#92;]</div></li>
+<li>Compute deformation<div class="math notranslate nohighlight">&#92;[\mathbf{\delta} = \mathbf{T}\begin{Bmatrix} \mathbf{u}_{1} \\ \mathbf{u}_{2} \end{Bmatrix}&#92;]</div></li>
+<li>Determine state of spring/damper for each direction<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;f_{i} = f_{i}(\delta_{i}),\quad k_{i} = df_{i}/d\delta_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Spring)} \\ &amp;f_{i} = f_{i}(\dot{\delta}_{i}),\quad c_{i} = df_{i}/d\dot{\delta}_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Damper)} \end{aligned}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{K} = \mathbf{T}^{T}\mathbf{kT},\quad \mathbf{C} = \mathbf{T}^{T}\mathbf{cT},\quad \mathbf{F} = \mathbf{T}^{T}\mathbf{f},\quad \text{where}\quad \mathbf{k} = \operatorname{diag}[k_{i}],\ \mathbf{c} = \operatorname{diag}[c_{i}],\ i = 1,\dots,6&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.2</strong> Algorithm of Spring element</p>
+<p>☞ Implementation notes</p>
+<p>When fewer than six directions contain springs or dampers, or when rigid arms are absent, the transformation matrix <span class="math notranslate nohighlight">\(T\)</span> may differ in size from 6 by 12 and the element may have fewer than 12 active degrees of freedom. The implementation therefore formulates each directional spring and damper separately. The transformations for each direction follow.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{T}_{x} &amp;= \begin{bmatrix}  - \mathbf{g}_{1}^{T} &amp; - \mathbf{g}_{1}^{T}\mathbf{A}_{1} &amp; \mathbf{g}_{1}^{T} &amp; \mathbf{g}_{1}^{T}\mathbf{A}_{2} \end{bmatrix} \\
+\mathbf{T}_{y} &amp;= \begin{bmatrix}  - \mathbf{g}_{2}^{T} &amp; - \mathbf{g}_{2}^{T}\mathbf{A}_{1} &amp; \mathbf{g}_{2}^{T} &amp; \mathbf{g}_{2}^{T}\mathbf{A}_{2} \end{bmatrix} \\
+\mathbf{T}_{z} &amp;= \begin{bmatrix}  - \mathbf{g}_{3}^{T} &amp; - \mathbf{g}_{3}^{T}\mathbf{A}_{1} &amp; \mathbf{g}_{3}^{T} &amp; \mathbf{g}_{3}^{T}\mathbf{A}_{2} \end{bmatrix} \\
+\mathbf{T}_{rx} &amp;= \begin{bmatrix} \mathbf{0} &amp; - \mathbf{g}_{1}^{T} &amp; \mathbf{0} &amp; \mathbf{g}_{1}^{T} \end{bmatrix} \\
+\mathbf{T}_{ry} &amp;= \begin{bmatrix} \mathbf{0} &amp; - \mathbf{g}_{2}^{T} &amp; \mathbf{0} &amp; \mathbf{g}_{2}^{T} \end{bmatrix} \\
+\mathbf{T}_{rz} &amp;= \begin{bmatrix} \mathbf{0} &amp; - \mathbf{g}_{3}^{T} &amp; \mathbf{0} &amp; \mathbf{g}_{3}^{T} \end{bmatrix}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.4)</span></div>
+</section>
+<section id="sign-convention">
+<span id="1022-sign-convention"></span><h3>10.2.2 Sign convention<a class="headerlink" href="#sign-convention" title="Link to this heading"></a></h3>
+<p>Spring and EarthSpring are formulated independently of the coordinates of their nodes. Interpret internal force and deformation in the ECS. If no ECS is specified, it coincides with the GCS. The sign conventions are given below.</p>
+<p>(1) Spring element</p>
+<p>With the default ECS (the GCS) and no rigid arms, the deformation is the displacement of the end node minus that of the start node (<span class="math notranslate nohighlight">\(\delta = u_{2} - u_{1}\)</span>). For a single spring acting in the X direction, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta U = U_{2} - U_{1}
+
+\]</div><span class="equation-number">(10.5)</span></div>
+<p>A positive deformation <span class="math notranslate nohighlight">\(\Delta U\)</span> means that the end node has the larger displacement. Whether the spring is in tension depends on its orientation. The same interpretation applies to internal force and to a damper. <strong class="tm-ref">Figure 10.3</strong> illustrates the convention. Positive force and deformation correspond to tension for the configuration labeled “Tension spring” and compression for that labeled “Compression spring.”</p>
+<p><img alt="" src="../../Theory/media/TM-10/image002.png" /></p>
+<p class="caption-below"><strong>Figure 10.3</strong> Spring sign convention with the default local coordinate system</p>
+<p>If an ECS is specified, deformation is defined in that system.</p>
+</section>
+<section id="applications-and-examples">
+<span id="1023-applications-and-examples"></span><h3>10.2.3 Applications and examples<a class="headerlink" href="#applications-and-examples" title="Link to this heading"></a></h3>
+<p>Combinations of springs and dampers can model elastomeric and pot bearings, seismic isolators such as lead rubber bearings (LRB) and friction pendulum shoes (FPS), oil dampers, shock transmission units (STU, also called lock-up devices, LUD), and devices that prevent unseating of the superstructure.</p>
+<p><strong class="tm-ref">Figure 10.4</strong> shows several spring models. The same models extend to rotational springs. Gap and hook models include a fictitious stiff linear spring that enforces the constraint by the penalty method. Linear springs can represent elastomeric and pot bearings. Gap or hook models can represent unseating restraints such as shear keys, a combined gap and hook can represent an STU, and an elastoplastic spring can represent an LRB.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image003.png" /></p>
+<p class="caption-below"><strong>Figure 10.4</strong> Spring models</p>
+<p>If a bridge accessory has an attached damper or provides inherent damping, a damper can be added to the spring model. <strong class="tm-ref">Figure 10.5</strong> shows the parallel connection. For example, an LRB equipped with a damper can be modeled with an elastoplastic spring and a viscous damper.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image004.png" /></p>
+<p class="caption-below"><strong>Figure 10.5</strong> LRB model</p>
+</section>
+</section>
+<section id="ground-spring-damper-element-earthspring">
+<span id="103-ground-springdamper-element-earthspring"></span><h2>10.3 Ground Spring/Damper Element (EarthSpring)<a class="headerlink" href="#ground-spring-damper-element-earthspring" title="Link to this heading"></a></h2>
+<section id="id1">
+<span id="1031-formulation"></span><h3>10.3.1 Formulation<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>EarthSpring combines independent springs or dampers in six directions (X, Y, Z, RX, RY, RZ) in the ECS. <strong class="tm-ref">Figure 10.6</strong> shows configurations with and without a rigid arm. Because the element connects to ground, it has one node. A rigid arm is appropriate when the node is the reference point of a rigid body.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image005.png" /></p>
+<p class="caption-below"><strong>Figure 10.6</strong> EarthSpring element</p>
+<p>The derivation uses the more general case with rigid arms. The physical quantities are defined below.</p>
+<ul class="simple">
+<li><p>Nodal displacement: <span class="math notranslate nohighlight">\(\mathbf{u} = \begin{bmatrix} u &amp; v &amp; w &amp; \theta_{x} &amp; \theta_{y} &amp; \theta_{z} \end{bmatrix}^{T}\)</span> (GCS)</p></li>
+<li><p>Displacement at the spring attachment point: <span class="math notranslate nohighlight">\(\mathbf{u}^{c} = \begin{bmatrix} u^{c} &amp; v^{c} &amp; w^{c} &amp; \theta_{x}^{c} &amp; \theta_{y}^{c} &amp; \theta_{z}^{c} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Rigid arm: <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (GCS)</p></li>
+<li><p>Spring deformation: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{x} &amp; \delta_{y} &amp; \delta_{z} &amp; \phi_{x} &amp; \phi_{y} &amp; \phi_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring internal force: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{x} &amp; f_{y} &amp; f_{z} &amp; m_{x} &amp; m_{y} &amp; m_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring constitutive relation: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,\dots,6\)</span> (up to six independent springs)</p></li>
+</ul>
+<p>For arbitrary vector components <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span> in the ECS and GCS, the rotation matrix from global to local coordinates is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.6)</span></div>
+<p>Under the small-displacement assumption, the node and the spring attachment point have the following displacement relation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{c} = \begin{bmatrix} u^{c} \\ v^{c} \\ w^{c} \\ \theta_{x}^{c} \\ \theta_{y}^{c} \\ \theta_{z}^{c} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; z &amp; - y \\ 0 &amp; 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 0 &amp; 1 &amp; y &amp; - x &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} u \\ v \\ w \\ \theta_{x} \\ \theta_{y} \\ \theta_{z} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u}
+
+\]</div><span class="equation-number">(10.7)</span></div>
+<p>The displacements of the attachment points determine the spring deformation vector. Combining the preceding equations expresses the deformation as a transformation of the end-node displacements.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta} = \mathbf{u}^{c} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.8)</span></div>
+<p>Applying the usual finite element procedure gives the algorithm in <strong class="tm-ref">Figure 10.7</strong>. Without a rigid arm, <span class="math notranslate nohighlight">\(A(x)\)</span> is a zero matrix.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Construct transformation matrix <span class="math notranslate nohighlight">&#92;(\mathbf{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{T} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix},\quad \text{where}\quad \mathbf{A} = \begin{bmatrix} 0 &amp; z &amp; -y \\ -z &amp; 0 &amp; x \\ y &amp; -x &amp; 0 \end{bmatrix}&#92;]</div></li>
+<li>Compute deformation<div class="math notranslate nohighlight">&#92;[\mathbf{\delta} = \mathbf{Tu}&#92;]</div></li>
+<li>Determine state of spring/damper for each direction<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;f_{i} = f_{i}(\delta_{i}),\quad k_{i} = df_{i}/d\delta_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Spring)} \\ &amp;f_{i} = f_{i}(\dot{\delta}_{i}),\quad c_{i} = df_{i}/d\dot{\delta}_{i},\quad i = 1,\dots,6 &amp;&amp; \text{(Damper)} \end{aligned}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{K} = \mathbf{T}^{T}\mathbf{kT},\quad \mathbf{C} = \mathbf{T}^{T}\mathbf{cT},\quad \mathbf{F} = \mathbf{T}^{T}\mathbf{f},\quad \text{where}\quad \mathbf{k} = \operatorname{diag}[k_{i}],\ \mathbf{c} = \operatorname{diag}[c_{i}],\ i = 1,\dots,6&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.7</strong> Algorithm of EarthSpring element</p>
+<p>(2) EarthSpring element</p>
+<p>With the default ECS (the GCS) and no rigid arm, the EarthSpring deformation is the displacement of its node (<span class="math notranslate nohighlight">\(\delta = u_{1}\)</span>). For a single spring acting in the X direction, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Delta U = U_{1}
+
+\]</div><span class="equation-number">(10.9)</span></div>
+<p>A positive <span class="math notranslate nohighlight">\(\Delta U\)</span> indicates positive nodal displacement. The orientation determines whether this is tension. The same sign convention applies to internal force and to EarthDamper. <strong class="tm-ref">Figure 10.8</strong> illustrates the convention. Positive internal force and deformation correspond to tension for the “Tension spring” configuration and compression for the “Compression spring” configuration.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image006.png" /></p>
+<p class="caption-below"><strong>Figure 10.8</strong> EarthSpring sign convention with the default local coordinate system</p>
+<p>If a local coordinate system is specified, deformation is defined in that system.</p>
+<p>☞ Implementation notes</p>
+<p>As for Spring and Damper, determine the transformation matrix and the active degrees of freedom from the directions actually connected and the presence or absence of a rigid arm.</p>
+</section>
+</section>
+<section id="mass-element-pointmass">
+<span id="104-mass-element-pointmass"></span><h2>10.4 Mass Element (PointMass)<a class="headerlink" href="#mass-element-pointmass" title="Link to this heading"></a></h2>
+<section id="id2">
+<span id="1041-overview"></span><h3>10.4.1 Overview<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>A rigid body is usually defined by its mass (<span class="math notranslate nohighlight">\(m\)</span>) and mass moments of inertia (<span class="math notranslate nohighlight">\(I_{x}\)</span>, <span class="math notranslate nohighlight">\(I_{y}\)</span>, <span class="math notranslate nohighlight">\(I_{z}\)</span>) about its center of mass. The mass matrix can be diagonal when referred to the center of mass. A model may require a different reference point or a separate coordinate system for the mass properties. The PointMass element assigns mass or rotary inertia to a node. As <strong class="tm-ref">Figure 10.9</strong> shows, a rigid arm can connect the reference node to the center of mass, where the properties may be expressed in an arbitrary ECS.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image007.png" /></p>
+<p class="caption-below"><strong>Figure 10.9</strong> PointMass element</p>
+<p>The physical quantities used in the formulation are defined below.</p>
+<ul class="simple">
+<li><p>Displacement of the center of mass: <span class="math notranslate nohighlight">\(\mathbf{u}^{c} = \begin{bmatrix} u^{c} &amp; v^{c} &amp; w^{c} &amp; \theta_{x}^{c} &amp; \theta_{y}^{c} &amp; \theta_{z}^{c} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacement of the reference node: <span class="math notranslate nohighlight">\(\mathbf{u} = \begin{bmatrix} u &amp; v &amp; w &amp; \theta_{x} &amp; \theta_{y} &amp; \theta_{z} \end{bmatrix}^{T}\)</span> (GCS)</p></li>
+<li><p>Mass matrix at the center of mass: <span class="math notranslate nohighlight">\(\mathbf{M}^{c} = \begin{bmatrix} m\mathbf{I} &amp; 0 \\ 0 &amp; \mathbf{m}_{R} \end{bmatrix} = \begin{bmatrix} m &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; m &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; m &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; I_{x} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{y} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{z} \end{bmatrix}\)</span> (ECS)</p></li>
+<li><p>Rigid arm: <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (GCS)</p></li>
+</ul>
+<p>For arbitrary vector components <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span> in the ECS and GCS, the rotation matrix from global to local coordinates is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.10)</span></div>
+<p>Under the small-displacement assumption, the displacements of the node and center of mass are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{c} = \begin{bmatrix} u^{c} \\ v^{c} \\ w^{c} \\ \theta_{x}^{c} \\ \theta_{y}^{c} \\ \theta_{z}^{c} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 &amp; z &amp; - y \\ 0 &amp; 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 0 &amp; 1 &amp; y &amp; - x &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} u \\ v \\ w \\ \theta_{x} \\ \theta_{y} \\ \theta_{z} \end{bmatrix} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix}\mathbf{u} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.11)</span></div>
+<p>The kinetic energy has the same value when expressed at the center of mass or at the reference point.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+E = \frac{1}{2}{\dot{\mathbf{u}}}^{T}\mathbf{M}\dot{\mathbf{u}} \equiv \frac{1}{2}({\dot{\mathbf{u}}}^{c})^{T}\mathbf{M}^{c}{\dot{\mathbf{u}}}^{c}
+
+\]</div><span class="equation-number">(10.12)</span></div>
+<p>The mass matrix and inertia force referred to the reference point are therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{M} = \mathbf{T}^{T}\mathbf{M}^{c}\mathbf{T},\quad \mathbf{F} = \mathbf{M}\ddot{\mathbf{u}}
+
+\]</div><span class="equation-number">(10.13)</span></div>
+<p><strong class="tm-ref">Figure 10.10</strong> summarizes the PointMass algorithm.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Construct transformation matrix <span class="math notranslate nohighlight">&#92;(\mathbf{T}&#92;)</span><div class="math notranslate nohighlight">&#92;[\mathbf{T} = \begin{bmatrix} \mathbf{R} &amp; \mathbf{RA} \\ \mathbf{0} &amp; \mathbf{R} \end{bmatrix},\quad \text{where}\quad \mathbf{A} = \begin{bmatrix} 0 &amp; z &amp; -y \\ -z &amp; 0 &amp; x \\ y &amp; -x &amp; 0 \end{bmatrix}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{M} = \mathbf{T}^{T}\mathbf{M}^{c}\mathbf{T},\quad \mathbf{F} = \mathbf{M}\ddot{\mathbf{u}},\quad \text{where}\quad \mathbf{M}^{c} = \begin{bmatrix} m\mathbf{I} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{m}_{R} \end{bmatrix} = \begin{bmatrix} m &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; m &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; m &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; I_{x} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{y} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; I_{z} \end{bmatrix}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.10</strong> Algorithm of PointMass element</p>
+</section>
+<section id="formulation-and-implementation">
+<span id="1042-formulation-and-implementation"></span><h3>10.4.2 Formulation and implementation<a class="headerlink" href="#formulation-and-implementation" title="Link to this heading"></a></h3>
+<p><img alt="" src="../../Theory/media/TM-10/image008.png" /></p>
+<p class="caption-below"><strong>Figure 10.11</strong> Implementation of PointMass element</p>
+<p>Implementation</p>
+<ol class="arabic simple">
+<li><p>Mass matrix: see the figure.</p></li>
+<li><p>Self-weight: <span class="math notranslate nohighlight">\(\mathbf{M}\begin{bmatrix} g_{x} &amp; g_{y} &amp; g_{z} &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}^{T}\)</span></p></li>
+</ol>
+<p>☞ Implementation notes</p>
+<p>PointMass contributes only to degrees of freedom activated by other elements. For example, if two-dimensional solid elements at node 1 activate X and Y, only those two components are used. A specified rotary inertia at that node is ignored.</p>
+</section>
+</section>
+<section id="moving-spring-damper-element-movingspring">
+<span id="105-moving-springdamper-element-movingspring"></span><h2>10.5 Moving Spring/Damper Element (MovingSpring)<a class="headerlink" href="#moving-spring-damper-element-movingspring" title="Link to this heading"></a></h2>
+<p>MovingSpring combines a translating spring and damper for vehicle–bridge interaction analysis. It moves at constant speed along a line of beam elements or over a surface, with known contact position. A spring alone produces symmetric matrices. A damper or mass can give nonsymmetric matrices. Even when all members are linearly elastic, the changing contact point changes system matrices such as the stiffness matrix at each time step, requiring a new system solution. Partial modal analysis can reduce this computational cost.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image009.png" /></p>
+<p class="caption-below"><strong>Figure 10.12</strong> MovingSpring on a line composed of beam elements</p>
+<p><img alt="" src="../../Theory/media/TM-10/image010.png" /></p>
+<p class="caption-below"><strong>Figure 10.13</strong> MovingSpring on a 3 dimensional surface</p>
+<p><img alt="" src="../../Theory/media/TM-10/image011.png" /></p>
+<p class="caption-below"><strong>Figure 10.14</strong> MovingSpring on a 2 dimensional surface</p>
+<p>Springs and dampers can act along Y and Z, perpendicular to the direction of travel. The start point moves over other elements. The opposite node may have a rigid arm. The moving contact point has no independent nodal degrees of freedom in the global system. The beam and surface formulations differ in the shape functions used at contact. Properties include the spring and damper parameters in each direction, travel speed, rigid-arm vector, and initial position. <strong class="tm-ref">Figure 10.12</strong> and <strong class="tm-ref">Figure 10.13</strong> show the ECS and initial position for motion along a beam and over a surface. For a line of beams, the initial position is measured from the start of the first beam, and all beams must share the same ECS, which is also used for the moving element. For motion over a plane, the surface normal and the specified direction of travel define the ECS.</p>
+<section id="formulation-for-motion-along-a-line">
+<span id="1051-formulation-for-motion-along-a-line"></span><h3>10.5.1 Formulation for motion along a line<a class="headerlink" href="#formulation-for-motion-along-a-line" title="Link to this heading"></a></h3>
+<p><img alt="" src="../../Theory/media/TM-10/image012.png" /></p>
+<p class="caption-below"><strong>Figure 10.15</strong> MovingSpring on beam segment</p>
+<p>The element moving along a line of beams connects R and C by a spring or damper as shown. With a rigid arm attached to R, the spring itself connects P and C. For simplicity, the derivation assumes global coordinates, with the beam parallel to X. Springs can act in Y and Z, and travel is at constant speed along X. At C, the active translational DOFs (X, Y, Z) follow the connected spring directions. At R, a rigid arm may additionally activate RX, RY, and RZ. The physical quantities used below are</p>
+<ul class="simple">
+<li><p>Displacement at spring node C (contact point): <span class="math notranslate nohighlight">\(\mathbf{u}_{c} = \begin{bmatrix} v_{c} &amp; w_{c} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacement at spring node R: <span class="math notranslate nohighlight">\(\mathbf{u}_{r} = \begin{bmatrix} v_{r} &amp; w_{r} &amp; \theta_{xr} &amp; \theta_{yr} &amp; \theta_{zr} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacement at spring end P: <span class="math notranslate nohighlight">\(\mathbf{u}_{p} = \begin{bmatrix} v_{p} &amp; w_{p} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacements at both ends of the beam: <span class="math notranslate nohighlight">\(\mathbf{u}_{h}\  = \begin{bmatrix} u_{1} &amp; v_{1} &amp; w_{1} &amp; \theta_{x1} &amp; \theta_{y1} &amp; \theta_{z1} &amp; u_{2} &amp; v_{2} &amp; w_{2} &amp; \theta_{x2} &amp; \theta_{y2} &amp; \theta_{z2}\ \ \  \end{bmatrix}^{T}\)</span> (GCS)</p></li>
+<li><p>Rigid arm: <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring deformation: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{y} &amp; \delta_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring internal force: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{y} &amp; f_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring constitutive relation: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (up to two independent springs)</p></li>
+</ul>
+<p>For arbitrary vector components <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span> in the ECS and GCS, the rotation matrix from global to local coordinates is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.14)</span></div>
+<p>Under the small-displacement assumption, the displacements of P and R are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{p} = \begin{bmatrix} v_{p} \\ w_{p} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 1 &amp; y &amp; - x &amp; 0 \end{bmatrix}\begin{bmatrix} v_{r} \\ w_{r} \\ \theta_{xr} \\ \theta_{yr} \\ \theta_{zr} \end{bmatrix} = \mathbf{T}_{r}\mathbf{u}_{r}
+
+\]</div><span class="equation-number">(10.15)</span></div>
+<p>The beam end displacements and the displacement of the spring at C are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c} = \begin{bmatrix} v_{c} \\ w_{c} \end{bmatrix} = \left\lbrack \begin{matrix} N_{3} &amp; 0 \\ 0 &amp; N_{3} \end{matrix} \middle| \begin{matrix} 0 &amp; N_{4} \\  - N_{4} &amp; 0 \end{matrix} \middle| \begin{matrix} N_{5} &amp; 0 \\ 0 &amp; N_{5} \end{matrix} \middle| \begin{matrix} 0 &amp; N_{6} \\  - N_{6} &amp; 0 \end{matrix} \right\rbrack\begin{bmatrix} v_{1}^{L} \\ w_{1}^{L} \\ \theta_{y1}^{L} \\ \theta_{z1}^{L} \\ v_{2}^{L} \\ w_{2}^{L} \\ \theta_{y2}^{L} \\ \theta_{z2}^{L} \end{bmatrix} = {\mathbf{N}\left( \mathbf{x} \right)|}_{\mathbf{x} = \mathbf{x}_{c}(t)}\mathbf{u}_{h}^{ECS}
+
+\]</div><span class="equation-number">(10.16)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{u}_{h}^{ECS}\)</span> is the displacement vector in the beam ECS, and <span class="math notranslate nohighlight">\(N_{i}\)</span> contains the Hermite beam shape functions given below.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+N_{3} = 1 - \frac{3x^{2}}{L^{2}} + \frac{2x^{3}}{L^{3}},N_{4} = x - \frac{2x^{2}}{L} + \frac{x^{3}}{L^{2}},N_{5} = \frac{3x^{2}}{L^{2}} - \frac{2x^{3}}{L^{3}},N_{6} = - \frac{x^{2}}{L} + \frac{x^{3}}{L^{2}}
+
+\]</div><span class="equation-number">(10.17)</span></div>
+<p>In terms of the global degrees of freedom, the equation becomes</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{c} = \begin{bmatrix} v_{c} \\ w_{c} \end{bmatrix} = \begin{bmatrix} N_{3}\mathbf{g}_{2}^{T} &amp; N_{4}\mathbf{g}_{3}^{T} &amp; N_{5}\mathbf{g}_{2}^{T} &amp; N_{6}\mathbf{g}_{3}^{T} \\ N_{3}\mathbf{g}_{3}^{T} &amp; - N_{4}\mathbf{g}_{2}^{T} &amp; N_{5}\mathbf{g}_{3}^{T} &amp; - N_{6}\mathbf{g}_{2}^{T} \end{bmatrix}\mathbf{u}_{h}\mathbf{=}\mathbf{-}\mathbf{T}_{h}(t)\mathbf{u}_{h}
+
+\]</div><span class="equation-number">(10.18)</span></div>
+<p>The displacements of the attachment points determine the spring deformation vector. Combining the preceding equations expresses the deformation as a transformation of the end-node displacements.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(t) = \mathbf{u}_{p}(t) - \mathbf{u}_{c}(t) = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.19)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{N}(t) = \mathbf{N}(\mathbf{x})|_{\mathbf{x} = \mathbf{x}_{c}(t)}\)</span>. This relation gives spring deformation from the displacements at R and at the beam nodes. Differentiating the deformation with respect to time gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\delta}} = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}_{r} \\ {\dot{\mathbf{u}}}_{h} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; {\dot{\mathbf{T}}}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{T}\dot{\mathbf{u}} + \dot{\mathbf{T}}\mathbf{u}
+
+\]</div><span class="equation-number">(10.20)</span></div>
+<p>The term <span class="math notranslate nohighlight">\(\dot{\mathbf{T}}_{h}\)</span> arises from the motion of the contact point <span class="math notranslate nohighlight">\(\mathbf{x}_{c}(t)\)</span>. For constant speed <span class="math notranslate nohighlight">\(v\)</span>, it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{T}}}_{h}(t) = - \begin{bmatrix} {\dot{N}}_{3}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{4}\mathbf{g}_{3}^{T} &amp; {\dot{N}}_{5}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{6}\mathbf{g}_{3}^{T} \\ {\dot{N}}_{3}\mathbf{g}_{3}^{T} &amp; - {\dot{N}}_{4}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{5}\mathbf{g}_{3}^{T} &amp; - {\dot{N}}_{6}\mathbf{g}_{2}^{T} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.21)</span></div>
+<p>where</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+{\dot{N}}_{3} &amp;= v\frac{dN_{3}}{dx} = v( - \frac{6x}{L^{2}} + \frac{6x^{2}}{L^{3}}),\quad {\dot{N}}_{4} = v\frac{dN_{3}}{dx} = v(1 - \frac{4x}{L} + \frac{3x^{2}}{L^{2}}) \\
+{\dot{N}}_{5} &amp;= v\frac{dN_{5}}{dx} = v(\frac{6x}{L^{2}} - \frac{6x^{2}}{L^{3}}),\quad {\dot{N}}_{6} = v\frac{dN_{6}}{dx} = v( - \frac{2x}{L} + \frac{3x^{2}}{L^{2}})
+\end{aligned}
+
+\]</div><span class="equation-number">(10.22)</span></div>
+<p>From the spring deformation and its time derivative, obtain the internal force vector <span class="math notranslate nohighlight">\(\mathbf{f} = \mathbf{f}_{k}(\mathbf{\delta}) + \mathbf{f}_{d}(\dot{\mathbf{\delta}})\)</span> and the diagonal stiffness and damping matrices <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>. The element internal force vector is then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} = \mathbf{T}^{T}\mathbf{f} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{f} \\ \mathbf{T}_{h}^{T}\mathbf{f} \end{bmatrix} = \begin{bmatrix} \mathbf{F}_{r} \\ \mathbf{F}_{h} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.23)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{F} = \lbrack\mathbf{F}_{r}\ \,\mathbf{F}_{h}\rbrack^{T}\)</span> denotes the degrees of freedom of R and the two beam nodes. The element stiffness and damping matrices are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{K} &amp;= \frac{\partial\mathbf{F}}{\partial\mathbf{u}} = \mathbf{T}^{T}\frac{\partial\mathbf{f}}{\partial\mathbf{u}} = \mathbf{T}^{T}\left( \frac{\partial\mathbf{f}}{\partial\mathbf{\delta}}\frac{\partial\mathbf{\delta}}{\partial\mathbf{u}} + \frac{\partial\mathbf{f}}{\partial\dot{\mathbf{\delta}}}\frac{\partial\dot{\mathbf{\delta}}}{\partial\mathbf{u}} \right) = \mathbf{T}^{T}\frac{\partial\mathbf{f}_{k}}{\partial\mathbf{\delta}}\mathbf{T} + \mathbf{T}^{T}\frac{\partial\mathbf{f}_{k}}{\partial\dot{\mathbf{\delta}}}\dot{\mathbf{T}} \\
+&amp;= \mathbf{T}^{T}\mathbf{kT} + \mathbf{T}^{T}\mathbf{c}\dot{\mathbf{T}}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.24)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{C} = \frac{\partial\mathbf{F}}{\partial\dot{\mathbf{u}}} = \mathbf{T}^{T}\frac{\partial\mathbf{f}}{\partial\dot{\mathbf{u}}} = \mathbf{T}^{T}(\frac{\partial\mathbf{f}}{\partial\mathbf{\delta}}\frac{\partial\mathbf{\delta}}{\partial\dot{\mathbf{u}}} + \frac{\partial\mathbf{f}}{\partial\dot{\mathbf{\delta}}}\frac{\partial\dot{\mathbf{\delta}}}{\partial\mathbf{u}}) = \mathbf{T}^{T}\mathbf{cT}
+
+\]</div><span class="equation-number">(10.25)</span></div>
+<p>Partitioning the matrices by the r and h degrees of freedom gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{K} &amp;= \mathbf{T}^{T}\mathbf{kT} + \mathbf{T}^{T}\mathbf{c}\dot{\mathbf{T}} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{r}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{h}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \end{bmatrix} \\
+&amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{r}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{h}^{T}\mathbf{c}{\dot{\mathbf{T}}}_{h} \end{bmatrix} = \mathbf{K}_{0} + \mathbf{K}_{1}(t)
+\end{aligned}
+
+\]</div><span class="equation-number">(10.26)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{C} &amp;= \mathbf{T}^{T}\mathbf{cT} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{h} \end{bmatrix} \\
+&amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{h} \end{bmatrix} = \mathbf{C}_{0} + \mathbf{C}_{1}(t)
+\end{aligned}
+
+\]</div><span class="equation-number">(10.27)</span></div>
+<p>When a damper is connected, the moving contact point introduces a time derivative of the beam shape functions and the stiffness matrix <span class="math notranslate nohighlight">\(\mathbf{K}\)</span> becomes nonsymmetric. <strong class="tm-ref">Figure 10.16</strong> summarizes the algorithm.</p>
+<p>The derivation so far assumes that the moving element is on a beam. When it is off the beam, the matrix <span class="math notranslate nohighlight">\(T_{h}\)</span> drops out, as do the terms <span class="math notranslate nohighlight">\(C_{1}\)</span> and <span class="math notranslate nohighlight">\(K_{1}\)</span> in the stiffness and damping matrices.</p>
+<div class="tm-algorithm">
+<ol>
+<li>Compute contact position and contacting beam element</li>
+<li>Find contact position in the element</li>
+<li>Construct transformation matrices <span class="math notranslate nohighlight">&#92;(\mathbf{T}_{r}&#92;)</span> and <span class="math notranslate nohighlight">&#92;(\mathbf{T}_{h}&#92;)</span> (<span class="math notranslate nohighlight">&#92;(\mathbf{T}_{h} = \mathbf{0}&#92;)</span> if the spring is not on any beam)</li>
+<li>Compute spring deformation</li>
+<li>Determine state of spring/damper for each direction<div class="math notranslate nohighlight">&#92;[\begin{aligned} &amp;f_{i} = f_{i}(\delta_{i}),\quad k_{i} = df_{i}/d\delta_{i},\quad i = 1, 2 &amp;&amp; \text{(Spring)} \\ &amp;f_{i} = f_{i}(\dot{\delta}_{i}),\quad c_{i} = df_{i}/d\dot{\delta}_{i},\quad i = 1, 2 &amp;&amp; \text{(Damper)} \end{aligned}&#92;]</div></li>
+<li>Compute element matrix and force<div class="math notranslate nohighlight">&#92;[\mathbf{F} = \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{f} \\ \mathbf{T}_{h}^{T}\mathbf{f} \end{bmatrix},\quad \mathbf{K} = \mathbf{K}_{0} + \mathbf{K}_{1}(t),\quad \mathbf{C} = \mathbf{C}_{0} + \mathbf{C}_{1}(t)&#92;]</div><div class="math notranslate nohighlight">&#92;[\begin{aligned} \text{where}\quad \mathbf{K}_{0} &amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix}, &amp; \mathbf{K}_{1}(t) &amp;= \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{r}^{T}\mathbf{c}\dot{\mathbf{T}}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{k}\mathbf{T}_{h} + \mathbf{T}_{h}^{T}\mathbf{c}\dot{\mathbf{T}}_{h} \end{bmatrix} \\ \mathbf{C}_{0} &amp;= \begin{bmatrix} \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{0} \end{bmatrix}, &amp; \mathbf{C}_{1}(t) &amp;= \begin{bmatrix} \mathbf{0} &amp; \mathbf{T}_{r}^{T}\mathbf{c}\mathbf{T}_{h} \\ \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{r} &amp; \mathbf{T}_{h}^{T}\mathbf{c}\mathbf{T}_{h} \end{bmatrix} \end{aligned}&#92;]</div></li>
+</ol>
+</div>
+<p class="caption-below"><strong>Figure 10.16</strong> Algorithm of MovingSpring on beam segment</p>
+<p>☞ Implementation notes</p>
+<p>The implementation accounts for the following cases.</p>
+<p>(1) Determine the active degrees of freedom according to whether a rigid arm is present.</p>
+<p>(2) Treat the element as a ground spring while it is off the beam.</p>
+<p>(3) For ease of implementation, use independent spring–damper combinations for the individual directions.</p>
+</section>
+<section id="formulation-for-motion-over-a-surface">
+<span id="1052-formulation-for-motion-over-a-surface"></span><h3>10.5.2 Formulation for motion over a surface<a class="headerlink" href="#formulation-for-motion-over-a-surface" title="Link to this heading"></a></h3>
+<p>The element traveling over a surface connects R and C by a spring or damper, as shown. With a rigid arm from R, the actual spring connects P and C. The springs can act along Y and Z of the user-defined local system. The element travels at constant speed along X. The active translations at C (X, Y, Z) follow the spring directions. A rigid arm at R can additionally activate RX, RY, and RZ.</p>
+<p><img alt="" src="../../Theory/media/TM-10/image013.png" /></p>
+<p class="caption-below"><strong>Figure 10.17</strong> MovingSpring on a 3d face and 2d face</p>
+<p>For a face of a three-dimensional continuum element, the physical quantities are</p>
+<ul class="simple">
+<li><p>Displacement at spring node C (contact point): <span class="math notranslate nohighlight">\(\mathbf{u}_{c} = \begin{bmatrix} v_{c} &amp; w_{c} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacement at spring node R: <span class="math notranslate nohighlight">\(\mathbf{u}_{r} = \begin{bmatrix} v_{r} &amp; w_{r} &amp; \theta_{xr} &amp; \theta_{yr} &amp; \theta_{zr} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacement at spring end P: <span class="math notranslate nohighlight">\(\mathbf{u}_{p} = \begin{bmatrix} v_{p} &amp; w_{p} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Host-face nodal displacements: <span class="math notranslate nohighlight">\(\mathbf{u}_{h} = \begin{bmatrix} u_{I} &amp; v_{I} &amp; w_{I} \end{bmatrix}^{T}\)</span> <span class="math notranslate nohighlight">\(I = 1,....,nFaceNode\)</span> (GCS)</p></li>
+<li><p>Rigid arm: <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y &amp; z \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring deformation: <span class="math notranslate nohighlight">\(\mathbf{\delta} = \begin{bmatrix} \delta_{y} &amp; \delta_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring internal force: <span class="math notranslate nohighlight">\(\mathbf{f} = \begin{bmatrix} f_{y} &amp; f_{z} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring constitutive relation: <span class="math notranslate nohighlight">\(f_{i} = f_{i}(\delta_{i})\)</span>, where <span class="math notranslate nohighlight">\(i = 1,2\)</span> (up to two independent springs)</p></li>
+</ul>
+<p>For arbitrary vector components <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span> in the ECS and GCS, the rotation matrix from global to local coordinates is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.28)</span></div>
+<p>The travel line defining the local coordinate system of the moving spring must lie in the host face. This condition is expressed as</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+(\mathbf{g}_{r} \times \mathbf{g}_{s}) \cdot \mathbf{g}_{1} = 0
+
+\]</div><span class="equation-number">(10.29)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> are the nonorthogonal natural coordinate directions in the element plane, given by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \frac{\mathbf{\partial}\mathbf{x}}{\partial r} = \frac{\partial N_{I}}{\partial r}\mathbf{x}_{I},\quad \mathbf{g}_{s} = \frac{\partial\mathbf{x}}{\partial s} = \frac{\partial N_{I}}{\partial s}\mathbf{x}_{I}
+
+\]</div><span class="equation-number">(10.30)</span></div>
+<p>Under the small-displacement assumption, the displacements of P and R are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}_{p} = \begin{bmatrix} v_{p} \\ w_{p} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; - z &amp; 0 &amp; x \\ 0 &amp; 1 &amp; y &amp; - x &amp; 0 \end{bmatrix}\begin{bmatrix} v_{r} \\ w_{r} \\ \theta_{xr} \\ \theta_{yr} \\ \theta_{zr} \end{bmatrix} = \mathbf{T}_{r}\mathbf{u}_{r}
+
+\]</div><span class="equation-number">(10.31)</span></div>
+<p>The host-face nodal displacements and the spring displacement at C are related by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{u}_{c} &amp;= \begin{bmatrix} v_{c} \\ w_{c} \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{2}^{T} \rightarrow \\ \mathbf{g}_{3}^{T} \rightarrow  \end{bmatrix}\begin{bmatrix} N_{1} &amp; 0 &amp; 0 &amp; N_{2} &amp; 0 &amp; 0 &amp; \\ 0 &amp; N_{1} &amp; 0 &amp; 0 &amp; N_{2} &amp; 0 &amp; \cdots \\ 0 &amp; 0 &amp; N_{1} &amp; 0 &amp; 0 &amp; N_{2} &amp;  \end{bmatrix}\begin{bmatrix} u_{1} \\ v_{1} \\ w_{1} \\ u_{2} \\ v_{2} \\ w_{2} \\  \vdots  \end{bmatrix} \\
+&amp;= \begin{bmatrix} N_{1}\mathbf{g}_{2}^{T} &amp; N_{2}\mathbf{g}_{2}^{T} &amp; \cdots \\ N_{1}\mathbf{g}_{3}^{T} &amp; N_{2}\mathbf{g}_{3}^{T} &amp; \cdots \end{bmatrix}\mathbf{u}_{h} = - \mathbf{T}_{h}(t)\mathbf{u}_{h}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.32)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(N_{I}\)</span> contains the shape functions. For N = 4, they are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+N_{1} &amp;= \frac{1}{4}(1 - r)(1 - s),\quad N_{2} = \frac{1}{4}(1 + r)(1 - s) \\
+N_{3} &amp;= \frac{1}{4}(1 + r)(1 + s),\quad N_{4} = \frac{1}{4}(1 - r)(1 + s)
+\end{aligned}
+
+\]</div><span class="equation-number">(10.33)</span></div>
+<p>The displacements of the attachment points determine the spring deformation vector. Combining the preceding equations expresses the deformation as a transformation of the end-node displacements.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{\delta}(t) = \mathbf{u}_{p}(t) - \mathbf{u}_{c}(t) = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.34)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{N}(t) = \mathbf{N}(\mathbf{x})|_{\mathbf{x} = \mathbf{x}_{c}(t)}\)</span>. The equation relates the spring deformation to the displacement at R and the supporting element displacements. Differentiating with respect to time gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{\mathbf{\delta}} = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}_{r} \\ {\dot{\mathbf{u}}}_{h} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; {\dot{\mathbf{T}}}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r} \\ \mathbf{u}_{h} \end{bmatrix} = \mathbf{T}\dot{\mathbf{u}} + \dot{\mathbf{T}}\mathbf{u}
+
+\]</div><span class="equation-number">(10.35)</span></div>
+<p>The term <span class="math notranslate nohighlight">\({\dot{\mathbf{T}}}_{h}\)</span> arises from the motion of the contact point <span class="math notranslate nohighlight">\(\mathbf{x}_{c}(t)\)</span>. For constant speed <span class="math notranslate nohighlight">\(v\)</span>, it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{T}}}_{h}(t) = - \begin{bmatrix} {\dot{N}}_{1}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{2}\mathbf{g}_{2}^{T} &amp; \cdots \\ {\dot{N}}_{1}\mathbf{g}_{3}^{T} &amp; {\dot{N}}_{2}\mathbf{g}_{3}^{T} &amp; \cdots \end{bmatrix}
+
+\]</div><span class="equation-number">(10.36)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\dot{N}_{I}\)</span> is calculated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{N}}_{I} = \frac{dN_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{dN_{I}}{d\mathbf{x}}
+
+\]</div><span class="equation-number">(10.37)</span></div>
+<p>Because the direction of travel <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span> lies in the plane spanned by <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span> can be expressed in terms of the vectors <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{1} = \alpha\mathbf{g}_{r} + \beta\mathbf{g}_{s}
+
+\]</div><span class="equation-number">(10.38)</span></div>
+<p>The coefficients <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> can be obtained by least squares or from the following equation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \mathbf{g}_{r} \cdot \mathbf{g}_{\mathbf{r}} &amp; \mathbf{g}_{r} \cdot \mathbf{g}_{s} \\ \mathbf{g}_{s} \cdot \mathbf{g}_{r} &amp; \mathbf{g}_{s} \cdot \mathbf{g}_{s} \end{bmatrix}\begin{bmatrix} \alpha \\ \beta \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{r} \cdot \mathbf{g}_{1} \\ \mathbf{g}_{s} \cdot \mathbf{g}_{1} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.39)</span></div>
+<p>The derivative of <span class="math notranslate nohighlight">\(N_{I}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{bmatrix} \frac{dN_{I}}{dr} \\ \frac{dN_{I}}{ds} \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{r}^{T} \rightarrow \\ \mathbf{g}_{s}^{T} \rightarrow  \end{bmatrix}\begin{bmatrix} \frac{dN_{I}}{dx} \\ \frac{dN_{I}}{dy} \\ \frac{dN_{I}}{dz} \end{bmatrix} = \begin{bmatrix} \mathbf{g}_{r} \cdot \frac{dN_{I}}{d\mathbf{x}} \\ \mathbf{g}_{s} \cdot \frac{dN_{I}}{d\mathbf{x}} \end{bmatrix}
+
+\]</div><span class="equation-number">(10.40)</span></div>
+<p>The time derivative of the shape functions is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{N_{I}} = \frac{{dN}_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v(\alpha\mathbf{g}_{r} + \beta\mathbf{g}_{s}) \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v(\alpha\frac{{dN}_{I}}{dr} + \beta\frac{{dN}_{I}}{ds})
+
+\]</div><span class="equation-number">(10.41)</span></div>
+<p>Except for locating the contact point, the remaining formulation follows that for a beam. When the moving element is off the surface, the matrix <span class="math notranslate nohighlight">\(\mathbf{T}_{h}\)</span> drops out, as do the terms <span class="math notranslate nohighlight">\(\mathbf{C}_{1}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{K}_{1}\)</span> in the stiffness and damping matrices. The resulting matrices can be nonsymmetric. To locate contact, compute the current moving-spring position in global coordinates, then find its orthogonal projection onto the face. The distance from that position to the projected contact point must be zero.</p>
+<p>For a face of a two-dimensional continuum element, the physical quantities are</p>
+<ul class="simple">
+<li><p>Displacement at spring node C (contact point): <span class="math notranslate nohighlight">\(v_{c}\)</span> (ECS)</p></li>
+<li><p>Displacement at spring node R: <span class="math notranslate nohighlight">\(\mathbf{u}_{r} = \begin{bmatrix} v_{r} &amp; \theta_{zr} \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Displacement at spring end P: <span class="math notranslate nohighlight">\(v_{p}\)</span> (ECS)</p></li>
+<li><p>Host-face nodal displacements: <span class="math notranslate nohighlight">\(\mathbf{u}_{h} = \begin{bmatrix} u_{I} &amp; v_{I} \end{bmatrix}^{T}\)</span> <span class="math notranslate nohighlight">\(I = 1,....,nFaceNode\)</span> (GCS)</p></li>
+<li><p>Rigid arm: <span class="math notranslate nohighlight">\(\mathbf{x} = \begin{bmatrix} x &amp; y \end{bmatrix}^{T}\)</span> (ECS)</p></li>
+<li><p>Spring deformation: <span class="math notranslate nohighlight">\(\delta_{y}\)</span> (ECS)</p></li>
+<li><p>Spring internal force: <span class="math notranslate nohighlight">\(f_{y}\)</span> (ECS)</p></li>
+<li><p>Spring constitutive relation: <span class="math notranslate nohighlight">\(f_{y} = f_{y}(\delta_{y})\)</span></p></li>
+</ul>
+<p>For arbitrary vector components <span class="math notranslate nohighlight">\(\mathbf{v}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}^{GCS}\)</span> in the ECS and GCS, the rotation matrix from global to local coordinates is defined as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{v}^{ECS} = \begin{bmatrix} \mathbf{g}_{1}^{T} \rightarrow \\ \mathbf{g}_{2}^{T} \rightarrow  \end{bmatrix}\mathbf{v}^{GCS} = \mathbf{R}\mathbf{v}^{GCS}
+
+\]</div><span class="equation-number">(10.42)</span></div>
+<p>The local travel axis must lie along the straight face (edge) in two dimensions. Consequently <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span>, evaluated for the face of the two-dimensional solid, are parallel.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \frac{\mathbf{\partial}\mathbf{x}}{\partial r} = \frac{\partial N_{I}}{\partial r}\mathbf{x}_{I}
+
+\]</div><span class="equation-number">(10.43)</span></div>
+<p>Under the small-displacement assumption, the displacements of P and R are related as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+v_{p} = \begin{bmatrix} 1 &amp; x \end{bmatrix}\begin{bmatrix} v_{r} \\ \theta_{zr} \end{bmatrix} = \mathbf{T}_{r}\mathbf{u}_{r}
+
+\]</div><span class="equation-number">(10.44)</span></div>
+<p>The host-face nodal displacements and the spring displacement at C are related by</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+v_{c} &amp;= \left\lbrack \mathbf{g}_{2}^{T} \rightarrow \right\rbrack\begin{bmatrix} N_{1} &amp; 0 &amp; N_{2} &amp; 0 &amp; \cdots \\ 0 &amp; N_{1} &amp; 0 &amp; N_{2} &amp; \cdots \end{bmatrix}\begin{bmatrix} u_{1} \\ v_{1} \\ u_{2} \\ v_{2} \\  \vdots  \end{bmatrix} \\
+&amp;= \begin{bmatrix} N_{1}\mathbf{g}_{2}^{T} &amp; N_{2}\mathbf{g}_{2}^{T} &amp; \cdots \end{bmatrix}\mathbf{u}_{h} = - \mathbf{T}_{h}(t)\mathbf{u}_{h}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.45)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(N_{I}\)</span> contains the shape functions. For N = 2, they are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+N_{1} = \frac{1}{2}(1 - r),\quad N_{2} = \frac{1}{2}(1 + r)
+
+\]</div><span class="equation-number">(10.46)</span></div>
+<p>The displacements of the attachment points determine the spring deformation vector. Combining the preceding equations expresses the deformation as a transformation of the end-node displacements.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\delta_{y}(t) = v_{p}(t) - v_{c}(t) = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r}(t) \\ \mathbf{u}_{h}(t) \end{bmatrix} = \mathbf{Tu}
+
+\]</div><span class="equation-number">(10.47)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{N}(t) = \mathbf{N}(\mathbf{x})|_{\mathbf{x} = \mathbf{x}_{c}(t)}\)</span>. The equation relates the spring deformation to the displacement at R and the supporting element displacements. Differentiating with respect to time gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\delta}}_{y} = \begin{bmatrix} \mathbf{T}_{r} &amp; \mathbf{T}_{h} \end{bmatrix}\begin{bmatrix} {\dot{\mathbf{u}}}_{r} \\ {\dot{\mathbf{u}}}_{h} \end{bmatrix} + \begin{bmatrix} \mathbf{0} &amp; {\dot{\mathbf{T}}}_{h} \end{bmatrix}\begin{bmatrix} \mathbf{u}_{r} \\ \mathbf{u}_{h} \end{bmatrix} = \mathbf{T}\dot{\mathbf{u}} + \dot{\mathbf{T}}\mathbf{u}
+
+\]</div><span class="equation-number">(10.48)</span></div>
+<p>The term <span class="math notranslate nohighlight">\({\dot{\mathbf{T}}}_{h}\)</span> arises from motion of the contact point <span class="math notranslate nohighlight">\(\mathbf{x}_{c}(t)\)</span>. For constant speed <span class="math notranslate nohighlight">\(v\)</span>, it is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{\mathbf{T}}}_{h}(t) = - \begin{bmatrix} {\dot{N}}_{1}\mathbf{g}_{2}^{T} &amp; {\dot{N}}_{2}\mathbf{g}_{2}^{T} &amp; \cdots \end{bmatrix}
+
+\]</div><span class="equation-number">(10.49)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\dot{N}_{I}\)</span> is calculated as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+{\dot{N}}_{I} = \frac{dN_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{dN_{I}}{d\mathbf{x}}
+
+\]</div><span class="equation-number">(10.50)</span></div>
+<p>Since <span class="math notranslate nohighlight">\(\mathbf{g}_{1}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> are parallel, they can be written as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{g}_{r} = \alpha\mathbf{g}_{1}
+
+\]</div><span class="equation-number">(10.51)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\alpha\)</span> is obtained as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\alpha = \mathbf{g}_{r} \cdot \mathbf{g}_{1}
+
+\]</div><span class="equation-number">(10.52)</span></div>
+<p>The derivative of <span class="math notranslate nohighlight">\(N_{I}\)</span> is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{dN_{I}}{dr} = \left\lbrack \mathbf{g}_{r}^{T} \rightarrow \right\rbrack\begin{bmatrix} \frac{dN_{I}}{dx} \\ \frac{dN_{I}}{dy} \end{bmatrix} = \mathbf{g}_{r} \cdot \frac{dN_{I}}{d\mathbf{x}}
+
+\]</div><span class="equation-number">(10.53)</span></div>
+<p>The time derivative of the shape functions is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\dot{N_{I}} = \frac{{dN}_{I}}{d\mathbf{x}} \cdot \frac{d\mathbf{x}}{dt} = v\mathbf{g}_{1} \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v(\alpha\mathbf{g}_{r}) \cdot \frac{{dN}_{I}}{d\mathbf{x}} = v\alpha\frac{{dN}_{I}}{dr}
+
+\]</div><span class="equation-number">(10.54)</span></div>
+<p>Except for locating the contact point, the remaining formulation follows that for a beam. When the moving element is off the face, the matrix <span class="math notranslate nohighlight">\(\mathbf{T}_{h}\)</span> drops out, as do the terms <span class="math notranslate nohighlight">\(\mathbf{C}_{1}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{K}_{1}\)</span> in the stiffness and damping matrices. The resulting matrices can be nonsymmetric. Compute the current moving-spring position in global coordinates and project it orthogonally onto the face. The distance to the projected contact point must be zero.</p>
+</section>
+</section>
+<section id="distributed-springs">
+<span id="106-distributed-springs"></span><h2>10.6 Distributed Springs<a class="headerlink" href="#distributed-springs" title="Link to this heading"></a></h2>
+<p>A distributed ground spring acts on an element face and is specified as a boundary condition. Only linear springs and dampers are supported. As a boundary condition, it provides no separate element field output. The Viscous Damper boundary condition is a special case.</p>
+<section id="distributed-springs-on-beam-elements">
+<span id="1061-distributed-springs-on-beam-elements"></span><h3>10.6.1 Distributed springs on beam elements<a class="headerlink" href="#distributed-springs-on-beam-elements" title="Link to this heading"></a></h3>
+<p>A continuous spring or damper is defined along the beam nodal axis in either the ECS or the GCS. There are no rotational spring or damper components. Because beam shape functions are defined in the ECS of the centroidal axis, displacements, velocities, and loads must be related among the GCS and ECS of the nodal axis and the ECS of the centroidal axis.</p>
+<section id="three-dimensional-beam">
+<span id="1-three-dimensional-beam"></span><h4>(1) Three-dimensional beam<a class="headerlink" href="#three-dimensional-beam" title="Link to this heading"></a></h4>
+<p>At an arbitrary position, the displacement and corresponding load are</p>
+<ul class="simple">
+<li><p>Nodal axis, GCS: <span class="math notranslate nohighlight">\(\mathbf{u}^{g}(x)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{f}^{g}(x)\)</span></p></li>
+<li><p>Nodal axis, ECS: <span class="math notranslate nohighlight">\(\mathbf{u}^{n}(x)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{f}^{n}(x)\)</span></p></li>
+<li><p>Centroidal axis, ECS: <span class="math notranslate nohighlight">\(\begin{bmatrix} \mathbf{u}(x) &amp; \mathbf{\theta}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\(\begin{bmatrix} \mathbf{f}(x) &amp; \mathbf{m}(x) \end{bmatrix}^{T}\)</span></p></li>
+</ul>
+<p>Assume that the springs or dampers are installed at right angles along the nodal axis. When specified in the ECS, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{n}(x) = \begin{bmatrix} f_{x}^{n} \\ f_{y}^{n} \\ f_{z}^{n} \end{bmatrix} = \begin{bmatrix} k_{x}^{n} &amp; 0 &amp; 0 \\ 0 &amp; k_{y}^{n} &amp; 0 \\ 0 &amp; 0 &amp; k_{z}^{n} \end{bmatrix}\begin{bmatrix} u^{n} \\ v^{n} \\ w^{n} \end{bmatrix} = \mathbf{k}^{n}\mathbf{u}^{n}(x)
+
+\]</div><span class="equation-number">(10.55)</span></div>
+<p>For data given in the GCS (<span class="math notranslate nohighlight">\(\mathbf{f}^{g}(x) = \mathbf{k}^{g}(x)\mathbf{u}^{g}(x),\quad \text{where}\quad \mathbf{k}^{g}(x) = \operatorname{diag}\begin{bmatrix} k_{x}^{g} &amp; k_{y}^{g} &amp; k_{z}^{g} \end{bmatrix}\)</span>), use <span class="math notranslate nohighlight">\(\mathbf{u}^{n}(x) = \mathbf{R}\mathbf{u}^{g}(x)\)</span> to obtain <span class="math notranslate nohighlight">\(\mathbf{k}^{n}(x) = \mathbf{R}\mathbf{k}^{n}\mathbf{R}^{T}\)</span>. The rotation matrix R comes from the beam formulation.</p>
+<p>The nodal-axis displacement is expressed in terms of the end degrees of freedom of the centroidal axis as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n}(x) = \begin{bmatrix} \mathbf{I} &amp; \mathbf{A}^{T} \end{bmatrix}\begin{bmatrix} \mathbf{u}(x) \\ \mathbf{\theta}(x) \end{bmatrix} = \begin{bmatrix} \mathbf{I} &amp; \mathbf{A}^{T} \end{bmatrix}\mathbf{Nd = CNd}
+
+\]</div><span class="equation-number">(10.56)</span></div>
+<p>Applying virtual work gives</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x}^{}{\delta{(\mathbf{u}^{\mathbf{n}}\mathbf{)}}^{T}\mathbf{f}^{n}dx} = \int_{x}^{}{\delta{(\mathbf{u}^{n}\mathbf{)}}^{T}\mathbf{k}^{n}\mathbf{u}^{n}(x)dx} = \delta\mathbf{d}^{T}\left( \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{C}\mathbf{N}dx} \right)\mathbf{d}
+\]</div>
+<p>The stiffness matrix in the centroidal-axis ECS is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{C}\mathbf{N}dx}
+
+\]</div><span class="equation-number">(10.57)</span></div>
+<p>The following transformation gives the stiffness matrix in the nodal-axis ECS.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{g} = \mathbf{T}^{T}\mathbf{KT}
+
+\]</div><span class="equation-number">(10.58)</span></div>
+<p>The same procedure applies to a distributed damper.</p>
+</section>
+<section id="two-dimensional-beam">
+<span id="2-two-dimensional-beam"></span><h4>(2) Two-dimensional beam<a class="headerlink" href="#two-dimensional-beam" title="Link to this heading"></a></h4>
+<p>Displacement and corresponding load at an arbitrary position</p>
+<ul class="simple">
+<li><p>Nodal axis, GCS: <span class="math notranslate nohighlight">\(\mathbf{u}^{g}(x) = \begin{bmatrix} u^{g}(x) &amp; v^{g}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{f}^{g}(x) = \begin{bmatrix} f_{x}^{g}(x) &amp; f_{y}^{g}(x) \end{bmatrix}}^{T}\)</span></p></li>
+<li><p>Nodal axis, ECS: <span class="math notranslate nohighlight">\(\mathbf{u}^{\mathbf{n}}(x) = \begin{bmatrix} u^{n}(x) &amp; v^{n}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{f}^{n}(x) = \begin{bmatrix} f_{x}^{n}(x) &amp; f_{y}^{n}(x) \end{bmatrix}}^{T}\)</span></p></li>
+<li><p>Centroidal axis, ECS: <span class="math notranslate nohighlight">\(\mathbf{u}(x) = \begin{bmatrix} u(x) &amp; v(x) &amp; \theta_{z}(x) \end{bmatrix}^{T}\)</span>, <span class="math notranslate nohighlight">\({\mathbf{f}(x) = \begin{bmatrix} f_{x}(x) &amp; f_{y}(x) &amp; m_{z}(x) \end{bmatrix}}^{T}\)</span></p></li>
+</ul>
+<p>Assume that the springs or dampers are installed at right angles along the nodal axis. When specified in the ECS, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}^{n}(x) = \begin{bmatrix} f_{x}^{n} \\ f_{y}^{n} \end{bmatrix} = \begin{bmatrix} k_{x}^{n} &amp; 0 \\ 0 &amp; k_{y}^{n} \end{bmatrix}\begin{bmatrix} u^{n} \\ v^{n} \end{bmatrix} = \mathbf{k}^{n}\mathbf{u}^{n}(x)
+
+\]</div><span class="equation-number">(10.59)</span></div>
+<p>For data given in the GCS (<span class="math notranslate nohighlight">\(\mathbf{f}^{g}(x) = \mathbf{k}^{g}(x)\mathbf{u}^{g}(x),\quad \text{where}\quad \mathbf{k}^{g}(x) = \operatorname{diag}\begin{bmatrix} k_{x}^{g} &amp; k_{y}^{g} \end{bmatrix}\)</span>), use <span class="math notranslate nohighlight">\(\mathbf{u}^{n}(x) = \mathbf{R}\mathbf{u}^{g}(x)\)</span> to obtain <span class="math notranslate nohighlight">\(\mathbf{k}^{n}(x) = \mathbf{R}\mathbf{k}^{n}\mathbf{R}^{T}\)</span>. The rotation matrix R comes from the beam formulation.</p>
+<p>Transforming to the displacement of the centroidal axis gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n}(x) = \begin{bmatrix} u^{n} \\ v^{n} \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; y \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\begin{bmatrix} u \\ v \\ \theta_{z} \end{bmatrix} = \begin{bmatrix} \mathbf{I} &amp; \mathbf{- A} \end{bmatrix}\mathbf{u}(x) = \mathbf{Cu}(x)
+
+\]</div><span class="equation-number">(10.60)</span></div>
+<p>Introducing the shape functions expresses the displacement in terms of the end degrees of freedom of the centroidal axis.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{n}(x) = \mathbf{CNd}
+
+\]</div><span class="equation-number">(10.61)</span></div>
+<p>Applying virtual work gives</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x}^{}{\delta{(\mathbf{u}^{\mathbf{n}}\mathbf{)}}^{T}\mathbf{f}^{n}dx} = \int_{x}^{}{\delta{(\mathbf{u}^{n}\mathbf{)}}^{T}\mathbf{k}^{n}\mathbf{u}^{n}(x)dx} = \delta\mathbf{d}^{T}\left( \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{CN}dx} \right)\mathbf{d}
+\]</div>
+<p>The stiffness matrix in the centroidal-axis ECS is therefore</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K} = \int_{x}^{}{\mathbf{N}^{T}\mathbf{C}^{T}\mathbf{k}^{n}\mathbf{CN}dx}
+
+\]</div><span class="equation-number">(10.62)</span></div>
+<p>The following transformation gives the stiffness matrix in the nodal-axis ECS.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}^{g} = \mathbf{T}^{T}\mathbf{KT}
+
+\]</div><span class="equation-number">(10.63)</span></div>
+<p>The same procedure applies to a distributed damper.</p>
+</section>
+</section>
+<section id="distributed-springs-on-faces">
+<span id="1062-distributed-springs-on-faces"></span><h3>10.6.2 Distributed springs on faces<a class="headerlink" href="#distributed-springs-on-faces" title="Link to this heading"></a></h3>
+<p>Continuous springs or dampers act on a face of a continuum or shell element and are defined in the ECS or GCS. The following construction adopts the shell-element convention for the ECS.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{e}_{z} = \frac{\mathbf{g}_{r} \times \mathbf{g}_{s}}{\left\| \mathbf{g}_{r} \times \mathbf{g}_{s} \right\|},\quad \mathbf{e}_{x} = \frac{\mathbf{e}_{y}^{GCS} \times \mathbf{e}_{z}}{\left\| \mathbf{e}_{y}^{GCS} \times \mathbf{e}_{z} \right\|},\quad \mathbf{e}_{y} = \mathbf{e}_{z} \times \mathbf{e}_{x}
+
+\]</div><span class="equation-number">(10.64)</span></div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> are covariant basis vectors. The motion of the midsurface in the GCS is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{x}^{GCS}(r,s) = N_{I}(r,s)\mathbf{x}_{I}^{GCS}
+
+\]</div><span class="equation-number">(10.65)</span></div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{x}_{I}^{GCS} = \begin{bmatrix} x_{I}^{GCS} &amp; y_{I}^{GCS} &amp; z_{I}^{GCS} \end{bmatrix}^{T}\)</span> contains the global nodal coordinates. Thus <span class="math notranslate nohighlight">\(\mathbf{g}_{r}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}_{s}\)</span> are</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{g}_{r} &amp;= \frac{\partial\mathbf{x}^{GCS}}{\partial r} = \frac{\partial N_{I}}{\partial r}\mathbf{x}_{I}^{GCS} \\
+\mathbf{g}_{s} &amp;= \frac{\partial\mathbf{x}^{GCS}}{\partial s} = \frac{\partial N_{I}}{\partial s}\mathbf{x}_{I}^{GCS}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.66)</span></div>
+<p>If <span class="math notranslate nohighlight">\(\mathbf{e}_{z}\)</span> is parallel to the global Y axis (<span class="math notranslate nohighlight">\(\mathbf{e}_{y}^{GCS}\)</span>), use</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+\mathbf{e}_{x} &amp;= \mathbf{e}_{z}^{GCS},\quad \mathbf{e}_{y} = \mathbf{e}_{x}^{GCS}\quad \text{when}\quad \mathbf{e}_{z} = + \mathbf{e}_{y}^{GCS} \\
+\mathbf{e}_{x} &amp;= - \mathbf{e}_{z}^{GCS},\quad \mathbf{e}_{y} = \mathbf{e}_{x}^{GCS}\quad \text{when}\quad \mathbf{e}_{z} = - \mathbf{e}_{y}^{GCS}
+\end{aligned}
+
+\]</div><span class="equation-number">(10.67)</span></div>
+<p>The rotation matrix for the formulation in local coordinates is then</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \begin{bmatrix} \mathbf{e}_{x}^{T} \rightarrow \\ \mathbf{e}_{y}^{T} \rightarrow \\ \mathbf{e}_{z}^{T} \rightarrow  \end{bmatrix}
+
+\]</div><span class="equation-number">(10.68)</span></div>
+<p>The global nodal coordinates transform into the ECS as follows.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{u}^{ECS} = \mathbf{Ru}
+
+\]</div><span class="equation-number">(10.69)</span></div>
+<p>Similarly, the traction is</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t =}\begin{bmatrix} t_{x} \\ t_{y} \\ t_{z} \end{bmatrix}\mathbf{=}\mathbf{R}^{T}\mathbf{t}^{ECS}
+
+\]</div><span class="equation-number">(10.70)</span></div>
+<p>Introducing the finite element approximation gives <span class="math notranslate nohighlight">\(\mathbf{u =}N_{I}\mathbf{u}_{I}\)</span>. The internal force and stiffness matrix then follow by applying <span class="math notranslate nohighlight">\(\mathbf{t =}\mathbf{R}^{T}\mathbf{t}^{ECS}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}^{ECS} = \mathbf{Ru}\)</span>:</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{f}_{I}\mathbf{=}\int_{A}^{}{N_{I}\mathbf{t}}dA = \left\lbrack \int_{A}^{}{N_{I}\mathbf{R}^{T}\mathbf{c}\mathbf{R}N_{J}}dA \right\rbrack{\dot{\mathbf{u}}}_{J} = C_{IJ}{\dot{\mathbf{u}}}_{J}
+
+\]</div><span class="equation-number">(10.71)</span></div>
+<p>In two dimensions the expressions become</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{t}^{ECS}\mathbf{=}\begin{bmatrix} t_{1} \\ t_{2} \end{bmatrix}\mathbf{=}\begin{bmatrix} \rho V_{s} &amp; 0 \\ 0 &amp; \rho V_{p} \end{bmatrix}\begin{bmatrix} {\dot{u}}_{1} \\ {\dot{u}}_{2} \end{bmatrix}\mathbf{=}\mathbf{c}^{ECS}{\dot{\mathbf{u}}}^{ECS}
+
+\]</div><span class="equation-number">(10.72)</span></div>
+<p>Subscript 2 denotes the normal direction and 1 the shear direction.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{R} = \begin{bmatrix} \mathbf{e}_{x}^{T} \rightarrow \\ \mathbf{e}_{y}^{T} \rightarrow  \end{bmatrix}
+
+\]</div><span class="equation-number">(10.73)</span></div>
+<p><img alt="" src="../../Theory/media/TM-10/image014.png" /></p>
+<p class="caption-below"><strong>Figure 10.18</strong> ECS for distributed spring/damper</p>
+</section>
+</section>
+<section id="geometric-stiffness-in-eigenvalue-buckling">
+<span id="107-geometric-stiffness-in-eigenvalue-buckling"></span><h2>10.7 Geometric Stiffness in Eigenvalue Buckling<a class="headerlink" href="#geometric-stiffness-in-eigenvalue-buckling" title="Link to this heading"></a></h2>
+<p>This section gives the geometric stiffness of spring and mass elements in eigenvalue buckling analysis. The procedure follows TM-03. The initial configuration serves as the reference, neglecting changes in geometry before buckling. Include the spring tangent in the additional loading direction in the material stiffness. The geometric terms considered here arise from spring internal forces and from an external force of fixed direction acting at the center of mass.</p>
+<section id="elements-without-rigid-arms">
+<span id="1071-elements-without-rigid-arms"></span><h3>10.7.1 Elements without rigid arms<a class="headerlink" href="#elements-without-rigid-arms" title="Link to this heading"></a></h3>
+<p>The deformations of Spring and EarthSpring are linear in the nodal displacements in an ECS of fixed orientation. With no second-order displacement term, the geometric stiffness is zero even in the presence of internal force. The same applies to distributed springs.</p>
+<p>Even if a Spring connects two spatially separated nodes, its force direction does not rotate with the line joining them. It therefore has no transverse geometric stiffness of the kind found in an axial member. Use a truss when this effect is required.</p>
+</section>
+<section id="spring-with-rigid-arms">
+<span id="1072-spring-with-rigid-arms"></span><h3>10.7.2 Spring with rigid arms<a class="headerlink" href="#spring-with-rigid-arms" title="Link to this heading"></a></h3>
+<p>Equation (10.2) retains terms linear in nodal rotation in the displacement of the spring attachment point. Denote the global translation and rotation of node <span class="math notranslate nohighlight">\(i\)</span> by <span class="math notranslate nohighlight">\(\mathbf{d}_{i}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{\theta}_{i}\)</span>. Treating rotation as a rotation vector gives the following attachment-point translation at the end of rigid arm <span class="math notranslate nohighlight">\(\mathbf{x}_{i}\)</span>, through second order in rotation.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{d}_{i}^{c} = \mathbf{d}_{i} + \mathbf{\theta}_{i} \times \mathbf{x}_{i} + \frac{1}{2}\mathbf{\theta}_{i} \times \left( \mathbf{\theta}_{i} \times \mathbf{x}_{i} \right)
+
+\]</div><span class="equation-number">(10.74)</span></div>
+<p>Both <span class="math notranslate nohighlight">\(\mathbf{d}_{i}^{c}\)</span> and the vector <span class="math notranslate nohighlight">\(\mathbf{x}_{i}\)</span> from the node to the attachment point have global components. Multiplying the first two terms by <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> gives the translational part of Eq. (10.2), which is sufficient for the static calculation. Geometric stiffness comes from the work of the reference-state internal force on the variation of the third term. Let <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{R}^{T}\left( f_{x}\ \ f_{y}\ \ f_{z} \right)^{T}\)</span> be the translational spring force in the GCS. Include only directions with a translational spring and set the other components to zero. For the spring deformation <span class="math notranslate nohighlight">\(\mathbf{d}_{2}^{c} - \mathbf{d}_{1}^{c}\)</span>, this gives</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{F} \cdot \delta\Delta\left( \mathbf{d}_{2}^{c} - \mathbf{d}_{1}^{c} \right) = \delta{\mathbf{\theta}_{2}}^{T}\mathbf{H}\left( \mathbf{F},\mathbf{x}_{2} \right)\Delta\mathbf{\theta}_{2} - \delta{\mathbf{\theta}_{1}}^{T}\mathbf{H}\left( \mathbf{F},\mathbf{x}_{1} \right)\Delta\mathbf{\theta}_{1}
+
+\]</div><span class="equation-number">(10.75)</span></div>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}\left( \mathbf{F},\mathbf{x} \right) = \frac{1}{2}\left( \mathbf{F}\mathbf{x}^{T} + \mathbf{x}\mathbf{F}^{T} \right) - \left( \mathbf{F} \cdot \mathbf{x} \right)\mathbf{I}_{3}
+
+\]</div><span class="equation-number">(10.76)</span></div>
+<p>Geometric stiffness thus enters only the rotational degrees of freedom at the two nodes. The translational blocks and the coupling blocks between the nodes are zero.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\theta_{2}\theta_{2}}^{geom} = \mathbf{H}\left( \mathbf{F},\mathbf{x}_{2} \right),\ \ \ \ \ \mathbf{K}_{\theta_{1}\theta_{1}}^{geom} = - \mathbf{H}\left( \mathbf{F},\mathbf{x}_{1} \right)
+
+\]</div><span class="equation-number">(10.77)</span></div>
+<p>The matrix <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> is symmetric and has units of force times length. If the internal force is parallel to the arm, <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> provides <span class="math notranslate nohighlight">\(- \mathbf{F} \cdot \mathbf{x}\)</span> for each of the two rotations normal to the arm and zero for rotation about the arm. Equation (10.77) assigns this value to node 2 and its negative to node 1. The same expression applies to the reference-state internal force <span class="math notranslate nohighlight">\(\mathbf{F}_{0}\)</span> and the force increment <span class="math notranslate nohighlight">\(\Delta\mathbf{F}\)</span> from additional loading.</p>
+<p>Equation (10.3) defines rotational deformation as the difference between the nodal rotations. It has no second-order term, so the spring moment makes no contribution to geometric stiffness under this convention. Equation (10.76) assumes a rotation vector for the nodal rotation.</p>
+</section>
+<section id="earthspring-with-a-rigid-arm">
+<span id="1073-earthspring-with-a-rigid-arm"></span><h3>10.7.3 EarthSpring with a rigid arm<a class="headerlink" href="#earthspring-with-a-rigid-arm" title="Link to this heading"></a></h3>
+<p>For a one-node element, retain only its nodal block in Eq. (10.77). With rigid arm <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, the geometric stiffness is <span class="math notranslate nohighlight">\(\mathbf{K}_{\theta\theta}^{geom} = \mathbf{H}\left( \mathbf{F},\mathbf{x} \right)\)</span>.</p>
+</section>
+<section id="pointmass-with-a-rigid-arm">
+<span id="1074-pointmass-with-a-rigid-arm"></span><h3>10.7.4 PointMass with a rigid arm<a class="headerlink" href="#pointmass-with-a-rigid-arm" title="Link to this heading"></a></h3>
+<p>If the center of mass lies at the end of rigid arm <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, a fixed-direction force <span class="math notranslate nohighlight">\(\mathbf{P}\)</span> at the center of mass does external work on the third term of Eq. (10.74). Self-weight is a typical example. The contribution has the opposite sign because it comes from external work.</p>
+<div class="numbered-equation docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mathbf{K}_{\theta\theta}^{geom}\left( \mathbf{P} \right) = - \mathbf{H}\left( \mathbf{P},\mathbf{x} \right)
+
+\]</div><span class="equation-number">(10.78)</span></div>
+<p>Add the contribution of the reference-state force <span class="math notranslate nohighlight">\(\mathbf{P}_{0}\)</span> to the reference stiffness. Multiply the contribution of the additional force <span class="math notranslate nohighlight">\(\Delta\mathbf{P}\)</span> by the load factor. For a vertically upward arm of length <span class="math notranslate nohighlight">\(a\)</span> under self-weight <span class="math notranslate nohighlight">\(mg\)</span>, the two horizontal-axis rotations receive <span class="math notranslate nohighlight">\(- mga\)</span>. For an inverted pendulum with a nodal rotational stiffness <span class="math notranslate nohighlight">\(k_{\theta}\)</span>, this gives the buckling condition <span class="math notranslate nohighlight">\(mga = k_{\theta}\)</span>.</p>
+<p>In a static calculation, the initial arm transfers self-weight to the node as force <span class="math notranslate nohighlight">\(\mathbf{P}\)</span> and moment <span class="math notranslate nohighlight">\(\mathbf{x} \times \mathbf{P}\)</span>. Assemble Eq. (10.78) separately in the buckling stiffness.</p>
+</section>
+<section id="assembly-and-degrees-of-freedom">
+<span id="1075-assembly-and-degrees-of-freedom"></span><h3>10.7.5 Assembly and degrees of freedom<a class="headerlink" href="#assembly-and-degrees-of-freedom" title="Link to this heading"></a></h3>
+<p>The blocks in Eqs. (10.77) and (10.78) act on the three global rotational components. If the node uses other rotational degrees of freedom, apply the same transformation as for the stiffness matrix before assembly. For a unidirectional spring with an arm parallel to the spring direction, rotation drops out of the first-order transformation in Eq. (10.2), although the two transverse rotational components of <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> are nonzero. Identify the rotations needed for buckling with this in mind. A node without rotational degrees of freedom cannot receive this contribution.</p>
+</section>
+<section id="other-elements">
+<span id="1076-other-elements"></span><h3>10.7.6 Other elements<a class="headerlink" href="#other-elements" title="Link to this heading"></a></h3>
+<p>MovingSpring is intended for vehicle–bridge interaction analysis and is outside the scope of eigenvalue buckling analysis.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="TM-09.html" class="btn btn-neutral float-left" title="TM-09 Continuum Elements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="TM-11.html" class="btn btn-neutral float-right" title="TM-11 Interface Elements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>
